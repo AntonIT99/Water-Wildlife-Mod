@@ -254,7 +254,10 @@ def build():
     def skin(mesh, points, flat, attrs, side, inside, borrowed=False):
         mesh.add(points, [uv + corner for uv in flat], inside=inside, island="skin", attrs=attrs, mirrored=borrowed or side < 0)
 
-    axis = lambda points: (0.0, 0.7, float(np.mean([p[2] for p in points])))
+    def axis(i, points):
+        """The middle of the body at this ring; one height for all could turn faces of a low snout inside out."""
+        return 0.0, float(np.mean([(ring[:, 1].min() + ring[:, 1].max()) / 2 for ring in loft.rings[i:i + 2]])), float(np.mean([p[2] for p in points]))
+
     for i, k, side, points, flat, attrs in loft.quads():
         mesh = body if i < FIRST_REAR else rear if i < FIRST_TAIL else tail if i < FIRST_CAUDAL else caudal
         if i < 2 and k >= 4:            # palate and back of the mouth
@@ -263,7 +266,7 @@ def build():
             name = "gills" if 2 <= k <= 4 else "crease"   # black only where the fish carries its dark line
             mesh.add(points, patch(name, 4), outward=(0, 0, 1), island=name)
         else:
-            skin(mesh, points, flat, attrs, side, axis(points))
+            skin(mesh, points, flat, attrs, side, axis(i, points))
 
     # Front of the snout.
     tip = loft.rings[0]

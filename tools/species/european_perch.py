@@ -226,7 +226,10 @@ def build():
     def skin(mesh, points, flat, attrs, side, inside, borrowed=False):
         mesh.add(points, [uv + corner for uv in flat], inside=inside, island="skin", attrs=attrs, mirrored=borrowed or side < 0)
 
-    axis = lambda points: (0.0, 0.7, float(np.mean([p[2] for p in points])))
+    def axis(i, points):
+        """The middle of the body at this ring: the snout lies lower than the rest, so one height for all would turn its faces inside out."""
+        return 0.0, float(np.mean([(ring[:, 1].min() + ring[:, 1].max()) / 2 for ring in loft.rings[i:i + 2]])), float(np.mean([p[2] for p in points]))
+
     for i, k, side, points, flat, attrs in loft.quads():
         mesh = body if i < FIRST_REAR else rear if i < FIRST_TAIL else tail if i < FIRST_CAUDAL else caudal
         if i < 3 and k >= 4:            # palate and back of the mouth
@@ -235,9 +238,9 @@ def build():
             if k in (0, 6):
                 mesh.add(points, patch("gills", 4), outward=(0, 0, 1), island="gills")
         elif i == GILL_RING - 1 and 1 <= k <= 5:
-            skin(model.mesh("gill_left" if side < 0 else "gill_right"), points, flat, attrs, side, axis(points))
+            skin(model.mesh("gill_left" if side < 0 else "gill_right"), points, flat, attrs, side, axis(i, points))
         else:
-            skin(mesh, points, flat, attrs, side, axis(points))
+            skin(mesh, points, flat, attrs, side, axis(i, points))
 
     # The gill covers get a deep edge, so that the slit stays closed when they lift.
     edge = loft.rings[GILL_RING]

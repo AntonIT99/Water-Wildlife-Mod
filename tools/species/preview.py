@@ -142,6 +142,22 @@ def render(model, yaw=0, pitch=0, animation=None, time=0.0, scale=220, size=(100
     return Image.fromarray(image)
 
 
+def bounds(model):
+    points = np.concatenate([points @ matrix[:3, :3].T + matrix[:3, 3] for name, matrix in model.pose(None, 0.0).items() for points, _ in model.bones[name].polys])
+    return points.min(axis=0), points.max(axis=0)
+
+
+def framed(model):
+    """`render` for this animal: the scales and distances below are meant for one 4 units long, and fit any other through this."""
+    low, high = bounds(model)
+    fit = min(4.0 / (high[2] - low[2]), 1.95 / (high[1] - low[1]))
+    middle = (low + high) / 2
+
+    def draw(*view, scale, at=None, **more):
+        return render(model, *view, scale=scale * fit, centre=middle if at is None else at(low, high), **more)
+    return draw
+
+
 def sheet(images, columns):
     rows = [images[i:i + columns] for i in range(0, len(images), columns)]
     width = max(sum(im.width for im in row) for row in rows)
@@ -157,30 +173,32 @@ def sheet(images, columns):
 
 
 def stills(model, out):
-    render(model, 0, 0, scale=290, size=(1240, 560)).save(out / "side.png")
-    render(model, 0, 0, scale=290, size=(1240, 560), heading=90).save(out / "side_lit.png")
-    render(model, 180, 0, scale=290, size=(1240, 560)).save(out / "side_right.png")
-    sheet([render(model, 0, 90, scale=250, size=(1060, 300), light=mode) for mode in ("game", "flat")]
-          + [render(model, 0, -90, scale=250, size=(1060, 300), light="flat")], 1).save(out / "top_below.png")
-    sheet([render(model, 90, 0, scale=380, size=(520, 560)), render(model, -90, 0, scale=380, size=(520, 560)),
-           render(model, 90, 35, scale=380, size=(520, 560))], 3).save(out / "front_back.png")
-    sheet([render(model, 40, 20, scale=260, size=(1000, 520)), render(model, 140, 25, scale=260, size=(1000, 520)),
-           render(model, 35, -30, scale=260, size=(1000, 520), light="flat"), render(model, 200, 50, scale=260, size=(1000, 520))], 2).save(out / "angles.png")
-    render(model, 20, 5, scale=700, size=(1100, 620), centre=(0, 0.72, -1.45)).save(out / "head.png")
+    draw = framed(model)
+    draw(0, 0, scale=290, size=(1240, 560)).save(out / "side.png")
+    draw(0, 0, scale=290, size=(1240, 560), heading=90).save(out / "side_lit.png")
+    draw(180, 0, scale=290, size=(1240, 560)).save(out / "side_right.png")
+    sheet([draw(0, 90, scale=250, size=(1060, 300), light=mode) for mode in ("game", "flat")]
+          + [draw(0, -90, scale=250, size=(1060, 300), light="flat")], 1).save(out / "top_below.png")
+    sheet([draw(90, 0, scale=380, size=(520, 560)), draw(-90, 0, scale=380, size=(520, 560)),
+           draw(90, 35, scale=380, size=(520, 560))], 3).save(out / "front_back.png")
+    sheet([draw(40, 20, scale=260, size=(1000, 520)), draw(140, 25, scale=260, size=(1000, 520)),
+           draw(35, -30, scale=260, size=(1000, 520), light="flat"), draw(200, 50, scale=260, size=(1000, 520))], 2).save(out / "angles.png")
+    draw(20, 5, scale=700, size=(1100, 620), at=lambda low, high: (0, (low[1] + high[1]) / 2, low[2] + 0.14 * (high[2] - low[2]))).save(out / "head.png")
     # as a player sees it: about 250 pixels long, from the side and turned, flanks in the worst and the best light
-    sheet([render(model, yaw, 8 if yaw else 0, scale=62, size=(300, 150), heading=h) for h in (0, 90) for yaw in (0, 25, -25, 155)], 4).resize((2400, 600), Image.NEAREST).save(out / "game_size.png")
-    sheet([render(model, 25, 8, scale=250, size=(1100, 520)), render(model, -25, 8, scale=250, size=(1100, 520), heading=90)], 1).save(out / "turned.png")
+    sheet([draw(yaw, 8 if yaw else 0, scale=62, size=(300, 150), heading=h) for h in (0, 90) for yaw in (0, 25, -25, 155)], 4).resize((2400, 600), Image.NEAREST).save(out / "game_size.png")
+    sheet([draw(25, 8, scale=250, size=(1100, 520)), draw(-25, 8, scale=250, size=(1100, 520), heading=90)], 1).save(out / "turned.png")
     # the size at which a fish is usually seen: one texel of the model is smaller than a screen pixel
-    sheet([render(model, 0, 0, scale=s, size=(int(4.6 * s), int(2.2 * s))) for s in (60, 30, 15)], 3).save(out / "small.png")
+    sheet([draw(0, 0, scale=s, size=(int(4.6 * s), int(2.2 * s))) for s in (60, 30, 15)], 3).save(out / "small.png")
 
 
 def strips(model, out):
+    draw = framed(model)
     for key, clip in model.animations.items():
         name, length = key.rsplit(".", 1)[1], clip["animation_length"]
         times = [length * i / 8 for i in range(8)]
-        centre = (0, 0.5, 0) if name == "flop" else (0, 0.75, 0)
-        frames = [render(model, 0, 90, name, t, scale=100, size=(440, 170), centre=centre) for t in times]
-        frames += [render(model, 30, 20, name, t, scale=100, size=(440, 230), centre=centre) for t in times]
+        at = (lambda low, high: (0, (low[1] + high[1]) / 3, (low[2] + high[2]) / 2)) if name == "flop" else None
+        frames = [draw(0, 90, name, t, scale=100, size=(440, 170), at=at) for t in times]
+        frames += [draw(30, 20, name, t, scale=100, size=(440, 230), at=at) for t in times]
         sheet(frames, 4).save(out / f"anim_{name}.png")
 
 
