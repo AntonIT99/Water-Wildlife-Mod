@@ -77,8 +77,6 @@ tasks.withType(ProcessResources).configureEach {
 }
 
 tasks.named('jar', Jar) {
-    // The development-only prototype is not registered in a real installation; its files stay out too.
-    exclude '**/prototype_fish*'
     manifest {
         attributes([
                 'Implementation-Title'  : mod_name,

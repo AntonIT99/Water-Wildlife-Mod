@@ -23,8 +23,7 @@ public final class WildlifeClient
 
     public static void registerRenderers(RendererSink sink)
     {
-        if (WildlifeEntities.PROTOTYPE_FISH != null)
-            sink.register(WildlifeEntities.PROTOTYPE_FISH.get(), context -> new WildlifeRenderer<>(context, WaterWildlife.id("prototype_fish")));
+        sink.register(WildlifeEntities.EUROPEAN_PERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_perch")));
     }
 
     /** The shape of both loaders' renderer registration. */

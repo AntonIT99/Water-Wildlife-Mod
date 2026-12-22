@@ -1,0 +1,27 @@
+package com.wolffsmod.waterwildlife.registry;
+
+import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.platform.ItemRegistry;
+
+import net.minecraft.world.item.Item;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+public final class WildlifeItems
+{
+    public static final Supplier<Item> EUROPEAN_PERCH_SPAWN_EGG = ItemRegistry.spawnEgg("european_perch_spawn_egg", WildlifeEntities.EUROPEAN_PERCH, Species.EUROPEAN_PERCH.scientificName(), 0x7D8440,
+        0xDE5A2A);
+
+    private WildlifeItems()
+    {}
+
+    /** Loads this class, which queues the registrations above. */
+    public static void initialize()
+    {}
+
+    public static List<Supplier<Item>> spawnEggs()
+    {
+        return List.of(EUROPEAN_PERCH_SPAWN_EGG);
+    }
+}

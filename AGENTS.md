@@ -22,6 +22,14 @@ AI per animal.
 - Folder and JSON formats of recipes, loot tables, tags and biome modifiers differ between the versions.
   Generate such data per module; do not put it in `common/`.
 
+## Species and texts
+
+- Every text exists in English, German and French: `en_us`, `de_de` and `fr_fr`, all three in the same
+  change (`TranslationTest` checks this). Use the common name people really use in each language.
+- Every spawn egg shows the Latin name in its tooltip, untranslated, so that the creative search finds it.
+- A species states facts in its `FishBiology`: lengths, length-weight relationship, speeds, shoaling. Size,
+  health and speed follow from them. Name the source of the numbers.
+
 ## Testing in the game
 
 - Use `runClientBridge` and the ports in `README.md`. Check that `/health` answers for *this* project's

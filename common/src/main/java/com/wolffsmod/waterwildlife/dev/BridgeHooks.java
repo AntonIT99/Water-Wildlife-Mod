@@ -1,16 +1,29 @@
 package com.wolffsmod.waterwildlife.dev;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
+import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 /**
  * What this mod reports to the Test Bridge. The only class that mentions the bridge, so it may be
@@ -18,6 +31,8 @@ import java.util.TreeMap;
  */
 public final class BridgeHooks
 {
+    private static final int MAX_FISH = 40;
+
     private BridgeHooks()
     {}
 
@@ -27,7 +42,66 @@ public final class BridgeHooks
         {
             state.put("disableVanillaFish", WildlifeConfig.disableVanillaFish());
             state.object("creatures", creatures -> count().forEach((type, amount) -> creatures.put(type, (long) amount)));
+            state.array("fish", fish -> nearestFish().forEach(one -> fish.object(entry -> describe(one, entry))));
         });
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".creative_search", (request, result) -> searchCreativeInventory(request.require("text"), result));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
+    }
+
+    /** Types into the creative inventory's own search, and leaves it open for a screenshot. */
+    private static void searchCreativeInventory(String text, StateBuilder result)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
+        if (player == null)
+            throw new IllegalStateException("No player; load a world first");
+        CreativeModeInventoryScreen screen = new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), false);
+        minecraft.setScreen(screen);
+        // The chat key changes to the search tab; vanilla ignores typing until it is released again.
+        InputConstants.Key search = minecraft.options.keyChat.getDefaultKey();
+        screen.keyPressed(search.getValue(), 0, 0);
+        screen.keyReleased(search.getValue(), 0, 0);
+        text.chars().forEach(character -> screen.charTyped((char) character, 0));
+        result.array("found", found -> screen.getMenu().items.forEach(stack -> found.add(stack.getHoverName().getString())));
+    }
+
+    private static void switchLanguage(String code, StateBuilder result)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.options.languageCode = code;
+        minecraft.getLanguageManager().setSelected(code);
+        minecraft.reloadResourcePacks();
+        result.put("language", code);
+    }
+
+    private static List<WildFish> nearestFish()
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.player == null)
+            return List.of();
+        return StreamSupport.stream(minecraft.level.entitiesForRendering().spliterator(), false).filter(WildFish.class::isInstance).map(WildFish.class::cast)
+            .sorted(Comparator.comparingDouble(minecraft.player::distanceToSqr)).limit(MAX_FISH).toList();
+    }
+
+    private static void describe(WildFish fish, StateBuilder entry)
+    {
+        entry.put("id", fish.getId()).put("lengthCm", fish.length()).put("health", fish.getHealth()).put("hitboxWidth", fish.getBbWidth());
+        entry.putVector("position", fish.getX(), fish.getY(), fish.getZ());
+        entry.put("bodyLengthsPerSecond", fish.visibleSpeed()).put("tilt", fish.getXRot()).put("animation", fish.currentAnimation());
+        describeBehaviour(fish, entry);
+    }
+
+    /** What the fish is up to, which only the server knows. In a single player world it is in reach. */
+    private static void describeBehaviour(WildFish fish, StateBuilder entry)
+    {
+        MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+        ServerLevel level = server == null ? null : server.getLevel(fish.level().dimension());
+        if (level == null || !(level.getEntity(fish.getId()) instanceof WildFish thinking))
+            return;
+        MoveControl control = thinking.getMoveControl();
+        entry.put("goal", thinking.goalSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).map(goal -> goal.getGoal().getClass().getSimpleName()).collect(Collectors.joining(", ")));
+        entry.put("leads", thinking.hasFollowers()).put("hasPath", !thinking.getNavigation().isDone()).put("hasTarget", control.hasWanted());
+        entry.putVector("target", control.getWantedX(), control.getWantedY(), control.getWantedZ()).put("thrust", thinking.getSpeed());
     }
 
     /** This mod's creatures and vanilla's fish that the client currently knows of, by type. */

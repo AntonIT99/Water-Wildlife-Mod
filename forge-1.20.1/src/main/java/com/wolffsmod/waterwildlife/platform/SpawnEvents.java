@@ -1,7 +1,14 @@
 package com.wolffsmod.waterwildlife.platform;
 
+import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.level.LevelEvent;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.List;
 
@@ -15,5 +22,17 @@ final class SpawnEvents
     {
         // Copied, because the list is a live view of what is being removed from.
         List.copyOf(event.getSpawnerDataList()).stream().filter(data -> VanillaFish.isSpawnDisabled(data.type)).forEach(event::removeSpawnerData);
+    }
+
+    static void onRegisterPlacements(SpawnPlacementRegisterEvent event)
+    {
+        WildlifeEntities.registerSpawnPlacements(new WildlifeEntities.WaterPlacementSink()
+        {
+            @Override
+            public <T extends Mob> void register(EntityType<T> type, SpawnPlacements.SpawnPredicate<T> rule)
+            {
+                event.register(type, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, rule, SpawnPlacementRegisterEvent.Operation.REPLACE);
+            }
+        });
     }
 }
