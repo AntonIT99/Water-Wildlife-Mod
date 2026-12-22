@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
+import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
 
@@ -14,6 +15,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
@@ -22,6 +24,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -43,6 +46,7 @@ public final class BridgeHooks
             state.put("disableVanillaFish", WildlifeConfig.disableVanillaFish());
             state.object("creatures", creatures -> count().forEach((type, amount) -> creatures.put(type, (long) amount)));
             state.array("fish", fish -> nearestFish().forEach(one -> fish.object(entry -> describe(one, entry))));
+            state.object("waters", BridgeHooks::describeWaters);
         });
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".creative_search", (request, result) -> searchCreativeInventory(request.require("text"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
@@ -72,6 +76,29 @@ public final class BridgeHooks
         minecraft.getLanguageManager().setSelected(code);
         minecraft.reloadResourcePacks();
         result.put("language", code);
+    }
+
+    /** What the spawner thinks of the player's surroundings. Asked on the server's thread, which owns the world. */
+    private static void describeWaters(StateBuilder waters)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        MinecraftServer server = minecraft.getSingleplayerServer();
+        if (server == null || minecraft.player == null)
+            return;
+        UUID id = minecraft.player.getUUID();
+        WildlifeSpawner.Report report = server.submit(() ->
+        {
+            ServerPlayer player = server.getPlayerList().getPlayer(id);
+            return player == null ? null : WildlifeSpawner.of(player.serverLevel()).report(player.serverLevel(), player);
+        }).join();
+        if (report == null)
+            return;
+        waters.object("area", areas -> report.areas().forEach((kind, area) -> areas.put(kind.name(), area)));
+        waters.put("temperature", report.temperature()).put("spawnerMicros", report.averageMicros());
+        waters.object("community", community -> report.community().forEach(community::put));
+        waters.object("belongs", belongs -> report.belongs().forEach((species, amount) -> belongs.put(species, (long) amount)));
+        waters.object("limits", limits -> report.limits().forEach((species, amount) -> limits.put(species, (long) amount)));
+        waters.object("counts", counts -> report.counts().forEach((species, amount) -> counts.put(species, (long) amount)));
     }
 
     private static List<WildFish> nearestFish()

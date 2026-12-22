@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.registry;
 
+import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.EntityRegistry;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
@@ -21,6 +23,9 @@ public final class WildlifeEntities
     /** Hitboxes are for the length the model was built at; each fish scales its own. */
     public static final Supplier<EntityType<EuropeanPerch>> EUROPEAN_PERCH = fish("european_perch", EuropeanPerch::new, 0.16F, 0.09F);
 
+    /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
+    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT));
+
     private WildlifeEntities()
     {}
 
@@ -28,9 +33,18 @@ public final class WildlifeEntities
     public static void initialize()
     {}
 
+    public static List<WildSpecies> species()
+    {
+        return SPECIES;
+    }
+
+    /**
+     * Registered as MISC, the one category vanilla neither counts nor spawns. In any other, this mod's
+     * animals would use up the room of vanilla's fish and squid.
+     */
     private static <T extends WildFish> Supplier<EntityType<T>> fish(String name, EntityType.EntityFactory<T> factory, float width, float height)
     {
-        return EntityRegistry.register(name, () -> EntityType.Builder.of(factory, MobCategory.WATER_AMBIENT).sized(width, height).clientTrackingRange(4).build(name));
+        return EntityRegistry.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(4).build(name));
     }
 
     public static void registerAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> sink)

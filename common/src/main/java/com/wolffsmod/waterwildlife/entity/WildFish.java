@@ -169,6 +169,19 @@ public abstract class WildFish extends AnimatedWaterAnimal
         return biology().maxShoal();
     }
 
+    /** False for a fish that someone keeps: a named one, or one that was made to stay. */
+    public boolean isWild()
+    {
+        return !hasCustomName() && !isPersistenceRequired() && !requiresCustomPersistence();
+    }
+
+    /** The {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} takes wild fish away, by its own distances. */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer)
+    {
+        return false;
+    }
+
     private record Shoal(WildFish first) implements SpawnGroupData
     {}
 

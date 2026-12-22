@@ -1,0 +1,154 @@
+package com.wolffsmod.waterwildlife.world;
+
+import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Finds out what water a region has, and remembers it for a while. Never loads a chunk. */
+final class WaterSurveyor
+{
+    private static final TagKey<Biome> SWAMP = TagKey.create(Registries.BIOME, WaterWildlife.id("is_swamp"));
+    /** Long, because water rarely changes, but not for ever, because players dig ponds. */
+    private static final int VALID_TICKS = 6000;
+    private static final int INCOMPLETE_VALID_TICKS = 60;
+    static final int MAX_REMEMBERED = 512;
+    private static final int DEEPEST_UNDER_ICE = 48;
+    private static final int CLIMATE_RADIUS = 96;
+    private static final int CLIMATE_STEP = 32;
+
+    private final Map<Long, Entry> known = new HashMap<>();
+
+    private record Entry(WaterSurvey survey, long expires)
+    {}
+
+    WaterSurvey survey(ServerLevel level, int regionX, int regionZ)
+    {
+        long now = level.getGameTime();
+        Entry entry = this.known.get(ChunkPos.asLong(regionX, regionZ));
+        // The upper bound catches a clock that was set back.
+        if (entry != null && now < entry.expires && entry.expires - now <= VALID_TICKS)
+            return entry.survey;
+        if (this.known.size() >= MAX_REMEMBERED)
+            this.known.clear();
+        entry = look(level, regionX * WaterSurvey.REGION_SIZE, regionZ * WaterSurvey.REGION_SIZE, now);
+        this.known.put(ChunkPos.asLong(regionX, regionZ), entry);
+        return entry.survey;
+    }
+
+    private static Entry look(ServerLevel level, int fromX, int fromZ, long now)
+    {
+        List<WaterSurvey.Column> columns = new ArrayList<>();
+        boolean complete = true;
+        for (int x = fromX + WaterSurvey.STEP / 2; x < fromX + WaterSurvey.REGION_SIZE; x += WaterSurvey.STEP)
+        {
+            for (int z = fromZ + WaterSurvey.STEP / 2; z < fromZ + WaterSurvey.REGION_SIZE; z += WaterSurvey.STEP)
+            {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+                if (chunk == null)
+                {
+                    complete = false;
+                    continue;
+                }
+                int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
+                Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top), QuartPos.fromBlock(z));
+                boolean river = biome.is(BiomeTags.IS_RIVER);
+                boolean ocean = biome.is(BiomeTags.IS_OCEAN);
+                WaterSurvey.Column column = column(chunk, x, z, top, biome, river, ocean);
+                if (column != null)
+                    columns.add(column);
+            }
+        }
+        double temperature = columns.isEmpty() ? 0.0 : climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2);
+        return new Entry(new WaterSurvey(columns, temperature), now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS));
+    }
+
+    /**
+     * The temperature of the land around a water. Every river biome but the frozen one has the same
+     * temperature, in a desert as in a taiga, so the water's own biome says nothing. This asks the
+     * world generator, which needs no chunks.
+     */
+    private static double climate(ServerLevel level, int centreX, int centreZ)
+    {
+        double land = 0.0;
+        int landSamples = 0;
+        double all = 0.0;
+        int samples = 0;
+        for (int x = -CLIMATE_RADIUS; x <= CLIMATE_RADIUS; x += CLIMATE_STEP)
+        {
+            for (int z = -CLIMATE_RADIUS; z <= CLIMATE_RADIUS; z += CLIMATE_STEP)
+            {
+                Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(centreX + x), QuartPos.fromBlock(level.getSeaLevel()), QuartPos.fromBlock(centreZ + z));
+                double temperature = biome.value().getBaseTemperature();
+                all += temperature;
+                samples++;
+                if (!biome.is(BiomeTags.IS_RIVER) && !biome.is(BiomeTags.IS_OCEAN))
+                {
+                    land += temperature;
+                    landSamples++;
+                }
+            }
+        }
+        return landSamples > 0 ? land / landSamples : all / samples;
+    }
+
+    @Nullable
+    private static WaterSurvey.Column column(LevelChunk chunk, int x, int z, int top, Holder<Biome> biome, boolean river, boolean ocean)
+    {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, top, z);
+        boolean ice = false;
+        // Ice and lily pads lie on top of water that is water all the same.
+        for (int covers = 0; covers < 3 && !isWater(chunk, pos); covers++)
+        {
+            BlockState cover = chunk.getBlockState(pos);
+            boolean isIce = cover.is(BlockTags.ICE);
+            if (!isIce && !cover.is(Blocks.LILY_PAD))
+                return null;
+            ice |= isIce;
+            pos.move(0, -1, 0);
+        }
+        if (!isWater(chunk, pos))
+            return null;
+        int surface = pos.getY() + 1;
+        int depth;
+        if (ice)
+        {
+            // The map of the sea floor takes ice for the floor, so this one has to be sounded.
+            for (depth = 0; depth < DEEPEST_UNDER_ICE && isWater(chunk, pos); depth++)
+                pos.move(0, -1, 0);
+        }
+        else
+        {
+            depth = surface - 1 - chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x & 15, z & 15);
+        }
+        if (depth < 1)
+            return null;
+        return new WaterSurvey.Column(x, z, surface, depth, WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean, biome.is(BiomeTags.IS_DEEP_OCEAN), depth));
+    }
+
+    private static boolean isWater(LevelChunk chunk, BlockPos pos)
+    {
+        return chunk.getFluidState(pos).is(FluidTags.WATER);
+    }
+}

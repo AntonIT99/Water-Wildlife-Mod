@@ -1,0 +1,320 @@
+package com.wolffsmod.waterwildlife.world;
+
+import com.wolffsmod.waterwildlife.ecology.Community;
+import com.wolffsmod.waterwildlife.ecology.Habitat;
+import com.wolffsmod.waterwildlife.ecology.Stock;
+import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
+import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.platform.NaturalSpawn;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+/**
+ * Settles waters around players with the species that belong there.
+ *
+ * <p>
+ * It replaces vanilla's spawning for this mod's animals. Vanilla draws a species by biome alone and
+ * gives all small fish one common limit, which the first shoal uses up. Here every region of water
+ * has a {@link Stock} that follows from its size and its {@link Community}, and only the difference
+ * between that and what is there is ever added.
+ */
+public final class WildlifeSpawner
+{
+    private static final Map<ServerLevel, WildlifeSpawner> SPAWNERS = new WeakHashMap<>();
+
+    private static final int INTERVAL = 10;
+    /** Fish are drawn up to 40 blocks away, so beyond this nobody sees them appear. */
+    private static final double OUT_OF_VIEW = 44.0;
+    private static final double NEAREST = 24.0;
+    private static final double FARTHEST = 80.0;
+    private static final double REMOVED_BEYOND = 96.0;
+    /** Someone who has just arrived finds the water alive, and is still looking at a loading screen. */
+    private static final int ARRIVAL_TICKS = 100;
+    private static final double NEAREST_ON_ARRIVAL = 10.0;
+    private static final double ARRIVAL_DISTANCE = 48.0;
+    private static final int PLACES_TRIED = 8;
+
+    private final WaterSurveyor surveyor = new WaterSurveyor();
+    private final Map<Long, Region> regions = new HashMap<>();
+    private final Map<UUID, Visit> visits = new HashMap<>();
+    private double averageMicros;
+
+    private record Visit(Vec3 position, long arrived)
+    {}
+
+    private WildlifeSpawner()
+    {}
+
+    public static WildlifeSpawner of(ServerLevel level)
+    {
+        return SPAWNERS.computeIfAbsent(level, key -> new WildlifeSpawner());
+    }
+
+    /** Called after every tick of every level. */
+    public static void tick(ServerLevel level)
+    {
+        if (level.getGameTime() % INTERVAL == 0 && !level.players().isEmpty())
+            of(level).run(level);
+    }
+
+    private void run(ServerLevel level)
+    {
+        long start = System.nanoTime();
+        Census census = takeCensus(level);
+        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals() && WildlifeConfig.maxAnimalsPerPlayer() > 0)
+            for (ServerPlayer player : level.players())
+                if (!player.isSpectator())
+                    settle(level, player, census);
+        this.visits.keySet().removeIf(id -> level.getPlayerByUUID(id) == null);
+        this.averageMicros += ((System.nanoTime() - start) / 1000.0 - this.averageMicros) * 0.05;
+    }
+
+    // ---- counting
+
+    /** How many of each kind are in each region, by region and entity type. */
+    private static final class Census
+    {
+        private final Map<Long, Map<EntityType<?>, Integer>> regions = new HashMap<>();
+
+        private void add(Entity entity)
+        {
+            this.regions.computeIfAbsent(ChunkPos.asLong(regionOf(entity.getX()), regionOf(entity.getZ())), key -> new HashMap<>()).merge(entity.getType(), 1, Integer::sum);
+        }
+
+        private int count(int regionX, int regionZ, EntityType<?> type)
+        {
+            return this.regions.getOrDefault(ChunkPos.asLong(regionX, regionZ), Map.of()).getOrDefault(type, 0);
+        }
+    }
+
+    /** Counts the wild animals, and takes away those that nobody is near any more. */
+    private static Census takeCensus(ServerLevel level)
+    {
+        Census census = new Census();
+        List<WildFish> left = new ArrayList<>();
+        for (Entity entity : level.getAllEntities())
+        {
+            // Kept animals are the player's own and take no room from the wild ones.
+            if (!(entity instanceof WildFish fish) || !fish.isWild())
+                continue;
+            Entity nearest = level.getNearestPlayer(fish, -1.0);
+            if (nearest != null && nearest.distanceToSqr(fish) > REMOVED_BEYOND * REMOVED_BEYOND)
+                left.add(fish);
+            else
+                census.add(fish);
+        }
+        left.forEach(Entity::discard);
+        return census;
+    }
+
+    private static int regionOf(double coordinate)
+    {
+        return (int) Math.floor(coordinate / WaterSurvey.REGION_SIZE);
+    }
+
+    // ---- settling
+
+    /** The waters around one player: what belongs there and what there is. */
+    private record Surroundings(List<Region> regions, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
+    {}
+
+    private record Region(int x, int z, WaterSurvey survey, Map<WildSpecies, Integer> stock)
+    {}
+
+    /** A region's stock, worked out again only when its water has been surveyed again. */
+    private Region region(ServerLevel level, int x, int z)
+    {
+        WaterSurvey survey = this.surveyor.survey(level, x, z);
+        long key = ChunkPos.asLong(x, z);
+        Region known = this.regions.get(key);
+        if (known != null && known.survey == survey)
+            return known;
+        if (this.regions.size() >= WaterSurveyor.MAX_REMEMBERED)
+            this.regions.clear();
+        Region region = new Region(x, z, survey, Stock.of(level.getSeed(), x, z, survey, WildlifeEntities.species()));
+        this.regions.put(key, region);
+        return region;
+    }
+
+    private Surroundings lookAround(ServerLevel level, ServerPlayer player, Census census)
+    {
+        Collection<WildSpecies> all = WildlifeEntities.species();
+        List<Region> regions = new ArrayList<>();
+        Map<WildSpecies, Integer> belongs = new LinkedHashMap<>();
+        Map<WildSpecies, Integer> counts = new HashMap<>();
+        int centreX = regionOf(player.getX());
+        int centreZ = regionOf(player.getZ());
+        for (int x = centreX - 1; x <= centreX + 1; x++)
+        {
+            for (int z = centreZ - 1; z <= centreZ + 1; z++)
+            {
+                Region region = region(level, x, z);
+                region.stock.forEach((species, amount) -> belongs.merge(species, amount, Integer::sum));
+                for (WildSpecies species : all)
+                    counts.merge(species, census.count(x, z, species.type().get()), Integer::sum);
+                if (!region.stock.isEmpty())
+                    regions.add(region);
+            }
+        }
+        return new Surroundings(regions, Stock.withinBudget(belongs, WildlifeConfig.maxAnimalsPerPlayer()), counts);
+    }
+
+    /** Adds at most one group, of the species that is furthest below what belongs here. */
+    private void settle(ServerLevel level, ServerPlayer player, Census census)
+    {
+        boolean arriving = isArriving(player, level.getGameTime());
+        Surroundings around = lookAround(level, player, census);
+        List<WildSpecies> missing = around.limits.keySet().stream().filter(species -> around.counts.get(species) < around.limits.get(species))
+            .sorted(Comparator.comparingDouble(species -> (double) around.counts.get(species) / around.limits.get(species))).toList();
+        for (WildSpecies species : missing)
+        {
+            EntityType<?> type = species.type().get();
+            List<Region> room = around.regions.stream().filter(region -> census.count(region.x, region.z, type) < region.stock.getOrDefault(species, 0)).toList();
+            int wanted = around.limits.get(species) - around.counts.get(species);
+            for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
+            {
+                Region region = room.get(level.random.nextInt(room.size()));
+                Vec3 place = findPlace(level, region.survey, species.habitat(), arriving);
+                if (place != null && spawnGroup(level, species, place, Math.min(wanted, region.stock.get(species) - census.count(region.x, region.z, type)), census))
+                    return;
+            }
+        }
+    }
+
+    private boolean isArriving(ServerPlayer player, long now)
+    {
+        Visit visit = this.visits.get(player.getUUID());
+        boolean isNew = visit == null || visit.position.distanceToSqr(player.position()) > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE || now < visit.arrived;
+        long arrived = isNew ? now : visit.arrived;
+        this.visits.put(player.getUUID(), new Visit(player.position(), arrived));
+        return now - arrived < ARRIVAL_TICKS;
+    }
+
+    @Nullable
+    private static Vec3 findPlace(ServerLevel level, WaterSurvey survey, Habitat habitat, boolean arriving)
+    {
+        List<WaterSurvey.Column> columns = survey.columns();
+        if (columns.isEmpty())
+            return null;
+        RandomSource random = level.random;
+        WaterSurvey.Column column = columns.get(random.nextInt(columns.size()));
+        if (column.depth() < habitat.minWaterDepth() || !habitat.accepts(column.kind(), survey.temperature(), survey.area(column.kind())))
+            return null;
+        double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
+        double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
+        Vec3 place = new Vec3(column.x() + random.nextDouble(), column.surface() - below, column.z() + random.nextDouble());
+        BlockPos pos = BlockPos.containing(place);
+        // The chunk first: asking about a block in one that is not loaded would load it.
+        return level.isPositionEntityTicking(pos) && level.getFluidState(pos).is(FluidTags.WATER) && isUnnoticed(level, place, arriving) ? place : null;
+    }
+
+    /** Whether a group can appear here without anyone seeing it happen, and near enough to be found. */
+    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving)
+    {
+        boolean near = false;
+        for (ServerPlayer player : level.players())
+        {
+            if (player.isSpectator())
+                continue;
+            double distance = player.getEyePosition().distanceTo(place);
+            if (distance < (arriving ? NEAREST_ON_ARRIVAL : NEAREST))
+                return false;
+            if (!arriving && distance < OUT_OF_VIEW
+                && level.clip(new ClipContext(player.getEyePosition(), place, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS)
+                return false;
+            near |= distance < FARTHEST;
+        }
+        return near;
+    }
+
+    private static boolean spawnGroup(ServerLevel level, WildSpecies species, Vec3 place, int most, Census census)
+    {
+        Habitat habitat = species.habitat();
+        int size = Math.min(most, level.random.nextIntBetweenInclusive(habitat.minGroup(), habitat.maxGroup()));
+        double spread = 0.25 * Math.cbrt(size);
+        SpawnGroupData group = null;
+        int spawned = 0;
+        for (int tries = 0; tries < size * 3 && spawned < size; tries++)
+        {
+            RandomSource random = level.random;
+            Vec3 at = spawned == 0 ? place : place.add(random.nextGaussian() * spread, random.nextGaussian() * spread * 0.5, random.nextGaussian() * spread);
+            WildFish fish = species.type().get().create(level);
+            if (fish == null)
+                return false;
+            fish.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
+            BlockPos pos = fish.blockPosition();
+            if (!level.isPositionEntityTicking(pos) || !level.getFluidState(pos).is(FluidTags.WATER) || !level.noCollision(fish))
+                continue;
+            group = NaturalSpawn.prepare(fish, level, group);
+            if (!level.addFreshEntity(fish))
+                continue;
+            census.add(fish);
+            spawned++;
+            // The large old ones live alone, whatever their species does in its youth.
+            if (fish.isSolitary())
+                break;
+        }
+        return spawned > 0;
+    }
+
+    // ---- report
+
+    /** What the spawner knows about a player's surroundings, for tests and tuning. */
+    public record Report(Map<WaterKind, Double> areas, double temperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Integer> limits, Map<String, Integer> counts,
+        double averageMicros)
+    {}
+
+    public Report report(ServerLevel level, ServerPlayer player)
+    {
+        Census census = takeCensus(level);
+        Surroundings around = lookAround(level, player, census);
+        WaterSurvey here = this.surveyor.survey(level, regionOf(player.getX()), regionOf(player.getZ()));
+        Map<WaterKind, Double> areas = new LinkedHashMap<>();
+        Map<String, Double> community = new LinkedHashMap<>();
+        for (WaterKind kind : WaterKind.values())
+        {
+            if (here.area(kind) <= 0.0)
+                continue;
+            areas.put(kind, here.area(kind));
+            Community.of(level.getSeed(), Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(), here.area(kind),
+                WildlifeEntities.species()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
+        }
+        Map<String, Integer> belongs = new LinkedHashMap<>();
+        around.regions.forEach(region -> region.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
+        return new Report(areas, here.temperature(), community, belongs, byId(around.limits), byId(around.counts), this.averageMicros);
+    }
+
+    private static Map<String, Integer> byId(Map<WildSpecies, Integer> amounts)
+    {
+        Map<String, Integer> named = new LinkedHashMap<>();
+        amounts.forEach((species, amount) -> named.put(species.id(), amount));
+        return named;
+    }
+}

@@ -47,6 +47,7 @@ code against one version; `./gradlew build` checks both.
 | Option | Default | Effect |
 | --- | --- | --- |
 | `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
+| `spawning.maxAnimalsPerPlayer` | `60` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
 
 ## Models and textures
 
@@ -73,14 +74,39 @@ Which one plays follows from how fast the fish is seen to move.
 
 | Species | Lives in | Lengths | Behaviour |
 | --- | --- | --- | --- |
-| European perch, *Perca fluviatilis* | Rivers, and lakes in temperate plains, forests, taiga and swamps | 12–45 cm, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
+| European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
 
-To add one: its facts in `biology/Species`, a small entity class, an entry each in `WildlifeEntities`,
-`WildlifeItems` and `WildlifeClient`, the biome tag `spawns_<name>` with a biome modifier in both modules,
-the egg's item model, and its names in all three languages.
+To add one: its facts and its habitat in `biology/Species`, a small entity class, an entry each in `WildlifeEntities`,
+`WildlifeItems` and `WildlifeClient`, the egg's item model, and its names in all three languages.
 
 Health is `20 × √(mass / 75 kg)` in half hearts, at least 1, with the mass from the published
 length-weight relationship. A player is the measure: 75 kg and 20.
+
+## Spawning
+
+This mod's animals do not use vanilla's spawning, which draws a species by biome alone and gives all
+small fish one common limit. `world/WildlifeSpawner` settles the waters instead, by rules in `ecology/`
+that know nothing of Minecraft and are tested without it:
+
+1. **Survey.** Every region of 64×64 blocks is sampled for water: its kind (river, still water, swamp,
+   coast, sea, deep sea), area and depth. The climate comes from the land around, because a river biome
+   has the same temperature in a desert as in a taiga.
+2. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
+   there and how plentiful each is. A lake keeps its species, and the next one may have others.
+3. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
+   and bottom dwellers have a share each, so no group crowds out another. A pond too small for a whole
+   shoal has either one or none.
+4. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike.
+5. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
+   and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
+   Animals more than 96 blocks from every player are taken away.
+
+Named animals and those with `PersistenceRequired` stay and do not count. The game rule `doMobSpawning`
+and the server option `spawn-animals` apply. Swamps are the biome tag `waterwildlife:is_swamp`; the other
+waters use vanilla's own tags, so most biomes of other mods work by themselves.
+
+The animals are registered in the category `MISC`, the only one vanilla does not count, so they take no
+room from cod, salmon or squid. Other mods that read vanilla's spawn lists do not see them.
 
 ## Driving a client from a script
 
@@ -96,6 +122,7 @@ Both modules integrate the sibling Test Bridge projects:
 
 NeoForge listens on port 9896 and Forge on 9897, so both can run at once and neither collides with the
 bridge's default 9876, which other projects use. This mod reports under `sources.waterwildlife` in
-`/state`, with the length, speed, goal and target of the nearest fish, and offers two actions:
+`/state`, with the length, speed, goal and target of the nearest fish and what the spawner
+knows about the waters around, and offers two actions:
 `waterwildlife.creative_search?text=` types into the creative search and lists what it finds, and
 `waterwildlife.language?code=` switches the language. The endpoints are described in the Test Bridge README.

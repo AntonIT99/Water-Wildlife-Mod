@@ -1,0 +1,63 @@
+package com.wolffsmod.waterwildlife.ecology;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The water of one region of 64 by 64 blocks, known from columns {@link #STEP} blocks apart.
+ *
+ * @param columns
+ *            the columns that hold water
+ * @param temperature
+ *            the climate around the water
+ */
+public record WaterSurvey(List<Column> columns, double temperature)
+{
+    public static final int REGION_SIZE = 64;
+    /** Close enough together that a narrow river is not missed. */
+    public static final int STEP = 4;
+    /** Life thins out with depth, so deeper water holds no more than this many blocks of it. */
+    private static final int COUNTED_DEPTH = 12;
+
+    public WaterSurvey
+    {
+        columns = joinToMainWater(columns);
+    }
+
+    /**
+     * @param surface
+     *            height of the water's surface
+     */
+    public record Column(int x, int z, int surface, int depth, WaterKind kind)
+    {}
+
+    /** Surface in blocks. */
+    public double area(WaterKind kind)
+    {
+        return this.columns.stream().filter(column -> column.kind() == kind).count() * (double) (STEP * STEP);
+    }
+
+    /** Water that counts as living space, in blocks. */
+    public double volume(WaterKind kind)
+    {
+        return this.columns.stream().filter(column -> column.kind() == kind).mapToInt(column -> Math.min(column.depth(), COUNTED_DEPTH)).sum() * (double) (STEP * STEP);
+    }
+
+    /**
+     * Biome borders do not follow the shore: a bay reaches into the plains, a river's edge into the
+     * forest. Such water belongs to the river or sea beside it and is not a lake of its own.
+     */
+    private static List<Column> joinToMainWater(List<Column> columns)
+    {
+        long still = columns.stream().filter(column -> column.kind() == WaterKind.STILL).count();
+        long salt = columns.stream().filter(column -> column.kind().isSalt()).count();
+        long river = columns.stream().filter(column -> column.kind() == WaterKind.RIVER).count();
+        if (still == 0 || still >= Math.max(salt, river))
+            return List.copyOf(columns);
+        WaterKind main = salt > river ? WaterKind.COAST : WaterKind.RIVER;
+        List<Column> joined = new ArrayList<>(columns.size());
+        for (Column column : columns)
+            joined.add(column.kind() == WaterKind.STILL ? new Column(column.x(), column.z(), column.surface(), column.depth(), main) : column);
+        return List.copyOf(joined);
+    }
+}

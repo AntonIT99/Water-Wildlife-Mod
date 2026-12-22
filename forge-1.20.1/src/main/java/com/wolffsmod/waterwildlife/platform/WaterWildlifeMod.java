@@ -30,6 +30,7 @@ public final class WaterWildlifeMod
         modBus.addListener(SpawnEvents::onRegisterPlacements);
         modBus.addListener(WaterWildlifeMod::addToCreativeTabs);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
+        MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
 
         // Forge 1.20.1's @Mod has no dist, so the client half is behind this check instead.
         if (FMLEnvironment.dist == Dist.CLIENT)

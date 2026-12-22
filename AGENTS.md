@@ -20,7 +20,8 @@ AI per animal.
 - GeckoLib's animation classes are in different packages on the two versions. Only
   `platform/AnimatedWaterAnimal` may import them.
 - Folder and JSON formats of recipes, loot tables, tags and biome modifiers differ between the versions.
-  Generate such data per module; do not put it in `common/`.
+  Generate such data per module; do not put it in `common/`. Biome tags are the exception: they
+  are the same in both, and loaders' own tags go in as entries with `"required": false`.
 
 ## Species and texts
 
@@ -29,6 +30,9 @@ AI per animal.
 - Every spawn egg shows the Latin name in its tooltip, untranslated, so that the creative search finds it.
 - A species states facts in its `FishBiology`: lengths, length-weight relationship, speeds, shoaling. Size,
   health and speed follow from them. Name the source of the numbers.
+- Where it lives is its `Habitat`, never a vanilla spawn list or biome modifier. `README.md` explains the
+  spawner. Keep `ecology` free of Minecraft and test its rules there.
+- Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.
 
 ## Testing in the game
 

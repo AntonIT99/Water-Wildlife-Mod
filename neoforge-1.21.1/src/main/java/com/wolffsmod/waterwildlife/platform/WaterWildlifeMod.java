@@ -27,6 +27,7 @@ public final class WaterWildlifeMod
         modBus.addListener(SpawnEvents::onRegisterPlacements);
         modBus.addListener(WaterWildlifeMod::addToCreativeTabs);
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
+        NeoForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event)

@@ -1,0 +1,139 @@
+package com.wolffsmod.waterwildlife.ecology;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class EcologyTest
+{
+    private static final Fish PERCH = fish("perch", Guild.SMALL_FISH, 0.8, 0.0, 0.9, 80, 4);
+    private static final Fish ROACH = fish("roach", Guild.SMALL_FISH, 0.8, 0.0, 0.9, 80, 6);
+    private static final Fish PIKE = fish("pike", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
+    private static final Fish TROPICAL = fish("tropical", Guild.SMALL_FISH, 0.8, 1.0, 2.0, 80, 4);
+    private static final List<Fish> ALL = List.of(PERCH, ROACH, PIKE, TROPICAL);
+
+    private record Fish(String id, Habitat habitat) implements Inhabitant
+    {}
+
+    private static Fish fish(String id, Guild guild, double commonness, double coldest, double warmest, int area, int group)
+    {
+        return new Fish(id, new Habitat(guild, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.5), commonness, coldest, warmest, area, 1, 0.5, 8.0, group, group * 3));
+    }
+
+    private static WaterSurvey water(WaterKind kind, int columns, int depth)
+    {
+        List<WaterSurvey.Column> all = new ArrayList<>();
+        for (int i = 0; i < columns; i++)
+            all.add(new WaterSurvey.Column(i, 0, 63, depth, kind));
+        return new WaterSurvey(all, 0.8);
+    }
+
+    @Test
+    void aCommunityBelongsToItsPlaceAndDiffersBetweenWaters()
+    {
+        Set<Set<Fish>> seen = new HashSet<>();
+        for (int x = 0; x < 200; x++)
+        {
+            Map<Fish, Double> community = Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, ALL);
+            assertEquals(community, Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, ALL));
+            assertFalse(community.containsKey(TROPICAL));
+            assertTrue(community.containsKey(PERCH) || community.containsKey(ROACH), "a lake without small fish");
+            seen.add(community.keySet());
+        }
+        assertTrue(seen.size() >= 5, () -> "always the same: " + seen);
+        assertNotEquals(Community.of(1L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL), Community.of(2L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL));
+    }
+
+    @Test
+    void sharesOfAGuildAddUpToOne()
+    {
+        Map<Fish, Double> community = Community.of(3L, 1, 1, WaterKind.RIVER, 0.8, 1000, ALL);
+        assertEquals(1.0, community.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToDouble(Map.Entry::getValue).sum(), 1.0E-9);
+    }
+
+    @Test
+    void commonnessIsTheShareOfWatersThatHaveASpecies()
+    {
+        int present = 0;
+        for (int x = 0; x < 2000; x++)
+            if (Community.of(5L, x, -x, WaterKind.STILL, 0.8, 1000, ALL).containsKey(PIKE))
+                present++;
+        assertEquals(0.5, present / 2000.0, 0.05);
+    }
+
+    @Test
+    void smallWatersHaveNoSpeciesThatNeedsRoom()
+    {
+        for (int x = 0; x < 100; x++)
+            assertFalse(Community.of(9L, x, 0, WaterKind.STILL, 0.8, 150, ALL).containsKey(PIKE));
+        assertTrue(Community.of(9L, 0, 0, WaterKind.STILL, 0.8, 50, ALL).isEmpty());
+    }
+
+    @Test
+    void moreWaterHoldsMoreFishUpToALimit()
+    {
+        List<Fish> perch = List.of(PERCH);
+        int river = Stock.of(1L, 0, 0, water(WaterKind.RIVER, 40, 3), perch).get(PERCH);
+        int lake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 100, 5), perch).get(PERCH);
+        int bigLake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 256, 40), perch).get(PERCH);
+        assertEquals(14, river);
+        assertTrue(lake > river);
+        assertEquals(31, bigLake);
+    }
+
+    @Test
+    void tinyWatersHaveAWholeShoalOrNone()
+    {
+        int shoals = 0;
+        for (int x = 0; x < 1000; x++)
+        {
+            int amount = Stock.of(1L, x * 4, 0, water(WaterKind.STILL, 8, 2), List.of(PERCH)).getOrDefault(PERCH, 0);
+            assertTrue(amount == 0 || amount == PERCH.habitat().minGroup());
+            shoals += amount > 0 ? 1 : 0;
+        }
+        // 8 columns of 16 blocks, 2 deep: 2.8 animals, 1.8 of them small fish, in shoals of 4.
+        assertEquals(0.46, shoals / 1000.0, 0.05);
+    }
+
+    @Test
+    void aTightBudgetThinsAllSpeciesOfAGuildAlike()
+    {
+        Map<Fish, Integer> limited = Stock.withinBudget(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), 60);
+        assertEquals(Map.of(PERCH, 29, ROACH, 10, PIKE, 2), limited);
+        assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinBudget(Map.of(PERCH, 60, PIKE, 2), 0));
+        assertEquals(1.0, List.of(Guild.values()).stream().mapToDouble(Guild::share).sum(), 1.0E-9);
+    }
+
+    @Test
+    void waterAtTheEdgeOfASeaOrRiverBelongsToIt()
+    {
+        List<WaterSurvey.Column> bay = new ArrayList<>(water(WaterKind.SEA, 30, 20).columns());
+        bay.addAll(water(WaterKind.STILL, 10, 3).columns());
+        WaterSurvey survey = new WaterSurvey(bay, 0.8);
+        assertEquals(0.0, survey.area(WaterKind.STILL));
+        assertEquals(160.0, survey.area(WaterKind.COAST));
+
+        List<WaterSurvey.Column> lakeWithOutflow = new ArrayList<>(water(WaterKind.STILL, 30, 5).columns());
+        lakeWithOutflow.addAll(water(WaterKind.RIVER, 5, 2).columns());
+        assertEquals(480.0, new WaterSurvey(lakeWithOutflow, 0.8).area(WaterKind.STILL));
+    }
+
+    @Test
+    void waterKindsFollowBiomeAndDepth()
+    {
+        assertEquals(WaterKind.STILL, WaterKind.of(false, false, false, false, false, 5));
+        assertEquals(WaterKind.SWAMP, WaterKind.of(false, true, false, false, false, 2));
+        assertEquals(WaterKind.COAST, WaterKind.of(false, false, false, true, false, 6));
+        assertEquals(WaterKind.SEA, WaterKind.of(false, false, false, true, false, 20));
+        assertEquals(WaterKind.DEEP_SEA, WaterKind.of(false, false, false, true, true, 35));
+    }
+}
