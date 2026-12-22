@@ -145,3 +145,13 @@ bridge's default 9876, which other projects use. This mod reports under `sources
 knows about the waters around, and offers two actions:
 `waterwildlife.creative_search?text=` types into the creative search and lists what it finds, and
 `waterwildlife.language?code=` switches the language. The endpoints are described in the Test Bridge README.
+
+## License
+
+Water Wildlife, code and assets alike, is licensed under
+[Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)
+(CC BY-NC 4.0). The full text is in [`LICENSE`](LICENSE). You may share and change it if you credit Wolff,
+link the license, say what you changed, and do not use it commercially.
+
+In addition, you may use the unmodified mod in modpacks, on servers, and in videos, streams and screenshots,
+even if these earn money. Selling the mod or its assets, or using them in another paid product, is not allowed.
