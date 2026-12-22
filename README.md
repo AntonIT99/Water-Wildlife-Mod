@@ -114,8 +114,15 @@ that know nothing of Minecraft and are tested without it:
    Animals more than 96 blocks from every player are taken away.
 
 Named animals and those with `PersistenceRequired` stay and do not count. The game rule `doMobSpawning`
-and the server option `spawn-animals` apply. Swamps are the biome tag `waterwildlife:is_swamp`; the other
-waters use vanilla's own tags, so most biomes of other mods work by themselves.
+and the server option `spawn-animals` apply.
+
+Swamps are the biome tag `waterwildlife:is_swamp`; the other waters use vanilla's own tags, so most biomes of
+other mods work by themselves. For the rest there are tags that data packs can extend:
+
+| Biome tag | Effect |
+| --- | --- |
+| `waterwildlife:climate/cold`, `temperate`, `warm` | The land counts as 0.25, 0.7 or 1.2, whatever its own temperature. For biomes whose temperature does not fit what they stand for, such as the mangrove swamp with that of plains. |
+| `waterwildlife:lifeless` | No animal of this mod settles in its water, such as hot springs and dead seas. |
 
 The animals are registered in the category `MISC`, the only one vanilla does not count, so they take no
 room from cod, salmon or squid. Other mods that read vanilla's spawn lists do not see them.

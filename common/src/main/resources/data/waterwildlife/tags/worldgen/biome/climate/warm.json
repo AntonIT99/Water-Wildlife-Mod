@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:mangrove_swamp",
+    { "id": "biomeswevegone:bayou", "required": false },
+    { "id": "biomeswevegone:cypress_swamplands", "required": false },
+    { "id": "biomeswevegone:cypress_wetlands", "required": false },
+    { "id": "biomeswevegone:white_mangrove_marshes", "required": false }
+  ]
+}

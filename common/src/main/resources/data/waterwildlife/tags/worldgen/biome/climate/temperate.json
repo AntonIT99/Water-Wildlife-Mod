@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "regions_unexplored:clover_plains", "required": false },
+    { "id": "regions_unexplored:flower_fields", "required": false },
+    { "id": "regions_unexplored:marsh", "required": false },
+    { "id": "regions_unexplored:redwoods", "required": false },
+    { "id": "regions_unexplored:sparse_redwoods", "required": false }
+  ]
+}

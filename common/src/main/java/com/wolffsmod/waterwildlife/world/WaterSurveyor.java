@@ -34,6 +34,11 @@ final class WaterSurveyor
     private static final TagKey<Biome> COLD_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/cold"));
     private static final TagKey<Biome> LUKEWARM_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/lukewarm"));
     private static final TagKey<Biome> WARM_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/warm"));
+    private static final TagKey<Biome> COLD_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/cold"));
+    private static final TagKey<Biome> TEMPERATE_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/temperate"));
+    private static final TagKey<Biome> WARM_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/warm"));
+    /** Water no animal can live in, such as hot springs. */
+    private static final TagKey<Biome> LIFELESS = TagKey.create(Registries.BIOME, WaterWildlife.id("lifeless"));
     /** Long, because water rarely changes, but not for ever, because players dig ponds. */
     private static final int VALID_TICKS = 6000;
     private static final int INCOMPLETE_VALID_TICKS = 60;
@@ -77,6 +82,8 @@ final class WaterSurveyor
                 }
                 int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
                 Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top), QuartPos.fromBlock(z));
+                if (biome.is(LIFELESS))
+                    continue;
                 boolean river = biome.is(BiomeTags.IS_RIVER);
                 boolean ocean = biome.is(BiomeTags.IS_OCEAN);
                 WaterSurvey.Column column = column(chunk, x, z, top, biome, river, ocean);
@@ -96,10 +103,12 @@ final class WaterSurveyor
     /**
      * The temperatures of land and sea around a water. Every river biome but the frozen one has the
      * same temperature, in a desert as in a taiga, so the water's own biome says nothing. This asks the
-     * world generator, which needs no chunks.
+     * world generator, which needs no chunks. It asks high up in the air, because at sea level under a
+     * hill it would hear of a cave, whose temperature has nothing to do with the land above.
      */
     private static Climate climate(ServerLevel level, int centreX, int centreZ)
     {
+        int inTheAir = QuartPos.fromBlock(level.getMaxBuildHeight() - 1);
         double land = 0.0;
         int landSamples = 0;
         double sea = 0.0;
@@ -110,12 +119,15 @@ final class WaterSurveyor
         {
             for (int z = -CLIMATE_RADIUS; z <= CLIMATE_RADIUS; z += CLIMATE_STEP)
             {
-                Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(centreX + x), QuartPos.fromBlock(level.getSeaLevel()), QuartPos.fromBlock(centreZ + z));
-                double temperature = biome.value().getBaseTemperature();
+                Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(centreX + x), inTheAir, QuartPos.fromBlock(centreZ + z));
+                double temperature = landTemperature(biome);
                 all += temperature;
                 samples++;
                 if (biome.is(BiomeTags.IS_OCEAN))
                 {
+                    // A dead sea says nothing about the living one beside it.
+                    if (biome.is(LIFELESS))
+                        continue;
                     sea += seaTemperature(biome);
                     seaSamples++;
                 }
@@ -129,6 +141,17 @@ final class WaterSurveyor
         double average = all / samples;
         double landTemperature = landSamples > 0 ? land / landSamples : average;
         return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : landTemperature);
+    }
+
+    /** Mostly the biome's own, but some biomes have one that does not fit what they stand for. */
+    private static double landTemperature(Holder<Biome> biome)
+    {
+        if (biome.is(COLD_LAND))
+            return 0.25;
+        if (biome.is(TEMPERATE_LAND))
+            return 0.7;
+        // Well above the limit of temperate species, so that some plains nearby do not let them in.
+        return biome.is(WARM_LAND) ? 1.2 : biome.value().getBaseTemperature();
     }
 
     /** Vanilla's oceans, warm or cold, all have the same temperature as biomes, so tags tell them apart. */

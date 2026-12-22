@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "biomesoplenty:hot_springs", "required": false },
+    { "id": "biomeswevegone:dead_sea", "required": false }
+  ]
+}
