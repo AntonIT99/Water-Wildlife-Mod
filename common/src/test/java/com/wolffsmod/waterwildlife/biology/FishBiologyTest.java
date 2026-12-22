@@ -26,6 +26,13 @@ class FishBiologyTest
     }
 
     @Test
+    void twoBandedSeabreamWeighsWhatFishBaseSays()
+    {
+        // The heaviest on record, 1.3 kg, and the longest, 45 cm, come from different sources.
+        assertEquals(1.3, Species.TWO_BANDED_SEABREAM.massKilograms(45.0), 0.1);
+    }
+
+    @Test
     void healthGrowsWithTheFishAndIsNeverZero()
     {
         assertEquals(1.0, PERCH.health(12.0));
@@ -34,16 +41,22 @@ class FishBiologyTest
     }
 
     @Test
-    void lengthsStayInRangeAndAverageTheTypicalOne()
+    void lengthsCentreOnTheTypicalOneAndUseTheWholeRange()
     {
         RandomSource random = RandomSource.create(1);
-        double sum = 0.0;
+        int longer = 0;
+        int solitary = 0;
+        int nearlyLongest = 0;
         for (int i = 0; i < 10_000; i++)
         {
             double length = PERCH.randomLength(random);
             assertTrue(length >= PERCH.minLength() && length <= PERCH.maxLength());
-            sum += length;
+            longer += length > PERCH.typicalLength() ? 1 : 0;
+            solitary += length >= PERCH.solitaryLength() ? 1 : 0;
+            nearlyLongest += length > 0.9 * PERCH.maxLength() ? 1 : 0;
         }
-        assertEquals(PERCH.typicalLength(), sum / 10_000, 0.5);
+        assertEquals(5_000, longer, 200);
+        assertTrue(solitary > 200 && solitary < 1_000, "solitary: " + solitary);
+        assertTrue(nearlyLongest > 10 && nearlyLongest < 200, "nearly longest: " + nearlyLongest);
     }
 }

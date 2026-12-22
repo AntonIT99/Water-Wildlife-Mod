@@ -76,9 +76,14 @@ Which one plays follows from how fast the fish is seen to move.
 | --- | --- | --- | --- |
 | European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
 | Saddled seabream, *Oblada melanura* | Coasts and shallow seas of lukewarm oceans | 10–34 cm, mostly around 20 | Shoals of 8–24 in open water, day and night |
+| Two-banded seabream, *Diplodus vulgaris* | Coasts and shallow seas of lukewarm oceans | 10–40 cm, mostly around 22 | Groups of 4–14 near the bottom by day, alone from 33 cm; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
+
+Every fish has a length of its own, and its drawn size, hitbox, health and speed follow from it. Half of
+them are shorter than the typical length and half longer; about one in 400 reaches either end of the range.
+Shoalmates are of similar size.
 
 Health is `20 × √(mass / 75 kg)` in half hearts, at least 1, with the mass from the published
 length-weight relationship. A player is the measure: 75 kg and 20.

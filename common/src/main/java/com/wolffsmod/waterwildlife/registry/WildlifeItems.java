@@ -16,6 +16,9 @@ public final class WildlifeItems
     public static final Supplier<Item> SADDLED_SEABREAM_SPAWN_EGG = ItemRegistry.spawnEgg("saddled_seabream_spawn_egg", WildlifeEntities.SADDLED_SEABREAM, Species.SADDLED_SEABREAM.scientificName(),
         0xAEB9C4, 0x16181C);
 
+    public static final Supplier<Item> TWO_BANDED_SEABREAM_SPAWN_EGG = ItemRegistry.spawnEgg("two_banded_seabream_spawn_egg", WildlifeEntities.TWO_BANDED_SEABREAM,
+        Species.TWO_BANDED_SEABREAM.scientificName(), 0xB9B08A, 0x1B1A20);
+
     private WildlifeItems()
     {}
 
@@ -25,6 +28,6 @@ public final class WildlifeItems
 
     public static List<Supplier<Item>> spawnEggs()
     {
-        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG);
+        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG);
     }
 }

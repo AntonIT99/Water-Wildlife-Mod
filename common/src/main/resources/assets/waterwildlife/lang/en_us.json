@@ -1,6 +1,8 @@
 {
   "entity.waterwildlife.european_perch": "European Perch",
   "entity.waterwildlife.saddled_seabream": "Saddled Seabream",
+  "entity.waterwildlife.two_banded_seabream": "Two-Banded Seabream",
   "item.waterwildlife.european_perch_spawn_egg": "European Perch Spawn Egg",
-  "item.waterwildlife.saddled_seabream_spawn_egg": "Saddled Seabream Spawn Egg"
+  "item.waterwildlife.saddled_seabream_spawn_egg": "Saddled Seabream Spawn Egg",
+  "item.waterwildlife.two_banded_seabream_spawn_egg": "Two-Banded Seabream Spawn Egg"
 }

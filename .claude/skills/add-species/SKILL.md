@@ -30,7 +30,7 @@ Search the web for what is still missing. The code needs:
 
 | Fact | Used for |
 | --- | --- |
-| Common, smallest and largest length and their spread; length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
+| Common, smallest and largest length (the spread of sizes follows from them); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |

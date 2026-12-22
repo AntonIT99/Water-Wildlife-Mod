@@ -13,8 +13,6 @@ import net.minecraft.util.RandomSource;
  *            total length the model was built at, in cm
  * @param typicalLength
  *            most common total length in the wild, in cm
- * @param lengthDeviation
- *            standard deviation of that length, in cm
  * @param minLength
  *            smallest individual that spawns, in cm
  * @param maxLength
@@ -36,11 +34,13 @@ import net.minecraft.util.RandomSource;
  * @param swimLevel
  *            where in the water it keeps
  */
-public record FishBiology(String scientificName, double modelLength, double typicalLength, double lengthDeviation, double minLength, double maxLength, double weightFactor, double weightExponent,
-    double cruiseSpeed, double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel)
+public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
+    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
 
+    /** How many standard deviations lie between the typical length and either end of the range: about one fish in 400 reaches one. */
+    private static final double DEVIATIONS_TO_LIMIT = 3.0;
     private static final double PLAYER_HEALTH = 20.0;
     private static final double PLAYER_MASS = 75.0;
 
@@ -58,10 +58,16 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return Math.max(1.0, Math.round(PLAYER_HEALTH * Math.sqrt(massKilograms(length) / PLAYER_MASS)));
     }
 
-    /** A length for a new individual: mostly near the typical one, rarely a very small or large one. */
+    /**
+     * A length for a new individual: half of them are shorter than the typical one and half are longer.
+     * Each side has a spread of its own, because most species grow much further beyond their usual
+     * length than they stay below it.
+     */
     public double randomLength(RandomSource random)
     {
-        return clampLength(this.typicalLength + random.nextGaussian() * this.lengthDeviation);
+        double deviations = random.nextGaussian();
+        double limit = deviations < 0.0 ? this.minLength : this.maxLength;
+        return clampLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT);
     }
 
     public double clampLength(double length)

@@ -88,4 +88,4 @@ def facts(species):
     if not found:
         raise SystemExit(f'{species} is not in biology/Species')
     values = [value.strip() for value in found[1].split(',')]
-    return values[0].strip('"'), float(values[1]), float(values[4]), float(values[5]), int(values[11])
+    return values[0].strip('"'), float(values[1]), float(values[3]), float(values[4]), int(values[10])

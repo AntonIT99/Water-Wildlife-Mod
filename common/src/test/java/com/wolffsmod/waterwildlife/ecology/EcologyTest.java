@@ -154,7 +154,9 @@ class EcologyTest
         assertTrue(perch.accepts(WaterKind.RIVER, 0.8, 1000) && !perch.accepts(WaterKind.COAST, 0.75, 1000));
         assertTrue(seabream.accepts(WaterKind.COAST, 0.75, 1000) && seabream.accepts(WaterKind.SEA, 0.75, 1000));
         assertFalse(seabream.accepts(WaterKind.RIVER, 0.75, 1000) || seabream.accepts(WaterKind.STILL, 0.75, 1000));
+        Habitat twoBanded = Species.TWO_BANDED_SEABREAM_HABITAT;
+        assertTrue(twoBanded.accepts(WaterKind.COAST, 0.75, 1000) && !twoBanded.accepts(WaterKind.RIVER, 0.75, 1000));
         for (double tooColdOrWarm : new double[]{0.0, 0.25, 0.5, 1.0})
-            assertFalse(seabream.accepts(WaterKind.COAST, tooColdOrWarm, 1000));
+            assertFalse(seabream.accepts(WaterKind.COAST, tooColdOrWarm, 1000) || twoBanded.accepts(WaterKind.COAST, tooColdOrWarm, 1000));
     }
 }
