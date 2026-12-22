@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import com.wolffsmod.waterwildlife.biology.Species;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -34,7 +35,7 @@ class EcologyTest
         List<WaterSurvey.Column> all = new ArrayList<>();
         for (int i = 0; i < columns; i++)
             all.add(new WaterSurvey.Column(i, 0, 63, depth, kind));
-        return new WaterSurvey(all, 0.8);
+        return new WaterSurvey(all, 0.8, 0.5);
     }
 
     @Test
@@ -118,13 +119,13 @@ class EcologyTest
     {
         List<WaterSurvey.Column> bay = new ArrayList<>(water(WaterKind.SEA, 30, 20).columns());
         bay.addAll(water(WaterKind.STILL, 10, 3).columns());
-        WaterSurvey survey = new WaterSurvey(bay, 0.8);
+        WaterSurvey survey = new WaterSurvey(bay, 0.8, 0.5);
         assertEquals(0.0, survey.area(WaterKind.STILL));
         assertEquals(160.0, survey.area(WaterKind.COAST));
 
         List<WaterSurvey.Column> lakeWithOutflow = new ArrayList<>(water(WaterKind.STILL, 30, 5).columns());
         lakeWithOutflow.addAll(water(WaterKind.RIVER, 5, 2).columns());
-        assertEquals(480.0, new WaterSurvey(lakeWithOutflow, 0.8).area(WaterKind.STILL));
+        assertEquals(480.0, new WaterSurvey(lakeWithOutflow, 0.8, 0.5).area(WaterKind.STILL));
     }
 
     @Test
@@ -135,5 +136,25 @@ class EcologyTest
         assertEquals(WaterKind.COAST, WaterKind.of(false, false, false, true, false, 6));
         assertEquals(WaterKind.SEA, WaterKind.of(false, false, false, true, false, 20));
         assertEquals(WaterKind.DEEP_SEA, WaterKind.of(false, false, false, true, true, 35));
+    }
+
+    @Test
+    void theSeaHasATemperatureOfItsOwn()
+    {
+        WaterSurvey desertCoast = new WaterSurvey(water(WaterKind.COAST, 10, 5).columns(), 2.0, 0.75);
+        assertEquals(0.75, desertCoast.temperature(WaterKind.COAST));
+        assertEquals(2.0, desertCoast.temperature(WaterKind.RIVER));
+    }
+
+    @Test
+    void perchAndSeabreamKeepToTheirOwnWaters()
+    {
+        Habitat perch = Species.EUROPEAN_PERCH_HABITAT;
+        Habitat seabream = Species.SADDLED_SEABREAM_HABITAT;
+        assertTrue(perch.accepts(WaterKind.RIVER, 0.8, 1000) && !perch.accepts(WaterKind.COAST, 0.75, 1000));
+        assertTrue(seabream.accepts(WaterKind.COAST, 0.75, 1000) && seabream.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(seabream.accepts(WaterKind.RIVER, 0.75, 1000) || seabream.accepts(WaterKind.STILL, 0.75, 1000));
+        for (double tooColdOrWarm : new double[]{0.0, 0.25, 0.5, 1.0})
+            assertFalse(seabream.accepts(WaterKind.COAST, tooColdOrWarm, 1000));
     }
 }

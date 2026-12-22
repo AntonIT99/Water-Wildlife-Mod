@@ -8,10 +8,12 @@ import java.util.List;
  *
  * @param columns
  *            the columns that hold water
- * @param temperature
- *            the climate around the water
+ * @param landTemperature
+ *            climate of the land around, which fresh water follows
+ * @param seaTemperature
+ *            temperature of the sea, on the same scale
  */
-public record WaterSurvey(List<Column> columns, double temperature)
+public record WaterSurvey(List<Column> columns, double landTemperature, double seaTemperature)
 {
     public static final int REGION_SIZE = 64;
     /** Close enough together that a narrow river is not missed. */
@@ -30,6 +32,11 @@ public record WaterSurvey(List<Column> columns, double temperature)
      */
     public record Column(int x, int z, int surface, int depth, WaterKind kind)
     {}
+
+    public double temperature(WaterKind kind)
+    {
+        return kind.isSalt() ? this.seaTemperature : this.landTemperature;
+    }
 
     /** Surface in blocks. */
     public double area(WaterKind kind)

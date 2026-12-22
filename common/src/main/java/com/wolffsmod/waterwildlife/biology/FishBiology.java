@@ -28,13 +28,19 @@ import net.minecraft.util.RandomSource;
  * @param burstSpeed
  *            fleeing, in body lengths per second
  * @param solitaryLength
- *            length from which individuals no longer keep to a shoal, in cm
+ *            length from which individuals no longer keep to a shoal, in cm; {@link #NEVER_SOLITARY} if none do
  * @param maxShoal
  *            how many fish one shoal holds
+ * @param activity
+ *            whether it rests at night
+ * @param swimLevel
+ *            where in the water it keeps
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double lengthDeviation, double minLength, double maxLength, double weightFactor, double weightExponent,
-    double cruiseSpeed, double burstSpeed, double solitaryLength, int maxShoal)
+    double cruiseSpeed, double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel)
 {
+    public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
+
     private static final double PLAYER_HEALTH = 20.0;
     private static final double PLAYER_MASS = 75.0;
 

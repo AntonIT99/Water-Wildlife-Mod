@@ -17,6 +17,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 
@@ -94,7 +95,7 @@ public final class BridgeHooks
         if (report == null)
             return;
         waters.object("area", areas -> report.areas().forEach((kind, area) -> areas.put(kind.name(), area)));
-        waters.put("temperature", report.temperature()).put("spawnerMicros", report.averageMicros());
+        waters.put("landTemperature", report.landTemperature()).put("seaTemperature", report.seaTemperature()).put("spawnerMicros", report.averageMicros());
         waters.object("community", community -> report.community().forEach(community::put));
         waters.object("belongs", belongs -> report.belongs().forEach((species, amount) -> belongs.put(species, (long) amount)));
         waters.object("limits", limits -> report.limits().forEach((species, amount) -> limits.put(species, (long) amount)));
@@ -112,7 +113,7 @@ public final class BridgeHooks
 
     private static void describe(WildFish fish, StateBuilder entry)
     {
-        entry.put("id", fish.getId()).put("lengthCm", fish.length()).put("health", fish.getHealth()).put("hitboxWidth", fish.getBbWidth());
+        entry.put("id", fish.getId()).put("species", EntityType.getKey(fish.getType()).toString()).put("lengthCm", fish.length()).put("health", fish.getHealth()).put("hitboxWidth", fish.getBbWidth());
         entry.putVector("position", fish.getX(), fish.getY(), fish.getZ());
         entry.put("bodyLengthsPerSecond", fish.visibleSpeed()).put("tilt", fish.getXRot()).put("animation", fish.currentAnimation());
         describeBehaviour(fish, entry);

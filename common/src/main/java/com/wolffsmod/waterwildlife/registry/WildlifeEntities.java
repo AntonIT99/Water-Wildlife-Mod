@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
+import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.EntityRegistry;
 import com.wolffsmod.waterwildlife.world.OpenWater;
@@ -22,9 +23,11 @@ public final class WildlifeEntities
 {
     /** Hitboxes are for the length the model was built at; each fish scales its own. */
     public static final Supplier<EntityType<EuropeanPerch>> EUROPEAN_PERCH = fish("european_perch", EuropeanPerch::new, 0.16F, 0.09F);
+    public static final Supplier<EntityType<SaddledSeabream>> SADDLED_SEABREAM = fish("saddled_seabream", SaddledSeabream::new, 0.13F, 0.08F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
-    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT));
+    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
+        new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -50,11 +53,13 @@ public final class WildlifeEntities
     public static void registerAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> sink)
     {
         sink.accept(EUROPEAN_PERCH.get(), WildFish.createAttributes().build());
+        sink.accept(SADDLED_SEABREAM.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
     {
         sink.register(EUROPEAN_PERCH.get(), OpenWater::canSpawn);
+        sink.register(SADDLED_SEABREAM.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

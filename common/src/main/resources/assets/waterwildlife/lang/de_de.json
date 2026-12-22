@@ -1,4 +1,6 @@
 {
   "entity.waterwildlife.european_perch": "Flussbarsch",
-  "item.waterwildlife.european_perch_spawn_egg": "Flussbarsch-Spawn-Ei"
+  "entity.waterwildlife.saddled_seabream": "Brandbrasse",
+  "item.waterwildlife.european_perch_spawn_egg": "Flussbarsch-Spawn-Ei",
+  "item.waterwildlife.saddled_seabream_spawn_egg": "Brandbrassen-Spawn-Ei"
 }

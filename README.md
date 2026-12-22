@@ -75,9 +75,10 @@ Which one plays follows from how fast the fish is seen to move.
 | Species | Lives in | Lengths | Behaviour |
 | --- | --- | --- | --- |
 | European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
+| Saddled seabream, *Oblada melanura* | Coasts and shallow seas of lukewarm oceans | 10–34 cm, mostly around 20 | Shoals of 8–24 in open water, day and night |
 
-To add one: its facts and its habitat in `biology/Species`, a small entity class, an entry each in `WildlifeEntities`,
-`WildlifeItems` and `WildlifeClient`, the egg's item model, and its names in all three languages.
+To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
+pictures in the game. In Claude Code: `/add-species pike`.
 
 Health is `20 × √(mass / 75 kg)` in half hearts, at least 1, with the mass from the published
 length-weight relationship. A player is the measure: 75 kg and 20.
@@ -90,7 +91,9 @@ that know nothing of Minecraft and are tested without it:
 
 1. **Survey.** Every region of 64×64 blocks is sampled for water: its kind (river, still water, swamp,
    coast, sea, deep sea), area and depth. The climate comes from the land around, because a river biome
-   has the same temperature in a desert as in a taiga.
+   has the same temperature in a desert as in a taiga. The sea has a temperature of its own, by the biome
+   tags `waterwildlife:sea/frozen`, `cold`, `lukewarm` and `warm`; an ocean in none of them counts as
+   temperate, or as its own temperature says.
 2. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 3. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators

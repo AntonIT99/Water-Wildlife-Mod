@@ -14,7 +14,7 @@ public final class Species
      * Most fish in a water are younger than that, and giants are left out. Speeds, spread and shoal
      * size are estimates.
      */
-    public static final FishBiology EUROPEAN_PERCH = new FishBiology("Perca fluviatilis", 25.0, 22.0, 6.0, 12.0, 45.0, 0.00912, 3.11, 1.0, 8.0, 35.0, 16);
+    public static final FishBiology EUROPEAN_PERCH = new FishBiology("Perca fluviatilis", 25.0, 22.0, 6.0, 12.0, 45.0, 0.00912, 3.11, 1.0, 8.0, 35.0, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM);
 
     /**
      * Still and slow waters of the temperate and cold north, mostly near the shore. The climate follows
@@ -22,6 +22,20 @@ public final class Species
      */
     public static final Habitat EUROPEAN_PERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.5), 0.85, -0.5, 0.9, 80, 1, 0.5, 10.0, 4,
         12);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 850: commonly 20 cm, at most 36.6.
+     * It always lives in groups and feeds on plankton in open water. Most sources call it active at dusk
+     * and by night, and anglers catch it around the clock. Speeds, spread and shoal size are estimates.
+     */
+    public static final FishBiology SADDLED_SEABREAM = new FishBiology("Oblada melanura", 20.0, 20.0, 4.0, 10.0, 34.0, 0.01148, 3.02, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER);
+
+    /**
+     * Mediterranean and the warm eastern Atlantic, over rocks and seagrass near the coast, down to 30 m
+     * at most. The sea must be lukewarm: colder than for corals, warmer than for cod.
+     */
+    public static final Habitat SADDLED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.6, 0.9, 200, 2, 0.5, 15.0, 8, 24);
 
     private Species()
     {}

@@ -12,7 +12,8 @@ import java.util.Map;
  * @param commonness
  *            the chance that a suitable water has it at all
  * @param minTemperature
- *            coldest climate, as a biome's temperature: taiga 0.25, plains 0.8, desert 2
+ *            coldest climate. For fresh water the temperature of the biomes around: taiga 0.25, plains 0.8,
+ *            desert 2. For the sea: frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1
  * @param maxTemperature
  *            warmest climate
  * @param minArea

@@ -1,4 +1,6 @@
 {
   "entity.waterwildlife.european_perch": "Perche commune",
-  "item.waterwildlife.european_perch_spawn_egg": "Oeuf d'apparition de perche commune"
+  "entity.waterwildlife.saddled_seabream": "Oblade",
+  "item.waterwildlife.european_perch_spawn_egg": "Oeuf d'apparition de perche commune",
+  "item.waterwildlife.saddled_seabream_spawn_egg": "Oeuf d'apparition d'oblade"
 }

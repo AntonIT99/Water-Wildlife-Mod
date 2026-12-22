@@ -19,6 +19,13 @@ class FishBiologyTest
     }
 
     @Test
+    void seabreamWeighsWhatFishBaseSays()
+    {
+        assertEquals(0.0975, Species.SADDLED_SEABREAM.massKilograms(20.0), 0.002);
+        assertEquals(2.0, Species.SADDLED_SEABREAM.health(34.0));
+    }
+
+    @Test
     void healthGrowsWithTheFishAndIsNeverZero()
     {
         assertEquals(1.0, PERCH.health(12.0));

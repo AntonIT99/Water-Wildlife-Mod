@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity;
 
+import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
@@ -87,7 +88,8 @@ public abstract class WildFish extends AnimatedWaterAnimal
     protected void registerGoals()
     {
         this.goalSelector.addGoal(0, new FleeGoal(this));
-        this.goalSelector.addGoal(1, new NightRestGoal(this));
+        if (biology().activity() == Activity.DAY)
+            this.goalSelector.addGoal(1, new NightRestGoal(this));
         this.goalSelector.addGoal(2, new ShoalGoal(this));
         this.goalSelector.addGoal(3, new CruiseGoal(this));
     }

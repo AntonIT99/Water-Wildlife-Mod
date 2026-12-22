@@ -30,7 +30,7 @@ public final class Stock
         {
             double animals = survey.volume(kind) / BLOCKS_PER_ANIMAL * crowding;
             if (animals > 0.0)
-                Community.of(seed, cellX, cellZ, kind, survey.temperature(), survey.area(kind), all)
+                Community.of(seed, cellX, cellZ, kind, survey.temperature(kind), survey.area(kind), all)
                     .forEach((species, share) -> expected.merge(species, animals * species.habitat().guild().share() * share, Double::sum));
         }
 

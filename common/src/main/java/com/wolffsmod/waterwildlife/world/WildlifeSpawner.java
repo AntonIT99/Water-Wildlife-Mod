@@ -225,7 +225,7 @@ public final class WildlifeSpawner
             return null;
         RandomSource random = level.random;
         WaterSurvey.Column column = columns.get(random.nextInt(columns.size()));
-        if (column.depth() < habitat.minWaterDepth() || !habitat.accepts(column.kind(), survey.temperature(), survey.area(column.kind())))
+        if (column.depth() < habitat.minWaterDepth() || !habitat.accepts(column.kind(), survey.temperature(column.kind()), survey.area(column.kind())))
             return null;
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
         double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
@@ -287,8 +287,8 @@ public final class WildlifeSpawner
     // ---- report
 
     /** What the spawner knows about a player's surroundings, for tests and tuning. */
-    public record Report(Map<WaterKind, Double> areas, double temperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Integer> limits, Map<String, Integer> counts,
-        double averageMicros)
+    public record Report(Map<WaterKind, Double> areas, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Integer> limits,
+        Map<String, Integer> counts, double averageMicros)
     {}
 
     public Report report(ServerLevel level, ServerPlayer player)
@@ -303,12 +303,12 @@ public final class WildlifeSpawner
             if (here.area(kind) <= 0.0)
                 continue;
             areas.put(kind, here.area(kind));
-            Community.of(level.getSeed(), Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(), here.area(kind),
+            Community.of(level.getSeed(), Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(kind), here.area(kind),
                 WildlifeEntities.species()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
         }
         Map<String, Integer> belongs = new LinkedHashMap<>();
         around.regions.forEach(region -> region.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
-        return new Report(areas, here.temperature(), community, belongs, byId(around.limits), byId(around.counts), this.averageMicros);
+        return new Report(areas, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.limits), byId(around.counts), this.averageMicros);
     }
 
     private static Map<String, Integer> byId(Map<WildSpecies, Integer> amounts)

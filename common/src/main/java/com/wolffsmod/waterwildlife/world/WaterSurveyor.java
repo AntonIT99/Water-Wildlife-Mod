@@ -30,6 +30,10 @@ import java.util.Map;
 final class WaterSurveyor
 {
     private static final TagKey<Biome> SWAMP = TagKey.create(Registries.BIOME, WaterWildlife.id("is_swamp"));
+    private static final TagKey<Biome> FROZEN_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/frozen"));
+    private static final TagKey<Biome> COLD_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/cold"));
+    private static final TagKey<Biome> LUKEWARM_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/lukewarm"));
+    private static final TagKey<Biome> WARM_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("sea/warm"));
     /** Long, because water rarely changes, but not for ever, because players dig ponds. */
     private static final int VALID_TICKS = 6000;
     private static final int INCOMPLETE_VALID_TICKS = 60;
@@ -80,19 +84,26 @@ final class WaterSurveyor
                     columns.add(column);
             }
         }
-        double temperature = columns.isEmpty() ? 0.0 : climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2);
-        return new Entry(new WaterSurvey(columns, temperature), now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS));
+        Climate climate = columns.isEmpty() ? Climate.NONE : climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2);
+        return new Entry(new WaterSurvey(columns, climate.land, climate.sea), now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS));
+    }
+
+    private record Climate(double land, double sea)
+    {
+        private static final Climate NONE = new Climate(0.0, 0.0);
     }
 
     /**
-     * The temperature of the land around a water. Every river biome but the frozen one has the same
-     * temperature, in a desert as in a taiga, so the water's own biome says nothing. This asks the
+     * The temperatures of land and sea around a water. Every river biome but the frozen one has the
+     * same temperature, in a desert as in a taiga, so the water's own biome says nothing. This asks the
      * world generator, which needs no chunks.
      */
-    private static double climate(ServerLevel level, int centreX, int centreZ)
+    private static Climate climate(ServerLevel level, int centreX, int centreZ)
     {
         double land = 0.0;
         int landSamples = 0;
+        double sea = 0.0;
+        int seaSamples = 0;
         double all = 0.0;
         int samples = 0;
         for (int x = -CLIMATE_RADIUS; x <= CLIMATE_RADIUS; x += CLIMATE_STEP)
@@ -103,14 +114,33 @@ final class WaterSurveyor
                 double temperature = biome.value().getBaseTemperature();
                 all += temperature;
                 samples++;
-                if (!biome.is(BiomeTags.IS_RIVER) && !biome.is(BiomeTags.IS_OCEAN))
+                if (biome.is(BiomeTags.IS_OCEAN))
+                {
+                    sea += seaTemperature(biome);
+                    seaSamples++;
+                }
+                else if (!biome.is(BiomeTags.IS_RIVER))
                 {
                     land += temperature;
                     landSamples++;
                 }
             }
         }
-        return landSamples > 0 ? land / landSamples : all / samples;
+        double average = all / samples;
+        double landTemperature = landSamples > 0 ? land / landSamples : average;
+        return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : landTemperature);
+    }
+
+    /** Vanilla's oceans, warm or cold, all have the same temperature as biomes, so tags tell them apart. */
+    private static double seaTemperature(Holder<Biome> biome)
+    {
+        if (biome.is(FROZEN_SEA))
+            return 0.0;
+        if (biome.is(COLD_SEA))
+            return 0.25;
+        if (biome.is(LUKEWARM_SEA))
+            return 0.75;
+        return biome.is(WARM_SEA) ? 1.0 : biome.value().getBaseTemperature();
     }
 
     @Nullable

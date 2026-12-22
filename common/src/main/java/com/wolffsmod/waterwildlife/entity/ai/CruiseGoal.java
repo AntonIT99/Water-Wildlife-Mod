@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,17 +12,22 @@ public class CruiseGoal extends RandomSwimmingGoal
 {
     private static final int INTERVAL = 30;
 
+    private final boolean nearBottom;
+
     public CruiseGoal(WildFish fish)
     {
         super(fish, 1.0, INTERVAL);
+        this.nearBottom = fish.biology().swimLevel() == SwimLevel.NEAR_BOTTOM;
     }
 
-    /** The lower of two places, so that fish keep more to the bottom than to the surface. */
+    /** A fish of the bottom takes the lower of two places. */
     @Nullable
     @Override
     protected Vec3 getPosition()
     {
         Vec3 first = super.getPosition();
+        if (!this.nearBottom)
+            return first;
         Vec3 second = super.getPosition();
         if (first == null || second == null)
             return first == null ? second : first;
