@@ -1,0 +1,81 @@
+# Roadmap
+
+What the mod should be able to do, besides new species, which are added all the time. The order
+matters more than the version numbers; there are no dates.
+
+Every step works on both versions, and stays vanilla+: it makes real animals more worth watching or
+collecting, or it is left out.
+
+## Where it stands
+
+Fish settle waters by habitat, shoal, flee, rest at night and have a size of their own. Pike that hunt and
+support for Biomes O' Plenty are being worked on. For a player, there is little to do with a fish yet but
+look at it: it drops nothing, cannot be caught with a rod or a bucket, and is recorded nowhere.
+
+## 0.2 – Catch and keep: the first release
+
+- **Drops and food.** Raw and cooked fish; a large fish gives more than a small one.
+- **Fishing.** The rod catches what really lives in that water, from the same community the spawner uses. The
+  catch keeps its length and weight.
+- **Buckets.** A fish keeps its length in the bucket and stays where it is released. Too large a fish
+  does not fit.
+- **Game tests** on both versions for spawning, saving and loading, and buckets.
+- **Server cost.** Measure the time per tick with several players and full waters, and set a limit that later
+  steps must keep.
+- **Publishing.** Licence, changelog, a page with pictures, and a check in the in-game mod list.
+
+*Done when* someone can catch a perch, carry it home, and find it there at the same length after a restart.
+
+## 0.3 – Field guide
+
+- A book that fills in as species are watched or caught: Latin name, real facts, habitat, and the player's
+  own longest catch.
+- Facts come from `FishBiology` and `Habitat`, so that the guide cannot contradict the animals.
+- A few advancements that lead to different waters.
+
+*Done when* a new species appears in the guide with no more than its own texts to write.
+
+## 0.4 – Waters that remember
+
+- Each area stores how many of each species live there. Fishing lowers the number, and it recovers over
+  in-game days. Today a caught fish is simply replaced.
+- Predators take from the same numbers, so pike and roach depend on each other. A species never dies out for
+  good unless the config allows it.
+- Numbers for areas nobody is near are worked out on return, not simulated.
+
+*Done when* an overfished pond is visibly emptier, and full again after some days left alone.
+
+## 0.5 – Aquariums and breeding
+
+- Kept fish live calmly in small, built waters: no fleeing from every passer-by, no endless circling.
+- Breeding by real conditions, such as water, space and group, instead of only feeding two animals. The young
+  start small and grow.
+- Kept fish never count towards the wild numbers, as already today.
+
+*Done when* a shoal in a glass tank looks natural for a whole day and can raise young.
+
+## 0.6 – More than fish
+
+- A shared base for animals that are not fish: those that walk on the bottom, such as crabs, and those that
+  come up to breathe, such as turtles and seals. Spawner and entities only know `WildFish` today.
+- Activity at dusk and by night, for species that rest by day.
+- Dangerous animals: attack strength from body mass, as health already is, and attacks only for real reasons,
+  such as being provoked or cornered.
+
+*Done when* one walking, one air-breathing and one dangerous animal live in the game.
+
+## 0.7 – Diving
+
+- Simple, realistic scuba gear: a tank with limited air, a mask and fins. No machines, no energy.
+- Bubbles and noise make fish shyer, so that a calm diver sees more.
+
+## Ideas, not planned
+
+- Water plants, as cover for pike and as spawning ground.
+- Seasons and spawning migrations.
+- Sounds of our own instead of vanilla's cod.
+- Newer Minecraft versions, once players ask for them.
+
+## Not wanted
+
+Invented creatures, magic, machines, and quests or bosses.
