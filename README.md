@@ -117,7 +117,8 @@ Named animals and those with `PersistenceRequired` stay and do not count. The ga
 and the server option `spawn-animals` apply.
 
 Swamps are the biome tag `waterwildlife:is_swamp`; the other waters use vanilla's own tags, so most biomes of
-other mods work by themselves. For the rest there are tags that data packs can extend:
+other mods work by themselves; [docs/supported-mods.md](docs/supported-mods.md) lists the ones looked at. For the
+rest there are tags that data packs can extend:
 
 | Biome tag | Effect |
 | --- | --- |
