@@ -159,4 +159,13 @@ class EcologyTest
         for (double tooColdOrWarm : new double[]{0.0, 0.25, 0.5, 1.0})
             assertFalse(seabream.accepts(WaterKind.COAST, tooColdOrWarm, 1000) || twoBanded.accepts(WaterKind.COAST, tooColdOrWarm, 1000));
     }
+
+    @Test
+    void pikeLivesInColdAndTemperateFreshWater()
+    {
+        Habitat pike = Species.NORTHERN_PIKE_HABITAT;
+        for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
+            assertTrue(pike.accepts(kind, 0.25, 1000) && pike.accepts(kind, 0.8, 1000) && !pike.accepts(kind, 2.0, 1000));
+        assertFalse(pike.accepts(WaterKind.COAST, 0.5, 1000));
+    }
 }

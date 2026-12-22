@@ -2,9 +2,12 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
+import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
 import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
+import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.platform.AnimatedWaterAnimal;
@@ -24,9 +27,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -58,6 +61,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
     private Vec3 momentum = Vec3.ZERO;
     /** Client only: how fast it is seen to swim, in body lengths per second. */
     private float visibleSpeed;
+    private boolean moving;
 
     protected WildFish(EntityType<? extends WildFish> type, Level level)
     {
@@ -91,7 +95,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
         if (biology().activity() == Activity.DAY)
             this.goalSelector.addGoal(1, new NightRestGoal(this));
         this.goalSelector.addGoal(2, new ShoalGoal(this));
-        this.goalSelector.addGoal(3, new CruiseGoal(this));
+        this.goalSelector.addGoal(3, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
     }
 
     // ---- length and what follows from it
@@ -273,7 +277,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
     @Override
     protected PathNavigation createNavigation(Level level)
     {
-        return new WaterBoundPathNavigation(this, level);
+        return new FishNavigation(this, level);
     }
 
     /** The push that makes the fish swim at this multiple of its cruising speed. */
@@ -322,10 +326,44 @@ public abstract class WildFish extends AnimatedWaterAnimal
         super.aiStep();
     }
 
+    /**
+     * What can be hit: as long and as narrow as the fish and turned with it, as far as a box along the
+     * axes can be. Vanilla's is square: a pike would stick out of it at both ends and leave empty water
+     * beside it.
+     */
+    @Override
+    protected AABB makeBoundingBox()
+    {
+        if (this.moving)
+            return getDimensions(getPose()).makeBoundingBox(position());
+        double length = lengthInBlocks();
+        double width = length * biology().bodyWidth();
+        double yaw = getYRot() * Mth.DEG_TO_RAD;
+        double halfX = Math.max(width, length * Math.abs(Math.sin(yaw))) / 2.0;
+        double halfZ = Math.max(width, length * Math.abs(Math.cos(yaw))) / 2.0;
+        return new AABB(getX() - halfX, getY(), getZ() - halfZ, getX() + halfX, getY() + getBbHeight(), getZ() + halfZ);
+    }
+
+    /**
+     * Moves with the square box of its type. The long one grows into the bank when the fish turns, and a
+     * box that is already inside a block is not stopped by it.
+     */
+    @Override
+    public void move(MoverType type, Vec3 way)
+    {
+        this.moving = true;
+        setBoundingBox(makeBoundingBox());
+        super.move(type, way);
+        this.moving = false;
+        setBoundingBox(makeBoundingBox());
+    }
+
     @Override
     public void tick()
     {
         super.tick();
+        // Moving renews the box, turning on the spot does not.
+        setBoundingBox(makeBoundingBox());
         if (level().isClientSide())
         {
             double moved = Math.sqrt(Mth.square(getX() - this.xo) + Mth.square(getY() - this.yo) + Mth.square(getZ() - this.zo));

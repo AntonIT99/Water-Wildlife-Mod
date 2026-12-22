@@ -16,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -51,6 +52,8 @@ public final class BridgeHooks
         });
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".creative_search", (request, result) -> searchCreativeInventory(request.require("text"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
+            (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
     }
 
     /** Types into the creative inventory's own search, and leaves it open for a screenshot. */
@@ -126,6 +129,8 @@ public final class BridgeHooks
         ServerLevel level = server == null ? null : server.getLevel(fish.level().dimension());
         if (level == null || !(level.getEntity(fish.getId()) instanceof WildFish thinking))
             return;
+        DamageSource damage = thinking.getLastDamageSource();
+        entry.put("lastDamage", damage == null ? "" : damage.getMsgId());
         MoveControl control = thinking.getMoveControl();
         entry.put("goal", thinking.goalSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).map(goal -> goal.getGoal().getClass().getSimpleName()).collect(Collectors.joining(", ")));
         entry.put("leads", thinking.hasFollowers()).put("hasPath", !thinking.getNavigation().isDone()).put("hasTarget", control.hasWanted());

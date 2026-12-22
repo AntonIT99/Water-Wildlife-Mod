@@ -33,9 +33,13 @@ import net.minecraft.util.RandomSource;
  *            whether it rests at night
  * @param swimLevel
  *            where in the water it keeps
+ * @param swimStyle
+ *            whether it keeps swimming or lies in wait
+ * @param bodyWidth
+ *            greatest width of the body without fins, as a share of the total length
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
-    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel)
+    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
 

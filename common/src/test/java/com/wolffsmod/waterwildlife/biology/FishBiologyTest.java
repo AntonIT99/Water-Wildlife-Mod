@@ -33,6 +33,15 @@ class FishBiologyTest
     }
 
     @Test
+    void pikeWeighsWhatFishBaseSays()
+    {
+        // The heaviest on record weighed 28.4 kg; the longest was 150 cm.
+        assertEquals(1.0, Species.NORTHERN_PIKE.massKilograms(55.0), 0.05);
+        assertTrue(Species.NORTHERN_PIKE.massKilograms(150.0) < 28.4);
+        assertEquals(7.0, Species.NORTHERN_PIKE.health(110.0));
+    }
+
+    @Test
     void healthGrowsWithTheFishAndIsNeverZero()
     {
         assertEquals(1.0, PERCH.health(12.0));

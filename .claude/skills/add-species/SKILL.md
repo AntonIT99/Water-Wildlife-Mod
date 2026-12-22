@@ -32,6 +32,8 @@ Search the web for what is still missing. The code needs:
 | --- | --- |
 | Common, smallest and largest length (the spread of sizes follows from them); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
+| Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
+| Swims about or lies in wait | `SwimStyle` |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
@@ -62,9 +64,10 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
 
 1. `biology/Species`: the `FishBiology` and the `Habitat`, each with a comment on sources and estimates.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
-3. `registry/WildlifeEntities`: entity type with its hitbox at model length, `SPECIES` entry, attributes,
-   spawn placement. The box is square, so its width stands for the length as well: about 0.65 × the length
-   in blocks, and a little more than the body's height. The perch of 25 cm has 0.16 × 0.09.
+3. `registry/WildlifeEntities`: entity type with its box at model length, `SPECIES` entry, attributes,
+   spawn placement. This square box is the one the fish moves with: about 0.65 × the length in blocks, and
+   1.1 × the height of the body's upper edge without fins. The perch of 25 cm has 0.16 × 0.09. What can be
+   hit is a second box that turns with the fish; `bodyWidth` in `FishBiology` gives its width.
 4. `registry/WildlifeItems`: spawn egg in the animal's main and marking colour, and in `spawnEggs()`.
 5. `client/WildlifeClient`: renderer.
 6. `models/item/<name>_spawn_egg.json`, and the names in `en_us`, `de_de`, `fr_fr`. Use the everyday name
@@ -84,7 +87,7 @@ Choosing the habitat:
 
 If the animal does something no species does yet, add it as a fact in `biology` that shared code reads
 (as `Activity` was), not as an override in its entity class, so that the next species can have it too. That
-covers how one animal moves and rests, for example a pike that hangs still for long. A mechanic that
+covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. A mechanic that
 changes other animals or the player's game, such as hunting, is the user's decision: build the species
 without it and say so.
 
@@ -110,7 +113,7 @@ running shows the old build, and that has cost hours.
 - **Habitat:** visit waters where it belongs and the nearest ones where it does not. `--biomes` finds seas
   and swamps; rivers and lakes need `--at`, because no biome says "lake" and a river biome says nothing
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
-  river -484,-740; desert river -32,10976; swamp 1468,3004; lukewarm coast with a river mouth 6800,800.
+  river -484,-740; desert river -32,10976; lukewarm coast with a river mouth 6800,800. A large swamp: `--seed 2 --at=-288,1824`.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
 - **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as
@@ -119,6 +122,8 @@ running shows the old build, and that has cost hours.
   climates a few strays are normal.
 - **Behaviour:** the night line, taken at the last place, shows whether it rests or stays active. Shoals
   should stay together.
+- **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
+  little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
 - **Names:** `look.py` searches the creative inventory for the Latin and common names; all must be found.
 
 ## 5. Judge the look

@@ -57,6 +57,16 @@ def main():
     photo('above', 0.5 + 0.55 * size, middle + 0.6 * size, 0.5 - 0.6 * size, 42, 36)
     clear()
 
+    # Three headings under visible hitboxes: along each axis and between them.
+    bridge.call('action', name='waterwildlife.hitboxes', shown='true')
+    for number, turn in enumerate((90, 135, 180)):
+        x = 0.5 + (1 - number) * 1.1 * size
+        bridge.command(f'summon {kind} {x} -57 2.5 {{{STILL},Length:{model}d,Rotation:[{turn}f,0f]}}')
+    bridge.wait(20)
+    photo('hitboxes', 0.5, middle + 0.9 * size, 2.5 - 1.6 * size, 0, 28)
+    bridge.call('action', name='waterwildlife.hitboxes', shown='false')
+    clear()
+
     # Beside a perch of 25 cm and vanilla's cod, which is far larger than it looks.
     row = [(smallest, kind), (model, kind), (largest, kind), (25.0, 'waterwildlife:european_perch')]
     width = sum(length for length, _ in row) / 100 * 1.25 + 1.3
