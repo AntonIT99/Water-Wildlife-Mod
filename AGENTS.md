@@ -52,9 +52,9 @@ AI per animal.
 
 Subagents may be used in this project without asking.
 
-- **Modelling and texturing go to a Fable agent** (`model: fable`) when the quality is worth the effort:
-  a new species' model, texture or animation, or a substantial rework of one. If Fable is not available,
-  use the strongest model that is, and say so in the report.
+- **Modelling and texturing go to an Opus agent** (`model: opus`) of its own: a new species' model, texture
+  or animation, or a substantial rework of one. On two related fish its result came close to Fable's, for
+  less money.
 - Small corrections do not need one: a shifted UV, a colour tweak, a renamed bone, a changed size.
 - Brief the agent with `.claude/skills/add-species/references/model-brief.md`, filled in completely.
 - One agent per species, so model, texture and animation fit together. Two agents never edit the same files.
