@@ -1,0 +1,65 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev'
+}
+
+apply from: rootProject.file('gradle/shared.gradle')
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+String mainModId = mod_id
+
+neoForge {
+    version = platform_version
+
+    parchment {
+        mappingsVersion = parchment_mappings_version
+        minecraftVersion = parchment_minecraft_version
+    }
+
+    runs {
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+            systemProperty 'terminal.ansi', 'true'
+        }
+
+        client {
+            client()
+            programArguments.addAll('--username', 'Player1')
+        }
+
+        // Its own identity and game directory, so it can join the first client's world.
+        client2 {
+            client()
+            gameDirectory = file('run/second-client')
+            programArguments.addAll('--username', 'Player2')
+        }
+
+        server {
+            server()
+            gameDirectory = file('run/server')
+            programArgument '--nogui'
+        }
+
+        // A dedicated server that runs the mod's game tests and exits, for checks without a player.
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+        }
+    }
+
+    mods.maybeCreate(mainModId).sourceSet(sourceSets.main)
+}
+
+// Unit tests touch Minecraft types, so they need the modding classpath.
+neoForge.addModdingDependenciesTo(sourceSets.test)
+
+dependencies {
+    implementation "maven.modrinth:geckolib:$version_geckolib"
+}
+
+// The test bridge adds runClientBridge and puts its API on the compile classpath only, so nothing of
+// it can reach the mod's jar.
+apply from: 'scripts/test-bridge.gradle'

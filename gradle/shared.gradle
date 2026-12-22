@@ -1,0 +1,99 @@
+// What both version modules have in common. Applied by each module after its own plugins.
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "$mod_id-$loader_name-$minecraft_version"
+}
+
+// The shared sources are compiled in each module, against that module's Minecraft. Shared code may
+// call com.wolffsmod.waterwildlife.platform, which each module supplies with the same class names.
+File commonDirectory = rootProject.file('common')
+sourceSets {
+    main {
+        java.srcDir new File(commonDirectory, 'src/main/java')
+        resources.srcDir new File(commonDirectory, 'src/main/resources')
+    }
+    test {
+        java.srcDir new File(commonDirectory, 'src/test/java')
+        resources.srcDir new File(commonDirectory, 'src/test/resources')
+    }
+}
+
+repositories {
+    // GeckoLib. Not exclusive: ModDevGradle serves its remapped copy for 1.20.1 under the same group.
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    compileOnly "org.jetbrains:annotations:$version_jetbrains_annotations"
+
+    testImplementation platform("org.junit:junit-bom:$version_junit")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// The mod metadata takes its values from gradle.properties.
+tasks.withType(ProcessResources).configureEach {
+    Map<String, String> replaceProperties = [
+            'minecraft_version_range', 'loader_version_range', 'platform_version_range', 'geckolib_version_range',
+            'mod_id', 'mod_display_name', 'mod_license', 'mod_version', 'mod_authors', 'mod_description',
+    ].collectEntries { [it, project.property(it).toString()] }
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+    // Blockbench exports a mesh as lists of points. GeckoLib expects one flat list of numbers and
+    // stops loading the model otherwise, so the packaged copy is flattened; the source stays as exported.
+    File outputDirectory = destinationDir
+    doLast {
+        new File(outputDirectory, "assets/${replaceProperties.mod_id}/geo").with { File geometry ->
+            if (geometry.isDirectory())
+                geometry.eachFileRecurse(groovy.io.FileType.FILES) { File file ->
+                    if (!file.name.endsWith('.geo.json'))
+                        return
+                    def model = new groovy.json.JsonSlurper().parse(file, 'UTF-8')
+                    def meshes = model['minecraft:geometry'].collectMany { it.bones ?: [] }.findResults { it.poly_mesh }
+                    if (meshes.isEmpty())
+                        return
+                    meshes.each { mesh ->
+                        ['positions', 'normals', 'uvs'].each { key ->
+                            if (mesh[key] != null)
+                                mesh[key] = mesh[key].flatten()
+                        }
+                    }
+                    file.setText(groovy.json.JsonOutput.toJson(model), 'UTF-8')
+                }
+        }
+    }
+}
+
+tasks.named('jar', Jar) {
+    // The development-only prototype is not registered in a real installation; its files stay out too.
+    exclude '**/prototype_fish*'
+    manifest {
+        attributes([
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+        ])
+    }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // LoaderBoundaryTest reads the shared sources themselves.
+    inputs.dir new File(commonDirectory, 'src/main/java')
+    systemProperty 'waterwildlife.commonSources', new File(commonDirectory, 'src/main/java').absolutePath
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+    }
+}

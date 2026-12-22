@@ -1,0 +1,41 @@
+// The root project builds nothing itself. The plugins are declared here so that both modules load
+// ModDevGradle from one classloader; its two variants are the same artifact.
+plugins {
+    id 'net.neoforged.moddev' apply false
+    id 'net.neoforged.moddev.legacyforge' apply false
+    id 'com.diffplug.spotless'
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Code style, checked on demand (spotlessCheck) and not by build. One configuration covers common/
+// and both modules.
+spotless {
+    encoding 'UTF-8'
+    lineEndings 'UNIX'
+    enforceCheck false
+
+    java {
+        target '*/src/*/java/**/*.java'
+        toggleOffOn()
+        importOrder(
+            'com|dev|io|net.minecraftforge|net.neoforged|org|software',
+            'net.minecraft',
+            'javax|java',
+            '',
+            '\\#'
+        )
+        removeUnusedImports()
+        eclipse().configFile('config/spotless/eclipse-java-formatter.xml')
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+
+    format 'misc', {
+        target '*.gradle', 'gradle/*.gradle', '*/*.gradle', '*.properties', '*/gradle.properties', '.gitignore', '*.md'
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}

@@ -1,0 +1,32 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+
+# gradle
+build
+.gradle
+
+# development runs
+run
+run-data
+logs
+
+# Python bytecode caches of helper scripts
+__pycache__/
+
+# AI agents
+.claude/*
+!.claude/settings.json

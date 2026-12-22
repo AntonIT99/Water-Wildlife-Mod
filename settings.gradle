@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+        maven {
+            url = 'https://maven.parchmentmc.org'
+        }
+    }
+    plugins {
+        id 'com.diffplug.spotless' version version_spotless
+        id 'net.neoforged.moddev' version version_moddev
+        id 'net.neoforged.moddev.legacyforge' version version_moddev
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'waterwildlife'
+
+// One module per Minecraft version. common/ is not a module: its sources are compiled into both,
+// once against each Minecraft, because vanilla itself differs between the two (gradle/shared.gradle).
+include 'forge-1.20.1'
+include 'neoforge-1.21.1'
