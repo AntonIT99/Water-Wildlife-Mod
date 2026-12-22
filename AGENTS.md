@@ -25,6 +25,8 @@ AI per animal.
 
 ## Species and texts
 
+- To add or rework a species, follow `.claude/skills/add-species/SKILL.md`. Its scripts collect references,
+  start and stop both clients, check the habitat and take pictures.
 - Every text exists in English, German and French: `en_us`, `de_de` and `fr_fr`, all three in the same
   change (`TranslationTest` checks this). Use the common name people really use in each language.
 - Every spawn egg shows the Latin name in its tooltip, untranslated, so that the creative search finds it.
@@ -54,8 +56,7 @@ Subagents may be used in this project without asking.
   a new species' model, texture or animation, or a substantial rework of one. If Fable is not available,
   use the strongest model that is, and say so in the report.
 - Small corrections do not need one: a shifted UV, a colour tweak, a renamed bone, a changed size.
-- Brief the agent with the species and its real measurements, reference facts on shape, colours and
-  patterns, the model rules in `README.md`, the files it owns, and what done looks like.
+- Brief the agent with `.claude/skills/add-species/references/model-brief.md`, filled in completely.
 - One agent per species, so model, texture and animation fit together. Two agents never edit the same files.
 - Judge the result in the game, from several angles and beside a creature of known size, before
   accepting it. The agent's own report is not proof.

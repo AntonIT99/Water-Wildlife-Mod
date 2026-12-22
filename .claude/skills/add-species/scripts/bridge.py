@@ -1,0 +1,91 @@
+"""Talks to a client started with runClientBridge. Imported by the other scripts."""
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+ROOT = Path(__file__).resolve().parents[4]
+MODULES = {9896: 'neoforge-1.21.1', 9897: 'forge-1.20.1'}
+
+
+class Bridge:
+    def __init__(self, port):
+        self.base = f'http://127.0.0.1:{port}/'
+        self.name = MODULES[port].split('-')[0]
+        self.run = ROOT / MODULES[port] / 'run' / 'bridge'
+
+    def call(self, path, post=True, timeout=120, **query):
+        url = self.base + path + ('?' + urllib.parse.urlencode(query) if query else '')
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, method='POST' if post else 'GET', data=b'' if post else None), timeout=timeout).read()
+        except urllib.error.HTTPError as error:
+            data = error.read()
+        try:
+            return json.loads(data)
+        except ValueError:
+            return data.decode(errors='replace')
+
+    def is_ours(self):
+        """Whether this project's client answers. Another project's may hold the port."""
+        try:
+            return 'waterwildlife' in str(self.call('sources', post=False, timeout=3))
+        except OSError:
+            return False
+
+    def ready(self, seconds=180):
+        for _ in range(seconds):
+            try:
+                if self.call('health', post=False, timeout=2).get('clientReady'):
+                    if not self.is_ours():
+                        raise SystemExit(f'{self.base} belongs to another project')
+                    return
+            except (OSError, AttributeError):
+                pass
+            time.sleep(1)
+        raise SystemExit(f'no client at {self.base}')
+
+    def world(self, **options):
+        """A fresh creative world, once the player is in it."""
+        self.ready()
+        self.call('leave')
+        self.call('world', gamemode='creative', difficulty='peaceful', recreate='true', **options)
+        for _ in range(60):
+            answer = self.command('time set noon')
+            if isinstance(answer, dict) and answer.get('ok'):
+                self.wait(20)
+                self.command('gamerule doDaylightCycle false', 'weather clear')
+                return
+            time.sleep(1)
+        raise SystemExit(f'no player in the world: {answer}')
+
+    def command(self, *commands):
+        for command in commands:
+            answer = self.call('command', command=command)
+        return answer
+
+    def wait(self, ticks):
+        self.call('wait', ticks=ticks)
+
+    def shot(self, name):
+        return self.call('screenshot', name=name)
+
+    def state(self):
+        return self.call('state', post=False, sources='waterwildlife', vanilla='false')['sources']['waterwildlife']
+
+    def log(self):
+        return (self.run / 'logs' / 'latest.log').read_text(encoding='utf-8', errors='replace')
+
+
+def facts(species):
+    """Latin name, model, smallest and largest length in cm and shoal size, as biology/Species states them."""
+    text = (ROOT / 'common/src/main/java/com/wolffsmod/waterwildlife/biology/Species.java').read_text(encoding='utf-8')
+    found = re.search(species.upper() + r'\s*=\s*new FishBiology\((.*?)\);', text, re.S)
+    if not found:
+        raise SystemExit(f'{species} is not in biology/Species')
+    values = [value.strip() for value in found[1].split(',')]
+    return values[0].strip('"'), float(values[1]), float(values[4]), float(values[5]), int(values[11])

@@ -1,0 +1,141 @@
+---
+name: add-species
+description: Adds a real aquatic species to the Water Wildlife mod, from research and reference photos through model, texture, animations, habitat, code, names and tests to pictures from the running game. Use this skill whenever a new fish or other water animal should be added, tried out or planned ("let's do a pike", "add roach next", a bare Wikipedia link to a species), and also when an existing species gets a new model, other facts or another habitat; then follow only the steps concerned.
+---
+
+# Add a species
+
+The goal is an animal someone who studies fish recognises at once, living where it really lives. Read
+`AGENTS.md` for the rules and the README sections "Models and textures", "Species" and "Spawning" for how
+things work; this file is the order of work and what experience added to it.
+
+Unless the user asked for several, make one species, show it and wait: feedback on it improves the next.
+
+Scripts are in `scripts/` beside this file, need Python 3 (`references.py` also Pillow) and explain
+themselves with `--help`. Put photos, previews and screenshots in a scratch folder, never in the
+repository: most photo licences are share-alike.
+
+## 1. Collect facts and photos
+
+```
+python .claude/skills/add-species/scripts/references.py "Oblada melanura" <scratch>/oblada-ref
+```
+
+It fetches the Wikipedia text, its German and French titles (often only the Latin name; the common one is
+then in the article), FishBase's key facts, and photos from Wikimedia Commons with a numbered contact
+sheet. Look at the sheet, then at the best photos one by one. You need at least one exact side view; if there
+is none, raise `--most`.
+
+Search the web for what is still missing. The code needs:
+
+| Fact | Used for |
+| --- | --- |
+| Common, smallest and largest length and their spread; length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
+| Cruising and fleeing speed in body lengths per second | movement, choice of animation |
+| Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
+| Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
+| River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
+| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm, else `SMALL_FISH` |
+
+Sources contradict each other. For looks, trust photos over text: Wikipedia gives the saddled seabream
+small eyes, every photo shows large ones. For behaviour, look for a second source: that search showed that
+the seabream is active at night, when our fish would have rested on the bottom. Write down what is
+published and what is your estimate; the comment in `Species` and the report to the user both say so.
+
+Before going on, settle the lengths, the length the model is built at (a round number near a typical adult)
+and the id. The id is the full English name in lower case, such as `northern_pike`. It can never change
+later, because worlds store it.
+
+## 2. Start the model
+
+Delegate it as `AGENTS.md` says, with the brief in [references/model-brief.md](references/model-brief.md).
+Fill in every placeholder from what **you saw** in the photos, and name the best photos by number. Do this
+before the code, because the agent takes the longest and both can go on side by side.
+
+The brief assumes the body plan of a typical fish. A ray, eel, seahorse, jellyfish or whale needs other
+bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
+species a larger piece of work.
+
+## 3. Write the species
+
+With `<name>` such as `saddled_seabream`, following the species that are there:
+
+1. `biology/Species`: the `FishBiology` and the `Habitat`, each with a comment on sources and estimates.
+2. `entity/<Name>`: a small class that names its biology and animation prefix.
+3. `registry/WildlifeEntities`: entity type with its hitbox at model length, `SPECIES` entry, attributes,
+   spawn placement. The box is square, so its width stands for the length as well: about 0.65 × the length
+   in blocks, and a little more than the body's height. The perch of 25 cm has 0.16 × 0.09.
+4. `registry/WildlifeItems`: spawn egg in the animal's main and marking colour, and in `spawnEggs()`.
+5. `client/WildlifeClient`: renderer.
+6. `models/item/<name>_spawn_egg.json`, and the names in `en_us`, `de_de`, `fr_fr`. Use the everyday name
+   of each language, not a translation. French egg: `Oeuf d'apparition de …` or `d'…`.
+7. README: a row in the species table.
+8. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
+   lives in and the nearest one it does not.
+
+Choosing the habitat:
+
+- **Temperature** follows the land for fresh water (taiga 0.25, plains 0.8, desert 2) and is a scale of its
+  own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the
+  surroundings, so leave a margin at both ends.
+- **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 60, small fish get
+  39, bottom dwellers 9, large fish 7, predators 5, shared by all species of the guild.
+- Species of one guild share its room. When adding to a guild, look at what that does to the others.
+
+If the animal does something no species does yet, add it as a fact in `biology` that shared code reads
+(as `Activity` was), not as an override in its entity class, so that the next species can have it too. That
+covers how one animal moves and rests, for example a pike that hangs still for long. A mechanic that
+changes other animals or the player's game, such as hunting, is the user's decision: build the species
+without it and say so.
+
+Then `./gradlew spotlessApply build`.
+
+## 4. Test it in the game
+
+Clients run on ports 9896 (NeoForge) and 9897 (Forge). Run both at once and check both.
+
+```
+python .claude/skills/add-species/scripts/clients.py start --stand-in
+python .claude/skills/add-species/scripts/habitat.py 9896 <name> --biomes ocean,lukewarm_ocean --at 3000,3032
+python .claude/skills/add-species/scripts/look.py 9896 <name> <scratch>/shots
+python .claude/skills/add-species/scripts/clients.py stop
+```
+
+Starting takes a minute or more, and so do the others: run them in the background or with a long timeout.
+
+`--stand-in` lets a species without a model borrow the perch's, in the build folder only, so spawning can
+be tested while the model is being made. Stop the clients before every rebuild: a client that keeps
+running shows the old build, and that has cost hours.
+
+- **Habitat:** visit waters where it belongs and the nearest ones where it does not. `--biomes` finds seas
+  and swamps; rivers and lakes need `--at`, because no biome says "lake" and a river biome says nothing
+  about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
+  river -484,-740; desert river -32,10976; swamp 1468,3004; lukewarm coast with a river mouth 6800,800.
+  Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
+  with vanilla fish and the other species still there.
+- **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as
+  `commonness` says; only small fish are always present. See whether `community` lists it, and try another
+  place. "0 of 12" with a small `area` means the chunks were still loading. At a border between two
+  climates a few strays are normal.
+- **Behaviour:** the night line, taken at the last place, shows whether it rests or stays active. Shoals
+  should stay together.
+- **Names:** `look.py` searches the creative inventory for the Latin and common names; all must be found.
+
+## 5. Judge the look
+
+When the agent reports, look at its previews yourself, rebuild, and take pictures with `look.py`. Compare
+them with the photos: outline, head, eye, fins, marks, colours, size beside a cod and the perch. The
+picture from the plain side matters most. The first perch had a correct pattern and still looked "pretty
+much 2D" to the user.
+
+Send corrections to the same agent, which still knows the fish. Small ones, such as a colour, are quicker
+to do yourself in the generator script. Never edit the generated files by hand.
+
+## 6. Finish
+
+- `./gradlew spotlessCheck build` passes.
+- Commit, in English and without AI attribution. Then run the generators in `tools/species/`: `git status`
+  has to stay clean.
+- Show the user pictures from the game: side, three-quarter view, sizes, shoal. Report the facts, what is
+  estimated, what was checked on which version, and what is still weak. Then wait for their feedback.
+- If something here was wrong or missing, correct this skill in the same change.
