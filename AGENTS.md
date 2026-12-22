@@ -34,6 +34,21 @@ AI per animal.
 - When a script edits the config of a running game, write into the existing file in one go. Replacing
   or first emptying it can make Forge miss the change.
 
+## Subagents
+
+Subagents may be used in this project without asking.
+
+- **Modelling and texturing go to a Fable agent** (`model: fable`) when the quality is worth the effort:
+  a new species' model, texture or animation, or a substantial rework of one. If Fable is not available,
+  use the strongest model that is, and say so in the report.
+- Small corrections do not need one: a shifted UV, a colour tweak, a renamed bone, a changed size.
+- Brief the agent with the species and its real measurements, reference facts on shape, colours and
+  patterns, the model rules in `README.md`, the files it owns, and what done looks like.
+- One agent per species, so model, texture and animation fit together. Two agents never edit the same files.
+- Judge the result in the game, from several angles and beside a creature of known size, before
+  accepting it. The agent's own report is not proof.
+- The rules in this file apply to agents too; repeat the one on AI attribution if an agent commits.
+
 ## Conventions
 
 - Allman braces, 4 spaces, as Spotless enforces: `./gradlew spotlessApply`.
