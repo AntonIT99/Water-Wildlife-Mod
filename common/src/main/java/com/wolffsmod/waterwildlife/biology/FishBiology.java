@@ -32,7 +32,7 @@ import net.minecraft.util.RandomSource;
  * @param maxShoal
  *            how many fish one shoal holds
  * @param activity
- *            whether it rests at night
+ *            whether it rests at night, by day or not at all
  * @param swimLevel
  *            where in the water it keeps
  * @param swimStyle

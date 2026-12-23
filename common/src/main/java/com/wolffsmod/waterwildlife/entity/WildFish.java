@@ -13,9 +13,9 @@ import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
-import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
+import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -158,8 +158,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
             this.goalSelector.addGoal(1, new AirGoal(this));
-        if (biology().activity() == Activity.DAY)
-            this.goalSelector.addGoal(2, new NightRestGoal(this));
+        if (biology().activity() != Activity.DAY_AND_NIGHT)
+            this.goalSelector.addGoal(2, new SleepGoal(this));
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
         this.goalSelector.addGoal(4, new ShoalGoal(this));

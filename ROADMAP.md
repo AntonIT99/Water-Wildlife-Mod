@@ -59,7 +59,7 @@ what was taken from them and recover over some days.
 
 - A shared base for animals that are not fish: those that walk on the bottom, such as crabs, and those that
   come up to breathe, such as turtles and seals. Spawner and entities only know `WildFish` today.
-- Activity at dusk and by night, for species that rest by day.
+- Activity at dusk and dawn, for species that rest both by day and by night.
 - Dangerous animals: attack strength from body mass, as health already is, and attacks only for real reasons,
   such as being provoked or cornered.
 

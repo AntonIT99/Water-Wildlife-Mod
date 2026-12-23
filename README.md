@@ -214,7 +214,7 @@ in place of vanilla's trail of bubbles, and exactly that fish is reeled in. If t
 and startles the others. 15 of 100 bites are no fish but vanilla's junk and treasure.
 
 Where no fish is near, vanilla's trail comes as usual. What was a fish in vanilla's table is then drawn from the
-species of that water, by the same community the spawner uses; those that rest at night bite five times less then.
+species of that water, by the same community the spawner uses; those at rest at that hour bite five times less.
 Half of these fish stay vanilla's, or none with `disableVanillaFish`. Where none of our species live, the catch is
 vanilla's.
 

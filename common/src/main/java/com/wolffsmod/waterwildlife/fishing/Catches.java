@@ -1,6 +1,5 @@
 package com.wolffsmod.waterwildlife.fishing;
 
-import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
@@ -83,7 +82,7 @@ public final class Catches
     /** How likely each species that lives here is to bite, as long as the water is as full as usual. */
     private static Map<WildSpecies, Double> chances(ServerLevel level, BlockPos pos)
     {
-        return BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity() == Activity.DAY && level.isNight());
+        return BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity().isResting(level));
     }
 
     /** How full the water at a bobber is of what could bite there: 1 is as full as usual. */

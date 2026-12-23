@@ -1,6 +1,5 @@
 package com.wolffsmod.waterwildlife.fishing;
 
-import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
@@ -209,7 +208,7 @@ public final class Bait
             if (more == 0 || this.visitors.size() >= MOST_VISITORS)
                 return;
             this.asked.add(fish);
-            boolean resting = fish.biology().activity() == Activity.DAY && level.isNight();
+            boolean resting = fish.biology().activity().isResting(level);
             if (this.random.nextDouble() >= INTEREST * (resting ? BaitDraw.RESTING : 1.0) || !fish.hasLineOfSight(this.hook))
                 continue;
             fish.lure(this);
