@@ -53,6 +53,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -459,12 +460,14 @@ public final class WildlifeGameTests
             float deadly = harm(helper, player, "australian_box_jellyfish", bell, below);
             boolean dying = player.removeEffect(MobEffects.WITHER);
             player.discard();
+            // The game itself halves what is above one heart where it is easy, as the test world of Forge is.
+            boolean easy = helper.getLevel().getDifficulty() == Difficulty.EASY;
             helper.assertTrue(harmless == 0.0F && unhurt, "A moon jellyfish hurts");
             helper.assertTrue(mild == 1.0F && onlyStung, "A barrel jellyfish took " + mild);
             helper.assertTrue(painful == 1.0F && poisoned, "A mauve stinger took " + painful);
-            helper.assertTrue(severe == 3.0F && ill, "A lion's mane took " + severe);
+            helper.assertTrue(severe == (easy ? 2.5F : 3.0F) && ill, "A lion's mane took " + severe);
             helper.assertTrue(beside == 0.0F, "Tentacles reach too far to the side");
-            helper.assertTrue(deadly == 6.0F && dying, "A box jellyfish took " + deadly);
+            helper.assertTrue(deadly == (easy ? 4.0F : 6.0F) && dying, "A box jellyfish took " + deadly);
             helper.succeed();
         });
     }
@@ -479,9 +482,12 @@ public final class WildlifeGameTests
         player.setDeltaMovement(Vec3.ZERO);
         player.invulnerableTime = 0;
         player.setHealth(player.getMaxHealth());
-        // It feels for players every few ticks only.
+        // It feels for players every few ticks only, and goes by its age, which the level would raise.
         for (int i = 0; i < 4; i++)
+        {
+            jellyfish.tickCount++;
             jellyfish.tick();
+        }
         jellyfish.discard();
         return player.getMaxHealth() - player.getHealth();
     }
@@ -493,10 +499,13 @@ public final class WildlifeGameTests
         ServerLevel level = helper.getLevel();
         WildAnimal floating = add(level, species("portuguese_man_o_war"), helper.absoluteVec(new Vec3(6.5, 4.0, 6.5)), 20.0);
         WildAnimal drifting = add(level, species("moon_jellyfish"), helper.absoluteVec(new Vec3(14.5, 4.0, 14.5)), 20.0);
-        double surface = helper.absoluteVec(new Vec3(0.0, 1.0, 0.0)).y - 1.0 + WATER + 1.0;
+        BlockPos top = helper.absolutePos(new BlockPos(6, WATER, 6));
+        // The water does not fill its uppermost block.
+        double surface = top.getY() + level.getFluidState(top).getHeight(level, top);
         helper.succeedWhen(() ->
         {
             helper.assertTrue(helper.getTick() > 150, "Not yet");
+            helper.assertTrue(level.getFluidState(top.above()).isEmpty(), "That is not the surface");
             helper.assertTrue(floating.getY() < surface && floating.getY() + floating.getBbHeight() > surface, "The float lies at " + (floating.getY() - surface) + " from the surface");
             helper.assertTrue(drifting.isInWater() && drifting.getY() + drifting.getBbHeight() < surface, "The bell has come out of the water");
         });
