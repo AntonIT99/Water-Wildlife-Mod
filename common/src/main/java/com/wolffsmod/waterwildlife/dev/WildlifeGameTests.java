@@ -54,6 +54,7 @@ public final class WildlifeGameTests
     private static final int WATER = 5;
     private static final BlockPos MIDDLE = new BlockPos(10, 3, 10);
     private static final double LENGTH = 33.4;
+    private static final int LONGEST_WAIT_FOR_A_BITE = 40;
     /** Waters for the tests that need a whole region: far from the basins and from each other. */
     private static final int FIRST_LAKE = 20;
     private static final int LAKE_DEPTH = 6;
@@ -197,6 +198,8 @@ public final class WildlifeGameTests
         level.addFreshEntity(hook);
         helper.onEachTick(() ->
         {
+            // Not every fish cares for a bait and not every bite is a fish, so there have to be many tries.
+            hook.timeUntilLured = Math.min(hook.timeUntilLured, LONGEST_WAIT_FOR_A_BITE);
             Bait bait = Angling.of(hook);
             if (bait == null || hook.nibble <= 0 || fish.stream().noneMatch(bait::isBiter))
                 return;
