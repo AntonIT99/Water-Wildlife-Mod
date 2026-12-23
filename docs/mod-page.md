@@ -150,6 +150,17 @@ machines: just vanilla waters that feel alive.
 | Gulper eel or pelican eel, *Eurypharynx pelecanoides* | Deep temperate and warm seas | 20–100 cm |
 | Tripodfish, *Bathypterois grallator* | Floor of deep temperate and warm seas, stands on its fins | 12–43 cm |
 | Abyssal grenadier, *Coryphaenoides armatus* | Deep seas except polar ones, near the bottom | 20–102 cm |
+| Sockeye salmon, *Oncorhynchus nerka* | Cold to temperate rivers and lakes of western North America and Siberia | 35–84 cm |
+| Bull trout, *Salvelinus confluentus* | Cold rivers and lakes of western North America | 20–80 cm |
+| White sturgeon, *Acipenser transmontanus* | Large rivers and lakes of western North America, near the bottom | 60–280 cm |
+| Siberian taimen, *Hucho taimen* | Cold rivers and lakes of Siberia and the Amur | 40–150 cm |
+| Arctic grayling, *Thymallus arcticus* | Cold rivers and lakes of Siberia and northern North America | 15–55 cm |
+| Siberian sturgeon, *Acipenser baerii* | Cold rivers and lakes of Siberia, near the bottom | 40–150 cm |
+| Redside shiner, *Richardsonius balteatus* | Cold to temperate rivers and lakes of western North America | 4–14 cm |
+| Electric yellow cichlid, *Labidochromis caeruleus* | Warm lakes of East Africa, near the bottom | 4–8 cm |
+| Zebra mbuna, *Maylandia zebra* | Warm lakes of East Africa, near the bottom | 4–11 cm |
+| Venustus or giraffe cichlid, *Nimbochromis venustus* | Warm lakes of East Africa, near the bottom | 9–25 cm |
+| Frontosa cichlid, *Cyphotilapia frontosa* | Warm lakes of East Africa, near the bottom | 10–33 cm |
 
 More are on the way.
 

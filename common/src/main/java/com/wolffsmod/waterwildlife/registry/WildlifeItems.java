@@ -408,6 +408,37 @@ public final class WildlifeItems
     public static final Supplier<Item> ABYSSAL_GRENADIER_SPAWN_EGG = ItemRegistry.spawnEgg("abyssal_grenadier_spawn_egg", WildlifeEntities.ABYSSAL_GRENADIER,
         Species.ABYSSAL_GRENADIER.scientificName(), 0x5E5754, 0x2A2A33);
 
+    public static final Supplier<Item> SOCKEYE_SALMON_SPAWN_EGG = ItemRegistry.spawnEgg("sockeye_salmon_spawn_egg", WildlifeEntities.SOCKEYE_SALMON, Species.SOCKEYE_SALMON.scientificName(), 0xC8301F,
+        0x4F6B3A);
+
+    public static final Supplier<Item> BULL_TROUT_SPAWN_EGG = ItemRegistry.spawnEgg("bull_trout_spawn_egg", WildlifeEntities.BULL_TROUT, Species.BULL_TROUT.scientificName(), 0x5D6442, 0xE8C27A);
+
+    public static final Supplier<Item> WHITE_STURGEON_SPAWN_EGG = ItemRegistry.spawnEgg("white_sturgeon_spawn_egg", WildlifeEntities.WHITE_STURGEON, Species.WHITE_STURGEON.scientificName(), 0x7C7F7A,
+        0xD9D6CB);
+
+    public static final Supplier<Item> SIBERIAN_TAIMEN_SPAWN_EGG = ItemRegistry.spawnEgg("siberian_taimen_spawn_egg", WildlifeEntities.SIBERIAN_TAIMEN, Species.SIBERIAN_TAIMEN.scientificName(),
+        0x6E6450, 0xC4402C);
+
+    public static final Supplier<Item> ARCTIC_GRAYLING_SPAWN_EGG = ItemRegistry.spawnEgg("arctic_grayling_spawn_egg", WildlifeEntities.ARCTIC_GRAYLING, Species.ARCTIC_GRAYLING.scientificName(),
+        0x75728A, 0xE07A4A);
+
+    public static final Supplier<Item> SIBERIAN_STURGEON_SPAWN_EGG = ItemRegistry.spawnEgg("siberian_sturgeon_spawn_egg", WildlifeEntities.SIBERIAN_STURGEON,
+        Species.SIBERIAN_STURGEON.scientificName(), 0x4A463F, 0xCFC7B0);
+
+    public static final Supplier<Item> REDSIDE_SHINER_SPAWN_EGG = ItemRegistry.spawnEgg("redside_shiner_spawn_egg", WildlifeEntities.REDSIDE_SHINER, Species.REDSIDE_SHINER.scientificName(), 0x5B5F43,
+        0xD2452F);
+
+    public static final Supplier<Item> ELECTRIC_YELLOW_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("electric_yellow_cichlid_spawn_egg", WildlifeEntities.ELECTRIC_YELLOW_CICHLID,
+        Species.ELECTRIC_YELLOW_CICHLID.scientificName(), 0xF6CF1E, 0x1E1A18);
+
+    public static final Supplier<Item> ZEBRA_MBUNA_SPAWN_EGG = ItemRegistry.spawnEgg("zebra_mbuna_spawn_egg", WildlifeEntities.ZEBRA_MBUNA, Species.ZEBRA_MBUNA.scientificName(), 0x7FB4E0, 0x20242E);
+
+    public static final Supplier<Item> VENUSTUS_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("venustus_cichlid_spawn_egg", WildlifeEntities.VENUSTUS_CICHLID, Species.VENUSTUS_CICHLID.scientificName(),
+        0xE3C15A, 0x3E6FB5);
+
+    public static final Supplier<Item> FRONTOSA_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("frontosa_cichlid_spawn_egg", WildlifeEntities.FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID.scientificName(),
+        0xDCE4EE, 0x23222B);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -545,6 +576,8 @@ public final class WildlifeItems
             ANTARCTIC_TOOTHFISH_SPAWN_EGG, BLACKFIN_ICEFISH_SPAWN_EGG, EMERALD_ROCKCOD_SPAWN_EGG, POLAR_COD_SPAWN_EGG, GREENLAND_SHARK_SPAWN_EGG, SHORTHORN_SCULPIN_SPAWN_EGG, ATLANTIC_COD_SPAWN_EGG,
             GOLDEN_GOLDFISH_SPAWN_EGG, JAPANESE_HORSE_MACKEREL_SPAWN_EGG, RED_SEABREAM_SPAWN_EGG, JAPANESE_AMBERJACK_SPAWN_EGG, ASIAN_SHEEPSHEAD_WRASSE_SPAWN_EGG, TIGER_PUFFERFISH_SPAWN_EGG,
             PACIFIC_SARDINE_SPAWN_EGG, OLD_WIFE_SPAWN_EGG, EASTERN_BLUE_GROPER_SPAWN_EGG, PORT_JACKSON_SHARK_SPAWN_EGG, AUSTRALIAN_SALMON_SPAWN_EGG, SPOTTED_LANTERNFISH_SPAWN_EGG,
-            SLOANES_VIPERFISH_SPAWN_EGG, HUMPBACK_ANGLERFISH_SPAWN_EGG, GULPER_EEL_SPAWN_EGG, TRIPODFISH_SPAWN_EGG, ABYSSAL_GRENADIER_SPAWN_EGG);
+            SLOANES_VIPERFISH_SPAWN_EGG, HUMPBACK_ANGLERFISH_SPAWN_EGG, GULPER_EEL_SPAWN_EGG, TRIPODFISH_SPAWN_EGG, ABYSSAL_GRENADIER_SPAWN_EGG, SOCKEYE_SALMON_SPAWN_EGG, BULL_TROUT_SPAWN_EGG,
+            WHITE_STURGEON_SPAWN_EGG, SIBERIAN_TAIMEN_SPAWN_EGG, ARCTIC_GRAYLING_SPAWN_EGG, SIBERIAN_STURGEON_SPAWN_EGG, REDSIDE_SHINER_SPAWN_EGG, ELECTRIC_YELLOW_CICHLID_SPAWN_EGG,
+            ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG);
     }
 }

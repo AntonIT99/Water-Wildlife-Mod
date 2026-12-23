@@ -262,6 +262,17 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Gulper eel or pelican eel, *Eurypharynx pelecanoides* | Deep temperate and warm seas, from 20 m of depth | 20–80 cm, rarely to 100, mostly around 55 | Alone, day and night; opens its huge mouth for small fish; the tip of its tail glows |
 | Tripodfish, *Bathypterois grallator* | Floor of deep temperate and warm seas, from 20 m of depth | 12–40 cm, rarely to 43, mostly around 30 | Alone, stands on three long fin rays, day and night |
 | Abyssal grenadier, *Coryphaenoides armatus* | Floor of deep seas except polar ones, from 20 m of depth | 20–85 cm, rarely to 102, mostly around 50 | Alone or in twos near the bottom, day and night |
+| Sockeye salmon, *Oncorhynchus nerka* | Rivers and still waters of icy to temperate land | 35–84 cm, mostly around 56 | Schools of 4–8 in open water, day and night; from 58 cm males with a hump and a hooked jaw |
+| Bull trout, *Salvelinus confluentus* | Rivers and still waters of icy and cold land, from 2 m of depth | 20–80 cm, rarely to 103, mostly around 50 | Alone near the bottom, mostly at night. Hunts fish up to half its own length |
+| White sturgeon, *Acipenser transmontanus* | Rivers and still waters of cold to temperate land, from 3 m of depth | 60–280 cm, rarely to 376, mostly around 160 | Alone or in pairs near the bottom, day and night |
+| Siberian taimen, *Hucho taimen* | Rivers and still waters of icy and cold land, from 2 m of depth | 40–150 cm, rarely to 200, mostly around 90 | Alone in open water, day and night. Hunts fish up to 40 % of its own length |
+| Arctic grayling, *Thymallus arcticus* | Rivers and still waters of icy and cold land | 15–55 cm, rarely to 76, mostly around 33 | Schools of 4–10 in open water by day; from 36 cm males with a taller dorsal fin; rests at night |
+| Siberian sturgeon, *Acipenser baerii* | Rivers and still waters of icy and cold land, from 2 m of depth | 40–150 cm, rarely to 200, mostly around 90 | Alone or in groups of up to 3 near the bottom, day and night |
+| Redside shiner, *Richardsonius balteatus* | Still waters, rivers and swamps of cold and temperate land | 4–14 cm, rarely to 18, mostly around 8 | Schools of 8–18 in open water by day; from 9 cm males with a red side; rests at night |
+| Electric yellow cichlid, *Labidochromis caeruleus* | Still waters of warm to hot land, from 2 m of depth | 4–8 cm, mostly around 7 | Groups of 2–5 near the bottom by day; rests at night |
+| Zebra mbuna, *Maylandia zebra* | Still waters of warm to hot land, from 2 m of depth | 4–11 cm, mostly around 9 | Groups of 5–12 near the bottom by day; from 9.3 cm blue males with black bars; rests at night |
+| Venustus or giraffe cichlid, *Nimbochromis venustus* | Still waters of warm to hot land, from 2 m of depth | 9–25 cm, mostly around 18 | Alone near the bottom by day, lies in wait; from 19 cm blue and golden males; rests at night. Hunts fish up to 35 % of its own length |
+| Frontosa cichlid, *Cyphotilapia frontosa* | Still waters of warm to hot land, from 3 m of depth | 10–33 cm, mostly around 24 | Groups of 3–7 near the bottom by day; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -104,6 +104,20 @@ New animals of the temperate seas of Japan and southern Australia.
 - Port Jackson shark: rests by day and searches the bottom at night. Dark stripes lie on it like a harness.
 - Australian salmon: schools that chase small fish along the beaches of southern Australia.
 
+New animals of the cold rivers of Siberia and western North America, and of the great lakes of East Africa.
+
+- Sockeye salmon: schools in red spawning dress. Large males have a hump and a hooked jaw.
+- Bull trout: a char that hunts at night in cold rivers of western North America.
+- White sturgeon: armoured with bony plates and up to 3.8 m long, on the bottom of large rivers.
+- Siberian taimen: hunts alone in cold rivers and grows up to 2 m long.
+- Arctic grayling: schools in cold, clear rivers. Males have a taller, sail-like dorsal fin.
+- Siberian sturgeon: dark with rows of pale plates, on the bottom of Siberian rivers and lakes.
+- Redside shiner: shoals west of the Rocky Mountains. Large males are brassy yellow and red.
+- Electric yellow cichlid: small groups among the rocks of warm lakes.
+- Zebra mbuna: shoals in warm lakes. Large males are blue with black bars.
+- Venustus cichlid: lies in wait for small fish. Females are blotched like a giraffe, large males blue and golden.
+- Frontosa cichlid: calm groups in deeper water, with broad dark bars and a hump on the forehead.
+
 New animals in fresh water: six fish of Japan, China and India.
 
 - Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.

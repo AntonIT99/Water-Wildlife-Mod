@@ -322,6 +322,28 @@ public final class Broods
         estimated(broods, "tripodfish", SpawningPlace.OPEN_WATER, 5.00);
         // Hardly a ripe female was ever caught; grenadiers like it release floating eggs. Its age is an estimate.
         guessed(broods, "abyssal_grenadier", SpawningPlace.OPEN_WATER, 10.00);
+        // National Park Service, Katmai: returns at 3-5 years; eggs in nests dug in gravel.
+        published(broods, "sockeye_salmon", SpawningPlace.BOTTOM, 4.00);
+        // COSEWIC 2012: mature at 5-7 years; eggs in nests dug in gravel.
+        published(broods, "bull_trout", SpawningPlace.BOTTOM, 6.00);
+        // Females mature at 14-30 years; sticky eggs over gravel and rock.
+        published(broods, "white_sturgeon", SpawningPlace.BOTTOM, 20.00);
+        // FishBase: matures at 5-7 years; eggs in nests dug in gravel.
+        published(broods, "siberian_taimen", SpawningPlace.BOTTOM, 6.00);
+        // Alaska Department of Fish and Game: first spawns at 4-6 years, over gravel.
+        published(broods, "arctic_grayling", SpawningPlace.BOTTOM, 5.00);
+        // FishBase: males mature at 9-15 years, females at 16-20; sticky eggs over gravel.
+        published(broods, "siberian_sturgeon", SpawningPlace.BOTTOM, 14.00);
+        // Matures at 2-3 years; sticky eggs on plants and gravel.
+        published(broods, "redside_shiner", SpawningPlace.PLANTS, 2.50);
+        // A mouthbrooder; the age is an estimate after other mbuna.
+        estimated(broods, "electric_yellow_cichlid", SpawningPlace.BOTTOM, 1.00);
+        // A mouthbrooder; the age is an estimate after other mbuna.
+        estimated(broods, "zebra_mbuna", SpawningPlace.BOTTOM, 1.00);
+        // A mouthbrooder; nothing found on its age at maturity.
+        guessed(broods, "venustus_cichlid", SpawningPlace.BOTTOM, 1.50);
+        // A mouthbrooder; keepers report up to 6 years until it matures.
+        estimated(broods, "frontosa_cichlid", SpawningPlace.BOTTOM, 5.00);
         return Map.copyOf(broods);
     }
 }

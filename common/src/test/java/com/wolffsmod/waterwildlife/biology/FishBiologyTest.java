@@ -369,6 +369,27 @@ class FishBiologyTest
     }
 
     @Test
+    void fishOfColdRiversWeighWhatWasMeasured()
+    {
+        // Record weights beside record lengths, so only roughly the same fish.
+        assertEquals(7.7, Species.SOCKEYE_SALMON.massKilograms(84.0), 0.8);
+        assertEquals(14.5, Species.BULL_TROUT.massKilograms(103.0), 2.0);
+        assertEquals(45.8, Species.SIBERIAN_TAIMEN.massKilograms(150.0), 8.0);
+        // The one of 376 cm was estimated at 1,100 pounds.
+        assertEquals(499.0, Species.WHITE_STURGEON.massKilograms(376.0), 40.0);
+    }
+
+    @Test
+    void malesOfColdRiversAndLakeMalawiHaveColoursOfTheirOwn()
+    {
+        for (FishBiology fish : List.of(Species.SOCKEYE_SALMON, Species.ARCTIC_GRAYLING, Species.REDSIDE_SHINER, Species.ZEBRA_MBUNA, Species.VENUSTUS_CICHLID))
+        {
+            assertTrue(fish.isMale(fish.maxLength()) && !fish.isMale(fish.minLength()), fish.scientificName());
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+        }
+    }
+
+    @Test
     void smallSculpinsAreMales()
     {
         FishBiology sculpin = Species.SHORTHORN_SCULPIN;

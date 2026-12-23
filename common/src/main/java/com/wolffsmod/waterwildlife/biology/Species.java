@@ -1810,6 +1810,153 @@ public final class Species
 
     public static final FieldNotes ABYSSAL_GRENADIER_NOTES = new FieldNotes(282, 5180, Food.FISH, Food.CEPHALOPODS, Food.SEA_URCHINS);
 
+    /**
+     * FishBase gives 84 cm as the longest male and 71 the longest female, about 58 as usual, and the length-weight relationship. Ours wear
+     * their spawning dress, as in every river they are seen in. Males grow larger, so large fish are males here; in truth many
+     * overlap. It spawns once and dies, which is left out. Speeds, group size and the length that tells the sexes apart are estimates.
+     */
+    public static final FishBiology SOCKEYE_SALMON = new FishBiology("Oncorhynchus nerka", 60.0, 56.0, 35.0, 84.0, 0.01047, 3.04, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.108, 0.13, 58.0, null);
+
+    /** Rivers and lakes around the North Pacific, from the Columbia over Alaska to Kamchatka. How plentiful it is, is an estimate. */
+    public static final Habitat SOCKEYE_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.8, -0.3, 0.85, 120, 1, 0.5, 15.0, 4, 8)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA, Realm.SIBERIA);
+
+    public static final FieldNotes SOCKEYE_SALMON_NOTES = new FieldNotes(0, 250, Food.PLANKTON, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * FishBase gives 103 cm as the longest, 62.5 as common and the length-weight relationship; ours are a little smaller on average, as many
+     * never leave their stream. It takes prey up to half its own length (COSEWIC 2012) and moves mostly at night (North Fork Boise River).
+     * The usual largest length, speeds, daily ration and success of its strikes are estimates.
+     */
+    public static final FishBiology BULL_TROUT = new FishBiology("Salvelinus confluentus", 50.0, 50.0, 20.0, 80.0, 0.00977, 3.04, 0.8, 9.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.114, 0.108, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.02, 1.0, 0.6)).withGiants(103.0);
+
+    /** Deep pools of cold rivers, and cold lakes. How plentiful it is, is an estimate. */
+    public static final Habitat BULL_TROUT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.7, -0.3, 0.6, 150, 2, 1.0, 20.0, 1, 1)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes BULL_TROUT_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship follows FishBase. Its 610 cm would weigh far more than any sturgeon ever weighed, so the longest here is the
+     * fish of 376 cm that was measured and released in the Fraser River in 2012. Males mature at 110 to 183 cm, females at 140 to 201.
+     * Large ones eat mostly fish, much of it dead, so ours does not hunt. The usual lengths, activity and both speeds are estimates.
+     */
+    public static final FishBiology WHITE_STURGEON = new FishBiology("Acipenser transmontanus", 180.0, 160.0, 60.0, 280.0, 0.00302, 3.18, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.055, FishBiology.ONE_COLOUR, null).withGiants(376.0);
+
+    /** The bottom of large rivers and their lakes, 1 to 122 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat WHITE_STURGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.5), 0.7, 0.1, 0.9, 300, 3, 1.5, 40.0, 1, 2)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes WHITE_STURGEON_NOTES = new FieldNotes(1, 122, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * FishBase gives 200 cm without the tail fin as the longest, 105 kg, and the length-weight relationship; 70 to 120 cm are usual. A fish
+     * of 210 cm from 1943 is not certain. Adults hold a territory and hunt fish, also rodents and ducklings; ours can only eat fish. The usual largest
+     * length, activity, speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology SIBERIAN_TAIMEN = new FishBiology("Hucho taimen", 100.0, 90.0, 40.0, 150.0, 0.00933, 3.04, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.122, 0.081, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.02, 1.0, 0.6)).withGiants(200.0);
+
+    /** Cold, fast rivers and lakes from the Ob to the Amur. How plentiful it is, is an estimate. */
+    public static final Habitat SIBERIAN_TAIMEN_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, -0.5, 0.65, 250, 2, 1.0, 20.0, 1, 1)
+        .nativeTo(Realm.SIBERIA, Realm.EAST_ASIA);
+
+    public static final FieldNotes SIBERIAN_TAIMEN_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: commonly 34 cm, at most 76, mature from about 24.5. The rear of the dorsal fin
+     * is higher in males, which tells the sexes apart in nine of ten fish from 30 cm on (Samuel et al. 2024). Length does not; that
+     * large ones are males here is a simplification. The usual largest length, speeds and group size are estimates.
+     */
+    public static final FishBiology ARCTIC_GRAYLING = new FishBiology("Thymallus arcticus", 32.0, 33.0, 15.0, 55.0, 0.00813, 3.09, 1.0, 10.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.107, 36.0, null).withGiants(76.0);
+
+    /** Cold, clear rivers and lakes of Siberia, Alaska and northern Canada. How plentiful it is, is an estimate. */
+    public static final Habitat ARCTIC_GRAYLING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.85, -0.5, 0.45, 80, 1, 0.4, 8.0, 4, 10)
+        .nativeTo(Realm.SIBERIA, Realm.WESTERN_NORTH_AMERICA, Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes ARCTIC_GRAYLING_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 200 cm the longest, mature at 95.5 on average. The usual lengths, activity and
+     * both speeds are estimates.
+     */
+    public static final FishBiology SIBERIAN_STURGEON = new FishBiology("Acipenser baerii", 90.0, 90.0, 40.0, 150.0, 0.00257, 3.28, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.12, 0.025, FishBiology.ONE_COLOUR, null).withGiants(200.0);
+
+    /** The bottom of large rivers from the Ob to the Kolyma and of Lake Baikal, usually 1 to 8 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat SIBERIAN_STURGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.75, -0.5, 0.65, 200, 2, 1.0, 40.0, 1, 3)
+        .nativeTo(Realm.SIBERIA);
+
+    public static final FieldNotes SIBERIAN_STURGEON_NOTES = new FieldNotes(0, 200, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: commonly 6.8 cm, at most 18. Breeding males are brassy with a red side; both sexes
+     * can show some of it, and length does not really tell them apart, so that large ones are males here is a simplification. Speeds, group size and
+     * the usual largest length are estimates.
+     */
+    public static final FishBiology REDSIDE_SHINER = new FishBiology("Richardsonius balteatus", 9.0, 8.0, 4.0, 14.0, 0.00871, 3.06, 1.2, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.23, 9.0, null).withGiants(18.0);
+
+    /** Creeks, small rivers, ponds and lakes. How plentiful it is, is an estimate. */
+    public static final Habitat REDSIDE_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.5), 0.9, 0.1, 0.9, 40, 1, 0.3, 6.0, 8, 18)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes REDSIDE_SHINER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON, Food.PLANTS, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship and 8.1 cm without the tail fin as the longest follow FishBase. Male and female look alike, males at most with blacker
+     * fins. Females carry the eggs in the mouth. That it is active by day follows other mbuna; speeds, usual length and group size are estimates.
+     */
+    public static final FishBiology ELECTRIC_YELLOW_CICHLID = new FishBiology("Labidochromis caeruleus", 9.0, 7.0, 4.0, 8.1, 0.01445, 2.99, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.132, 0.17, FishBiology.ONE_COLOUR, null);
+
+    /** Rocky shores of Lake Malawi. We found no published depth, so the one here and how plentiful it is are estimates. */
+    public static final Habitat ELECTRIC_YELLOW_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.6), 0.7, 0.9, 2.5, 60, 2, 1.0, 25.0, 2, 5).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes ELECTRIC_YELLOW_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and 11.3 cm without the tail fin as the longest follow FishBase. Males are blue with black bars, females duller; that large
+     * ones are males here is a simplification, and the blotched and plain forms are left out. Females carry the eggs in the mouth. Speeds, usual
+     * length and group size are estimates.
+     */
+    public static final FishBiology ZEBRA_MBUNA = new FishBiology("Maylandia zebra", 12.0, 9.0, 4.0, 11.3, 0.01514, 2.97, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.153, 0.19, 9.3, null);
+
+    /** Rocky shores of Lake Malawi, 6 to 28 m deep; in the game also in shallower water. How plentiful it is, is an estimate. */
+    public static final Habitat ZEBRA_MBUNA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 0.9, 0.9, 2.5, 60, 2, 0.8, 28.0, 5, 12).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes ZEBRA_MBUNA_NOTES = new FieldNotes(6, 28, Food.PLANTS, Food.PLANKTON);
+
+    /**
+     * FishBase gives 25 cm as the longest and 22.5 as common; the length-weight relationship is that of its family. It lies half buried in the sand and
+     * darts at small fish. Males turn blue and golden, females stay blotched like a giraffe; that large ones are males here is a simplification. Usual
+     * length, speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology VENUSTUS_CICHLID = new FishBiology("Nimbochromis venustus", 20.0, 18.0, 9.0, 25.0, 0.01445, 2.99, 0.6, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.150, 0.18, 19.0, new Hunting(0.08, 0.35, 0.03, 1.0, 0.6));
+
+    /** Sandy bottom of Lake Malawi, 6 to 23 m deep; in the game also in shallower water. How plentiful it is, is an estimate. */
+    public static final Habitat VENUSTUS_CICHLID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0), 0.75, 0.9, 2.5, 120, 2, 1.0, 23.0, 1, 1).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes VENUSTUS_CICHLID_NOTES = new FieldNotes(6, 23, Food.FISH);
+
+    /**
+     * Length-weight relationship and 33 cm as the longest follow FishBase. The hump grows with age in both sexes, a little larger in males; otherwise they
+     * look alike. Adults also take small fish, which is left out. Usual length, speeds and group size are estimates.
+     */
+    public static final FishBiology FRONTOSA_CICHLID = new FishBiology("Cyphotilapia frontosa", 28.0, 24.0, 10.0, 33.0, 0.01445, 2.99, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.172, 0.21, FishBiology.ONE_COLOUR, null);
+
+    /** Rocky slopes of northern Lake Tanganyika, 5 to 50 m deep (Animal Diversity Web), mostly below 20; in the game also in shallower water. How plentiful it is, is an estimate. */
+    public static final Habitat FRONTOSA_CICHLID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0), 0.75, 0.9, 2.5, 150, 3, 1.5, 50.0, 3, 7).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes FRONTOSA_CICHLID_NOTES = new FieldNotes(5, 50, Food.MOLLUSCS, Food.FISH);
+
     private Species()
     {}
 

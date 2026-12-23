@@ -464,6 +464,27 @@ class EcologyTest
     }
 
     @Test
+    void cichlidsOfTheGreatLakesKeepToWarmStillWater()
+    {
+        for (Habitat habitat : List.of(Species.ELECTRIC_YELLOW_CICHLID_HABITAT, Species.ZEBRA_MBUNA_HABITAT, Species.VENUSTUS_CICHLID_HABITAT, Species.FRONTOSA_CICHLID_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.95, 1000) && habitat.accepts(WaterKind.STILL, 2.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.8, 1000) || habitat.accepts(WaterKind.RIVER, 2.0, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+    }
+
+    @Test
+    void fishOfColdRiversStayOutOfWarmOnes()
+    {
+        for (Habitat habitat : List.of(Species.SOCKEYE_SALMON_HABITAT, Species.BULL_TROUT_HABITAT, Species.WHITE_STURGEON_HABITAT, Species.SIBERIAN_TAIMEN_HABITAT, Species.ARCTIC_GRAYLING_HABITAT,
+            Species.SIBERIAN_STURGEON_HABITAT, Species.REDSIDE_SHINER_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.25, 1000) && habitat.accepts(WaterKind.STILL, 0.25, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000) || habitat.accepts(WaterKind.RIVER, 2.0, 1000) || habitat.accepts(WaterKind.SEA, 0.25, 1000));
+        }
+    }
+
+    @Test
     void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))

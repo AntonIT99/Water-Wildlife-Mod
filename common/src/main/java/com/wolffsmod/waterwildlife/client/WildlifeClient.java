@@ -184,6 +184,17 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GULPER_EEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("gulper_eel")));
         sink.register(WildlifeEntities.TRIPODFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tripodfish")));
         sink.register(WildlifeEntities.ABYSSAL_GRENADIER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("abyssal_grenadier")));
+        sink.register(WildlifeEntities.SOCKEYE_SALMON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sockeye_salmon")));
+        sink.register(WildlifeEntities.BULL_TROUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bull_trout")));
+        sink.register(WildlifeEntities.WHITE_STURGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("white_sturgeon")));
+        sink.register(WildlifeEntities.SIBERIAN_TAIMEN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("siberian_taimen")));
+        sink.register(WildlifeEntities.ARCTIC_GRAYLING.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arctic_grayling")));
+        sink.register(WildlifeEntities.SIBERIAN_STURGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("siberian_sturgeon")));
+        sink.register(WildlifeEntities.REDSIDE_SHINER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("redside_shiner")));
+        sink.register(WildlifeEntities.ELECTRIC_YELLOW_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("electric_yellow_cichlid")));
+        sink.register(WildlifeEntities.ZEBRA_MBUNA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("zebra_mbuna")));
+        sink.register(WildlifeEntities.VENUSTUS_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("venustus_cichlid")));
+        sink.register(WildlifeEntities.FRONTOSA_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("frontosa_cichlid")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

@@ -162,6 +162,26 @@ class RealmsTest
         assertTrue(japanese > 100 && australian > 100, japanese + " Japanese and " + australian + " Australian seas");
     }
 
+    /** Hot waters of regions that lack a shoal or a predator borrow from Africa, but the great lakes must not borrow themselves. */
+    @Test
+    void lakesOfEastAfricaNeedNoFishOfOtherRegions()
+    {
+        for (double temperature : new double[]{0.95, 1.2, 2.0})
+        {
+            int lakes = 0;
+            for (int x = 0; x < 2000; x++)
+            {
+                Set<Realm> realms = realms(x, WaterKind.STILL, temperature);
+                if (realms.iterator().next() != Realm.EAST_AFRICA)
+                    continue;
+                assertEquals(Set.of(Realm.EAST_AFRICA), realms);
+                Set<String> lake = community(x, WaterKind.STILL, temperature);
+                lakes += lake.contains("zebra_mbuna") || lake.contains("venustus_cichlid") || lake.contains("frontosa_cichlid") ? 1 : 0;
+            }
+            assertTrue(lakes > 100, lakes + " lakes with cichlids at " + temperature);
+        }
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {
@@ -177,7 +197,8 @@ class RealmsTest
             european += hasEuropean ? 1 : 0;
             american += hasAmerican ? 1 : 0;
         }
-        assertTrue(european > 400 && american > 400, european + " European and " + american + " American lakes");
+        // Every region with fish of this climate takes its share, so this only says that neither is crowded out.
+        assertTrue(european > 150 && american > 150, european + " European and " + american + " American lakes");
     }
 
     /** Whatever the seed puts first, the fish of the realms that are not known well must live somewhere. */

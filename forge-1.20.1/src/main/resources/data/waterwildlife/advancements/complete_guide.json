@@ -37,6 +37,9 @@
     "arapaima": {
       "trigger": "minecraft:impossible"
     },
+    "arctic_grayling": {
+      "trigger": "minecraft:impossible"
+    },
     "asian_sheepshead_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -80,6 +83,9 @@
       "trigger": "minecraft:impossible"
     },
     "brown_trout": {
+      "trigger": "minecraft:impossible"
+    },
+    "bull_trout": {
       "trigger": "minecraft:impossible"
     },
     "bullethead_parrotfish": {
@@ -139,6 +145,9 @@
     "eel_tailed_catfish": {
       "trigger": "minecraft:impossible"
     },
+    "electric_yellow_cichlid": {
+      "trigger": "minecraft:impossible"
+    },
     "elephantnose_fish": {
       "trigger": "minecraft:impossible"
     },
@@ -161,6 +170,9 @@
       "trigger": "minecraft:impossible"
     },
     "freshwater_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "frontosa_cichlid": {
       "trigger": "minecraft:impossible"
     },
     "garfish": {
@@ -334,6 +346,9 @@
     "red_seabream": {
       "trigger": "minecraft:impossible"
     },
+    "redside_shiner": {
+      "trigger": "minecraft:impossible"
+    },
     "redtail_catfish": {
       "trigger": "minecraft:impossible"
     },
@@ -361,10 +376,19 @@
     "siamese_fighting_fish": {
       "trigger": "minecraft:impossible"
     },
+    "siberian_sturgeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "siberian_taimen": {
+      "trigger": "minecraft:impossible"
+    },
     "sloanes_viperfish": {
       "trigger": "minecraft:impossible"
     },
     "small_spotted_catshark": {
+      "trigger": "minecraft:impossible"
+    },
+    "sockeye_salmon": {
       "trigger": "minecraft:impossible"
     },
     "sohal_surgeonfish": {
@@ -403,7 +427,13 @@
     "two_banded_seabream": {
       "trigger": "minecraft:impossible"
     },
+    "venustus_cichlid": {
+      "trigger": "minecraft:impossible"
+    },
     "wels_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "white_sturgeon": {
       "trigger": "minecraft:impossible"
     },
     "yellowfin_tuna": {
@@ -413,6 +443,9 @@
       "trigger": "minecraft:impossible"
     },
     "zander": {
+      "trigger": "minecraft:impossible"
+    },
+    "zebra_mbuna": {
       "trigger": "minecraft:impossible"
     },
     "zebrafish": {
