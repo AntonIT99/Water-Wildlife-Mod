@@ -473,10 +473,20 @@ running server: drops, recipes, saving, buckets, both ways of fishing, the field
 that it recovers from overfishing, that shoals are calm in a tank, and that a pair raises young there.
 
 ```powershell
-./gradlew runGameTestServer --continue
+python tools/check.py
 ```
 
-Read the result in each module's `run/gametest/logs/latest.log`; Gradle may report success without it.
+builds both versions and runs the unit tests and those game tests whose result the change can alter: none for texts and
+models, about a third for a new species, all for shared code. What has passed is remembered for every worktree. `--plan` only says
+what would run, `--quick` compiles and tests NeoForge without the game, `--all` runs everything.
+
+Single game tests or groups (`species`, `behaviour`, `cost`) run with:
+
+```powershell
+./gradlew :neoforge-1.21.1:runGameTestServer -PgameTests=species,barracudasHuntAndStayAShoal
+```
+
+Read the result in the module's `run/gametest/logs/latest.log`; Gradle may report success without it.
 
 One of these tests measures the **server cost** with four players and 200 to 230 of our animals, beside 240 vanilla
 cod. It fails if one of ours costs more than 1.5 cod, because a limit in milliseconds would judge the computer. In

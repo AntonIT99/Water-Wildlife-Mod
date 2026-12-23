@@ -30,8 +30,7 @@ git status && git fetch && git worktree list
 `git status` is clean or the changes are yours, there is no worktree of another session, and `git pull --ff-only` brings
 `master` up to date. Join all the same (below), so that a session that starts later sees you.
 
-**Not alone: take a worktree with its own branch**, and leave the main checkout to landing: uncommitted work in it once
-held up several finished sessions. Changes there that you did not make belong to somebody, so leave them alone.
+**Not alone: take a worktree with its own branch**, so that nobody's unfinished files get in the way of another. Changes there that you did not make belong to somebody, so leave them alone.
 If you were given another branch, by the user or by the session's own instructions as cloud sessions often are, stay on it.
 
 ```
@@ -182,13 +181,13 @@ there in three languages (`TranslationTest` checks this). A new kind of fact nee
 `client/guide/SpeciesPages` if it is published and tells the player how the animal lives. Our own estimates, such as
 speeds and shoal sizes, stay out of the guide.
 
-Then `./gradlew spotlessApply build`, and after it `python .claude/skills/add-species/scripts/pages.py <name>`: it breaks
+Then `python tools/check.py --quick`, and `python .claude/skills/add-species/scripts/pages.py <name>`: it breaks
 the lines of the field guide as the game does, in all three languages, and reports a page whose text does not fit. Shorten
 the text or name fewer foods until it reports none.
 
 ## 4. Test it in the game
 
-Clients run on ports 9896 (NeoForge) and 9897 (Forge). Check on NeoForge; the build and the game tests cover Forge. Start
+Clients run on ports 9896 (NeoForge) and 9897 (Forge). Check on NeoForge; `tools/check.py` covers Forge. Start
 both with `--both` only if the species needed something that differs between the versions, and check that part there.
 If you have joined, `sessions.py list` names your port: write it instead of 9896 below.
 
@@ -199,7 +198,7 @@ python .claude/skills/add-species/scripts/look.py 9896 <name> <scratch>/shots
 python .claude/skills/add-species/scripts/clients.py stop
 ```
 
-Starting takes a minute or more, and so do the others: run them in the background or with a long timeout. After a
+Starting takes half a minute, pictures about 20 seconds a species, a visit about 10 seconds a place. Several species with commas share one world. After a
 correction, `look.py … --only single,guide` takes just the pictures concerned.
 
 `--stand-in` lets a species without a model borrow the perch's, in the build folder only, so spawning can
@@ -246,9 +245,10 @@ to do yourself in the generator script. Never edit the generated files by hand.
 
 ## 6. Finish
 
-- `./gradlew spotlessCheck build` passes.
-- Commit, on `master` if "Where to work" allows it, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py --all`: `git status`
-  has to stay clean.
+- `python tools/check.py` passes. Once, here at the end: it runs what the species can break, on both versions.
+- Commit, on `master` if "Where to work" allows it, in English and without AI attribution. Then run the generators in `tools/species/` of
+  **your** species and `tools/items.py --names`: `git status` has to stay clean. All generators and `--all` only after a
+  change to the shared modules there, for that takes minutes.
 - Show the user pictures from the game: side, three-quarter view, sizes, shoal. Report the facts, what is
   estimated, what was checked on which version, and what is still weak. Then wait for their feedback.
 - If something here was wrong or missing, correct this skill in the same change.

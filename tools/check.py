@@ -28,6 +28,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PAGES = '.claude/skills/add-species/scripts/pages.py'
 GRADLE = str(ROOT / ('gradlew.bat' if sys.platform == 'win32' else 'gradlew'))
 NEOFORGE, FORGE = MODULES = ('neoforge-1.21.1', 'forge-1.20.1')
 SPECIES, BEHAVIOUR, COST = GROUPS = ('species', 'behaviour', 'cost')
@@ -196,6 +197,10 @@ def check(everything, plan):
     describe(needed, before)
     if plan:
         return
+    # Some seconds for the field guide in all languages.
+    pages = subprocess.run([sys.executable, PAGES], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+    if pages.returncode or ' 0 pages too long' not in pages.stdout:
+        raise SystemExit(pages.stdout + pages.stderr)
     built, failed = run(needed, 'build') if needed else (gradle('build'), {})
     if keys() != before:
         raise SystemExit('files were changed meanwhile: run this again')

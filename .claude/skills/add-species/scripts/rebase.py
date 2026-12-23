@@ -125,7 +125,7 @@ def main():
     changed = git('status', '--porcelain')
     print('\n' + git('log', '--oneline', f'{options.onto}..HEAD'))
     print(('written anew by tools/items.py, commit it:\n' + changed) if changed else 'nothing left to commit')
-    print('now read "git diff ' + options.onto + ' --stat", run spotlessApply, for joined lists may be too long, then the build and the game tests on both versions')
+    print('land.py goes on by itself. If you ran this alone: read "git diff ' + options.onto + ' --stat", then tools/check.py')
 
 
 if __name__ == '__main__':

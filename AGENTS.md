@@ -10,8 +10,8 @@ AI per animal.
 
 ## Two versions, one branch
 
-- Every feature works on both versions. A change is finished when `./gradlew build` passes, which builds
-  and tests both.
+- Every feature works on both versions. A change is finished when `python tools/check.py` passes, which builds and
+  tests both as far as the change can reach.
 - Write code in `common/`. It must not name a loader (`LoaderBoundaryTest` checks this) and must stay
   within Java 17.
 - When an API differs, add a small class to `platform` in **both** modules with the same name and the
@@ -46,18 +46,30 @@ AI per animal.
   spawner. Keep `ecology` free of Minecraft and test its rules there.
 - Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.
 
-## Testing in the game
+## Testing
 
-- The build, the unit tests and the game tests always run on both versions. Checks by hand in a running game need only
-  NeoForge, unless the change touches what differs: `platform`, access transformers, data or metadata of one module,
-  or drawing and screens. Then look at just that part on Forge too. Behaviour, habitats, balance and pictures are shared
-  code and need one version.
+Testing is there to find faults, not to be repeated. It may not take longer than the work it checks.
+
+- `python tools/check.py` decides what to run and remembers what has passed, for all worktrees together. Do not run
+  `gradlew build` or `runGameTestServer` by hand instead, do not add `--all` to be safe, and never test again what is
+  unchanged. `--quick` is for in between: some seconds, NeoForge only, no game. `--all` is for a release, a new Minecraft,
+  loader or GeckoLib, or when the user asks.
+- Check once, when a piece of work is complete, not after every file.
+- A test that fails is read, not repeated: `check.py` itself gives a test of behaviour one second try. If that passes
+  it says UNSTABLE: go on, and name the test in your report. If the test covers what you changed, mend it. Never run a
+  test in a loop to see how often it fails, unless mending that test is the task.
+- Another session's commit is no reason to test by hand or to start the game again. `land.py` checks the combined result.
+- A new game test has a fixed outcome: put the animals where they need to be, look at one fact, and end as soon as it is
+  seen. Prefer a unit test. Give it to a group in `dev/GameTestSelection` if the facts of any species can break it.
+- Checks by hand in a running game need only NeoForge, unless the change touches what differs: `platform`, access
+  transformers, data or metadata of one module, or drawing and screens. Then look at just that part on Forge too.
+  Behaviour, habitats, balance and pictures are shared code and need one version.
+- Look at the game in English only. `TranslationTest` and `pages.py`, which `check.py` runs, cover German and French.
 - Use `runClientBridge` and the ports in `README.md`. Check that `/health` answers for *this* project's
   client, for example by its `waterwildlife` source: another project's client may hold a port.
 - Do not rebuild while a driven client is running; quit it through `/quit` first.
-- `runGameTestServer` starts a dedicated server without a player. NeoForge's refuses to start until the
-  mod has at least one game test, and Gradle still reports success: read
-  `run/gametest/logs/latest.log`, not only the build result.
+- `runGameTestServer` starts a dedicated server without a player, in a flat world with a fixed seed. Gradle reports
+  success even if it never started, so the result is in `run/gametest/logs/latest.log`; `check.py` reads it.
 - One of our animals may cost at most as much as 1.5 vanilla cod. The game test for the server cost measures it; do
   not raise the limit to make it pass.
 - `/world` needs `/leave` first when a world is open.

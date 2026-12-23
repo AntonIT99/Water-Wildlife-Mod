@@ -78,16 +78,15 @@ python .claude/skills/add-species/scripts/entries.py <scratch>/batch.toml
 Read its diff. By hand remain the tests, `CHANGELOG.md` and what is special about a species, such as sounds or a body plan.
 Read the guide texts of similar species side by side, so that they are told apart.
 
-Compile and run the unit tests as soon as the code is complete. That needs neither models nor the game.
+`python tools/check.py --quick` as soon as the code is complete. That needs neither models nor the game.
 
 ## 4. When all models are there
 
 1. Look at every agent's previews and send corrections now: a fault seen here costs no start of the game.
 2. Put the measured values of the reports into `Species` and the boxes.
 3. `python tools/items.py --names`, once.
-4. `./gradlew spotlessApply build --parallel --continue`, `python .claude/skills/add-species/scripts/pages.py` for the
-   texts of all species in all languages, then `./gradlew runGameTestServer --continue`. Read both
-   `latest.log`s. What a game test can prove, such as a fish keeping to its home, need not be watched in the client.
+4. `python tools/check.py`, once for the whole batch: build, unit tests, the texts of all pages and the game tests that
+   species can break. What a game test can prove, such as a fish keeping to its home, need not be watched in the client.
 
 If one species is far behind the others, finish the others without it rather than start the game for each.
 
@@ -98,7 +97,7 @@ One client, NeoForge, one check after the other, because they all use the same w
 ```
 python .claude/skills/add-species/scripts/clients.py start
 python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region indo_pacific --biomes lukewarm_ocean --at 3000,3032 --at 291,10798
-for name in <name> <name> <name>; do python .claude/skills/add-species/scripts/look.py 9896 $name <scratch>/shots; done
+python .claude/skills/add-species/scripts/look.py 9896 <name>,<name>,<name> <scratch>/shots
 python .claude/skills/add-species/scripts/clients.py stop
 ```
 
@@ -115,28 +114,26 @@ python .claude/skills/add-species/scripts/clients.py stop
 
 ## 6. Back to master, from a worktree
 
-Land as soon as the batch is finished: every other batch that lands first makes the rebase longer. One session lands at
-a time, in the order in which they asked. No messages are needed for that.
+Land as soon as the batch is finished: every other batch that lands first makes the rebase longer. Commit, then in the
+background:
 
-1. Commit. Then ask for your turn, in the background: `python .claude/skills/add-species/scripts/sessions.py turn`. It
-   ends when the turn is yours. Do not ask before you are finished, for the others then wait for you.
-2. While you wait, you can `rebase.py --onto <branch ahead of you>` and test that. If it lands unchanged, only step 5 is left.
-3. `python .claude/skills/add-species/scripts/rebase.py`. It keeps the entries of both sides in the registries, language
-   files, tests and tables, and writes generated files anew. It stops at what needs a decision, such as a sentence both
-   sides changed, or code both built: settle that, `git add` it, and run the script again. Correct sentences that
-   count or list species, and read the diff of `CHANGELOG.md` and `README.md`.
-4. `./gradlew spotlessApply build --parallel --continue`, `pages.py`, then `./gradlew runGameTestServer --parallel --continue`,
-   on the combined result. Commit what Spotless wrapped anew. Start the game again only if master brought species of your guilds and
-   climate, which now share their room, or a change to spawning or the guide: one visit with `habitat.py` and one page do.
-5. In the main checkout, if it is clean: `git merge --ff-only <branch>`. If it is not clean, tell the user whose changes
-   are in the way, and `leave`, so that nobody waits for you.
-6. At once: `sessions.py leave`. Then remove your worktree and branch.
+```
+python .claude/skills/add-species/scripts/land.py
+```
 
-If the turn does not come for long, `sessions.py list` says who has it. Ask that session, or the user; never delete
-another one's entry. Entries whose worktree is gone vanish by themselves.
+It rebases, keeps the entries of both sides, runs `tools/check.py` and moves `master` forward. Nobody waits for anybody: if
+another session lands meanwhile, it starts over by itself, and what has passed is not run again.
 
-A test that fails here and passed before: first see whether Gradle was stopped from outside ("stop command received"), then
-look for what the other batch brought. Do not run it again until it passes.
+- It stops at what needs a decision, such as a sentence both sides changed or code both built. Settle that, `git add` it
+  and run it again.
+- Read the diff of `CHANGELOG.md` and `README.md` for sentences that count or list species.
+- **Do not start the game again**, and do not take pictures again, because others have landed. The only reason is a
+  conflict in code for spawning, behaviour or the guide that you settled by hand: then look at just that.
+- A test that fails here and passed before: look for what the other batch brought.
+- If the main checkout has unfinished changes in the same files, it says so and leaves your branch as it is. Do not wait
+  for that: tell the user the branch and whose changes are in the way, and finish.
+
+Then remove your worktree and branch.
 
 ## 7. Finish
 
