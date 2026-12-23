@@ -55,12 +55,14 @@ final class SpeciesPages
         page.faded(Component.literal(species.biology().scientificName()).withStyle(ChatFormatting.ITALIC));
         page.space(3);
         page.text(Component.translatable(KEY + species.id()));
-        // As low as it goes, so that a long name and text have room above.
-        page.toFoot(entry.isCaught() ? 5 : 3);
         FishBiology biology = species.biology();
+        Component common = Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength())));
+        Component large = Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())));
+        // As low as it goes, so that a long name and text have room above. The size of a giant can take two lines.
+        page.toFoot((entry.isCaught() ? 3 : 1) + page.lines(common) + page.lines(large));
         page.heading(Component.translatable(KEY + "size"));
-        page.fact(Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength()))));
-        page.fact(Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength()))));
+        page.fact(common);
+        page.fact(large);
         if (!entry.isCaught())
             return;
         page.heading(Component.translatable(KEY + "longest_catch", entry.day()));

@@ -56,6 +56,12 @@ final class Print
         this.y = foot() - lines * LINE;
     }
 
+    /** How many lines a fact takes. */
+    int lines(Component fact)
+    {
+        return this.font.split(fact, GuideScreen.PRINT_WIDTH - INDENT).size();
+    }
+
     /** A heading with something short at the other end of its line. */
     void heading(Component text, String end)
     {
