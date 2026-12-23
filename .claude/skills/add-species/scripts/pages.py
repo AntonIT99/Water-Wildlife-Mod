@@ -19,8 +19,6 @@ FONT = 'assets/minecraft/'
 # The weight from which FishStacks shows no decimal, and the styles that lie in wait for prey.
 WHOLE = {'grams': 10, 'kilograms': 100}
 WAITING = ('LURKING', 'RESTING')
-# Measured in pictures of the right page: how far its text may reach down, and the start of the arrow in its corner.
-ABOVE_ARROW, BESIDE_ARROW = 152, 104
 
 
 def constant(file, name):
@@ -51,7 +49,7 @@ def advances():
 
 class Page:
     def __init__(self, widths, width):
-        self.widths, self.width, self.used, self.end = widths, width, 0, 0
+        self.widths, self.width, self.used = widths, width, 0
 
     def measure(self, text, bold=False):
         # Letters outside the picture fonts come from Unifont, at most 9 wide.
@@ -66,7 +64,6 @@ class Page:
             text = text[space + 1:] if space >= 0 else text[max(end, 1):]
             lines += 1
         self.used += lines * 9
-        self.end = indent + self.measure(text, bold)
 
     def name(self, text):
         """In bold, and broken after hyphens too."""
@@ -93,7 +90,7 @@ def split(arguments):
 def constants():
     """The arguments of every constant in biology/Species."""
     text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\);', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.nativeTo\([^)]*\))?;', text, re.S)}
 
 
 def climates(low, high, salt):
@@ -122,7 +119,10 @@ def pages(species, facts, texts, widths, width):
     left.write(fish[0].strip('"'))
     left.used += 3
     left.write(say(species))
-    # The longest catch stands in two lines at the foot.
+    # At the foot, with the longest catch in two lines.
+    left.write(say('size'))
+    left.write(say('size.common', size(round(float(fish[2])))), 4)
+    left.write(say('size.large', size(round(float(fish[4])))), 4)
     left.used += 2 * 9
 
     right.write(say('lives_in'))
@@ -133,10 +133,6 @@ def pages(species, facts, texts, widths, width):
     found = climates(float(habitat[3]), float(habitat[4]), bool({'coast', 'sea', 'deep_sea'} & set(kinds)))
     named = [say('climate.' + climate) for climate in found]
     right.write(say('climate', say('climate.range', named[0], named[-1]) if len(named) > 1 else ''.join(named)), 4)
-    right.used += 4
-    right.write(say('size'))
-    right.write(say('size.common', size(round(float(fish[2])))), 4)
-    right.write(say('size.large', size(round(float(fish[4])))), 4)
     right.used += 4
     right.write(say('way_of_life'))
     # Of company, the longest text that can apply.
@@ -163,13 +159,13 @@ def main():
     names = options.species or [key.rsplit('.', 1)[1] for key in texts['en_us'] if key.startswith('entity.waterwildlife.')]
     facts, widths = constants(), advances()
     width, height = constant('GuideScreen.java', 'PRINT_WIDTH'), constant('Print.java', 'PRINT_HEIGHT')
+    # The map stands at the foot of the right page.
+    world = constant('RangeMap.java', 'HEIGHT')
     full = 0
     for species in names:
         for language in LANGUAGES:
             left, right = pages(species, facts, texts[language], widths, width)
-            # On the right a last line may stand beside the arrow, if it is short enough.
-            room = ABOVE_ARROW + (9 if right.end < BESIDE_ARROW else 0)
-            for side, over in (('left', left.used - height), ('right', right.used - room)):
+            for side, over in (('left', left.used - height), ('right', right.used - (height - world))):
                 if over > 0:
                     full += 1
                     print(f'{language} {species}: the {side} page is {-(-over // 9)} line(s) too long')
