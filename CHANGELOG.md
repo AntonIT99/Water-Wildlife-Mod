@@ -58,6 +58,13 @@ New animals of the Pacific.
   are mildly venomous.
 - Yellowfin tuna, up to 1.9 m long: fast hunters that roam lukewarm and warm seas in schools and never stop.
 
+New animals in the fresh waters of Europe.
+
+- Brown trout hold their place in cold streams, gudgeon search the ground beneath them in small groups, and shoals of
+  common bream dig in the mud of lakes and slow rivers.
+- Tench and wels catfish rest by day and wake up after dark. Wels are the giants of deep temperate rivers.
+- Zander hunt near the bottom of large lakes and rivers.
+
 Also:
 
 - Male rainbow wrasses, cuckoo wrasses, parrotfish, sea goldies and sheephead have icons of their own, as items and in the bucket.

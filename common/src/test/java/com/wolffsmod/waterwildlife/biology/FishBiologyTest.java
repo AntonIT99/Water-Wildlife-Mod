@@ -147,6 +147,18 @@ class FishBiologyTest
     }
 
     @Test
+    void europeanFreshwaterFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.150, Species.BROWN_TROUT.massKilograms(25.0), 0.005);
+        // The heaviest on record weighed 220 g, 7.5 kg, 6 kg, 20 kg and 130 kg. Most of the longest came from other fish.
+        assertTrue(Species.GUDGEON.massKilograms(21.0) < 0.22);
+        assertEquals(7.5, Species.TENCH.massKilograms(84.0), 0.5);
+        assertTrue(Species.COMMON_BREAM.massKilograms(75.0) < 6.0);
+        assertTrue(Species.ZANDER.massKilograms(110.0) < 20.0);
+        assertEquals(130.0, Species.WELS_CATFISH.massKilograms(273.0), 15.0);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

@@ -155,6 +155,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Chinese perch, *Siniperca chuatsi* | Rivers, lakes, ponds and swamps of cold and temperate climates, from 2 m of depth | 15–70 cm, mostly around 35 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
 | Zebrafish, *Danio rerio* | Lakes, ponds, swamps and rivers of warm climates, such as jungles | 2–5 cm, mostly around 3 | Shoals of 8–20 in open water by day; rests at night |
 | Golden mahseer, *Tor putitora* | Rivers, sometimes lakes, of warm climates, from 2 m of depth | 25–150 cm, mostly around 65 | Groups of 2–4 in open water, alone from 100 cm; day and night |
+| Brown trout, *Salmo trutta* | Rivers, lakes and ponds of cold and mild climates | 12–70 cm, mostly around 25 | Alone; stays in one place for minutes at a time, by day and by night |
+| Gudgeon, *Gobio gobio* | Rivers, lakes and ponds of cold and temperate climates | 6–19 cm, mostly around 12 | Groups of 4–8 near the bottom by day; rests at night |
+| Tench, *Tinca tinca* | Lakes, ponds, swamps and slow rivers of temperate climates | 15–65 cm, mostly around 32 | Alone or in twos and threes near the bottom at night; rests by day |
+| Common bream, *Abramis brama* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 15–75 cm, mostly around 38 | Groups of 4–7 near the bottom, by day and by night |
+| Zander, *Sander lucioperca* | Lakes and rivers of cold and temperate climates, from 3 m of depth | 20–110 cm, mostly around 50 | Alone near the bottom, by day and by night. Hunts fish up to 40 % of its own length |
+| Wels catfish, *Silurus glanis* | Rivers, lakes and swamps of temperate climates, from 3 m of depth | 40–250 cm, mostly around 110 | Alone; lies in wait near the bottom at night, rests by day. Hunts fish up to 30 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -187,8 +193,8 @@ Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom,
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
 lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, coral hind, lingcod, bass, gar,
-piranha or Chinese perch and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts aside; then the
-hunter waits for half a minute.
+piranha, Chinese perch, zander or wels and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts
+aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 

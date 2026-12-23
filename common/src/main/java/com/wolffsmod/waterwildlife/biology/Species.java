@@ -843,6 +843,93 @@ public final class Species
 
     public static final FieldNotes GOLDEN_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
 
+    // Fresh waters of Europe.
+
+    /**
+     * FishBase gives the length-weight relationship and 140 cm as the longest. Its common 72 cm include those that grow
+     * up at sea; ours stay in fresh water, so lengths are estimates, as are speeds. Adults hold and defend a place in
+     * the current. It takes drifting insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and at
+     * night (Ovidio and others). Males only differ by a hooked jaw when they spawn. Large ones eat fish too, which is
+     * left out.
+     */
+    public static final FishBiology BROWN_TROUT = new FishBiology("Salmo trutta", 35.0, 25.0, 12.0, 70.0, 0.00871, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+
+    /** Cool, clear streams first of all, lakes too, from the far north to the mountains of the south. How plentiful it is, is an estimate. */
+    public static final Habitat BROWN_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.3, WaterKind.STILL, 0.15), 0.8, -0.5, 0.75, 80, 1, 0.5, 6.0, 1, 1).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes BROWN_TROUT_NOTES = new FieldNotes(0, 28, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 12 cm as common and 21 as the longest. It
+     * shoals on the ground and is normally active by day. Speeds and shoal size are estimates.
+     */
+    public static final FishBiology GUDGEON = new FishBiology("Gobio gobio", 12.0, 12.0, 6.0, 19.0, 0.00708, 3.12, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.13, 0.13, FishBiology.ONE_COLOUR, null);
+
+    /** Sand and gravel in rivers of every size, from mountain streams on, and in lakes. How plentiful it is, is an estimate. */
+    public static final Habitat GUDGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, 0.0, 0.9, 60, 1, 0.5, 8.0, 4, 8).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives the length-weight relationship, 84 cm as the longest and 20 as common, which are mostly young ones;
+     * the usual length here is an estimate. It is strictly active at night (Herrero and others 2005). The sexes only
+     * differ in the size of the pelvic fins. Speeds and group size are estimates.
+     */
+    public static final FishBiology TENCH = new FishBiology("Tinca tinca", 40.0, 32.0, 15.0, 65.0, 0.01122, 3.02, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.16, 0.13, FishBiology.ONE_COLOUR, null);
+
+    /** Warm, shallow, weedy lakes and backwaters with a muddy ground, rarely in the current. How plentiful it is, is an estimate. */
+    public static final Habitat TENCH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.75, 0.3, 0.9, 100, 1, 0.5, 6.0, 1, 3)
+        .nativeTo(Realm.EUROPE, Realm.ASIA);
+
+    public static final FieldNotes TENCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives the length-weight relationship, 82 cm as the longest and 25 as common, which are mostly young ones;
+     * the usual length here is an estimate. Large shoals keep to open water by day and come to the shore at night (Lake
+     * Constance, Schulz and Berg 1987). Spawning males only add white tubercles. Speeds and shoal size are estimates;
+     * real shoals are larger.
+     */
+    public static final FishBiology COMMON_BREAM = new FishBiology("Abramis brama", 40.0, 38.0, 15.0, 75.0, 0.00759, 3.14, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, FishBiology.ONE_COLOUR, null);
+
+    /** Lakes and slow rivers with a soft ground. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_BREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.3), 0.85, 0.0, 0.9, 250, 2, 1.0, 12.0, 4, 7)
+        .nativeTo(Realm.EUROPE, Realm.ASIA);
+
+    public static final FieldNotes COMMON_BREAM_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 50 cm as common and 100 without the tail fin
+     * as the longest. It moves most at dusk (Poulet and others 2005), but at other hours too. The largest prey found was
+     * 0.63 of its own length; most of what it takes is much smaller (Bautzen Reservoir), so ours stops earlier. Spawning
+     * males only grow darker. Speeds, the other prey sizes, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology ZANDER = new FishBiology("Sander lucioperca", 60.0, 50.0, 20.0, 110.0, 0.00589, 3.12, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.12, 0.1, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.0, 0.6));
+
+    /** Large, murky rivers and lakes rich in food, usually below 2 m. How plentiful it is, is an estimate. */
+    public static final Habitat ZANDER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9), 0.6, 0.2, 0.9, 300, 3, 2.0, 20.0, 1, 1).nativeTo(Realm.EUROPE,
+        Realm.ASIA);
+
+    public static final FieldNotes ZANDER_NOTES = new FieldNotes(2, 30, Food.FISH);
+
+    /**
+     * FishBase gives the length-weight relationship and 273 cm as the longest; the usual length is an estimate, and the
+     * giants are left out. It hunts at night and spends the day in holes and under roots. It also takes frogs, birds and
+     * other animals; ours can only eat fish. Speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology WELS_CATFISH = new FishBiology("Silurus glanis", 150.0, 110.0, 40.0, 250.0, 0.00631, 2.99, 0.4, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.17, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6));
+
+    /** Large lowland rivers, their backwaters and deep lakes; it needs warm summers. How plentiful it is, is an estimate. */
+    public static final Habitat WELS_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.2), 0.4, 0.5, 0.9, 400, 3, 2.0, 30.0, 1, 1)
+        .nativeTo(Realm.EUROPE, Realm.ASIA);
+
+    public static final FieldNotes WELS_CATFISH_NOTES = new FieldNotes(0, 30, Food.FISH, Food.FROGS);
+
     private Species()
     {}
 }

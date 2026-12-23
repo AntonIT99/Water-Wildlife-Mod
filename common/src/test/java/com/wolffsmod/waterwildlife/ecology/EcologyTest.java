@@ -378,4 +378,34 @@ class EcologyTest
         assertTrue(trout.accepts(WaterKind.RIVER, 0.25, 1000) && trout.accepts(WaterKind.STILL, 0.25, 1000));
         assertFalse(trout.accepts(WaterKind.RIVER, 0.8, 1000) || trout.accepts(WaterKind.SWAMP, 0.25, 1000) || trout.accepts(WaterKind.COAST, 0.25, 1000));
     }
+
+    @Test
+    void europeanFishKeepToColdAndTemperateFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.BROWN_TROUT_HABITAT, Species.GUDGEON_HABITAT, Species.TENCH_HABITAT, Species.COMMON_BREAM_HABITAT, Species.ZANDER_HABITAT, Species.WELS_CATFISH_HABITAT))
+        {
+            for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.RIVER})
+            {
+                assertTrue(habitat.accepts(kind, 0.7, 1000));
+                // Jungle and desert
+                assertFalse(habitat.accepts(kind, 0.95, 1000) || habitat.accepts(kind, 2.0, 1000));
+            }
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.5, 1000) || habitat.accepts(WaterKind.SEA, 0.5, 1000));
+        }
+        assertTrue(Species.BROWN_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.BROWN_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertTrue(Species.TENCH_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000) && !Species.TENCH_HABITAT.accepts(WaterKind.STILL, 0.25, 1000));
+        assertTrue(Species.WELS_CATFISH_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) && !Species.WELS_CATFISH_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000));
+    }
+
+    /** Every trout holds a place of its own, so other fish have to make up most of a stream. */
+    @Test
+    void aBrownTroutIsNotTheOnlySmallFishOfAStream()
+    {
+        List<Fish> stream = List.of(PERCH, ROACH, new Fish("rainbow_trout", Species.RAINBOW_TROUT_HABITAT), new Fish("brown_trout", Species.BROWN_TROUT_HABITAT));
+        int crowded = 0;
+        for (int x = 0; x < 1000; x++)
+            for (Map.Entry<Fish, Double> entry : Community.of(1L, x, 3, WaterKind.RIVER, 0.25, 200, Realms.MIXED, stream).entrySet())
+                crowded += entry.getKey().id().equals("brown_trout") && entry.getValue() > 0.5 ? 1 : 0;
+        assertTrue(crowded < 20, crowded + " of 1000 streams");
+    }
 }

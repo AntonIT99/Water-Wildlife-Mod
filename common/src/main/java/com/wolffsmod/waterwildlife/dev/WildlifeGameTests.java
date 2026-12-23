@@ -71,6 +71,8 @@ public final class WildlifeGameTests
     /** Waters for the tests that need a whole region: far from the basins and from each other. */
     private static final int FIRST_LAKE = 20;
     private static final int LAKE_DEPTH = 6;
+    private static final long NOON = 6000;
+    private static final long MIDNIGHT = 18000;
 
     /** The most that one of our animals may cost, measured in cod. In milliseconds it would judge the computer. */
     private static final double COST_LIMIT = 1.5;
@@ -375,6 +377,53 @@ public final class WildlifeGameTests
             helper.assertTrue(shoal.stream().mapToInt(WildFish::catches).sum() > 0, "They have caught nothing after " + shoal.stream().mapToInt(WildFish::strikes).sum() + " strikes");
             helper.assertTrue(shoal.stream().anyMatch(fish -> fish.shoalSize() == shoal.size()), "They are no longer one shoal");
         });
+    }
+
+    /** A perch is up by day, a tench by night, and the other one lies on the bottom meanwhile. Alone in its batch, because it moves the sun. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.time", timeoutTicks = 3000)
+    public static void someFishRestAtNightAndOthersByDay(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildFish perch = add(level, species("european_perch"), helper.absoluteVec(new Vec3(6.5, 4.5, 10.5)), 22.0);
+        WildFish tench = add(level, species("tench"), helper.absoluteVec(new Vec3(14.5, 4.5, 10.5)), 32.0);
+        double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
+        long before = level.getDayTime();
+        boolean[] night = {false};
+        List<Vec3> perchWas = new ArrayList<>();
+        List<Vec3> tenchWas = new ArrayList<>();
+        level.setDayTime(NOON);
+        helper.onEachTick(() ->
+        {
+            // Without a player near them animals stop swimming about.
+            List.of(perch, tench).forEach(fish -> fish.setNoActionTime(0));
+            perchWas.add(perch.position());
+            tenchWas.add(tench.position());
+        });
+        helper.succeedWhen(() ->
+        {
+            WildFish resting = night[0] ? perch : tench;
+            double rested = distanceOverFiveSeconds(night[0] ? perchWas : tenchWas);
+            double swum = distanceOverFiveSeconds(night[0] ? tenchWas : perchWas);
+            String who = resting.species().id() + (night[0] ? " at night" : " by day");
+            helper.assertTrue(resting.getY() - bottom < 0.1 && rested < 0.3, who + " is " + (resting.getY() - bottom) + " above the bottom and swam " + rested);
+            // A tench is slow: it covers 0.8 blocks in this time.
+            helper.assertTrue(swum > 0.5, "Beside a resting " + who + " the other one only swam " + swum);
+            if (!night[0])
+            {
+                night[0] = true;
+                level.setDayTime(MIDNIGHT);
+                perchWas.clear();
+                tenchWas.clear();
+                helper.fail("The night is still to come");
+            }
+            level.setDayTime(before);
+        });
+    }
+
+    private static double distanceOverFiveSeconds(List<Vec3> places)
+    {
+        return places.size() < 100 ? Double.NaN : places.get(places.size() - 100).distanceTo(places.get(places.size() - 1));
     }
 
     // ---- the field guide

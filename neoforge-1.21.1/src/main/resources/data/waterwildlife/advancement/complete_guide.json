@@ -28,6 +28,9 @@
     "ayu": {
       "trigger": "minecraft:impossible"
     },
+    "brown_trout": {
+      "trigger": "minecraft:impossible"
+    },
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
@@ -41,6 +44,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_bluestripe_snapper": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_bream": {
       "trigger": "minecraft:impossible"
     },
     "common_roach": {
@@ -80,6 +86,9 @@
       "trigger": "minecraft:impossible"
     },
     "golden_shiner": {
+      "trigger": "minecraft:impossible"
+    },
+    "gudgeon": {
       "trigger": "minecraft:impossible"
     },
     "haddock": {
@@ -157,13 +166,22 @@
     "tambaqui": {
       "trigger": "minecraft:impossible"
     },
+    "tench": {
+      "trigger": "minecraft:impossible"
+    },
     "two_banded_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "wels_catfish": {
       "trigger": "minecraft:impossible"
     },
     "yellowfin_tuna": {
       "trigger": "minecraft:impossible"
     },
     "yellowmouth_barracuda": {
+      "trigger": "minecraft:impossible"
+    },
+    "zander": {
       "trigger": "minecraft:impossible"
     },
     "zebrafish": {

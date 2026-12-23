@@ -87,6 +87,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.CHINESE_PERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chinese_perch")));
         sink.register(WildlifeEntities.ZEBRAFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("zebrafish")));
         sink.register(WildlifeEntities.GOLDEN_MAHSEER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("golden_mahseer")));
+        sink.register(WildlifeEntities.BROWN_TROUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("brown_trout")));
+        sink.register(WildlifeEntities.GUDGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("gudgeon")));
+        sink.register(WildlifeEntities.TENCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tench")));
+        sink.register(WildlifeEntities.COMMON_BREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_bream")));
+        sink.register(WildlifeEntities.ZANDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("zander")));
+        sink.register(WildlifeEntities.WELS_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("wels_catfish")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

@@ -67,6 +67,12 @@ machines: just vanilla waters that feel alive.
 | Chinese perch, *Siniperca chuatsi* | Rivers, lakes and swamps, cold to temperate, near the bottom | 15–70 cm |
 | Zebrafish, *Danio rerio* | Jungle lakes, swamps and rivers | 2–5 cm |
 | Golden mahseer, *Tor putitora* | Jungle rivers and lakes | 25–150 cm |
+| Brown trout, *Salmo trutta* | Cold and mild rivers and lakes, near the bottom | 12–70 cm |
+| Gudgeon, *Gobio gobio* | Cold and temperate rivers and lakes, near the bottom | 6–19 cm |
+| Tench, *Tinca tinca* | Temperate lakes, swamps and rivers, near the bottom, at night | 15–65 cm |
+| Common bream, *Abramis brama* | Cold and temperate lakes, rivers and swamps, near the bottom | 15–75 cm |
+| Zander, *Sander lucioperca* | Cold and temperate lakes and rivers, near the bottom | 20–110 cm |
+| Wels catfish, *Silurus glanis* | Temperate rivers, lakes and swamps, near the bottom, at night | 40–250 cm |
 
 More are on the way.
 
