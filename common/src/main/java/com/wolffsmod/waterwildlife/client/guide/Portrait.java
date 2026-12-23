@@ -33,7 +33,7 @@ final class Portrait
     private static final float TIP = 60.0F;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
-    private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, -1.0F).normalize();
+    private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
     private static final Vector3f SECOND_LIGHT = new Vector3f(-0.2F, -1.0F, 0.0F).normalize();
 
     /** What each of two animals leaves of its share of the picture for its sign. */
@@ -134,8 +134,9 @@ final class Portrait
         PoseStack pose = graphics.pose();
         pose.pushPose();
         pose.translate(x, y, IN_FRONT_OF_PAGE);
-        // On a screen, down is up. Only the matrix of places: mirrored normals would light the fish from inside.
+        // On a screen, down is up. The normals are mirrored too, because GeckoLib tells by them which side of a fin the reader sees.
         pose.last().pose().scale((float) scale, (float) scale, (float) -scale);
+        pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         if (isFlat(fish))
             pose.mulPose(Axis.XP.rotationDegrees(-TIP));

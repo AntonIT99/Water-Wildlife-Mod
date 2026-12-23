@@ -31,6 +31,7 @@ Waters that remember.
 - Existing worlds start with full waters. Their lakes may hold other species than before.
 - Rare giants: about one fish in 200 grows beyond the usual largest size of its species, up to the longest on record.
   The field guide names that length.
+- Fins no longer turn black on a fish that lies on land, nor in the field guide.
 
 New animals in fresh water: six fish of Japan, China and India.
 

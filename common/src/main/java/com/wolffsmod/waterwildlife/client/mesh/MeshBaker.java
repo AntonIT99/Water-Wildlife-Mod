@@ -24,6 +24,12 @@ final class MeshBaker
 {
     private static final int QUAD = 4;
     private static final float UNITS_PER_BLOCK = 16.0F;
+    /**
+     * GeckoLib lights the side of a face that the viewer sees only where a cube has no thickness, and asks its size for
+     * nothing else. Our fins are single sheets, but often slanted, or on one bone with a piece of the body: with the true size
+     * they were dark from their other side, as on a fish lying on land. On the closed body this changes nothing.
+     */
+    private static final Vec3 LIT_FROM_BOTH_SIDES = Vec3.ZERO;
 
     private MeshBaker()
     {}
@@ -38,20 +44,10 @@ final class MeshBaker
         double uScale = normalized ? 1.0 : 1.0 / textureWidth;
         double vScale = normalized ? 1.0 : 1.0 / textureHeight;
 
-        Vector3f min = new Vector3f(Float.POSITIVE_INFINITY);
-        Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY);
         GeoQuad[] quads = new GeoQuad[polygons.length];
         for (int i = 0; i < polygons.length; i++)
-        {
             quads[i] = quad(mesh, polygons[i], uScale, vScale);
-            for (GeoVertex vertex : quads[i].vertices())
-            {
-                min.min(vertex.position());
-                max.max(vertex.position());
-            }
-        }
-        Vec3 size = new Vec3(max.sub(min).mul(UNITS_PER_BLOCK));
-        return new GeoCube(quads, Vec3.ZERO, Vec3.ZERO, size, 0.0, false);
+        return new GeoCube(quads, Vec3.ZERO, Vec3.ZERO, LIT_FROM_BOTH_SIDES, 0.0, false);
     }
 
     private static GeoQuad quad(PolyMesh mesh, double[][] polygon, double uScale, double vScale)

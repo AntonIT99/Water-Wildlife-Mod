@@ -68,9 +68,24 @@ class MeshBakerTest
         assertThrows(IllegalArgumentException.class, () -> bake(false, UVS, line));
     }
 
+    /** GeckoLib does so where a cube has no thickness along the direction the face looks in. */
+    @Test
+    void slantedFinIsLitFromBothSides()
+    {
+        double[] slanted = {0, 0, 0, -16, 0, 8, -16, 16, 8, 0, 16, 0};
+        GeoCube fin = bake(false, UVS, slanted, new double[][]{{0, 0, 0}, {1, 0, 1}, {2, 0, 2}, {3, 0, 3}});
+
+        assertEquals(0.0, fin.size().get(fin.quads()[0].direction().getAxis()));
+    }
+
     private static GeoCube bake(boolean normalized, double[] uvs, double[][] polygon)
     {
+        return bake(normalized, uvs, POSITIONS, polygon);
+    }
+
+    private static GeoCube bake(boolean normalized, double[] uvs, double[] positions, double[][] polygon)
+    {
         PolysUnion polygons = new PolysUnion(new double[][][]{polygon}, null);
-        return MeshBaker.bake(new PolyMesh(normalized, WRONG_NORMALS, polygons, POSITIONS, uvs), 64, 64);
+        return MeshBaker.bake(new PolyMesh(normalized, WRONG_NORMALS, polygons, positions, uvs), 64, 64);
     }
 }
