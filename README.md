@@ -195,6 +195,14 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Australian lungfish, *Neoceratodus forsteri* | Rivers and lakes from temperate climate to jungles | 60–140 cm, rarely to 170, mostly around 100 | Alone near the bottom at night; rests by day. Comes up for air every ten minutes |
 | Eel-tailed catfish, *Tandanus tandanus* | Lakes, ponds, rivers and swamps from temperate climate to jungles | 15–70 cm, rarely to 90, mostly around 45 | Alone near the bottom at night; rests by day. Its spines are venomous |
 | Barramundi, *Lates calcarifer* | Rivers, lakes and swamps of jungles, savannas and deserts, and warm coasts | 25–140 cm, rarely to 180, mostly around 80 | Alone near the bottom, day and night; waits for fish up to 50 % of its own length |
+| Brook trout, *Salvelinus fontinalis* | Rivers, lakes and ponds of cold climates | 10–60 cm, rarely to 86, mostly around 25 | Alone; stays in one place for minutes at a time by day, rests at night |
+| Topmouth gudgeon, *Pseudorasbora parva* | Lakes, ponds, swamps and rivers of cold and temperate climates | 3–12 cm, rarely to 12.5, mostly around 7 | Shoals of 8–16 in open water by day; rests at night. From 8.5 cm all are dark males |
+| Lake Constance whitefish, *Coregonus wartmanni* | Lakes of cold and mild climates, from 4 m of depth | 15–50 cm, mostly around 35 | Shoals of 5–10 in open water, day and night |
+| European chub, *Squalius cephalus* | Rivers, sometimes lakes, of cold and temperate climates | 12–65 cm, mostly around 35 | Groups of 2–4 in open water, alone from 35 cm; day and night |
+| Common dace, *Leuciscus leuciscus* | Rivers of cold and temperate climates | 8–30 cm, rarely to 40, mostly around 20 | Shoals of 6–14 in open water by day; rests at night |
+| Ruffe, *Gymnocephalus cernua* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 5–25 cm, rarely to 29, mostly around 12 | Groups of 3–6 near the bottom, day and night |
+| Common rudd, *Scardinius erythrophthalmus* | Lakes, ponds, swamps and slow rivers of cold and temperate climates | 8–45 cm, rarely to 61.7, mostly around 20 | Shoals of 5–12 in open water by day; rests at night |
+| Lake char, *Salvelinus umbla* | Lakes of cold climates, from 4 m of depth | 12–70 cm, mostly around 30 | Groups of 2–5 near the bottom, alone from 45 cm; day and night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

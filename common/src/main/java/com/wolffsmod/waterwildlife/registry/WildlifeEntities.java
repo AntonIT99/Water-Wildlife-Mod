@@ -13,6 +13,7 @@ import com.wolffsmod.waterwildlife.entity.AustralianLungfish;
 import com.wolffsmod.waterwildlife.entity.Ayu;
 import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
+import com.wolffsmod.waterwildlife.entity.BrookTrout;
 import com.wolffsmod.waterwildlife.entity.BrownTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
@@ -20,8 +21,10 @@ import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.ChinesePerch;
 import com.wolffsmod.waterwildlife.entity.CommonBluestripeSnapper;
 import com.wolffsmod.waterwildlife.entity.CommonBream;
+import com.wolffsmod.waterwildlife.entity.CommonDace;
 import com.wolffsmod.waterwildlife.entity.CommonOctopus;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
+import com.wolffsmod.waterwildlife.entity.CommonRudd;
 import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
@@ -30,6 +33,7 @@ import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.EelTailedCatfish;
 import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
+import com.wolffsmod.waterwildlife.entity.EuropeanChub;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
@@ -43,6 +47,8 @@ import com.wolffsmod.waterwildlife.entity.Gudgeon;
 import com.wolffsmod.waterwildlife.entity.Haddock;
 import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
 import com.wolffsmod.waterwildlife.entity.KlunzingersWrasse;
+import com.wolffsmod.waterwildlife.entity.LakeChar;
+import com.wolffsmod.waterwildlife.entity.LakeConstanceWhitefish;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.LesserSandEel;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
@@ -74,6 +80,7 @@ import com.wolffsmod.waterwildlife.entity.RedSeaClownfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaPicassoTriggerfish;
 import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
+import com.wolffsmod.waterwildlife.entity.Ruffe;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
@@ -83,6 +90,7 @@ import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
 import com.wolffsmod.waterwildlife.entity.Tench;
+import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -196,6 +204,14 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<KlunzingersWrasse>> KLUNZINGERS_WRASSE = fish("klunzingers_wrasse", KlunzingersWrasse::new, 0.08F, 0.033F);
 
     public static final Supplier<EntityType<IndianOceanCrocodilefish>> INDIAN_OCEAN_CROCODILEFISH = fish("indian_ocean_crocodilefish", IndianOceanCrocodilefish::new, 0.325F, 0.06F);
+    public static final Supplier<EntityType<BrookTrout>> BROOK_TROUT = fish("brook_trout", BrookTrout::new, 0.20F, 0.10F);
+    public static final Supplier<EntityType<TopmouthGudgeon>> TOPMOUTH_GUDGEON = fish("topmouth_gudgeon", TopmouthGudgeon::new, 0.05F, 0.03F);
+    public static final Supplier<EntityType<LakeConstanceWhitefish>> LAKE_CONSTANCE_WHITEFISH = fish("lake_constance_whitefish", LakeConstanceWhitefish::new, 0.26F, 0.10F);
+    public static final Supplier<EntityType<EuropeanChub>> EUROPEAN_CHUB = fish("european_chub", EuropeanChub::new, 0.26F, 0.11F);
+    public static final Supplier<EntityType<CommonDace>> COMMON_DACE = fish("common_dace", CommonDace::new, 0.13F, 0.06F);
+    public static final Supplier<EntityType<Ruffe>> RUFFE = fish("ruffe", Ruffe::new, 0.08F, 0.04F);
+    public static final Supplier<EntityType<CommonRudd>> COMMON_RUDD = fish("common_rudd", CommonRudd::new, 0.16F, 0.09F);
+    public static final Supplier<EntityType<LakeChar>> LAKE_CHAR = fish("lake_char", LakeChar::new, 0.23F, 0.09F);
 
     public static final Supplier<EntityType<MurrayCod>> MURRAY_COD = fish("murray_cod", MurrayCod::new, 0.52F, 0.31F);
 
@@ -301,7 +317,15 @@ public final class WildlifeEntities
         new WildSpecies("murray_river_rainbowfish", MURRAY_RIVER_RAINBOWFISH, Species.MURRAY_RIVER_RAINBOWFISH, Species.MURRAY_RIVER_RAINBOWFISH_HABITAT, Species.MURRAY_RIVER_RAINBOWFISH_NOTES),
         new WildSpecies("australian_lungfish", AUSTRALIAN_LUNGFISH, Species.AUSTRALIAN_LUNGFISH, Species.AUSTRALIAN_LUNGFISH_HABITAT, Species.AUSTRALIAN_LUNGFISH_NOTES),
         new WildSpecies("eel_tailed_catfish", EEL_TAILED_CATFISH, Species.EEL_TAILED_CATFISH, Species.EEL_TAILED_CATFISH_HABITAT, Species.EEL_TAILED_CATFISH_NOTES),
-        new WildSpecies("barramundi", BARRAMUNDI, Species.BARRAMUNDI, Species.BARRAMUNDI_HABITAT, Species.BARRAMUNDI_NOTES));
+        new WildSpecies("barramundi", BARRAMUNDI, Species.BARRAMUNDI, Species.BARRAMUNDI_HABITAT, Species.BARRAMUNDI_NOTES),
+        new WildSpecies("brook_trout", BROOK_TROUT, Species.BROOK_TROUT, Species.BROOK_TROUT_HABITAT, Species.BROOK_TROUT_NOTES),
+        new WildSpecies("topmouth_gudgeon", TOPMOUTH_GUDGEON, Species.TOPMOUTH_GUDGEON, Species.TOPMOUTH_GUDGEON_HABITAT, Species.TOPMOUTH_GUDGEON_NOTES),
+        new WildSpecies("lake_constance_whitefish", LAKE_CONSTANCE_WHITEFISH, Species.LAKE_CONSTANCE_WHITEFISH, Species.LAKE_CONSTANCE_WHITEFISH_HABITAT, Species.LAKE_CONSTANCE_WHITEFISH_NOTES),
+        new WildSpecies("european_chub", EUROPEAN_CHUB, Species.EUROPEAN_CHUB, Species.EUROPEAN_CHUB_HABITAT, Species.EUROPEAN_CHUB_NOTES),
+        new WildSpecies("common_dace", COMMON_DACE, Species.COMMON_DACE, Species.COMMON_DACE_HABITAT, Species.COMMON_DACE_NOTES),
+        new WildSpecies("ruffe", RUFFE, Species.RUFFE, Species.RUFFE_HABITAT, Species.RUFFE_NOTES),
+        new WildSpecies("common_rudd", COMMON_RUDD, Species.COMMON_RUDD, Species.COMMON_RUDD_HABITAT, Species.COMMON_RUDD_NOTES),
+        new WildSpecies("lake_char", LAKE_CHAR, Species.LAKE_CHAR, Species.LAKE_CHAR_HABITAT, Species.LAKE_CHAR_NOTES));
 
     private WildlifeEntities()
     {}
@@ -419,6 +443,14 @@ public final class WildlifeEntities
         sink.accept(AUSTRALIAN_LUNGFISH.get(), WildFish.createAttributes().build());
         sink.accept(EEL_TAILED_CATFISH.get(), WildFish.createAttributes().build());
         sink.accept(BARRAMUNDI.get(), WildFish.createAttributes().build());
+        sink.accept(BROOK_TROUT.get(), WildFish.createAttributes().build());
+        sink.accept(TOPMOUTH_GUDGEON.get(), WildFish.createAttributes().build());
+        sink.accept(LAKE_CONSTANCE_WHITEFISH.get(), WildFish.createAttributes().build());
+        sink.accept(EUROPEAN_CHUB.get(), WildFish.createAttributes().build());
+        sink.accept(COMMON_DACE.get(), WildFish.createAttributes().build());
+        sink.accept(RUFFE.get(), WildFish.createAttributes().build());
+        sink.accept(COMMON_RUDD.get(), WildFish.createAttributes().build());
+        sink.accept(LAKE_CHAR.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -511,6 +543,14 @@ public final class WildlifeEntities
         sink.register(AUSTRALIAN_LUNGFISH.get(), OpenWater::canSpawn);
         sink.register(EEL_TAILED_CATFISH.get(), OpenWater::canSpawn);
         sink.register(BARRAMUNDI.get(), OpenWater::canSpawn);
+        sink.register(BROOK_TROUT.get(), OpenWater::canSpawn);
+        sink.register(TOPMOUTH_GUDGEON.get(), OpenWater::canSpawn);
+        sink.register(LAKE_CONSTANCE_WHITEFISH.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_CHUB.get(), OpenWater::canSpawn);
+        sink.register(COMMON_DACE.get(), OpenWater::canSpawn);
+        sink.register(RUFFE.get(), OpenWater::canSpawn);
+        sink.register(COMMON_RUDD.get(), OpenWater::canSpawn);
+        sink.register(LAKE_CHAR.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

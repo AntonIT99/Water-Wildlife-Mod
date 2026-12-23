@@ -1207,6 +1207,119 @@ public final class Species
 
     public static final FieldNotes INDIAN_OCEAN_CROCODILEFISH_NOTES = new FieldNotes(1, 15, Food.CRUSTACEANS, Food.FISH);
 
+    /**
+     * Length-weight relationship follows FishBase; the longest on record has 86 cm, most stay far smaller, so the
+     * lengths here are estimates, as are speeds. It is a char, not a trout. Tagged ones in a lake of Newfoundland were
+     * active by day all year and much less at night. Spawning males turn a deep red and get a hooked jaw; since size
+     * does not tell the sexes apart, ours wear the colours of the rest of the year. Large ones eat fish too, which is
+     * left out.
+     */
+    public static final FishBiology BROOK_TROUT = new FishBiology("Salvelinus fontinalis", 30.0, 25.0, 10.0, 60.0, 0.00912, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.143, 0.14, FishBiology.ONE_COLOUR, null).withGiants(86.0);
+
+    /** Cold, clear creeks and small rivers first of all, lakes too, in the east of North America. How plentiful it is, is an estimate. */
+    public static final Habitat BROOK_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.4, WaterKind.STILL, 0.25), 0.8, -0.5, 0.65, 80, 1, 0.5, 6.0, 1, 1)
+        .nativeTo(Realm.NORTH_AMERICA);
+
+    public static final FieldNotes BROOK_TROUT_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 8 cm as common and 12.5 as the longest. Males
+     * are the larger and darker sex (Pinder 2005, Kottelat and Freyhof 2007); from what length all are males is an
+     * estimate, for the lengths of both overlap. Speeds, shoal size and rest at night are estimates.
+     */
+    public static final FishBiology TOPMOUTH_GUDGEON = new FishBiology("Pseudorasbora parva", 8.0, 7.0, 3.0, 12.0, 0.00776, 3.13, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.25, 8.5, null).withGiants(12.5);
+
+    /** Weedy ponds, small lakes and channels from the Amur to the Pearl River. Europe has it only since the 1960s. How plentiful it is, is an estimate. */
+    public static final Habitat TOPMOUTH_GUDGEON_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.4), 0.8, 0.15, 0.9, 40, 1, 0.3, 4.0, 8,
+        16).nativeTo(Realm.ASIA);
+
+    public static final FieldNotes TOPMOUTH_GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 50 cm as the longest and maturity at 30 to 35 cm; its length-weight relationship is that of related
+     * fish. It keeps to open water and never settles on the ground, so it does not rest here. The sexes look alike but
+     * for the tubercles of spawning time. Speeds and shoal size are estimates.
+     */
+    public static final FishBiology LAKE_CONSTANCE_WHITEFISH = new FishBiology("Coregonus wartmanni", 40.0, 35.0, 15.0, 50.0, 0.00457, 3.13, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 16,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.13, FishBiology.ONE_COLOUR, null);
+
+    /** Really a single lake, Lake Constance. Here deep lakes of cold and mild climates in Europe have it. How plentiful it is, is an estimate. */
+    public static final Habitat LAKE_CONSTANCE_WHITEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.6), 0.5, -0.2, 0.8, 300, 4, 1.0, 40.0, 5, 10).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes LAKE_CONSTANCE_WHITEFISH_NOTES = new FieldNotes(0, 60, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives the length-weight relationship, 60 cm without the tail fin as the longest and 30 as common, which
+     * includes young ones. Young ones shoal, adults live alone. Tagged chub in the upper Rhône showed no steady rhythm
+     * of day and night (Allouche and others 1999). Speeds and shoal size are estimates. The largest live mostly on
+     * fish, which is left out. The sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_CHUB = new FishBiology("Squalius cephalus", 40.0, 35.0, 12.0, 65.0, 0.00724, 3.13, 1.0, 9.0, 35.0, 10, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.156, 0.12, FishBiology.ONE_COLOUR, null);
+
+    /** Rivers with riffles and pools, seldom lakes. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_CHUB_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.15), 0.85, 0.2, 0.9, 80, 1, 0.3, 6.0, 2, 4)
+        .nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes EUROPEAN_CHUB_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS, Food.FISH);
+
+    /**
+     * FishBase gives the length-weight relationship, 40 cm as the longest, rarely over 30, and 15 as common, which are
+     * mostly young ones. Tagged dace in the English Frome spent day and night in different places (Clough and Ladle
+     * 1997); that they rest at night is an estimate, as are speeds and shoal size. The sexes look alike.
+     */
+    public static final FishBiology COMMON_DACE = new FishBiology("Leuciscus leuciscus", 20.0, 20.0, 8.0, 30.0, 0.00631, 3.15, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.155, FishBiology.ONE_COLOUR, null).withGiants(40.0);
+
+    /** Large streams and rivers with some current over gravel. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_DACE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.8, 0.0, 0.85, 80, 1, 0.3, 5.0, 6, 14).nativeTo(Realm.EUROPE, Realm.ASIA);
+
+    public static final FieldNotes COMMON_DACE_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives the length-weight relationship, 12 cm as common and 25 as the longest; one of
+     * 29 cm is reported from the Elbe (Hölker and Hammer 1994). It feeds by day in one lake
+     * (Kålås 1995) and by night in others, for its sense of touch needs no light. The sexes look alike. Speeds and
+     * group size are estimates.
+     */
+    public static final FishBiology RUFFE = new FishBiology("Gymnocephalus cernua", 12.0, 12.0, 5.0, 25.0, 0.00955, 3.0, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.155, FishBiology.ONE_COLOUR, null).withGiants(29.0);
+
+    /** Lakes and slow rivers with a soft ground, the more so the murkier they are. How plentiful it is, is an estimate. */
+    public static final Habitat RUFFE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.6), 0.85, 0.0, 0.85, 80, 2, 1.0, 40.0, 3, 6).nativeTo(Realm.EUROPE,
+        Realm.ASIA);
+
+    public static final FieldNotes RUFFE_NOTES = new FieldNotes(2, 85, Food.INVERTEBRATES, Food.WORMS, Food.PLANKTON);
+
+    /**
+     * FishBase gives the length-weight relationship, 61.7 cm as the longest and 20 as common. It takes insects from the
+     * surface and, when it is warm, many plants. The sexes look alike. Speeds, shoal size and rest at night are
+     * estimates.
+     */
+    public static final FishBiology COMMON_RUDD = new FishBiology("Scardinius erythrophthalmus", 25.0, 20.0, 8.0, 45.0, 0.00776, 3.16, 0.9, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.18, FishBiology.ONE_COLOUR, null).withGiants(61.7);
+
+    /** Weedy lakes, ponds and backwaters, seldom in the current. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_RUDD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.2), 0.8, 0.2, 0.9, 60, 1, 0.2, 3.0, 5, 12)
+        .nativeTo(Realm.EUROPE, Realm.ASIA);
+
+    public static final FieldNotes COMMON_RUDD_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.PLANKTON);
+
+    /**
+     * Austrian sources give 25 to 35 cm as normal and 5 kg for the largest; the length-weight relationship of FishBase is
+     * that of related fish. Spawning males are the reddest, but size does not tell the sexes apart, so all have the same
+     * orange belly here. A few grow large on fish, which is left out. Speeds, group size and activity are estimates.
+     */
+    public static final FishBiology LAKE_CHAR = new FishBiology("Salvelinus umbla", 35.0, 30.0, 12.0, 70.0, 0.00977, 3.04, 1.0, 9.0, 45.0, 8, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.116, 0.11, FishBiology.ONE_COLOUR, null);
+
+    /** Deep, cold lakes in and around the Alps. How plentiful it is, is an estimate. */
+    public static final Habitat LAKE_CHAR_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.5), 0.6, -0.5, 0.7, 150, 4, 3.0, 60.0, 2, 5).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes LAKE_CHAR_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
     private Species()
     {}
 

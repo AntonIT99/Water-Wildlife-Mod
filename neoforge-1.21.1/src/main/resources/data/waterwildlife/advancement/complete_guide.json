@@ -49,6 +49,9 @@
     "bluecheek_butterflyfish": {
       "trigger": "minecraft:impossible"
     },
+    "brook_trout": {
+      "trigger": "minecraft:impossible"
+    },
     "brown_trout": {
       "trigger": "minecraft:impossible"
     },
@@ -70,10 +73,16 @@
     "common_bream": {
       "trigger": "minecraft:impossible"
     },
+    "common_dace": {
+      "trigger": "minecraft:impossible"
+    },
     "common_octopus": {
       "trigger": "minecraft:impossible"
     },
     "common_roach": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_rudd": {
       "trigger": "minecraft:impossible"
     },
     "copper_rockfish": {
@@ -98,6 +107,9 @@
       "trigger": "minecraft:impossible"
     },
     "emperor_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_chub": {
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
@@ -137,6 +149,12 @@
       "trigger": "minecraft:impossible"
     },
     "klunzingers_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "lake_char": {
+      "trigger": "minecraft:impossible"
+    },
+    "lake_constance_whitefish": {
       "trigger": "minecraft:impossible"
     },
     "largemouth_bass": {
@@ -232,6 +250,9 @@
     "regal_blue_tang": {
       "trigger": "minecraft:impossible"
     },
+    "ruffe": {
+      "trigger": "minecraft:impossible"
+    },
     "saddled_seabream": {
       "trigger": "minecraft:impossible"
     },
@@ -257,6 +278,9 @@
       "trigger": "minecraft:impossible"
     },
     "tench": {
+      "trigger": "minecraft:impossible"
+    },
+    "topmouth_gudgeon": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {

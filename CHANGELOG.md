@@ -110,6 +110,11 @@ New animals in the fresh waters of Europe.
   common bream dig in the mud of lakes and slow rivers.
 - Tench and wels catfish rest by day and wake up after dark. Wels are the giants of deep temperate rivers.
 - Zander hunt near the bottom of large lakes and rivers.
+- Chub and dace in the current, rudd with blood-red fins in weedy lakes, and ruffe that search the ground day and night.
+- Lake char and Lake Constance whitefish in deep, cold lakes: they need at least 4 m of water.
+
+New in the fresh waters of other continents: the brook trout of North America with its marbled back, and the topmouth gudgeon
+of East Asia, whose larger males are dark. In Europe both were only released by people, so they do not live in its region.
 - Resting fish now lie down on the bottom instead of hovering a little above it.
 
 Also:

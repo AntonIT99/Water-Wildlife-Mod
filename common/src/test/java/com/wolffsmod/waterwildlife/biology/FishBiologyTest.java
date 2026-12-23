@@ -230,6 +230,12 @@ class FishBiologyTest
         assertTrue(Species.COMMON_BREAM.massKilograms(75.0) < 6.0);
         assertTrue(Species.ZANDER.massKilograms(110.0) < 20.0);
         assertEquals(130.0, Species.WELS_CATFISH.massKilograms(273.0), 15.0);
+        // The heaviest on record weighed 6.6 kg, 8 kg, 1 kg, 400 g and 5 kg.
+        assertTrue(Species.BROOK_TROUT.massKilograms(60.0) < 6.6);
+        assertTrue(Species.EUROPEAN_CHUB.massKilograms(65.0) < 8.0);
+        assertTrue(Species.COMMON_DACE.massKilograms(40.0) < 1.0);
+        assertTrue(Species.RUFFE.massKilograms(29.0) < 0.4);
+        assertTrue(Species.LAKE_CHAR.massKilograms(70.0) < 5.0);
     }
 
     @Test

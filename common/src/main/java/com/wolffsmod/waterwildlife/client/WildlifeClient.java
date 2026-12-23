@@ -124,6 +124,14 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.AUSTRALIAN_LUNGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("australian_lungfish")));
         sink.register(WildlifeEntities.EEL_TAILED_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("eel_tailed_catfish")));
         sink.register(WildlifeEntities.BARRAMUNDI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("barramundi")));
+        sink.register(WildlifeEntities.BROOK_TROUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("brook_trout")));
+        sink.register(WildlifeEntities.TOPMOUTH_GUDGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("topmouth_gudgeon")));
+        sink.register(WildlifeEntities.LAKE_CONSTANCE_WHITEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lake_constance_whitefish")));
+        sink.register(WildlifeEntities.EUROPEAN_CHUB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_chub")));
+        sink.register(WildlifeEntities.COMMON_DACE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_dace")));
+        sink.register(WildlifeEntities.RUFFE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ruffe")));
+        sink.register(WildlifeEntities.COMMON_RUDD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_rudd")));
+        sink.register(WildlifeEntities.LAKE_CHAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lake_char")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

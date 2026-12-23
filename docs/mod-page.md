@@ -103,6 +103,14 @@ machines: just vanilla waters that feel alive.
 | Australian lungfish, *Neoceratodus forsteri* | Rivers and lakes, temperate to jungle | 60–140 cm |
 | Eel-tailed catfish, *Tandanus tandanus* | Fresh water, temperate to jungle, near the bottom | 15–70 cm |
 | Barramundi, *Lates calcarifer* | Hot rivers, lakes and swamps, and warm coasts | 25–140 cm |
+| Brook trout, *Salvelinus fontinalis* | Cold rivers and lakes, near the bottom | 10–60 cm |
+| Topmouth gudgeon, *Pseudorasbora parva* | Cold and temperate lakes, swamps and rivers | 3–12 cm |
+| Lake Constance whitefish, *Coregonus wartmanni* | Deep lakes of cold and mild climates, in open water | 15–50 cm |
+| European chub, *Squalius cephalus* | Cold and temperate rivers, sometimes lakes, in open water | 12–65 cm |
+| Common dace, *Leuciscus leuciscus* | Cold and temperate rivers, in open water | 8–30 cm |
+| Ruffe, *Gymnocephalus cernua* | Cold and temperate lakes and rivers, near the bottom | 5–25 cm |
+| Common rudd, *Scardinius erythrophthalmus* | Cold and temperate lakes and swamps, sometimes rivers | 8–45 cm |
+| Lake char, *Salvelinus umbla* | Deep, cold lakes, near the bottom | 12–70 cm |
 
 More are on the way.
 

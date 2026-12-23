@@ -481,4 +481,22 @@ class EcologyTest
             assertFalse(habitat.accepts(WaterKind.COAST, 1.6, 1000) || habitat.accepts(WaterKind.SEA, 1.6, 1000));
         }
     }
+
+    @Test
+    void riverFishAndLakeFishOfEuropeKeepApart()
+    {
+        assertTrue(Species.COMMON_DACE_HABITAT.accepts(WaterKind.RIVER, 0.7, 1000) && !Species.COMMON_DACE_HABITAT.accepts(WaterKind.STILL, 0.7, 1000));
+        assertTrue(Species.EUROPEAN_CHUB_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) && !Species.EUROPEAN_CHUB_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertTrue(Species.COMMON_RUDD_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000) && !Species.COMMON_RUDD_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+        assertTrue(Species.RUFFE_HABITAT.accepts(WaterKind.STILL, 0.25, 1000) && !Species.RUFFE_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000));
+        for (Habitat habitat : List.of(Species.LAKE_CHAR_HABITAT, Species.LAKE_CONSTANCE_WHITEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.25, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.25, 1000) || habitat.accepts(WaterKind.STILL, 0.95, 1000));
+            // A pond is too small.
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.25, 100));
+        }
+        assertTrue(Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertTrue(Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && !Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+    }
 }
