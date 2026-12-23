@@ -70,6 +70,17 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.CUCKOO_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("cuckoo_wrasse")));
         sink.register(WildlifeEntities.EUROPEAN_SEABASS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_seabass")));
         sink.register(WildlifeEntities.POLLACK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pollack")));
+        sink.register(WildlifeEntities.SEA_GOLDIE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sea_goldie")));
+        sink.register(WildlifeEntities.POWDER_BLUE_TANG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("powder_blue_tang")));
+        sink.register(WildlifeEntities.COMMON_BLUESTRIPE_SNAPPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_bluestripe_snapper")));
+        sink.register(WildlifeEntities.ORIENTAL_SWEETLIPS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("oriental_sweetlips")));
+        sink.register(WildlifeEntities.CORAL_HIND.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("coral_hind")));
+        sink.register(WildlifeEntities.DASH_AND_DOT_GOATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dash_and_dot_goatfish")));
+        sink.register(WildlifeEntities.GARIBALDI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("garibaldi")));
+        sink.register(WildlifeEntities.CALIFORNIA_SHEEPHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("california_sheephead")));
+        sink.register(WildlifeEntities.COPPER_ROCKFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("copper_rockfish")));
+        sink.register(WildlifeEntities.LINGCOD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lingcod")));
+        sink.register(WildlifeEntities.YELLOWFIN_TUNA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellowfin_tuna")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

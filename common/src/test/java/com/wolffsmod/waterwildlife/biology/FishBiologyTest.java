@@ -111,6 +111,30 @@ class FishBiologyTest
     }
 
     @Test
+    void indianOceanFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.017, Species.SEA_GOLDIE.massKilograms(10.0), 0.001);
+        assertEquals(0.136, Species.POWDER_BLUE_TANG.massKilograms(20.0), 0.005);
+        assertEquals(0.215, Species.COMMON_BLUESTRIPE_SNAPPER.massKilograms(25.0), 0.005);
+        assertEquals(1.229, Species.ORIENTAL_SWEETLIPS.massKilograms(45.0), 0.03);
+        assertEquals(0.355, Species.CORAL_HIND.massKilograms(30.0), 0.01);
+        assertEquals(0.411, Species.DASH_AND_DOT_GOATFISH.massKilograms(30.0), 0.01);
+    }
+
+    @Test
+    void pacificFishWeighWhatIsPublished()
+    {
+        assertEquals(0.302, Species.GARIBALDI.massKilograms(25.0), 0.01);
+        assertEquals(1.344, Species.CALIFORNIA_SHEEPHEAD.massKilograms(45.0), 0.03);
+        assertEquals(0.892, Species.COPPER_ROCKFISH.massKilograms(40.0), 0.02);
+        // The stock assessment of 2021: females of 100 cm weigh 10 kg.
+        assertEquals(10.0, Species.LINGCOD.massKilograms(100.0), 0.1);
+        assertEquals(28.2, Species.YELLOWFIN_TUNA.massKilograms(120.0), 0.5);
+        // The heaviest on record weighed 200 kg; ours end below the giants.
+        assertTrue(Species.YELLOWFIN_TUNA.massKilograms(190.0) < 200.0);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

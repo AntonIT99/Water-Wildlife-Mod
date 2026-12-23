@@ -175,6 +175,8 @@ running shows the old build, and that has cost hours.
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
   river -484,-740; desert river -32,10976; jungle river 6184,744; lukewarm coast with a river mouth 6800,800;
   warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
+  Visit warm seas by these coordinates, never with `--biomes warm_ocean`: seed 1 has none near its start, and the
+  search blocked the server until the client hung.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
 - **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as

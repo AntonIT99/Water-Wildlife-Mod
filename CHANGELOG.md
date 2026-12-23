@@ -29,7 +29,23 @@ New animals along lukewarm coasts.
 - Yellowmouth barracuda: long silver hunters that roam open water in schools.
 - Red scorpionfish: lies still on the bottom, hard to see, and snaps at small fish that come too near. Its spines are venomous,
   so mind where you put your feet.
-- Male rainbow wrasses, cuckoo wrasses and parrotfish have icons of their own, as items and in the bucket.
+
+New animals of the Indian Ocean, on warm reefs.
+
+- Sea goldies in orange clouds, led by a few violet-pink males, and the coral hind that hunts them.
+- Powder blue tang, common bluestripe snapper, oriental sweetlips, and the dash-and-dot goatfish, which feels for food in the
+  sand with two long barbels.
+
+New animals of the Pacific.
+
+- Garibaldi and California sheephead in temperate seas. Large sheephead are males in black and red.
+- Copper rockfish and lingcod in cold and temperate seas. The lingcod lies in wait on the bottom; the spines of the rockfish
+  are mildly venomous.
+- Yellowfin tuna, up to 1.9 m long: fast hunters that roam lukewarm and warm seas in schools and never stop.
+
+Also:
+
+- Male rainbow wrasses, cuckoo wrasses, parrotfish, sea goldies and sheephead have icons of their own, as items and in the bucket.
 
 ## 0.2.0 – not published yet
 

@@ -25,13 +25,28 @@
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
+    "california_sheephead": {
+      "trigger": "minecraft:impossible"
+    },
     "channel_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_bluestripe_snapper": {
       "trigger": "minecraft:impossible"
     },
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
+    "copper_rockfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "coral_hind": {
+      "trigger": "minecraft:impossible"
+    },
     "cuckoo_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "dash_and_dot_goatfish": {
       "trigger": "minecraft:impossible"
     },
     "dusky_grouper": {
@@ -49,6 +64,9 @@
     "freshwater_angelfish": {
       "trigger": "minecraft:impossible"
     },
+    "garibaldi": {
+      "trigger": "minecraft:impossible"
+    },
     "golden_shiner": {
       "trigger": "minecraft:impossible"
     },
@@ -56,6 +74,9 @@
       "trigger": "minecraft:impossible"
     },
     "largemouth_bass": {
+      "trigger": "minecraft:impossible"
+    },
+    "lingcod": {
       "trigger": "minecraft:impossible"
     },
     "longnose_gar": {
@@ -79,7 +100,13 @@
     "ocellaris_clownfish": {
       "trigger": "minecraft:impossible"
     },
+    "oriental_sweetlips": {
+      "trigger": "minecraft:impossible"
+    },
     "pollack": {
+      "trigger": "minecraft:impossible"
+    },
+    "powder_blue_tang": {
       "trigger": "minecraft:impossible"
     },
     "pumpkinseed": {
@@ -109,10 +136,16 @@
     "salema": {
       "trigger": "minecraft:impossible"
     },
+    "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
     "tambaqui": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "yellowfin_tuna": {
       "trigger": "minecraft:impossible"
     },
     "yellowmouth_barracuda": {

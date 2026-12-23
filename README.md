@@ -136,6 +136,17 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Cuckoo wrasse, *Labrus mixtus* | Coasts and shallow seas of temperate oceans | 10–38 cm, mostly around 22 | Alone or in pairs near the bottom by day; from 26 cm males in blue and orange; rests at night |
 | European seabass, *Dicentrarchus labrax* | Coasts and shallow seas of temperate and lukewarm oceans | 18–90 cm, mostly around 45 | Small groups, alone from 50 cm; day and night. Hunts fish up to 40 % of its own length |
 | Pollack, *Pollachius pollachius* | Coasts and seas of cold and temperate oceans, from 5 m of depth | 20–110 cm, mostly around 55 | Small groups, alone from 60 cm; rests at night. Hunts fish up to 40 % of its own length |
+| Sea goldie, *Pseudanthias squamipinnis* | Coasts and shallow seas of warm oceans, from 3 m of depth | 4–15 cm, mostly around 7 | Shoals of 10–24 in open water by day; from 9.5 cm males in violet pink; rests at night. The coral hind's natural prey |
+| Powder blue tang, *Acanthurus leucosternon* | Coasts and shallow seas of warm oceans | 8–23 cm, mostly around 19 | Alone or in groups of up to 8 near the bottom by day; rests at night |
+| Common bluestripe snapper, *Lutjanus kasmira* | Coasts and shallow seas of warm oceans, from 3 m of depth | 10–40 cm, mostly around 25 | Shoals of 6–16 near the bottom, day and night |
+| Oriental sweetlips, *Plectorhinchus vittatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 25–72 cm, mostly around 40 | Alone or in groups of up to 5; stays in one place near the bottom for minutes at a time, day and night |
+| Coral hind, *Cephalopholis miniata* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–45 cm, mostly around 27 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 40 % of its own length |
+| Dash-and-dot goatfish, *Parupeneus barberinus* | Coasts and shallow seas of warm oceans | 12–60 cm, mostly around 30 | Groups of up to 4 near the bottom by day, alone from 45 cm; rests at night |
+| Garibaldi, *Hypsypops rubicundus* | Coasts and shallow seas of temperate oceans | 15–36 cm, mostly around 24 | Alone; never leaves its home on the bottom, a coral if there is one within 8 blocks; rests at night |
+| California sheephead, *Bodianus pulcher* | Coasts and shallow seas of temperate oceans, from 3 m of depth | 18–85 cm, mostly around 36 | Alone or in twos and threes near the bottom by day; from 45 cm males in black and red, alone; rests at night |
+| Copper rockfish, *Sebastes caurinus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 15–58 cm, mostly around 33 | Alone; stays in one place near the bottom for minutes at a time, day and night. Its spines are mildly venomous |
+| Lingcod, *Ophiodon elongatus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 30–140 cm, mostly around 70 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 45 % of its own length that come within 2.5 blocks |
+| Yellowfin tuna, *Thunnus albacares* | Seas of lukewarm and warm oceans, also deep ones, from 10 m of depth | 45–190 cm, mostly around 110 | Schools of 4–7 in open water, never at rest. Hunts fish up to 25 % of its own length, and stays with its school |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -167,8 +178,8 @@ A species with `Hunting` in its `FishBiology` eats other fish of this mod that f
 Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
-lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, bass, gar or piranha and 5 of a
-barracuda, seabass or pollack the prey notices in time and darts aside; then the hunter waits for half a minute.
+lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, coral hind, lingcod, bass, gar or
+piranha and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 

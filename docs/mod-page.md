@@ -50,15 +50,26 @@ machines: just vanilla waters that feel alive.
 | Cuckoo wrasse, *Labrus mixtus* | Temperate coasts, near the bottom | 10–38 cm |
 | European seabass, *Dicentrarchus labrax* | Temperate and lukewarm coasts | 18–90 cm |
 | Pollack, *Pollachius pollachius* | Cold and temperate seas, above the bottom | 20–110 cm |
+| Sea goldie, *Pseudanthias squamipinnis* | Warm coasts, in open water | 4–15 cm |
+| Powder blue tang, *Acanthurus leucosternon* | Warm coasts, near the bottom | 8–23 cm |
+| Common bluestripe snapper, *Lutjanus kasmira* | Warm coasts, near the bottom | 10–40 cm |
+| Oriental sweetlips, *Plectorhinchus vittatus* | Warm coasts, near the bottom | 25–72 cm |
+| Coral hind, *Cephalopholis miniata* | Warm coasts, near the bottom | 12–45 cm |
+| Dash-and-dot goatfish, *Parupeneus barberinus* | Warm coasts, near the bottom | 12–60 cm |
+| Garibaldi, *Hypsypops rubicundus* | Temperate coasts, near the bottom | 15–36 cm |
+| California sheephead, *Bodianus pulcher* | Temperate coasts, near the bottom | 18–85 cm |
+| Copper rockfish, *Sebastes caurinus* | Cold and temperate seas, near the bottom | 15–58 cm |
+| Lingcod, *Ophiodon elongatus* | Cold and temperate seas, on the bottom | 30–140 cm |
+| Yellowfin tuna, *Thunnus albacares* | Lukewarm and warm seas, in open water | 45–190 cm |
 
 More are on the way.
 
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
-  plants, then strike at smaller fish. Scorpionfish lie on the rocks and hope you overlook them. Clownfish
-  never leave their coral. An arapaima, longer than you are tall, comes up for air with a loud gulp. Touch a scorpionfish
-  or a lionfish, and its spines poison you.
+  plants, then strike at smaller fish. Scorpionfish and lingcod lie on the rocks and hope you overlook them. Clownfish
+  never leave their coral. An arapaima, longer than you are tall, comes up for air with a loud gulp. Touch a scorpionfish,
+  a lionfish or a rockfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 
 ## Fishing

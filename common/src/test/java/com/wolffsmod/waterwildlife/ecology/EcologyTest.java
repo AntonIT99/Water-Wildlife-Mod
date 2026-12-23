@@ -256,7 +256,8 @@ class EcologyTest
     void reefFishKeepToWarmCoastsAndSeas()
     {
         for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,
-            Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT))
+            Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT, Species.SEA_GOLDIE_HABITAT, Species.POWDER_BLUE_TANG_HABITAT, Species.COMMON_BLUESTRIPE_SNAPPER_HABITAT,
+            Species.ORIENTAL_SWEETLIPS_HABITAT, Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
@@ -282,13 +283,43 @@ class EcologyTest
 
     /** One that lives alone or in pairs must not fill a sea because no other small fish happens to live there. */
     @Test
+    void californianFishKeepToTemperateSeas()
+    {
+        for (Habitat habitat : List.of(Species.GARIBALDI_HABITAT, Species.CALIFORNIA_SHEEPHEAD_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.25, 1000) || habitat.accepts(WaterKind.COAST, 0.75, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.5, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+    }
+
+    @Test
+    void northPacificFishKeepToColdAndTemperateSeas()
+    {
+        for (Habitat habitat : List.of(Species.COPPER_ROCKFISH_HABITAT, Species.LINGCOD_HABITAT))
+        {
+            for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA, WaterKind.DEEP_SEA))
+                assertTrue(habitat.accepts(kind, 0.25, 1000) && habitat.accepts(kind, 0.5, 1000) && !habitat.accepts(kind, 0.75, 1000) && !habitat.accepts(kind, 0.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.5, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+    }
+
+    @Test
+    void tunaRoamsOpenWarmWater()
+    {
+        Habitat tuna = Species.YELLOWFIN_TUNA_HABITAT;
+        assertTrue(tuna.accepts(WaterKind.SEA, 1.0, 1000) && tuna.accepts(WaterKind.SEA, 0.75, 1000) && tuna.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        assertFalse(tuna.accepts(WaterKind.COAST, 1.0, 1000) || tuna.accepts(WaterKind.SEA, 0.5, 1000) || tuna.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+    }
+
+    @Test
     void aSolitaryWrasseIsNeverTheOnlySmallFish()
     {
         List<Fish> northSea = List.of(new Fish("atlantic_mackerel", Species.ATLANTIC_MACKEREL_HABITAT), new Fish("atlantic_herring", Species.ATLANTIC_HERRING_HABITAT),
-            new Fish("cuckoo_wrasse", Species.CUCKOO_WRASSE_HABITAT));
+            new Fish("cuckoo_wrasse", Species.CUCKOO_WRASSE_HABITAT), new Fish("garibaldi", Species.GARIBALDI_HABITAT));
         for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
             for (int x = 0; x < 500; x++)
-                Community.of(1L, x, 3, kind, 0.5, 200, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || !fish.id().equals("cuckoo_wrasse")));
+                Community.of(1L, x, 3, kind, 0.5, 200, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || fish.id().startsWith("atlantic_")));
     }
 
     @Test
