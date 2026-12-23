@@ -26,8 +26,9 @@ session edits them, or the agents overwrite each other.
   form a community. The first batch had six.
 - Settle ids, model lengths, face budgets and habitats of all species before the first agent starts, side by side
   in one table. Set how common they are against each other there, and against the residents of the same guild.
-- If other sessions work in the project, take a git worktree with its own branch in the scratch folder. Base it on
-  the branch whose features the new species need, and note the commit, for the later `git rebase --onto`.
+- Work on `master`, as "Where to work" in `SKILL.md` says. Only if other sessions work in the project, take a git
+  worktree with its own branch in the scratch folder. Base it on `master`, or on the branch whose features the new
+  species need, and then note the commit, for the later `git rebase --onto`. "Back to master" below ends it.
 - If a species needs something shared, such as a new `SwimStyle`, the main session adds it once for all.
 
 Fetch the photos in one loop in the background. **Not in parallel:** Wikimedia Commons answered six fetches at
@@ -97,7 +98,20 @@ python .claude/skills/add-species/scripts/clients.py stop
 - `start` refuses a port in use. The client there may belong to another session on this same project, which `stop`
   cannot tell from yours: only stop a client that you started.
 
-## 6. Finish
+## 6. Back to master, from a worktree
+
+Sessions side by side all add to the same lists, so conflicts are normal. One session at a time brings its work back:
+
+1. Commit, then rebase onto the current `master`.
+2. In `Species`, the registries, the language files, the tests and the docs, keep the entries of both sides. Correct
+   sentences that count or list species, in `CHANGELOG.md` and `README.md`.
+3. Do not merge generated files by hand: take either side and run `python tools/items.py --names` again.
+4. `./gradlew spotlessApply build` and the game tests, on the combined result. If both sides added to one guild and
+   climate, check that water in the game again: they now share its room.
+5. `git merge --ff-only <branch>` in the main checkout, if that is clean; otherwise leave the branch and tell the user.
+   Then remove the worktree.
+
+## 7. Finish
 
 Finish as in `SKILL.md`, with one report for the batch: pictures of every species, and one table with the published facts,
 the estimates and what is still weak. List what was left out for the user to decide. Then wait for feedback before the

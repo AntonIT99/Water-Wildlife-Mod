@@ -17,6 +17,21 @@ Scripts are in `scripts/` beside this file, need Python 3 (`references.py` also 
 themselves with `--help`. Put photos, previews and screenshots in a scratch folder, never in the
 repository: most photo licences are share-alike.
 
+## Where to work
+
+**Work on `master` directly, in the main checkout, whenever you can.** No branch and no worktree are needed if all of
+this holds:
+
+- You were not given another branch, by the user or by the session's own instructions, as cloud sessions often are. If
+  you were, stay on it.
+- `git status` is clean, or the changes are yours, and no other session works in this checkout. Changes you did not
+  make mean that one probably does: leave them alone.
+- After `git fetch`, `git pull --ff-only` brings `master` up to date.
+
+Agents that only model are no reason for a branch: they own separate files and never commit. If another session does
+work here, use a worktree as [references/batches.md](references/batches.md) describes, and bring it back to `master`.
+Commit to `master` only what is finished, so that it always builds. Push only if the user has asked for it.
+
 ## 1. Collect facts and photos
 
 ```
@@ -187,7 +202,7 @@ to do yourself in the generator script. Never edit the generated files by hand.
 ## 6. Finish
 
 - `./gradlew spotlessCheck build` passes.
-- Commit, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py`: `git status`
+- Commit, on `master` if "Where to work" allows it, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py`: `git status`
   has to stay clean.
 - Show the user pictures from the game: side, three-quarter view, sizes, shoal. Report the facts, what is
   estimated, what was checked on which version, and what is still weak. Then wait for their feedback.
