@@ -609,6 +609,14 @@ public final class WildlifeItems
 
     public static final Supplier<Item> GOONCH_SPAWN_EGG = ItemRegistry.spawnEgg("goonch_spawn_egg", WildlifeEntities.GOONCH, Species.GOONCH.scientificName(), 0x7A6A4C, 0x2E261C);
 
+    public static final Supplier<Item> CONGO_TETRA_SPAWN_EGG = ItemRegistry.spawnEgg("congo_tetra_spawn_egg", WildlifeEntities.CONGO_TETRA, Species.CONGO_TETRA.scientificName(), 0x3FA7B8, 0xE08A3C);
+
+    public static final Supplier<Item> UPSIDE_DOWN_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("upside_down_catfish_spawn_egg", WildlifeEntities.UPSIDE_DOWN_CATFISH,
+        Species.UPSIDE_DOWN_CATFISH.scientificName(), 0x6E5238, 0xD9C39A);
+
+    public static final Supplier<Item> CHUBBYHEAD_BARB_SPAWN_EGG = ItemRegistry.spawnEgg("chubbyhead_barb_spawn_egg", WildlifeEntities.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB.scientificName(),
+        0x8C8A5A, 0xE2B93B);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -757,6 +765,7 @@ public final class WildlifeItems
             CARDINALFISH_SPAWN_EGG, BIG_SCALE_SAND_SMELT_SPAWN_EGG, BLACK_FACED_BLENNY_SPAWN_EGG, WIDE_EYED_FLOUNDER_SPAWN_EGG, BLIND_CAVE_TETRA_SPAWN_EGG, NORTHERN_CAVEFISH_SPAWN_EGG,
             CONGO_BLIND_BARB_SPAWN_EGG, EUROPEAN_CAVE_LOACH_SPAWN_EGG, HORNED_GOLDEN_LINE_BARBEL_SPAWN_EGG, PNAR_MAHSEER_SPAWN_EGG, COMMON_GALAXIAS_SPAWN_EGG, CREOLE_PERCH_SPAWN_EGG,
             TRAHIRA_SPAWN_EGG, GOLDEN_DORADO_SPAWN_EGG, BLOODFIN_TETRA_SPAWN_EGG, SHORT_FINNED_EEL_SPAWN_EGG, EASTERN_RAINBOWFISH_SPAWN_EGG, DESERT_PUPFISH_SPAWN_EGG, COLORADO_PIKEMINNOW_SPAWN_EGG,
-            RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG);
+            RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG, CONGO_TETRA_SPAWN_EGG,
+            UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG);
     }
 }

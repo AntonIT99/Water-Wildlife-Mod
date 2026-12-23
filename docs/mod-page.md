@@ -219,6 +219,9 @@ machines: just vanilla waters that feel alive.
 | Vundu, *Heterobranchus longifilis* | Rivers and lakes of savannas and deserts, at night | 25–130 cm |
 | Rosy barb, *Pethia conchonius* | Temperate, warm and hot waters of South Asia | 2.5–11 cm |
 | Goonch or giant devil catfish, *Bagarius bagarius* | Temperate and warm rivers of South Asia | 25–150 cm |
+| Congo tetra, *Phenacogrammus interruptus* | Jungle rivers of Africa | 2.5–8 cm |
+| Upside-down catfish, *Synodontis nigriventris* | Jungle rivers of Africa, at night | 3–9.6 cm |
+| Chubbyhead barb, *Enteromius anoplus* | Temperate rivers and lakes of Africa | 3.5–10 cm |
 
 More are on the way.
 

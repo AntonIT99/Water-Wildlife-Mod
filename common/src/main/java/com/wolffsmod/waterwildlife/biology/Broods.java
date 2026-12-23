@@ -460,6 +460,12 @@ public final class Broods
         estimated(broods, "rosy_barb", SpawningPlace.PLANTS, 1.00);
         // Spawning migrations when rivers rise; neither place nor age found.
         guessed(broods, "goonch", SpawningPlace.BOTTOM, 5.00);
+        // Wikipedia: mature at 9-12 months; scatters eggs among plants.
+        published(broods, "congo_tetra", SpawningPlace.PLANTS, 0.90);
+        // FishBase: lays eggs and tends them; neither place nor age found.
+        guessed(broods, "upside_down_catfish", SpawningPlace.BOTTOM, 1.50);
+        // Wikipedia: mature after one year; eggs on plants.
+        published(broods, "chubbyhead_barb", SpawningPlace.PLANTS, 1.00);
         return Map.copyOf(broods);
     }
 }

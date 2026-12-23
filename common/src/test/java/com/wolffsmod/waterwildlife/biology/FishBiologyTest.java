@@ -504,6 +504,13 @@ class FishBiologyTest
     }
 
     @Test
+    void amongChubbyheadBarbsFemalesGrowLargerAndAmongCongoTetrasMales()
+    {
+        assertTrue(Species.CHUBBYHEAD_BARB.maleExample() < Species.CHUBBYHEAD_BARB.femaleExample());
+        assertTrue(Species.CONGO_TETRA.maleExample() > Species.CONGO_TETRA.femaleExample());
+    }
+
+    @Test
     void smallSculpinsAreMales()
     {
         FishBiology sculpin = Species.SHORTHORN_SCULPIN;

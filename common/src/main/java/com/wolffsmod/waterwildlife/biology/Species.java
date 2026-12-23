@@ -2663,10 +2663,11 @@ public final class Species
 
     /**
      * Longest length, 100 cm, and length-weight relationship from FishBase, species 56329, mature at 38. Females grow larger than males, but look
-     * the same. The usual lengths, largest prey, daily ration, both speeds and the success of its strikes are estimates.
+     * the same. The usual lengths, largest prey, daily ration, both speeds and the success of its strikes are estimates. It leaps
+     * on its way upstream and when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology GOLDEN_DORADO = new FishBiology("Salminus brasiliensis", 65.0, 58.0, 18.0, 90.0, 0.01000, 3.09, 1.0, 10.0, 60.0, 4, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.123, 0.147, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.018, 1.2, 0.6)).withGiants(100.0);
+        SwimStyle.CRUISING, 0.123, 0.147, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.018, 1.2, 0.6)).withGiants(100.0).withLeap(0.3, 1.0);
 
     /** Fast rivers of the basins of Paraná, Paraguay and Uruguay. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_DORADO_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.2), 0.8, 0.66, 2.5, 200, 2, 0.8, 15.0, 1, 3)
@@ -2818,6 +2819,48 @@ public final class Species
         .nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes GOONCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.FROGS, Food.CRUSTACEANS);
+
+    /**
+     * Longest lengths from FishBase, species 10660: males 8 cm, females 6. Its length-weight relationship is an estimate from related species. The
+     * usual length, the length from which males show their colours, both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology CONGO_TETRA = new FishBiology("Phenacogrammus interruptus", 7.0, 6.0, 2.5, 8.0, 0.01072, 3.02, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.19, 6.2, null);
+
+    /** Rainforest rivers of the lower and middle Congo basin, 23 to 26 °C. How plentiful it is, is an estimate. */
+    public static final Habitat CONGO_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.7), 1.0, 0.91, 1.25, 40, 1, 0.3, 6.0, 8, 20)
+        .nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes CONGO_TETRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * Longest length from FishBase, species 9599, 9.6 cm without the tail fin. The length-weight relationship is its estimate for the genus. It
+     * swims belly up, which its animations do. Young ones turn over only after about two months, which ours do not show. The usual length, both
+     * speeds and the size of its groups are estimates.
+     */
+    public static final FishBiology UPSIDE_DOWN_CATFISH = new FishBiology("Synodontis nigriventris", 8.0, 7.5, 3.0, 9.6, 0.01096, 3.01, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.182, 0.08, FishBiology.ONE_COLOUR, null);
+
+    /** Overgrown river banks of the middle Congo basin, 22 to 26 °C. How plentiful it is, is an estimate. */
+    public static final Habitat UPSIDE_DOWN_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.6), 0.9, 0.91, 1.25, 50, 1, 0.3,
+        6.0, 3, 8).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes UPSIDE_DOWN_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * Longest lengths from Wikipedia: females 12 cm, males 10; FishBase, species 8600, gives 9.5 without the tail fin and the length-weight
+     * relationship. Several relatives counted as this species until 2021, and ours lives where all of them do. Males are the smaller sex, so here
+     * length tells the two apart; in truth many overlap, and males are golden only while they breed. The length that divides them, the usual
+     * length, both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology CHUBBYHEAD_BARB = new FishBiology("Enteromius anoplus", 8.0, 7.0, 3.5, 10.0, 0.01047, 3.01, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.123, 0.1, 7.0, null).withSmallMales().withGiants(12.0);
+
+    /** Streams, rivers and lakes of South Africa, from the Highveld to the coast, 5 to 22 °C. How plentiful it is, is an estimate. */
+    public static final Habitat CHUBBYHEAD_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.9, WaterKind.SWAMP, 0.6), 1.0, 0.3, 0.9, 40, 1, 0.2, 5.0, 8, 16)
+        .nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes CHUBBYHEAD_BARB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON, Food.PLANTS);
 
     private Species()
     {}

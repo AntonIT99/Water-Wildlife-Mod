@@ -40,6 +40,7 @@ import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
 import com.wolffsmod.waterwildlife.entity.Cardinalfish;
 import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.ChinesePerch;
+import com.wolffsmod.waterwildlife.entity.ChubbyheadBarb;
 import com.wolffsmod.waterwildlife.entity.ClownLoach;
 import com.wolffsmod.waterwildlife.entity.ColoradoPikeminnow;
 import com.wolffsmod.waterwildlife.entity.CommonBleak;
@@ -52,6 +53,7 @@ import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.CommonRudd;
 import com.wolffsmod.waterwildlife.entity.CompassJellyfish;
 import com.wolffsmod.waterwildlife.entity.CongoBlindBarb;
+import com.wolffsmod.waterwildlife.entity.CongoTetra;
 import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CreolePerch;
@@ -193,6 +195,7 @@ import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
 import com.wolffsmod.waterwildlife.entity.Trahira;
 import com.wolffsmod.waterwildlife.entity.Tripodfish;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
+import com.wolffsmod.waterwildlife.entity.UpsideDownCatfish;
 import com.wolffsmod.waterwildlife.entity.VeiledAnglemouth;
 import com.wolffsmod.waterwildlife.entity.VenustusCichlid;
 import com.wolffsmod.waterwildlife.entity.Vundu;
@@ -446,6 +449,9 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<Vundu>> VUNDU = fish("vundu", Vundu::new, 1.00F, 0.15F);
     public static final Supplier<EntityType<RosyBarb>> ROSY_BARB = fish("rosy_barb", RosyBarb::new, 0.08F, 0.03F);
     public static final Supplier<EntityType<Goonch>> GOONCH = fish("goonch", Goonch::new, 0.90F, 0.13F);
+    public static final Supplier<EntityType<CongoTetra>> CONGO_TETRA = fish("congo_tetra", CongoTetra::new, 0.07F, 0.03F);
+    public static final Supplier<EntityType<UpsideDownCatfish>> UPSIDE_DOWN_CATFISH = fish("upside_down_catfish", UpsideDownCatfish::new, 0.08F, 0.03F);
+    public static final Supplier<EntityType<ChubbyheadBarb>> CHUBBYHEAD_BARB = fish("chubbyhead_barb", ChubbyheadBarb::new, 0.08F, 0.02F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -656,7 +662,10 @@ public final class WildlifeEntities
         new WildSpecies("largemouth_yellowfish", LARGEMOUTH_YELLOWFISH, Species.LARGEMOUTH_YELLOWFISH, Species.LARGEMOUTH_YELLOWFISH_HABITAT, Species.LARGEMOUTH_YELLOWFISH_NOTES),
         new WildSpecies("vundu", VUNDU, Species.VUNDU, Species.VUNDU_HABITAT, Species.VUNDU_NOTES),
         new WildSpecies("rosy_barb", ROSY_BARB, Species.ROSY_BARB, Species.ROSY_BARB_HABITAT, Species.ROSY_BARB_NOTES),
-        new WildSpecies("goonch", GOONCH, Species.GOONCH, Species.GOONCH_HABITAT, Species.GOONCH_NOTES));
+        new WildSpecies("goonch", GOONCH, Species.GOONCH, Species.GOONCH_HABITAT, Species.GOONCH_NOTES),
+        new WildSpecies("congo_tetra", CONGO_TETRA, Species.CONGO_TETRA, Species.CONGO_TETRA_HABITAT, Species.CONGO_TETRA_NOTES),
+        new WildSpecies("upside_down_catfish", UPSIDE_DOWN_CATFISH, Species.UPSIDE_DOWN_CATFISH, Species.UPSIDE_DOWN_CATFISH_HABITAT, Species.UPSIDE_DOWN_CATFISH_NOTES),
+        new WildSpecies("chubbyhead_barb", CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB_HABITAT, Species.CHUBBYHEAD_BARB_NOTES));
 
     private WildlifeEntities()
     {}
@@ -890,6 +899,9 @@ public final class WildlifeEntities
         sink.accept(VUNDU.get(), WildAnimal.createAttributes().build());
         sink.accept(ROSY_BARB.get(), WildAnimal.createAttributes().build());
         sink.accept(GOONCH.get(), WildAnimal.createAttributes().build());
+        sink.accept(CONGO_TETRA.get(), WildAnimal.createAttributes().build());
+        sink.accept(UPSIDE_DOWN_CATFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(CHUBBYHEAD_BARB.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1098,6 +1110,9 @@ public final class WildlifeEntities
         sink.register(VUNDU.get(), OpenWater::canSpawn);
         sink.register(ROSY_BARB.get(), OpenWater::canSpawn);
         sink.register(GOONCH.get(), OpenWater::canSpawn);
+        sink.register(CONGO_TETRA.get(), OpenWater::canSpawn);
+        sink.register(UPSIDE_DOWN_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(CHUBBYHEAD_BARB.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

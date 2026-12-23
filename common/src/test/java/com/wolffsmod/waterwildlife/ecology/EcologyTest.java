@@ -657,6 +657,14 @@ class EcologyTest
     }
 
     @Test
+    void smallFishOfTheCongoAndOfSouthAfricaDoNotShareAClimate()
+    {
+        for (Habitat habitat : List.of(Species.CONGO_TETRA_HABITAT, Species.UPSIDE_DOWN_CATFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && !habitat.accepts(WaterKind.RIVER, 0.8, 1000) && !habitat.accepts(WaterKind.RIVER, 2.0, 1000));
+        assertTrue(Species.CHUBBYHEAD_BARB_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) && !Species.CHUBBYHEAD_BARB_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+    }
+
+    @Test
     void goliathTigerfishKeepToTheJungle()
     {
         Habitat habitat = Species.GOLIATH_TIGERFISH_HABITAT;

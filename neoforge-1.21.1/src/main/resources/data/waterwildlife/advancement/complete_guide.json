@@ -130,6 +130,9 @@
     "chinese_perch": {
       "trigger": "minecraft:impossible"
     },
+    "chubbyhead_barb": {
+      "trigger": "minecraft:impossible"
+    },
     "clown_loach": {
       "trigger": "minecraft:impossible"
     },
@@ -164,6 +167,9 @@
       "trigger": "minecraft:impossible"
     },
     "congo_blind_barb": {
+      "trigger": "minecraft:impossible"
+    },
+    "congo_tetra": {
       "trigger": "minecraft:impossible"
     },
     "copper_rockfish": {
@@ -587,6 +593,9 @@
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "upside_down_catfish": {
       "trigger": "minecraft:impossible"
     },
     "veiled_anglemouth": {

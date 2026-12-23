@@ -236,6 +236,25 @@ class RealmsTest
         assertTrue(rivers > 100, rivers + " South Asian rivers");
     }
 
+    /** The Congo and the Highveld have small fish and hunters of their own. */
+    @Test
+    void riversOfAfricaNeedNoFishOfOtherRegions()
+    {
+        for (double temperature : new double[]{0.8, 0.95})
+        {
+            int rivers = 0;
+            for (int x = 0; x < 2000; x++)
+            {
+                Set<Realm> realms = realms(x, WaterKind.RIVER, temperature);
+                if (realms.iterator().next() != Realm.AFRICA)
+                    continue;
+                assertEquals(Set.of(Realm.AFRICA), realms);
+                rivers++;
+            }
+            assertTrue(rivers > 100, rivers + " African rivers at " + temperature);
+        }
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {

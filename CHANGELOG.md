@@ -17,7 +17,7 @@ More than fish.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
 - Silver carp leap out of the water when you or a boat startle them, the largest up to 3 blocks high. They hurt nobody.
 - Garfish leap too, less often and up to 1 block high, also when they get off your hook.
-- Sixteen more species leap as they do in nature: Atlantic tarpon up to 3 blocks high, and lower mahi-mahi, great barracuda, yellowfin and
+- Seventeen more species leap as they do in nature: Atlantic tarpon up to 3 blocks high, and lower golden dorado, mahi-mahi, great barracuda, yellowfin and
   skipjack tuna, barramundi, flathead grey mullet, Australian salmon, largemouth bass, African tigerfish, rainbow trout, sockeye salmon,
   Arctic grayling, grass carp, arapaima and white sturgeon.
 - Life in caves: dark pools and lakes deep below the ground have fish of their own, pale and mostly blind, by the region and the climate
@@ -144,6 +144,9 @@ New animals of the rivers of Africa and South Asia.
 - Vundu: the largest catfish of the Zambezi, up at night.
 - Rosy barb: shoals of silver females and claret red males.
 - Goonch: lies pressed to the bed of Himalayan rivers and grows up to 2 m long.
+- Congo tetra: shoals in red, gold and blue. Males trail long violet fins.
+- Upside-down catfish: swims belly up and is out at night.
+- Chubbyhead barb: shoals of South African streams. Breeding males turn golden.
 
 New animals in the fresh waters of the Americas and Oceania, from Patagonia to the deserts of the Colorado.
 

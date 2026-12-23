@@ -333,6 +333,9 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Vundu, *Heterobranchus longifilis* | Rivers and lakes of savannas and deserts, from 3 m of depth | 25–130 cm, rarely to 150, mostly around 85 | Alone near the bottom at night; rests by day. Hunts fish up to 30 % of its own length |
 | Rosy barb, *Pethia conchonius* | Rivers, lakes, ponds and swamps of temperate and warm climates, savannas and deserts | 2.5–11 cm, rarely to 14, mostly around 7 | Shoals of 8–18 in open water by day; from 7.1 cm red males; rests at night |
 | Goonch or giant devil catfish, *Bagarius bagarius* | Rivers, now and then lakes and swamps, of temperate and warm climates | 25–150 cm, rarely to 200, mostly around 85 | Alone; lies on the bottom, day and night. Hunts fish up to 40 % of its own length |
+| Congo tetra, *Phenacogrammus interruptus* | Rivers, swamps, lakes and ponds of warm climates | 2.5–8 cm, mostly around 6 | Shoals of 8–20 in open water by day; from 6.2 cm males in full colour with long fins; rests at night |
+| Upside-down catfish, *Synodontis nigriventris* | Rivers, swamps, lakes and ponds of warm climates | 3–9.6 cm, mostly around 7.5 | Groups of 3–8 near the bottom at night, belly up; rests by day |
+| Chubbyhead barb, *Enteromius anoplus* | Rivers, lakes, ponds and swamps of temperate climates | 3.5–10 cm, rarely to 12, mostly around 7 | Shoals of 8–16 in open water by day; below 7 cm golden males; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
