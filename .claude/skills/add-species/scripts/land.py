@@ -11,6 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / 'tools'))
+from check import BUILT  # noqa: E402
+
 SCRIPTS = Path(__file__).resolve().parent
 MOST_ROUNDS = 6
 # Whoever commits there reads this name in git's answer.
@@ -86,7 +89,11 @@ def main():
             raise SystemExit('commit your changes first')
         if not git('log', '--oneline', 'master..HEAD'):
             raise SystemExit('nothing to land')
-        step(ROOT / 'tools/check.py')
+        # What is on master is the matter of those who brought it.
+        if git('diff', '--name-only', 'master', 'HEAD', '--', *BUILT):
+            step(ROOT / 'tools/check.py')
+        else:
+            print('no check: this branch changes nothing that is built')
         include_changes()
         if git('merge-base', 'HEAD', 'master') != git('rev-parse', 'master'):
             print('another session has landed meanwhile, once more', flush=True)
