@@ -11,6 +11,8 @@
   "advancements.waterwildlife.from_source_to_sea.title": "Von der Quelle bis zum Meer",
   "advancements.waterwildlife.the_strike.description": "Sieh zu, wie ein Hecht oder ein anderer Räuber seine Beute fängt",
   "advancements.waterwildlife.the_strike.title": "Der Zugriff",
+  "commands.waterwildlife.guide.hidden": "Der Naturführer von %s zeigt wieder nur Entdecktes",
+  "commands.waterwildlife.guide.revealed": "Der Naturführer von %s zeigt jetzt alle Arten",
   "entity.waterwildlife.bullethead_parrotfish": "Kugelkopf-Papageifisch",
   "entity.waterwildlife.common_roach": "Rotauge",
   "entity.waterwildlife.dusky_grouper": "Brauner Zackenbarsch",

@@ -7,6 +7,7 @@ import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.Advancements;
 import com.wolffsmod.waterwildlife.platform.Network;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 
 import net.minecraft.nbt.CompoundTag;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.Level;
 public final class FieldGuide
 {
     private static final String JOURNAL = WaterWildlife.MOD_ID + ":journal";
+    private static final String REVEALED = WaterWildlife.MOD_ID + ":guide_revealed";
     /** Part of the greatest length of a species from which a catch counts as a big one. */
     private static final double BIG = 0.8;
 
@@ -41,9 +43,30 @@ public final class FieldGuide
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 
+    /** Whether the guide shows this player every species. The journal stays as it is and goes on underneath. */
+    static void reveal(ServerPlayer player, boolean revealed)
+    {
+        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (revealed)
+            kept.putBoolean(REVEALED, true);
+        else
+            kept.remove(REVEALED);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    }
+
+    /** What the player reads in the guide: the journal, with all other species as if watched while they are revealed. */
+    public static Journal pagesFor(ServerPlayer player)
+    {
+        // Loaded anew each time, so this does not write into what is saved.
+        Journal pages = journalOf(player);
+        if (player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getBoolean(REVEALED))
+            WildlifeEntities.species().forEach(species -> pages.watch(species.id()));
+        return pages;
+    }
+
     public static void open(ServerPlayer player)
     {
-        Network.openGuide(player, journalOf(player).save());
+        Network.openGuide(player, pagesFor(player).save());
     }
 
     /** Called again and again while the player keeps watching: the same species may be in another water by then. */

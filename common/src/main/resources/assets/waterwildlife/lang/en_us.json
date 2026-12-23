@@ -11,6 +11,8 @@
   "advancements.waterwildlife.from_source_to_sea.title": "From Source to Sea",
   "advancements.waterwildlife.the_strike.description": "See a pike or another hunter catch its prey",
   "advancements.waterwildlife.the_strike.title": "The Strike",
+  "commands.waterwildlife.guide.hidden": "The field guide of %s shows only what was discovered again",
+  "commands.waterwildlife.guide.revealed": "The field guide of %s now shows every species",
   "entity.waterwildlife.bullethead_parrotfish": "Bullethead Parrotfish",
   "entity.waterwildlife.common_roach": "Common Roach",
   "entity.waterwildlife.dusky_grouper": "Dusky Grouper",

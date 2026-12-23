@@ -2,11 +2,13 @@ package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.dev.WildlifeGameTests;
+import com.wolffsmod.waterwildlife.guide.GuideCommand;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -37,6 +39,7 @@ public final class WaterWildlifeMod
         modBus.addListener((RegisterGameTestsEvent event) -> event.register(WildlifeGameTests.class));
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
 
         // Forge 1.20.1's @Mod has no dist, so the client half is behind this check instead.
         if (FMLEnvironment.dist == Dist.CLIENT)

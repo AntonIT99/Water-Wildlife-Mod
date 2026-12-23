@@ -396,6 +396,42 @@ public final class WildlifeGameTests
         helper.succeed();
     }
 
+    /** The command shows all species, and the player's own discoveries are the same afterwards. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void revealingTheGuideCanBeUndone(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        FieldGuide.landed(player, species("european_perch"), 30.0);
+        reveal(player, "on", 0);
+        helper.assertTrue(speciesShownTo(player) == 1, "A player without permission revealed the guide");
+        reveal(player, "on", 2);
+        helper.assertTrue(speciesShownTo(player) == WildlifeEntities.species().size(), "Revealed, the guide shows only " + speciesShownTo(player) + " species");
+        helper.assertTrue(FieldGuide.pagesFor(player).entry("european_perch").longest() == 30, "Revealing hides the longest catch");
+        helper.assertTrue(FieldGuide.journalOf(player).entry("common_roach") == null, "Revealing wrote into the journal");
+        FieldGuide.landed(player, species("northern_pike"), 60.0);
+        ServerPlayer again = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        again.restoreFrom(player, false);
+        helper.assertTrue(speciesShownTo(again) == WildlifeEntities.species().size(), "Death hides the guide again");
+        reveal(again, "off", 2);
+        helper.assertTrue(speciesShownTo(again) == 2, "Hidden again, the guide shows " + speciesShownTo(again) + " species instead of the 2 caught");
+        helper.assertTrue(!TestPlayers.hasAdvancement(player, "complete_guide"), "Revealing completed the guide");
+        player.discard();
+        again.discard();
+        helper.succeed();
+    }
+
+    private static void reveal(ServerPlayer player, String state, int permission)
+    {
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(permission), "waterwildlife guide reveal " + state);
+    }
+
+    private static long speciesShownTo(ServerPlayer player)
+    {
+        Journal pages = FieldGuide.pagesFor(player);
+        return WildlifeEntities.species().stream().filter(species -> pages.entry(species.id()) != null).count();
+    }
+
     /** Every name that the code awards has to be in the data, down to each species. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
     public static void theGuideCanBeCompleted(GameTestHelper helper)

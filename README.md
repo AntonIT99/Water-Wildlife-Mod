@@ -186,6 +186,16 @@ the player). A species has three stages:
 
 The guide need not be carried for this. A fish that was set free from a bucket counts for neither.
 
+Operators, and players in a world with cheats, can show everything that is still hidden:
+
+```
+/waterwildlife guide reveal on
+```
+
+`off` hides it again. Every species then counts as watched in the guide, but nothing is written into the journal: what the
+player discovers meanwhile is kept, and no advancement is awarded for the rest. The switch belongs to the player, like the
+journal; a selector at the end, such as `@a`, turns it for others.
+
 The facts come from `FishBiology` and `Habitat`, so the guide cannot contradict the animals; a species adds only the
 short text `guide.waterwildlife.<name>`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.
 

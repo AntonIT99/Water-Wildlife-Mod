@@ -11,6 +11,8 @@
   "advancements.waterwildlife.from_source_to_sea.title": "De la source à la mer",
   "advancements.waterwildlife.the_strike.description": "Voyez un brochet ou un autre prédateur attraper sa proie",
   "advancements.waterwildlife.the_strike.title": "L'attaque",
+  "commands.waterwildlife.guide.hidden": "Le guide de %s ne montre à nouveau que les découvertes",
+  "commands.waterwildlife.guide.revealed": "Le guide de %s montre maintenant toutes les espèces",
   "entity.waterwildlife.bullethead_parrotfish": "Perroquet brûlé",
   "entity.waterwildlife.common_roach": "Gardon",
   "entity.waterwildlife.dusky_grouper": "Mérou brun",

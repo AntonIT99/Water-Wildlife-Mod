@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.dev.WildlifeGameTests;
+import com.wolffsmod.waterwildlife.guide.GuideCommand;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import net.neoforged.bus.api.IEventBus;
@@ -11,6 +12,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 
@@ -35,6 +37,7 @@ public final class WaterWildlifeMod
         modBus.addListener((RegisterGameTestsEvent event) -> event.register(WildlifeGameTests.class));
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event)
