@@ -1,0 +1,181 @@
+"""Checks without the game whether the field guide's pages of a species have room for their text in every language.
+
+It breaks the lines as client/guide/Print does, with the letters of the game's own font, which the build has unpacked."""
+import argparse
+import io
+import json
+import re
+import zipfile
+
+from bridge import ROOT
+
+# Needs Pillow, as references.py does.
+from PIL import Image
+
+CODE = ROOT / 'common/src/main/java/com/wolffsmod/waterwildlife'
+LANGUAGES = ('en_us', 'de_de', 'fr_fr')
+KEY = 'guide.waterwildlife.'
+FONT = 'assets/minecraft/'
+# The weight from which FishStacks shows no decimal, and the styles that lie in wait for prey.
+WHOLE = {'grams': 10, 'kilograms': 100}
+WAITING = ('LURKING', 'RESTING')
+# Measured in pictures of the right page: how far its text may reach down, and the start of the arrow in its corner.
+ABOVE_ARROW, BESIDE_ARROW = 152, 104
+
+
+def constant(file, name):
+    return int(re.search(rf'\b{name} = (\d+);', (CODE / 'client/guide' / file).read_text(encoding='utf-8'))[1])
+
+
+def advances():
+    """How far each letter moves the next one, as the game reads it from the pictures of its font."""
+    jars = sorted((ROOT / 'neoforge-1.21.1/build/moddev/artifacts').glob('*minecraft-resources.jar'))
+    if not jars:
+        raise SystemExit('the font is missing: run ./gradlew build first')
+    widths = {' ': 4, '\u00a0': 4}
+    with zipfile.ZipFile(jars[-1]) as jar:
+        for provider in json.loads(jar.read(FONT + 'font/include/default.json'))['providers']:
+            if provider['type'] != 'bitmap':
+                continue
+            picture = Image.open(io.BytesIO(jar.read(FONT + 'textures/' + provider['file'].split(':')[1]))).convert('RGBA').getchannel('A')
+            rows = provider['chars']
+            wide, high = picture.width // len(rows[0]), picture.height // len(rows)
+            scale = provider.get('height', 8) / high
+            for row, letters in enumerate(rows):
+                for column, letter in enumerate(letters):
+                    box = picture.crop((column * wide, row * high, (column + 1) * wide, (row + 1) * high)).getbbox()
+                    if letter != '\0':
+                        widths.setdefault(letter, int(0.5 + (box[2] if box else 0) * scale) + 1)
+    return widths
+
+
+class Page:
+    def __init__(self, widths, width):
+        self.widths, self.width, self.used, self.end = widths, width, 0, 0
+
+    def measure(self, text, bold=False):
+        # Letters outside the picture fonts come from Unifont, at most 9 wide.
+        return sum(self.widths.get(letter, 9) + bold for letter in text)
+
+    def write(self, text, indent=0, bold=False):
+        """Breaks at spaces, or else in the middle of a word."""
+        lines = 1
+        while self.measure(text, bold) > self.width - indent:
+            end = next(end for end in range(len(text) + 1) if self.measure(text[:end], bold) > self.width - indent) - 1
+            space = text.rfind(' ', 0, end + 1)
+            text = text[space + 1:] if space >= 0 else text[max(end, 1):]
+            lines += 1
+        self.used += lines * 9
+        self.end = indent + self.measure(text, bold)
+
+    def name(self, text):
+        """In bold, and broken after hyphens too."""
+        line = ''
+        for part in re.split(r'(?<=[ -])', text):
+            if line and self.measure((line + part).rstrip(), True) > self.width:
+                self.write(line.rstrip(), bold=True)
+                line = ''
+            line += part
+        self.write(line.rstrip(), bold=True)
+
+
+def fill(text, *values):
+    """Both %s and %1$s."""
+    rest = iter(values)
+    return re.sub(r'%(?:(\d)\$)?s', lambda match: str(values[int(match[1]) - 1]) if match[1] else str(next(rest)), text)
+
+
+def split(arguments):
+    """At the commas outside brackets."""
+    return [part.strip() for part in re.split(r',(?![^()]*\))', arguments)]
+
+
+def constants():
+    """The arguments of every constant in biology/Species."""
+    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\);', text, re.S)}
+
+
+def climates(low, high, salt):
+    text = (CODE / 'ecology/Climate.java').read_text(encoding='utf-8')
+    values = re.findall(r'([A-Z]+)\((Double\.NaN|[\d.]+), (Double\.NaN|[\d.]+)\)', text)
+    return [name.lower() for name, land, sea in values if 'NaN' not in (value := sea if salt else land) and low <= float(value) <= high]
+
+
+def pages(species, facts, texts, widths, width):
+    """The left and the right page of a species that was caught, written to the end."""
+    fish, habitat, notes = (facts[species.upper() + suffix] for suffix in ('', '_HABITAT', '_NOTES'))
+
+    def say(key, *values):
+        return fill(texts[KEY + key], *values)
+
+    def size(length):
+        grams = float(fish[5]) * length ** float(fish[6])
+        unit, weight = ('kilograms', grams / 1000) if round(grams) >= 1000 else ('grams', grams)
+        if weight >= WHOLE[unit]:
+            return fill(texts[f'tooltip.waterwildlife.size_in_whole_{unit}'], length, round(weight))
+        return fill(texts[f'tooltip.waterwildlife.size_in_{unit}'], length, *f'{weight:.1f}'.split('.'))
+
+    left, right = Page(widths, width), Page(widths, width)
+    left.used = constant('SpeciesPages.java', 'PICTURE_HEIGHT') + 3
+    left.name(texts['entity.waterwildlife.' + species])
+    left.write(fish[0].strip('"'))
+    left.used += 3
+    left.write(say(species))
+    # The longest catch stands in two lines at the foot.
+    left.used += 2 * 9
+
+    right.write(say('lives_in'))
+    kinds = [kind for kind in ('river', 'still', 'swamp', 'coast', 'sea', 'deep_sea') if f'WaterKind.{kind.upper()},' in habitat[1]]
+    right.write(', '.join(say('water.' + kind) for kind in kinds), 4)
+    if notes[1] != 'FieldNotes.UNKNOWN_DEPTH':
+        right.write(say('depth.down_to', notes[1]) if notes[0] == '0' else say('depth.range', *notes[:2]), 4)
+    found = climates(float(habitat[3]), float(habitat[4]), bool({'coast', 'sea', 'deep_sea'} & set(kinds)))
+    named = [say('climate.' + climate) for climate in found]
+    right.write(say('climate', say('climate.range', named[0], named[-1]) if len(named) > 1 else ''.join(named)), 4)
+    right.used += 4
+    right.write(say('size'))
+    right.write(say('size.common', size(round(float(fish[2])))), 4)
+    right.write(say('size.large', size(round(float(fish[4])))), 4)
+    right.used += 4
+    right.write(say('way_of_life'))
+    # Of company, the longest text that can apply.
+    solitary, least, shoal = fish[9], float(fish[3]), int(fish[10])
+    if 'NEVER_SOLITARY' in solitary:
+        company = 'pair' if shoal <= 2 else 'small_group' if shoal <= 5 else 'shoal'
+    else:
+        company = 'alone' if float(solitary) <= least else 'shoal_when_young'
+    right.write(say('company.' + company), 4)
+    right.write(say('active.' + fish[11].split('.')[-1].lower()), 4)
+    style = fish[13].split('.')[-1]
+    right.write(say('level.on_bottom' if style == 'RESTING' else 'level.' + fish[12].split('.')[-1].lower()), 4)
+    if fish[17] != 'null':
+        right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
+    right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
+    return left, right
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('species', nargs='*', help='for example saddled_seabream; all species if none is named')
+    options = parser.parse_args()
+    texts = {language: json.loads((ROOT / f'common/src/main/resources/assets/waterwildlife/lang/{language}.json').read_text(encoding='utf-8')) for language in LANGUAGES}
+    names = options.species or [key.rsplit('.', 1)[1] for key in texts['en_us'] if key.startswith('entity.waterwildlife.')]
+    facts, widths = constants(), advances()
+    width, height = constant('GuideScreen.java', 'PRINT_WIDTH'), constant('Print.java', 'PRINT_HEIGHT')
+    full = 0
+    for species in names:
+        for language in LANGUAGES:
+            left, right = pages(species, facts, texts[language], widths, width)
+            # On the right a last line may stand beside the arrow, if it is short enough.
+            room = ABOVE_ARROW + (9 if right.end < BESIDE_ARROW else 0)
+            for side, over in (('left', left.used - height), ('right', right.used - room)):
+                if over > 0:
+                    full += 1
+                    print(f'{language} {species}: the {side} page is {-(-over // 9)} line(s) too long')
+    print(f'{len(names)} species in {len(LANGUAGES)} languages checked, {full} pages too long')
+    raise SystemExit(1 if full else 0)
+
+
+if __name__ == '__main__':
+    main()

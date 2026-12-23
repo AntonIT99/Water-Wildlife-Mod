@@ -28,11 +28,6 @@ def main():
         bridge.wait(12)
         save(name)
 
-    def guide(name, length):
-        bridge.call('action', name='waterwildlife.guide', species=options.species, length=length)
-        bridge.wait(10)
-        save(name)
-
     def save(name):
         file = f'{bridge.name}_{options.species}_{name}.png'
         bridge.shot(file)
@@ -105,26 +100,18 @@ def main():
     photo('land', 0.5, -51 + 0.9 * largest / 100, 0.5 - 0.7 * largest / 100, 0, 50)
     clear()
 
-    # Only creative mode has the search.
+    # Only creative mode has the search. English is enough: the texts of the other languages are checked without the game.
     bridge.command('gamemode creative')
     bridge.wait(10)
-    try:
-        for language in ('en_us', 'de_de', 'fr_fr'):
-            texts = json.loads((ROOT / f'common/src/main/resources/assets/waterwildlife/lang/{language}.json').read_text(encoding='utf-8'))
-            # A German egg joins the words of the name with hyphens, so that the name with its space finds only the fish.
-            items = {texts[f'item.waterwildlife.{options.species}{of}'] for of in ('', '_spawn_egg')}
-            bridge.call('action', name='waterwildlife.language', code=language)
-            bridge.wait(160)
-            for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
-                found = bridge.call('action', name='waterwildlife.creative_search', text=text)
-                print(bridge.name, language, text, 'found' if items & set(found.get('result', {}).get('found', [])) else f'NOT FOUND: {found}', flush=True)
-            # Caught, because then the pages hold the most text.
-            guide(f'guide_{language}', largest)
-        guide('guide_unseen', 0)
-    finally:
-        bridge.call('action', name='waterwildlife.language', code='en_us')
-        # A world opened while the texts still load makes the client wait for ever.
-        bridge.wait(160)
+    texts = json.loads((ROOT / 'common/src/main/resources/assets/waterwildlife/lang/en_us.json').read_text(encoding='utf-8'))
+    items = {texts[f'item.waterwildlife.{options.species}{of}'] for of in ('', '_spawn_egg')}
+    for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
+        found = bridge.call('action', name='waterwildlife.creative_search', text=text)
+        print(bridge.name, text, 'found' if items & set(found.get('result', {}).get('found', [])) else f'NOT FOUND: {found}', flush=True)
+    # Caught, because then the pages hold the most text.
+    bridge.call('action', name='waterwildlife.guide', species=options.species, length=largest)
+    bridge.wait(10)
+    save('guide')
 
 
 if __name__ == '__main__':

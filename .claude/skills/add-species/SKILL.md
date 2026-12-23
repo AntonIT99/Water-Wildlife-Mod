@@ -54,7 +54,7 @@ Search the web for what is still missing. The code needs:
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR` |
 | Swims about, hangs in wait, lies on the bottom, or stays at one home such as an anemone | `SwimStyle` |
-| Published depth range and main food | `FieldNotes`, told by the field guide. For a hunter with `solitaryLength`, the page has room for two foods |
+| Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
@@ -112,7 +112,7 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
 7. Item and bucket: names in the three languages (`item.waterwildlife.<name>` and `<name>_bucket`), then
    `python tools/items.py --names`, which draws the icon from the model and writes loot table, tags and recipes. Run it
    again after every change of model or texture. German buckets are `<Name>-Eimer`, French ones `Seau de …`.
-8. Field guide: `guide.waterwildlife.<name>` in the three languages, one or two short sentences of at most about
+8. Field guide: `guide.waterwildlife.<name>` in the three languages, one or two short sentences of about
    110 characters, or 70 if its names take two lines each: how to tell the species from similar ones, and what is
    special about it. Only published facts.
    The rest of its pages follows from `FishBiology` and `Habitat`, so do not repeat it. `--names` reports a missing
@@ -147,7 +147,9 @@ there in three languages (`TranslationTest` checks this). A new kind of fact nee
 `client/guide/SpeciesPages` if it is published and tells the player how the animal lives. Our own estimates, such as
 speeds and shoal sizes, stay out of the guide.
 
-Then `./gradlew spotlessApply build`.
+Then `./gradlew spotlessApply build`, and after it `python .claude/skills/add-species/scripts/pages.py <name>`: it breaks
+the lines of the field guide as the game does, in all three languages, and reports a page whose text does not fit. Shorten
+the text or name fewer foods until it reports none.
 
 ## 4. Test it in the game
 
@@ -183,11 +185,12 @@ running shows the old build, and that has cost hours.
   should stay together.
 - **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
   little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
-- **Field guide:** the `guide_…` pictures show its pages as caught in each language, and `guide_unseen` its dark
-  outline. Nothing may run over the arrows, the edge or the longest catch, and the animal has to fit its frame. The
+- **Field guide:** the `guide` picture shows its pages as caught, in English. The animal has to fit its frame. The
   climate and waters have to be right, for they come from the `Habitat`. A body plan far from a fish may need another
   angle in `client/guide/Portrait`.
-- **Names:** `look.py` searches the creative inventory for the Latin and common names; all must be found.
+- **Names:** `look.py` searches the creative inventory for the Latin and the English name; both must be found.
+- **Not here:** German and French. `TranslationTest` finds missing texts and `pages.py` those that are too long. Switch
+  the language of a running game only after a change to the guide's code, and wait until Mojang's logo is gone.
 
 ## 5. Judge the look
 

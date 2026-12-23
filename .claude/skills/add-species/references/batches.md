@@ -70,7 +70,8 @@ Compile and run the unit tests as soon as the code is complete. That needs neith
 1. Look at every agent's previews and send corrections now: a fault seen here costs no start of the game.
 2. Put the measured values of the reports into `Species` and the boxes.
 3. `python tools/items.py --names`, once.
-4. `./gradlew spotlessApply build --parallel --continue`, then `./gradlew runGameTestServer --continue`. Read both
+4. `./gradlew spotlessApply build --parallel --continue`, `python .claude/skills/add-species/scripts/pages.py` for the
+   texts of all species in all languages, then `./gradlew runGameTestServer --continue`. Read both
    `latest.log`s. What a game test can prove, such as a fish keeping to its home, need not be watched in the client.
 
 If one species is far behind the others, finish the others without it rather than start the game for each.
@@ -87,7 +88,7 @@ python .claude/skills/add-species/scripts/clients.py stop
 ```
 
 - Write down before the start what has to be seen, for all species, so that nothing needs a second start: right and
-  wrong waters, night, shoals, hunting, special behaviour, hitboxes, names, pictures, pages of the field guide.
+  wrong waters, night, shoals, hunting, special behaviour, hitboxes, names, pictures, pages of the field guide in English.
 - In the right water, look at the community as a whole: does every species turn up, in the intended proportion, with
   room left for the residents and for vanilla fish? A rare species may need a second place.
 - Do not stop at the first fault. Finish the list, then correct everything together, rebuild once and look again only
