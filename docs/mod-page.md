@@ -30,6 +30,12 @@ machines: just vanilla waters that feel alive.
 | Emperor angelfish, *Pomacanthus imperator* | Warm coasts, near the bottom | 12–40 cm |
 | Bullethead parrotfish, *Chlorurus spilurus* | Warm coasts, near the bottom | 10–40 cm |
 | Red lionfish, *Pterois volitans* | Warm coasts, near the bottom | 12–45 cm |
+| Largemouth bass, *Micropterus nigricans* | Temperate lakes, swamps and rivers | 15–65 cm |
+| Pumpkinseed, *Lepomis gibbosus* | Temperate lakes, swamps and rivers, near the bottom | 5–25 cm |
+| Channel catfish, *Ictalurus punctatus* | Temperate rivers, lakes and swamps, near the bottom | 20–100 cm |
+| Rainbow trout, *Oncorhynchus mykiss* | Cold rivers and lakes | 12–65 cm |
+| Longnose gar, *Lepisosteus osseus* | Temperate swamps, rivers and lakes | 40–150 cm |
+| Golden shiner, *Notemigonus crysoleucas* | Temperate lakes, swamps and rivers, in open water | 5–25 cm |
 
 More are on the way.
 

@@ -120,4 +120,19 @@ class FishBiologyTest
         assertTrue(solitary > 200 && solitary < 1_000, "solitary: " + solitary);
         assertTrue(nearlyLongest > 10 && nearlyLongest < 200, "nearly longest: " + nearlyLongest);
     }
+
+    @Test
+    void northAmericanFishWeighWhatIsPublished()
+    {
+        // The heaviest on record: 26.3 kg for the catfish and 22.8 kg for the gar, both longer than ours grow.
+        assertEquals(9.6, Species.CHANNEL_CATFISH.massKilograms(100.0), 0.3);
+        assertTrue(Species.CHANNEL_CATFISH.massKilograms(132.0) < 26.3);
+        assertEquals(11.0, Species.LONGNOSE_GAR.massKilograms(150.0), 0.3);
+        assertTrue(Species.LONGNOSE_GAR.massKilograms(183.0) < 22.8);
+        // The heaviest pumpkinseed weighed 0.63 to 0.68 kg.
+        assertTrue(Species.PUMPKINSEED.massKilograms(25.0) < 0.63);
+        assertEquals(0.9, Species.LARGEMOUTH_BASS.massKilograms(40.0), 0.05);
+        assertEquals(0.227, Species.RAINBOW_TROUT.massKilograms(28.0), 0.01);
+        assertEquals(0.021, Species.GOLDEN_SHINER.massKilograms(12.0), 0.001);
+    }
 }

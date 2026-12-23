@@ -208,6 +208,76 @@ public final class Species
     /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
     public static final Habitat RED_LIONFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.7, 0.9, 1.5, 200, 2, 2.0, 50.0, 1, 1);
 
+    /**
+     * FishBase gives 97 cm as the longest, 40 cm as common and the length-weight relationship, which it still lists under
+     * Micropterus salmoides: since a genetic study of 2022 that name belongs to the bass of Florida and this one to all
+     * others. It hunts by sight, by day (Binder et al. 2012). Nine in ten of the fish it had eaten were shorter than a
+     * third of its own length, the longest reached 71 % (PLOS ONE 2018); crayfish and frogs, its other food, are not here.
+     * Speeds, daily ration, strike distance and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology LARGEMOUTH_BASS = new FishBiology("Micropterus nigricans", 40.0, 35.0, 15.0, 65.0, 0.01047, 3.08, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6));
+
+    /** Weedy, quiet and warm water, seldom below 6 m. How plentiful it is, is an estimate. */
+    public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 0.9, 200, 1, 0.5, 6.0, 1, 1);
+
+    /**
+     * FishBase gives 40 cm as the longest, 9.9 cm as common and the length-weight relationship. Adults keep in twos to
+     * fours and the young in shoals; by night it rests near the bottom (Animal Diversity Web). Speeds are estimates.
+     */
+    public static final FishBiology PUMPKINSEED = new FishBiology("Lepomis gibbosus", 15.0, 12.0, 5.0, 25.0, 0.01148, 3.11, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.17, 0.25, FishBiology.ONE_COLOUR, null);
+
+    /** Weedy shores of lakes, ponds and slow rivers. How plentiful it is, is an estimate. */
+    public static final Habitat PUMPKINSEED_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.5, 8.0, 3, 6);
+
+    /**
+     * FishBase gives 132 cm as the longest, 57 cm without the tail fin as common and the length-weight relationship. It
+     * takes insects, crayfish, snails, plants and some fish from the ground, so it does not hunt here. It is most active
+     * at night but moves by day too. Common length here and speeds are estimates.
+     */
+    public static final FishBiology CHANNEL_CATFISH = new FishBiology("Ictalurus punctatus", 50.0, 45.0, 20.0, 100.0, 0.00525, 3.13, 0.6, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.17, 0.07, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Rivers with sand and gravel, lakes and ponds down to 15 m. It counts as a predator, because the many places of the
+     * bottom dwellers are for smaller animals than this one. How plentiful it is, is an estimate.
+     */
+    public static final Habitat CHANNEL_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.3), 0.7, 0.5, 0.9, 150, 2, 1.5, 15.0, 1, 1);
+
+    /**
+     * FishBase gives 123 cm as the longest and the length-weight relationship. Its common 60 cm include those that grow
+     * up at sea; ours are the smaller ones that stay in fresh water, so lengths are estimates, as are speeds and group
+     * size. It lives mostly on drifting insects by day in summer; adults defend a place of their own.
+     */
+    public static final FishBiology RAINBOW_TROUT = new FishBiology("Oncorhynchus mykiss", 35.0, 28.0, 12.0, 65.0, 0.00933, 3.03, 1.0, 10.0, 35.0, 5, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+
+    /** Cold, clear rivers and lakes; it does best below 18 °C, so it stops short of the plains. How plentiful it is, is an estimate. */
+    public static final Habitat RAINBOW_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, -0.2, 0.65, 80, 1, 0.5, 10.0, 1, 4);
+
+    /**
+     * FishBase gives 200 cm as the longest and the length-weight relationship; most are 71 to 122 cm long. It drifts near
+     * the surface and snaps sideways at small fish, 98 % of its food in Missouri (Netsch 1964), mostly at night.
+     * Speeds, the prey sizes, daily ration, strike distance and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology LONGNOSE_GAR = new FishBiology("Lepisosteus osseus", 90.0, 80.0, 40.0, 150.0, 0.00126, 3.19, 0.4, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.LURKING, 0.11, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.3, 0.6));
+
+    /** Sluggish pools, backwaters and oxbows of larger rivers, and lakes, near plants. How plentiful it is, is an estimate. */
+    public static final Habitat LONGNOSE_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.7), 0.4, 0.6, 0.9, 300, 2, 0.3, 4.0, 1, 1);
+
+    /**
+     * FishBase gives 32 cm as the longest, 14.4 cm as common and the length-weight relationship; most grown ones are 7 to
+     * 20 cm long. Large shoals roam widely and feed on plankton, most of all at dusk and dawn. Its rest at night, speeds
+     * and shoal size are estimates.
+     */
+    public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.20, FishBiology.ONE_COLOUR, null);
+
+    /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 20);
+
     private Species()
     {}
 }

@@ -68,6 +68,8 @@ def main():
         for species in options.species:
             goals = [fish.get('goal') for fish in nearest if fish['species'].endswith(':' + species)]
             print(f'{bridge.name} | goals of the nearest {species} at midnight: {({goal: goals.count(goal) for goal in goals})}')
+    # Minecraft can hang for ever while saving if one leaves a world whose terrain is still being generated.
+    bridge.wait(400)
 
 
 if __name__ == '__main__':

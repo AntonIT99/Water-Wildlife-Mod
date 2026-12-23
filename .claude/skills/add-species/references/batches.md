@@ -91,6 +91,9 @@ python .claude/skills/add-species/scripts/clients.py stop
   room left for the residents and for vanilla fish? A rare species may need a second place.
 - Do not stop at the first fault. Finish the list, then correct everything together, rebuild once and look again only
   at what changed.
+- If other sessions work in the project, set `WILDLIFE_PORT` for every script to a free port other than 9896, such as 9894,
+  and pass it as the port; Forge then takes the next one. Two sessions on one port once drove the same client, and both got
+  false results: teleports nobody asked for, waters with an `area` of `{}`, a world that vanished.
 - `start` refuses a port in use. The client there may belong to another session on this same project, which `stop`
   cannot tell from yours: only stop a client that you started.
 

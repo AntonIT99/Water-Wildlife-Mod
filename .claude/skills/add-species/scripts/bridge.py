@@ -1,5 +1,6 @@
 """Talks to a client started with runClientBridge. Imported by the other scripts."""
 import json
+import os
 import re
 import sys
 import time
@@ -10,7 +11,9 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = Path(__file__).resolve().parents[4]
-MODULES = {9896: 'neoforge-1.21.1', 9897: 'forge-1.20.1'}
+# Sessions that work side by side each set a port of their own, or one drives the other's client. Forge takes the next one.
+PORT = int(os.environ.get('WILDLIFE_PORT', '9896'))
+MODULES = {PORT: 'neoforge-1.21.1', PORT + 1: 'forge-1.20.1'}
 
 
 class Bridge:

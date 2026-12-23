@@ -36,7 +36,7 @@ def start(stand_in, ports):
         hide_tutorial(ROOT / module / 'run/bridge/options.txt')
         log = open(ROOT / module / 'build' / 'bridge-client.log', 'w')
         # Without processResources, or Gradle would take the stand-in away again.
-        process = subprocess.Popen([GRADLE, f':{module}:runClientBridge', '-x', 'processResources'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        process = subprocess.Popen([GRADLE, f':{module}:runClientBridge', f'-PbridgePort={port}', '-x', 'processResources'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         started[str(port)] = process.pid
     STATE.write_text(json.dumps(started))
     for port in ports:

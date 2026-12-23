@@ -2,15 +2,21 @@ package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
+import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
+import com.wolffsmod.waterwildlife.entity.GoldenShiner;
+import com.wolffsmod.waterwildlife.entity.LargemouthBass;
+import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
+import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
+import com.wolffsmod.waterwildlife.entity.RainbowTrout;
 import com.wolffsmod.waterwildlife.entity.RedLionfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
@@ -50,6 +56,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<EmperorAngelfish>> EMPEROR_ANGELFISH = fish("emperor_angelfish", EmperorAngelfish::new, 0.20F, 0.18F);
     public static final Supplier<EntityType<BulletheadParrotfish>> BULLETHEAD_PARROTFISH = fish("bullethead_parrotfish", BulletheadParrotfish::new, 0.16F, 0.10F);
     public static final Supplier<EntityType<RedLionfish>> RED_LIONFISH = fish("red_lionfish", RedLionfish::new, 0.20F, 0.19F);
+    public static final Supplier<EntityType<LargemouthBass>> LARGEMOUTH_BASS = fish("largemouth_bass", LargemouthBass::new, 0.26F, 0.13F);
+    public static final Supplier<EntityType<Pumpkinseed>> PUMPKINSEED = fish("pumpkinseed", Pumpkinseed::new, 0.10F, 0.085F);
+    public static final Supplier<EntityType<ChannelCatfish>> CHANNEL_CATFISH = fish("channel_catfish", ChannelCatfish::new, 0.33F, 0.12F);
+    public static final Supplier<EntityType<RainbowTrout>> RAINBOW_TROUT = fish("rainbow_trout", RainbowTrout::new, 0.23F, 0.10F);
+    public static final Supplier<EntityType<LongnoseGar>> LONGNOSE_GAR = fish("longnose_gar", LongnoseGar::new, 0.58F, 0.14F);
+    public static final Supplier<EntityType<GoldenShiner>> GOLDEN_SHINER = fish("golden_shiner", GoldenShiner::new, 0.08F, 0.05F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
@@ -65,7 +77,13 @@ public final class WildlifeEntities
         new WildSpecies("moorish_idol", MOORISH_IDOL, Species.MOORISH_IDOL, Species.MOORISH_IDOL_HABITAT),
         new WildSpecies("emperor_angelfish", EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH_HABITAT),
         new WildSpecies("bullethead_parrotfish", BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH_HABITAT),
-        new WildSpecies("red_lionfish", RED_LIONFISH, Species.RED_LIONFISH, Species.RED_LIONFISH_HABITAT));
+        new WildSpecies("red_lionfish", RED_LIONFISH, Species.RED_LIONFISH, Species.RED_LIONFISH_HABITAT),
+        new WildSpecies("largemouth_bass", LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS_HABITAT),
+        new WildSpecies("pumpkinseed", PUMPKINSEED, Species.PUMPKINSEED, Species.PUMPKINSEED_HABITAT),
+        new WildSpecies("channel_catfish", CHANNEL_CATFISH, Species.CHANNEL_CATFISH, Species.CHANNEL_CATFISH_HABITAT),
+        new WildSpecies("rainbow_trout", RAINBOW_TROUT, Species.RAINBOW_TROUT, Species.RAINBOW_TROUT_HABITAT),
+        new WildSpecies("longnose_gar", LONGNOSE_GAR, Species.LONGNOSE_GAR, Species.LONGNOSE_GAR_HABITAT),
+        new WildSpecies("golden_shiner", GOLDEN_SHINER, Species.GOLDEN_SHINER, Species.GOLDEN_SHINER_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -110,6 +128,12 @@ public final class WildlifeEntities
         sink.accept(EMPEROR_ANGELFISH.get(), WildFish.createAttributes().build());
         sink.accept(BULLETHEAD_PARROTFISH.get(), WildFish.createAttributes().build());
         sink.accept(RED_LIONFISH.get(), WildFish.createAttributes().build());
+        sink.accept(LARGEMOUTH_BASS.get(), WildFish.createAttributes().build());
+        sink.accept(PUMPKINSEED.get(), WildFish.createAttributes().build());
+        sink.accept(CHANNEL_CATFISH.get(), WildFish.createAttributes().build());
+        sink.accept(RAINBOW_TROUT.get(), WildFish.createAttributes().build());
+        sink.accept(LONGNOSE_GAR.get(), WildFish.createAttributes().build());
+        sink.accept(GOLDEN_SHINER.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -129,6 +153,12 @@ public final class WildlifeEntities
         sink.register(EMPEROR_ANGELFISH.get(), OpenWater::canSpawn);
         sink.register(BULLETHEAD_PARROTFISH.get(), OpenWater::canSpawn);
         sink.register(RED_LIONFISH.get(), OpenWater::canSpawn);
+        sink.register(LARGEMOUTH_BASS.get(), OpenWater::canSpawn);
+        sink.register(PUMPKINSEED.get(), OpenWater::canSpawn);
+        sink.register(CHANNEL_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(RAINBOW_TROUT.get(), OpenWater::canSpawn);
+        sink.register(LONGNOSE_GAR.get(), OpenWater::canSpawn);
+        sink.register(GOLDEN_SHINER.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

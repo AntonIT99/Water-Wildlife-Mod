@@ -132,6 +132,7 @@ Then `./gradlew spotlessApply build`.
 
 Clients run on ports 9896 (NeoForge) and 9897 (Forge). Check on NeoForge; the build and the game tests cover Forge. Start
 both with `--both` only if the species needed something that differs between the versions, and check that part there.
+If another session works in the project, set `WILDLIFE_PORT=9894` or the like and use that port instead of 9896.
 
 ```
 python .claude/skills/add-species/scripts/clients.py start --stand-in

@@ -16,6 +16,9 @@
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
+    "channel_catfish": {
+      "trigger": "minecraft:impossible"
+    },
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
@@ -26,6 +29,15 @@
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "golden_shiner": {
+      "trigger": "minecraft:impossible"
+    },
+    "largemouth_bass": {
+      "trigger": "minecraft:impossible"
+    },
+    "longnose_gar": {
       "trigger": "minecraft:impossible"
     },
     "mediterranean_damselfish": {
@@ -41,6 +53,12 @@
       "trigger": "minecraft:impossible"
     },
     "ocellaris_clownfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "pumpkinseed": {
+      "trigger": "minecraft:impossible"
+    },
+    "rainbow_trout": {
       "trigger": "minecraft:impossible"
     },
     "red_lionfish": {

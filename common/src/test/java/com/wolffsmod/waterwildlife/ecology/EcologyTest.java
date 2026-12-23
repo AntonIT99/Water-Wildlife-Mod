@@ -252,4 +252,27 @@ class EcologyTest
             assertTrue(pike.accepts(kind, 0.25, 1000) && pike.accepts(kind, 0.8, 1000) && !pike.accepts(kind, 2.0, 1000));
         assertFalse(pike.accepts(WaterKind.COAST, 0.5, 1000));
     }
+
+    @Test
+    void northAmericanFishKeepToTemperateFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.LARGEMOUTH_BASS_HABITAT, Species.PUMPKINSEED_HABITAT, Species.CHANNEL_CATFISH_HABITAT, Species.LONGNOSE_GAR_HABITAT, Species.GOLDEN_SHINER_HABITAT))
+        {
+            for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
+            {
+                assertTrue(habitat.accepts(kind, 0.8, 1000));
+                // Taiga, jungle and desert
+                assertFalse(habitat.accepts(kind, 0.25, 1000) || habitat.accepts(kind, 0.95, 1000) || habitat.accepts(kind, 2.0, 1000));
+            }
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.5, 1000));
+        }
+    }
+
+    @Test
+    void troutNeedsColdRunningOrStillWater()
+    {
+        Habitat trout = Species.RAINBOW_TROUT_HABITAT;
+        assertTrue(trout.accepts(WaterKind.RIVER, 0.25, 1000) && trout.accepts(WaterKind.STILL, 0.25, 1000));
+        assertFalse(trout.accepts(WaterKind.RIVER, 0.8, 1000) || trout.accepts(WaterKind.SWAMP, 0.25, 1000) || trout.accepts(WaterKind.COAST, 0.25, 1000));
+    }
 }

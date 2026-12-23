@@ -42,6 +42,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.EMPEROR_ANGELFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("emperor_angelfish")));
         sink.register(WildlifeEntities.BULLETHEAD_PARROTFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bullethead_parrotfish")));
         sink.register(WildlifeEntities.RED_LIONFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_lionfish")));
+        sink.register(WildlifeEntities.LARGEMOUTH_BASS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("largemouth_bass")));
+        sink.register(WildlifeEntities.PUMPKINSEED.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pumpkinseed")));
+        sink.register(WildlifeEntities.CHANNEL_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("channel_catfish")));
+        sink.register(WildlifeEntities.RAINBOW_TROUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rainbow_trout")));
+        sink.register(WildlifeEntities.LONGNOSE_GAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("longnose_gar")));
+        sink.register(WildlifeEntities.GOLDEN_SHINER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("golden_shiner")));
     }
 
     /** Called when the server sends what this player knows. */

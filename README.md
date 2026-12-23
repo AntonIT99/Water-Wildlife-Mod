@@ -115,6 +115,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Emperor angelfish, *Pomacanthus imperator* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–40 cm, mostly around 28 | Alone or in pairs near the bottom by day; rests at night |
 | Bullethead parrotfish, *Chlorurus spilurus* | Coasts and shallow seas of warm oceans | 10–40 cm, mostly around 24 | Groups of 4–10 near the bottom by day; from 27 cm males in blue and green, alone; rests at night |
 | Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length. Its spines are venomous |
+| Largemouth bass, *Micropterus nigricans* | Lakes, ponds, swamps and rivers of temperate climates | 15–65 cm, mostly around 35 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
+| Pumpkinseed, *Lepomis gibbosus* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, mostly around 12 | Groups of 3–6 near the bottom by day; rests at night |
+| Channel catfish, *Ictalurus punctatus* | Rivers, lakes, ponds and swamps of temperate climates, from 2 m of depth | 20–100 cm, mostly around 45 | Alone near the bottom, day and night |
+| Rainbow trout, *Oncorhynchus mykiss* | Rivers, lakes and ponds of cold climates | 12–65 cm, mostly around 28 | Alone or in loose groups of up to 4 by day, alone from 35 cm; rests at night |
+| Longnose gar, *Lepisosteus osseus* | Swamps, rivers and lakes of temperate climates, from 2 m of depth | 40–150 cm, mostly around 80 | Alone; hangs still in open water for minutes at a time, day and night. Hunts fish up to 25 % of its own length |
+| Golden shiner, *Notemigonus crysoleucas* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, mostly around 12 | Shoals of 8–20 in open water by day; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -136,12 +142,12 @@ pricks who swims into it or hits it with a bare hand. A weapon or a water bucket
 
 ### Hunting
 
-A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind
-included. Only a hungry one looks for prey, within 10 blocks, and it tries another place more often than a
-sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish from a third of it, holds the catch
-crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a lionfish, 3 of a pike and 4 of a grouper the
-prey notices in time and darts aside; then the hunter waits for half a minute. Everything it could eat nearby
-flees.
+A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind included.
+Only a hungry one looks for prey, within 10 blocks, and it tries another place more often than a sated one. It swims
+up, creeps the last stretch, strikes from about its own length away, a lionfish or gar from a third of it, holds the
+catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a lionfish, 3 of a pike and 4 of a
+grouper, bass or gar the prey notices in time and darts aside; then the hunter waits for half a minute. Everything it
+could eat nearby flees.
 
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
@@ -291,7 +297,7 @@ Both modules integrate the sibling Test Bridge projects:
 ```
 
 NeoForge listens on port 9896 and Forge on 9897, so both can run at once and neither collides with the
-bridge's default 9876, which other projects use. This mod reports under `sources.waterwildlife` in
+bridge's default 9876, which other projects use. `-PbridgePort=9894` picks another port. This mod reports under `sources.waterwildlife` in
 `/state`, with the length, speed, goal and target of the nearest fish and what the spawner
 knows about the waters around, what the player carries and what happens at the
 bobber, and offers actions: `waterwildlife.creative_search?text=` types into the creative search and lists what it
