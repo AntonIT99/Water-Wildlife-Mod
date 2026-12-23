@@ -37,6 +37,9 @@
     "ayu": {
       "trigger": "minecraft:impossible"
     },
+    "bluecheek_butterflyfish": {
+      "trigger": "minecraft:impossible"
+    },
     "brown_trout": {
       "trigger": "minecraft:impossible"
     },
@@ -109,6 +112,12 @@
     "haddock": {
       "trigger": "minecraft:impossible"
     },
+    "indian_ocean_crocodilefish": {
+      "trigger": "minecraft:impossible"
+    },
+    "klunzingers_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
     "largemouth_bass": {
       "trigger": "minecraft:impossible"
     },
@@ -178,6 +187,12 @@
     "red_scorpionfish": {
       "trigger": "minecraft:impossible"
     },
+    "red_sea_clownfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_sea_picasso_triggerfish": {
+      "trigger": "minecraft:impossible"
+    },
     "redtail_catfish": {
       "trigger": "minecraft:impossible"
     },
@@ -191,6 +206,9 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "sohal_surgeonfish": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {

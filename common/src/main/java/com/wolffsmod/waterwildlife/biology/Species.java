@@ -1121,6 +1121,92 @@ public final class Species
 
     public static final FieldNotes ELEPHANTNOSE_FISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES);
 
+    /**
+     * FishBase gives 14 cm as the longest and the length-weight relationship, which it derives from related species. It
+     * lives with one of five kinds of anemone. Common length, speeds and group size are estimates.
+     */
+    public static final FishBiology RED_SEA_CLOWNFISH = new FishBiology("Amphiprion bicinctus", 10.0, 10.0, 5.0, 14.0, 0.02344, 2.98, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.17, 0.32, FishBiology.ONE_COLOUR, null);
+
+    /** Lagoons and outer reefs of the Red Sea and the Chagos Islands, 1 to 30 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat RED_SEA_CLOWNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.35, WaterKind.SEA, 0.35), 0.7, 0.9, 1.5, 150, 2, 1.0, 30.0, 2, 4)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes RED_SEA_CLOWNFISH_NOTES = new FieldNotes(1, 30, Food.PLANKTON, Food.PLANTS);
+
+    /**
+     * FishBase gives 15 cm as common, 23 as the longest and the length-weight relationship, which it derives from related
+     * species. It lives in lasting pairs or small groups, and on a reef off Eritrea it fed by day and by night. Speeds and
+     * group size are estimates.
+     */
+    public static final FishBiology BLUECHEEK_BUTTERFLYFISH = new FishBiology("Chaetodon semilarvatus", 16.0, 16.0, 8.0, 23.0, 0.02291, 3.0, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.16, 0.26, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs with rich coral in the Red Sea and the Gulf of Aden, 3 to 20 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat BLUECHEEK_BUTTERFLYFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.35), 0.75, 0.9, 1.5, 200, 3, 2.0, 25.0, 2, 4)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes BLUECHEEK_BUTTERFLYFISH_NOTES = new FieldNotes(3, 20, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 40 cm as the longest and the length-weight relationship, which it derives from related species. Each
+     * defends the algae of its own patch, about 12 to 17 square metres at Ras Mohammed, which a home fits. It can also
+     * gather to raid the patches of others; ours do not. Its tail spine is said to be venomous, but we found no study of
+     * that, so ours is not. Common length and speeds are estimates.
+     */
+    public static final FishBiology SOHAL_SURGEONFISH = new FishBiology("Acanthurus sohal", 25.0, 25.0, 12.0, 40.0, 0.02291, 2.96, 1.1, 9.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOMEBOUND, 0.11, 0.2, FishBiology.ONE_COLOUR, null);
+
+    /** The surf-beaten outer edge of reefs from the Red Sea to the Persian Gulf, mostly above 20 m. How plentiful it is, is an estimate. */
+    public static final Habitat SOHAL_SURGEONFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.75, 0.9, 1.5, 200, 2, 1.0, 22.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes SOHAL_SURGEONFISH_NOTES = new FieldNotes(0, 20, Food.PLANTS);
+
+    /**
+     * FishBase gives 30 cm as the longest and the length-weight relationship, which it derives from related species.
+     * Common length, that it lives alone and rests at night like its relatives, and speeds are estimates.
+     */
+    public static final FishBiology RED_SEA_PICASSO_TRIGGERFISH = new FishBiology("Rhinecanthus assasi", 20.0, 20.0, 10.0, 30.0, 0.02692, 2.91, 1.0, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.16, 0.25, FishBiology.ONE_COLOUR, null);
+
+    /** Shallow sand and rubble between corals, from the Red Sea to the Gulf of Oman. How plentiful it is, is an estimate. */
+    public static final Habitat RED_SEA_PICASSO_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.25, WaterKind.SEA, 0.15), 0.75, 0.9, 1.5, 200, 2, 1.0, 25.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes RED_SEA_PICASSO_TRIGGERFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 20 cm as the longest and the length-weight relationship, which it derives from related species. The
+     * sexes look alike but for darker edges on the fins of large males. Divers' guides tell of small, loose groups. Common
+     * length, speeds and the number in a group are estimates.
+     */
+    public static final FishBiology KLUNZINGERS_WRASSE = new FishBiology("Thalassoma rueppellii", 12.0, 12.0, 5.0, 20.0, 0.01, 3.05, 1.6, 9.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.16, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Edges and seaward slopes of the reefs of the Red Sea, mostly 1 to 30 m deep. How plentiful it is, is an estimate; it is
+     * never left out, so that the fish that live alone do not get a warm sea to themselves.
+     */
+    public static final Habitat KLUNZINGERS_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.7), 1.0, 0.9, 1.5, 150, 2, 1.0, 35.0, 2, 5)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes KLUNZINGERS_WRASSE_NOTES = new FieldNotes(0, 30, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 50 cm as common, 70 as the longest and the length-weight relationship, which it derives from related
+     * species. By day it lies in or on the sand and waits for crustaceans and fish; at night adults move into the shallows
+     * (CIESM). Speeds, prey sizes, daily ration, strike distance and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology INDIAN_OCEAN_CROCODILEFISH = new FishBiology("Papilloculiceps longiceps", 50.0, 50.0, 20.0, 70.0, 0.00457, 3.09, 0.7, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.2, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.5, 0.7));
+
+    /** Sand and rubble beside reefs from the Red Sea to South Africa, 1 to 15 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat INDIAN_OCEAN_CROCODILEFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.7, 0.9, 1.5, 250, 2, 1.0, 22.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes INDIAN_OCEAN_CROCODILEFISH_NOTES = new FieldNotes(1, 15, Food.CRUSTACEANS, Food.FISH);
+
     private Species()
     {}
 }

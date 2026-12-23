@@ -9,6 +9,7 @@ import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
 import com.wolffsmod.waterwildlife.entity.Ayu;
+import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BrownTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
@@ -33,6 +34,8 @@ import com.wolffsmod.waterwildlife.entity.GoldenMahseer;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
 import com.wolffsmod.waterwildlife.entity.Haddock;
+import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
+import com.wolffsmod.waterwildlife.entity.KlunzingersWrasse;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
@@ -56,11 +59,14 @@ import com.wolffsmod.waterwildlife.entity.RainbowTrout;
 import com.wolffsmod.waterwildlife.entity.RedBelliedPiranha;
 import com.wolffsmod.waterwildlife.entity.RedLionfish;
 import com.wolffsmod.waterwildlife.entity.RedScorpionfish;
+import com.wolffsmod.waterwildlife.entity.RedSeaClownfish;
+import com.wolffsmod.waterwildlife.entity.RedSeaPicassoTriggerfish;
 import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
+import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
@@ -161,6 +167,18 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<AfricanJewelfish>> AFRICAN_JEWELFISH = fish("african_jewelfish", AfricanJewelfish::new, 0.052F, 0.031F);
     public static final Supplier<EntityType<ElephantnoseFish>> ELEPHANTNOSE_FISH = fish("elephantnose_fish", ElephantnoseFish::new, 0.14F, 0.058F);
 
+    public static final Supplier<EntityType<RedSeaClownfish>> RED_SEA_CLOWNFISH = fish("red_sea_clownfish", RedSeaClownfish::new, 0.065F, 0.05F);
+
+    public static final Supplier<EntityType<BluecheekButterflyfish>> BLUECHEEK_BUTTERFLYFISH = fish("bluecheek_butterflyfish", BluecheekButterflyfish::new, 0.105F, 0.115F);
+
+    public static final Supplier<EntityType<SohalSurgeonfish>> SOHAL_SURGEONFISH = fish("sohal_surgeonfish", SohalSurgeonfish::new, 0.16F, 0.092F);
+
+    public static final Supplier<EntityType<RedSeaPicassoTriggerfish>> RED_SEA_PICASSO_TRIGGERFISH = fish("red_sea_picasso_triggerfish", RedSeaPicassoTriggerfish::new, 0.13F, 0.095F);
+
+    public static final Supplier<EntityType<KlunzingersWrasse>> KLUNZINGERS_WRASSE = fish("klunzingers_wrasse", KlunzingersWrasse::new, 0.08F, 0.033F);
+
+    public static final Supplier<EntityType<IndianOceanCrocodilefish>> INDIAN_OCEAN_CROCODILEFISH = fish("indian_ocean_crocodilefish", IndianOceanCrocodilefish::new, 0.325F, 0.06F);
+
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
         new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT, Species.SADDLED_SEABREAM_NOTES),
@@ -233,7 +251,14 @@ public final class WildlifeEntities
         new WildSpecies("african_sharptooth_catfish", AFRICAN_SHARPTOOTH_CATFISH, Species.AFRICAN_SHARPTOOTH_CATFISH, Species.AFRICAN_SHARPTOOTH_CATFISH_HABITAT,
             Species.AFRICAN_SHARPTOOTH_CATFISH_NOTES),
         new WildSpecies("african_jewelfish", AFRICAN_JEWELFISH, Species.AFRICAN_JEWELFISH, Species.AFRICAN_JEWELFISH_HABITAT, Species.AFRICAN_JEWELFISH_NOTES),
-        new WildSpecies("elephantnose_fish", ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH_HABITAT, Species.ELEPHANTNOSE_FISH_NOTES));
+        new WildSpecies("elephantnose_fish", ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH_HABITAT, Species.ELEPHANTNOSE_FISH_NOTES),
+        new WildSpecies("red_sea_clownfish", RED_SEA_CLOWNFISH, Species.RED_SEA_CLOWNFISH, Species.RED_SEA_CLOWNFISH_HABITAT, Species.RED_SEA_CLOWNFISH_NOTES),
+        new WildSpecies("bluecheek_butterflyfish", BLUECHEEK_BUTTERFLYFISH, Species.BLUECHEEK_BUTTERFLYFISH, Species.BLUECHEEK_BUTTERFLYFISH_HABITAT, Species.BLUECHEEK_BUTTERFLYFISH_NOTES),
+        new WildSpecies("sohal_surgeonfish", SOHAL_SURGEONFISH, Species.SOHAL_SURGEONFISH, Species.SOHAL_SURGEONFISH_HABITAT, Species.SOHAL_SURGEONFISH_NOTES),
+        new WildSpecies("red_sea_picasso_triggerfish", RED_SEA_PICASSO_TRIGGERFISH, Species.RED_SEA_PICASSO_TRIGGERFISH, Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT,
+            Species.RED_SEA_PICASSO_TRIGGERFISH_NOTES),
+        new WildSpecies("klunzingers_wrasse", KLUNZINGERS_WRASSE, Species.KLUNZINGERS_WRASSE, Species.KLUNZINGERS_WRASSE_HABITAT, Species.KLUNZINGERS_WRASSE_NOTES), new WildSpecies(
+            "indian_ocean_crocodilefish", INDIAN_OCEAN_CROCODILEFISH, Species.INDIAN_OCEAN_CROCODILEFISH, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_NOTES));
 
     private WildlifeEntities()
     {}
@@ -333,6 +358,12 @@ public final class WildlifeEntities
         sink.accept(AFRICAN_SHARPTOOTH_CATFISH.get(), WildFish.createAttributes().build());
         sink.accept(AFRICAN_JEWELFISH.get(), WildFish.createAttributes().build());
         sink.accept(ELEPHANTNOSE_FISH.get(), WildFish.createAttributes().build());
+        sink.accept(RED_SEA_CLOWNFISH.get(), WildFish.createAttributes().build());
+        sink.accept(BLUECHEEK_BUTTERFLYFISH.get(), WildFish.createAttributes().build());
+        sink.accept(SOHAL_SURGEONFISH.get(), WildFish.createAttributes().build());
+        sink.accept(RED_SEA_PICASSO_TRIGGERFISH.get(), WildFish.createAttributes().build());
+        sink.accept(KLUNZINGERS_WRASSE.get(), WildFish.createAttributes().build());
+        sink.accept(INDIAN_OCEAN_CROCODILEFISH.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -407,6 +438,12 @@ public final class WildlifeEntities
         sink.register(AFRICAN_SHARPTOOTH_CATFISH.get(), OpenWater::canSpawn);
         sink.register(AFRICAN_JEWELFISH.get(), OpenWater::canSpawn);
         sink.register(ELEPHANTNOSE_FISH.get(), OpenWater::canSpawn);
+        sink.register(RED_SEA_CLOWNFISH.get(), OpenWater::canSpawn);
+        sink.register(BLUECHEEK_BUTTERFLYFISH.get(), OpenWater::canSpawn);
+        sink.register(SOHAL_SURGEONFISH.get(), OpenWater::canSpawn);
+        sink.register(RED_SEA_PICASSO_TRIGGERFISH.get(), OpenWater::canSpawn);
+        sink.register(KLUNZINGERS_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(INDIAN_OCEAN_CROCODILEFISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

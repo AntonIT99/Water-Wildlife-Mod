@@ -85,6 +85,12 @@ machines: just vanilla waters that feel alive.
 | African sharptooth catfish, *Clarias gariepinus* | Savanna and desert rivers, lakes and swamps, near the bottom | 20–170 cm |
 | African jewelfish, *Rubricatochromis letourneuxi* | Savanna and desert lakes, swamps and rivers, near the bottom | 3–14 cm |
 | Elephantnose fish, *Gnathonemus petersii* | Savanna and desert rivers, swamps and lakes, near the bottom | 8–36 cm |
+| Red Sea clownfish, *Amphiprion bicinctus* | Warm coasts, at a coral | 5–14 cm |
+| Bluecheek butterflyfish, *Chaetodon semilarvatus* | Warm coasts, near the bottom | 8–23 cm |
+| Sohal surgeonfish, *Acanthurus sohal* | Warm coasts, near the bottom | 12–40 cm |
+| Red Sea Picasso triggerfish, *Rhinecanthus assasi* | Warm coasts, near the bottom | 10–30 cm |
+| Klunzinger's wrasse, *Thalassoma rueppellii* | Warm coasts, near the bottom | 5–20 cm |
+| Indian Ocean crocodilefish, *Papilloculiceps longiceps* | Warm coasts, on the bottom | 20–70 cm |
 
 More are on the way.
 

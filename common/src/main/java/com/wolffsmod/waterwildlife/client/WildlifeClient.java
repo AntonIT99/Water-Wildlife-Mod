@@ -105,6 +105,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.AFRICAN_SHARPTOOTH_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("african_sharptooth_catfish")));
         sink.register(WildlifeEntities.AFRICAN_JEWELFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("african_jewelfish")));
         sink.register(WildlifeEntities.ELEPHANTNOSE_FISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("elephantnose_fish")));
+        sink.register(WildlifeEntities.RED_SEA_CLOWNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_sea_clownfish")));
+        sink.register(WildlifeEntities.BLUECHEEK_BUTTERFLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bluecheek_butterflyfish")));
+        sink.register(WildlifeEntities.SOHAL_SURGEONFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sohal_surgeonfish")));
+        sink.register(WildlifeEntities.RED_SEA_PICASSO_TRIGGERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_sea_picasso_triggerfish")));
+        sink.register(WildlifeEntities.KLUNZINGERS_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("klunzingers_wrasse")));
+        sink.register(WildlifeEntities.INDIAN_OCEAN_CROCODILEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("indian_ocean_crocodilefish")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

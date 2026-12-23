@@ -138,6 +138,17 @@ class FishBiologyTest
     }
 
     @Test
+    void redSeaFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.0224, Species.RED_SEA_CLOWNFISH.massKilograms(10.0), 0.00022);
+        assertEquals(0.0773, Species.BLUECHEEK_BUTTERFLYFISH.massKilograms(15.0), 0.00077);
+        assertEquals(1.2651, Species.SOHAL_SURGEONFISH.massKilograms(40.0), 0.01265);
+        assertEquals(0.5352, Species.RED_SEA_PICASSO_TRIGGERFISH.massKilograms(30.0), 0.00535);
+        assertEquals(0.0929, Species.KLUNZINGERS_WRASSE.massKilograms(20.0), 0.00093);
+        assertEquals(0.8123, Species.INDIAN_OCEAN_CROCODILEFISH.massKilograms(50.0), 0.00812);
+    }
+
+    @Test
     void atlanticFishWeighWhatFishBaseSays()
     {
         assertEquals(0.217, Species.ATLANTIC_MACKEREL.massKilograms(30.0), 0.005);

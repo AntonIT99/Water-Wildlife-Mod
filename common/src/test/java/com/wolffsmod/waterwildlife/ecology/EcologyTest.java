@@ -291,7 +291,8 @@ class EcologyTest
     {
         for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,
             Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT, Species.SEA_GOLDIE_HABITAT, Species.POWDER_BLUE_TANG_HABITAT, Species.COMMON_BLUESTRIPE_SNAPPER_HABITAT,
-            Species.ORIENTAL_SWEETLIPS_HABITAT, Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT))
+            Species.ORIENTAL_SWEETLIPS_HABITAT, Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT, Species.RED_SEA_CLOWNFISH_HABITAT, Species.BLUECHEEK_BUTTERFLYFISH_HABITAT,
+            Species.SOHAL_SURGEONFISH_HABITAT, Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT, Species.KLUNZINGERS_WRASSE_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
@@ -354,6 +355,17 @@ class EcologyTest
         for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
             for (int x = 0; x < 500; x++)
                 Community.of(1L, x, 3, kind, 0.5, 200, Realms.MIXED, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || fish.id().startsWith("atlantic_")));
+    }
+
+    /** Whatever else a seed leaves out of a reef, a fish that lives alone must not fill it. The wrasse is always there. */
+    @Test
+    void solitaryReefFishAlwaysHaveCompany()
+    {
+        List<Fish> redSea = List.of(new Fish("klunzingers_wrasse", Species.KLUNZINGERS_WRASSE_HABITAT), new Fish("sohal_surgeonfish", Species.SOHAL_SURGEONFISH_HABITAT),
+            new Fish("red_sea_picasso_triggerfish", Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT));
+        for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
+            for (int x = 0; x < 500; x++)
+                Community.of(1L, x, 3, kind, 1.0, 200, Realms.MIXED, redSea).forEach((fish, share) -> assertTrue(share < 0.6 || fish.id().equals("klunzingers_wrasse")));
     }
 
     @Test

@@ -37,6 +37,11 @@ New animals in the fresh waters of savannas and deserts: six fish of Africa.
 - African jewelfish: small and red, with rows of blue dots.
 - Elephantnose fish: feels its way over the bottom at night with weak electric pulses.
 
+New animals of the Red Sea.
+
+- Red Sea clownfish, bluecheek butterflyfish, sohal surgeonfish, Red Sea Picasso triggerfish and Klunzinger's wrasse join
+  the fish of the warm reefs, and the Indian Ocean crocodilefish lies in wait for small ones on the sand beside them.
+
 ## 0.3.0 – not published yet
 
 The field guide.
