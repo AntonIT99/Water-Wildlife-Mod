@@ -126,6 +126,14 @@ machines: just vanilla waters that feel alive.
 | Clown loach, *Chromobotia macracanthus* | Jungle rivers and swamps, near the bottom | 6–31 cm |
 | Dwarf gourami, *Trichogaster lalius* | Jungle swamps and ponds, among plants | 3–10 cm |
 | Goldfish, *Carassius auratus* | Cold and temperate lakes, ponds and swamps | 6–35 cm, rarely to 48 |
+| Antarctic silverfish, *Pleuragramma antarctica* | Icy seas around Antarctica, in open water | 8–25 cm |
+| Antarctic toothfish, *Dissostichus mawsoni* | Icy seas around Antarctica, near the bottom | 40–180 cm |
+| Blackfin icefish, *Chaenocephalus aceratus* | Icy seas around Antarctica, on the bottom | 20–70 cm |
+| Emerald rockcod, *Trematomus bernacchii* | Icy seas around Antarctica, on the bottom | 10–35 cm |
+| Polar cod, *Boreogadus saida* | Icy seas of the Arctic, in open water | 8–35 cm |
+| Greenland shark, *Somniosus microcephalus* | Icy and cold seas of the north, near the bottom | 150–500 cm |
+| Shorthorn sculpin, *Myoxocephalus scorpius* | Icy to temperate seas, on the bottom | 12–40 cm |
+| Atlantic cod, *Gadus morhua* | Icy to temperate seas of the north, near the bottom | 20–130 cm |
 
 More are on the way.
 

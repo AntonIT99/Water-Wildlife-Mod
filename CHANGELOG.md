@@ -70,6 +70,17 @@ Waters that remember.
   The field guide names that length.
 - Fins no longer turn black on a fish that lies on land, nor in the field guide.
 
+New animals of the polar seas. Frozen oceans are no longer empty, and the north and the south have fish of their own.
+
+- Antarctic silverfish: shoals that hang in the icy water around Antarctica. Everything larger there lives on them.
+- Antarctic toothfish: a hunter up to 2 m long that swims slowly after them.
+- Blackfin icefish: lies on the bottom with its long snout. Its blood has no red pigment.
+- Emerald rockcod: sits on the bottom below the ice, propped on its fins.
+- Polar cod: slim shoals of the Arctic, with a forked tail.
+- Greenland shark: huge, dark and slower than any other fish of its size, in the depths of icy and cold northern seas.
+- Shorthorn sculpin: a broad, spiny head and huge fins. Males are smaller, their belly red with white spots.
+- Atlantic cod: with a barbel on the chin and a white lateral line, from the ice down to temperate coasts.
+
 New animals in fresh water: six fish of Japan, China and India.
 
 - Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.

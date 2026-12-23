@@ -1461,6 +1461,127 @@ public final class Species
 
     public static final FieldNotes GOLDFISH_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
 
+    /**
+     * Length-weight relationship follows FishBase, which gives 15 cm as common and 26.6 as the longest. It has no swim
+     * bladder and floats by its fat, so it moves little. That it is active by day and by night, both speeds and the shoal
+     * size are estimates.
+     */
+    public static final FishBiology ANTARCTIC_SILVERFISH = new FishBiology("Pleuragramma antarctica", 15.0, 15.0, 8.0, 25.0, 0.00355, 3.22, 1.0, 7.0, FishBiology.NEVER_SOLITARY, 24,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.092, 0.17, FishBiology.ONE_COLOUR, null).withGiants(26.6);
+
+    /**
+     * The only fish of the open water around Antarctica, 0 to 1000 m deep and up to 2 °C. It has to be there always, for all
+     * larger animals of that sea live on it; how plentiful it is beside others is an estimate.
+     */
+    public static final Habitat ANTARCTIC_SILVERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.5,
+        40.0, 10, 24).nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes ANTARCTIC_SILVERFISH_NOTES = new FieldNotes(0, 1000, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 127 cm common, 200 the longest. It weighs as much as the
+     * water around it and swims slowly after silverfish below the ice. That it is active by day and by night, both
+     * speeds, the daily ration and the success of its strikes are estimates.
+     */
+    public static final FishBiology ANTARCTIC_TOOTHFISH = new FishBiology("Dissostichus mawsoni", 120.0, 115.0, 40.0, 180.0, 0.00479, 3.18, 0.4, 3.5, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.182, 0.139, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.006, 0.5, 0.6)).withGiants(200.0);
+
+    /** Coastal shelf and slope around Antarctica, usually 88 to 1600 m deep, but also just below the ice. How plentiful it is, is an estimate. */
+    public static final Habitat ANTARCTIC_TOOTHFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.8, -0.5, 0.35, 400, 8, 4.0, 60.0, 1, 1)
+        .nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes ANTARCTIC_TOOTHFISH_NOTES = new FieldNotes(0, 2200, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 50 cm common, 72 the longest. Blood without haemoglobin carries
+     * so little oxygen that it does not swim for long, and it rests on its pelvic fins. That it is active by day and by night, both
+     * speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology BLACKFIN_ICEFISH = new FishBiology("Chaenocephalus aceratus", 50.0, 48.0, 20.0, 70.0, 0.00093, 3.48, 0.5, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.16, 0.10, FishBiology.ONE_COLOUR, new Hunting(0.12, 0.45, 0.01, 0.7, 0.6)).withGiants(72.0);
+
+    /** The bottom around the Scotia Sea and the Antarctic Peninsula, 5 to 770 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat BLACKFIN_ICEFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.8, -0.5, 0.35, 250, 4, 3.0, 60.0, 1,
+        1).nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes BLACKFIN_ICEFISH_NOTES = new FieldNotes(5, 770, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Lengths follow FishBase: 25 cm common, 28 the longest male and 35 the longest female. Its length-weight relationship is that of
+     * related species of the same shape. Males and females look alike. That it is active by day and by night, and both speeds, are estimates.
+     */
+    public static final FishBiology EMERALD_ROCKCOD = new FishBiology("Trematomus bernacchii", 25.0, 23.0, 10.0, 35.0, 0.00537, 3.24, 0.7, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.212, 0.155, FishBiology.ONE_COLOUR, null);
+
+    /** The seabed around Antarctica, 0 to 700 m deep but usually above 200. How plentiful it is, is an estimate. */
+    public static final Habitat EMERALD_ROCKCOD_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.9, -0.5, 0.35, 150, 2, 1.0,
+        60.0, 1, 1).nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes EMERALD_ROCKCOD_NOTES = new FieldNotes(0, 700, Food.WORMS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 25 cm common, 40 the longest; most of those caught are
+     * 12 to 20 cm long. That it is active by day and by night, both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology POLAR_COD = new FishBiology("Boreogadus saida", 20.0, 19.0, 8.0, 35.0, 0.00457, 3.16, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.111, 0.14, FishBiology.ONE_COLOUR, null).withGiants(40.0);
+
+    /** All around the Arctic at -2 to 8 °C, from the shore and the ice down to 1383 m. How plentiful it is beside others is an estimate. */
+    public static final Habitat POLAR_COD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 30.0, 8, 20)
+        .nativeTo(Realm.ARCTIC);
+
+    public static final FieldNotes POLAR_COD_NOTES = new FieldNotes(0, 1383, Food.CRUSTACEANS, Food.PLANKTON, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 244 to 427 cm as common; the longest confirmed one measured 640 cm,
+     * and 730 is unverified. Watanabe et al. (2012) measured 0.34 m per second for cruising and 0.74 at most on sharks of
+     * 204 to 343 kg, which are about 3 m long: no fish of its size is slower. Its daily need is about a thousandth of its weight. That it is active by
+     * day and by night, and the success of its strikes, are estimates.
+     */
+    public static final FishBiology GREENLAND_SHARK = new FishBiology("Somniosus microcephalus", 300.0, 300.0, 150.0, 500.0, 0.00389, 3.15, 0.12, 0.25, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.168, 0.03, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.001, 0.3, 0.6)).withGiants(640.0);
+
+    /**
+     * From shallow bays in winter to 2992 m, usually 200 to 600 m deep, and commonly below 5 °C. Minecraft's seas are
+     * shallower, so ours begins at 10. How rare it is, is an estimate.
+     */
+    public static final Habitat GREENLAND_SHARK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.2, WaterKind.DEEP_SEA, 0.5), 0.6, -0.5, 0.35, 600, 10, 6.0, 60.0, 1, 1)
+        .nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes GREENLAND_SHARK_NOTES = new FieldNotes(0, 2992, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: common at 24 cm without the tail fin, 60 the longest. Females grow larger:
+     * off Norway they end at 27 cm on average and males at 18.5. So here length tells them apart; in truth many
+     * overlap, and males are at their reddest while they breed. Large ones take small fish, ours does not hunt. That
+     * it is active by day and by night, its usual largest length and both speeds are estimates.
+     */
+    public static final FishBiology SHORTHORN_SCULPIN = new FishBiology("Myoxocephalus scorpius", 25.0, 23.0, 12.0, 40.0, 0.00871, 3.15, 0.6, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.246, 0.08, 21.0, null).withSmallMales().withGiants(60.0);
+
+    /** The seabed from the Arctic to the Bay of Biscay and New England, 0 to 451 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat SHORTHORN_SCULPIN_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.3), 0.85, -0.5, 0.65, 150, 2, 1.0,
+        60.0, 1, 1).nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes SHORTHORN_SCULPIN_NOTES = new FieldNotes(0, 451, Food.CRUSTACEANS, Food.FISH, Food.WORMS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 100 cm as common, 200 as the longest and maturity at 31 to 74.
+     * Fishing leaves few of the large ones, so ours are mostly smaller, which is an estimate, as are its speeds, the
+     * size of its schools and the success of its strikes.
+     */
+    public static final FishBiology ATLANTIC_COD = new FishBiology("Gadus morhua", 70.0, 65.0, 20.0, 130.0, 0.00676, 3.08, 0.7, 5.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.132, 0.154, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 0.6, 0.5)).withGiants(200.0);
+
+    /**
+     * Both sides of the North Atlantic from the shore, where the young live, to 600 m, and into the ice of the Barents Sea. How
+     * plentiful it is, is an estimate.
+     */
+    public static final Habitat ATLANTIC_COD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.8, -0.1, 0.65, 300, 4, 2.0, 60.0, 2, 4)
+        .nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes ATLANTIC_COD_NOTES = new FieldNotes(0, 600, Food.FISH, Food.CRUSTACEANS);
+
     private Species()
     {}
 

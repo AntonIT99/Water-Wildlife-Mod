@@ -422,6 +422,23 @@ class EcologyTest
     }
 
     @Test
+    void polarFishLiveInIcySeas()
+    {
+        List<Habitat> onlyThere = List.of(Species.ANTARCTIC_SILVERFISH_HABITAT, Species.ANTARCTIC_TOOTHFISH_HABITAT, Species.BLACKFIN_ICEFISH_HABITAT, Species.EMERALD_ROCKCOD_HABITAT,
+            Species.POLAR_COD_HABITAT, Species.GREENLAND_SHARK_HABITAT);
+        for (Habitat habitat : onlyThere)
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.0, 1000) && habitat.accepts(WaterKind.SEA, 0.25, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.STILL, 0.0, 1000));
+        }
+        for (Habitat habitat : List.of(Species.SHORTHORN_SCULPIN_HABITAT, Species.ATLANTIC_COD_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.0, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.RIVER, 0.25, 1000));
+        }
+    }
+
+    @Test
     void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))

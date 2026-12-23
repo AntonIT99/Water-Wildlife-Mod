@@ -159,6 +159,14 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.CLOWN_LOACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("clown_loach")));
         sink.register(WildlifeEntities.DWARF_GOURAMI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dwarf_gourami")));
         sink.register(WildlifeEntities.GOLDFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("goldfish")));
+        sink.register(WildlifeEntities.ANTARCTIC_SILVERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("antarctic_silverfish")));
+        sink.register(WildlifeEntities.ANTARCTIC_TOOTHFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("antarctic_toothfish")));
+        sink.register(WildlifeEntities.BLACKFIN_ICEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blackfin_icefish")));
+        sink.register(WildlifeEntities.EMERALD_ROCKCOD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("emerald_rockcod")));
+        sink.register(WildlifeEntities.POLAR_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("polar_cod")));
+        sink.register(WildlifeEntities.GREENLAND_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("greenland_shark")));
+        sink.register(WildlifeEntities.SHORTHORN_SCULPIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("shorthorn_sculpin")));
+        sink.register(WildlifeEntities.ATLANTIC_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_cod")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

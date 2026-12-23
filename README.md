@@ -228,6 +228,14 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Clown loach, *Chromobotia macracanthus* | Rivers, swamps and lakes of warm climates, from 2 m of depth | 6–30.5 cm, mostly around 18 | Groups of 3–8 near the bottom, day and night |
 | Dwarf gourami, *Trichogaster lalius* | Swamps, lakes, ponds and rivers of warm climates | 3–9.5 cm, mostly around 6 | Alone or in twos and threes by day; from 6.3 cm males in red and blue stripes; rests at night. Comes up for air about every three minutes |
 | Goldfish, *Carassius auratus* | Lakes, ponds, swamps and slow rivers of cold and temperate climates | 6–35 cm, rarely to 48, mostly around 14 | Groups of 3–8 in open water by day; rests at night |
+| Antarctic silverfish, *Pleuragramma antarctica* | Coasts and seas of icy and cold oceans, also deep ones | 8–25 cm, rarely to 26.6, mostly around 15 | Shoals of 10–24 in open water, day and night |
+| Antarctic toothfish, *Dissostichus mawsoni* | Seas of icy and cold oceans, also deep ones, from 8 m of depth | 40–180 cm, rarely to 200, mostly around 115 | Alone near the bottom, day and night. Hunts fish up to 35 % of its own length |
+| Blackfin icefish, *Chaenocephalus aceratus* | Coasts and seas of icy and cold oceans, also deep ones, from 4 m of depth | 20–70 cm, rarely to 72, mostly around 48 | Alone; lies on the bottom day and night. Strikes at fish up to 45 % of its own length that come within 2.5 blocks |
+| Emerald rockcod, *Trematomus bernacchii* | Coasts and seas of icy and cold oceans, also deep ones | 10–35 cm, mostly around 23 | Alone; lies on the bottom, day and night |
+| Polar cod, *Boreogadus saida* | Coasts and seas of icy and cold oceans, also deep ones | 8–35 cm, rarely to 40, mostly around 19 | Shoals of 8–20 in open water, day and night |
+| Greenland shark, *Somniosus microcephalus* | Seas of icy and cold oceans, mostly deep ones, from 10 m of depth | 150–500 cm, rarely to 640, mostly around 300 | Alone near the bottom, day and night; the slowest fish of its size. Hunts fish up to 30 % of its own length |
+| Shorthorn sculpin, *Myoxocephalus scorpius* | Coasts and seas of icy to temperate oceans, also deep ones | 12–40 cm, rarely to 60, mostly around 23 | Alone; lies on the bottom, day and night; below 21 cm males with a red belly |
+| Atlantic cod, *Gadus morhua* | Coasts and seas of icy to temperate oceans, also deep ones, from 4 m of depth | 20–130 cm, rarely to 200, mostly around 65 | Groups of 2–4 near the bottom, day and night. Hunts fish up to 40 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -274,6 +274,22 @@ public final class Broods
         guessed(broods, "dwarf_gourami", SpawningPlace.PLANTS, 1.00);
         // FishBase: sticky eggs on submerged plants; tm=1.
         published(broods, "goldfish", SpawningPlace.PLANTS, 1.00);
+        // FishBase: first spawning at 7-9; eggs float up into the platelet ice below the sea ice.
+        published(broods, "antarctic_silverfish", SpawningPlace.OPEN_WATER, 8.00);
+        // Ross Sea: females spawn from 16.6 years, males from 12.8; eggs found floating below the ice.
+        published(broods, "antarctic_toothfish", SpawningPlace.OPEN_WATER, 15.00);
+        // FishBase: first spawning at 6-8; Detrich et al. 2005: males guard eggs in shallow hollows.
+        published(broods, "blackfin_icefish", SpawningPlace.BOTTOM, 7.00);
+        // Eggs are laid into sponges. Its age is given as 5 years and as 7 to 21.
+        estimated(broods, "emerald_rockcod", SpawningPlace.ROCK, 6.00);
+        // Siberian Arctic: mature at 2-3; spawns below the ice, the eggs float.
+        published(broods, "polar_cod", SpawningPlace.OPEN_WATER, 2.50);
+        // Nielsen et al. 2016: females mature at about 156 years. It bears live young, so no place is told.
+        guessed(broods, "greenland_shark", SpawningPlace.OPEN_WATER, 150.00);
+        // Norway: females mature at 2 years, males at 1; eggs in crevices, guarded by the male.
+        published(broods, "shorthorn_sculpin", SpawningPlace.ROCK, 2.00);
+        // Animal Diversity Web: 1.7 to 7 years; the eggs float.
+        published(broods, "atlantic_cod", SpawningPlace.OPEN_WATER, 4.00);
         return Map.copyOf(broods);
     }
 }

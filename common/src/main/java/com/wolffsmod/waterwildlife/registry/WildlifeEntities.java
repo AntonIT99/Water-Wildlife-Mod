@@ -5,7 +5,10 @@ import com.wolffsmod.waterwildlife.entity.AfricanJewelfish;
 import com.wolffsmod.waterwildlife.entity.AfricanSharptoothCatfish;
 import com.wolffsmod.waterwildlife.entity.AfricanTigerfish;
 import com.wolffsmod.waterwildlife.entity.AmurCarp;
+import com.wolffsmod.waterwildlife.entity.AntarcticSilverfish;
+import com.wolffsmod.waterwildlife.entity.AntarcticToothfish;
 import com.wolffsmod.waterwildlife.entity.Arapaima;
+import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
 import com.wolffsmod.waterwildlife.entity.AtlanticWolffish;
@@ -13,6 +16,7 @@ import com.wolffsmod.waterwildlife.entity.AustralianLungfish;
 import com.wolffsmod.waterwildlife.entity.Ayu;
 import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BlueDiscus;
+import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
 import com.wolffsmod.waterwildlife.entity.BrookTrout;
@@ -36,6 +40,7 @@ import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.DwarfGourami;
 import com.wolffsmod.waterwildlife.entity.EelTailedCatfish;
 import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
+import com.wolffsmod.waterwildlife.entity.EmeraldRockcod;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanChub;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
@@ -49,6 +54,7 @@ import com.wolffsmod.waterwildlife.entity.GoldenMahseer;
 import com.wolffsmod.waterwildlife.entity.GoldenPerch;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Goldfish;
+import com.wolffsmod.waterwildlife.entity.GreenlandShark;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
 import com.wolffsmod.waterwildlife.entity.Guppy;
 import com.wolffsmod.waterwildlife.entity.Haddock;
@@ -79,6 +85,7 @@ import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OrientalSweetlips;
 import com.wolffsmod.waterwildlife.entity.OrnateWrasse;
 import com.wolffsmod.waterwildlife.entity.PaintedComber;
+import com.wolffsmod.waterwildlife.entity.PolarCod;
 import com.wolffsmod.waterwildlife.entity.Pollack;
 import com.wolffsmod.waterwildlife.entity.PondLoach;
 import com.wolffsmod.waterwildlife.entity.PowderBlueTang;
@@ -97,6 +104,7 @@ import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
 import com.wolffsmod.waterwildlife.entity.SiameseFightingFish;
+import com.wolffsmod.waterwildlife.entity.ShorthornSculpin;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
@@ -260,6 +268,14 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<ClownLoach>> CLOWN_LOACH = fish("clown_loach", ClownLoach::new, 0.13F, 0.07F);
     public static final Supplier<EntityType<DwarfGourami>> DWARF_GOURAMI = fish("dwarf_gourami", DwarfGourami::new, 0.05F, 0.05F);
     public static final Supplier<EntityType<Goldfish>> GOLDFISH = fish("goldfish", Goldfish::new, 0.13F, 0.08F);
+    public static final Supplier<EntityType<AntarcticSilverfish>> ANTARCTIC_SILVERFISH = fish("antarctic_silverfish", AntarcticSilverfish::new, 0.10F, 0.03F);
+    public static final Supplier<EntityType<AntarcticToothfish>> ANTARCTIC_TOOTHFISH = fish("antarctic_toothfish", AntarcticToothfish::new, 0.22F, 0.27F);
+    public static final Supplier<EntityType<BlackfinIcefish>> BLACKFIN_ICEFISH = fish("blackfin_icefish", BlackfinIcefish::new, 0.21F, 0.07F);
+    public static final Supplier<EntityType<EmeraldRockcod>> EMERALD_ROCKCOD = fish("emerald_rockcod", EmeraldRockcod::new, 0.16F, 0.08F);
+    public static final Supplier<EntityType<PolarCod>> POLAR_COD = fish("polar_cod", PolarCod::new, 0.13F, 0.04F);
+    public static final Supplier<EntityType<GreenlandShark>> GREENLAND_SHARK = fish("greenland_shark", GreenlandShark::new, 1.95F, 0.57F);
+    public static final Supplier<EntityType<ShorthornSculpin>> SHORTHORN_SCULPIN = fish("shorthorn_sculpin", ShorthornSculpin::new, 0.16F, 0.06F);
+    public static final Supplier<EntityType<AtlanticCod>> ATLANTIC_COD = fish("atlantic_cod", AtlanticCod::new, 0.30F, 0.16F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -376,7 +392,15 @@ public final class WildlifeEntities
         new WildSpecies("harlequin_rasbora", HARLEQUIN_RASBORA, Species.HARLEQUIN_RASBORA, Species.HARLEQUIN_RASBORA_HABITAT, Species.HARLEQUIN_RASBORA_NOTES),
         new WildSpecies("clown_loach", CLOWN_LOACH, Species.CLOWN_LOACH, Species.CLOWN_LOACH_HABITAT, Species.CLOWN_LOACH_NOTES),
         new WildSpecies("dwarf_gourami", DWARF_GOURAMI, Species.DWARF_GOURAMI, Species.DWARF_GOURAMI_HABITAT, Species.DWARF_GOURAMI_NOTES),
-        new WildSpecies("goldfish", GOLDFISH, Species.GOLDFISH, Species.GOLDFISH_HABITAT, Species.GOLDFISH_NOTES));
+        new WildSpecies("goldfish", GOLDFISH, Species.GOLDFISH, Species.GOLDFISH_HABITAT, Species.GOLDFISH_NOTES),
+        new WildSpecies("antarctic_silverfish", ANTARCTIC_SILVERFISH, Species.ANTARCTIC_SILVERFISH, Species.ANTARCTIC_SILVERFISH_HABITAT, Species.ANTARCTIC_SILVERFISH_NOTES),
+        new WildSpecies("antarctic_toothfish", ANTARCTIC_TOOTHFISH, Species.ANTARCTIC_TOOTHFISH, Species.ANTARCTIC_TOOTHFISH_HABITAT, Species.ANTARCTIC_TOOTHFISH_NOTES),
+        new WildSpecies("blackfin_icefish", BLACKFIN_ICEFISH, Species.BLACKFIN_ICEFISH, Species.BLACKFIN_ICEFISH_HABITAT, Species.BLACKFIN_ICEFISH_NOTES),
+        new WildSpecies("emerald_rockcod", EMERALD_ROCKCOD, Species.EMERALD_ROCKCOD, Species.EMERALD_ROCKCOD_HABITAT, Species.EMERALD_ROCKCOD_NOTES),
+        new WildSpecies("polar_cod", POLAR_COD, Species.POLAR_COD, Species.POLAR_COD_HABITAT, Species.POLAR_COD_NOTES),
+        new WildSpecies("greenland_shark", GREENLAND_SHARK, Species.GREENLAND_SHARK, Species.GREENLAND_SHARK_HABITAT, Species.GREENLAND_SHARK_NOTES),
+        new WildSpecies("shorthorn_sculpin", SHORTHORN_SCULPIN, Species.SHORTHORN_SCULPIN, Species.SHORTHORN_SCULPIN_HABITAT, Species.SHORTHORN_SCULPIN_NOTES),
+        new WildSpecies("atlantic_cod", ATLANTIC_COD, Species.ATLANTIC_COD, Species.ATLANTIC_COD_HABITAT, Species.ATLANTIC_COD_NOTES));
 
     private WildlifeEntities()
     {}
@@ -517,6 +541,14 @@ public final class WildlifeEntities
         sink.accept(CLOWN_LOACH.get(), WildFish.createAttributes().build());
         sink.accept(DWARF_GOURAMI.get(), WildFish.createAttributes().build());
         sink.accept(GOLDFISH.get(), WildFish.createAttributes().build());
+        sink.accept(ANTARCTIC_SILVERFISH.get(), WildFish.createAttributes().build());
+        sink.accept(ANTARCTIC_TOOTHFISH.get(), WildFish.createAttributes().build());
+        sink.accept(BLACKFIN_ICEFISH.get(), WildFish.createAttributes().build());
+        sink.accept(EMERALD_ROCKCOD.get(), WildFish.createAttributes().build());
+        sink.accept(POLAR_COD.get(), WildFish.createAttributes().build());
+        sink.accept(GREENLAND_SHARK.get(), WildFish.createAttributes().build());
+        sink.accept(SHORTHORN_SCULPIN.get(), WildFish.createAttributes().build());
+        sink.accept(ATLANTIC_COD.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -632,6 +664,14 @@ public final class WildlifeEntities
         sink.register(CLOWN_LOACH.get(), OpenWater::canSpawn);
         sink.register(DWARF_GOURAMI.get(), OpenWater::canSpawn);
         sink.register(GOLDFISH.get(), OpenWater::canSpawn);
+        sink.register(ANTARCTIC_SILVERFISH.get(), OpenWater::canSpawn);
+        sink.register(ANTARCTIC_TOOTHFISH.get(), OpenWater::canSpawn);
+        sink.register(BLACKFIN_ICEFISH.get(), OpenWater::canSpawn);
+        sink.register(EMERALD_ROCKCOD.get(), OpenWater::canSpawn);
+        sink.register(POLAR_COD.get(), OpenWater::canSpawn);
+        sink.register(GREENLAND_SHARK.get(), OpenWater::canSpawn);
+        sink.register(SHORTHORN_SCULPIN.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_COD.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

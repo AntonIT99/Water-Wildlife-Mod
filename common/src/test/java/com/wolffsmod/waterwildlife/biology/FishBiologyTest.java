@@ -288,6 +288,30 @@ class FishBiologyTest
     }
 
     @Test
+    void polarFishWeighWhatIsPublished()
+    {
+        assertEquals(0.0217, Species.ANTARCTIC_SILVERFISH.massKilograms(15.0), 0.0002);
+        assertEquals(23.5, Species.ANTARCTIC_TOOTHFISH.massKilograms(127.0), 0.3);
+        assertEquals(0.760, Species.BLACKFIN_ICEFISH.massKilograms(50.0), 0.01);
+        assertEquals(0.182, Species.EMERALD_ROCKCOD.massKilograms(25.0), 0.002);
+        assertEquals(0.120, Species.POLAR_COD.massKilograms(25.0), 0.002);
+        assertEquals(0.194, Species.SHORTHORN_SCULPIN.massKilograms(24.0), 0.002);
+        // The heaviest on record weighed 96 kg, and the longest was 200 cm.
+        assertEquals(9.77, Species.ATLANTIC_COD.massKilograms(100.0), 0.1);
+        assertTrue(Species.ATLANTIC_COD.massKilograms(200.0) < 96.0);
+        // Watanabe et al. weighed six of 204 to 343 kg.
+        assertEquals(247.0, Species.GREENLAND_SHARK.massKilograms(300.0), 2.0);
+    }
+
+    @Test
+    void smallSculpinsAreMales()
+    {
+        FishBiology sculpin = Species.SHORTHORN_SCULPIN;
+        assertTrue(sculpin.isMale(18.0) && !sculpin.isMale(25.0) && !sculpin.isMale(38.0));
+        assertTrue(sculpin.isMale(sculpin.maleExample()) && !sculpin.isMale(sculpin.femaleExample()));
+    }
+
+    @Test
     void smallLumpfishAreMales()
     {
         FishBiology lumpfish = Species.LUMPFISH;

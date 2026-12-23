@@ -25,7 +25,16 @@
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
+    "antarctic_silverfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "antarctic_toothfish": {
+      "trigger": "minecraft:impossible"
+    },
     "arapaima": {
+      "trigger": "minecraft:impossible"
+    },
+    "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
     "atlantic_herring": {
@@ -44,6 +53,9 @@
       "trigger": "minecraft:impossible"
     },
     "barramundi": {
+      "trigger": "minecraft:impossible"
+    },
+    "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
     "blue_discus": {
@@ -118,6 +130,9 @@
     "elephantnose_fish": {
       "trigger": "minecraft:impossible"
     },
+    "emerald_rockcod": {
+      "trigger": "minecraft:impossible"
+    },
     "emperor_angelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -155,6 +170,9 @@
       "trigger": "minecraft:impossible"
     },
     "goldfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "greenland_shark": {
       "trigger": "minecraft:impossible"
     },
     "gudgeon": {
@@ -247,6 +265,9 @@
     "painted_comber": {
       "trigger": "minecraft:impossible"
     },
+    "polar_cod": {
+      "trigger": "minecraft:impossible"
+    },
     "pollack": {
       "trigger": "minecraft:impossible"
     },
@@ -296,6 +317,9 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "shorthorn_sculpin": {
       "trigger": "minecraft:impossible"
     },
     "siamese_fighting_fish": {

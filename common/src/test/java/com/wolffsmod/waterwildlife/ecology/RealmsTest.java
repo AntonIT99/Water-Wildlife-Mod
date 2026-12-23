@@ -129,6 +129,22 @@ class RealmsTest
         }
     }
 
+    /** Penguins and polar bears never meet, and nor do their fish. */
+    @Test
+    void fishOfTheTwoPolesDoNotShareASea()
+    {
+        int northern = 0;
+        int southern = 0;
+        for (int x = 0; x < 2000; x++)
+        {
+            Set<String> sea = community(x, WaterKind.SEA, 0.0);
+            assertFalse(sea.contains("polar_cod") && sea.contains("antarctic_silverfish"), sea::toString);
+            northern += sea.contains("polar_cod") ? 1 : 0;
+            southern += sea.contains("antarctic_silverfish") ? 1 : 0;
+        }
+        assertTrue(northern > 400 && southern > 400, northern + " Arctic and " + southern + " Antarctic seas");
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {
