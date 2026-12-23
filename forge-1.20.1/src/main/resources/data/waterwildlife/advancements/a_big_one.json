@@ -1,0 +1,20 @@
+{
+  "parent": "waterwildlife:at_the_bait",
+  "display": {
+    "icon": {
+      "item": "waterwildlife:northern_pike"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.a_big_one.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.a_big_one.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

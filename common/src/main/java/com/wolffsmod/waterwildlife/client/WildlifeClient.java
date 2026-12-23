@@ -1,11 +1,15 @@
 package com.wolffsmod.waterwildlife.client;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.client.mesh.MeshModelFactory;
+import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import software.bernie.geckolib.loading.object.BakedModelFactory;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
@@ -28,6 +32,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.TWO_BANDED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("two_banded_seabream")));
         sink.register(WildlifeEntities.NORTHERN_PIKE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_pike")));
         sink.register(WildlifeEntities.COMMON_ROACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_roach")));
+    }
+
+    /** Called when the server sends what this player knows. */
+    public static void openGuide(CompoundTag journal)
+    {
+        Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(journal)));
     }
 
     /** The shape of both loaders' renderer registration. */

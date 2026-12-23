@@ -6,6 +6,9 @@ import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.guide.FieldGuide;
+import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.guide.Watching;
 import com.wolffsmod.waterwildlife.item.Fillets;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.StackData;
@@ -16,6 +19,7 @@ import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.slf4j.Logger;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -194,7 +198,125 @@ public final class WildlifeGameTests
             helper.assertTrue(fish.stream().filter(WildFish::isAlive).count() == amount - 1, "The wrong number of fish is left");
             List<ItemStack> caught = level.getEntitiesOfClass(ItemEntity.class, bounds(helper).inflate(8.0)).stream().map(ItemEntity::getItem).toList();
             helper.assertTrue(caught.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species(id) && StackData.length(stack) == (int) length), "The rod brought " + caught);
+            Journal.Entry entry = FieldGuide.journalOf(player).entry(id);
+            helper.assertTrue(entry != null && entry.longest() == (int) length && TestPlayers.hasAdvancement(player, "at_the_bait"), "The guide knows of " + entry);
         });
+    }
+
+    // ---- the field guide
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void aWildFishInViewComesIntoTheGuide(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(10.5, 6.2, 10.5)));
+        add(helper.getLevel(), species("european_perch"), helper.absoluteVec(new Vec3(10.5, 4.0, 15.5)), 25.0).setNoAi(true);
+        add(helper.getLevel(), species("common_roach"), helper.absoluteVec(new Vec3(10.5, 4.0, 5.5)), 25.0).setNoAi(true);
+        WildFish kept = add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(new Vec3(11.5, 4.0, 15.5)), 30.0);
+        kept.setNoAi(true);
+        kept.setFromBucket(true);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absoluteVec(new Vec3(10.5, 4.0, 15.5)));
+        helper.runAfterDelay(15, () -> helper.assertTrue(FieldGuide.journalOf(player).entry("european_perch") == null, "A glance was enough"));
+        helper.runAfterDelay(60, () ->
+        {
+            Journal journal = FieldGuide.journalOf(player);
+            helper.assertTrue(journal.entry("european_perch") != null && !journal.entry("european_perch").isCaught(), "The perch was not noticed");
+            helper.assertTrue(journal.entry("common_roach") == null, "The player has eyes in the back of the head");
+            helper.assertTrue(journal.entry("northern_pike") == null, "A fish that somebody keeps was taken for a wild one");
+            helper.assertTrue(TestPlayers.hasAdvancement(player, "first_sight"), "There was no advancement for it");
+            player.discard();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void aSpyglassReachesFarther(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(2.5, 3.0, 2.5)));
+        Vec3 place = helper.absoluteVec(new Vec3(WIDTH - 3.5, 4.0, WIDTH - 3.5));
+        add(helper.getLevel(), species("european_perch"), place, 25.0).setNoAi(true);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, place);
+        for (int look = 0; look < 6; look++)
+            Watching.look(player);
+        helper.assertTrue(FieldGuide.journalOf(player).entry("european_perch") == null, "It was noticed from " + player.getEyePosition().distanceTo(place) + " blocks away");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SPYGLASS));
+        player.startUsingItem(InteractionHand.MAIN_HAND);
+        for (int look = 0; look < 6; look++)
+            Watching.look(player);
+        boolean noticed = FieldGuide.journalOf(player).entry("european_perch") != null;
+        player.discard();
+        helper.assertTrue(noticed, "Not even the spyglass helped");
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void onlyAWildFishInTheBucketIsACatch(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildSpecies perch = species("european_perch");
+        ServerPlayer first = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        ServerPlayer second = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 3.5)));
+        first.getAbilities().instabuild = false;
+        first.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        add(level, perch, helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), LENGTH).interact(first, InteractionHand.MAIN_HAND);
+        ItemStack bucket = first.getMainHandItem();
+        ((MobBucketItem) bucket.getItem()).checkExtraContent(null, level, bucket, helper.absolutePos(MIDDLE));
+        second.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        WildFish released = fish(helper).get(0);
+        released.interact(second, InteractionHand.MAIN_HAND);
+        Journal.Entry caught = FieldGuide.journalOf(first).entry(perch.id());
+        Journal.Entry taken = FieldGuide.journalOf(second).entry(perch.id());
+        first.discard();
+        second.discard();
+        helper.assertTrue(caught != null && caught.longest() == Math.round(LENGTH), "Of the wild one the guide knows " + caught);
+        helper.assertTrue(released.isRemoved() && taken == null, "Of the released one the guide knows " + taken);
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void knowledgeOutlivesThePlayer(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        WildSpecies perch = species("european_perch");
+        FieldGuide.landed(player, perch, 30.0);
+        FieldGuide.landed(player, perch, 25.0);
+        ServerPlayer again = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        again.restoreFrom(player, false);
+        Journal.Entry entry = FieldGuide.journalOf(again).entry(perch.id());
+        helper.assertTrue(entry != null && entry.longest() == 30, "After death the player knows " + entry);
+        helper.assertTrue(!TestPlayers.hasAdvancement(player, "a_big_one"), "30 cm is no big perch");
+        FieldGuide.landed(player, perch, 40.0);
+        helper.assertTrue(TestPlayers.hasAdvancement(player, "a_big_one"), "40 cm is a big perch");
+        player.discard();
+        again.discard();
+        helper.succeed();
+    }
+
+    /** Every name that the code awards has to be in the data, down to each species. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void theGuideCanBeCompleted(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(10.5, 6.2, 10.5)));
+        Vec3 place = helper.absoluteVec(new Vec3(10.5, 4.0, 14.5));
+        for (WildSpecies species : WildlifeEntities.species())
+        {
+            helper.assertTrue(!TestPlayers.hasAdvancement(player, "complete_guide"), "The guide is complete without " + species.id());
+            add(helper.getLevel(), species, place, 25.0).hurt(helper.getLevel().damageSources().playerAttack(player), Float.MAX_VALUE);
+        }
+        helper.assertTrue(TestPlayers.hasAdvancement(player, "complete_guide"), "Every species was seen, but the guide is not complete");
+        WildFish pike = add(helper.getLevel(), species("northern_pike"), place, 60.0);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, place.subtract(0.0, 0.0, 9.0));
+        FieldGuide.struck(pike);
+        helper.assertTrue(!TestPlayers.hasAdvancement(player, "the_strike"), "The player looked away");
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, place);
+        FieldGuide.struck(pike);
+        helper.assertTrue(TestPlayers.hasAdvancement(player, "the_strike"), "The player saw the strike");
+        player.discard();
+        helper.succeed();
     }
 
     // ---- whole waters
@@ -247,6 +369,8 @@ public final class WildlifeGameTests
         }
         List<Double> ours = new ArrayList<>();
         List<Double> vanilla = new ArrayList<>();
+        List<Double> watching = new ArrayList<>();
+        players.forEach(player -> player.setXRot(60.0F));
         // The first ticks show how fast Java compiles, not how fast the fish are.
         helper.onEachTick(() ->
         {
@@ -256,16 +380,17 @@ public final class WildlifeGameTests
                 return;
             ours.add(fish);
             vanilla.add(others);
+            watching.add(millisToWatch(players));
         });
         helper.runAfterDelay(700, () ->
         {
             double spawner = WildlifeSpawner.of(level).averageMicros() / 1000.0 / WildlifeSpawner.INTERVAL;
-            double perTick = median(ours) + spawner;
+            double perTick = median(ours) + spawner + median(watching);
             long alive = animals.stream().filter(Entity::isAlive).count();
             long codAlive = cod.stream().filter(Entity::isAlive).count();
             double inCod = perTick / alive / (median(vanilla) / codAlive);
-            LOGGER.info("{} animals around {} players cost {} ms per tick, {} ms of it for the spawner; {} cod cost {} ms", alive, PLAYERS, String.format("%.3f", perTick),
-                String.format("%.3f", spawner), codAlive, String.format("%.3f", median(vanilla)));
+            LOGGER.info("{} animals around {} players cost {} ms per tick, {} ms of it for the spawner and {} ms for the field guide; {} cod cost {} ms", alive, PLAYERS,
+                String.format("%.3f", perTick), String.format("%.3f", spawner), String.format("%.4f", median(watching)), codAlive, String.format("%.3f", median(vanilla)));
             animals.forEach(Entity::discard);
             cod.forEach(Entity::discard);
             players.forEach(ServerPlayer::discard);
@@ -273,6 +398,14 @@ public final class WildlifeGameTests
             helper.assertTrue(inCod < COST_LIMIT, "One of our animals costs as much as " + inCod + " cod");
             helper.succeed();
         });
+    }
+
+    /** Per tick, although each player looks around only every so many. */
+    private static double millisToWatch(List<ServerPlayer> players)
+    {
+        long start = System.nanoTime();
+        players.forEach(Watching::look);
+        return (System.nanoTime() - start) / 1.0e6 / Watching.INTERVAL;
     }
 
     private static double millisToTick(ServerLevel level, List<Entity> animals)

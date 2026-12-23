@@ -2,6 +2,16 @@
 
 What players and server owners notice, newest first. Both versions of a release have the same content.
 
+## 0.3.0 – not published yet
+
+The field guide.
+
+- A book, made from a book and an ink sac, that fills in as you watch and catch animals: names, waters, climate, size, way
+  of life, and your own longest catch of each species. Species you have not seen yet are dark outlines.
+- Keep a wild fish in view for a moment to note it down; a spyglass helps from afar. What you know stays with you, even
+  if you die or lose the book.
+- Six advancements in a tab of their own.
+
 ## 0.2.0 – not published yet
 
 The first release: catch and keep.

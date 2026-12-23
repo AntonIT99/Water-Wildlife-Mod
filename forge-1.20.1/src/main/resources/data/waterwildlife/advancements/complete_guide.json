@@ -1,0 +1,32 @@
+{
+  "parent": "waterwildlife:from_source_to_sea",
+  "display": {
+    "icon": {
+      "item": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.complete_guide.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.complete_guide.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "common_roach": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "northern_pike": {
+      "trigger": "minecraft:impossible"
+    },
+    "saddled_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "two_banded_seabream": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

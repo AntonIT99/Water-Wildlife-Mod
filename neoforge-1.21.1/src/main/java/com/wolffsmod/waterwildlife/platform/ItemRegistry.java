@@ -40,6 +40,12 @@ public final class ItemRegistry
         return ITEMS.register(name, () -> new Item(properties.get()));
     }
 
+    /** An item with a class of its own. */
+    public static Supplier<Item> custom(String name, Supplier<Item> item)
+    {
+        return ITEMS.register(name, item);
+    }
+
     /** An item with lines of its own below its name. */
     public static Supplier<Item> item(String name, Supplier<Item.Properties> properties, BiConsumer<ItemStack, List<Component>> tooltip)
     {

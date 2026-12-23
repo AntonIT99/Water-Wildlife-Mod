@@ -9,7 +9,7 @@ collecting, or it is left out.
 ## Where it stands
 
 Fish settle waters by habitat, shoal, flee, hunt, rest at night and have a size of their own, which they keep on
-the hook, in the bucket and as an item. A caught fish is recorded nowhere yet.
+the hook, in the bucket and as an item. A field guide records what each player has watched and caught.
 
 ## 0.2 – Catch and keep: the first release (built, not published yet)
 
@@ -25,7 +25,7 @@ the hook, in the bucket and as an item. A caught fish is recorded nowhere yet.
 
 *Done when* someone can catch a perch, carry it home, and find it there at the same length after a restart.
 
-## 0.3 – Field guide
+## 0.3 – Field guide (built, not published yet)
 
 - A book that fills in as species are watched or caught: Latin name, real facts, habitat, and the player's
   own longest catch.

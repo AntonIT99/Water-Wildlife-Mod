@@ -59,7 +59,8 @@ A species is ready for its agent when its `sheet.png` exists. Do not wait for th
 
 Do "Write the species" for all species at once, except the step with `tools/items.py`, which needs the models. Estimate what comes from the model, such as
 `bodyWidth` and the box, and mark it for yourself. A small script that adds the same entries for each species to the
-registries and language files saves time and forgets none; run it once and read its diff.
+registries and language files saves time and forgets none; run it once and read its diff. The text of each species in the
+field guide is written by hand, in three languages; read them side by side, so that similar species are told apart.
 
 Compile and run the unit tests as soon as the code is complete. That needs neither models nor the game.
 
@@ -85,7 +86,7 @@ python .claude/skills/add-species/scripts/clients.py stop
 ```
 
 - Write down before the start what has to be seen, for all species, so that nothing needs a second start: right and
-  wrong waters, night, shoals, hunting, special behaviour, hitboxes, names, pictures.
+  wrong waters, night, shoals, hunting, special behaviour, hitboxes, names, pictures, pages of the field guide.
 - In the right water, look at the community as a whole: does every species turn up, in the intended proportion, with
   room left for the residents and for vanilla fish? A rare species may need a second place.
 - Do not stop at the first fault. Finish the list, then correct everything together, rebuild once and look again only

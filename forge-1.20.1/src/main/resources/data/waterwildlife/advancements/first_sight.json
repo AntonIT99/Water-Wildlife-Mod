@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "waterwildlife:field_guide"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.first_sight.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.first_sight.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/dark_prismarine.png"
+  },
+  "criteria": {
+    "watched": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

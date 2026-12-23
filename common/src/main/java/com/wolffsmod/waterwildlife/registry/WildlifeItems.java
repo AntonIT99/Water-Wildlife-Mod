@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.item.FieldGuideItem;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public final class WildlifeItems
 {
@@ -46,6 +48,8 @@ public final class WildlifeItems
         species -> ItemRegistry.item(species.id(), Item.Properties::new, (stack, lines) -> FishStacks.describe(species, stack, lines)));
     private static final Map<WildSpecies, Supplier<Item>> BUCKETS = forEverySpecies(
         species -> ItemRegistry.fishBucket(species.id() + "_bucket", species.type(), (stack, lines) -> FishStacks.describeBucket(species, stack, lines)));
+
+    public static final Supplier<Item> FIELD_GUIDE = ItemRegistry.custom("field_guide", FieldGuideItem::new);
 
     private WildlifeItems()
     {}
@@ -84,7 +88,7 @@ public final class WildlifeItems
         if (tab == CreativeModeTabs.SPAWN_EGGS)
             return spawnEggs().stream().map(egg -> new ItemStack(egg.get())).toList();
         if (tab == CreativeModeTabs.TOOLS_AND_UTILITIES)
-            return BUCKETS.values().stream().map(bucket -> new ItemStack(bucket.get())).toList();
+            return Stream.concat(Stream.of(FIELD_GUIDE), BUCKETS.values().stream()).map(item -> new ItemStack(item.get())).toList();
         if (tab != CreativeModeTabs.FOOD_AND_DRINKS)
             return List.of();
         List<ItemStack> food = new ArrayList<>(List.of(new ItemStack(RAW_FISH_FILLET.get()), new ItemStack(COOKED_FISH_FILLET.get())));

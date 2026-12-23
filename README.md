@@ -74,7 +74,7 @@ nobody has to model it (`Model.add_far` in `meshkit.py`).
 
 Everything that follows from the list of species comes from `python tools/items.py`: the icons, drawn from the
 models, the item models, and for each version its loot tables, tags, recipes and loot modifiers. Run it after
-adding a species or changing a model or texture; `--names` also prints which item names are missing.
+adding a species or changing a model or texture; `--names` also prints which names and guide texts are missing.
 
 A fish needs the animations `animation.<name>.idle`, `swim`, `dart` (fleeing) and `flop` (out of water).
 One that hunts also needs `gape`, which only opens the jaw. Which one plays follows from how fast the
@@ -144,6 +144,27 @@ vanilla's.
 **Buckets.** A water bucket picks up a fish of up to 40 cm, with its length, health, hunger and name. Set free, it
 stays for good, does not count towards the wild ones and is not hunted.
 
+## Field guide
+
+A book and an ink sac make the field guide. What it tells belongs to the player and not to the book: it survives
+death, a second copy shows the same, and on a server everyone has a journal of their own (`guide/Journal`, saved with
+the player). A species has three stages:
+
+| Stage | How | What the guide shows |
+| --- | --- | --- |
+| Unseen | | A dark outline and the kinds of water it lives in |
+| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life |
+| Caught | By rod or bucket | Also the longest catch, with weight and day |
+
+The guide need not be carried for this. A fish that was set free from a bucket counts for neither.
+
+The facts come from `FishBiology` and `Habitat`, so the guide cannot contradict the animals; a species adds only the
+short text `guide.waterwildlife.<name>`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.
+
+`guide/Watching` looks through the eyes of each player twice a second. The server owns the journals and sends one
+when its player opens the book. Six advancements have a tab of their own; `tools/items.py` writes them, and the
+code awards their criteria by name.
+
 ## Spawning
 
 This mod's animals do not use vanilla's spawning, which draws a species by biome alone and gives all
@@ -185,7 +206,7 @@ room from cod, salmon or squid. Other mods that read vanilla's spawn lists do no
 ## Tests
 
 Unit tests in `common/src/test` cover the rules that need no game. `dev/WildlifeGameTests` covers the rest in a
-running server: drops, recipes, saving, buckets, both ways of fishing, and that a lake fills with its community.
+running server: drops, recipes, saving, buckets, both ways of fishing, the field guide, and that a lake fills with its community.
 
 ```powershell
 ./gradlew runGameTestServer --continue
@@ -217,7 +238,8 @@ knows about the waters around, what the player carries and what happens at the
 bobber, and offers actions: `waterwildlife.creative_search?text=` types into the creative search and lists what it
 finds, `waterwildlife.language?code=` switches the language, `waterwildlife.use_item` right-clicks with the main hand, on
 an animal if one is aimed at, `waterwildlife.tooltip` shows the
-held item with its tooltip, `waterwildlife.pause_menu` opens the menu that leads to
+held item with its tooltip, `waterwildlife.guide?species=&length=` opens the
+field guide at a species as if one of that length had been caught, or none seen for 0, `waterwildlife.pause_menu` opens the menu that leads to
 the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI coordinates. The endpoints are described in the Test Bridge README.
 
 ## License

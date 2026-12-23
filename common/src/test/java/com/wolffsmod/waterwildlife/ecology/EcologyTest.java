@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife.ecology;
 import com.wolffsmod.waterwildlife.biology.Species;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -53,6 +54,17 @@ class EcologyTest
         }
         assertTrue(seen.size() >= 5, () -> "always the same: " + seen);
         assertNotEquals(Community.of(1L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL), Community.of(2L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL));
+    }
+
+    /** The field guide names the climates. One that falls between two of them would leave a gap there. */
+    @Test
+    void everySpeciesHasANamedClimate() throws IllegalAccessException
+    {
+        for (Field field : Species.class.getFields())
+            if (field.getType() == Habitat.class)
+                assertFalse(Climate.of((Habitat) field.get(null)).isEmpty(), field.getName());
+        assertEquals(List.of(Climate.FROZEN, Climate.COLD, Climate.TEMPERATE), Climate.of(Species.EUROPEAN_PERCH_HABITAT));
+        assertEquals(List.of(Climate.LUKEWARM), Climate.of(Species.SADDLED_SEABREAM_HABITAT));
     }
 
     @Test

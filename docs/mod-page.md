@@ -35,6 +35,12 @@ Cast your rod where fish are, and they come to look. One of them takes the bait,
 at the size you saw. Too slow, and it darts off. Where no fish is near, the rod still brings up what lives in that
 water. Junk and treasure stay as you know them.
 
+## Write them down
+
+Make a **field guide** from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a
+spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, how big it gets. Catch one, and your
+longest is noted too. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
+
 ## Take them home
 
 - Scoop up a fish of up to 40 cm with a water bucket. Set free in your pond, it stays there, at the length it had.

@@ -1,0 +1,20 @@
+{
+  "parent": "waterwildlife:first_sight",
+  "display": {
+    "icon": {
+      "item": "waterwildlife:common_roach"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.the_strike.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.the_strike.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "seen": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

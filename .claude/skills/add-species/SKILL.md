@@ -1,6 +1,6 @@
 ---
 name: add-species
-description: Adds a real aquatic species to the Water Wildlife mod, from research and reference photos through model, texture, animations, habitat, code, names and tests to pictures from the running game. Use this skill whenever a new fish or other water animal should be added, tried out or planned ("let's do a pike", "add roach next", a bare Wikipedia link to a species), and also when an existing species gets a new model, other facts or another habitat; then follow only the steps concerned.
+description: Adds a real aquatic species to the Water Wildlife mod, from research and reference photos through model, texture, animations, habitat, code, names, field guide and tests to pictures from the running game. Use this skill whenever a new fish or other water animal should be added, tried out or planned ("let's do a pike", "add roach next", a bare Wikipedia link to a species), and also when an existing species gets a new model, other facts or another habitat; then follow only the steps concerned.
 ---
 
 # Add a species
@@ -41,6 +41,7 @@ Search the web for what is still missing. The code needs:
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm, else `SMALL_FISH` |
+| What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
 
 Sources contradict each other. For looks, trust photos over text: Wikipedia gives the saddled seabream
 small eyes, every photo shows large ones. For behaviour, look for a second source: that search showed that
@@ -92,8 +93,12 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
 7. Item and bucket: names in the three languages (`item.waterwildlife.<name>` and `<name>_bucket`), then
    `python tools/items.py --names`, which draws the icon from the model and writes loot table, tags and recipes. Run it
    again after every change of model or texture. German buckets are `<Name>-Eimer`, French ones `Seau de …`.
-8. README and `docs/mod-page.md`: a row in the species table; `CHANGELOG.md`: a line.
-9. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
+8. Field guide: `guide.waterwildlife.<name>` in the three languages, one or two short sentences of at most about
+   110 characters: how to tell the species from similar ones, and what is special about it. Only published facts.
+   The rest of its pages follows from `FishBiology` and `Habitat`, so do not repeat it. `--names` reports a missing
+   text, and `tools/items.py` adds the species to the advancement for the complete guide.
+9. README and `docs/mod-page.md`: a row in the species table; `CHANGELOG.md`: a line.
+10. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
    lives in and the nearest one it does not.
 
 Choosing the habitat:
@@ -113,6 +118,11 @@ covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike.
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
 it and say so. Examples are the venom of a lionfish and an anemone as a block for clownfish.
+
+The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind` or `Climate` needs its text
+there in three languages (`TranslationTest` checks this). A new kind of fact needs a line in
+`client/guide/SpeciesPages` if it is published and tells the player how the animal lives. Our own estimates, such as
+speeds and shoal sizes, stay out of the guide.
 
 Then `./gradlew spotlessApply build`.
 
@@ -148,6 +158,10 @@ running shows the old build, and that has cost hours.
   should stay together.
 - **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
   little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
+- **Field guide:** the `guide_…` pictures show its pages as caught in each language, and `guide_unseen` its dark
+  outline. Nothing may run over the arrows, the edge or the longest catch, and the animal has to fit its frame. The
+  climate and waters have to be right, for they come from the `Habitat`. A body plan far from a fish may need another
+  angle in `client/guide/Portrait`.
 - **Names:** `look.py` searches the creative inventory for the Latin and common names; all must be found.
 
 ## 5. Judge the look

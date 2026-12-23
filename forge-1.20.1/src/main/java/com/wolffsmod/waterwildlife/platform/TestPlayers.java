@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.mojang.authlib.GameProfile;
+import com.wolffsmod.waterwildlife.WaterWildlife;
 import io.netty.channel.embedded.EmbeddedChannel;
 
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -16,6 +17,11 @@ public final class TestPlayers
 {
     private TestPlayers()
     {}
+
+    public static boolean hasAdvancement(ServerPlayer player, String name)
+    {
+        return player.getAdvancements().getOrStartProgress(player.server.getAdvancements().getAdvancement(WaterWildlife.id(name))).isDone();
+    }
 
     /** Vanilla's own mock player has a connection without a channel, on which Forge's login fails. */
     public static ServerPlayer join(GameTestHelper helper)

@@ -311,6 +311,14 @@ public final class WildlifeSpawner
         return community;
     }
 
+    /** The kind of water at this place, or null if it is none that the spawner knows, as in a cave. */
+    @Nullable
+    public WaterKind kindAt(ServerLevel level, BlockPos pos)
+    {
+        WaterSurvey.Column here = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ())).nearest(pos.getX(), pos.getY(), pos.getZ());
+        return here == null ? null : here.kind();
+    }
+
     // ---- report
 
     /** How long one round takes, on average over the last ones. */

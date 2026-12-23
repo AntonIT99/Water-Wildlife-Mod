@@ -15,6 +15,7 @@ import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.AnimatedWaterAnimal;
 import com.wolffsmod.waterwildlife.platform.StackData;
@@ -26,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -94,6 +96,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** Client only: how far it is in its movements. */
     @Nullable
     private Playback playback;
+    /** Client only: {@link #showInBook()}. */
+    private boolean inBook;
     private boolean moving;
     private int satedTicks;
     private int heldTicks;
@@ -263,7 +267,20 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             // Not passed on, or the bucket would be emptied over the fish.
             return InteractionResult.CONSUME;
         }
-        return Bucketable.bucketMobPickup(player, hand, this).orElse(InteractionResult.PASS);
+        // Asked before, because the one that comes out of the bucket is no longer wild.
+        boolean wild = isWild();
+        InteractionResult result = Bucketable.bucketMobPickup(player, hand, this).orElse(InteractionResult.PASS);
+        if (wild && result.consumesAction() && player instanceof ServerPlayer catcher)
+            FieldGuide.caught(catcher, this);
+        return result;
+    }
+
+    @Override
+    public void die(DamageSource source)
+    {
+        super.die(source);
+        if (source.getEntity() instanceof ServerPlayer killer)
+            FieldGuide.killed(killer, this);
     }
 
     @Override
@@ -634,6 +651,12 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         }
     }
 
+    /** For a picture in the field guide, which is in no water and yet should not look stranded. */
+    public void showInBook()
+    {
+        this.inBook = true;
+    }
+
     public float visibleSpeed()
     {
         return this.visibleSpeed;
@@ -644,7 +667,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public String currentAnimation()
     {
         String movement;
-        if (!isInWater())
+        if (this.inBook)
+            movement = biology().swimStyle() == SwimStyle.LURKING ? "idle" : "swim";
+        else if (!isInWater())
             movement = "flop";
         else if (this.visibleSpeed > biology().cruiseSpeed() * 3.0)
             movement = "dart";

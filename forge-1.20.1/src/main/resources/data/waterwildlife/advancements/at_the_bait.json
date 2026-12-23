@@ -1,0 +1,20 @@
+{
+  "parent": "waterwildlife:first_sight",
+  "display": {
+    "icon": {
+      "item": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.at_the_bait.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.at_the_bait.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

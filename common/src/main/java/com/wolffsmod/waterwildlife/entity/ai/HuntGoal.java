@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -183,6 +184,7 @@ public class HuntGoal extends Goal
             alarm(target);
             target.hold();
             this.fish.countCatch();
+            FieldGuide.struck(this.fish);
             bubbles();
             enter(Phase.HOLD);
             return;

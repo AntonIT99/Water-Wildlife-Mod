@@ -3,14 +3,17 @@ package com.wolffsmod.waterwildlife.fishing;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.FishingLoot;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -46,14 +49,21 @@ public final class Catches
         {
             WildFish fish = bait.land();
             if (fish != null)
+            {
+                if (hook.getPlayerOwner() instanceof ServerPlayer angler)
+                    FieldGuide.hooked(angler, fish);
                 return List.of(FishStacks.of(fish.species(), fish.length()));
+            }
         }
         if (loot.stream().noneMatch(stack -> stack.is(ItemTags.FISHES)))
             return loot;
         if (bait != null && bait.isRefused())
             return somethingElse(context, hook.isOpenWaterFishing());
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
-        return origin == null ? loot : drawFromWater(loot, context.getLevel(), BlockPos.containing(origin), context.getRandom());
+        if (origin == null)
+            return loot;
+        ServerPlayer angler = hook != null && hook.getPlayerOwner() instanceof ServerPlayer player ? player : null;
+        return drawFromWater(loot, context.getLevel(), BlockPos.containing(origin), context.getRandom(), angler);
     }
 
     /** Fish swam about the bait and none took it, so this one is no fish. */
@@ -68,7 +78,7 @@ public final class Catches
         return found;
     }
 
-    private static List<ItemStack> drawFromWater(List<ItemStack> loot, ServerLevel level, BlockPos pos, RandomSource random)
+    private static List<ItemStack> drawFromWater(List<ItemStack> loot, ServerLevel level, BlockPos pos, RandomSource random, @Nullable ServerPlayer angler)
     {
         Map<WildSpecies, Double> chances = BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity() == Activity.DAY && level.isNight());
         if (chances.isEmpty())
@@ -78,7 +88,15 @@ public final class Catches
         for (ItemStack stack : loot)
         {
             WildSpecies species = stack.is(ItemTags.FISHES) && random.nextDouble() >= vanilla ? BaitDraw.draw(chances, random.nextDouble()) : null;
-            caught.add(species == null ? stack : FishStacks.of(species, species.biology().randomLength(random)));
+            if (species == null)
+            {
+                caught.add(stack);
+                continue;
+            }
+            double length = species.biology().randomLength(random);
+            caught.add(FishStacks.of(species, length));
+            if (angler != null)
+                FieldGuide.landed(angler, species, length);
         }
         return caught;
     }

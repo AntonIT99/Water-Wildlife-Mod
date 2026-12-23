@@ -1,0 +1,29 @@
+{
+  "parent": "waterwildlife:first_sight",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.from_source_to_sea.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.from_source_to_sea.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "river": {
+      "trigger": "minecraft:impossible"
+    },
+    "still": {
+      "trigger": "minecraft:impossible"
+    },
+    "swamp": {
+      "trigger": "minecraft:impossible"
+    },
+    "coast": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

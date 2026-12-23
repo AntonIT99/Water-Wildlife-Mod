@@ -4,7 +4,7 @@
     python tools/items.py --names    also prints which texts are missing
 
 A species is what has a geometry file. Run it after a model or texture has changed, or a species was added.
-Recipes, tags and loot tables differ in folder and format between the versions, so each module gets its own.
+Recipes, tags, loot tables and advancements differ in folder and format between the versions, so each module gets its own.
 """
 
 import argparse
@@ -110,12 +110,75 @@ def fillet(flesh, seam, edge):
     return shrink(Image.fromarray(pixels, "RGBA"), SIZE)
 
 
+GUIDE = """
+................
+..kkkkkkkkkkk...
+.kbBBBBBBBBBBk..
+.kbBttttttttBk..
+.kbBtwwwwwwtBk..
+.kbBtwwwwwwtBk..
+.kbBtwffwfwtBk..
+.kbBtfefffwtBk..
+.kbBtffffwwtBk..
+.kbBtwffwfwtBk..
+.kbBtwwwwwwtBk..
+.kbBttttttttBk..
+.kbBBBBBBBBBBk..
+.kbppppppppppk..
+..kkkkkkkkkkk...
+................
+"""
+GUIDE_COLOURS = {"k": (34, 38, 40), "b": (24, 74, 82), "B": (38, 104, 112), "t": (206, 172, 98), "w": (142, 196, 204), "f": (196, 118, 52), "e": (24, 24, 24), "p": (232, 222, 196)}
+
+
+def guide_icon():
+    """A book with a fish on its cover."""
+    icon = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(GUIDE.split()):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                icon.putpixel((x, y), (*GUIDE_COLOURS[letter], 255))
+    return icon
+
+
+def guide_pages():
+    """The open guide: two pages of old paper between covers. GuideScreen knows its size and margins."""
+    width, height, page = 304, 184, 146
+    grain = np.random.default_rng(1758)
+    canvas = np.zeros((256, 512, 4), np.uint8)
+
+    def fill(x, y, right, bottom, colour):
+        canvas[y:bottom, x:right] = (*colour, 255)
+
+    fill(1, 0, width - 1, height, (20, 40, 44))
+    fill(0, 1, width, height - 1, (20, 40, 44))
+    fill(1, 1, width - 1, height - 1, (38, 104, 112))
+    fill(1, height - 3, width - 1, height - 1, (24, 74, 82))
+    # The edges of the pages below, seen from above.
+    for i, shade in enumerate((168, 196, 182, 208)):
+        fill(3 + i, 3 + i, width - 3 - i, height - 4 - i // 2, (shade, shade - 12, shade - 44))
+    for left in (width // 2 - page + 1, width // 2):
+        y, x = np.mgrid[0 : height - 13, 0 : page - 1]
+        paper = np.array((238, 226, 198), float) + grain.normal(0, 1.6, (*x.shape, 1))
+        blots = np.kron(grain.normal(0, 1.8, (x.shape[0] // 8 + 1, x.shape[1] // 8 + 1)), np.ones((8, 8)))[: x.shape[0], : x.shape[1]]
+        # The paper bends down into the fold and darkens towards its edges.
+        fold = x if left == width // 2 else page - 2 - x
+        rim = np.minimum(np.minimum(y, x.shape[0] - 1 - y), page - 2 - fold)
+        shade = 62 * np.exp(-fold / 5) + 14 * np.exp(-rim / 5)
+        canvas[7 : height - 6, left : left + page - 1, :3] = np.clip(paper + blots[..., None] - shade[..., None] * np.array((0.9, 1.0, 1.15)), 0, 255)
+        canvas[7 : height - 6, left : left + page - 1, 3] = 255
+    return Image.fromarray(canvas, "RGBA")
+
+
 def pictures(species):
     folder = ASSETS / "textures/item"
     folder.mkdir(parents=True, exist_ok=True)
     for name in species:
         fish(name, SIZE, -35).save(folder / f"{name}.png")
         in_bucket(name).save(folder / f"{name}_bucket.png")
+    guide_icon().save(folder / "field_guide.png")
+    (ASSETS / "textures/gui").mkdir(exist_ok=True)
+    guide_pages().save(ASSETS / "textures/gui/field_guide.png")
     fillet((232, 190, 178), (246, 220, 210), (196, 140, 128)).save(folder / "raw_fish_fillet.png")
     fillet((226, 188, 132), (246, 226, 184), (158, 104, 54)).save(folder / "cooked_fish_fillet.png")
 
@@ -127,6 +190,7 @@ def models(species):
     for name in species:
         model(name, f"{MOD}:item/{name}")
         model(f"{name}_bucket", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket")
+    model("field_guide", f"{MOD}:item/field_guide")
     model("raw_fish_fillet", f"{MOD}:item/raw_fish_fillet")
     model("cooked_fish_fillet", f"{MOD}:item/cooked_fish_fillet")
 
@@ -151,6 +215,14 @@ def data(version, species):
     if version is NEOFORGE:
         tag("c", "buckets/entity_water", [f"{name}_bucket" for name in fishes])
 
+    tag("minecraft", "bookshelf_books", [f"{MOD}:field_guide"])
+
+    ingredients = [{"item": "minecraft:book"}, {"item": "minecraft:ink_sac"}]
+    version.write(MOD, "recipe", "field_guide", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients, "result": {"id" if version.singular else "item": f"{MOD}:field_guide"}})
+    # Whoever goes fishing should learn of it, not only who has both ingredients.
+    unlock(version, "field_guide", "minecraft:ink_sac", "minecraft:book", "minecraft:fishing_rod", f"#{MOD}:fish", group="tools")
+    advancements(version, species)
+
     version.write(MOD, "recipe", "raw_fish_fillet", {"type": f"{MOD}:fillet", "category": "misc"})
     unlock(version, "raw_fish_fillet", f"#{MOD}:fish")
     for kind, ticks, suffix in (("smelting", 200, ""), ("smoking", 100, "_from_smoking"), ("campfire_cooking", 600, "_from_campfire_cooking")):
@@ -164,21 +236,39 @@ def data(version, species):
     structure(version.data / MOD / version.folder("structure") / "wildlifegametests.basin.nbt", (21, 8, 21), 3955 if version.singular else 3465)
 
 
-def unlock(version, recipe, item):
-    """Puts a recipe into the recipe book once the player holds the item."""
-    if version.singular:
-        predicate = {"items": item}
-    else:
-        predicate = {"tag": item[1:]} if item.startswith("#") else {"items": [item]}
-    version.write(MOD, "advancement", f"recipes/food/{recipe}", {
+def unlock(version, recipe, *items, group="food"):
+    """Puts a recipe into the recipe book once the player holds one of the items."""
+
+    def predicate(item):
+        if version.singular:
+            return {"items": item}
+        return {"tag": item[1:]} if item.startswith("#") else {"items": [item]}
+
+    held = {"has_ingredient" + (f"_{i}" if i else ""): item for i, item in enumerate(items)}
+    criteria = {name: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [predicate(item)]}} for name, item in held.items()}
+    version.write(MOD, "advancement", f"recipes/{group}/{recipe}", {
         "parent": "minecraft:recipes/root",
-        "criteria": {
-            "has_ingredient": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [predicate]}},
-            "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": f"{MOD}:{recipe}"}},
-        },
-        "requirements": [["has_the_recipe", "has_ingredient"]],
+        "criteria": criteria | {"has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": f"{MOD}:{recipe}"}}},
+        "requirements": [["has_the_recipe", *held]],
         "rewards": {"recipes": [f"{MOD}:{recipe}"]},
     })
+
+
+def advancements(version, species):
+    """The tab of the field guide. The code of the mod awards every criterion, by the names used here."""
+
+    def advancement(name, parent, icon, frame, *criteria, **more):
+        text = f"advancements.{MOD}.{name}"
+        display = {"icon": {"id" if version.singular else "item": icon}, "title": {"translate": f"{text}.title"}, "description": {"translate": f"{text}.description"}, "frame": frame, **more}
+        origin = {"parent": f"{MOD}:{parent}"} if parent else {}
+        version.write(MOD, "advancement", name, {**origin, "display": display, "criteria": {criterion: {"trigger": "minecraft:impossible"} for criterion in criteria}})
+
+    advancement("first_sight", None, f"{MOD}:field_guide", "task", "watched", background="minecraft:textures/block/dark_prismarine.png")
+    advancement("at_the_bait", "first_sight", "minecraft:fishing_rod", "task", "caught")
+    advancement("a_big_one", "at_the_bait", f"{MOD}:northern_pike", "goal", "caught")
+    advancement("from_source_to_sea", "first_sight", "minecraft:spyglass", "task", "river", "still", "swamp", "coast")
+    advancement("complete_guide", "from_source_to_sea", "minecraft:writable_book", "challenge", *species)
+    advancement("the_strike", "first_sight", f"{MOD}:common_roach", "goal", "seen")
 
 
 def structure(path, size, data_version):
@@ -196,7 +286,7 @@ def structure(path, size, data_version):
 
 
 def missing_names(species):
-    keys = [f"item.{MOD}.{name}{suffix}" for name in species for suffix in ("", "_bucket")]
+    keys = [f"item.{MOD}.{name}{suffix}" for name in species for suffix in ("", "_bucket")] + [f"guide.{MOD}.{name}" for name in species]
     for file in sorted((ASSETS / "lang").glob("*.json")):
         texts = json.loads(file.read_text(encoding="utf-8"))
         for key in keys:

@@ -2,11 +2,15 @@ package com.wolffsmod.waterwildlife.dev;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import dev.testbridge.api.ArrayBuilder;
@@ -70,6 +74,7 @@ public final class BridgeHooks
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
     }
@@ -93,6 +98,16 @@ public final class BridgeHooks
             throw new IllegalStateException("No screen is open");
         screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
         screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    /** The pages of one species as if the player had caught one of this length, or never seen one for 0. The player's own journal stays as it is. */
+    private static void openGuide(String id, double length)
+    {
+        WildSpecies species = WildlifeEntities.species().stream().filter(one -> one.id().equals(id)).findAny().orElseThrow(() -> new IllegalArgumentException("No species " + id));
+        Journal journal = new Journal();
+        if (length > 0.0)
+            journal.land(id, length, 12L);
+        Minecraft.getInstance().setScreen(new GuideScreen(journal, species));
     }
 
     /** Shows what the player holds together with its tooltip, for which a mouse would have to hover over it. */

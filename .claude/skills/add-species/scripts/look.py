@@ -1,4 +1,4 @@
-"""Photographs a species in a tank: side, front, from behind and above, sizes, shoal, on land."""
+"""Photographs a species in a tank: side, front, from behind and above, sizes, shoal, on land. Then its pages in the field guide."""
 import argparse
 import json
 import shutil
@@ -26,6 +26,14 @@ def main():
         """Puts the camera, not the feet, at the place."""
         bridge.command(f'tp @s {x} {y - EYES} {z} {yaw} {pitch}')
         bridge.wait(12)
+        save(name)
+
+    def guide(name, length):
+        bridge.call('action', name='waterwildlife.guide', species=options.species, length=length)
+        bridge.wait(10)
+        save(name)
+
+    def save(name):
         file = f'{bridge.name}_{options.species}_{name}.png'
         bridge.shot(file)
         taken = max(bridge.run.rglob(file), key=lambda path: path.stat().st_mtime)
@@ -106,6 +114,9 @@ def main():
             for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
                 found = bridge.call('action', name='waterwildlife.creative_search', text=text)
                 print(bridge.name, language, text, 'found' if egg in found.get('result', {}).get('found', []) else f'NOT FOUND: {found}', flush=True)
+            # Caught, because then the pages hold the most text.
+            guide(f'guide_{language}', largest)
+        guide('guide_unseen', 0)
     finally:
         bridge.call('action', name='waterwildlife.language', code='en_us')
 

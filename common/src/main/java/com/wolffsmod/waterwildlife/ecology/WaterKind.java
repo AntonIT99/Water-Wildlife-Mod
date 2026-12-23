@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import java.util.Locale;
+
 /** The waters a species can live in, told apart by biome and depth. */
 public enum WaterKind
 {
@@ -21,6 +23,12 @@ public enum WaterKind
         if (ocean)
             return SEA;
         return swamp ? SWAMP : STILL;
+    }
+
+    /** What the water is called in texts and data. */
+    public String id()
+    {
+        return name().toLowerCase(Locale.ROOT);
     }
 
     public boolean isSalt()

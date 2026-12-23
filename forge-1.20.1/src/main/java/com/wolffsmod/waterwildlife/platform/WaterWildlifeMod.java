@@ -29,6 +29,7 @@ public final class WaterWildlifeMod
         ItemRegistry.attach(modBus);
         Recipes.attach(modBus);
         FishingLoot.attach(modBus);
+        Network.initialize();
         modBus.addListener((EntityAttributeCreationEvent event) -> WildlifeEntities.registerAttributes(event::put));
         modBus.addListener(SpawnEvents::onRegisterPlacements);
         modBus.addListener(WaterWildlifeMod::addToCreativeTabs);

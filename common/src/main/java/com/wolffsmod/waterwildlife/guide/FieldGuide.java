@@ -1,0 +1,124 @@
+package com.wolffsmod.waterwildlife.guide;
+
+import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.item.FishStacks;
+import com.wolffsmod.waterwildlife.platform.Advancements;
+import com.wolffsmod.waterwildlife.platform.Network;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/**
+ * Writes down what a player sees and catches. The knowledge is the player's and not the book's, so it
+ * outlives both, and any copy of the book shows it.
+ */
+public final class FieldGuide
+{
+    private static final String JOURNAL = WaterWildlife.MOD_ID + ":journal";
+    /** Part of the greatest length of a species from which a catch counts as a big one. */
+    private static final double BIG = 0.8;
+
+    private FieldGuide()
+    {}
+
+    public static Journal journalOf(ServerPlayer player)
+    {
+        return Journal.load(player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(JOURNAL));
+    }
+
+    /** Only what is below this tag stays with a player who dies. */
+    private static void store(ServerPlayer player, Journal journal)
+    {
+        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        kept.put(JOURNAL, journal.save());
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    }
+
+    public static void open(ServerPlayer player)
+    {
+        Network.openGuide(player, journalOf(player).save());
+    }
+
+    /** Called again and again while the player keeps watching: the same species may be in another water by then. */
+    static void watched(ServerPlayer player, WildFish fish)
+    {
+        WildSpecies species = fish.species();
+        Journal journal = journalOf(player);
+        if (journal.watch(species.id()))
+        {
+            store(player, journal);
+            tell(player, Component.translatable("message.waterwildlife.new_species", species.type().get().getDescription()));
+        }
+        Advancements.award(player, "first_sight", "watched");
+        Advancements.award(player, "complete_guide", species.id());
+        WaterKind water = WildlifeSpawner.of(player.serverLevel()).kindAt(player.serverLevel(), fish.blockPosition());
+        if (water == WaterKind.RIVER || water == WaterKind.STILL || water == WaterKind.SWAMP || water == WaterKind.COAST)
+            Advancements.award(player, "from_source_to_sea", water.id());
+    }
+
+    /** Whoever kills a wild fish has seen it, but no more than that. */
+    public static void killed(ServerPlayer player, WildFish fish)
+    {
+        if (fish.isWild())
+            watched(player, fish);
+    }
+
+    /** A fish that swam in this water is landed or put into a bucket. */
+    public static void caught(ServerPlayer player, WildFish fish)
+    {
+        landed(player, fish.species(), fish.length());
+        watched(player, fish);
+    }
+
+    /** A living fish took the bait. */
+    public static void hooked(ServerPlayer player, WildFish fish)
+    {
+        caught(player, fish);
+        Advancements.award(player, "at_the_bait", "caught");
+    }
+
+    /** A rod brings a fish, whether or not anybody saw it swim. */
+    public static void landed(ServerPlayer player, WildSpecies species, double length)
+    {
+        Journal journal = journalOf(player);
+        boolean isNew = journal.watch(species.id());
+        if (!journal.land(species.id(), length, dayOf(player.level())))
+            return;
+        store(player, journal);
+        Component name = species.type().get().getDescription();
+        tell(player,
+            isNew
+                ? Component.translatable("message.waterwildlife.new_species", name)
+                : Component.translatable("message.waterwildlife.longest_catch", name, FishStacks.size(species.biology(), (int) Math.round(length))));
+        Advancements.award(player, "first_sight", "watched");
+        Advancements.award(player, "complete_guide", species.id());
+        if (length >= BIG * species.biology().maxLength())
+            Advancements.award(player, "a_big_one", "caught");
+    }
+
+    /** A hunter has caught its prey. */
+    public static void struck(WildFish hunter)
+    {
+        for (Player player : hunter.level().players())
+            if (player instanceof ServerPlayer witness && Watching.sees(witness, hunter))
+                Advancements.award(witness, "the_strike", "seen");
+    }
+
+    /** The day that vanilla's debug screen shows. */
+    private static long dayOf(Level level)
+    {
+        return level.getDayTime() / Level.TICKS_PER_DAY;
+    }
+
+    private static void tell(ServerPlayer player, Component text)
+    {
+        player.displayClientMessage(text, true);
+    }
+}
