@@ -22,6 +22,9 @@ public final class WildlifeItems
     public static final Supplier<Item> NORTHERN_PIKE_SPAWN_EGG = ItemRegistry.spawnEgg("northern_pike_spawn_egg", WildlifeEntities.NORTHERN_PIKE, Species.NORTHERN_PIKE.scientificName(), 0x565F2E,
         0xE2D690);
 
+    public static final Supplier<Item> COMMON_ROACH_SPAWN_EGG = ItemRegistry.spawnEgg("common_roach_spawn_egg", WildlifeEntities.COMMON_ROACH, Species.COMMON_ROACH.scientificName(), 0xB4BDBE,
+        0xC8442A);
+
     private WildlifeItems()
     {}
 
@@ -31,6 +34,6 @@ public final class WildlifeItems
 
     public static List<Supplier<Item>> spawnEggs()
     {
-        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG);
+        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG);
     }
 }

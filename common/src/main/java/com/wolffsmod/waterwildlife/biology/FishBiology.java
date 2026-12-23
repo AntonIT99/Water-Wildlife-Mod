@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.biology;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
@@ -37,9 +39,11 @@ import net.minecraft.util.RandomSource;
  *            whether it keeps swimming or lies in wait
  * @param bodyWidth
  *            greatest width of the body without fins, as a share of the total length
+ * @param hunting
+ *            how it hunts other fish, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
-    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth)
+    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, @Nullable Hunting hunting)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
 

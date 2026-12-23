@@ -21,6 +21,8 @@ public class LurkGoal extends Goal
     private static final int LONGEST_WAIT = 3600;
     /** A fish that has just appeared looks for cover soon. */
     private static final int FIRST_WAIT = 100;
+    /** Hunger makes it restless: it tries another place after a quarter of the time. */
+    private static final int HUNGRY_HASTE = 4;
     private static final int PLACES_TO_COMPARE = 10;
 
     private final WildFish fish;
@@ -36,7 +38,8 @@ public class LurkGoal extends Goal
     @Override
     public boolean canUse()
     {
-        return this.fish.isInWater() && this.untilMove-- <= 0;
+        this.untilMove -= this.fish.biology().hunting() != null && this.fish.isHungry() ? HUNGRY_HASTE : 1;
+        return this.fish.isInWater() && this.untilMove <= 0;
     }
 
     @Override

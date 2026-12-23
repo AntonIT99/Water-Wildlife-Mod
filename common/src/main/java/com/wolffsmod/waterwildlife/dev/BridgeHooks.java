@@ -131,6 +131,8 @@ public final class BridgeHooks
             return;
         DamageSource damage = thinking.getLastDamageSource();
         entry.put("lastDamage", damage == null ? "" : damage.getMsgId());
+        entry.put("sated", thinking.satedTicks()).put("strikes", thinking.strikes()).put("catches", thinking.catches()).put("caught", thinking.isCaught());
+        entry.put("mouthOpen", fish.isMouthOpen());
         MoveControl control = thinking.getMoveControl();
         entry.put("goal", thinking.goalSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).map(goal -> goal.getGoal().getClass().getSimpleName()).collect(Collectors.joining(", ")));
         entry.put("leads", thinking.hasFollowers()).put("hasPath", !thinking.getNavigation().isDone()).put("hasTarget", control.hasWanted());

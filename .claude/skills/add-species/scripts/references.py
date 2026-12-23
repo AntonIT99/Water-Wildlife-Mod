@@ -20,7 +20,7 @@ NOT_A_PHOTO = re.compile(r'\.(ogg|ogv|webm|svg|pdf|tiff?|gif|stl)$|distribution|
 
 
 def get(url):
-    for pause in (3, 8, None):
+    for pause in (3, 8, 20, None):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=25).read()
         except urllib.error.HTTPError as error:
@@ -80,7 +80,7 @@ def photos(latin, folder, most):
             return number, title, None, error
 
     # Few at a time: Commons refuses eager clients.
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(2) as pool:
         loaded = list(pool.map(load, enumerate(sorted(info.items()))))
     across = 6
     sheet = Image.new('RGB', (across * 260, (max(len(loaded) - 1, 0) // across + 1) * 190))

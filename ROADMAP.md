@@ -8,8 +8,8 @@ collecting, or it is left out.
 
 ## Where it stands
 
-Fish settle waters by habitat, shoal, flee, rest at night and have a size of their own. Pike that hunt and
-support for Biomes O' Plenty are being worked on. For a player, there is little to do with a fish yet but
+Fish settle waters by habitat, shoal, flee, rest at night and have a size of their own; pike hunt the smaller
+ones. Support for Biomes O' Plenty is being worked on. For a player, there is little to do with a fish yet but
 look at it: it drops nothing, cannot be caught with a rod or a bucket, and is recorded nowhere.
 
 ## 0.2 – Catch and keep: the first release

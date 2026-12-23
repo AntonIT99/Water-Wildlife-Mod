@@ -5,6 +5,7 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
@@ -32,7 +33,10 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
 {
     /** How long one animation takes to blend into the next, in ticks. */
     private static final int BLEND_TICKS = 5;
+    /** A strike is over in three ticks. */
+    private static final int MOUTH_BLEND_TICKS = 2;
     private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> MOUTH_OPEN = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.BOOLEAN);
     private static final Map<String, RawAnimation> LOOPS = new HashMap<>();
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -44,6 +48,10 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
 
     /** The full name of the animation to play now. Asked every frame, on the client only. */
     public abstract String currentAnimation();
+
+    /** The full name of the animation that opens its mouth, played on top of the other one, or null if it has none. */
+    @Nullable
+    protected abstract String openMouthAnimation();
 
     /** How large this individual is, as a multiple of its model and of its entity type's hitbox. */
     public abstract float sizeScale();
@@ -62,11 +70,22 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
         refreshDimensions();
     }
 
+    public boolean isMouthOpen()
+    {
+        return this.entityData.get(MOUTH_OPEN);
+    }
+
+    public void setMouthOpen(boolean open)
+    {
+        this.entityData.set(MOUTH_OPEN, open);
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
         super.defineSynchedData(builder);
         builder.define(LENGTH, 0.0F);
+        builder.define(MOUTH_OPEN, false);
     }
 
     @Override
@@ -95,6 +114,19 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
     {
         controllers
             .add(new AnimationController<>(this, "movement", BLEND_TICKS, state -> state.setAndContinue(LOOPS.computeIfAbsent(currentAnimation(), name -> RawAnimation.begin().thenLoop(name)))));
+        String openMouth = openMouthAnimation();
+        if (openMouth != null)
+        {
+            RawAnimation opened = RawAnimation.begin().thenLoop(openMouth);
+            controllers.add(new AnimationController<>(this, "mouth", MOUTH_BLEND_TICKS, state ->
+            {
+                if (isMouthOpen())
+                    return state.setAndContinue(opened);
+                // Else it takes the next opening for the one that it has already played.
+                state.getController().forceAnimationReset();
+                return PlayState.STOP;
+            }));
+        }
     }
 
     @Override

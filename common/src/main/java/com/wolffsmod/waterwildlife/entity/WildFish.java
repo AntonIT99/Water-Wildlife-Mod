@@ -2,11 +2,13 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
 import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
+import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
@@ -38,7 +40,13 @@ import net.minecraft.world.phys.Vec3;
  */
 public abstract class WildFish extends AnimatedWaterAnimal
 {
+    /** Part of the fleeing speed that a fast start reaches in its first moment. */
+    private static final double DASH = 0.7;
     private static final String LENGTH_TAG = "Length";
+    private static final String SATED_TAG = "Sated";
+    /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
+    private static final int LONGEST_FIRST_WAIT = 24000;
+    private static final int LONGEST_UNHELD = 5;
     private static final double CENTIMETRES = 100.0;
     private static final double TICKS_PER_SECOND = 20.0;
     /** Share of its speed a fish keeps each tick. The rest is what its fins have to make up for. */
@@ -46,7 +54,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
     /** How far off a small fish is still drawn, in blocks. Vanilla would drop a perch after 9. */
     private static final double RENDER_DISTANCE = 40.0;
     private static final float SPEED_SMOOTHING = 0.25F;
-    private static final double STARTLE_RADIUS = 4.0;
+    public static final double STARTLE_RADIUS = 4.0;
 
     @Nullable
     private WildFish leader;
@@ -62,6 +70,10 @@ public abstract class WildFish extends AnimatedWaterAnimal
     /** Client only: how fast it is seen to swim, in body lengths per second. */
     private float visibleSpeed;
     private boolean moving;
+    private int satedTicks;
+    private int heldTicks;
+    private int strikes;
+    private int catches;
 
     protected WildFish(EntityType<? extends WildFish> type, Level level)
     {
@@ -94,8 +106,10 @@ public abstract class WildFish extends AnimatedWaterAnimal
         this.goalSelector.addGoal(0, new FleeGoal(this));
         if (biology().activity() == Activity.DAY)
             this.goalSelector.addGoal(1, new NightRestGoal(this));
-        this.goalSelector.addGoal(2, new ShoalGoal(this));
-        this.goalSelector.addGoal(3, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
+        if (biology().hunting() != null)
+            this.goalSelector.addGoal(2, new HuntGoal(this, biology().hunting()));
+        this.goalSelector.addGoal(3, new ShoalGoal(this));
+        this.goalSelector.addGoal(4, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
     }
 
     // ---- length and what follows from it
@@ -134,6 +148,8 @@ public abstract class WildFish extends AnimatedWaterAnimal
     {
         super.addAdditionalSaveData(tag);
         tag.putDouble(LENGTH_TAG, length());
+        if (this.satedTicks > 0)
+            tag.putInt(SATED_TAG, this.satedTicks);
     }
 
     @Override
@@ -142,6 +158,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
         // The length first: it sets the maximum that the saved health is then measured against.
         if (tag.contains(LENGTH_TAG))
             setLength(tag.getDouble(LENGTH_TAG));
+        this.satedTicks = tag.getInt(SATED_TAG);
         super.readAdditionalSaveData(tag);
     }
 
@@ -158,6 +175,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
     @Override
     protected SpawnGroupData onSpawn(@Nullable SpawnGroupData group)
     {
+        this.satedTicks = this.random.nextInt(LONGEST_FIRST_WAIT);
         if (group instanceof Shoal shoal)
         {
             setLength(shoal.first.length() * (1.0 + this.random.nextGaussian() * 0.08));
@@ -217,7 +235,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
     /** Whether this fish could take the other into its shoal: a free leader of about the same size. */
     public boolean canLead(WildFish other)
     {
-        return other != this && isAlive() && this.leader == null && !isSolitary() && !other.isSolitary() && other.getType() == getType() && shoalSize() < biology().maxShoal()
+        return other != this && isAlive() && !isCaught() && this.leader == null && !isSolitary() && !other.isSolitary() && other.getType() == getType() && shoalSize() < biology().maxShoal()
             && Math.abs(length() - other.length()) < 0.35 * Math.max(length(), other.length());
     }
 
@@ -250,10 +268,14 @@ public abstract class WildFish extends AnimatedWaterAnimal
     public void startle(Vec3 from)
     {
         for (WildFish fish : level().getEntitiesOfClass(getClass(), getBoundingBox().inflate(STARTLE_RADIUS)))
-        {
-            fish.threat = from;
-            fish.fleeTicks = 40 + fish.random.nextInt(30);
-        }
+            fish.frighten(from);
+    }
+
+    /** Frightens this fish alone. */
+    public void frighten(Vec3 from)
+    {
+        this.threat = from;
+        this.fleeTicks = 40 + this.random.nextInt(30);
     }
 
     /** Where the danger was, or null once the fish has calmed down. */
@@ -270,6 +292,99 @@ public abstract class WildFish extends AnimatedWaterAnimal
         if (hurt && !level().isClientSide() && isInWater())
             startle(source.getSourcePosition() != null ? source.getSourcePosition() : position());
         return hurt;
+    }
+
+    // ---- hunting
+
+    public boolean isHungry()
+    {
+        return this.satedTicks <= 0;
+    }
+
+    /** What is left of the last meal, in ticks. */
+    public int satedTicks()
+    {
+        return this.satedTicks;
+    }
+
+    public void eat(WildFish prey, Hunting hunting)
+    {
+        this.satedTicks = hunting.satedTicks(biology().massKilograms(length()), prey.biology().massKilograms(prey.length()));
+    }
+
+    /** Whether a hunter has it in its mouth. */
+    public boolean isCaught()
+    {
+        return this.heldTicks > 0;
+    }
+
+    /** Has to be called every tick by the hunter: should that die or vanish, its prey comes free by itself. */
+    public void hold()
+    {
+        if (!isCaught())
+        {
+            leaveShoal();
+            getNavigation().stop();
+        }
+        this.momentum = Vec3.ZERO;
+        this.heldTicks = LONGEST_UNHELD;
+    }
+
+    public void release()
+    {
+        this.heldTicks = 0;
+    }
+
+    @Override
+    protected boolean isImmobile()
+    {
+        return isCaught() || super.isImmobile();
+    }
+
+    @Override
+    public boolean isPushable()
+    {
+        return !isCaught() && super.isPushable();
+    }
+
+    /** Else prey and hunter would push each other away as long as the one is in the other's mouth. */
+    @Override
+    protected void pushEntities()
+    {
+        if (!isCaught())
+            super.pushEntities();
+    }
+
+    public void countStrike()
+    {
+        this.strikes++;
+    }
+
+    public void countCatch()
+    {
+        this.catches++;
+    }
+
+    public int strikes()
+    {
+        return this.strikes;
+    }
+
+    public int catches()
+    {
+        return this.catches;
+    }
+
+    /** Where the fish points. */
+    public Vec3 heading()
+    {
+        return Vec3.directionFromRotation(getXRot(), getYRot());
+    }
+
+    /** A fast start: at once most of the fleeing speed, where swimming takes a second to build it up. */
+    public void dash(Vec3 way)
+    {
+        this.momentum = way.normalize().scale(DASH * biology().burstSpeed() * lengthInBlocks() / TICKS_PER_SECOND);
     }
 
     // ---- movement
@@ -316,6 +431,10 @@ public abstract class WildFish extends AnimatedWaterAnimal
     {
         if (this.fleeTicks > 0)
             this.fleeTicks--;
+        if (this.satedTicks > 0)
+            this.satedTicks--;
+        if (this.heldTicks > 0)
+            this.heldTicks--;
         if (!isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -388,6 +507,13 @@ public abstract class WildFish extends AnimatedWaterAnimal
         else
             movement = this.visibleSpeed > biology().cruiseSpeed() * 0.3 ? "swim" : "idle";
         return animationPrefix() + movement;
+    }
+
+    @Nullable
+    @Override
+    protected String openMouthAnimation()
+    {
+        return biology().hunting() != null ? animationPrefix() + "gape" : null;
     }
 
     // ---- sound: vanilla's fish sounds, quieter for a small animal

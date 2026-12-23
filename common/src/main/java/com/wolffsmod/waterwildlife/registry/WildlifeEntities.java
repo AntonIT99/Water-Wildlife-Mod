@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
@@ -28,11 +29,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<SaddledSeabream>> SADDLED_SEABREAM = fish("saddled_seabream", SaddledSeabream::new, 0.13F, 0.08F);
     public static final Supplier<EntityType<TwoBandedSeabream>> TWO_BANDED_SEABREAM = fish("two_banded_seabream", TwoBandedSeabream::new, 0.14F, 0.10F);
     public static final Supplier<EntityType<NorthernPike>> NORTHERN_PIKE = fish("northern_pike", NorthernPike::new, 0.39F, 0.115F);
+    public static final Supplier<EntityType<CommonRoach>> COMMON_ROACH = fish("common_roach", CommonRoach::new, 0.13F, 0.075F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
         new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT), new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT),
-        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT));
+        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT), new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -61,6 +63,7 @@ public final class WildlifeEntities
         sink.accept(SADDLED_SEABREAM.get(), WildFish.createAttributes().build());
         sink.accept(TWO_BANDED_SEABREAM.get(), WildFish.createAttributes().build());
         sink.accept(NORTHERN_PIKE.get(), WildFish.createAttributes().build());
+        sink.accept(COMMON_ROACH.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -69,6 +72,7 @@ public final class WildlifeEntities
         sink.register(SADDLED_SEABREAM.get(), OpenWater::canSpawn);
         sink.register(TWO_BANDED_SEABREAM.get(), OpenWater::canSpawn);
         sink.register(NORTHERN_PIKE.get(), OpenWater::canSpawn);
+        sink.register(COMMON_ROACH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

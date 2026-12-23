@@ -1,0 +1,256 @@
+package com.wolffsmod.waterwildlife.entity.ai;
+
+import com.wolffsmod.waterwildlife.biology.Hunting;
+import com.wolffsmod.waterwildlife.entity.WildFish;
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
+import java.util.EnumSet;
+
+/**
+ * Hunts as a pike does: creeps up on a fish, strikes from about its own length away, holds the catch
+ * crosswise, turns it round and swallows it head first. A prey that notices the strike in time darts
+ * aside, and the hunter shoots past.
+ */
+public class HuntGoal extends Goal
+{
+    private static final int LOOK_INTERVAL = 20;
+    private static final double SIGHT = 10.0;
+    private static final double LOST = 14.0;
+    private static final int LONGEST_STALK = 600;
+    /** It swims up at this multiple of its cruising speed, and creeps once it is this many strikes away. */
+    private static final double APPROACH = 2.5;
+    private static final double CREEPING_DISTANCE = 2.5;
+    private static final int LONGEST_STRIKE = 16;
+    private static final int LONGEST_MISS = 5;
+    private static final int HOLD = 50;
+    private static final int TURN = 15;
+    private static final int SWALLOW = 25;
+    private static final int PAUSE_AFTER_MISS = 600;
+    private static final int PAUSE_AFTER_LOSS = 100;
+    private static final double AIM = Math.cos(25.0 * Mth.DEG_TO_RAD);
+
+    /** Where the jaws close, from the middle of the lower edge of the fish and as shares of its length. */
+    private static final double MOUTH_HEIGHT = 0.05;
+    private static final double MOUTH_AHEAD = 0.42;
+
+    private enum Phase
+    {
+        STALK, STRIKE, HOLD, DONE
+    }
+
+    private final WildFish fish;
+    private final Hunting hunting;
+    private int untilLook;
+    @Nullable
+    private WildFish prey;
+    private Phase phase = Phase.DONE;
+    private int phaseTicks;
+    /** Where a strike goes that the prey has noticed, or null if it follows the prey. */
+    @Nullable
+    private Vec3 missed;
+
+    public HuntGoal(WildFish fish, Hunting hunting)
+    {
+        this.fish = fish;
+        this.hunting = hunting;
+        setFlags(EnumSet.of(Flag.MOVE));
+    }
+
+    @Override
+    public boolean canUse()
+    {
+        if (this.untilLook-- > 0 || !this.fish.isHungry() || !this.fish.isInWater())
+            return false;
+        this.untilLook = reducedTickDelay(LOOK_INTERVAL);
+        this.prey = this.fish.level().getEntitiesOfClass(WildFish.class, this.fish.getBoundingBox().inflate(SIGHT), this::isPrey).stream().min(Comparator.comparingDouble(this.fish::distanceToSqr))
+            .filter(this.fish::hasLineOfSight).orElse(null);
+        return this.prey != null;
+    }
+
+    private boolean isPrey(WildFish other)
+    {
+        // Kept fish are the player's own, and a hunter in the next pond must not take them.
+        return other != this.fish && other.isAlive() && other.isWild() && other.isInWater() && !other.isCaught() && this.hunting.suits(this.fish.length(), other.length());
+    }
+
+    @Override
+    public boolean canContinueToUse()
+    {
+        return this.phase != Phase.DONE && this.prey != null && this.prey.isAlive() && this.fish.isInWater();
+    }
+
+    /** A strike is over within half a second. */
+    @Override
+    public boolean requiresUpdateEveryTick()
+    {
+        return true;
+    }
+
+    @Override
+    public void start()
+    {
+        enter(Phase.STALK);
+    }
+
+    @Override
+    public void stop()
+    {
+        if (this.prey != null && this.phase == Phase.HOLD)
+            this.prey.release();
+        this.prey = null;
+        this.fish.setMouthOpen(false);
+        this.phase = Phase.DONE;
+        this.fish.getNavigation().stop();
+        ((FishMoveControl) this.fish.getMoveControl()).stop();
+    }
+
+    @Override
+    public void tick()
+    {
+        WildFish target = this.prey;
+        if (target == null)
+            return;
+        this.phaseTicks++;
+        switch (this.phase)
+        {
+            case STALK -> stalk(target);
+            case STRIKE -> strike(target);
+            case HOLD -> hold(target);
+            case DONE -> {
+            }
+        }
+    }
+
+    private void enter(Phase next)
+    {
+        this.phase = next;
+        this.phaseTicks = 0;
+    }
+
+    private void giveUp(int pause)
+    {
+        this.untilLook = reducedTickDelay(pause);
+        enter(Phase.DONE);
+    }
+
+    // ---- the hunt
+
+    private void stalk(WildFish target)
+    {
+        if (this.phaseTicks > LONGEST_STALK || target.distanceToSqr(this.fish) > LOST * LOST || !target.isInWater() || target.isCaught())
+        {
+            giveUp(PAUSE_AFTER_LOSS);
+            return;
+        }
+        Vec3 way = middle(target).subtract(mouth());
+        if (way.length() <= this.hunting.strikeDistance() * this.fish.lengthInBlocks() && way.normalize().dot(this.fish.heading()) > AIM && this.fish.hasLineOfSight(target))
+        {
+            this.missed = null;
+            if (this.fish.getRandom().nextDouble() >= this.hunting.strikeSuccess())
+            {
+                this.missed = target.position();
+                double side = this.fish.getRandom().nextBoolean() ? 1.0 : -1.0;
+                target.dash(way.normalize().add(-way.z * side / way.length(), 0.3, way.x * side / way.length()));
+                alarm(target);
+            }
+            this.fish.dash(way);
+            this.fish.setMouthOpen(true);
+            this.fish.countStrike();
+            enter(Phase.STRIKE);
+            return;
+        }
+        swimAt(target, way.length() > CREEPING_DISTANCE * this.hunting.strikeDistance() * this.fish.lengthInBlocks() ? APPROACH : 1.0);
+    }
+
+    private void strike(WildFish target)
+    {
+        if (this.missed != null)
+        {
+            if (this.phaseTicks > LONGEST_MISS)
+                giveUp(PAUSE_AFTER_MISS);
+            else
+                this.fish.getMoveControl().setWantedPosition(this.missed.x, this.missed.y, this.missed.z, this.fish.burst());
+            return;
+        }
+        double reach = 0.1 * this.fish.lengthInBlocks() + 0.35 * target.lengthInBlocks();
+        // Another hunter may have been faster.
+        if (!target.isCaught() && mouth().distanceTo(middle(target)) < reach)
+        {
+            alarm(target);
+            target.hold();
+            this.fish.countCatch();
+            bubbles();
+            enter(Phase.HOLD);
+            return;
+        }
+        if (this.phaseTicks > LONGEST_STRIKE)
+        {
+            alarm(target);
+            giveUp(PAUSE_AFTER_MISS);
+            return;
+        }
+        swimAt(target, this.fish.burst());
+    }
+
+    /** Everything that has to fear this hunter takes fright, whatever its species. */
+    private void alarm(WildFish target)
+    {
+        for (WildFish witness : this.fish.level().getEntitiesOfClass(WildFish.class, target.getBoundingBox().inflate(WildFish.STARTLE_RADIUS), this::isPrey))
+            witness.frighten(this.fish.position());
+    }
+
+    /** With the mouth, not with the middle of the body. */
+    private void swimAt(WildFish target, double speed)
+    {
+        this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - MOUTH_HEIGHT * this.fish.lengthInBlocks(), target.getZ(), speed);
+    }
+
+    private void hold(WildFish target)
+    {
+        target.hold();
+        ((FishMoveControl) this.fish.getMoveControl()).stop();
+        float turned = Mth.clamp((this.phaseTicks - HOLD) / (float) TURN, 0.0F, 1.0F);
+        double swallowed = Mth.clamp((this.phaseTicks - HOLD - TURN) / (double) SWALLOW, 0.0, 1.0);
+        // Crosswise first, then with its head towards the throat, then in.
+        target.setYRot(this.fish.getYRot() + 90.0F + 90.0F * turned);
+        target.yBodyRot = target.getYRot();
+        target.yHeadRot = target.getYRot();
+        target.setXRot(0.0F);
+        double ahead = 0.5 * target.lengthInBlocks() * turned - target.lengthInBlocks() * swallowed;
+        Vec3 place = mouth().add(this.fish.heading().scale(ahead));
+        target.setPos(place.x, place.y - 0.5 * target.getBbHeight(), place.z);
+        if (swallowed >= 1.0)
+        {
+            this.fish.eat(target, this.hunting);
+            this.fish.playSound(SoundEvents.GENERIC_EAT, 0.3F, 0.8F);
+            target.discard();
+            enter(Phase.DONE);
+        }
+    }
+
+    private void bubbles()
+    {
+        Vec3 mouth = mouth();
+        if (this.fish.level() instanceof ServerLevel level)
+            level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 3, 0.1, 0.1, 0.1, 0.02);
+    }
+
+    private Vec3 mouth()
+    {
+        double length = this.fish.lengthInBlocks();
+        return this.fish.position().add(0.0, MOUTH_HEIGHT * length, 0.0).add(this.fish.heading().scale(MOUTH_AHEAD * length));
+    }
+
+    private static Vec3 middle(WildFish fish)
+    {
+        return fish.position().add(0.0, 0.5 * fish.getBbHeight(), 0.0);
+    }
+}

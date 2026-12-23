@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -191,12 +192,12 @@ public final class WildlifeSpawner
     {
         boolean arriving = isArriving(player, level.getGameTime());
         Surroundings around = lookAround(level, player, census);
-        List<WildSpecies> missing = around.limits.keySet().stream().filter(species -> around.counts.get(species) < around.limits.get(species))
+        List<WildSpecies> missing = around.limits.keySet().stream().filter(species -> around.limits.get(species) - around.counts.get(species) >= smallestGroup(around, species))
             .sorted(Comparator.comparingDouble(species -> (double) around.counts.get(species) / around.limits.get(species))).toList();
         for (WildSpecies species : missing)
         {
             EntityType<?> type = species.type().get();
-            List<Region> room = around.regions.stream().filter(region -> census.count(region.x, region.z, type) < region.stock.getOrDefault(species, 0)).toList();
+            List<Region> room = around.regions.stream().filter(region -> region.stock.getOrDefault(species, 0) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
             int wanted = around.limits.get(species) - around.counts.get(species);
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
@@ -206,6 +207,15 @@ public final class WildlifeSpawner
                     return;
             }
         }
+    }
+
+    /**
+     * Newcomers wait until there is room for a whole group. Else every fish that is eaten would come back
+     * alone, and shoals would slowly fall apart into single fish. A small stock does not wait that long.
+     */
+    private static int smallestGroup(Surroundings around, WildSpecies species)
+    {
+        return Mth.clamp(around.limits.get(species) / 3, 1, species.habitat().minGroup());
     }
 
     private boolean isArriving(ServerPlayer player, long now)

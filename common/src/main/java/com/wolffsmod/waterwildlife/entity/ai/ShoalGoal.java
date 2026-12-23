@@ -60,7 +60,7 @@ public class ShoalGoal extends Goal
     public boolean canContinueToUse()
     {
         WildFish leader = this.fish.leader();
-        return leader != null && leader.isAlive() && this.fish.isInWater() && this.fish.distanceToSqr(leader) < LOST_DISTANCE * LOST_DISTANCE;
+        return leader != null && leader.isAlive() && !leader.isCaught() && this.fish.isInWater() && this.fish.distanceToSqr(leader) < LOST_DISTANCE * LOST_DISTANCE;
     }
 
     @Override

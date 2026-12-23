@@ -42,6 +42,13 @@ class FishBiologyTest
     }
 
     @Test
+    void roachWeighsWhatFishBaseSays()
+    {
+        // 50.2 cm and 1.8 kg are the largest on record.
+        assertEquals(1.75, Species.COMMON_ROACH.massKilograms(50.2), 0.1);
+    }
+
+    @Test
     void healthGrowsWithTheFishAndIsNeverZero()
     {
         assertEquals(1.0, PERCH.health(12.0));

@@ -161,6 +161,15 @@ class EcologyTest
     }
 
     @Test
+    void roachLivesWhereItsHunterDoes()
+    {
+        Habitat roach = Species.COMMON_ROACH_HABITAT;
+        for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
+            assertTrue(roach.accepts(kind, 0.25, 1000) && roach.accepts(kind, 0.8, 1000) && !roach.accepts(kind, 2.0, 1000));
+        assertFalse(roach.accepts(WaterKind.SEA, 0.5, 1000));
+    }
+
+    @Test
     void pikeLivesInColdAndTemperateFreshWater()
     {
         Habitat pike = Species.NORTHERN_PIKE_HABITAT;

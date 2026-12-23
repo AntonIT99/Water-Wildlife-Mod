@@ -36,6 +36,7 @@ Search the web for what is still missing. The code needs:
 | Swims about or lies in wait | `SwimStyle` |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
+| For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm, else `SMALL_FISH` |
 
@@ -87,9 +88,10 @@ Choosing the habitat:
 
 If the animal does something no species does yet, add it as a fact in `biology` that shared code reads
 (as `Activity` was), not as an override in its entity class, so that the next species can have it too. That
-covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. A mechanic that
-changes other animals or the player's game, such as hunting, is the user's decision: build the species
-without it and say so.
+covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. Fish-eaters
+get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
+mechanic that changes other animals or the player's game is the user's decision: build the species without
+it and say so.
 
 Then `./gradlew spotlessApply build`.
 

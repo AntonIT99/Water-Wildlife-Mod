@@ -27,6 +27,7 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.SADDLED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("saddled_seabream")));
         sink.register(WildlifeEntities.TWO_BANDED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("two_banded_seabream")));
         sink.register(WildlifeEntities.NORTHERN_PIKE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_pike")));
+        sink.register(WildlifeEntities.COMMON_ROACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_roach")));
     }
 
     /** The shape of both loaders' renderer registration. */
