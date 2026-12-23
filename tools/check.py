@@ -104,7 +104,7 @@ def keys():
     of_species, of_cost = (groups()[group] for group in (SPECIES, COST))
 
     def those(choose):
-        return '\n'.join(f'{name} ' + (hashlib.sha256(code_of(name).encode()).hexdigest() if name.endswith('.java') else content) for name, content in sorted(files.items()) if choose(name))
+        return '\n'.join(f'{name} ' + (hashlib.sha256(' '.join(code_of(name).split()).encode()).hexdigest() if name.endswith('.java') else content) for name, content in sorted(files.items()) if choose(name))
 
     lists = [name for name in files if LISTS.match(name)]
     shared = those(lambda name: name.startswith(JAVA) and name not in lists and name not in (TESTS, SELECTION) and not UNTESTED.match(name))
