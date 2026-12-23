@@ -44,6 +44,12 @@ machines: just vanilla waters that feel alive.
 | Tambaqui, *Colossoma macropomum* | Jungle rivers, lakes and swamps | 25–100 cm |
 | Redtail catfish, *Phractocephalus hemioliopterus* | Jungle rivers, lakes and swamps, near the bottom | 25–130 cm |
 | Arapaima, *Arapaima gigas* | Jungle rivers, lakes and swamps | 80–250 cm |
+| Atlantic mackerel, *Scomber scombrus* | Cold and temperate seas, in open water | 15–50 cm |
+| Atlantic herring, *Clupea harengus* | Cold and temperate seas, in open water | 10–38 cm |
+| Haddock, *Melanogrammus aeglefinus* | Cold and temperate seas, near the bottom | 18–75 cm |
+| Cuckoo wrasse, *Labrus mixtus* | Temperate coasts, near the bottom | 10–38 cm |
+| European seabass, *Dicentrarchus labrax* | Temperate and lukewarm coasts | 18–90 cm |
+| Pollack, *Pollachius pollachius* | Cold and temperate seas, above the bottom | 20–110 cm |
 
 More are on the way.
 

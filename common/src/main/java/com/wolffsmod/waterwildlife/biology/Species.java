@@ -448,6 +448,104 @@ public final class Species
 
     public static final FieldNotes ARAPAIMA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH);
 
+    /**
+     * Length-weight relationship follows FishBase, which gives 30 cm to the fork of the tail as common and 60 as the
+     * longest; the few giants are left out. Without a swim bladder it swims by day and by night. In a ring tank it chose
+     * 0.9 to 1.2 lengths per second, and fish of 31 cm reached 18 in a burst (He and Wardle); ours flees more slowly,
+     * at a speed it could keep up for longer. It lives on plankton and small fish; ours does not hunt. Shoal size is
+     * an estimate.
+     */
+    public static final FishBiology ATLANTIC_MACKEREL = new FishBiology("Scomber scombrus", 30.0, 30.0, 15.0, 50.0, 0.00631, 3.07, 1.1, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+
+    /** Open water of cold and temperate shelf seas, mostly in the upper 200 m, near the coast in summer. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 0.8, 0.15, 0.65, 400, 4, 1.0, 20.0,
+        8, 20);
+
+    public static final FieldNotes ATLANTIC_MACKEREL_NOTES = new FieldNotes(0, 1000, Food.PLANKTON, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 30 cm without the tail fin as common and 45 as the
+     * longest; most fish of a shoal are younger. It always shoals. By day it keeps deeper than by night, but is active
+     * in both. Speeds and shoal size are estimates; real shoals hold thousands to millions.
+     */
+    public static final FishBiology ATLANTIC_HERRING = new FishBiology("Clupea harengus", 25.0, 24.0, 10.0, 38.0, 0.0055, 3.1, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.17, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Cold and temperate seas from the coast, where the young live, to open water down to 200 m. That no other fish there is
+     * as numerous, so that it is never missing, is an estimate.
+     */
+    public static final Habitat ATLANTIC_HERRING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 0.65, 200, 3, 1.0, 25.0,
+        10, 24);
+
+    public static final FieldNotes ATLANTIC_HERRING_NOTES = new FieldNotes(0, 364, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 35 cm as common and 112 as the longest;
+     * giants are left out. Large wild ones could keep up 1.25 lengths per second at most in a swim tunnel, so it cruises
+     * below that. It digs small animals out of the bottom and takes fish too; ours does not hunt. That it is active at
+     * night, its fleeing speed and the shoal size are estimates.
+     */
+    public static final FishBiology HADDOCK = new FishBiology("Melanogrammus aeglefinus", 40.0, 37.0, 18.0, 75.0, 0.00661, 3.08, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.11, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Near the bottom of cold and temperate shelf seas, 10 to 200 m deep and mostly below 40, so not along the shore.
+     * Minecraft's seas are shallower, so ours begins at 12. How plentiful it is, is an estimate.
+     */
+    public static final Habitat HADDOCK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.8, 0.1, 0.65, 400, 12, 10.0, 60.0, 3, 6);
+
+    public static final FieldNotes HADDOCK_NOTES = new FieldNotes(10, 450, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 30 cm for the largest females and 40 without the tail fin
+     * for the largest males. In the Adriatic females turned into males at about 26 cm. A few small males that look like
+     * females are left out, and so is that it takes some small fish. It lives alone or in
+     * pairs. That it rests at night as other wrasses do, the usual length and speeds are estimates.
+     */
+    public static final FishBiology CUCKOO_WRASSE = new FishBiology("Labrus mixtus", 25.0, 22.0, 10.0, 38.0, 0.00871, 3.09, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, 26.0, null);
+
+    /**
+     * Rocky, overgrown ground from Norway to Senegal, 2 to 200 m deep. It lives in the Mediterranean too, but deep, and
+     * there the rainbow wrasse takes its place. How plentiful it is, is an estimate.
+     */
+    public static final Habitat CUCKOO_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.15), 0.8, 0.35, 0.65, 200, 3, 2.0, 40.0, 1, 2);
+
+    public static final FieldNotes CUCKOO_WRASSE_NOTES = new FieldNotes(2, 200, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 50 cm as common and 103 as the longest. The
+     * young shoal, adults are less gregarious. Adults of the Bay of Biscay lived mainly on mackerel, scad and other small
+     * fish of open water. From what length alone, that it is active at night, speeds, prey sizes, daily ration and the
+     * share of strikes that hit are estimates.
+     */
+    public static final FishBiology EUROPEAN_SEABASS = new FishBiology("Dicentrarchus labrax", 50.0, 45.0, 18.0, 90.0, 0.00933, 3.02, 0.8, 8.0, 50.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.15, 0.13, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 1.0, 0.5));
+
+    /**
+     * Coasts from southern Norway to Morocco and the whole Mediterranean, down to 100 m but mostly shallow. It also
+     * swims up estuaries; ours stays in the sea. How plentiful it is, is an estimate.
+     */
+    public static final Habitat EUROPEAN_SEABASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.7, 0.35, 0.9, 300, 3, 1.0, 20.0, 1, 3);
+
+    public static final FieldNotes EUROPEAN_SEABASS_NOTES = new FieldNotes(10, 100, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 75 cm as common and 130 as the longest; near
+     * the coast most are younger. Adults live singly or in small loose shoals and eat mostly fish such as herring, sprat
+     * and sand eels. From what length alone, its rest at night, speeds, prey sizes, daily ration and the share of
+     * strikes that hit are estimates.
+     */
+    public static final FishBiology POLLACK = new FishBiology("Pollachius pollachius", 60.0, 55.0, 20.0, 110.0, 0.00692, 3.08, 0.6, 7.0, 60.0, 5, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.CRUISING,
+        0.13, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 1.0, 0.5));
+
+    /** Kelp, rocks and wrecks from Norway and Iceland to the Bay of Biscay, the young near the shore. How plentiful it is, is an estimate. */
+    public static final Habitat POLLACK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 0.75, 0.15, 0.65, 300, 5, 2.0, 40.0, 1, 3);
+
+    public static final FieldNotes POLLACK_NOTES = new FieldNotes(40, 200, Food.FISH, Food.CRUSTACEANS);
+
     private Species()
     {}
 }

@@ -39,7 +39,7 @@ Search the web for what is still missing. The code needs:
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR` |
 | Swims about, hangs in wait, lies on the bottom, or stays at one home such as an anemone | `SwimStyle` |
-| Published depth range and main food | `FieldNotes`, told by the field guide |
+| Published depth range and main food | `FieldNotes`, told by the field guide. For a hunter with `solitaryLength`, the page has room for two foods |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
@@ -115,6 +115,8 @@ Choosing the habitat:
 - **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 100, small fish get
   65, bottom dwellers 15, large fish 12, predators 8, shared by all species of the guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
+- **A species that lives alone must not fill a water** because the seed left out the others of its guild there: one of
+  the plentiful species of that climate needs a `commonness` of 1, as the herring has.
 - **Neighbouring climates:** let the range end where the species of the next climate take over, and test that border:
   a reef fish of the warm sea (1) has to refuse the lukewarm one (0.75).
 

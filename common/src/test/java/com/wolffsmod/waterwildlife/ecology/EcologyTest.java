@@ -265,6 +265,33 @@ class EcologyTest
     }
 
     @Test
+    void northSeaFishKeepToColdAndTemperateSeas()
+    {
+        for (Habitat habitat : List.of(Species.ATLANTIC_MACKEREL_HABITAT, Species.ATLANTIC_HERRING_HABITAT, Species.HADDOCK_HABITAT, Species.POLLACK_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.25, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 0.0, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+        assertFalse(Species.HADDOCK_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        Habitat wrasse = Species.CUCKOO_WRASSE_HABITAT;
+        assertTrue(wrasse.accepts(WaterKind.COAST, 0.5, 1000) && !wrasse.accepts(WaterKind.COAST, 0.25, 1000) && !wrasse.accepts(WaterKind.COAST, 0.75, 1000));
+        Habitat seabass = Species.EUROPEAN_SEABASS_HABITAT;
+        assertTrue(seabass.accepts(WaterKind.COAST, 0.5, 1000) && seabass.accepts(WaterKind.COAST, 0.75, 1000));
+        assertFalse(seabass.accepts(WaterKind.COAST, 0.25, 1000) || seabass.accepts(WaterKind.COAST, 1.0, 1000) || seabass.accepts(WaterKind.RIVER, 0.5, 1000));
+    }
+
+    /** One that lives alone or in pairs must not fill a sea because no other small fish happens to live there. */
+    @Test
+    void aSolitaryWrasseIsNeverTheOnlySmallFish()
+    {
+        List<Fish> northSea = List.of(new Fish("atlantic_mackerel", Species.ATLANTIC_MACKEREL_HABITAT), new Fish("atlantic_herring", Species.ATLANTIC_HERRING_HABITAT),
+            new Fish("cuckoo_wrasse", Species.CUCKOO_WRASSE_HABITAT));
+        for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
+            for (int x = 0; x < 500; x++)
+                Community.of(1L, x, 3, kind, 0.5, 200, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || !fish.id().equals("cuckoo_wrasse")));
+    }
+
+    @Test
     void pikeLivesInColdAndTemperateFreshWater()
     {
         Habitat pike = Species.NORTHERN_PIKE_HABITAT;

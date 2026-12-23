@@ -99,6 +99,18 @@ class FishBiologyTest
     }
 
     @Test
+    void atlanticFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.217, Species.ATLANTIC_MACKEREL.massKilograms(30.0), 0.005);
+        assertEquals(0.208, Species.ATLANTIC_HERRING.massKilograms(30.0), 0.005);
+        assertEquals(0.376, Species.HADDOCK.massKilograms(35.0), 0.01);
+        assertEquals(0.319, Species.CUCKOO_WRASSE.massKilograms(30.0), 0.01);
+        // The heaviest on record weighed 12 and 18.1 kg; the longest were 103 and 130 cm.
+        assertEquals(12.0, Species.EUROPEAN_SEABASS.massKilograms(103.0), 1.5);
+        assertTrue(Species.POLLACK.massKilograms(130.0) > 18.1 && Species.POLLACK.massKilograms(110.0) < 18.1);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

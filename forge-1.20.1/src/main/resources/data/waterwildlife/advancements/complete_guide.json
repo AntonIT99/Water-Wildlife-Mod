@@ -16,6 +16,12 @@
     "arapaima": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_herring": {
+      "trigger": "minecraft:impossible"
+    },
+    "atlantic_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
@@ -23,6 +29,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_roach": {
+      "trigger": "minecraft:impossible"
+    },
+    "cuckoo_wrasse": {
       "trigger": "minecraft:impossible"
     },
     "dusky_grouper": {
@@ -34,10 +43,16 @@
     "european_perch": {
       "trigger": "minecraft:impossible"
     },
+    "european_seabass": {
+      "trigger": "minecraft:impossible"
+    },
     "freshwater_angelfish": {
       "trigger": "minecraft:impossible"
     },
     "golden_shiner": {
+      "trigger": "minecraft:impossible"
+    },
+    "haddock": {
       "trigger": "minecraft:impossible"
     },
     "largemouth_bass": {
@@ -62,6 +77,9 @@
       "trigger": "minecraft:impossible"
     },
     "ocellaris_clownfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "pollack": {
       "trigger": "minecraft:impossible"
     },
     "pumpkinseed": {

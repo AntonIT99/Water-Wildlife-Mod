@@ -22,7 +22,7 @@ class FarVersionTest
     @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream", "mediterranean_damselfish", "mediterranean_rainbow_wrasse", "salema",
         "dusky_grouper", "yellowmouth_barracuda", "red_scorpionfish", "ocellaris_clownfish", "regal_blue_tang", "moorish_idol", "emperor_angelfish", "bullethead_parrotfish", "red_lionfish",
         "largemouth_bass", "pumpkinseed", "channel_catfish", "rainbow_trout", "longnose_gar", "golden_shiner", "neon_tetra", "freshwater_angelfish", "red_bellied_piranha", "tambaqui",
-        "redtail_catfish", "arapaima"})
+        "redtail_catfish", "arapaima", "atlantic_mackerel", "atlantic_herring", "haddock", "cuckoo_wrasse", "european_seabass", "pollack"})
     void farVersionHangsOnWhatItReplacesAndIsMuchSimpler(String species) throws IOException
     {
         int replaced = 0;

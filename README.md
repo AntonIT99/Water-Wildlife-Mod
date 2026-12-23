@@ -130,6 +130,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Tambaqui, *Colossoma macropomum* | Swamps, lakes and rivers of warm climates | 25–100 cm, mostly around 60 | Alone in open water, day and night |
 | Redtail catfish, *Phractocephalus hemioliopterus* | Rivers, lakes and swamps of warm climates | 25–130 cm, mostly around 60 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
 | Arapaima, *Arapaima gigas* | Lakes, swamps and rivers of warm climates, from 3 m of depth | 80–250 cm, mostly around 160 | Alone in open water, day and night. Comes up for air about every five minutes. Hunts fish up to 30 % of its own length |
+| Atlantic mackerel, *Scomber scombrus* | Coasts and seas of cold and temperate oceans, also deep ones | 15–50 cm, mostly around 30 | Shoals of 8–24 in open water, never at rest |
+| Atlantic herring, *Clupea harengus* | Coasts and seas of cold and temperate oceans, also deep ones | 10–38 cm, mostly around 24 | Shoals of 10–24 in open water, day and night |
+| Haddock, *Melanogrammus aeglefinus* | Seas of cold and temperate oceans, from 12 m of depth | 18–75 cm, mostly around 37 | Groups of 3–8 near the bottom, day and night |
+| Cuckoo wrasse, *Labrus mixtus* | Coasts and shallow seas of temperate oceans | 10–38 cm, mostly around 22 | Alone or in pairs near the bottom by day; from 26 cm males in blue and orange; rests at night |
+| European seabass, *Dicentrarchus labrax* | Coasts and shallow seas of temperate and lukewarm oceans | 18–90 cm, mostly around 45 | Small groups, alone from 50 cm; day and night. Hunts fish up to 40 % of its own length |
+| Pollack, *Pollachius pollachius* | Coasts and seas of cold and temperate oceans, from 5 m of depth | 20–110 cm, mostly around 55 | Small groups, alone from 60 cm; rests at night. Hunts fish up to 40 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -162,8 +168,9 @@ Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom,
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
 lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, bass, gar or piranha and 5 of a
-barracuda the prey notices in time and darts aside; then the hunter waits for half a minute. Everything it could eat
-nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks away from its leader.
+barracuda, seabass or pollack the prey notices in time and darts aside; then the hunter waits for half a minute.
+Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
+away from its leader.
 
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter

@@ -2,14 +2,19 @@ package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.entity.Arapaima;
+import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
+import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
+import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
+import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
 import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
+import com.wolffsmod.waterwildlife.entity.Haddock;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
@@ -18,6 +23,7 @@ import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
+import com.wolffsmod.waterwildlife.entity.Pollack;
 import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
 import com.wolffsmod.waterwildlife.entity.RainbowTrout;
 import com.wolffsmod.waterwildlife.entity.RedBelliedPiranha;
@@ -78,6 +84,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<Tambaqui>> TAMBAQUI = fish("tambaqui", Tambaqui::new, 0.45F, 0.32F);
     public static final Supplier<EntityType<RedtailCatfish>> REDTAIL_CATFISH = fish("redtail_catfish", RedtailCatfish::new, 0.52F, 0.20F);
     public static final Supplier<EntityType<Arapaima>> ARAPAIMA = fish("arapaima", Arapaima::new, 1.30F, 0.42F);
+    public static final Supplier<EntityType<AtlanticMackerel>> ATLANTIC_MACKEREL = fish("atlantic_mackerel", AtlanticMackerel::new, 0.20F, 0.075F);
+    public static final Supplier<EntityType<AtlanticHerring>> ATLANTIC_HERRING = fish("atlantic_herring", AtlanticHerring::new, 0.16F, 0.07F);
+    public static final Supplier<EntityType<Haddock>> HADDOCK = fish("haddock", Haddock::new, 0.26F, 0.11F);
+    public static final Supplier<EntityType<CuckooWrasse>> CUCKOO_WRASSE = fish("cuckoo_wrasse", CuckooWrasse::new, 0.16F, 0.075F);
+    public static final Supplier<EntityType<EuropeanSeabass>> EUROPEAN_SEABASS = fish("european_seabass", EuropeanSeabass::new, 0.33F, 0.15F);
+    public static final Supplier<EntityType<Pollack>> POLLACK = fish("pollack", Pollack::new, 0.39F, 0.17F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -109,7 +121,13 @@ public final class WildlifeEntities
         new WildSpecies("red_bellied_piranha", RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA_HABITAT, Species.RED_BELLIED_PIRANHA_NOTES),
         new WildSpecies("tambaqui", TAMBAQUI, Species.TAMBAQUI, Species.TAMBAQUI_HABITAT, Species.TAMBAQUI_NOTES),
         new WildSpecies("redtail_catfish", REDTAIL_CATFISH, Species.REDTAIL_CATFISH, Species.REDTAIL_CATFISH_HABITAT, Species.REDTAIL_CATFISH_NOTES),
-        new WildSpecies("arapaima", ARAPAIMA, Species.ARAPAIMA, Species.ARAPAIMA_HABITAT, Species.ARAPAIMA_NOTES));
+        new WildSpecies("arapaima", ARAPAIMA, Species.ARAPAIMA, Species.ARAPAIMA_HABITAT, Species.ARAPAIMA_NOTES),
+        new WildSpecies("atlantic_mackerel", ATLANTIC_MACKEREL, Species.ATLANTIC_MACKEREL, Species.ATLANTIC_MACKEREL_HABITAT, Species.ATLANTIC_MACKEREL_NOTES),
+        new WildSpecies("atlantic_herring", ATLANTIC_HERRING, Species.ATLANTIC_HERRING, Species.ATLANTIC_HERRING_HABITAT, Species.ATLANTIC_HERRING_NOTES),
+        new WildSpecies("haddock", HADDOCK, Species.HADDOCK, Species.HADDOCK_HABITAT, Species.HADDOCK_NOTES),
+        new WildSpecies("cuckoo_wrasse", CUCKOO_WRASSE, Species.CUCKOO_WRASSE, Species.CUCKOO_WRASSE_HABITAT, Species.CUCKOO_WRASSE_NOTES),
+        new WildSpecies("european_seabass", EUROPEAN_SEABASS, Species.EUROPEAN_SEABASS, Species.EUROPEAN_SEABASS_HABITAT, Species.EUROPEAN_SEABASS_NOTES),
+        new WildSpecies("pollack", POLLACK, Species.POLLACK, Species.POLLACK_HABITAT, Species.POLLACK_NOTES));
 
     private WildlifeEntities()
     {}
@@ -168,6 +186,12 @@ public final class WildlifeEntities
         sink.accept(TAMBAQUI.get(), WildFish.createAttributes().build());
         sink.accept(REDTAIL_CATFISH.get(), WildFish.createAttributes().build());
         sink.accept(ARAPAIMA.get(), WildFish.createAttributes().build());
+        sink.accept(ATLANTIC_MACKEREL.get(), WildFish.createAttributes().build());
+        sink.accept(ATLANTIC_HERRING.get(), WildFish.createAttributes().build());
+        sink.accept(HADDOCK.get(), WildFish.createAttributes().build());
+        sink.accept(CUCKOO_WRASSE.get(), WildFish.createAttributes().build());
+        sink.accept(EUROPEAN_SEABASS.get(), WildFish.createAttributes().build());
+        sink.accept(POLLACK.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -201,6 +225,12 @@ public final class WildlifeEntities
         sink.register(TAMBAQUI.get(), OpenWater::canSpawn);
         sink.register(REDTAIL_CATFISH.get(), OpenWater::canSpawn);
         sink.register(ARAPAIMA.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_MACKEREL.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_HERRING.get(), OpenWater::canSpawn);
+        sink.register(HADDOCK.get(), OpenWater::canSpawn);
+        sink.register(CUCKOO_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_SEABASS.get(), OpenWater::canSpawn);
+        sink.register(POLLACK.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */
