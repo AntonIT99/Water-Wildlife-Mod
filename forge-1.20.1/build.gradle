@@ -72,3 +72,6 @@ dependencies {
 // The test bridge adds runClientBridge and puts its API on the compile classpath only, so nothing of
 // it can reach the mod's jar.
 apply from: 'scripts/test-bridge.gradle'
+
+// Adds runClientShaders, the client with a shader mod and shader packs.
+apply from: rootProject.file('gradle/shaders.gradle')

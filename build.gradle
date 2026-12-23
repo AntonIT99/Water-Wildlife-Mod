@@ -39,3 +39,6 @@ spotless {
         endWithNewline()
     }
 }
+
+// Adds installShaderPacks, which fills the shaderpacks folders of both modules.
+apply from: 'gradle/shaderpacks.gradle'

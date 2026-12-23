@@ -408,6 +408,35 @@ cod. It fails if one of ours costs more than 1.5 cod, because a limit in millise
 December 2026 ours took 1.9 to 4.7 ms per tick and the cod 2.5 to 5.4 ms, depending on how busy the computer was and
 alike on both versions. The spawner's part stayed below 0.1 ms.
 
+## Playing with shaders
+
+For looking at the animals by hand. No test needs it, and the normal client stays without shaders.
+
+```powershell
+./gradlew installShaderPacks
+```
+
+```powershell
+./gradlew :neoforge-1.21.1:runClientShaders
+```
+
+```powershell
+./gradlew :forge-1.20.1:runClientShaders
+```
+
+The first downloads 21 packs, which `tools/shaderpacks/targets.json` pins, and is needed once. The client uses the game folder of
+`runClient`, so the worlds are the same. Pick a pack under *Options, Video Settings, Shader Packs*; other packs can be put into
+`<module>/run/shaderpacks` by hand.
+
+| Module | Shaders | Renderer |
+| --- | --- | --- |
+| `neoforge-1.21.1` | Iris | Sodium |
+| `forge-1.20.1` | Oculus | Embeddium |
+
+Euphoria Patches comes along and adds its own versions of the two Complementary packs. The versions are pinned as `shader_mods`
+in each module's `gradle.properties`. Not every pack need work with Oculus, which corresponds to an older Iris.
+`-PwithShaders` gives `runClientBridge` the same mods, for pictures with shaders.
+
 ## Driving a client from a script
 
 Both modules integrate the sibling Test Bridge projects:

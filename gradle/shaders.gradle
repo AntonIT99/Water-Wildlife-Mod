@@ -1,0 +1,81 @@
+// A client with shaders for looking at things by hand: runClientShaders. Applied by both modules.
+//
+// The mods are named in each module's shader_mods. They are laid out as a Maven repository under build/
+// and handed to FML for this run only, like the test bridge. In run/mods they would also load in the
+// normal client, which uses the same folder, and on the classpath FML overlooks Iris without a word.
+//
+// -PwithShaders gives runClientBridge the same mods, for pictures with shaders.
+
+boolean legacy = pluginManager.hasPlugin('net.neoforged.moddev.legacyforge')
+def modDev = legacy ? extensions.getByName('legacyForge') : extensions.getByName('neoForge')
+
+List<List<String>> modIds = shader_mods.tokenize(',')*.trim()*.tokenize(':')
+// Sodium is a service that brings its mod along. FML starts it from the classpath, and from a Maven
+// repository it announces the mod without its classes.
+List<List<String>> classpathModIds = modIds.findAll { it[0] == 'sodium' }
+modIds = modIds - classpathModIds
+
+configurations {
+    shaderMods {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+// Mods for Forge 1.20.1 carry production names and have to be remapped to those of development runs.
+Configuration shaderModSource = legacy ? obfuscation.createRemappingConfiguration(configurations.shaderMods) : configurations.shaderMods
+
+dependencies {
+    modIds.each { String name, String versionId ->
+        add(shaderModSource.name, "maven.modrinth:$name:$versionId")
+    }
+}
+
+Directory shaderModRoot = layout.buildDirectory.dir('shader-mods-maven').get()
+
+def syncShaderMods = tasks.register('syncShaderMods', Sync) { Sync sync ->
+    sync.group = 'development'
+    sync.description = 'Lays the shader mods out as the Maven repository runClientShaders loads them from.'
+    // Remapping reads the mappings this task writes, and does not ask for it by itself.
+    if (legacy)
+        sync.dependsOn('createMinecraftArtifacts')
+    sync.from(configurations.shaderMods)
+    sync.into(shaderModRoot)
+    // Remapped jars keep their name-version.jar, so the name alone tells the folder.
+    sync.eachFile { FileCopyDetails details ->
+        List<String> mod = modIds.find { details.name == "${it[0]}-${it[1]}.jar".toString() }
+        if (mod == null)
+            throw new GradleException("Unexpected shader mod file $details.name")
+        details.path = "maven/modrinth/${mod[0]}/${mod[1]}/$details.name"
+    }
+    sync.includeEmptyDirs = false
+}
+
+def addShaderMods = { run ->
+    classpathModIds.each { String name, String versionId ->
+        dependencies.add(run.additionalRuntimeClasspathConfiguration.name, "maven.modrinth:$name:$versionId")
+    }
+    run.programArguments.addAll('--fml.mavenRoots', shaderModRoot.asFile.absolutePath)
+    modIds.each { String name, String versionId ->
+        run.programArguments.addAll('--fml.mods', "maven.modrinth:$name:$versionId".toString())
+    }
+}
+
+// The game directory is the normal client's, so its worlds and options are there too.
+modDev.runs.create('clientShaders') { run ->
+    run.client()
+    run.programArguments.addAll('--username', 'Player1')
+    addShaderMods(run)
+}
+
+tasks.named('runClientShaders') {
+    dependsOn syncShaderMods
+}
+
+if (providers.gradleProperty('withShaders').isPresent())
+{
+    modDev.runs.named('clientBridge') { run -> addShaderMods(run) }
+    tasks.named('runClientBridge') {
+        dependsOn syncShaderMods
+    }
+}

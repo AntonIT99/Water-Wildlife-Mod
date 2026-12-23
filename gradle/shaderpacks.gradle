@@ -1,0 +1,92 @@
+import groovy.json.JsonSlurper
+
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+
+// Shader packs for runClientShaders. They belong to others and never ship: they only land in the run
+// folders, which are not tracked. tools/shaderpacks/targets.json pins them.
+//
+// An entry with a file is checked against its SHA-512. One with a directory is a repository without
+// releases, whose archive is not the same to the byte each time; there the name of the archive's root
+// folder, which contains the commit, is checked instead.
+
+String targets = providers.fileContents(layout.projectDirectory.file('tools/shaderpacks/targets.json')).asText.get()
+// Plain strings only: the configuration cache cannot store JsonSlurper's lazy maps.
+List<Map<String, String>> packs = new JsonSlurper().parseText(targets).packs.collect { entry ->
+    ['label', 'file', 'directory', 'root', 'url', 'sha512'].collectEntries { [it, entry[it]?.toString()] }
+}
+
+File cacheDirectory = layout.buildDirectory.dir('shaderpacks').get().asFile
+List<File> packDirectories = ['neoforge-1.21.1', 'forge-1.20.1'].collectMany { String module ->
+    [file("$module/run/shaderpacks"), file("$module/run/bridge/shaderpacks")]
+}
+
+tasks.register('installShaderPacks') {
+    group = 'development'
+    description = 'Downloads the pinned shader packs and puts them into the client folders of both modules.'
+    doLast {
+        def sha512 = { File file ->
+            MessageDigest digest = MessageDigest.getInstance('SHA-512')
+            file.eachByte(1 << 16) { byte[] bytes, int count -> digest.update(bytes, 0, count) }
+            digest.digest().encodeHex().toString()
+        }
+
+        def download = { String url, File target ->
+            File partial = new File(target.parentFile, target.name + '.part')
+            def connection = URI.create(url).toURL().openConnection()
+            connection.connectTimeout = 30000
+            connection.readTimeout = 300000
+            // Patreon refuses requests without one.
+            connection.setRequestProperty('User-Agent', 'shaderpack-task')
+            connection.inputStream.withCloseable { input ->
+                partial.withOutputStream { output -> output << input }
+            }
+            Files.move(partial.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        }
+
+        cacheDirectory.mkdirs()
+        packDirectories*.mkdirs()
+
+        packs.findAll { it.file }.each { Map<String, String> pack ->
+            File cached = new File(cacheDirectory, pack.file)
+            if (!cached.isFile() || sha512(cached) != pack.sha512)
+            {
+                download(pack.url, cached)
+                String actual = sha512(cached)
+                if (actual != pack.sha512)
+                    throw new GradleException("$pack.label: SHA-512 is $actual, expected $pack.sha512")
+            }
+            packDirectories.each { File directory ->
+                File installed = new File(directory, pack.file)
+                // A running client keeps its pack open, so what is already there is left alone.
+                if (!installed.isFile() || installed.length() != cached.length())
+                    Files.copy(cached.toPath(), installed.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+        }
+
+        packs.findAll { it.directory }.each { Map<String, String> pack ->
+            File cached = new File(cacheDirectory, "${pack.directory}.zip")
+            if (!cached.isFile())
+                download(pack.url, cached)
+            new ZipFile(cached).withCloseable { ZipFile archive ->
+                // The packs of a repository lie one folder too deep for the game to find them.
+                String prefix = "$pack.root/shaders/"
+                def entries = archive.entries().findAll { it.name.startsWith(prefix) && !it.directory }
+                if (entries.isEmpty())
+                    throw new GradleException("$pack.label: the archive has no $prefix")
+                packDirectories.collect { new File(it, pack.directory) }.findAll { !it.exists() }.each { File target ->
+                    entries.each { entry ->
+                        File output = new File(target, 'shaders/' + entry.name.substring(prefix.length())).canonicalFile
+                        if (!output.toPath().startsWith(target.canonicalFile.toPath()))
+                            throw new GradleException("$pack.label: $entry.name leads out of the pack")
+                        output.parentFile.mkdirs()
+                        archive.getInputStream(entry).withCloseable { input -> output.withOutputStream { it << input } }
+                    }
+                }
+            }
+        }
+        logger.lifecycle("${packs.size()} shader packs are in ${packDirectories*.path.join(', ')}")
+    }
+}
