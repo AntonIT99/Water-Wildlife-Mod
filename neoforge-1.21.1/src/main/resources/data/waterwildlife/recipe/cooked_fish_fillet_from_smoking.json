@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "waterwildlife:raw_fish_fillet"
+  },
+  "result": {
+    "id": "waterwildlife:cooked_fish_fillet"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

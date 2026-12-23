@@ -1,6 +1,9 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -20,6 +23,7 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
     public static final int STEP = 4;
     /** Life thins out with depth, so deeper water holds no more than this many blocks of it. */
     private static final int COUNTED_DEPTH = 12;
+    private static final int NEAR = 2 * STEP;
 
     public WaterSurvey
     {
@@ -36,6 +40,14 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
     public double temperature(WaterKind kind)
     {
         return kind.isSalt() ? this.seaTemperature : this.landTemperature;
+    }
+
+    /** The column this place belongs to, or null if it is no part of the surveyed water, as a pool in a cave is not. */
+    @Nullable
+    public Column nearest(int x, int y, int z)
+    {
+        return this.columns.stream().filter(column -> Math.abs(column.x() - x) <= NEAR && Math.abs(column.z() - z) <= NEAR && y <= column.surface() + 1 && y >= column.surface() - column.depth() - 1)
+            .min(Comparator.comparingInt(column -> Math.abs(column.x() - x) + Math.abs(column.z() - z))).orElse(null);
     }
 
     /** Surface in blocks. */

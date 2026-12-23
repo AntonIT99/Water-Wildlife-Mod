@@ -8,11 +8,10 @@ collecting, or it is left out.
 
 ## Where it stands
 
-Fish settle waters by habitat, shoal, flee, rest at night and have a size of their own; pike hunt the smaller
-ones. Support for Biomes O' Plenty is being worked on. For a player, there is little to do with a fish yet but
-look at it: it drops nothing, cannot be caught with a rod or a bucket, and is recorded nowhere.
+Fish settle waters by habitat, shoal, flee, hunt, rest at night and have a size of their own, which they keep on
+the hook, in the bucket and as an item. A caught fish is recorded nowhere yet.
 
-## 0.2 – Catch and keep: the first release
+## 0.2 – Catch and keep: the first release (built, not published yet)
 
 - **Drops and food.** Raw and cooked fish; a large fish gives more than a small one.
 - **Fishing.** The rod catches what really lives in that water, from the same community the spawner uses. The
@@ -20,8 +19,8 @@ look at it: it drops nothing, cannot be caught with a rod or a bucket, and is re
 - **Buckets.** A fish keeps its length in the bucket and stays where it is released. Too large a fish
   does not fit.
 - **Game tests** on both versions for spawning, saving and loading, and buckets.
-- **Server cost.** Measure the time per tick with several players and full waters, and set a limit that later
-  steps must keep.
+- **Server cost.** Measured with several players and full waters. The limit that later steps must keep: one of our
+  animals costs at most as much as 1.5 vanilla cod, which a game test checks.
 - **Publishing.** Licence, changelog, a page with pictures, and a check in the in-game mod list.
 
 *Done when* someone can catch a perch, carry it home, and find it there at the same length after a restart.

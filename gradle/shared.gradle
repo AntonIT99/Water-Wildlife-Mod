@@ -78,6 +78,8 @@ tasks.withType(ProcessResources).configureEach {
 
 tasks.named('jar', Jar) {
     from rootProject.file('LICENSE')
+    // Empty rooms for the game tests, of no use to a player.
+    exclude "data/$mod_id/structure*/**"
     manifest {
         attributes([
                 'Implementation-Title'  : mod_name,

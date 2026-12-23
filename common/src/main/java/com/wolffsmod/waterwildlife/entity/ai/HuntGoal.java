@@ -37,10 +37,6 @@ public class HuntGoal extends Goal
     private static final int PAUSE_AFTER_LOSS = 100;
     private static final double AIM = Math.cos(25.0 * Mth.DEG_TO_RAD);
 
-    /** Where the jaws close, from the middle of the lower edge of the fish and as shares of its length. */
-    private static final double MOUTH_HEIGHT = 0.05;
-    private static final double MOUTH_AHEAD = 0.42;
-
     private enum Phase
     {
         STALK, STRIKE, HOLD, DONE
@@ -150,7 +146,7 @@ public class HuntGoal extends Goal
             giveUp(PAUSE_AFTER_LOSS);
             return;
         }
-        Vec3 way = middle(target).subtract(mouth());
+        Vec3 way = middle(target).subtract(this.fish.mouth());
         if (way.length() <= this.hunting.strikeDistance() * this.fish.lengthInBlocks() && way.normalize().dot(this.fish.heading()) > AIM && this.fish.hasLineOfSight(target))
         {
             this.missed = null;
@@ -182,7 +178,7 @@ public class HuntGoal extends Goal
         }
         double reach = 0.1 * this.fish.lengthInBlocks() + 0.35 * target.lengthInBlocks();
         // Another hunter may have been faster.
-        if (!target.isCaught() && mouth().distanceTo(middle(target)) < reach)
+        if (!target.isCaught() && this.fish.mouth().distanceTo(middle(target)) < reach)
         {
             alarm(target);
             target.hold();
@@ -210,7 +206,7 @@ public class HuntGoal extends Goal
     /** With the mouth, not with the middle of the body. */
     private void swimAt(WildFish target, double speed)
     {
-        this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - MOUTH_HEIGHT * this.fish.lengthInBlocks(), target.getZ(), speed);
+        this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - WildFish.MOUTH_HEIGHT * this.fish.lengthInBlocks(), target.getZ(), speed);
     }
 
     private void hold(WildFish target)
@@ -225,7 +221,7 @@ public class HuntGoal extends Goal
         target.yHeadRot = target.getYRot();
         target.setXRot(0.0F);
         double ahead = 0.5 * target.lengthInBlocks() * turned - target.lengthInBlocks() * swallowed;
-        Vec3 place = mouth().add(this.fish.heading().scale(ahead));
+        Vec3 place = this.fish.mouth().add(this.fish.heading().scale(ahead));
         target.setPos(place.x, place.y - 0.5 * target.getBbHeight(), place.z);
         if (swallowed >= 1.0)
         {
@@ -238,15 +234,9 @@ public class HuntGoal extends Goal
 
     private void bubbles()
     {
-        Vec3 mouth = mouth();
+        Vec3 mouth = this.fish.mouth();
         if (this.fish.level() instanceof ServerLevel level)
             level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 3, 0.1, 0.1, 0.1, 0.02);
-    }
-
-    private Vec3 mouth()
-    {
-        double length = this.fish.lengthInBlocks();
-        return this.fish.position().add(0.0, MOUTH_HEIGHT * length, 0.0).add(this.fish.heading().scale(MOUTH_AHEAD * length));
     }
 
     private static Vec3 middle(WildFish fish)

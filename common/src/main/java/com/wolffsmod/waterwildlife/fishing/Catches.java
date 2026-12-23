@@ -1,0 +1,85 @@
+package com.wolffsmod.waterwildlife.fishing;
+
+import com.wolffsmod.waterwildlife.biology.Activity;
+import com.wolffsmod.waterwildlife.ecology.BaitDraw;
+import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.item.FishStacks;
+import com.wolffsmod.waterwildlife.platform.FishingLoot;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/** Turns what vanilla's fishing gives into what lives in the water. */
+public final class Catches
+{
+    /** Vanilla's weights, and how luck shifts them. */
+    private static final double JUNK = 10.0;
+    private static final double TREASURE = 5.0;
+    private static final double LUCK = 2.0;
+    /** Where species of this mod live, this part of the drawn fish is still vanilla's. */
+    private static final double VANILLA_FISH = 0.5;
+
+    private Catches()
+    {}
+
+    /** Called with everything that comes from vanilla's fishing table, by a rod or by another mod's machine. */
+    public static List<ItemStack> replace(List<ItemStack> loot, LootContext context)
+    {
+        FishingHook hook = context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof FishingHook bobber ? bobber : null;
+        Bait bait = hook == null ? null : Angling.of(hook);
+        if (bait != null)
+        {
+            WildFish fish = bait.land();
+            if (fish != null)
+                return List.of(FishStacks.of(fish.species(), fish.length()));
+        }
+        if (loot.stream().noneMatch(stack -> stack.is(ItemTags.FISHES)))
+            return loot;
+        if (bait != null && bait.isRefused())
+            return somethingElse(context, hook.isOpenWaterFishing());
+        Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+        return origin == null ? loot : drawFromWater(loot, context.getLevel(), BlockPos.containing(origin), context.getRandom());
+    }
+
+    /** Fish swam about the bait and none took it, so this one is no fish. */
+    private static List<ItemStack> somethingElse(LootContext context, boolean openWater)
+    {
+        double junk = Math.max(0.0, JUNK - LUCK * context.getLuck());
+        double treasure = openWater ? Math.max(0.0, TREASURE + LUCK * context.getLuck()) : 0.0;
+        LootTable table = context.getRandom().nextDouble() * (junk + treasure) < treasure ? FishingLoot.treasure(context.getLevel()) : FishingLoot.junk(context.getLevel());
+        List<ItemStack> found = new ArrayList<>();
+        // Raw, or this method would be called once more for the inner table.
+        table.getRandomItemsRaw(context, found::add);
+        return found;
+    }
+
+    private static List<ItemStack> drawFromWater(List<ItemStack> loot, ServerLevel level, BlockPos pos, RandomSource random)
+    {
+        Map<WildSpecies, Double> chances = BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity() == Activity.DAY && level.isNight());
+        if (chances.isEmpty())
+            return loot;
+        double vanilla = WildlifeConfig.disableVanillaFish() ? 0.0 : VANILLA_FISH;
+        List<ItemStack> caught = new ArrayList<>();
+        for (ItemStack stack : loot)
+        {
+            WildSpecies species = stack.is(ItemTags.FISHES) && random.nextDouble() >= vanilla ? BaitDraw.draw(chances, random.nextDouble()) : null;
+            caught.add(species == null ? stack : FishStacks.of(species, species.biology().randomLength(random)));
+        }
+        return caught;
+    }
+}

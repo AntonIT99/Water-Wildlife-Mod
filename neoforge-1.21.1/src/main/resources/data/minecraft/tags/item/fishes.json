@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#waterwildlife:fish",
+    "waterwildlife:raw_fish_fillet",
+    "waterwildlife:cooked_fish_fillet"
+  ]
+}

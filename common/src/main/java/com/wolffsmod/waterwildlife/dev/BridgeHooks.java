@@ -3,24 +3,35 @@ package com.wolffsmod.waterwildlife.dev;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.fishing.Angling;
+import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+import dev.testbridge.api.ArrayBuilder;
 import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
 
 import java.util.Comparator;
 import java.util.List;
@@ -46,14 +57,75 @@ public final class BridgeHooks
         TestBridge.registerStateSource(WaterWildlife.MOD_ID, state ->
         {
             state.put("disableVanillaFish", WildlifeConfig.disableVanillaFish());
+            state.array("carried", BridgeHooks::describeInventory);
+            state.object("bobber", BridgeHooks::describeBobber);
             state.object("creatures", creatures -> count().forEach((type, amount) -> creatures.put(type, (long) amount)));
             state.array("fish", fish -> nearestFish().forEach(one -> fish.object(entry -> describe(one, entry))));
             state.object("waters", BridgeHooks::describeWaters);
         });
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".creative_search", (request, result) -> searchCreativeInventory(request.require("text"), result));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".use_item", (request, result) -> useItem());
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".tooltip", (request, result) -> Minecraft.getInstance().setScreen(new TooltipScreen(Minecraft.getInstance().player.getMainHandItem())));
+        // The bridge itself clicks only in containers. These two lead to the mod list.
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
+    }
+
+    /** As a right click does. The bridge's own input knows only blocks and buttons, but a rod is cast into the air and a bucket used on a fish. */
+    private static void useItem()
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.gameMode == null)
+            throw new IllegalStateException("No player; load a world first");
+        if (minecraft.hitResult instanceof EntityHitResult aimed && minecraft.gameMode.interact(minecraft.player, aimed.getEntity(), InteractionHand.MAIN_HAND).consumesAction())
+            return;
+        minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+    }
+
+    /** Left-clicks on any open screen, in GUI coordinates. */
+    private static void clickScreen(double x, double y)
+    {
+        Screen screen = Minecraft.getInstance().screen;
+        if (screen == null)
+            throw new IllegalStateException("No screen is open");
+        screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+        screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    /** Shows what the player holds together with its tooltip, for which a mouse would have to hover over it. */
+    private static final class TooltipScreen extends Screen
+    {
+        private final ItemStack stack;
+
+        private TooltipScreen(ItemStack stack)
+        {
+            super(stack.getHoverName());
+            this.stack = stack;
+        }
+
+        @Override
+        public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+        {
+            graphics.renderItem(this.stack, this.width / 2 - 24, this.height / 2 - 8);
+            graphics.renderTooltip(this.font, this.stack, this.width / 2 - 8, this.height / 2);
+        }
+    }
+
+    /** Everything the player carries, with the length of each fish. */
+    private static void describeInventory(ArrayBuilder items)
+    {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null)
+            return;
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++)
+        {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (!stack.isEmpty())
+                items.add(BuiltInRegistries.ITEM.getKey(stack.getItem()) + " x" + stack.getCount() + (StackData.length(stack) > 0 ? " of " + StackData.length(stack) + " cm" : ""));
+        }
     }
 
     /** Types into the creative inventory's own search, and leaves it open for a screenshot. */
@@ -80,6 +152,22 @@ public final class BridgeHooks
         minecraft.getLanguageManager().setSelected(code);
         minecraft.reloadResourcePacks();
         result.put("language", code);
+    }
+
+    private static void describeBobber(StateBuilder bobber)
+    {
+        MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+        if (server == null || Minecraft.getInstance().player == null)
+            return;
+        UUID id = Minecraft.getInstance().player.getUUID();
+        server.submit(() ->
+        {
+            ServerPlayer player = server.getPlayerList().getPlayer(id);
+            FishingHook hook = player == null ? null : player.fishing;
+            Bait bait = hook == null ? null : Angling.of(hook);
+            if (bait != null)
+                bobber.putVector("position", hook.getX(), hook.getY(), hook.getZ()).put("bait", bait.toString()).put("nibble", hook.nibble);
+        }).join();
     }
 
     /** What the spawner thinks of the player's surroundings. Asked on the server's thread, which owns the world. */

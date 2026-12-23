@@ -4,6 +4,7 @@ import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
+import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
@@ -12,14 +13,23 @@ import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
+import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.AnimatedWaterAnimal;
+import com.wolffsmod.waterwildlife.platform.StackData;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
+import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -29,6 +39,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -38,15 +53,21 @@ import net.minecraft.world.phys.Vec3;
  * A fish that has a length of its own. Its drawn size, hitbox, health and speed all follow from that
  * length and the species' {@link FishBiology}.
  */
-public abstract class WildFish extends AnimatedWaterAnimal
+public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
 {
     /** Part of the fleeing speed that a fast start reaches in its first moment. */
     private static final double DASH = 0.7;
     private static final String LENGTH_TAG = "Length";
     private static final String SATED_TAG = "Sated";
+    private static final String FROM_BUCKET_TAG = "FromBucket";
+    /** Longest fish that fits into a bucket, in cm. */
+    public static final double BUCKET_LENGTH = 40.0;
     /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
     private static final int LONGEST_FIRST_WAIT = 24000;
     private static final int LONGEST_UNHELD = 5;
+    /** Where the jaws close, from the middle of the lower edge of the fish and as shares of its length. */
+    public static final double MOUTH_HEIGHT = 0.05;
+    private static final double MOUTH_AHEAD = 0.42;
     private static final double CENTIMETRES = 100.0;
     private static final double TICKS_PER_SECOND = 20.0;
     /** Share of its speed a fish keeps each tick. The rest is what its fins have to make up for. */
@@ -74,6 +95,10 @@ public abstract class WildFish extends AnimatedWaterAnimal
     private int heldTicks;
     private int strikes;
     private int catches;
+    private boolean fromBucket;
+    /** The bait it has come to look at. */
+    @Nullable
+    private Bait bait;
 
     protected WildFish(EntityType<? extends WildFish> type, Level level)
     {
@@ -104,12 +129,13 @@ public abstract class WildFish extends AnimatedWaterAnimal
     protected void registerGoals()
     {
         this.goalSelector.addGoal(0, new FleeGoal(this));
+        this.goalSelector.addGoal(1, new BaitGoal(this));
         if (biology().activity() == Activity.DAY)
-            this.goalSelector.addGoal(1, new NightRestGoal(this));
+            this.goalSelector.addGoal(2, new NightRestGoal(this));
         if (biology().hunting() != null)
-            this.goalSelector.addGoal(2, new HuntGoal(this, biology().hunting()));
-        this.goalSelector.addGoal(3, new ShoalGoal(this));
-        this.goalSelector.addGoal(4, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
+            this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
+        this.goalSelector.addGoal(4, new ShoalGoal(this));
+        this.goalSelector.addGoal(5, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
     }
 
     // ---- length and what follows from it
@@ -150,6 +176,8 @@ public abstract class WildFish extends AnimatedWaterAnimal
         tag.putDouble(LENGTH_TAG, length());
         if (this.satedTicks > 0)
             tag.putInt(SATED_TAG, this.satedTicks);
+        if (this.fromBucket)
+            tag.putBoolean(FROM_BUCKET_TAG, true);
     }
 
     @Override
@@ -159,6 +187,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
         if (tag.contains(LENGTH_TAG))
             setLength(tag.getDouble(LENGTH_TAG));
         this.satedTicks = tag.getInt(SATED_TAG);
+        this.fromBucket = tag.getBoolean(FROM_BUCKET_TAG);
         super.readAdditionalSaveData(tag);
     }
 
@@ -193,7 +222,7 @@ public abstract class WildFish extends AnimatedWaterAnimal
         return biology().maxShoal();
     }
 
-    /** False for a fish that someone keeps: a named one, or one that was made to stay. */
+    /** False for a fish that someone keeps: a named one, one from a bucket, or one that was made to stay. */
     public boolean isWild()
     {
         return !hasCustomName() && !isPersistenceRequired() && !requiresCustomPersistence();
@@ -204,6 +233,105 @@ public abstract class WildFish extends AnimatedWaterAnimal
     public boolean removeWhenFarAway(double distanceToClosestPlayer)
     {
         return false;
+    }
+
+    // ---- what a player can take home
+
+    /** A dead fish is as long as the living one was, which its loot table cannot know. */
+    @Nullable
+    @Override
+    public ItemEntity spawnAtLocation(ItemStack stack, float offset)
+    {
+        if (WildlifeItems.speciesOf(stack) != null)
+            StackData.setLength(stack, (int) Math.round(length()));
+        return super.spawnAtLocation(stack, offset);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand)
+    {
+        if (!player.getItemInHand(hand).is(Items.WATER_BUCKET) || !isAlive() || isCaught())
+            return super.mobInteract(player, hand);
+        if (length() > BUCKET_LENGTH)
+        {
+            if (!level().isClientSide())
+                player.displayClientMessage(Component.translatable("message.waterwildlife.too_long_for_bucket"), true);
+            // Not passed on, or the bucket would be emptied over the fish.
+            return InteractionResult.CONSUME;
+        }
+        return Bucketable.bucketMobPickup(player, hand, this).orElse(InteractionResult.PASS);
+    }
+
+    @Override
+    public boolean fromBucket()
+    {
+        return this.fromBucket;
+    }
+
+    @Override
+    public void setFromBucket(boolean fromBucket)
+    {
+        this.fromBucket = fromBucket;
+    }
+
+    @Override
+    public boolean requiresCustomPersistence()
+    {
+        return this.fromBucket || super.requiresCustomPersistence();
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void saveToBucketTag(ItemStack stack)
+    {
+        Bucketable.saveDefaultDataToBucketTag(this, stack);
+        StackData.updateBucketData(stack, tag ->
+        {
+            tag.putDouble(FishStacks.BUCKET_LENGTH, length());
+            tag.putInt(SATED_TAG, this.satedTicks);
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void loadFromBucketTag(CompoundTag tag)
+    {
+        // A bucket from the creative inventory says nothing about its fish, which then has to be one that fits.
+        setLength(tag.contains(FishStacks.BUCKET_LENGTH) ? tag.getDouble(FishStacks.BUCKET_LENGTH) : Math.min(length(), BUCKET_LENGTH));
+        if (tag.contains(SATED_TAG))
+            this.satedTicks = tag.getInt(SATED_TAG);
+        Bucketable.loadDefaultDataFromBucketTag(this, tag);
+    }
+
+    @Override
+    public ItemStack getBucketItemStack()
+    {
+        return new ItemStack(WildlifeItems.bucket(species()));
+    }
+
+    @Override
+    public SoundEvent getPickupSound()
+    {
+        return SoundEvents.BUCKET_FILL_FISH;
+    }
+
+    public WildSpecies species()
+    {
+        return WildlifeEntities.speciesOf(getType());
+    }
+
+    /** The bait this fish has come for, or null once that is gone or the fish has had enough of it. */
+    @Nullable
+    public Bait bait()
+    {
+        if (this.bait != null && (threat() != null || !this.bait.holds(this)))
+            this.bait = null;
+        return this.bait;
+    }
+
+    public void lure(Bait newBait)
+    {
+        this.bait = newBait;
     }
 
     private record Shoal(WildFish first) implements SpawnGroupData
@@ -307,6 +435,12 @@ public abstract class WildFish extends AnimatedWaterAnimal
         return this.satedTicks;
     }
 
+    /** Whether it has its eye on a prey, or already in its mouth. */
+    public boolean isHunting()
+    {
+        return this.goalSelector.getAvailableGoals().stream().anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof HuntGoal);
+    }
+
     public void eat(WildFish prey, Hunting hunting)
     {
         this.satedTicks = hunting.satedTicks(biology().massKilograms(length()), prey.biology().massKilograms(prey.length()));
@@ -379,6 +513,12 @@ public abstract class WildFish extends AnimatedWaterAnimal
     public Vec3 heading()
     {
         return Vec3.directionFromRotation(getXRot(), getYRot());
+    }
+
+    /** Where its jaws close. */
+    public Vec3 mouth()
+    {
+        return position().add(0.0, MOUTH_HEIGHT * lengthInBlocks(), 0.0).add(heading().scale(MOUTH_AHEAD * lengthInBlocks()));
     }
 
     /** A fast start: at once most of the fleeing speed, where swimming takes a second to build it up. */

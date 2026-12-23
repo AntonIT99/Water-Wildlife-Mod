@@ -50,7 +50,7 @@ public final class WildlifeSpawner
 {
     private static final Map<ServerLevel, WildlifeSpawner> SPAWNERS = new WeakHashMap<>();
 
-    private static final int INTERVAL = 10;
+    public static final int INTERVAL = 10;
     /** Fish are drawn up to 40 blocks away, so beyond this nobody sees them appear. */
     private static final double OUT_OF_VIEW = 44.0;
     private static final double NEAREST = 24.0;
@@ -294,7 +294,30 @@ public final class WildlifeSpawner
         return spawned > 0;
     }
 
+    // ---- what lives where
+
+    /** The species in the water at this place, each with its share of its guild. Empty if none live there. */
+    public Map<WildSpecies, Double> communityAt(ServerLevel level, BlockPos pos)
+    {
+        int regionX = regionOf(pos.getX());
+        int regionZ = regionOf(pos.getZ());
+        WaterSurvey survey = this.surveyor.survey(level, regionX, regionZ);
+        WaterSurvey.Column here = survey.nearest(pos.getX(), pos.getY(), pos.getZ());
+        if (here == null)
+            return Map.of();
+        Map<WildSpecies, Double> community = new LinkedHashMap<>(Community.of(level.getSeed(), Math.floorDiv(regionX * WaterSurvey.REGION_SIZE, Community.CELL_SIZE),
+            Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE), here.kind(), survey.temperature(here.kind()), survey.area(here.kind()), WildlifeEntities.species()));
+        community.keySet().removeIf(species -> here.depth() < species.habitat().minWaterDepth());
+        return community;
+    }
+
     // ---- report
+
+    /** How long one round takes, on average over the last ones. */
+    public double averageMicros()
+    {
+        return this.averageMicros;
+    }
 
     /** What the spawner knows about a player's surroundings, for tests and tuning. */
     public record Report(Map<WaterKind, Double> areas, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Integer> limits,

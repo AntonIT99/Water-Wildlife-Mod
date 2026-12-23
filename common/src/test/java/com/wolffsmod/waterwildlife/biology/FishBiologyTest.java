@@ -57,6 +57,16 @@ class FishBiologyTest
     }
 
     @Test
+    void largerFishGiveMoreFillets()
+    {
+        assertEquals(1, PERCH.fillets(12.0));
+        assertEquals(1, PERCH.fillets(22.0));
+        assertEquals(4, PERCH.fillets(45.0));
+        assertEquals(3, Species.NORTHERN_PIKE.fillets(50.0));
+        assertEquals(9, Species.NORTHERN_PIKE.fillets(110.0));
+    }
+
+    @Test
     void lengthsCentreOnTheTypicalOneAndUseTheWholeRange()
     {
         RandomSource random = RandomSource.create(1);

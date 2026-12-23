@@ -32,9 +32,11 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<CommonRoach>> COMMON_ROACH = fish("common_roach", CommonRoach::new, 0.13F, 0.075F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
-    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
-        new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT), new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT),
-        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT), new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH_HABITAT));
+    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
+        new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT),
+        new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT),
+        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT),
+        new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -46,6 +48,11 @@ public final class WildlifeEntities
     public static List<WildSpecies> species()
     {
         return SPECIES;
+    }
+
+    public static WildSpecies speciesOf(EntityType<?> type)
+    {
+        return SPECIES.stream().filter(species -> species.type().get() == type).findFirst().orElseThrow(() -> new IllegalArgumentException(type + " is not in the list of species"));
     }
 
     /**

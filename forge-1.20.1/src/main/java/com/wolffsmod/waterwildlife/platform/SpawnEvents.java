@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.platform;
 
+import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.VanillaFish;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
@@ -30,7 +31,13 @@ final class SpawnEvents
     static void onLevelTick(TickEvent.LevelTickEvent event)
     {
         if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level)
-            WildlifeSpawner.tick(level);
+            tick(level);
+    }
+
+    private static void tick(ServerLevel level)
+    {
+        WildlifeSpawner.tick(level);
+        Angling.tick(level);
     }
 
     static void onRegisterPlacements(SpawnPlacementRegisterEvent event)

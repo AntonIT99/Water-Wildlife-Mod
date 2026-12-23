@@ -51,10 +51,21 @@ public record FishBiology(String scientificName, double modelLength, double typi
     private static final double DEVIATIONS_TO_LIMIT = 3.0;
     private static final double PLAYER_HEALTH = 20.0;
     private static final double PLAYER_MASS = 75.0;
+    /** A fish of this weight, in kg, is one portion. */
+    private static final double PORTION = 0.1;
 
     public double massKilograms(double length)
     {
         return this.weightFactor * Math.pow(length, this.weightExponent) / 1000.0;
+    }
+
+    /**
+     * How many fillets a fish gives. They follow the square root of its mass, as health does: else a large
+     * pike would feed a village for weeks.
+     */
+    public int fillets(double length)
+    {
+        return (int) Math.max(1, Math.round(Math.sqrt(massKilograms(length) / PORTION)));
     }
 
     /**

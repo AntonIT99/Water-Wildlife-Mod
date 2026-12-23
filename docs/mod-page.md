@@ -1,0 +1,60 @@
+# Text for the mod page
+
+For CurseForge and Modrinth. Upload the pictures from [`pictures/`](pictures) to the gallery there; the text does not
+need them to be understood. License field: CC BY-NC 4.0.
+
+**Summary:** Real fish in the waters where they belong. Watch them shoal and hunt, catch the very fish you saw at your
+bait, and carry it home in a bucket.
+
+---
+
+**Water Wildlife** fills rivers, lakes and coasts with real aquatic animals. No invented creatures, no magic, no
+machines: just vanilla waters that feel alive.
+
+## The animals
+
+| Species | Where you find it | Length |
+| --- | --- | --- |
+| European perch, *Perca fluviatilis* | Lakes, rivers and swamps, cold to temperate | 12–45 cm |
+| Common roach, *Rutilus rutilus* | Lakes, rivers and swamps, cold to temperate | 8–40 cm |
+| Northern pike, *Esox lucius* | Lakes, rivers and swamps, cold to temperate | 20–110 cm |
+| Saddled seabream, *Oblada melanura* | Lukewarm coasts, in open water | 10–34 cm |
+| Two-banded seabream, *Diplodus vulgaris* | Lukewarm coasts, near the bottom | 10–40 cm |
+
+More are on the way.
+
+- **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
+  numbers come from published measurements.
+- **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
+  plants, then strike at smaller fish.
+- **Every water has its own community.** One lake may hold pike, the next one none.
+
+## Fishing
+
+Cast your rod where fish are, and they come to look. One of them takes the bait, and that very fish is what you reel in,
+at the size you saw. Too slow, and it darts off. Where no fish is near, the rod still brings up what lives in that
+water. Junk and treasure stay as you know them.
+
+## Take them home
+
+- Scoop up a fish of up to 40 cm with a water bucket. Set free in your pond, it stays there, at the length it had.
+- Every fish item shows its length and weight, so you can compare your best catches.
+- Cut a fish into fillets on the crafting grid. A pike of 110 cm gives nine, a small roach one.
+
+## Settings
+
+`config/waterwildlife-common.toml`: how many animals settle around each player, and whether vanilla's cod, salmon,
+tropical fish and pufferfish still spawn. Changes apply without a restart.
+
+## Requirements
+
+- Minecraft 1.21.1 with NeoForge, or 1.20.1 with Forge
+- [GeckoLib](https://modrinth.com/mod/geckolib)
+- On both client and server
+
+Biomes of other mods work through their tags.
+
+## License
+
+CC BY-NC 4.0: share and change it with credit, but not commercially. **Modpacks, servers, videos and streams may use the
+unmodified mod, even if they earn money.**

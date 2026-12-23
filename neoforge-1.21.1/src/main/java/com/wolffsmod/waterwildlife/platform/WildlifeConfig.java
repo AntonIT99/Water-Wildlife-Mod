@@ -14,9 +14,8 @@ public final class WildlifeConfig
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("spawning");
-        DISABLE_VANILLA_FISH = builder
-            .comment("Stop vanilla cod, salmon, tropical fish and pufferfish from spawning naturally.", "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.")
-            .define("disableVanillaFish", false);
+        DISABLE_VANILLA_FISH = builder.comment("Stop vanilla cod, salmon, tropical fish and pufferfish from spawning naturally.", "The rod then catches them only where no fish of this mod lives.",
+            "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.").define("disableVanillaFish", false);
         MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
             "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 60, 0, 400);
         builder.pop();

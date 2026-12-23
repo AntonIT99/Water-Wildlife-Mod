@@ -1,11 +1,24 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
+import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.DispenserBlock;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class WildlifeItems
@@ -25,12 +38,65 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_ROACH_SPAWN_EGG = ItemRegistry.spawnEgg("common_roach_spawn_egg", WildlifeEntities.COMMON_ROACH, Species.COMMON_ROACH.scientificName(), 0xB4BDBE,
         0xC8442A);
 
+    public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
+    public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
+
+    /** Dead fish and living ones in a bucket. Every species has both, under its own id and {@code <id>_bucket}. */
+    private static final Map<WildSpecies, Supplier<Item>> FISH = forEverySpecies(
+        species -> ItemRegistry.item(species.id(), Item.Properties::new, (stack, lines) -> FishStacks.describe(species, stack, lines)));
+    private static final Map<WildSpecies, Supplier<Item>> BUCKETS = forEverySpecies(
+        species -> ItemRegistry.fishBucket(species.id() + "_bucket", species.type(), (stack, lines) -> FishStacks.describeBucket(species, stack, lines)));
+
     private WildlifeItems()
     {}
 
     /** Loads this class, which queues the registrations above. */
     public static void initialize()
     {}
+
+    private static Map<WildSpecies, Supplier<Item>> forEverySpecies(Function<WildSpecies, Supplier<Item>> registration)
+    {
+        Map<WildSpecies, Supplier<Item>> items = new LinkedHashMap<>();
+        WildlifeEntities.species().forEach(species -> items.put(species, registration.apply(species)));
+        return items;
+    }
+
+    public static Item fish(WildSpecies species)
+    {
+        return FISH.get(species).get();
+    }
+
+    public static Item bucket(WildSpecies species)
+    {
+        return BUCKETS.get(species).get();
+    }
+
+    /** The species of a dead fish, or null if this is something else. */
+    @Nullable
+    public static WildSpecies speciesOf(ItemStack stack)
+    {
+        return FISH.entrySet().stream().filter(entry -> stack.is(entry.getValue().get())).map(Map.Entry::getKey).findFirst().orElse(null);
+    }
+
+    /** What this mod adds to one of vanilla's creative tabs. */
+    public static List<ItemStack> inTab(ResourceKey<CreativeModeTab> tab)
+    {
+        if (tab == CreativeModeTabs.SPAWN_EGGS)
+            return spawnEggs().stream().map(egg -> new ItemStack(egg.get())).toList();
+        if (tab == CreativeModeTabs.TOOLS_AND_UTILITIES)
+            return BUCKETS.values().stream().map(bucket -> new ItemStack(bucket.get())).toList();
+        if (tab != CreativeModeTabs.FOOD_AND_DRINKS)
+            return List.of();
+        List<ItemStack> food = new ArrayList<>(List.of(new ItemStack(RAW_FISH_FILLET.get()), new ItemStack(COOKED_FISH_FILLET.get())));
+        FISH.keySet().forEach(species -> food.add(FishStacks.of(species, species.biology().typicalLength())));
+        return food;
+    }
+
+    /** Dispensers empty our buckets as they empty vanilla's. Runs once all items exist. */
+    public static void registerDispenserBehaviour()
+    {
+        BUCKETS.values().forEach(bucket -> DispenserBlock.registerBehavior(bucket.get(), DispenserBlock.DISPENSER_REGISTRY.get(Items.COD_BUCKET)));
+    }
 
     public static List<Supplier<Item>> spawnEggs()
     {

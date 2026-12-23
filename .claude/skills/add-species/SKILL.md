@@ -73,8 +73,11 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
 5. `client/WildlifeClient`: renderer.
 6. `models/item/<name>_spawn_egg.json`, and the names in `en_us`, `de_de`, `fr_fr`. Use the everyday name
    of each language, not a translation. French egg: `Oeuf d'apparition de …` or `d'…`.
-7. README: a row in the species table.
-8. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
+7. Item and bucket: names in the three languages (`item.waterwildlife.<name>` and `<name>_bucket`), then
+   `python tools/items.py --names`, which draws the icon from the model and writes loot table, tags and recipes. Run it
+   again after every change of model or texture. German buckets are `<Name>-Eimer`, French ones `Seau de …`.
+8. README and `docs/mod-page.md`: a row in the species table; `CHANGELOG.md`: a line.
+9. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
    lives in and the nearest one it does not.
 
 Choosing the habitat:
@@ -97,7 +100,8 @@ Then `./gradlew spotlessApply build`.
 
 ## 4. Test it in the game
 
-Clients run on ports 9896 (NeoForge) and 9897 (Forge). Run both at once and check both.
+Clients run on ports 9896 (NeoForge) and 9897 (Forge). Check on NeoForge; the build and the game tests cover Forge. Start
+both with `--both` only if the species needed something that differs between the versions, and check that part there.
 
 ```
 python .claude/skills/add-species/scripts/clients.py start --stand-in
@@ -141,7 +145,7 @@ to do yourself in the generator script. Never edit the generated files by hand.
 ## 6. Finish
 
 - `./gradlew spotlessCheck build` passes.
-- Commit, in English and without AI attribution. Then run the generators in `tools/species/`: `git status`
+- Commit, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py`: `git status`
   has to stay clean.
 - Show the user pictures from the game: side, three-quarter view, sizes, shoal. Report the facts, what is
   estimated, what was checked on which version, and what is still weak. Then wait for their feedback.

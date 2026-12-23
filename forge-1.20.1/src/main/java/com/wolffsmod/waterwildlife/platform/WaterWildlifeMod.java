@@ -1,19 +1,20 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.dev.WildlifeGameTests;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-
-import net.minecraft.world.item.CreativeModeTabs;
 
 @Mod(WaterWildlife.MOD_ID)
 public final class WaterWildlifeMod
@@ -26,9 +27,13 @@ public final class WaterWildlifeMod
         WildlifeItems.initialize();
         EntityRegistry.attach(modBus);
         ItemRegistry.attach(modBus);
+        Recipes.attach(modBus);
+        FishingLoot.attach(modBus);
         modBus.addListener((EntityAttributeCreationEvent event) -> WildlifeEntities.registerAttributes(event::put));
         modBus.addListener(SpawnEvents::onRegisterPlacements);
         modBus.addListener(WaterWildlifeMod::addToCreativeTabs);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(WildlifeItems::registerDispenserBehaviour));
+        modBus.addListener((RegisterGameTestsEvent event) -> event.register(WildlifeGameTests.class));
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
 
@@ -39,7 +44,6 @@ public final class WaterWildlifeMod
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event)
     {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS)
-            WildlifeItems.spawnEggs().forEach(egg -> event.accept(egg.get()));
+        WildlifeItems.inTab(event.getTabKey()).forEach(event::accept);
     }
 }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "waterwildlife:common_roach_bucket",
+    "waterwildlife:european_perch_bucket",
+    "waterwildlife:northern_pike_bucket",
+    "waterwildlife:saddled_seabream_bucket",
+    "waterwildlife:two_banded_seabream_bucket"
+  ]
+}

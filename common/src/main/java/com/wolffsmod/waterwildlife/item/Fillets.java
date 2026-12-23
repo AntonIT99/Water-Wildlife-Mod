@@ -1,0 +1,29 @@
+package com.wolffsmod.waterwildlife.item;
+
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+
+import net.minecraft.world.item.ItemStack;
+
+/** Cutting up a fish: a large one gives more than a small one, so a plain recipe with a fixed result cannot do it. */
+public final class Fillets
+{
+    private Fillets()
+    {}
+
+    /** What the things on a crafting grid give: the fillets of the only fish on it, or nothing. */
+    public static ItemStack cut(Iterable<ItemStack> grid)
+    {
+        ItemStack fish = ItemStack.EMPTY;
+        for (ItemStack stack : grid)
+        {
+            if (stack.isEmpty())
+                continue;
+            if (!fish.isEmpty())
+                return ItemStack.EMPTY;
+            fish = stack;
+        }
+        WildSpecies species = WildlifeItems.speciesOf(fish);
+        return species == null ? ItemStack.EMPTY : new ItemStack(WildlifeItems.RAW_FISH_FILLET.get(), species.biology().fillets(FishStacks.length(species, fish)));
+    }
+}

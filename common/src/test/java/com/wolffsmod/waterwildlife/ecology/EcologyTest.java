@@ -12,6 +12,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EcologyTest
@@ -59,6 +60,33 @@ class EcologyTest
     {
         Map<Fish, Double> community = Community.of(3L, 1, 1, WaterKind.RIVER, 0.8, 1000, ALL);
         assertEquals(1.0, community.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToDouble(Map.Entry::getValue).sum(), 1.0E-9);
+    }
+
+    @Test
+    void theRodCatchesWhatLivesThereAsOftenAsItOccurs()
+    {
+        Map<Fish, Double> community = Map.of(PERCH, 0.75, ROACH, 0.25, PIKE, 1.0);
+        Map<Fish, Double> byDay = BaitDraw.chances(community, fish -> false);
+        assertEquals(3.0, byDay.get(PERCH) / byDay.get(ROACH), 1.0e-9);
+        assertEquals(Guild.PREDATOR.share() / (0.25 * Guild.SMALL_FISH.share()), byDay.get(PIKE) / byDay.get(ROACH), 1.0e-9);
+        assertEquals(byDay.get(PERCH) * BaitDraw.RESTING, BaitDraw.chances(community, PERCH::equals).get(PERCH), 1.0e-9);
+
+        int perch = 0;
+        for (int i = 0; i < 1000; i++)
+            perch += BaitDraw.draw(byDay, i / 1000.0) == PERCH ? 1 : 0;
+        double expected = byDay.get(PERCH) / byDay.values().stream().mapToDouble(Double::doubleValue).sum();
+        assertEquals(expected, perch / 1000.0, 0.01);
+        assertNull(BaitDraw.draw(Map.<Fish, Double>of(), 0.5));
+    }
+
+    @Test
+    void aPlaceBelongsToTheWaterRightThere()
+    {
+        WaterSurvey survey = water(WaterKind.STILL, 4, 5);
+        assertEquals(3, survey.nearest(6, 62, 2).x());
+        assertNull(survey.nearest(40, 62, 0));
+        // A pool in a cave far below the lake is not the lake.
+        assertNull(survey.nearest(2, 20, 0));
     }
 
     @Test
