@@ -290,6 +290,26 @@ public final class Broods
         published(broods, "shorthorn_sculpin", SpawningPlace.ROCK, 2.00);
         // Animal Diversity Web: 1.7 to 7 years; the eggs float.
         published(broods, "atlantic_cod", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: matures at 18-20 cm; the eggs float. The age is an estimate.
+        estimated(broods, "japanese_horse_mackerel", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: matures at 34 cm; the eggs float. The age is an estimate.
+        estimated(broods, "red_seabream", SpawningPlace.OPEN_WATER, 4.00);
+        // Shiraishi et al. 2011: 2 years at 60-63 cm; the eggs float.
+        published(broods, "japanese_amberjack", SpawningPlace.OPEN_WATER, 2.00);
+        // Nothing found for the species; its relatives shed floating eggs.
+        guessed(broods, "asian_sheepshead_wrasse", SpawningPlace.OPEN_WATER, 5.00);
+        // FishBase: the eggs stick to stones at about 20 m, March to May. The age is an estimate.
+        estimated(broods, "tiger_pufferfish", SpawningPlace.BOTTOM, 3.00);
+        // FishBase: the eggs float. The age is an estimate.
+        estimated(broods, "pacific_sardine", SpawningPlace.OPEN_WATER, 2.00);
+        // Nothing found.
+        guessed(broods, "old_wife", SpawningPlace.OPEN_WATER, 2.00);
+        // Fishes of Australia: females mature at 2-4 years; the eggs float.
+        published(broods, "eastern_blue_groper", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: 10 to 16 eggs in spiral cases, wedged into crevices of shallow reefs. The age is an estimate.
+        estimated(broods, "port_jackson_shark", SpawningPlace.ROCK, 10.00);
+        // Spawns first at about 4 years and 39 cm; the eggs float.
+        published(broods, "australian_salmon", SpawningPlace.OPEN_WATER, 4.00);
         return Map.copyOf(broods);
     }
 }

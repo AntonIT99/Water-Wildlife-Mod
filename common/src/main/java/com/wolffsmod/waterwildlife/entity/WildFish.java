@@ -612,7 +612,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         this.threat = from;
         this.fleeTicks = 40 + this.random.nextInt(30);
-        if (biology().body() == BodyPlan.PORCUPINEFISH && isInWater() && !isCaught())
+        if (biology().body() == BodyPlan.PUFFER && isInWater() && !isCaught())
         {
             this.inflatedTicks = this.fleeTicks + LONGEST_INFLATED;
             setPosture(Posture.INFLATED);

@@ -139,7 +139,7 @@ class PlaybackTest
 
     /** What an animal does with its body besides swimming. */
     @ParameterizedTest
-    @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed"})
+    @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

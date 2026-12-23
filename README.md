@@ -242,6 +242,16 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Greenland shark, *Somniosus microcephalus* | Seas of icy and cold oceans, mostly deep ones, from 10 m of depth | 150–500 cm, rarely to 640, mostly around 300 | Alone near the bottom, day and night; the slowest fish of its size. Hunts fish up to 30 % of its own length |
 | Shorthorn sculpin, *Myoxocephalus scorpius* | Coasts and seas of icy to temperate oceans, also deep ones | 12–40 cm, rarely to 60, mostly around 23 | Alone; lies on the bottom, day and night; below 21 cm males with a red belly |
 | Atlantic cod, *Gadus morhua* | Coasts and seas of icy to temperate oceans, also deep ones, from 4 m of depth | 20–130 cm, rarely to 200, mostly around 65 | Groups of 2–4 near the bottom, day and night. Hunts fish up to 40 % of its own length |
+| Japanese horse mackerel, *Trachurus japonicus* | Coasts and seas of temperate oceans, also deep ones | 9–40 cm, rarely to 50, mostly around 22 | Shoals of 8–20 in open water, day and night |
+| Red seabream, *Pagrus major* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 12–75 cm, rarely to 100, mostly around 36 | Groups of 2–6 near the bottom by day, alone from 50 cm; rests at night |
+| Japanese amberjack, *Seriola quinqueradiata* | Coasts and seas of temperate oceans, also deep ones, from 5 m of depth | 35–120 cm, rarely to 150, mostly around 80 | Schools of 2–5 in open water by day; rests at night. Hunts fish up to 35 % of its own length |
+| Asian sheepshead wrasse or kobudai, *Bodianus reticulatus* | Coasts and shallow seas of temperate oceans, from 4 m of depth | 20–80 cm, rarely to 100, mostly around 48 | Alone or in twos and threes near the bottom by day; from 52 cm males with a bulging forehead, alone; rests at night |
+| Tiger pufferfish, *Takifugu rubripes* | Coasts and shallow seas of temperate oceans | 10–65 cm, rarely to 80, mostly around 38 | Small ones in groups of up to 3, alone from 30 cm; near the bottom by day, rests at night. Swells up in fright |
+| Pacific sardine, *Sardinops sagax* | Coasts and seas of temperate oceans, also deep ones | 9–30 cm, rarely to 39.5, mostly around 20 | Shoals of 10–24 in open water, day and night |
+| Old wife, *Enoplosus armatus* | Coasts and shallow seas of temperate oceans | 6–25 cm, mostly around 17 | Groups of 2–10 near the bottom by day; rests at night |
+| Eastern blue groper, *Achoerodus viridis* | Coasts and shallow seas of temperate oceans | 15–83 cm, mostly around 45 | Alone or in groups of up to 4 near the bottom by day; from 52.6 cm blue males, alone; rests at night |
+| Port Jackson shark, *Heterodontus portusjacksoni* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 25–140 cm, rarely to 165, mostly around 105 | Alone near the bottom at night; rests by day |
+| Australian salmon or kahawai, *Arripis trutta* | Coasts and seas of temperate oceans, also deep ones | 18–75 cm, rarely to 89, mostly around 47 | Schools of 3–8 in open water by day; rests at night. Hunts fish up to 35 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

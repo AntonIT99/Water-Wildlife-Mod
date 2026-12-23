@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import net.minecraft.util.RandomSource;
 
 import java.lang.reflect.Field;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -313,6 +314,30 @@ class FishBiologyTest
         assertTrue(Species.ATLANTIC_COD.massKilograms(200.0) < 96.0);
         // Watanabe et al. weighed six of 204 to 343 kg.
         assertEquals(247.0, Species.GREENLAND_SHARK.massKilograms(300.0), 2.0);
+    }
+
+    @Test
+    void fishOfJapanAndAustraliaWeighWhatIsPublished()
+    {
+        assertEquals(0.152, Species.JAPANESE_HORSE_MACKEREL.massKilograms(25.0), 0.002);
+        assertEquals(0.0838, Species.PACIFIC_SARDINE.massKilograms(20.0), 0.001);
+        assertEquals(5.44, Species.JAPANESE_AMBERJACK.massKilograms(80.0), 0.06);
+        assertEquals(2.98, Species.TIGER_PUFFERFISH.massKilograms(63.0), 0.03);
+        assertEquals(0.0269, Species.OLD_WIFE.massKilograms(17.0), 0.0003);
+        assertEquals(8.86, Species.PORT_JACKSON_SHARK.massKilograms(105.0), 0.09);
+        assertEquals(1.03, Species.AUSTRALIAN_SALMON.massKilograms(47.0), 0.02);
+        // The heaviest on record weighed 14.7 kg; the relationship comes from a relative.
+        assertEquals(14.7, Species.ASIAN_SHEEPSHEAD_WRASSE.massKilograms(100.0), 1.5);
+    }
+
+    @Test
+    void largeWrassesOfJapanAndAustraliaAreMales()
+    {
+        for (FishBiology wrasse : List.of(Species.ASIAN_SHEEPSHEAD_WRASSE, Species.EASTERN_BLUE_GROPER))
+        {
+            assertTrue(wrasse.isMale(60.0) && !wrasse.isMale(45.0) && !wrasse.isMale(25.0), wrasse.scientificName());
+            assertTrue(wrasse.isMale(wrasse.maleExample()) && !wrasse.isMale(wrasse.femaleExample()), wrasse.scientificName());
+        }
     }
 
     @Test

@@ -34,6 +34,9 @@
     "arapaima": {
       "trigger": "minecraft:impossible"
     },
+    "asian_sheepshead_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
@@ -47,6 +50,9 @@
       "trigger": "minecraft:impossible"
     },
     "australian_lungfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "australian_salmon": {
       "trigger": "minecraft:impossible"
     },
     "ayu": {
@@ -124,6 +130,9 @@
     "dwarf_gourami": {
       "trigger": "minecraft:impossible"
     },
+    "eastern_blue_groper": {
+      "trigger": "minecraft:impossible"
+    },
     "eel_tailed_catfish": {
       "trigger": "minecraft:impossible"
     },
@@ -193,6 +202,12 @@
     "indian_ocean_crocodilefish": {
       "trigger": "minecraft:impossible"
     },
+    "japanese_amberjack": {
+      "trigger": "minecraft:impossible"
+    },
+    "japanese_horse_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
     "klunzingers_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -256,10 +271,16 @@
     "ocellaris_clownfish": {
       "trigger": "minecraft:impossible"
     },
+    "old_wife": {
+      "trigger": "minecraft:impossible"
+    },
     "oriental_sweetlips": {
       "trigger": "minecraft:impossible"
     },
     "ornate_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "pacific_sardine": {
       "trigger": "minecraft:impossible"
     },
     "painted_comber": {
@@ -272,6 +293,9 @@
       "trigger": "minecraft:impossible"
     },
     "pond_loach": {
+      "trigger": "minecraft:impossible"
+    },
+    "port_jackson_shark": {
       "trigger": "minecraft:impossible"
     },
     "powder_blue_tang": {
@@ -296,6 +320,9 @@
       "trigger": "minecraft:impossible"
     },
     "red_sea_picasso_triggerfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_seabream": {
       "trigger": "minecraft:impossible"
     },
     "redtail_catfish": {
@@ -347,6 +374,9 @@
       "trigger": "minecraft:impossible"
     },
     "tiger_barb": {
+      "trigger": "minecraft:impossible"
+    },
+    "tiger_pufferfish": {
       "trigger": "minecraft:impossible"
     },
     "topmouth_gudgeon": {

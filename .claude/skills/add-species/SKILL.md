@@ -122,7 +122,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 
 - `SwimStyle.BURROWING`: `burrow` (front part out, y = 0 is the ground, the body crosses it at the origin) and `hide` (all of it
   below y = 0). Ask how high it stands out as a share of its length; the box that can be hit takes 0.3.
-- `BodyPlan.PORCUPINEFISH`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
+- `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
   because icons draw the model without any movement.
 
 ## 3. Write the species

@@ -146,6 +146,23 @@ class RealmsTest
     }
 
     @Test
+    void japaneseAndAustralianFishDoNotShareASea()
+    {
+        int japanese = 0;
+        int australian = 0;
+        for (int x = 0; x < 2000; x++)
+        {
+            Set<String> sea = community(x, WaterKind.SEA, 0.5);
+            boolean hasJapanese = sea.contains("japanese_horse_mackerel") || sea.contains("red_seabream") || sea.contains("japanese_amberjack") || sea.contains("tiger_pufferfish");
+            boolean hasAustralian = sea.contains("australian_salmon") || sea.contains("old_wife") || sea.contains("eastern_blue_groper") || sea.contains("port_jackson_shark");
+            assertFalse(hasJapanese && hasAustralian, sea::toString);
+            japanese += hasJapanese ? 1 : 0;
+            australian += hasAustralian ? 1 : 0;
+        }
+        assertTrue(japanese > 100 && australian > 100, japanese + " Japanese and " + australian + " Australian seas");
+    }
+
+    @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {
         int european = 0;

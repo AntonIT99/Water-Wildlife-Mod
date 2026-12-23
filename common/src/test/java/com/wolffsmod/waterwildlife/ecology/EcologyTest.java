@@ -439,6 +439,19 @@ class EcologyTest
     }
 
     @Test
+    void fishOfJapanAndSouthernAustraliaLiveInTemperateSeas()
+    {
+        for (Habitat habitat : List.of(Species.JAPANESE_HORSE_MACKEREL_HABITAT, Species.RED_SEABREAM_HABITAT, Species.JAPANESE_AMBERJACK_HABITAT, Species.ASIAN_SHEEPSHEAD_WRASSE_HABITAT,
+            Species.TIGER_PUFFERFISH_HABITAT, Species.PACIFIC_SARDINE_HABITAT, Species.OLD_WIFE_HABITAT, Species.EASTERN_BLUE_GROPER_HABITAT, Species.PORT_JACKSON_SHARK_HABITAT,
+            Species.AUSTRALIAN_SALMON_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000)
+                || habitat.accepts(WaterKind.RIVER, 0.5, 1000) || habitat.accepts(WaterKind.STILL, 0.5, 1000));
+        }
+    }
+
+    @Test
     void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))

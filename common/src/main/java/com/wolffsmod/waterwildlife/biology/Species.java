@@ -1583,6 +1583,143 @@ public final class Species
 
     public static final FieldNotes ATLANTIC_COD_NOTES = new FieldNotes(0, 600, Food.FISH, Food.CRUSTACEANS);
 
+    /**
+     * Length-weight relationship follows FishBase, which gives 35 cm as common and 50 as the longest; it matures at 18 to 20. Inshore
+     * most are young and smaller, so ours are too, which is an estimate, as are both speeds and the size of its schools.
+     */
+    public static final FishBiology JAPANESE_HORSE_MACKEREL = new FishBiology("Trachurus japonicus", 22.0, 22.0, 9.0, 40.0, 0.01072, 2.97, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.138, 0.17, FishBiology.ONE_COLOUR, null).withGiants(50.0);
+
+    /** Coasts from Hokkaido to the East China Sea, 0 to 275 m deep, in 15 to 26 °C. How plentiful it is beside others is an estimate. */
+    public static final Habitat JAPANESE_HORSE_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 1.0, 0.35, 0.65, 200, 3, 1.0,
+        40.0, 8, 20).nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes JAPANESE_HORSE_MACKEREL_NOTES = new FieldNotes(0, 275, Food.CRUSTACEANS, Food.PLANKTON, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 30 cm common, mature at 34 on average, 100 without the tail fin the
+     * longest. Large ones are rare. Males darken while they breed, which is no lasting difference. That it is active by day, both speeds, the
+     * length from which it lives alone and the size of its groups are estimates.
+     */
+    public static final FishBiology RED_SEABREAM = new FishBiology("Pagrus major", 40.0, 36.0, 12.0, 75.0, 0.01288, 3.03, 0.8, 7.0, 50.0, 6, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.153, 0.137, FishBiology.ONE_COLOUR, null).withGiants(100.0);
+
+    /** Rocky and mixed bottoms from Japan to the South China Sea, 10 to 200 m deep; the young live in shallow bays. How plentiful it is, is an estimate. */
+    public static final Habitat RED_SEABREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.9, 0.35, 0.65, 250, 4, 2.0, 50.0, 2,
+        6).nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes RED_SEABREAM_NOTES = new FieldNotes(10, 200, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship and the 150 cm of the longest follow FishBase; about 100 cm is usual. It matures at 60 to
+     * 63 cm to the fork of the tail, at 2 years (Shiraishi et al. 2011). FishBase says that it eats plankton, which holds for the young; adults hunt
+     * sardines, mackerel and squid. Speeds, prey sizes, daily ration, success of its strikes and the size of its schools are estimates.
+     */
+    public static final FishBiology JAPANESE_AMBERJACK = new FishBiology("Seriola quinqueradiata", 90.0, 80.0, 35.0, 120.0, 0.01445, 2.93, 1.2, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.158, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 1.0, 0.5)).withGiants(150.0);
+
+    /** From Hokkaido to the East China Sea, 0 to 100 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat JAPANESE_AMBERJACK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.9, 0.35, 0.65, 500, 5, 1.0, 40.0,
+        2, 5).nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes JAPANESE_AMBERJACK_NOTES = new FieldNotes(0, 100, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship is an estimate after its relative, the California sheephead; FishBase gives 100 cm as the longest, and 14.7 kg. All begin
+     * as females. The change of sex follows their company rather than a length, but above about 45 cm without the tail fin nearly all
+     * are males, and the bulge grows with the fish; so here length tells them apart. In the Seto Inland Sea the oldest was 31 years. That it is active by
+     * day follows other wrasses; both speeds are estimates.
+     */
+    public static final FishBiology ASIAN_SHEEPSHEAD_WRASSE = new FishBiology("Bodianus reticulatus", 60.0, 48.0, 20.0, 80.0, 0.01047, 3.09, 0.7, 6.0, 52.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.162, 0.160, 52.0, null).withGiants(100.0);
+
+    /** Rocky reefs of Japan, Korea and China. We found no published depth, so the one here and how plentiful it is are estimates. */
+    public static final Habitat ASIAN_SHEEPSHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 4, 2.0, 40.0, 1, 3)
+        .nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes ASIAN_SHEEPSHEAD_WRASSE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and the 80 cm of the longest follow FishBase. Wild ones caught off Japan measured 26 to 63 cm at up to 9
+     * years. In fright it pumps itself up like a porcupinefish, but has only short prickles. Its poison is in liver and ovaries, not on the skin of ours. That it is active by day,
+     * both speeds and the size of its groups are estimates.
+     */
+    public static final FishBiology TIGER_PUFFERFISH = new FishBiology("Takifugu rubripes", 45.0, 38.0, 10.0, 65.0, 0.01660, 2.92, 0.6, 4.0, 30.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.235, 0.186, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PUFFER).withGiants(80.0);
+
+    /** Bays and coasts, further out as it grows. FishBase gives no depth, so the one here and how plentiful it is are estimates. */
+    public static final Habitat TIGER_PUFFERFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.75, 0.35, 0.65, 200, 3, 1.5, 40.0, 1, 3)
+        .nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes TIGER_PUFFERFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 20 cm common and 39.5 the longest, both without the tail fin. That it
+     * is active by day and by night, both speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology PACIFIC_SARDINE = new FishBiology("Sardinops sagax", 20.0, 20.0, 9.0, 30.0, 0.00776, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.118, 0.142, FishBiology.ONE_COLOUR, null).withGiants(39.5);
+
+    /** Coasts of the eastern Pacific, southern Australia and New Zealand, 0 to 200 m deep. The sardine of Japan is a species of its own. How plentiful it is, is an estimate. */
+    public static final Habitat PACIFIC_SARDINE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.35, 0.65, 200, 3, 1.0, 30.0,
+        10, 24).nativeTo(Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes PACIFIC_SARDINE_NOTES = new FieldNotes(0, 200, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase, from its shape alone. FishBase gives 50 cm as the longest, but the Australian Museum 25, so
+     * ours ends there. Its fin spines are said to be venomous, but no venom gland was found, so ours does not sting. That it
+     * is active by day, both speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology OLD_WIFE = new FishBiology("Enoplosus armatus", 20.0, 17.0, 6.0, 25.0, 0.00389, 3.12, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.135, 0.413, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs, seagrass and estuaries of southern Australia, down to 90 m. How plentiful it is, is an estimate. */
+    public static final Habitat OLD_WIFE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.35, 0.65, 150, 3, 1.5, 35.0, 2, 10)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes OLD_WIFE_NOTES = new FieldNotes(0, 90, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * Length-weight relationship is FishBase's from related species. It gives 83 cm as the longest, and 52.6 cm and 18 years for the change of sex: all begin
+     * brown and as females, males are blue. Females mature at 20 to 30 cm (Fishes of Australia). That it is active by day follows other
+     * wrasses; both speeds are estimates.
+     */
+    public static final FishBiology EASTERN_BLUE_GROPER = new FishBiology("Achoerodus viridis", 55.0, 45.0, 15.0, 83.0, 0.01950, 3.00, 0.7, 6.0, 52.6, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.175, 0.154, 52.6, null);
+
+    /** Rocky reefs of south-eastern Australia, 1 to 40 m deep; the young live in seagrass. How plentiful it is, is an estimate. */
+    public static final Habitat EASTERN_BLUE_GROPER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.35, 0.65, 250, 3, 1.5, 40.0, 1, 4)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes EASTERN_BLUE_GROPER_NOTES = new FieldNotes(1, 40, Food.SEA_URCHINS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 137 cm common, mature at 80 to 95, 165 the longest. It is active by
+     * night and rests in caves by day (tagged sharks in Jervis Bay). Its two spines have no known venom. Both speeds are estimates.
+     */
+    public static final FishBiology PORT_JACKSON_SHARK = new FishBiology("Heterodontus portusjacksoni", 110.0, 105.0, 25.0, 140.0, 0.00347, 3.17, 0.35, 3.0, 0.0, 1, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.151, 0.048, FishBiology.ONE_COLOUR, null).withGiants(165.0);
+
+    /** The seabed of southern Australia from the shore to 275 m. How plentiful it is, is an estimate. */
+    public static final Habitat PORT_JACKSON_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.8, 0.35, 0.65, 300, 4, 2.0,
+        60.0, 1, 1).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes PORT_JACKSON_SHARK_NOTES = new FieldNotes(0, 275, Food.SEA_URCHINS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 47 cm common, 89 the longest, mature at 29 to 36. Speeds, prey
+     * sizes, daily ration, success of its strikes and the size of its schools are estimates.
+     */
+    public static final FishBiology AUSTRALIAN_SALMON = new FishBiology("Arripis trutta", 47.0, 47.0, 18.0, 75.0, 0.00955, 3.01, 1.2, 8.5, FishBiology.NEVER_SOLITARY, 10, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.143, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 0.8, 0.5)).withGiants(89.0);
+
+    /** Beaches, bays and open coasts of south-eastern Australia and New Zealand. How plentiful it is, is an estimate. */
+    public static final Habitat AUSTRALIAN_SALMON_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.9, 0.35, 0.65, 300, 3, 1.0, 30.0,
+        3, 8).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes AUSTRALIAN_SALMON_NOTES = new FieldNotes(0, 39, Food.FISH, Food.CRUSTACEANS);
+
     private Species()
     {}
 
@@ -1802,7 +1939,7 @@ public final class Species
      * feeds at night. In fright it fills itself with water until its spines stand up. The usual length and speeds are estimates.
      */
     public static final FishBiology LONGSPINE_PORCUPINEFISH = new FishBiology("Diodon holocanthus", 25.0, 19.0, 9.0, 35.0, 0.05888, 2.80, 0.6, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.33, 0.16, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PORCUPINEFISH).withGiants(50.0);
+        SwimStyle.CRUISING, 0.33, 0.16, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PUFFER).withGiants(50.0);
 
     /** Reefs and open soft bottoms of all warm seas, 2 to 200 m deep and mostly less than 35. How plentiful it is, is an estimate. */
     public static final Habitat LONGSPINE_PORCUPINEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.3), 0.7, 0.9, 1.5, 200, 2, 1.5, 35.0, 1, 1)

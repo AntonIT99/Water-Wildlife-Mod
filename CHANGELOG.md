@@ -82,6 +82,19 @@ New animals of the polar seas. Frozen oceans are no longer empty, and the north 
 - Shorthorn sculpin: a broad, spiny head and huge fins. Males are smaller, their belly red with white spots.
 - Atlantic cod: with a barbel on the chin and a white lateral line, from the ice down to temperate coasts.
 
+New animals of the temperate seas of Japan and southern Australia.
+
+- Japanese horse mackerel: shoals off Japan, with a row of bony plates along each side.
+- Red seabream: rosy with sky-blue dots, near the bottom off Japan.
+- Japanese amberjack: hunts in small schools in the open water off Japan. A yellow band runs along its side.
+- Asian sheepshead wrasse: large males grow a huge bulge on forehead and chin.
+- Tiger pufferfish: with a black spot ringed in white. It swells up in fright.
+- Pacific sardine: large shoals off southern Australia and the west coast of America.
+- Old wife: striped, with two tall dorsal fins, in groups among the reefs of southern Australia.
+- Eastern blue groper: a large wrasse. Females are brown, and large males blue.
+- Port Jackson shark: rests by day and searches the bottom at night. Dark stripes lie on it like a harness.
+- Australian salmon: schools that chase small fish along the beaches of southern Australia.
+
 New animals in fresh water: six fish of Japan, China and India.
 
 - Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.

@@ -134,6 +134,16 @@ machines: just vanilla waters that feel alive.
 | Greenland shark, *Somniosus microcephalus* | Icy and cold seas of the north, near the bottom | 150–500 cm |
 | Shorthorn sculpin, *Myoxocephalus scorpius* | Icy to temperate seas, on the bottom | 12–40 cm |
 | Atlantic cod, *Gadus morhua* | Icy to temperate seas of the north, near the bottom | 20–130 cm |
+| Japanese horse mackerel, *Trachurus japonicus* | Temperate seas around Japan, in open water | 9–40 cm |
+| Red seabream, *Pagrus major* | Temperate seas around Japan, near the bottom | 12–75 cm |
+| Japanese amberjack, *Seriola quinqueradiata* | Temperate seas around Japan, in open water | 35–120 cm |
+| Asian sheepshead wrasse or kobudai, *Bodianus reticulatus* | Temperate seas around Japan, near the bottom | 20–80 cm |
+| Tiger pufferfish, *Takifugu rubripes* | Temperate seas around Japan, near the bottom | 10–65 cm |
+| Pacific sardine, *Sardinops sagax* | Temperate seas of Australia and western America, in open water | 9–30 cm |
+| Old wife, *Enoplosus armatus* | Temperate seas of southern Australia, near the bottom | 6–25 cm |
+| Eastern blue groper, *Achoerodus viridis* | Temperate seas of southern Australia, near the bottom | 15–83 cm |
+| Port Jackson shark, *Heterodontus portusjacksoni* | Temperate seas of southern Australia, on the bottom, at night | 25–140 cm |
+| Australian salmon or kahawai, *Arripis trutta* | Temperate seas of southern Australia, in open water | 18–75 cm |
 
 More are on the way.
 

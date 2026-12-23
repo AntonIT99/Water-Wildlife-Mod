@@ -168,6 +168,16 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GREENLAND_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("greenland_shark")));
         sink.register(WildlifeEntities.SHORTHORN_SCULPIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("shorthorn_sculpin")));
         sink.register(WildlifeEntities.ATLANTIC_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_cod")));
+        sink.register(WildlifeEntities.JAPANESE_HORSE_MACKEREL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("japanese_horse_mackerel")));
+        sink.register(WildlifeEntities.RED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_seabream")));
+        sink.register(WildlifeEntities.JAPANESE_AMBERJACK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("japanese_amberjack")));
+        sink.register(WildlifeEntities.ASIAN_SHEEPSHEAD_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("asian_sheepshead_wrasse")));
+        sink.register(WildlifeEntities.TIGER_PUFFERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tiger_pufferfish")));
+        sink.register(WildlifeEntities.PACIFIC_SARDINE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_sardine")));
+        sink.register(WildlifeEntities.OLD_WIFE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("old_wife")));
+        sink.register(WildlifeEntities.EASTERN_BLUE_GROPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("eastern_blue_groper")));
+        sink.register(WildlifeEntities.PORT_JACKSON_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("port_jackson_shark")));
+        sink.register(WildlifeEntities.AUSTRALIAN_SALMON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("australian_salmon")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */
