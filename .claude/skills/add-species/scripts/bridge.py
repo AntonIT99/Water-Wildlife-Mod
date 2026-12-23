@@ -100,7 +100,8 @@ class Bridge:
         return self.call('state', post=False, sources='waterwildlife', vanilla='false')['sources']['waterwildlife']
 
     def log(self):
-        return (self.run / 'logs' / 'latest.log').read_text(encoding='utf-8', errors='replace')
+        """All the running client has written, or the last one if none runs. Not latest.log, which begins anew at midnight too: debug.log does so only with a new client."""
+        return (self.run / 'logs' / 'debug.log').read_text(encoding='utf-8', errors='replace')
 
 
 def facts(species):
