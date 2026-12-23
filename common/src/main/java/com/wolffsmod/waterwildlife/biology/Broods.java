@@ -372,6 +372,22 @@ public final class Broods
         published(broods, "loggerhead_turtle", SpawningPlace.LAND, 18.00);
         // FishBase: mature at 128 cm on average, without an age, so ours is an estimate. It bears one to six live young, so no place is told.
         guessed(broods, "grey_reef_shark", SpawningPlace.OPEN_WATER, 9.00);
+        // The mother carries the eggs on her arms until larvae swim off, and they become polyps on hard ground, which is left out here.
+        guessed(broods, "moon_jellyfish", SpawningPlace.OPEN_WATER, 0.50);
+        // Spawns into open water, without polyps. It lives about nine months; the age at maturity is estimated from that.
+        estimated(broods, "mauve_stinger", SpawningPlace.OPEN_WATER, 0.25);
+        // Its larvae become polyps on hard ground, which is left out here.
+        guessed(broods, "barrel_jellyfish", SpawningPlace.OPEN_WATER, 0.50);
+        // It appears from July to November and lives for one summer. Its larvae become polyps on hard ground, which is left out here.
+        guessed(broods, "fried_egg_jellyfish", SpawningPlace.OPEN_WATER, 0.40);
+        // The mother keeps the eggs until larvae swim off, and they become polyps on hard ground, which is left out here.
+        guessed(broods, "compass_jellyfish", SpawningPlace.OPEN_WATER, 0.40);
+        // The mother carries the eggs on her arms until larvae swim off, and they become polyps on hard ground, which is left out here.
+        guessed(broods, "lions_mane_jellyfish", SpawningPlace.OPEN_WATER, 0.70);
+        // It spawns in river mouths at the end of summer. Its larvae become polyps under stones there, which is left out here.
+        guessed(broods, "australian_box_jellyfish", SpawningPlace.OPEN_WATER, 0.30);
+        // Colonies are of one sex and spawn into open water. The age at maturity is an estimate.
+        estimated(broods, "portuguese_man_o_war", SpawningPlace.OPEN_WATER, 0.50);
         return Map.copyOf(broods);
     }
 }

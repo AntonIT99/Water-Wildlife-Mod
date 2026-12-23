@@ -93,6 +93,29 @@ class FishBiologyTest
     }
 
     @Test
+    void jellyfishAreLargeButLight()
+    {
+        // The heaviest barrel jellyfish on record had 35 kg, and the widest measured 90 cm. For a box jellyfish 6 kg is the most reported.
+        assertEquals(35.0, Species.BARREL_JELLYFISH.massKilograms(90.0), 0.1);
+        assertTrue(Species.AUSTRALIAN_BOX_JELLYFISH.massKilograms(35.0) < 6.0);
+        assertTrue(Species.LIONS_MANE_JELLYFISH.isGiant(200.0) && Species.LIONS_MANE_JELLYFISH.isJellyfish());
+        assertFalse(Species.COMMON_OCTOPUS.isJellyfish());
+    }
+
+    @Test
+    void jellyfishStingAsBadlyAsTheyReallyDo()
+    {
+        for (FishBiology harmless : List.of(Species.MOON_JELLYFISH, Species.FRIED_EGG_JELLYFISH))
+            assertFalse(harmless.tentacles().sting().isFelt());
+        assertEquals(Sting.MILD, Species.BARREL_JELLYFISH.tentacles().sting());
+        assertEquals(Sting.PAINFUL, Species.MAUVE_STINGER.tentacles().sting());
+        assertEquals(Sting.PAINFUL, Species.COMPASS_JELLYFISH.tentacles().sting());
+        assertEquals(Sting.SEVERE, Species.LIONS_MANE_JELLYFISH.tentacles().sting());
+        assertEquals(Sting.SEVERE, Species.PORTUGUESE_MAN_O_WAR.tentacles().sting());
+        assertEquals(Sting.DEADLY, Species.AUSTRALIAN_BOX_JELLYFISH.tentacles().sting());
+    }
+
+    @Test
     void southAmericanFishWeighWhatFishBaseSays()
     {
         assertEquals(0.00033, Species.NEON_TETRA.massKilograms(3.0), 0.00001);

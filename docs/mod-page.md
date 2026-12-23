@@ -175,6 +175,14 @@ machines: just vanilla waters that feel alive.
 | Common bleak, *Alburnus alburnus* | Cold and temperate lakes and rivers, near the surface | 5–25 cm |
 | Loggerhead turtle, *Caretta caretta* | Warm and temperate seas, comes up for air | Shell 45–105 cm |
 | Grey reef shark, *Carcharhinus amblyrhynchos* | Tropical reefs of the Indo-Pacific and the Red Sea | 60–255 cm |
+| Moon jellyfish, *Aurelia aurita* | Cold and temperate seas, in swarms near the surface; harmless | 5–40 cm |
+| Mauve stinger, *Pelagia noctiluca* | Temperate and lukewarm seas, in swarms, near the surface at night; painful sting | 3–12 cm |
+| Barrel jellyfish, *Rhizostoma pulmo* | Temperate and lukewarm coasts, near the surface; stings like a nettle | 15–60 cm |
+| Fried egg jellyfish, *Cotylorhiza tuberculata* | Lukewarm Mediterranean, near the surface; harmless | 6–35 cm |
+| Compass jellyfish, *Chrysaora hysoscella* | Temperate and lukewarm coasts, near the surface; painful sting | 6–30 cm |
+| Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate northern seas, near the surface; dangerous sting | 15–100 cm |
+| Australian box jellyfish, *Chironex fleckeri* | Warm Indo-Pacific coasts, by day; deadly sting | 6–30 cm |
+| Portuguese man o' war, *Physalia physalis* | Surface of temperate to warm oceans, in small fleets; dangerous sting | 6–30 cm |
 
 More are on the way.
 
@@ -187,6 +195,9 @@ More are on the way.
   gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
 - **Nothing hunts you.** A grey reef shark arches its back when you come too fast; back off, and it swims away. Those that can bite do
   so once, and only if you hurt or corner them.
+- **Mind the jellyfish.** They drift with the current, and each stings as it really does. Moon and fried egg jellyfish are harmless,
+  a mauve stinger burns, a lion's mane makes you ill, and the box jellyfish of warm Indo-Pacific coasts can kill. Look out for the
+  tentacles: they trail far below the bell.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
   and gar. Where a region has few species yet, others fill in.

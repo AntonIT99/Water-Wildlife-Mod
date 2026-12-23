@@ -2182,6 +2182,139 @@ public final class Species
 
     public static final FieldNotes GREY_REEF_SHARK_NOTES = new FieldNotes(0, 1000, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
+    /**
+     * 25 to 40 cm wide when grown, by Wikipedia. Its sting is hardly felt or not at all. Weight, speed and swarm size are estimates: a jellyfish is some 95 % water.
+     * The sexes look alike.
+     */
+    public static final FishBiology MOON_JELLYFISH = new FishBiology("Aurelia aurita", 25.0, 20.0, 5.0, 40.0, 0.06, 2.9, 0.3, 0.6, FishBiology.NEVER_SOLITARY, 12, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(0.6, Sting.HARMLESS);
+
+    /**
+     * Coasts of the northern Atlantic with the Baltic. Those of other oceans, once counted among them, are species of their own by now.
+     * How plentiful it is, is an estimate.
+     */
+    public static final Habitat MOON_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.8, 0.1, 0.65, 200, 3, 0.5, 15.0, 3, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes MOON_JELLYFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON);
+
+    /**
+     * 3 to 12 cm wide and mature from 3.5 to 6. The exponent of its weight is that of its carbon in the western Mediterranean (ICES Journal of Marine
+     * Science, 2014); the factor, speed and swarm size are estimates. Its sting hurts for one to two weeks, and nobody is known to have died of
+     * it. The tentacles are shorter than they can grow. The sexes look alike.
+     */
+    public static final FishBiology MAUVE_STINGER = new FishBiology("Pelagia noctiluca", 8.0, 6.5, 3.0, 12.0, 0.08, 3.115, 0.8, 1.5, FishBiology.NEVER_SOLITARY, 16, Activity.NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(4.0, Sting.PAINFUL);
+
+    /**
+     * Open sea of 10 to 27 °C, from where currents carry swarms to the coasts. It is found in all warm seas, but whether those of the Pacific are
+     * the same species is open, so ours keeps to the Atlantic and the Mediterranean. How plentiful it is, is an estimate.
+     */
+    public static final Habitat MAUVE_STINGER_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 0.7, 0.45, 0.9, 200, 4, 0.5, 20.0, 4, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes MAUVE_STINGER_NOTES = new FieldNotes(0, 1400, Food.PLANKTON);
+
+    /**
+     * Mostly about 40 cm wide, 60 is common for large ones (SeaLifeBase), and 90 is the most (Marine Species Identification Portal). Its weight
+     * is estimated from the 35 kg that the Marine Conservation Society gives for the largest; speed and group size are estimates too. It stings
+     * like a nettle. The sexes look alike.
+     */
+    public static final FishBiology BARREL_JELLYFISH = new FishBiology("Rhizostoma pulmo", 40.0, 40.0, 15.0, 60.0, 0.048, 3.0, 0.3, 0.6, FishBiology.NEVER_SOLITARY, 4, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(1.35, Sting.MILD).withGiants(90.0);
+
+    /**
+     * Coastal waters down to 40 m, from the North Sea to the Black Sea. How plentiful it is, is an estimate.
+     */
+    public static final Habitat BARREL_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.6, 0.4, 0.85, 300, 4, 0.5, 15.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BARREL_JELLYFISH_NOTES = new FieldNotes(0, 40, Food.PLANKTON);
+
+    /**
+     * Mostly under 17 cm wide by Wikipedia, about 40 at most by SeaLifeBase; the 50 cm that some give are left out. It does not hurt people.
+     * Weight, speed and swarm size are estimates: a jellyfish is some 95 % water.
+     * The sexes look alike.
+     */
+    public static final FishBiology FRIED_EGG_JELLYFISH = new FishBiology("Cotylorhiza tuberculata", 20.0, 17.0, 6.0, 35.0, 0.07, 2.9, 0.5, 1.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(0.8, Sting.HARMLESS).withGiants(40.0);
+
+    /**
+     * Coasts and open water of the Mediterranean, near the surface. How plentiful it is, is an estimate.
+     */
+    public static final Habitat FRIED_EGG_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8), 0.6, 0.6, 0.9, 200, 3, 0.5, 7.0, 1, 4)
+        .nativeTo(Realm.MEDITERRANEAN);
+
+    public static final FieldNotes FRIED_EGG_JELLYFISH_NOTES = new FieldNotes(0, 7, Food.PLANKTON);
+
+    /**
+     * Up to 30 cm wide (MarLIN), usually 15 to 25. Its sting leaves painful weals that last. The tentacles are shorter than they can grow.
+     * Weight, speed and swarm size are estimates: a jellyfish is some 95 % water.
+     * Young ones are males and turn into females later, which does not show.
+     */
+    public static final FishBiology COMPASS_JELLYFISH = new FishBiology("Chrysaora hysoscella", 20.0, 18.0, 6.0, 30.0, 0.05, 2.9, 0.5, 1.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(2.9, Sting.PAINFUL);
+
+    /**
+     * Coastal waters of the north-eastern Atlantic and the Mediterranean, rarely below 30 m. How plentiful it is, is an estimate.
+     */
+    public static final Habitat COMPASS_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.8), 0.6, 0.4, 0.85, 200, 3, 0.5, 15.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes COMPASS_JELLYFISH_NOTES = new FieldNotes(0, 30, Food.PLANKTON);
+
+    /**
+     * The largest on record, washed ashore in Massachusetts in 1865, was 210 cm wide with tentacles of 36.6 m; ours have shorter ones. Usual and
+     * smallest widths are estimates. Weight, speed and swarm size are estimates: a jellyfish is some 95 % water.
+     * Its sting burns and can make people ill; hardly anybody has died of it. The sexes look alike.
+     */
+    public static final FishBiology LIONS_MANE_JELLYFISH = new FishBiology("Cyanea capillata", 50.0, 45.0, 15.0, 100.0, 0.05, 2.9, 0.3, 0.6, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(5.0, Sting.SEVERE).withGiants(210.0);
+
+    /**
+     * Cold seas of the northern half of the world, seldom south of the English Channel and mostly within 20 m of the surface. How plentiful it
+     * is, is an estimate.
+     */
+    public static final Habitat LIONS_MANE_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.6, 0.0, 0.55, 300, 5, 0.5, 20.0,
+        1, 1).nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes LIONS_MANE_JELLYFISH_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * About 16 cm wide, 30 by the Australian Museum and 35 at most. Its sting can kill within two to five minutes; at least 64 people have died
+     * of it in Australia. Up to 15 tentacles hang from each corner, short while it swims and up to 3 m long when it hunts; ours are always half
+     * stretched. It hunts by day with real eyes, and rests on the bottom at night. Weight, speed and swarm size are estimates: a jellyfish is some 95 % water.
+     * The sexes look alike.
+     */
+    public static final FishBiology AUSTRALIAN_BOX_JELLYFISH = new FishBiology("Chironex fleckeri", 20.0, 16.0, 6.0, 30.0, 0.1, 3.0, 1.0, 3.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(10.0, Sting.DEADLY).withGiants(35.0);
+
+    /**
+     * Warm coasts of northern Australia, New Guinea and South-East Asia, above all shallow bays near river mouths, and seldom deeper than 5 m.
+     * How plentiful it is, is an estimate: few enough that a diver who watches out gets past them.
+     */
+    public static final Habitat AUSTRALIAN_BOX_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 1.0), 0.5, 0.9, 1.2, 200, 3, 0.5, 5.0, 1, 1).nativeTo(Realm.INDO_PACIFIC)
+        .withAtMost(0.25);
+
+    public static final FieldNotes AUSTRALIAN_BOX_JELLYFISH_NOTES = new FieldNotes(0, 5, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * No jellyfish but a colony of polyps under a float 15 to 30 cm long. Its tentacles hang 10 m deep, 30 at most; ours are shorter. The sting
+     * hurts badly for hours, and deaths are extremely rare. Weight, speed, group size and the smallest length are estimates. The sexes look
+     * alike.
+     */
+    public static final FishBiology PORTUGUESE_MAN_O_WAR = new FishBiology("Physalia physalis", 20.0, 18.0, 6.0, 30.0, 0.03, 2.7, 0.2, 0.2, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.FLOATING, 0.35, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(10.0, Sting.SEVERE);
+
+    /**
+     * The surface of temperate to warm oceans, from where the wind drives fleets ashore. It reaches the Mediterranean now and then, but is not at
+     * home there. How plentiful it is, is an estimate.
+     */
+    public static final Habitat PORTUGUESE_MAN_O_WAR_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.4, 0.45, 1.2, 300, 4, 0.0, 1.0,
+        2, 6).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC).withAtMost(0.5);
+
+    public static final FieldNotes PORTUGUESE_MAN_O_WAR_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.PLANKTON);
+
     private Species()
     {}
 

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "waterwildlife:australian_box_jellyfish",
+    "waterwildlife:barrel_jellyfish",
+    "waterwildlife:compass_jellyfish",
+    "waterwildlife:fried_egg_jellyfish",
+    "waterwildlife:lions_mane_jellyfish",
+    "waterwildlife:mauve_stinger",
+    "waterwildlife:moon_jellyfish",
+    "waterwildlife:portuguese_man_o_war"
+  ]
+}

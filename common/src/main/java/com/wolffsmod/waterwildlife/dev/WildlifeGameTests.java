@@ -435,6 +435,73 @@ public final class WildlifeGameTests
         });
     }
 
+    /** Each by what it does to a player among its tentacles, well below the bell. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void jellyfishStingAsBadlyAsTheyReallyDo(GameTestHelper helper)
+    {
+        fill(helper);
+        Vec3 bell = helper.absoluteVec(new Vec3(10.5, 4.6, 10.5));
+        Vec3 below = bell.add(0.0, -2.2, 0.0);
+        ServerPlayer player = player(helper, below.add(0.0, 0.0, 6.0));
+        player.getAbilities().invulnerable = false;
+        helper.runAfterDelay(80, () ->
+        {
+            float harmless = harm(helper, player, "moon_jellyfish", bell, bell);
+            boolean unhurt = player.getActiveEffects().isEmpty();
+            float mild = harm(helper, player, "barrel_jellyfish", bell, bell);
+            boolean onlyStung = player.getActiveEffects().isEmpty();
+            float painful = harm(helper, player, "mauve_stinger", bell, bell);
+            boolean poisoned = player.removeEffect(MobEffects.POISON) && player.getActiveEffects().isEmpty();
+            float severe = harm(helper, player, "lions_mane_jellyfish", bell, below);
+            boolean ill = player.removeEffect(MobEffects.POISON) && player.removeEffect(MobEffects.WEAKNESS);
+            player.removeAllEffects();
+            float beside = harm(helper, player, "australian_box_jellyfish", bell, below.add(0.0, 0.0, 1.5));
+            float deadly = harm(helper, player, "australian_box_jellyfish", bell, below);
+            boolean dying = player.removeEffect(MobEffects.WITHER);
+            player.discard();
+            helper.assertTrue(harmless == 0.0F && unhurt, "A moon jellyfish hurts");
+            helper.assertTrue(mild == 1.0F && onlyStung, "A barrel jellyfish took " + mild);
+            helper.assertTrue(painful == 1.0F && poisoned, "A mauve stinger took " + painful);
+            helper.assertTrue(severe == 3.0F && ill, "A lion's mane took " + severe);
+            helper.assertTrue(beside == 0.0F, "Tentacles reach too far to the side");
+            helper.assertTrue(deadly == 6.0F && dying, "A box jellyfish took " + deadly);
+            helper.succeed();
+        });
+    }
+
+    /** What a few moments at this place cost a player in health. */
+    private static float harm(GameTestHelper helper, ServerPlayer player, String id, Vec3 place, Vec3 where)
+    {
+        WildSpecies species = species(id);
+        WildAnimal jellyfish = add(helper.getLevel(), species, place, species.biology().typicalLength());
+        jellyfish.setNoAi(true);
+        player.setPos(where);
+        player.setDeltaMovement(Vec3.ZERO);
+        player.invulnerableTime = 0;
+        player.setHealth(player.getMaxHealth());
+        // It feels for players every few ticks only.
+        for (int i = 0; i < 4; i++)
+            jellyfish.tick();
+        jellyfish.discard();
+        return player.getMaxHealth() - player.getHealth();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aManOfWarFloatsAndOtherJellyfishDoNot(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildAnimal floating = add(level, species("portuguese_man_o_war"), helper.absoluteVec(new Vec3(6.5, 4.0, 6.5)), 20.0);
+        WildAnimal drifting = add(level, species("moon_jellyfish"), helper.absoluteVec(new Vec3(14.5, 4.0, 14.5)), 20.0);
+        double surface = helper.absoluteVec(new Vec3(0.0, 1.0, 0.0)).y - 1.0 + WATER + 1.0;
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(helper.getTick() > 150, "Not yet");
+            helper.assertTrue(floating.getY() < surface && floating.getY() + floating.getBbHeight() > surface, "The float lies at " + (floating.getY() - surface) + " from the surface");
+            helper.assertTrue(drifting.isInWater() && drifting.getY() + drifting.getBbHeight() < surface, "The bell has come out of the water");
+        });
+    }
+
     /** Whether one moment at this place poisons the player, who strikes the fish if there is something to do it with. */
     private static boolean isPoisoned(GameTestHelper helper, ServerPlayer player, String species, Vec3 place, Vec3 where, @Nullable ItemStack weapon)
     {

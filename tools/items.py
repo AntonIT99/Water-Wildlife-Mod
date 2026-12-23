@@ -49,6 +49,8 @@ OCTOPUSES = ["common_octopus"]
 CRABS = ["shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["loggerhead_turtle"]
+# These give no meat, are drawn upright and are translucent.
+JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 
 
 class Version:
@@ -130,6 +132,40 @@ def in_bucket(name, look=""):
     left, top, _, _ = whole.getbbox()
     head = whole.crop((left, top, left + 18, top + 11))
     icon.alpha_composite(head, (8, 1))
+    return icon
+
+
+def jellyfish(name, size, below):
+    """A jellyfish upright and a little from above, so that the marks of its bell show, with as much of what hangs from it as
+    `below` tells, as a share of the width of the bell."""
+    pitch = 25
+    model = preview.Model(name)
+    bell = [matrix[:3, :3] @ point + matrix[:3, 3] for bone, matrix in model.pose(None, 0).items() if bone == "bell" or bone.startswith("lobe_") for points, _ in model.bones[bone].polys for point in points]
+    low, high = np.min(bell, axis=0), np.max(bell, axis=0)
+    width = max(high[0] - low[0], high[2] - low[2])
+    upwards = np.array([point[1] * np.cos(np.radians(pitch)) + abs(point[0]) * np.sin(np.radians(pitch)) * side for point in bell for side in (-1, 1)])
+    bottom, top = min(upwards.min(), low[1] - below * width), upwards.max()
+    centre = np.array([0, (bottom + top) / 2 / np.cos(np.radians(pitch)), (low[2] + high[2]) / 2])
+    scale = 0.96 * LARGE / max(width, top - bottom)
+    black, white = (np.asarray(preview.render(model, 0, pitch, scale=scale, size=(LARGE, LARGE), centre=centre, background=(shade,) * 3, heading=90)).astype(float) for shade in (0, 255))
+    # What lies behind shows how much it covers. In a slot nobody would see jelly as clear as in the sea.
+    cover = 1 - (white - black).mean(axis=2, keepdims=True) / 255
+    colour = black / np.maximum(cover, 0.02)
+    seen = cover[..., 0] > 0.02
+    cells = lambda values: values.reshape(size, LARGE // size, size, LARGE // size, -1).mean((1, 3))
+    share = cells(seen[..., None].astype(float))
+    colour = cells(colour * seen[..., None]) / np.maximum(share, 1e-6)
+    cover = cells(cover * seen[..., None]) / np.maximum(share, 1e-6)
+    alpha = np.where(share > 0.25, 255 * (0.45 + 0.55 * cover), 0)
+    return Image.fromarray(np.dstack([np.clip(colour * 1.08, 0, 255), alpha]).astype(np.uint8), "RGBA")
+
+
+def jellyfish_in_bucket(name):
+    """Its top above the rim of the bucket."""
+    icon = Image.new("RGBA", (SIZE, SIZE))
+    whole = jellyfish(name, 16, 0.05)
+    _, top, _, bottom = whole.getbbox()
+    icon.alpha_composite(whole.crop((0, top, 16, min(bottom, top + 10))), (8, 11 - min(bottom - top, 10)))
     return icon
 
 
@@ -325,6 +361,10 @@ def animal_pictures(name):
         icon.alpha_composite(whole, ((SIZE - whole.width) // 2, 12 - whole.height))
         icon.save(folder / f"{name}_bucket.png")
         return
+    if name in JELLYFISHES:
+        jellyfish(name, SIZE, 0.75).save(folder / f"{name}.png")
+        jellyfish_in_bucket(name).save(folder / f"{name}_bucket.png")
+        return
     for look in looks(name):
         fish(name, SIZE, -35, look).save(folder / f"{name}{look}.png")
         in_bucket(name, look).save(folder / f"{name}_bucket{look}.png")
@@ -391,7 +431,7 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
@@ -402,6 +442,7 @@ def data(version, species):
     tag(MOD, "fish", fishes)
     tag(MOD, "octopuses", [f"{MOD}:{name}" for name in OCTOPUSES])
     tag(MOD, "crabs", [f"{MOD}:{name}" for name in CRABS])
+    tag(MOD, "jellyfishes", [f"{MOD}:{name}" for name in JELLYFISHES])
     tag("minecraft", "fishes", [f"#{MOD}:fish", RAW, COOKED])
     for namespace, tags in version.common_tags.items():
         for name, values in tags.items():

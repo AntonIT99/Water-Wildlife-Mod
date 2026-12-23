@@ -55,6 +55,15 @@ New animals in fresh water: nine fish that people know from their aquariums, in 
 - Goldfish: the wild form, bronze and without barbels, in temperate lakes and ponds. About one in a hundred is golden; it
   stays so in a bucket and as an item, and passes its colour on to about half of its young. Each colour has a spawn egg.
 
+Jellyfish: eight of them, translucent and pulsing, that drift with the current through the seas.
+
+- Moon jellyfish, mauve stinger, barrel, fried egg, compass and lion's mane jellyfish, the Australian box jellyfish, and the
+  Portuguese man o' war, which sails on the surface.
+- Each stings as badly as it really does, along the whole length of its tentacles. Moon and fried egg jellyfish are harmless, a
+  barrel jellyfish itches, mauve stinger and compass jellyfish poison you, lion's mane and man o' war make you ill, and the box
+  jellyfish can kill. Armour helps.
+- They can be caught with a bucket, but give no meat.
+
 ## 0.4.0 – not published yet
 
 Waters that remember.

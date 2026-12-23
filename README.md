@@ -85,7 +85,7 @@ build converts the mesh to the form GeckoLib reads, and `MeshModelFactory` turns
 - Model at real size, 16 units to the block: a 25 cm perch is 4 units long. The game scales it for
   smaller and larger individuals, so state the length it was built at in the species' `FishBiology`.
 - Detail comes from the texture, not from scaling. A texture may have any resolution, whatever the size
-  of the model. Pixels are either opaque or fully transparent.
+  of the model. Pixels are either opaque or fully transparent. Only jellyfish (`BodyPlan.JELLYFISH`) may have clear ones.
 - A mesh belongs directly in the bone that moves it.
 - Every face is shaded flat, as on Minecraft's own models.
 - A fish shorter than 32 pixels on the screen is drawn with a simpler skin of about a third of the faces.
@@ -289,6 +289,14 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Common bleak, *Alburnus alburnus* | Lakes, ponds and rivers of cold and temperate climates | 5–20 cm, rarely to 25, mostly around 13 | Shoals of 8–20 near the surface by day; rests at night |
 | Loggerhead turtle, *Caretta caretta* | Warm and temperate seas and coasts | Shell 45–105 cm, mostly around 80 | Alone; grazes the bottom for crabs and shellfish, sleeps on it at night and comes up for air every three minutes, less often at rest. Crawls back to the water when stranded. Drops nothing and does not take a bait |
 | Grey reef shark, *Carcharhinus amblyrhynchos* | Warm seas and coasts of the Red Sea, the Indian and the Pacific Ocean | 60–190 cm, rarely to 255, mostly around 140 | Small groups; hunts fish, octopuses and crabs. Arches its back at a diver who rushes at it or corners it, and bites once if that does not help |
+| Moon jellyfish, *Aurelia aurita* | Coasts and seas of the cold and temperate Atlantic | 5–40 cm wide, mostly around 20 | In swarms near the surface; harmless |
+| Mauve stinger, *Pelagia noctiluca* | Temperate to lukewarm Atlantic and Mediterranean, above all the open sea | 3–12 cm wide, mostly around 6 | In swarms, deeper by day and near the surface at night; its sting hurts and poisons |
+| Barrel jellyfish, *Rhizostoma pulmo* | Coasts and seas of the temperate to lukewarm eastern Atlantic and Mediterranean | 15–60 cm wide, rarely to 90, mostly around 40 | In ones to threes near the surface; stings like a nettle |
+| Fried egg jellyfish, *Cotylorhiza tuberculata* | Coasts and seas of the lukewarm Mediterranean | 6–35 cm wide, rarely to 40, mostly around 17 | In small groups near the surface; harmless |
+| Compass jellyfish, *Chrysaora hysoscella* | Coasts and seas of the temperate to lukewarm eastern Atlantic and Mediterranean | 6–30 cm wide, mostly around 18 | In ones to threes near the surface; its sting hurts and poisons |
+| Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate seas of the north | 15–100 cm wide, rarely to 210, mostly around 45 | Alone near the surface; its long tentacles poison, weaken and daze |
+| Australian box jellyfish, *Chironex fleckeri* | Shallow coasts of the warm Indo-Pacific | 6–30 cm wide, rarely to 35, mostly around 16 | Alone, by day; its sting can kill |
+| Portuguese man o' war, *Physalia physalis* | The surface of temperate to warm oceans, above all far out | Float of 6–30 cm, mostly around 18 | In small fleets that go with the wind; its long tentacles poison, weaken and daze |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -325,6 +333,25 @@ oceans have some 30 blocks of water where nature has thousands of metres, so the
 
 Where `withSmallMales()` meets a `maleLength` below the size at which others are grown up, the males are dwarfs, as in the anglerfish:
 every other animal is one, and nothing is of a length in between.
+
+### Jellyfish
+
+A `DRIFTING` animal goes where the water goes (`entity/ai/Currents`), only holds its depth and never sleeps. A `FLOATING` one lies
+on the surface. Neither flees, takes a bait or gives meat. Hunters leave them alone.
+
+`entity/WildJellyfish` is their base. They are a guild of their own, `DRIFTER`, and take their places from the small fish. The
+dangerous ones are kept few with `withAtMost`.
+
+`withTentacles` in `FishBiology` says how far arms and tentacles hang below the bell, as a share of its width, and how badly they sting.
+They sting along that whole length, though only the bell can be hit. Armour helps, a weapon does not, and the harm goes by `Sting`:
+
+| Sting | Touch | Afterwards |
+| --- | --- | --- |
+| `HARMLESS` | nothing | |
+| `MILD` | half a heart | |
+| `PAINFUL` | half a heart | poison for 6 seconds |
+| `SEVERE` | 1½ hearts | poison for 15 seconds, nausea for 10, weakness for a minute |
+| `DEADLY` | 3 hearts | wither II for 10 seconds, slowness for 15: a healthy player barely survives one touch, but not two |
 
 ### Lying, crawling and shelter
 
@@ -515,7 +542,8 @@ that know nothing of Minecraft and are tested without it:
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
-   and bottom dwellers have a share each, so no group crowds out another. A pond too small for a whole
+   and bottom dwellers have a share each, so no group crowds out another. Drifters come on top, and small fish give up as many
+   places as these take. A pond too small for a whole
    shoal has either one or none.
 5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike. The last
    animal of a species always stays, unless a very low budget has fewer places than the group has species.

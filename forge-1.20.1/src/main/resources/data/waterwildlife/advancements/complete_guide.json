@@ -58,6 +58,9 @@
     "atlantic_wolffish": {
       "trigger": "minecraft:impossible"
     },
+    "australian_box_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
     "australian_lungfish": {
       "trigger": "minecraft:impossible"
     },
@@ -68,6 +71,9 @@
       "trigger": "minecraft:impossible"
     },
     "barramundi": {
+      "trigger": "minecraft:impossible"
+    },
+    "barrel_jellyfish": {
       "trigger": "minecraft:impossible"
     },
     "blackfin_icefish": {
@@ -127,6 +133,9 @@
     "common_rudd": {
       "trigger": "minecraft:impossible"
     },
+    "compass_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
     "copper_rockfish": {
       "trigger": "minecraft:impossible"
     },
@@ -179,6 +188,9 @@
       "trigger": "minecraft:impossible"
     },
     "freshwater_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "fried_egg_jellyfish": {
       "trigger": "minecraft:impossible"
     },
     "frontosa_cichlid": {
@@ -265,6 +277,9 @@
     "lingcod": {
       "trigger": "minecraft:impossible"
     },
+    "lions_mane_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
     "loggerhead_turtle": {
       "trigger": "minecraft:impossible"
     },
@@ -280,6 +295,9 @@
     "mahi_mahi": {
       "trigger": "minecraft:impossible"
     },
+    "mauve_stinger": {
+      "trigger": "minecraft:impossible"
+    },
     "mediterranean_damselfish": {
       "trigger": "minecraft:impossible"
     },
@@ -287,6 +305,9 @@
       "trigger": "minecraft:impossible"
     },
     "mediterranean_rainbow_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "moon_jellyfish": {
       "trigger": "minecraft:impossible"
     },
     "moorish_idol": {
@@ -341,6 +362,9 @@
       "trigger": "minecraft:impossible"
     },
     "port_jackson_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "portuguese_man_o_war": {
       "trigger": "minecraft:impossible"
     },
     "powder_blue_tang": {

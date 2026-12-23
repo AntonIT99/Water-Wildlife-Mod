@@ -172,7 +172,17 @@ class EcologyTest
         Map<Fish, Integer> limited = Stock.withinBudget(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), 60);
         assertEquals(Map.of(PERCH, 29, ROACH, 10, PIKE, 2), limited);
         assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinBudget(Map.of(PERCH, 60, PIKE, 2), 0));
-        assertEquals(1.0, List.of(Guild.values()).stream().mapToDouble(Guild::share).sum(), 1.0E-9);
+        assertEquals(1.0 + Guild.DRIFTER.share(), List.of(Guild.values()).stream().mapToDouble(Guild::share).sum(), 1.0E-9);
+    }
+
+    /** Jellyfish come on top of the fish in a wide sea, but never on top of what the server may spend. */
+    @Test
+    void jellyfishTakeTheirPlacesFromTheSmallFish()
+    {
+        Fish jellyfish = fish("jellyfish", Guild.DRIFTER, 0.5, 0.0, 0.9, 200, 1);
+        assertEquals(Map.of(ROACH, 57, jellyfish, 8), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 30), 100));
+        assertEquals(Map.of(ROACH, 63, jellyfish, 2), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 2), 100));
+        assertEquals(Map.of(ROACH, 65), Stock.withinBudget(Map.of(ROACH, 200), 100));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
@@ -533,6 +543,29 @@ class EcologyTest
             assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.8, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.RIVER, 1.25, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000));
         }
+    }
+
+    @Test
+    void jellyfishKeepToTheClimateOfTheirSeas()
+    {
+        for (Habitat habitat : List.of(Species.MAUVE_STINGER_HABITAT, Species.BARREL_JELLYFISH_HABITAT, Species.COMPASS_JELLYFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+        Habitat friedEgg = Species.FRIED_EGG_JELLYFISH_HABITAT;
+        assertTrue(friedEgg.accepts(WaterKind.COAST, 0.75, 1000));
+        assertFalse(friedEgg.accepts(WaterKind.COAST, 0.5, 1000) || friedEgg.accepts(WaterKind.COAST, 1.0, 1000));
+        Habitat lionsMane = Species.LIONS_MANE_JELLYFISH_HABITAT;
+        assertTrue(lionsMane.accepts(WaterKind.SEA, 0.0, 1000) && lionsMane.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(lionsMane.accepts(WaterKind.SEA, 0.75, 1000));
+        // The deadliest is met only where the sea is warm, and near the shore.
+        Habitat box = Species.AUSTRALIAN_BOX_JELLYFISH_HABITAT;
+        assertTrue(box.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(box.accepts(WaterKind.COAST, 0.75, 1000) || box.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        Habitat manOWar = Species.PORTUGUESE_MAN_O_WAR_HABITAT;
+        assertTrue(manOWar.accepts(WaterKind.DEEP_SEA, 1.0, 1000) && manOWar.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(manOWar.accepts(WaterKind.SEA, 0.25, 1000));
     }
 
     @Test
