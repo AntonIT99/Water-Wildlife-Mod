@@ -2913,6 +2913,89 @@ public final class Species
 
     public static final FieldNotes WHALE_SHARK_NOTES = new FieldNotes(0, 1928, Food.PLANKTON, Food.FISH);
 
+    /**
+     * Length-weight relationship for total length, converted from the fork lengths of Kohler et al. (1996). 602 cm is the longest reliably
+     * measured (Christiansen et al. 2014); longer ones are estimates or refuted. Watanabe et al. (2019) measured 0.9 m per second for
+     * cruising on sharks of 2.9 to 4.3 m, and 6.7 in a burst (both in Waller et al. 2023). It breathes by swimming and mostly
+     * lives alone. Martin (2007) names it among those that lower their pectoral fins as a threat. The usual lengths and all numbers of
+     * the hunt are estimates. The sexes look alike, but females grow larger.
+     */
+    public static final FishBiology GREAT_WHITE_SHARK = new FishBiology("Carcharodon carcharias", 400.0, 380.0, 150.0, 550.0, 0.004588, 3.131, 0.25, 1.8, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.ROVING, 0.182, 0.052, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.35, 0.01, 0.6, 0.5)).withGiants(602.0).withDefence(Defence.WARNS);
+
+    /** Seas of 5 to 25 °C in all oceans, near the coast and far out, mostly not far below the surface. How rare it is, is an estimate. */
+    public static final Habitat GREAT_WHITE_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.4, 0.2, 0.85, 700, 8, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.12);
+
+    /** Depth from Wikipedia. FishBase calls its own 1280 m doubtful. */
+    public static final FieldNotes GREAT_WHITE_SHARK_NOTES = new FieldNotes(0, 1300, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship for total length, converted from the fork lengths of Kohler et al. (1996). Mature at about 300 cm, and
+     * most stay below 450; 550 is a female from Australia, and the 740 of another one was never verified. It lives alone,
+     * swims slowly and can dart for a short way: both speeds are estimates, as no measured ones were found. Martin (2007) names it
+     * among those that lower their pectoral fins as a threat. The numbers of the hunt are estimates. The sexes look alike, but
+     * females grow larger; the stripes of the young fade with age.
+     */
+    public static final FishBiology TIGER_SHARK = new FishBiology("Galeocerdo cuvier", 330.0, 320.0, 150.0, 450.0, 0.000604, 3.404, 0.25, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.ROVING, 0.157, 0.079, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.4, 0.01, 0.5, 0.5)).withGiants(550.0).withDefence(Defence.WARNS);
+
+    /** Warm seas of all oceans, on the coast, over reefs and far out. How rare it is, is an estimate. */
+    public static final Habitat TIGER_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.3), 0.45, 0.65, 1.5, 600, 6, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.12);
+
+    public static final FieldNotes TIGER_SHARK_NOTES = new FieldNotes(0, 800, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship for total length, fitted to published ones. The largest of all hammerheads: usually up to 350 cm, and the
+     * longest had 610. It lives alone. Payne et al. (2016) found that it swims rolled on its side by 50 to 75 degrees for up to
+     * nine tenths of the time, with its tall dorsal fin as a wing: the clip for swimming shows it. When a diver comes too near it lowers
+     * its pectoral fins and swims stiffly and in jerks. Both speeds and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology GREAT_HAMMERHEAD = new FishBiology("Sphyrna mokarran", 330.0, 300.0, 150.0, 460.0, 0.003798, 3.040, 0.25, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.ROVING, 0.18, 0.026, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.01, 0.5, 0.5)).withGiants(610.0).withDefence(Defence.WARNS);
+
+    /** Warm coasts, reefs and the open sea near them, all around the world. How rare it is, is an estimate. */
+    public static final Habitat GREAT_HAMMERHEAD_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.9), 0.4, 0.65, 1.5, 600, 6, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.1);
+
+    public static final FieldNotes GREAT_HAMMERHEAD_NOTES = new FieldNotes(1, 300, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship for total length, fitted to published ones. A single female measured 400 cm; most stay below 340. It
+     * lives alone, mostly near the bottom of murky, shallow water. It was filmed as it warned with lowered pectoral fins, and
+     * others tell of its gaping. Both speeds, the usual lengths and the numbers of the hunt are estimates. The sexes look alike, but females grow
+     * larger.
+     */
+    public static final FishBiology BULL_SHARK = new FishBiology("Carcharhinus leucas", 230.0, 225.0, 100.0, 340.0, 0.006121, 3.044, 0.3, 2.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.ROVING, 0.154, 0.047, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.4, 0.01, 0.6, 0.5)).withGiants(400.0).withDefence(Defence.WARNS);
+
+    /**
+     * Warm coasts, and rivers that reach the sea: the Mississippi, the Amazon, the Ganges, the Zambezi and the Brisbane River. It gets into lakes
+     * such as that of Nicaragua through their rivers, and ours mostly have none. How rare it is, above all in fresh water, is an estimate.
+     */
+    public static final Habitat BULL_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4, WaterKind.RIVER, 0.25), 0.45, 0.7, 2.05, 400, 4, 1.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.EASTERN_NORTH_AMERICA, Realm.SOUTH_AMERICA, Realm.SOUTH_ASIA, Realm.AFRICA,
+            Realm.OCEANIA)
+        .withAtMost(0.08);
+
+    public static final FieldNotes BULL_SHARK_NOTES = new FieldNotes(1, 164, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship for total length, converted from the fork lengths of Kohler et al. (1996). 380 cm is the longest that sources
+     * agree on; 6 m is refuted. Measured were 0.4 m per second for cruising and 2 at most on sharks of 1.6 m (Waller et al. 2023). Loose groups,
+     * often of one sex and size. Active by day and by night, most of all after dusk. Martin (2007) names it among those that lower their
+     * pectoral fins as a threat. The usual lengths and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology BLUE_SHARK = new FishBiology("Prionace glauca", 250.0, 220.0, 100.0, 330.0, 0.002113, 3.106, 0.24, 1.2, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.ROVING, 0.102, 0.038, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.01, 0.6, 0.5)).withGiants(380.0).withDefence(Defence.WARNS);
+
+    /** The open ocean from cool to warm, deeper where the surface is hot, now and then near a coast. How plentiful it is, is an estimate. */
+    public static final Habitat BLUE_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.6, 0.2, 0.85, 600, 10, 1.0, 60.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.2);
+
+    public static final FieldNotes BLUE_SHARK_NOTES = new FieldNotes(0, 1082, Food.FISH, Food.CEPHALOPODS);
+
     private Species()
     {}
 

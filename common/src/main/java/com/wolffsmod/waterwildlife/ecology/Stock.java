@@ -85,7 +85,7 @@ public final class Stock
         Map<Guild, Map<S, Integer>> guilds = new EnumMap<>(Guild.class);
         stock.forEach((species, amount) -> guilds.computeIfAbsent(species.habitat().guild(), guild -> new LinkedHashMap<>()).put(species, amount));
         Map<S, Integer> limited = new LinkedHashMap<>(stock);
-        // Only as many as there are, so that waters without jellyfish and giants keep all their fish.
+        // Only as many as there are, so that waters without jellyfish, giants and sharks keep all their fish.
         int onTop = guilds.entrySet().stream().filter(guild -> guild.getKey().isOnTop())
             .mapToInt(guild -> Math.min((int) Math.round(budget * guild.getKey().share()), guild.getValue().values().stream().mapToInt(Integer::intValue).sum())).sum();
         guilds.forEach((guild, amounts) -> limited.putAll(shareOut(amounts, (int) Math.round(budget * guild.share()) - (guild == Guild.SMALL_FISH ? onTop : 0))));

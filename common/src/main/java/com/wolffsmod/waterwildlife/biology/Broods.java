@@ -472,6 +472,16 @@ public final class Broods
         guessed(broods, "sperm_whale", SpawningPlace.OPEN_WATER, 9.00);
         // Bears about 300 living young. Males mature at about 25 years.
         guessed(broods, "whale_shark", SpawningPlace.OPEN_WATER, 25.00);
+        // Mature at 450 to 500 cm by FishBase, without an age, so ours is an estimate. It bears live young, so no place is told.
+        guessed(broods, "great_white_shark", SpawningPlace.OPEN_WATER, 26.00);
+        // Mature at about 300 cm by FishBase, without an age, so ours is an estimate. It bears live young, so no place is told.
+        guessed(broods, "tiger_shark", SpawningPlace.OPEN_WATER, 8.00);
+        // Mature at about 250 cm by FishBase, without an age, so ours is an estimate. It bears live young, so no place is told.
+        guessed(broods, "great_hammerhead", SpawningPlace.OPEN_WATER, 8.00);
+        // Mature at about 200 cm by FishBase, without an age, so ours is an estimate. It bears live young, so no place is told.
+        guessed(broods, "bull_shark", SpawningPlace.OPEN_WATER, 15.00);
+        // Wikipedia: females at 5 to 6 years, males at 4 to 5. It bears live young, so no place is told.
+        guessed(broods, "blue_shark", SpawningPlace.OPEN_WATER, 5.50);
         return Map.copyOf(broods);
     }
 }

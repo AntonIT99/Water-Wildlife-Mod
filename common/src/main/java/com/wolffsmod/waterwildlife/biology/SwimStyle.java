@@ -5,6 +5,11 @@ public enum SwimStyle
 {
     /** Keeps swimming about. */
     CRUISING,
+    /**
+     * Swims on and on, for large sharks that breathe by swimming. It never hovers, turns in curves, and a diver who is only near does
+     * not drive it away: now and then it comes past to have a look.
+     */
+    ROVING,
     /** Hangs still in cover for minutes and then moves to another place. */
     LURKING,
     /** Stays within a few blocks of one place, such as an anemone, for good. */

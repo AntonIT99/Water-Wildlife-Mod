@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.world.Tank;
 
@@ -38,6 +39,9 @@ final class Wariness
             return false;
         if (this.animal.biology().leap() != null && hearsBoat())
             return true;
+        // Large sharks are used to being the largest around. Only one who hurts them or rushes at them drives them away.
+        if (this.animal.biology().swimStyle() == SwimStyle.ROVING)
+            return false;
         Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
         if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.animal) > Mth.square(SNEAKING_PLAYER_DISTANCE * this.fear))
             return false;

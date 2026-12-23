@@ -92,6 +92,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
     private static final double PLAYER_MASS = 75.0;
     /** Half hearts that an animal as heavy as a player takes with one bite: as much as an iron sword. */
     private static final double PLAYER_BITE = 6.0;
+    /** The largest sharks snap in defence and let go. Even on Hard, where bites cost half as much again, one never kills an unharmed player. */
+    private static final double WORST_BITE = 13.0;
     /** A fish of this weight, in kg, is one portion. */
     private static final double PORTION = 0.1;
     /** In cm. */
@@ -292,7 +294,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /** What its bite costs, in half hearts. It follows the mass as health does: an eel of a kilogram pricks, a shark of 130 takes four hearts. */
     public double bite(double length)
     {
-        return PLAYER_BITE * Math.sqrt(massKilograms(length) / PLAYER_MASS);
+        return Math.min(WORST_BITE, PLAYER_BITE * Math.sqrt(massKilograms(length) / PLAYER_MASS));
     }
 
     /**

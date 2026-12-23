@@ -738,6 +738,33 @@ public final class WildlifeGameTests
         }).thenExecute(() -> ribbon.hurt(level.damageSources().generic(), 0.5F)).thenWaitUntil(() -> helper.assertTrue(ribbon.isHidden(), "The ribbon eel does not withdraw when hurt")).thenSucceed();
     }
 
+    /** It breathes by swimming, and a diver who stays calm does not drive it away. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 500)
+    public static void aBullSharkNeverStopsAndPassesADiver(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal shark = add(helper.getLevel(), species("bull_shark"), helper.absoluteVec(new Vec3(5.5, 3.0, 10.5)), 200.0);
+        // A kept one would take the basin for a tank.
+        shark.setSettled();
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(10.5, 2.5, 10.5)));
+        double wayInTwoSeconds = 0.3 * shark.biology().cruiseSpeed() * 2.0 * 2.0;
+        List<Vec3> places = new ArrayList<>();
+        helper.onEachTick(() ->
+        {
+            places.add(shark.position());
+            int last = places.size() - 1;
+            if (last > 100)
+                helper.assertTrue(places.get(last - 40).distanceTo(places.get(last)) > wayInTwoSeconds, "It stands still after " + last + " ticks");
+            helper.assertTrue(shark.threat() == null && shark.posture() == Posture.FREE, "It minds a diver who does nothing");
+        });
+        helper.runAfterDelay(400, () ->
+        {
+            helper.assertTrue(player.getHealth() == player.getMaxHealth(), "It has bitten");
+            player.discard();
+            helper.succeed();
+        });
+    }
+
     /** Of twelve, one that never leaps would need a chance of one in 4000. The oars are heard before anyone is close. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 200)
     public static void silverCarpLeapFromABoatAndFallBackIntoTheWater(GameTestHelper helper)

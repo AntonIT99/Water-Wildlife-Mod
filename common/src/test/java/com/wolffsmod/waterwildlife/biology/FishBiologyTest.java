@@ -52,6 +52,18 @@ class FishBiologyTest
         assertEquals(0.7, Species.MEDITERRANEAN_MORAY.bite(80.0), 0.1);
         assertEquals(3.5, Species.GREY_REEF_SHARK.bite(140.0), 0.2);
         assertEquals(9.0, Species.GREY_REEF_SHARK.bite(255.0), 0.3);
+        assertTrue(1.5 * Species.GREAT_WHITE_SHARK.bite(602.0) < 20.0);
+    }
+
+    /** Curves of Kohler et al. (1996) and others at lengths that many sharks reach. */
+    @Test
+    void largeSharksWeighWhatTheirCurvesSay()
+    {
+        assertEquals(642.0, Species.GREAT_WHITE_SHARK.massKilograms(400.0), 15.0);
+        assertEquals(164.0, Species.TIGER_SHARK.massKilograms(300.0), 5.0);
+        assertEquals(129.0, Species.GREAT_HAMMERHEAD.massKilograms(300.0), 4.0);
+        assertEquals(122.0, Species.BULL_SHARK.massKilograms(250.0), 4.0);
+        assertEquals(59.0, Species.BLUE_SHARK.massKilograms(250.0), 2.0);
     }
 
     @Test

@@ -202,6 +202,8 @@ class EcologyTest
         assertEquals(Map.of(ROACH, 57, jellyfish, 8), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 30), 100));
         assertEquals(Map.of(ROACH, 63, jellyfish, 2), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 2), 100));
         assertEquals(Map.of(ROACH, 65), Stock.withinBudget(Map.of(ROACH, 200), 100));
+        Fish shark = fish("shark", Guild.SHARK, 0.5, 0.0, 0.9, 200, 1);
+        assertEquals(Map.of(ROACH, 61, jellyfish, 2, shark, 2), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 2, shark, 2), 100));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
@@ -776,6 +778,22 @@ class EcologyTest
         Habitat barramundi = Species.BARRAMUNDI_HABITAT;
         assertTrue(barramundi.accepts(WaterKind.RIVER, 0.95, 1000) && barramundi.accepts(WaterKind.RIVER, 1.6, 1000) && barramundi.accepts(WaterKind.COAST, 1.0, 1000));
         assertFalse(barramundi.accepts(WaterKind.RIVER, 0.8, 1000) || barramundi.accepts(WaterKind.COAST, 0.75, 1000) || barramundi.accepts(WaterKind.SEA, 1.0, 1000));
+    }
+
+    @Test
+    void largeSharksKeepToTheirSeasAndOnlyTheBullSharkEntersRivers()
+    {
+        Habitat white = Species.GREAT_WHITE_SHARK_HABITAT;
+        assertTrue(white.accepts(WaterKind.SEA, 0.25, 1000) && white.accepts(WaterKind.COAST, 0.75, 1000));
+        assertFalse(white.accepts(WaterKind.SEA, 0.0, 1000) || white.accepts(WaterKind.SEA, 1.0, 1000));
+        for (Habitat habitat : List.of(Species.TIGER_SHARK_HABITAT, Species.GREAT_HAMMERHEAD_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SEA, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000) && !habitat.accepts(WaterKind.SEA, 0.5, 1000));
+        Habitat blue = Species.BLUE_SHARK_HABITAT;
+        assertTrue(blue.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !blue.accepts(WaterKind.COAST, 0.5, 1000));
+        Habitat bull = Species.BULL_SHARK_HABITAT;
+        assertTrue(bull.accepts(WaterKind.RIVER, 0.95, 1000) && bull.accepts(WaterKind.COAST, 1.0, 1000) && !bull.accepts(WaterKind.RIVER, 0.5, 1000));
+        for (Habitat habitat : List.of(white, Species.TIGER_SHARK_HABITAT, Species.GREAT_HAMMERHEAD_HABITAT, blue))
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000));
     }
 
     /** A desert river averages about 1.6, a wide savanna or desert 2. */

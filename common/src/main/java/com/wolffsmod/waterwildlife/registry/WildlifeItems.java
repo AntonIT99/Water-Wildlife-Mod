@@ -623,6 +623,18 @@ public final class WildlifeItems
 
     public static final Supplier<Item> WHALE_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("whale_shark_spawn_egg", WildlifeEntities.WHALE_SHARK, Species.WHALE_SHARK.scientificName(), 0x3F5266, 0xE6E9DC);
 
+    public static final Supplier<Item> GREAT_WHITE_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("great_white_shark_spawn_egg", WildlifeEntities.GREAT_WHITE_SHARK,
+        Species.GREAT_WHITE_SHARK.scientificName(), 0x6E757C, 0xF1F1EC);
+
+    public static final Supplier<Item> TIGER_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("tiger_shark_spawn_egg", WildlifeEntities.TIGER_SHARK, Species.TIGER_SHARK.scientificName(), 0x7D7B6C, 0x3E3C35);
+
+    public static final Supplier<Item> GREAT_HAMMERHEAD_SPAWN_EGG = ItemRegistry.spawnEgg("great_hammerhead_spawn_egg", WildlifeEntities.GREAT_HAMMERHEAD, Species.GREAT_HAMMERHEAD.scientificName(),
+        0x80775F, 0xDCD5C3);
+
+    public static final Supplier<Item> BULL_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("bull_shark_spawn_egg", WildlifeEntities.BULL_SHARK, Species.BULL_SHARK.scientificName(), 0x868B8A, 0xDEDDD4);
+
+    public static final Supplier<Item> BLUE_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("blue_shark_spawn_egg", WildlifeEntities.BLUE_SHARK, Species.BLUE_SHARK.scientificName(), 0x2C4E9E, 0xE8EDF1);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -772,6 +784,7 @@ public final class WildlifeItems
             CONGO_BLIND_BARB_SPAWN_EGG, EUROPEAN_CAVE_LOACH_SPAWN_EGG, HORNED_GOLDEN_LINE_BARBEL_SPAWN_EGG, PNAR_MAHSEER_SPAWN_EGG, COMMON_GALAXIAS_SPAWN_EGG, CREOLE_PERCH_SPAWN_EGG,
             TRAHIRA_SPAWN_EGG, GOLDEN_DORADO_SPAWN_EGG, BLOODFIN_TETRA_SPAWN_EGG, SHORT_FINNED_EEL_SPAWN_EGG, EASTERN_RAINBOWFISH_SPAWN_EGG, DESERT_PUPFISH_SPAWN_EGG, COLORADO_PIKEMINNOW_SPAWN_EGG,
             RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG, CONGO_TETRA_SPAWN_EGG,
-            UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG, BLUE_WHALE_SPAWN_EGG, SPERM_WHALE_SPAWN_EGG, WHALE_SHARK_SPAWN_EGG);
+            UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG, BLUE_WHALE_SPAWN_EGG, SPERM_WHALE_SPAWN_EGG, WHALE_SHARK_SPAWN_EGG, GREAT_WHITE_SHARK_SPAWN_EGG, TIGER_SHARK_SPAWN_EGG,
+            GREAT_HAMMERHEAD_SPAWN_EGG, BULL_SHARK_SPAWN_EGG, BLUE_SHARK_SPAWN_EGG);
     }
 }

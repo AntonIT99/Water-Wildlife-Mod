@@ -100,6 +100,9 @@
     "blue_discus": {
       "trigger": "minecraft:impossible"
     },
+    "blue_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_whale": {
       "trigger": "minecraft:impossible"
     },
@@ -113,6 +116,9 @@
       "trigger": "minecraft:impossible"
     },
     "brown_trout": {
+      "trigger": "minecraft:impossible"
+    },
+    "bull_shark": {
       "trigger": "minecraft:impossible"
     },
     "bull_trout": {
@@ -287,6 +293,12 @@
       "trigger": "minecraft:impossible"
     },
     "great_barracuda": {
+      "trigger": "minecraft:impossible"
+    },
+    "great_hammerhead": {
+      "trigger": "minecraft:impossible"
+    },
+    "great_white_shark": {
       "trigger": "minecraft:impossible"
     },
     "greenland_shark": {
@@ -587,6 +599,9 @@
       "trigger": "minecraft:impossible"
     },
     "tiger_pufferfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "tiger_shark": {
       "trigger": "minecraft:impossible"
     },
     "topmouth_gudgeon": {

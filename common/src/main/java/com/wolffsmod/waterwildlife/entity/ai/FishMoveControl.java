@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 
 import net.minecraft.util.Mth;
@@ -18,11 +19,19 @@ public class FishMoveControl extends MoveControl
     private static final float STEEPEST_TILT_OF_HUGE = 25.0F;
     private static final double ARRIVAL_OF_HUGE = 1.5;
     /** The least part of its speed that a very long one keeps in a bend: it swims a curve and does not turn on the spot. */
-    private static final double SLOWEST_BEND = 0.4;
+    private static final double SLOWEST_BEND_OF_HUGE = 0.4;
+    /** The same of one that has to swim on to breathe. */
+    private static final double SLOWEST_BEND_OF_ROVING = 0.6;
+    /** Up to this multiple of its cruising speed it is in no hurry. */
+    private static final double CALM = 1.5;
+    /** Degrees per tick of one a block long. A longer one bends in proportion to its length. */
+    private static final double CALM_TURN = 7.0;
 
     private final WildFish fish;
     private final boolean huge;
     private final float steepest;
+    private final boolean roves;
+    private final double slowestBend;
 
     public FishMoveControl(WildFish fish)
     {
@@ -30,6 +39,17 @@ public class FishMoveControl extends MoveControl
         this.fish = fish;
         this.huge = fish.biology().isHuge();
         this.steepest = this.huge ? STEEPEST_TILT_OF_HUGE : STEEPEST_TILT;
+        this.roves = fish.biology().swimStyle() == SwimStyle.ROVING;
+        this.slowestBend = this.roves ? SLOWEST_BEND_OF_ROVING : this.huge ? SLOWEST_BEND_OF_HUGE : 0.0;
+    }
+
+    /** Degrees per tick. A large shark swims curves instead of turning on the spot, narrower ones when it hunts or flees. */
+    private float turn()
+    {
+        if (!this.roves)
+            return agility(MAX_TURN);
+        double length = Math.max(1.0, this.fish.lengthInBlocks());
+        return (float) (this.speedModifier > CALM ? MAX_TURN / Math.sqrt(length) : CALM_TURN / length);
     }
 
     /** So close to its goal a fish stops. */
@@ -75,8 +95,8 @@ public class FishMoveControl extends MoveControl
         {
             float direction = (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90.0F;
             // Slower while facing the wrong way, so it turns on the spot instead of circling its goal.
-            facing = Mth.clamp(1.2 - Math.abs(Mth.degreesDifference(this.fish.getYRot(), direction)) / 90.0, this.huge ? SLOWEST_BEND : 0.0, 1.0);
-            this.fish.setYRot(rotlerp(this.fish.getYRot(), direction, agility(MAX_TURN)));
+            facing = Mth.clamp(1.2 - Math.abs(Mth.degreesDifference(this.fish.getYRot(), direction)) / 90.0, this.slowestBend, 1.0);
+            this.fish.setYRot(rotlerp(this.fish.getYRot(), direction, turn()));
             this.fish.yBodyRot = this.fish.getYRot();
             this.fish.yHeadRot = this.fish.getYRot();
         }

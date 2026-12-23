@@ -225,6 +225,11 @@ machines: just vanilla waters that feel alive.
 | Blue whale, *Balaenoptera musculus* | Open and deep sea of all climates | 17–30 m |
 | Sperm whale, *Physeter macrocephalus* | Deep sea of all climates | 7.5–18 m |
 | Whale shark, *Rhincodon typus* | Warm open and deep sea, near the surface | 4–18.8 m |
+| Great white shark, *Carcharodon carcharias* | Cold to lukewarm seas of all oceans, near the coast and far out | 150–602 cm |
+| Tiger shark, *Galeocerdo cuvier* | Lukewarm and warm seas and coasts of all oceans | 150–550 cm |
+| Great hammerhead, *Sphyrna mokarran* | Lukewarm and warm coasts and seas of all oceans | 150–610 cm |
+| Bull shark, *Carcharhinus leucas* | Warm coasts, and rivers of warm lands | 100–400 cm |
+| Blue shark, *Prionace glauca* | Open and deep seas, cold to lukewarm, of all oceans | 100–380 cm |
 
 More are on the way.
 
@@ -235,8 +240,9 @@ More are on the way.
   never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
   and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
   gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
-- **Nothing hunts you.** A grey reef shark arches its back when you come too fast; back off, and it swims away. Those that can bite do
-  so once, and only if you hurt or corner them.
+- **Nothing hunts you,** not even a great white shark. The large sharks never stop swimming, and one may pass you closely to have a
+  look. Rush at a shark and it warns you: it lowers its fins, or arches its back. Back off, and it swims away. Those that can bite do so
+  once, and only if you hurt or corner them. A great hammerhead cruises on its side, as real ones do.
 - **Mind the jellyfish.** They drift with the current, and each stings as it really does. Moon and fried egg jellyfish are harmless,
   a mauve stinger burns, a lion's mane makes you ill, and the box jellyfish of warm Indo-Pacific coasts can kill. Look out for the
   tentacles: they trail far below the bell.

@@ -30,11 +30,13 @@ import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
 import com.wolffsmod.waterwildlife.entity.BlindCaveTetra;
 import com.wolffsmod.waterwildlife.entity.BloodfinTetra;
 import com.wolffsmod.waterwildlife.entity.BlueDiscus;
+import com.wolffsmod.waterwildlife.entity.BlueShark;
 import com.wolffsmod.waterwildlife.entity.BlueWhale;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
 import com.wolffsmod.waterwildlife.entity.BrookTrout;
 import com.wolffsmod.waterwildlife.entity.BrownTrout;
+import com.wolffsmod.waterwildlife.entity.BullShark;
 import com.wolffsmod.waterwildlife.entity.BullTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
@@ -93,6 +95,8 @@ import com.wolffsmod.waterwildlife.entity.GoliathTigerfish;
 import com.wolffsmod.waterwildlife.entity.Goonch;
 import com.wolffsmod.waterwildlife.entity.GrassCarp;
 import com.wolffsmod.waterwildlife.entity.GreatBarracuda;
+import com.wolffsmod.waterwildlife.entity.GreatHammerhead;
+import com.wolffsmod.waterwildlife.entity.GreatWhiteShark;
 import com.wolffsmod.waterwildlife.entity.GreenlandShark;
 import com.wolffsmod.waterwildlife.entity.GreyReefShark;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
@@ -193,6 +197,7 @@ import com.wolffsmod.waterwildlife.entity.Tench;
 import com.wolffsmod.waterwildlife.entity.ThreeSpinedStickleback;
 import com.wolffsmod.waterwildlife.entity.TigerBarb;
 import com.wolffsmod.waterwildlife.entity.TigerPufferfish;
+import com.wolffsmod.waterwildlife.entity.TigerShark;
 import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
 import com.wolffsmod.waterwildlife.entity.Trahira;
 import com.wolffsmod.waterwildlife.entity.Tripodfish;
@@ -458,6 +463,11 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<BlueWhale>> BLUE_WHALE = giant("blue_whale", BlueWhale::new, 3.10F, 3.45F);
     public static final Supplier<EntityType<SpermWhale>> SPERM_WHALE = giant("sperm_whale", SpermWhale::new, 1.90F, 2.40F);
     public static final Supplier<EntityType<WhaleShark>> WHALE_SHARK = giant("whale_shark", WhaleShark::new, 1.70F, 1.65F);
+    public static final Supplier<EntityType<GreatWhiteShark>> GREAT_WHITE_SHARK = fish("great_white_shark", GreatWhiteShark::new, 2.60F, 0.87F);
+    public static final Supplier<EntityType<TigerShark>> TIGER_SHARK = fish("tiger_shark", TigerShark::new, 2.15F, 0.70F);
+    public static final Supplier<EntityType<GreatHammerhead>> GREAT_HAMMERHEAD = fish("great_hammerhead", GreatHammerhead::new, 2.15F, 0.54F);
+    public static final Supplier<EntityType<BullShark>> BULL_SHARK = fish("bull_shark", BullShark::new, 1.50F, 0.52F);
+    public static final Supplier<EntityType<BlueShark>> BLUE_SHARK = fish("blue_shark", BlueShark::new, 1.62F, 0.36F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -674,7 +684,12 @@ public final class WildlifeEntities
         new WildSpecies("chubbyhead_barb", CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB_HABITAT, Species.CHUBBYHEAD_BARB_NOTES),
         new WildSpecies("blue_whale", BLUE_WHALE, Species.BLUE_WHALE, Species.BLUE_WHALE_HABITAT, Species.BLUE_WHALE_NOTES),
         new WildSpecies("sperm_whale", SPERM_WHALE, Species.SPERM_WHALE, Species.SPERM_WHALE_HABITAT, Species.SPERM_WHALE_NOTES),
-        new WildSpecies("whale_shark", WHALE_SHARK, Species.WHALE_SHARK, Species.WHALE_SHARK_HABITAT, Species.WHALE_SHARK_NOTES));
+        new WildSpecies("whale_shark", WHALE_SHARK, Species.WHALE_SHARK, Species.WHALE_SHARK_HABITAT, Species.WHALE_SHARK_NOTES),
+        new WildSpecies("great_white_shark", GREAT_WHITE_SHARK, Species.GREAT_WHITE_SHARK, Species.GREAT_WHITE_SHARK_HABITAT, Species.GREAT_WHITE_SHARK_NOTES),
+        new WildSpecies("tiger_shark", TIGER_SHARK, Species.TIGER_SHARK, Species.TIGER_SHARK_HABITAT, Species.TIGER_SHARK_NOTES),
+        new WildSpecies("great_hammerhead", GREAT_HAMMERHEAD, Species.GREAT_HAMMERHEAD, Species.GREAT_HAMMERHEAD_HABITAT, Species.GREAT_HAMMERHEAD_NOTES),
+        new WildSpecies("bull_shark", BULL_SHARK, Species.BULL_SHARK, Species.BULL_SHARK_HABITAT, Species.BULL_SHARK_NOTES),
+        new WildSpecies("blue_shark", BLUE_SHARK, Species.BLUE_SHARK, Species.BLUE_SHARK_HABITAT, Species.BLUE_SHARK_NOTES));
 
     private WildlifeEntities()
     {}
@@ -920,6 +935,11 @@ public final class WildlifeEntities
         sink.accept(BLUE_WHALE.get(), WildAnimal.createAttributes().build());
         sink.accept(SPERM_WHALE.get(), WildAnimal.createAttributes().build());
         sink.accept(WHALE_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(GREAT_WHITE_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(TIGER_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(GREAT_HAMMERHEAD.get(), WildAnimal.createAttributes().build());
+        sink.accept(BULL_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLUE_SHARK.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1134,6 +1154,11 @@ public final class WildlifeEntities
         sink.register(BLUE_WHALE.get(), OpenWater::canSpawn);
         sink.register(SPERM_WHALE.get(), OpenWater::canSpawn);
         sink.register(WHALE_SHARK.get(), OpenWater::canSpawn);
+        sink.register(GREAT_WHITE_SHARK.get(), OpenWater::canSpawn);
+        sink.register(TIGER_SHARK.get(), OpenWater::canSpawn);
+        sink.register(GREAT_HAMMERHEAD.get(), OpenWater::canSpawn);
+        sink.register(BULL_SHARK.get(), OpenWater::canSpawn);
+        sink.register(BLUE_SHARK.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

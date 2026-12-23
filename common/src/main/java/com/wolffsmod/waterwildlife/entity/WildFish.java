@@ -23,6 +23,7 @@ import com.wolffsmod.waterwildlife.entity.ai.PaceGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ReturnGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RoamGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RoveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
@@ -124,12 +125,13 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(3, new CourtGoal(this));
         // A colony is no shoal: each keeps to its own burrow.
         this.goalSelector.addGoal(4, burrows ? new BurrowGoal(this) : new ShoalGoal(this));
-        if (burrows || biology().swimStyle() == SwimStyle.CRUISING)
+        if (burrows || biology().swimStyle() == SwimStyle.CRUISING || biology().swimStyle() == SwimStyle.ROVING)
             this.goalSelector.addGoal(5, new PaceGoal(this));
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
         {
             // One that finds no ground to dig in has to swim on.
             case CRUISING, BURROWING -> biology().isHuge() ? new RoamGoal(this) : new CruiseGoal(this);
+            case ROVING -> new RoveGoal(this);
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
@@ -384,7 +386,8 @@ public abstract class WildFish extends WildAnimal
     {
         String movement;
         if (isInBook())
-            movement = biology().swimStyle().liesInWait() ? "idle" : "swim";
+            // A rover's idle movement is a slow cruise. In its usual one, a great hammerhead lies on its side.
+            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING ? "idle" : "swim";
         else if (posture() == Posture.LEAPING)
             movement = "dart";
         else if (!isInWater())

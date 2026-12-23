@@ -259,6 +259,11 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.BLUE_WHALE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_whale")));
         sink.register(WildlifeEntities.SPERM_WHALE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sperm_whale")));
         sink.register(WildlifeEntities.WHALE_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("whale_shark")));
+        sink.register(WildlifeEntities.GREAT_WHITE_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_white_shark")));
+        sink.register(WildlifeEntities.TIGER_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tiger_shark")));
+        sink.register(WildlifeEntities.GREAT_HAMMERHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_hammerhead")));
+        sink.register(WildlifeEntities.BULL_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bull_shark")));
+        sink.register(WildlifeEntities.BLUE_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_shark")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

@@ -71,7 +71,7 @@ Search the web for what is still missing. The code needs:
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
 | Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
-| Swims about, hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
+| Swims about, never stops because it breathes by swimming (`ROVING`, for large sharks), hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
@@ -80,7 +80,7 @@ Search the web for what is still missing. The code needs:
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea, cave; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
-| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `GIANT` from about 5 m on, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
+| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `GIANT` from about 5 m on, `SHARK` for large sharks below that, which are few and come on top of the others, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
 | What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
 
 Sources contradict each other. For looks, trust photos over text: Wikipedia gives the saddled seabream
@@ -143,6 +143,8 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `TURTLES` in `PlaybackTest` and in
   `tools/items.py`. Tell the agent that the length is that of the shell alone.
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
+- `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
+  hammerhead, which lies on its side.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
   because icons draw the model without any movement.
 

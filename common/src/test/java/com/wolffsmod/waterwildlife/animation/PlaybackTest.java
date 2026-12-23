@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("shore_crab");
-    private static final Set<String> WARNING = Set.of("grey_reef_shark");
+    private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark");
     private static final Set<String> TURTLES = Set.of("loggerhead_turtle");
 
     private static final float EPSILON = 1.0E-4F;

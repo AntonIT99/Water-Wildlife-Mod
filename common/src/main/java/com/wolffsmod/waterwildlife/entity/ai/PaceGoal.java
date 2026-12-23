@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.SwimLevel;
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
@@ -82,7 +83,7 @@ public class PaceGoal extends Goal
                 this.fish.getMoveControl().setWantedPosition(this.target.x, this.target.y, this.target.z, this.speed);
             return;
         }
-        if (this.fish.getRandom().nextDouble() < PAUSES)
+        if (this.fish.biology().swimStyle() != SwimStyle.ROVING && this.fish.getRandom().nextDouble() < PAUSES)
         {
             // The last bit of the way it glides.
             this.target = null;

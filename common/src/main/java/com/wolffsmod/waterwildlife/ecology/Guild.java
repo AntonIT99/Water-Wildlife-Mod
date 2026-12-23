@@ -7,7 +7,9 @@ public enum Guild
     /** Jellyfish. */
     DRIFTER(0.08, true),
     /** Whales and whale sharks, too few to compete with other large fish. */
-    GIANT(0.05, true);
+    GIANT(0.05, true),
+    /** Large sharks, at the top of the food web. They are few, but among the other predators each would take the place of one. */
+    SHARK(0.05, true);
 
     private final double share;
     private final boolean onTop;

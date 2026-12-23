@@ -339,6 +339,11 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Blue whale, *Balaenoptera musculus* | Open and deep sea of all climates, without the Mediterranean | 17–27 m, rarely to 29.9, mostly around 23.5 | Alone; comes up to blow, and swims with its mouth open |
 | Sperm whale, *Physeter macrocephalus* | Deep sea of all climates, with the Mediterranean | 7.5–17 m, rarely to 18; males from 12.5 | Groups of three to five, old males alone; comes up to blow |
 | Whale shark, *Rhincodon typus* | Warm open and deep sea, without the Mediterranean | 4–13 m, rarely to 18.8, mostly around 9 | Alone near the surface; swims with its mouth open |
+| Great white shark, *Carcharodon carcharias* | Cold to lukewarm seas and coasts of all oceans | 150–550 cm, rarely to 602, mostly around 380 | Alone and rare; hunts fish and squid. Never stops swimming; may pass a diver to have a look, and lowers its fins at one who rushes at it |
+| Tiger shark, *Galeocerdo cuvier* | Lukewarm and warm seas and coasts of all oceans, not the Mediterranean | 150–450 cm, rarely to 550, mostly around 320 | Alone; hunts fish, crabs and squid. Never stops swimming; warns like the great white shark |
+| Great hammerhead, *Sphyrna mokarran* | Lukewarm and warm coasts and seas of all oceans, near the bottom | 150–460 cm, rarely to 610, mostly around 300 | Alone; hunts fish, crabs and squid. Never stops swimming, mostly rolled on its side; warns like the great white shark |
+| Bull shark, *Carcharhinus leucas* | Warm coasts, and rivers of warm lands | 100–340 cm, rarely to 400, mostly around 225 | Alone; hunts fish and crabs near the bottom. Never stops swimming; warns like the great white shark |
+| Blue shark, *Prionace glauca* | Open and deep seas, cold to lukewarm, of all oceans | 100–330 cm, rarely to 380, mostly around 220 | Alone or in loose twos and threes; hunts fish and squid. Never stops swimming; warns like the great white shark |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -447,6 +452,11 @@ animal's middle:
 - **Players:** it does not flee from divers and boats, only when hurt. It leaves nothing, and no angler catches it (`isSpared`).
 
 `withSieve` is for those that filter their food: now and then they swim with an open mouth (`SieveGoal`).
+
+Large sharks (`ROVING`) breathe by swimming, so they never stop, not even at night or in a tank. `entity/ai/RoveGoal` strings long ways through
+clear water together, each begun before the last one ends, and `FishMoveControl` lets them swim curves that are wider the longer they are. A
+player who is only near does not frighten them. Now and then one passes a diver at arm's length to have a look, up to three times, and
+then loses interest for some minutes. The `swim` of the great hammerhead lies on its side, and the field guide shows its upright `idle`.
 
 ### Defence
 
@@ -603,8 +613,8 @@ that know nothing of Minecraft and are tested without it:
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
-   and bottom dwellers have a share each, so no group crowds out another. Drifters and giants come on top, and small fish give up as many
-   places as these take. A pond too small for a whole
+   and bottom dwellers have a share each, so no group crowds out another. Drifters, giants and large sharks come on top, and small fish
+   give up as many places as these take. With `withAtMost` a species stays scarce even where it is the only one of its guild. A pond too small for a whole
    shoal has either one or none. Caves have a stock of their own, which takes nothing from the lake above, and the room
    of guilds that a cave lacks goes to those it has, because most have a single species.
    Each animal there has three times the water, for caves have little food.
