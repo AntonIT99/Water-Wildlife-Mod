@@ -805,9 +805,12 @@ public final class WildlifeGameTests
     {
         ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
         helper.assertTrue(end != null && WildlifeConfig.additionalDimensions().isEmpty(), "Needs an End and the default config");
-        BlockPos lake = lake(end, FIRST_LAKE);
         WildlifeSpawner spawner = WildlifeSpawner.of(end);
-        helper.assertTrue(spawner.kindAt(end, lake) != null, "The lake was not found");
+        BlockPos lake = lake(end, FIRST_LAKE);
+        // Dug at the height of one corner, it may lie buried under an island that begins beside it.
+        for (int region = FIRST_LAKE - 4; spawner.kindAt(end, lake) == null && region > -FIRST_LAKE; region -= 4)
+            lake = lake(end, region);
+        helper.assertTrue(spawner.kindAt(end, lake) != null, "No lake was found");
         helper.assertTrue(spawner.communityAt(end, lake).isEmpty(), "In the End live " + spawner.communityAt(end, lake).keySet());
         helper.succeed();
     }
@@ -851,10 +854,18 @@ public final class WildlifeGameTests
         ServerPlayer player = player(helper, Vec3.atCenterOf(lakeWithFish(helper.getLevel()).above(3)));
         try
         {
-            // The seed may have put the lake into an ocean.
+            // The seed may have put the lake into an ocean, or into a climate for which some realms have no species.
             Waters waters = LocalWaters.around(player).keySet().iterator().next();
-            Realm first = waters == Waters.SEA ? Realm.EASTERN_ATLANTIC : Realm.EUROPE;
-            Realm second = waters == Waters.SEA ? Realm.INDO_PACIFIC : Realm.ASIA;
+            List<Realm> settled = new ArrayList<>();
+            for (Realm realm : Realm.values())
+            {
+                region(player, "set " + realm.name().toLowerCase(Locale.ROOT), 2);
+                if (LocalWaters.around(player).get(waters) == realm)
+                    settled.add(realm);
+            }
+            helper.assertTrue(settled.size() > 1, "Only " + settled + " can be chosen");
+            Realm first = settled.get(0);
+            Realm second = settled.get(1);
             region(player, "set " + first.name().toLowerCase(Locale.ROOT), 2);
             helper.assertTrue(LocalWaters.around(player).get(waters) == first, "Around are " + LocalWaters.around(player));
             helper.assertTrue(LocalWaters.news(player) == null, "Told without the guide");
