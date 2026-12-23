@@ -7,7 +7,6 @@ import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.PosedRenderer;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -33,7 +32,7 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
 
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id)
     {
-        super(context, new DefaultedEntityGeoModel<>(id));
+        super(context, new WildFishModel<>(id, context.getResourceManager()));
         this.shadowRadius = SHADOW_RADIUS;
     }
 

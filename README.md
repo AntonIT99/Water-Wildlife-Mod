@@ -80,6 +80,10 @@ A fish needs the animations `animation.<name>.idle`, `swim`, `dart` (fleeing) an
 One that hunts also needs `gape`, which only opens the jaw. Which one plays follows from how fast the
 fish is seen to move.
 
+GeckoLib loads and draws the models, but `WildFishModel` moves their bones, with the classes in `animation`:
+GeckoLib's own animation step costs as much as all the rest of drawing a small fish. So an animation file may hold only loops
+with plain numbers, linear between keyframes, without formulas (Molang) or easings.
+
 ## Species
 
 | Species | Lives in | Lengths | Behaviour |

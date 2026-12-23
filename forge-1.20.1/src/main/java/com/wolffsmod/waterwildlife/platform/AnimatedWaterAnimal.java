@@ -4,9 +4,6 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import net.minecraft.nbt.CompoundTag;
@@ -23,22 +20,14 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * The parts of a creature whose signatures differ between the two versions: GeckoLib's animation
  * classes, synchronised data, dimensions and the first spawn. Behaviour belongs in shared subclasses.
  */
 public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEntity
 {
-    /** How long one animation takes to blend into the next, in ticks. */
-    private static final int BLEND_TICKS = 5;
-    /** A strike is over in three ticks. */
-    private static final int MOUTH_BLEND_TICKS = 2;
     private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> MOUTH_OPEN = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.BOOLEAN);
-    private static final Map<String, RawAnimation> LOOPS = new HashMap<>();
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -52,7 +41,7 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
 
     /** The full name of the animation that opens its mouth, played on top of the other one, or null if it has none. */
     @Nullable
-    protected abstract String openMouthAnimation();
+    public abstract String openMouthAnimation();
 
     /** How large this individual is, as a multiple of its model and of its entity type's hitbox. */
     public abstract float sizeScale();
@@ -110,25 +99,10 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
         return super.finalizeSpawn(level, difficulty, reason, onSpawn(group), tag);
     }
 
+    /** None, because {@link PosedModel} moves the model without them. */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers)
-    {
-        controllers
-            .add(new AnimationController<>(this, "movement", BLEND_TICKS, state -> state.setAndContinue(LOOPS.computeIfAbsent(currentAnimation(), name -> RawAnimation.begin().thenLoop(name)))));
-        String openMouth = openMouthAnimation();
-        if (openMouth != null)
-        {
-            RawAnimation opened = RawAnimation.begin().thenLoop(openMouth);
-            controllers.add(new AnimationController<>(this, "mouth", MOUTH_BLEND_TICKS, state ->
-            {
-                if (isMouthOpen())
-                    return state.setAndContinue(opened);
-                // Else it takes the next opening for the one that it has already played.
-                state.getController().forceAnimationReset();
-                return PlayState.STOP;
-            }));
-        }
-    }
+    {}
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache()

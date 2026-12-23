@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity;
 
+import com.wolffsmod.waterwildlife.animation.Playback;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
@@ -90,6 +91,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private Vec3 momentum = Vec3.ZERO;
     /** Client only: how fast it is seen to swim, in body lengths per second. */
     private float visibleSpeed;
+    /** Client only: how far it is in its movements. */
+    @Nullable
+    private Playback playback;
     private boolean moving;
     private int satedTicks;
     private int heldTicks;
@@ -651,9 +655,17 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
 
     @Nullable
     @Override
-    protected String openMouthAnimation()
+    public String openMouthAnimation()
     {
         return biology().hunting() != null ? animationPrefix() + "gape" : null;
+    }
+
+    /** Made when first drawn, because only by then a client knows the fish by the id the server gave it. */
+    public Playback playback()
+    {
+        if (this.playback == null)
+            this.playback = new Playback(getId());
+        return this.playback;
     }
 
     // ---- sound: vanilla's fish sounds, quieter for a small animal
