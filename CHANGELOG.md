@@ -64,6 +64,7 @@ New animals in the fresh waters of Europe.
   common bream dig in the mud of lakes and slow rivers.
 - Tench and wels catfish rest by day and wake up after dark. Wels are the giants of deep temperate rivers.
 - Zander hunt near the bottom of large lakes and rivers.
+- Resting fish now lie down on the bottom instead of hovering a little above it.
 
 Also:
 
