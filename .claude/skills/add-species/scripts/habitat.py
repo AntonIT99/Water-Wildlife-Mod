@@ -31,6 +31,16 @@ def find(bridge, biome):
     return None
 
 
+def settle_in(bridge):
+    """Lets fish come once the land around is there. How long that takes depends on the computer, so it cannot be hurried."""
+    areas = []
+    # The water is measured again only every few seconds, so it has to stay the same for longer than that.
+    while len(areas) < 20 and not (len(areas) > 6 and areas[-1] and all(area == areas[-1] for area in areas[-7:])):
+        bridge.wait(20)
+        areas.append(bridge.state().get('waters', {}).get('area'))
+    bridge.pass_time(400)
+
+
 def report(bridge, label, species):
     state = bridge.state()
     water = state.get('waters', {})
@@ -87,15 +97,15 @@ def main():
                 if sum(bridge.state().get('waters', {}).get('area', {}).values()) > 400:
                     break
             # The chunks around are new, and fish settle group by group.
-            bridge.wait(400)
+            bridge.pass_time(400)
         if options.region:
             # What settled on arrival under the old one goes again.
             bridge.command(f'waterwildlife region set {options.region}')
-        bridge.wait(200)
+        settle_in(bridge)
         report(bridge, f'{biome} at {place[0]} {place[1]}', options.species)
     if there:
         bridge.command('time set midnight')
-        bridge.wait(300)
+        bridge.pass_time(300)
         report(bridge, 'midnight', options.species)
         nearest = bridge.state()['fish']
         for species in options.species:

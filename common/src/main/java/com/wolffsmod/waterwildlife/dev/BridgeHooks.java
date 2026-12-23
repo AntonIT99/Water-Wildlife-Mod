@@ -75,13 +75,22 @@ public final class BridgeHooks
         // The bridge itself clicks only in containers. These two lead to the mod list.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
-        TestBridge.registerAction(WaterWildlife.MOD_ID + ".close_screen", (request, result) -> Minecraft.getInstance().setScreen(null));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".close_screen", (request, result) -> clearView());
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hover_screen",
             (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
+    }
+
+    /** For a picture: without screen, chat and notes on new recipes. The log keeps what the chat said. */
+    private static void clearView()
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.setScreen(null);
+        minecraft.gui.getChat().clearMessages(false);
+        minecraft.getToasts().clear();
     }
 
     /** As a right click does. The bridge's own input knows only blocks and buttons, but a rod is cast into the air and a bucket used on a fish. */

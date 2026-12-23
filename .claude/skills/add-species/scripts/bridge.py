@@ -77,6 +77,22 @@ class Bridge:
     def wait(self, ticks):
         self.call('wait', ticks=ticks)
 
+    def pass_time(self, ticks):
+        """Lets the game live through so many ticks, as fast as the computer can where Minecraft has /tick."""
+        if self.name != 'neoforge':
+            self.wait(ticks)
+            return
+        # The answer is only in the chat, and the chat only in the log.
+        self.command('gamerule sendCommandFeedback true')
+        before = len(self.log())
+        self.command(f'tick sprint {ticks}')
+        for _ in range(ticks // 5 + 1):
+            self.wait(5)
+            if 'ticks per second' in self.log()[before:]:
+                break
+        # Until the client has been told where everything is now.
+        self.wait(10)
+
     def shot(self, name):
         return self.call('screenshot', name=name)
 

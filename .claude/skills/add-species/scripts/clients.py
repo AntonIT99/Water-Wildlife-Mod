@@ -1,4 +1,4 @@
-"""Builds both versions and starts NeoForge's bridge client, with --both also Forge's, or ends the ones it started."""
+"""Compiles and starts NeoForge's bridge client, with --both also Forge's, or ends the ones it started."""
 import argparse
 import json
 import re
@@ -25,9 +25,8 @@ def start(stand_in, ports, biome_mods):
     busy = [port for port in ports if answers(port)]
     if busy:
         raise SystemExit(f'ports {busy} are in use. If the client is yours, run "stop" first; if not, set WILDLIFE_PORT to another port, such as 9906')
-    # The tests rightly fail while a model is missing, so they wait until all are there.
-    goal = 'assemble' if stand_in else 'build'
-    build = subprocess.run([GRADLE, 'spotlessApply', goal, '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
+    # Only what the game needs. Tests are for tools/check.py, and rightly fail while a model is missing.
+    build = subprocess.run([GRADLE, *(f':{MODULES[port]}:classes' for port in ports), '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if build.returncode:
         raise SystemExit('\n'.join(line for line in (build.stdout + build.stderr).splitlines() if re.search(r'error|FAILED|expected|went wrong|>', line))[-4000:])
     started, processes = {}, {}
@@ -35,7 +34,7 @@ def start(stand_in, ports, biome_mods):
         module = MODULES[port]
         if stand_in:
             lend_perch(module)
-        hide_tutorial(ROOT / module / 'run/bridge/options.txt')
+        prepare(ROOT / module / 'run/bridge/options.txt')
         log = open(ROOT / module / 'build' / 'bridge-client.log', 'w')
         # Without processResources, or Gradle would take the stand-in away again.
         mods = [f'-PbiomeMods={biome_mods}'] if biome_mods else []
@@ -52,10 +51,13 @@ def start(stand_in, ports, biome_mods):
         print(MODULES[port], 'is ready on', port)
 
 
-def hide_tutorial(options):
-    """The hint on how to walk would cover a corner of every picture."""
-    if options.exists():
-        options.write_text(re.sub(r'(?m)^tutorialStep:.*$', 'tutorialStep:none', options.read_text(encoding='utf-8')), encoding='utf-8')
+def prepare(options):
+    """Neither the hint on how to walk nor the menu that opens when another window comes to the front may lie over a picture."""
+    lines = options.read_text(encoding='utf-8').splitlines() if options.exists() else []
+    wanted = {'tutorialStep': 'none', 'pauseOnLostFocus': 'false'}
+    options.parent.mkdir(parents=True, exist_ok=True)
+    # The game fills in what is missing.
+    options.write_text('\n'.join([line for line in lines if line.split(':')[0] not in wanted] + [f'{name}:{value}' for name, value in wanted.items()]) + '\n', encoding='utf-8')
 
 
 def lend_perch(module):
