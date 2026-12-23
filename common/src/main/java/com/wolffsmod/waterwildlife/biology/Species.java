@@ -2315,6 +2315,103 @@ public final class Species
 
     public static final FieldNotes PORTUGUESE_MAN_O_WAR_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.PLANKTON);
 
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 35 cm without the tail fin as common and 70 as the
+     * longest. It lives alone or in small groups. In ponds and cages it moved more by day than at night. All begin as
+     * males and most become females after about three years, but both look the same. The usual length, from what length
+     * alone, speeds and group size are estimates.
+     */
+    public static final FishBiology GILTHEAD_SEABREAM = new FishBiology("Sparus aurata", 35.0, 32.0, 15.0, 60.0, 0.01202, 3.02, 0.9, 8.0, 45.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.15, 0.14, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+
+    /** Seagrass, sand and the surf zone, usually down to 30 m, also in brackish lagoons. How plentiful it is, is an estimate. */
+    public static final Habitat GILTHEAD_SEABREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.8, 0.45, 0.9, 200, 2, 1.0, 30.0, 1, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes GILTHEAD_SEABREAM_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 44 cm without the tail fin as the longest. According to the
+     * Calanques National Park females do not grow beyond 25 cm and males reach 40, so here length tells them apart; in
+     * truth there are smaller males too. Often in groups. That it rests at night, from what length all are males, the
+     * usual length, speeds and group size are estimates.
+     */
+    public static final FishBiology EAST_ATLANTIC_PEACOCK_WRASSE = new FishBiology("Symphodus tinca", 25.0, 20.0, 8.0, 38.0, 0.00933, 3.03, 1.0, 8.0, 23.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.14, 0.18, 23.0, null).withGiants(44.0);
+
+    /** Rocks and seagrass, 1 to 50 m deep, sometimes salty lagoons. How plentiful it is, is an estimate. */
+    public static final Habitat EAST_ATLANTIC_PEACOCK_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.2), 0.85, 0.6, 0.9, 150, 2, 1.0, 30.0, 1, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes EAST_ATLANTIC_PEACOCK_WRASSE_NOTES = new FieldNotes(1, 50, Food.SEA_URCHINS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 15 cm without the tail fin as the longest. By day it hangs in
+     * caves and crevices, alone or in groups, and at night it feeds outside (Bussotti and others, 2017 and 2018). A species that
+     * is active at night lies on the bottom by day, which this one does not, so ours is active always and hovers in one
+     * place. The sexes look alike. The usual length, speeds and group size are estimates.
+     */
+    public static final FishBiology CARDINALFISH = new FishBiology("Apogon imberbis", 10.0, 9.0, 4.0, 13.0, 0.01096, 3.09, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.17, 0.17, FishBiology.ONE_COLOUR, null).withGiants(15.0);
+
+    /**
+     * Shaded rocks and caves; the caves of the study lay 3 to 24 m deep. South of the Mediterranean it lives as far as the Gulf
+     * of Guinea. How plentiful it is, is an estimate.
+     */
+    public static final Habitat CARDINALFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 4, 3.0, 50.0, 4, 10)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes CARDINALFISH_NOTES = new FieldNotes(10, 200, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * Length-weight relationship and largest size follow FishBase; Fishes of the NE Atlantic and Mediterranean gives 7 to 9 cm
+     * as usual and 13 as large. It lives in great schools. That it is active by day, speeds and shoal size are estimates.
+     */
+    public static final FishBiology BIG_SCALE_SAND_SMELT = new FishBiology("Atherina boyeri", 8.0, 8.0, 3.0, 13.0, 0.00575, 3.07, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.12, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
+
+    /**
+     * Shallow coasts and lagoons. Its populations in rivers and lakes and those off England and the Netherlands are left
+     * out. How plentiful it is, is an estimate.
+     */
+    public static final Habitat BIG_SCALE_SAND_SMELT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 0.9, 0.55, 0.9, 100, 1, 0.3, 5.0, 10, 24)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BIG_SCALE_SAND_SMELT_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * FishBase gives 6 cm as common and 8.9 as the longest; its length-weight relationship comes from related species. Males
+     * that hold a territory are yellow with a black head from March to June or July, and small males take no part (de Jonge
+     * and Videler 1989), so here length tells them. That it is active by day, from what length males
+     * hold a territory and the speeds are estimates.
+     */
+    public static final FishBiology BLACK_FACED_BLENNY = new FishBiology("Tripterygion delaisi", 7.0, 6.0, 3.0, 8.9, 0.00617, 3.03, 1.0, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.14, 0.14, 6.5, null);
+
+    /** Shaded rock, under overhangs and at the mouths of caves, usually 6 to 12 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat BLACK_FACED_BLENNY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.5), 0.8, 0.6, 0.9, 100, 2, 1.0, 40.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BLACK_FACED_BLENNY_NOTES = new FieldNotes(0, 40, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 13 cm is common, 45 the longest. Catches off the Azores show it
+     * active by day, and it matures there at 14 cm (Morato and others 2007). Males hold a harem; their eyes stand
+     * farther apart. From what length all are males and the speeds are estimates. It takes small fish too; ours does
+     * not hunt.
+     */
+    public static final FishBiology WIDE_EYED_FLOUNDER = new FishBiology("Bothus podas", 16.0, 13.0, 6.0, 28.0, 0.00891, 3.05, 0.6, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING,
+        0.55, 0.03, 15.0, null).withBody(BodyPlan.FLATFISH).withGiants(45.0);
+
+    /**
+     * Sand and mud. FishBase begins at 15 m, but the studies off the Azores met it in shallow bays, and so does ours. How
+     * plentiful it is, is an estimate.
+     */
+    public static final Habitat WIDE_EYED_FLOUNDER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.5), 0.8, 0.6, 0.9, 150, 2, 1.0, 60.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes WIDE_EYED_FLOUNDER_NOTES = new FieldNotes(15, 400, Food.INVERTEBRATES, Food.FISH);
+
     private Species()
     {}
 

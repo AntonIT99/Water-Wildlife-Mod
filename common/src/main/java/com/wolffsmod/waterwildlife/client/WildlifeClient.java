@@ -217,6 +217,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.LIONS_MANE_JELLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lions_mane_jellyfish")));
         sink.register(WildlifeEntities.AUSTRALIAN_BOX_JELLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("australian_box_jellyfish")));
         sink.register(WildlifeEntities.PORTUGUESE_MAN_O_WAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("portuguese_man_o_war")));
+        sink.register(WildlifeEntities.GILTHEAD_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("gilthead_seabream")));
+        sink.register(WildlifeEntities.EAST_ATLANTIC_PEACOCK_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("east_atlantic_peacock_wrasse")));
+        sink.register(WildlifeEntities.CARDINALFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("cardinalfish")));
+        sink.register(WildlifeEntities.BIG_SCALE_SAND_SMELT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("big_scale_sand_smelt")));
+        sink.register(WildlifeEntities.BLACK_FACED_BLENNY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_faced_blenny")));
+        sink.register(WildlifeEntities.WIDE_EYED_FLOUNDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("wide_eyed_flounder")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

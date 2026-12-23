@@ -502,6 +502,24 @@ public final class WildlifeItems
     public static final Supplier<Item> PORTUGUESE_MAN_O_WAR_SPAWN_EGG = ItemRegistry.spawnEgg("portuguese_man_o_war_spawn_egg", WildlifeEntities.PORTUGUESE_MAN_O_WAR,
         Species.PORTUGUESE_MAN_O_WAR.scientificName(), 0x6C8FD8, 0xD85FA8);
 
+    public static final Supplier<Item> GILTHEAD_SEABREAM_SPAWN_EGG = ItemRegistry.spawnEgg("gilthead_seabream_spawn_egg", WildlifeEntities.GILTHEAD_SEABREAM,
+        Species.GILTHEAD_SEABREAM.scientificName(), 0xA9B4BC, 0xE3B23C);
+
+    public static final Supplier<Item> EAST_ATLANTIC_PEACOCK_WRASSE_SPAWN_EGG = ItemRegistry.spawnEgg("east_atlantic_peacock_wrasse_spawn_egg", WildlifeEntities.EAST_ATLANTIC_PEACOCK_WRASSE,
+        Species.EAST_ATLANTIC_PEACOCK_WRASSE.scientificName(), 0x9CA83A, 0x2B3FA8);
+
+    public static final Supplier<Item> CARDINALFISH_SPAWN_EGG = ItemRegistry.spawnEgg("cardinalfish_spawn_egg", WildlifeEntities.CARDINALFISH, Species.CARDINALFISH.scientificName(), 0xD8432A,
+        0x2A1612);
+
+    public static final Supplier<Item> BIG_SCALE_SAND_SMELT_SPAWN_EGG = ItemRegistry.spawnEgg("big_scale_sand_smelt_spawn_egg", WildlifeEntities.BIG_SCALE_SAND_SMELT,
+        Species.BIG_SCALE_SAND_SMELT.scientificName(), 0xB9C4A8, 0xF0F6FA);
+
+    public static final Supplier<Item> BLACK_FACED_BLENNY_SPAWN_EGG = ItemRegistry.spawnEgg("black_faced_blenny_spawn_egg", WildlifeEntities.BLACK_FACED_BLENNY,
+        Species.BLACK_FACED_BLENNY.scientificName(), 0xEFA81E, 0x14141C);
+
+    public static final Supplier<Item> WIDE_EYED_FLOUNDER_SPAWN_EGG = ItemRegistry.spawnEgg("wide_eyed_flounder_spawn_egg", WildlifeEntities.WIDE_EYED_FLOUNDER,
+        Species.WIDE_EYED_FLOUNDER.scientificName(), 0xA8987A, 0x5C86B8);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -644,6 +662,7 @@ public final class WildlifeItems
             ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG, SHORE_CRAB_SPAWN_EGG, VEILED_ANGLEMOUTH_SPAWN_EGG, PERUVIAN_ANCHOVETA_SPAWN_EGG, ALASKA_POLLOCK_SPAWN_EGG,
             SKIPJACK_TUNA_SPAWN_EGG, FLATHEAD_GREY_MULLET_SPAWN_EGG, LARGEHEAD_HAIRTAIL_SPAWN_EGG, THREE_SPINED_STICKLEBACK_SPAWN_EGG, WESTERN_MOSQUITOFISH_SPAWN_EGG, GRASS_CARP_SPAWN_EGG,
             SILVER_CARP_SPAWN_EGG, COMMON_BLEAK_SPAWN_EGG, LOGGERHEAD_TURTLE_SPAWN_EGG, GREY_REEF_SHARK_SPAWN_EGG, MOON_JELLYFISH_SPAWN_EGG, MAUVE_STINGER_SPAWN_EGG, BARREL_JELLYFISH_SPAWN_EGG,
-            FRIED_EGG_JELLYFISH_SPAWN_EGG, COMPASS_JELLYFISH_SPAWN_EGG, LIONS_MANE_JELLYFISH_SPAWN_EGG, AUSTRALIAN_BOX_JELLYFISH_SPAWN_EGG, PORTUGUESE_MAN_O_WAR_SPAWN_EGG);
+            FRIED_EGG_JELLYFISH_SPAWN_EGG, COMPASS_JELLYFISH_SPAWN_EGG, LIONS_MANE_JELLYFISH_SPAWN_EGG, AUSTRALIAN_BOX_JELLYFISH_SPAWN_EGG, PORTUGUESE_MAN_O_WAR_SPAWN_EGG, GILTHEAD_SEABREAM_SPAWN_EGG,
+            EAST_ATLANTIC_PEACOCK_WRASSE_SPAWN_EGG, CARDINALFISH_SPAWN_EGG, BIG_SCALE_SAND_SMELT_SPAWN_EGG, BLACK_FACED_BLENNY_SPAWN_EGG, WIDE_EYED_FLOUNDER_SPAWN_EGG);
     }
 }

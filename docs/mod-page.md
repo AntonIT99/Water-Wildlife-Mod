@@ -183,6 +183,12 @@ machines: just vanilla waters that feel alive.
 | Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate northern seas, near the surface; dangerous sting | 15–100 cm |
 | Australian box jellyfish, *Chironex fleckeri* | Warm Indo-Pacific coasts, by day; deadly sting | 6–30 cm |
 | Portuguese man o' war, *Physalia physalis* | Surface of temperate to warm oceans, in small fleets; dangerous sting | 6–30 cm |
+| Gilthead seabream, *Sparus aurata* | Temperate and lukewarm coasts, near the bottom | 15–70 cm |
+| East Atlantic peacock wrasse, *Symphodus tinca* | Lukewarm coasts, over rocks and seagrass | 8–44 cm |
+| Cardinalfish, *Apogon imberbis* | Lukewarm coasts and seas, near the bottom | 4–15 cm |
+| Big-scale sand smelt, *Atherina boyeri* | Lukewarm coasts, near the surface | 3–20 cm |
+| Black-faced blenny, *Tripterygion delaisi* | Lukewarm coasts, on the rocks | 3–9 cm |
+| Wide-eyed flounder, *Bothus podas* | Lukewarm coasts and seas, on sand | 6–45 cm |
 
 More are on the way.
 

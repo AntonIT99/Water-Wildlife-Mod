@@ -157,6 +157,15 @@ New animals from the most numerous fish of the world.
 - Grass carp and silver carp: large fish of the rivers and lakes of East Asia.
 - Common bleak: glittering shoals under the surface of Europe's lakes and rivers.
 
+New animals of the shallows of the Mediterranean.
+
+- Gilthead seabream: a golden band between the eyes. Alone or in small groups over sand and seagrass.
+- East Atlantic peacock wrasse: brown bands on females; large males are yellow-green, red and blue.
+- Cardinalfish: red, with two white lines across its black eye. Small groups hover in one place.
+- Big-scale sand smelt: glittering schools under the surface, close to the shore.
+- Black-faced blenny: a tiny fish that sits on the rock. Large males are yellow with a black head.
+- Wide-eyed flounder: a flatfish the colour of sand. The eyes of males stand far apart.
+
 New animals in fresh water: six fish of Japan, China and India.
 
 - Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.

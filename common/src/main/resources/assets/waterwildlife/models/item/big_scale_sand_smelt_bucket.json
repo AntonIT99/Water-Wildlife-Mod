@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/big_scale_sand_smelt_bucket"
+  }
+}

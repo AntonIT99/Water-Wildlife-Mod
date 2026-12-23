@@ -456,6 +456,24 @@ class FishBiologyTest
     }
 
     @Test
+    void fishOfMediterraneanShallowsWeighWhatIsPublished()
+    {
+        assertEquals(0.553, Species.GILTHEAD_SEABREAM.massKilograms(35.0), 0.006);
+        assertEquals(0.161, Species.EAST_ATLANTIC_PEACOCK_WRASSE.massKilograms(25.0), 0.002);
+        assertEquals(0.0135, Species.CARDINALFISH.massKilograms(10.0), 0.0001);
+        assertEquals(0.00341, Species.BIG_SCALE_SAND_SMELT.massKilograms(8.0), 3E-05);
+        assertEquals(0.00141, Species.BLACK_FACED_BLENNY.massKilograms(6.0), 1E-05);
+        assertEquals(0.0419, Species.WIDE_EYED_FLOUNDER.massKilograms(16.0), 0.0004);
+    }
+
+    @Test
+    void largeMalesOfMediterraneanShallowsHaveColoursOfTheirOwn()
+    {
+        for (FishBiology fish : List.of(Species.EAST_ATLANTIC_PEACOCK_WRASSE, Species.BLACK_FACED_BLENNY, Species.WIDE_EYED_FLOUNDER))
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+    }
+
+    @Test
     void smallLumpfishAreMales()
     {
         FishBiology lumpfish = Species.LUMPFISH;

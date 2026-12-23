@@ -76,6 +76,12 @@
     "barrel_jellyfish": {
       "trigger": "minecraft:impossible"
     },
+    "big_scale_sand_smelt": {
+      "trigger": "minecraft:impossible"
+    },
+    "black_faced_blenny": {
+      "trigger": "minecraft:impossible"
+    },
     "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
@@ -101,6 +107,9 @@
       "trigger": "minecraft:impossible"
     },
     "california_sheephead": {
+      "trigger": "minecraft:impossible"
+    },
+    "cardinalfish": {
       "trigger": "minecraft:impossible"
     },
     "channel_catfish": {
@@ -154,6 +163,9 @@
     "dwarf_gourami": {
       "trigger": "minecraft:impossible"
     },
+    "east_atlantic_peacock_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
     "eastern_blue_groper": {
       "trigger": "minecraft:impossible"
     },
@@ -203,6 +215,9 @@
       "trigger": "minecraft:impossible"
     },
     "giant_trevally": {
+      "trigger": "minecraft:impossible"
+    },
+    "gilthead_seabream": {
       "trigger": "minecraft:impossible"
     },
     "golden_mahseer": {
@@ -500,6 +515,9 @@
       "trigger": "minecraft:impossible"
     },
     "white_sturgeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "wide_eyed_flounder": {
       "trigger": "minecraft:impossible"
     },
     "yellowfin_tuna": {

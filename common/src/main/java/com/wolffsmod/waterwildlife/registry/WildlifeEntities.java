@@ -22,6 +22,8 @@ import com.wolffsmod.waterwildlife.entity.AustralianSalmon;
 import com.wolffsmod.waterwildlife.entity.Ayu;
 import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
+import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
+import com.wolffsmod.waterwildlife.entity.BlackFacedBlenny;
 import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
 import com.wolffsmod.waterwildlife.entity.BlueDiscus;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
@@ -31,6 +33,7 @@ import com.wolffsmod.waterwildlife.entity.BrownTrout;
 import com.wolffsmod.waterwildlife.entity.BullTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
+import com.wolffsmod.waterwildlife.entity.Cardinalfish;
 import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.ChinesePerch;
 import com.wolffsmod.waterwildlife.entity.ClownLoach;
@@ -48,6 +51,7 @@ import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
 import com.wolffsmod.waterwildlife.entity.DashAndDotGoatfish;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.DwarfGourami;
+import com.wolffsmod.waterwildlife.entity.EastAtlanticPeacockWrasse;
 import com.wolffsmod.waterwildlife.entity.EasternBlueGroper;
 import com.wolffsmod.waterwildlife.entity.EelTailedCatfish;
 import com.wolffsmod.waterwildlife.entity.ElectricYellowCichlid;
@@ -65,6 +69,7 @@ import com.wolffsmod.waterwildlife.entity.FrontosaCichlid;
 import com.wolffsmod.waterwildlife.entity.Garfish;
 import com.wolffsmod.waterwildlife.entity.Garibaldi;
 import com.wolffsmod.waterwildlife.entity.GiantTrevally;
+import com.wolffsmod.waterwildlife.entity.GiltheadSeabream;
 import com.wolffsmod.waterwildlife.entity.GoldenMahseer;
 import com.wolffsmod.waterwildlife.entity.GoldenPerch;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
@@ -164,6 +169,7 @@ import com.wolffsmod.waterwildlife.entity.VenustusCichlid;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
 import com.wolffsmod.waterwildlife.entity.WesternMosquitofish;
 import com.wolffsmod.waterwildlife.entity.WhiteSturgeon;
+import com.wolffsmod.waterwildlife.entity.WideEyedFlounder;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.YellowfinTuna;
 import com.wolffsmod.waterwildlife.entity.YellowmouthBarracuda;
@@ -374,6 +380,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<LionsManeJellyfish>> LIONS_MANE_JELLYFISH = fish("lions_mane_jellyfish", LionsManeJellyfish::new, 0.33F, 0.15F);
     public static final Supplier<EntityType<AustralianBoxJellyfish>> AUSTRALIAN_BOX_JELLYFISH = fish("australian_box_jellyfish", AustralianBoxJellyfish::new, 0.13F, 0.19F);
     public static final Supplier<EntityType<PortugueseManOWar>> PORTUGUESE_MAN_O_WAR = fish("portuguese_man_o_war", PortugueseManOWar::new, 0.13F, 0.11F);
+    public static final Supplier<EntityType<GiltheadSeabream>> GILTHEAD_SEABREAM = fish("gilthead_seabream", GiltheadSeabream::new, 0.23F, 0.13F);
+    public static final Supplier<EntityType<EastAtlanticPeacockWrasse>> EAST_ATLANTIC_PEACOCK_WRASSE = fish("east_atlantic_peacock_wrasse", EastAtlanticPeacockWrasse::new, 0.16F, 0.09F);
+    public static final Supplier<EntityType<Cardinalfish>> CARDINALFISH = fish("cardinalfish", Cardinalfish::new, 0.07F, 0.04F);
+    public static final Supplier<EntityType<BigScaleSandSmelt>> BIG_SCALE_SAND_SMELT = fish("big_scale_sand_smelt", BigScaleSandSmelt::new, 0.05F, 0.02F);
+    public static final Supplier<EntityType<BlackFacedBlenny>> BLACK_FACED_BLENNY = fish("black_faced_blenny", BlackFacedBlenny::new, 0.05F, 0.02F);
+    public static final Supplier<EntityType<WideEyedFlounder>> WIDE_EYED_FLOUNDER = fish("wide_eyed_flounder", WideEyedFlounder::new, 0.10F, 0.02F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -547,7 +559,14 @@ public final class WildlifeEntities
         new WildSpecies("compass_jellyfish", COMPASS_JELLYFISH, Species.COMPASS_JELLYFISH, Species.COMPASS_JELLYFISH_HABITAT, Species.COMPASS_JELLYFISH_NOTES),
         new WildSpecies("lions_mane_jellyfish", LIONS_MANE_JELLYFISH, Species.LIONS_MANE_JELLYFISH, Species.LIONS_MANE_JELLYFISH_HABITAT, Species.LIONS_MANE_JELLYFISH_NOTES),
         new WildSpecies("australian_box_jellyfish", AUSTRALIAN_BOX_JELLYFISH, Species.AUSTRALIAN_BOX_JELLYFISH, Species.AUSTRALIAN_BOX_JELLYFISH_HABITAT, Species.AUSTRALIAN_BOX_JELLYFISH_NOTES),
-        new WildSpecies("portuguese_man_o_war", PORTUGUESE_MAN_O_WAR, Species.PORTUGUESE_MAN_O_WAR, Species.PORTUGUESE_MAN_O_WAR_HABITAT, Species.PORTUGUESE_MAN_O_WAR_NOTES));
+        new WildSpecies("portuguese_man_o_war", PORTUGUESE_MAN_O_WAR, Species.PORTUGUESE_MAN_O_WAR, Species.PORTUGUESE_MAN_O_WAR_HABITAT, Species.PORTUGUESE_MAN_O_WAR_NOTES),
+        new WildSpecies("gilthead_seabream", GILTHEAD_SEABREAM, Species.GILTHEAD_SEABREAM, Species.GILTHEAD_SEABREAM_HABITAT, Species.GILTHEAD_SEABREAM_NOTES),
+        new WildSpecies("east_atlantic_peacock_wrasse", EAST_ATLANTIC_PEACOCK_WRASSE, Species.EAST_ATLANTIC_PEACOCK_WRASSE, Species.EAST_ATLANTIC_PEACOCK_WRASSE_HABITAT,
+            Species.EAST_ATLANTIC_PEACOCK_WRASSE_NOTES),
+        new WildSpecies("cardinalfish", CARDINALFISH, Species.CARDINALFISH, Species.CARDINALFISH_HABITAT, Species.CARDINALFISH_NOTES),
+        new WildSpecies("big_scale_sand_smelt", BIG_SCALE_SAND_SMELT, Species.BIG_SCALE_SAND_SMELT, Species.BIG_SCALE_SAND_SMELT_HABITAT, Species.BIG_SCALE_SAND_SMELT_NOTES),
+        new WildSpecies("black_faced_blenny", BLACK_FACED_BLENNY, Species.BLACK_FACED_BLENNY, Species.BLACK_FACED_BLENNY_HABITAT, Species.BLACK_FACED_BLENNY_NOTES),
+        new WildSpecies("wide_eyed_flounder", WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER_HABITAT, Species.WIDE_EYED_FLOUNDER_NOTES));
 
     private WildlifeEntities()
     {}
@@ -745,6 +764,12 @@ public final class WildlifeEntities
         sink.accept(LIONS_MANE_JELLYFISH.get(), WildAnimal.createAttributes().build());
         sink.accept(AUSTRALIAN_BOX_JELLYFISH.get(), WildAnimal.createAttributes().build());
         sink.accept(PORTUGUESE_MAN_O_WAR.get(), WildAnimal.createAttributes().build());
+        sink.accept(GILTHEAD_SEABREAM.get(), WildAnimal.createAttributes().build());
+        sink.accept(EAST_ATLANTIC_PEACOCK_WRASSE.get(), WildAnimal.createAttributes().build());
+        sink.accept(CARDINALFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(BIG_SCALE_SAND_SMELT.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLACK_FACED_BLENNY.get(), WildAnimal.createAttributes().build());
+        sink.accept(WIDE_EYED_FLOUNDER.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -917,6 +942,12 @@ public final class WildlifeEntities
         sink.register(LIONS_MANE_JELLYFISH.get(), OpenWater::canSpawn);
         sink.register(AUSTRALIAN_BOX_JELLYFISH.get(), OpenWater::canSpawn);
         sink.register(PORTUGUESE_MAN_O_WAR.get(), OpenWater::canSpawn);
+        sink.register(GILTHEAD_SEABREAM.get(), OpenWater::canSpawn);
+        sink.register(EAST_ATLANTIC_PEACOCK_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(CARDINALFISH.get(), OpenWater::canSpawn);
+        sink.register(BIG_SCALE_SAND_SMELT.get(), OpenWater::canSpawn);
+        sink.register(BLACK_FACED_BLENNY.get(), OpenWater::canSpawn);
+        sink.register(WIDE_EYED_FLOUNDER.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

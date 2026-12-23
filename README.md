@@ -297,6 +297,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate seas of the north | 15–100 cm wide, rarely to 210, mostly around 45 | Alone near the surface; its long tentacles poison, weaken and daze |
 | Australian box jellyfish, *Chironex fleckeri* | Shallow coasts of the warm Indo-Pacific | 6–30 cm wide, rarely to 35, mostly around 16 | Alone, by day; its sting can kill |
 | Portuguese man o' war, *Physalia physalis* | The surface of temperate to warm oceans, above all far out | Float of 6–30 cm, mostly around 18 | In small fleets that go with the wind; its long tentacles poison, weaken and daze |
+| Gilthead seabream, *Sparus aurata* | Coasts and seas of temperate and lukewarm oceans, over sand and seagrass | 15–60 cm, rarely to 70, mostly around 32 | Alone or in groups of up to 5 near the bottom by day; rests at night |
+| East Atlantic peacock wrasse, *Symphodus tinca* | Coasts and, more rarely, seas of lukewarm oceans | 8–38 cm, rarely to 44, mostly around 20 | Groups of up to 5 near the bottom by day; from 23 cm yellow-green males with red bands and blue fins; rests at night |
+| Cardinalfish, *Apogon imberbis* | Coasts and seas of lukewarm oceans, from 4 m of depth | 4–13 cm, rarely to 15, mostly around 9 | Groups of 4–10 that hover near the bottom, day and night |
+| Big-scale sand smelt, *Atherina boyeri* | Coasts and, more rarely, seas of lukewarm oceans | 3–13 cm, rarely to 20, mostly around 8 | Schools of 10–24 near the surface by day; rests at night |
+| Black-faced blenny, *Tripterygion delaisi* | Coasts and seas of lukewarm oceans, on the bottom | 3–8.9 cm, mostly around 6 | Alone or in twos, lies on the bottom by day and by night; from 6.5 cm yellow males with a black head |
+| Wide-eyed flounder, *Bothus podas* | Coasts and seas of lukewarm oceans, on the bottom | 6–28 cm, rarely to 45, mostly around 13 | Alone or in twos, lies on the bottom; from 15 cm males with eyes far apart and blue marks on the head |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

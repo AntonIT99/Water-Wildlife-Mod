@@ -388,6 +388,18 @@ public final class Broods
         guessed(broods, "australian_box_jellyfish", SpawningPlace.OPEN_WATER, 0.30);
         // Colonies are of one sex and spawn into open water. The age at maturity is an estimate.
         estimated(broods, "portuguese_man_o_war", SpawningPlace.OPEN_WATER, 0.50);
+        // FishBase: males mature in their first or second year, 1 mm eggs that hatch after two days; eggs drift.
+        published(broods, "gilthead_seabream", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase: in a nest of seaweed that the male builds; Fishes of the NE Atlantic and Mediterranean: females at 2, males at 2-3.
+        published(broods, "east_atlantic_peacock_wrasse", SpawningPlace.PLANTS, 2.00);
+        // The father broods the eggs in his mouth, in a cave (FishBase), for which there is no place of its own; the age is a guess from its size.
+        guessed(broods, "cardinalfish", SpawningPlace.ROCK, 1.00);
+        // FishBase: eggs hang on algae by threads; Fishes of the NE Atlantic and Mediterranean: mature at 1 year.
+        published(broods, "big_scale_sand_smelt", SpawningPlace.PLANTS, 1.00);
+        // FishBase: sticky threads anchor the eggs in algae; the age is an estimate from its size.
+        estimated(broods, "black_faced_blenny", SpawningPlace.PLANTS, 1.00);
+        // Fishipedia: eggs drift in open water; Morato and others 2007: half are mature at 1.7 years.
+        published(broods, "wide_eyed_flounder", SpawningPlace.OPEN_WATER, 1.70);
         return Map.copyOf(broods);
     }
 }

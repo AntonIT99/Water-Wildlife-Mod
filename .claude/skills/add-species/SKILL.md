@@ -201,7 +201,8 @@ there in three languages (`TranslationTest` checks this). A new kind of fact nee
 `client/guide/SpeciesPages` if it is published and tells the player how the animal lives. Our own estimates, such as
 speeds and shoal sizes, stay out of the guide.
 
-Then `python tools/check.py --quick`, and `python .claude/skills/add-species/scripts/pages.py <name>`: it breaks
+Then `python tools/check.py --quick`, and `python .claude/skills/add-species/scripts/pages.py <name> [<name> ...]` (names with spaces between them, and after a first
+build in this checkout, which fetches the font): it breaks
 the lines of the field guide as the game does, in all three languages, and reports a page whose text does not fit. Shorten
 the text or name fewer foods until it reports none.
 
