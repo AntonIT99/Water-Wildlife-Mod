@@ -90,6 +90,10 @@ build converts the mesh to the form GeckoLib reads, and `MeshModelFactory` turns
   It lies in the same model and uses the same texture and animations: what hangs on the bone `body_far`,
   a child of `body`, replaces from afar what hangs on `body` itself. A `_far` bone without faces hides its
   parent's, and a bone without a `_far` child looks the same from everywhere.
+- Males that are built differently, as in anglerfish, have bones of their own in the same way: `body_male`, a child of
+  `body`, replaces it and its `_far` version on a male. Without faces it hides what a male lacks. `Model.male` in
+  `meshkit.py` holds them.
+- What hangs on a bone named `…_glow`, such as `lure_glow`, gives light: it is as bright in the dark as by day.
 
 A species whose large males have colours of their own states their `maleLength` in its `FishBiology`, or `withSmallMales()`
 if males are the smaller sex, and has a

@@ -131,7 +131,7 @@ public final class Keeping
 
     public boolean isGrownUp()
     {
-        return this.fish.length() >= TankRules.matureLength(typicalLength()) - 1.0E-3;
+        return this.fish.length() >= TankRules.matureLength(typicalLength(), finalLength()) - 1.0E-3;
     }
 
     /** Infinite if it does not grow. */

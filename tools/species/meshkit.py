@@ -109,7 +109,7 @@ def sparse(lines, first, last, limit):
 
 class Model:
     def __init__(self, name, width, height):
-        self.name, self.width, self.height, self.bones, self.far = name, width, height, {}, {}
+        self.name, self.width, self.height, self.bones, self.far, self.male = name, width, height, {}, {}, {}
 
     def bone(self, name, parent, pivot):
         self.bones[name] = Bone(name, parent, pivot)
@@ -182,6 +182,12 @@ class Model:
                 if self.far[bone.name].faces:
                     far["poly_mesh"] = self.far[bone.name].json(self.width, self.height)
                 bones.append(far)
+            if bone.name in self.male:
+                # On a male, from near and afar, this child is drawn instead: `male[name]` is its Mesh, empty for what a male lacks.
+                own = {"name": f"{bone.name}_male", "parent": bone.name, "pivot": entry["pivot"]}
+                if self.male[bone.name].faces:
+                    own["poly_mesh"] = self.male[bone.name].json(self.width, self.height)
+                bones.append(own)
         return {"format_version": "1.12.0", "minecraft:geometry": [{
             "description": {"identifier": f"geometry.{self.name}", "texture_width": self.width, "texture_height": self.height,
                             "visible_bounds_width": bounds[0], "visible_bounds_height": bounds[1], "visible_bounds_offset": [0, bounds[2], 0]},

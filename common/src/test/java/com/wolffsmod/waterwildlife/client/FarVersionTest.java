@@ -15,7 +15,7 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** What replaces a bone from afar must hang on that bone, or the renderer would draw both or neither. */
+/** What replaces a bone from afar or on a male must hang on that bone, or the renderer would draw both or neither. */
 class FarVersionTest
 {
     @ParameterizedTest
@@ -32,6 +32,8 @@ class FarVersionTest
         }
         for (String name : bones.keySet())
         {
+            if (name.endsWith("_male"))
+                assertEquals(name.substring(0, name.length() - "_male".length()), bones.getAsJsonObject(name).get("parent").getAsString());
             if (name.endsWith("_far"))
             {
                 String near = name.substring(0, name.length() - "_far".length());

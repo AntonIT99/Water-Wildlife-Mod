@@ -99,7 +99,7 @@ def looks(name):
 
 def fish(name, size, angle, look=""):
     """The model from the side, or a flatfish from above, turned by an angle and fitted into a square."""
-    model = preview.Model(name)
+    model = preview.Model(name, male=look == MALE)
     model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{look}.png").convert("RGBA"))
     low, high = preview.bounds(model)
     image = preview.render(model, 0, 90 if name in FLATFISH else 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)

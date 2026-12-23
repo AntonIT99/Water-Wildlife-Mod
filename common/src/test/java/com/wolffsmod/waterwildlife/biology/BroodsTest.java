@@ -50,17 +50,17 @@ class BroodsTest
         for (FishBiology biology : all)
         {
             double young = TankRules.youngLength(biology.typicalLength());
-            double mature = TankRules.matureLength(biology.typicalLength());
             int males = 0;
             for (int i = 0; i < 400; i++)
             {
                 double grown = biology.finalLength(random, young);
-                assertTrue(grown > mature && grown <= biology.usualMaxLength(), biology.scientificName() + " grows to " + grown);
+                double mature = TankRules.matureLength(biology.typicalLength(), grown);
+                assertTrue(grown > mature && mature > young && grown <= biology.usualMaxLength(), biology.scientificName() + " grows to " + grown);
                 males += biology.isMale(grown) ? 1 : 0;
             }
             if (biology.hasMaleColours())
                 assertTrue(males > 20 && males < 380, biology.scientificName() + " has " + males + " males of 400");
-            assertFalse(biology.isMale(young) && biology.isMale(mature) && biology.hasMaleColours() && males == 400, biology.scientificName());
+            assertFalse(biology.isMale(young) && biology.hasMaleColours() && males == 400, biology.scientificName());
         }
     }
 }

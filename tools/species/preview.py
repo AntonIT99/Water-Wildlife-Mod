@@ -39,13 +39,20 @@ class Bone:
 
 
 class Model:
-    def __init__(self, name, assets=ASSETS, far=False):
+    def __init__(self, name, assets=ASSETS, far=False, male=False):
         geometry = json.loads((assets / f"geo/entity/{name}.geo.json").read_text("utf-8"))["minecraft:geometry"][0]
         self.bones = {entry["name"]: Bone(entry) for entry in geometry["bones"]}
         # Each bone with a simpler version is drawn from near or from afar, as in the game.
         for simple in [bone for bone in self.bones if bone.endswith("_far")]:
             self.bones[simple.removesuffix("_far") if far else simple].polys = []
-        self.texture = np.asarray(Image.open(assets / f"textures/entity/{name}.png").convert("RGBA"))
+        # Males that are built differently have bones of their own, which replace a bone and its simpler version.
+        for own in [bone for bone in self.bones if bone.endswith("_male")]:
+            other = own.removesuffix("_male")
+            for bone in (other, f"{other}_far") if male else (own,):
+                if bone in self.bones:
+                    self.bones[bone].polys = []
+        sex = "_male" if male and (assets / f"textures/entity/{name}_male.png").exists() else ""
+        self.texture = np.asarray(Image.open(assets / f"textures/entity/{name}{sex}.png").convert("RGBA"))
         size = geometry["description"]
         assert (size["texture_width"], size["texture_height"]) == self.texture.shape[1::-1], "texture size differs from the model's"
         path = assets / f"animations/entity/{name}.animation.json"
@@ -105,6 +112,11 @@ def camera(yaw, pitch):
     return right, np.cross(right, forward), forward
 
 
+def glows(bone):
+    """Whether it gives light of its own, in the game and here."""
+    return bone.endswith(("_glow", "_glow_far"))
+
+
 def render(model, yaw=0, pitch=0, animation=None, time=0.0, scale=220, size=(1000, 520), centre=(0, 0.75, 0), light="game", background=BACKGROUND, heading=0):
     """`heading` turns the animal under the game's two lights: at 0 its flanks face east and west and get the least light, at 90 the most."""
     width, height = size
@@ -141,7 +153,7 @@ def render(model, yaw=0, pitch=0, animation=None, time=0.0, scale=220, size=(100
                 keep = (texel[:, 3] > 25) & (z < depth[ys, xs])
                 ys, xs = ys[keep], xs[keep]
                 depth[ys, xs] = z[keep]
-                image[ys, xs] = np.clip(texel[keep, :3] * shade, 0, 255)
+                image[ys, xs] = np.clip(texel[keep, :3] * shade * (1.0 if light != "dark" or glows(name) else 0.12), 0, 255)
     return Image.fromarray(image)
 
 
@@ -214,12 +226,14 @@ if __name__ == "__main__":
     parser.add_argument("--time", type=float, default=0.0)
     parser.add_argument("--scale", type=float, default=260)
     parser.add_argument("--far", action="store_true", help="draw the simple version that is seen from afar")
+    parser.add_argument("--male", action="store_true", help="draw the male, if males have bones or a texture of their own")
+    parser.add_argument("--light", choices=["game", "flat", "dark"], default="game", help="with --view; in the dark only bones named *_glow keep their light")
     parser.add_argument("--only", choices=["stills", "strips"])
     args = parser.parse_args()
-    fish = Model(args.name, far=args.far)
+    fish = Model(args.name, far=args.far, male=args.male)
     target = Path(args.out)
     if args.view:
-        render(fish, *args.view, animation=args.anim, time=args.time, scale=args.scale).save(target)
+        render(fish, *args.view, animation=args.anim, time=args.time, scale=args.scale, light=args.light).save(target)
     else:
         target.mkdir(parents=True, exist_ok=True)
         if args.only != "strips":

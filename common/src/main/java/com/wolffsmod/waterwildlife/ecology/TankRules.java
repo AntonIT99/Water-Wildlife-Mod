@@ -111,6 +111,13 @@ public record TankRules(double spacePerFish, double growthSpeed)
         return MATURE * typicalLength;
     }
 
+    /** The same for one that stays far smaller than most of its kind, as the dwarf males of anglerfish do. */
+    public static double matureLength(double typicalLength, double finalLength)
+    {
+        double mature = matureLength(typicalLength);
+        return finalLength > mature ? mature : MATURE * finalLength;
+    }
+
     /** From the first day until it can spawn. Days in the game stand for months, but slow species stay the slower ones. */
     public static double daysToMaturity(double years)
     {
@@ -128,8 +135,8 @@ public record TankRules(double spacePerFish, double growthSpeed)
      */
     public double grow(double length, double typicalLength, double finalLength, double years, double days, double limit)
     {
-        double mature = matureLength(typicalLength);
-        if (days <= 0.0 || this.growthSpeed == 0.0 || length >= finalLength || finalLength <= mature)
+        double mature = matureLength(typicalLength, finalLength);
+        if (days <= 0.0 || this.growthSpeed == 0.0 || length >= finalLength)
             return length;
         double rate = Math.log((finalLength - youngLength(typicalLength)) / (finalLength - mature)) / daysToMaturity(years);
         double left = days * this.growthSpeed;
@@ -149,10 +156,10 @@ public record TankRules(double spacePerFish, double growthSpeed)
     /** Days until it can spawn, if nothing holds it up. */
     public double daysLeft(double length, double typicalLength, double finalLength, double years)
     {
-        double mature = matureLength(typicalLength);
+        double mature = matureLength(typicalLength, finalLength);
         if (length >= mature)
             return 0.0;
-        if (this.growthSpeed == 0.0 || finalLength <= mature)
+        if (this.growthSpeed == 0.0)
             return Double.POSITIVE_INFINITY;
         double rate = Math.log((finalLength - youngLength(typicalLength)) / (finalLength - mature)) / daysToMaturity(years);
         return Math.log((finalLength - length) / (finalLength - mature)) / (rate * this.growthSpeed);

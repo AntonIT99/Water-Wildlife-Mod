@@ -148,6 +148,12 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return hasMaleColours() && length < this.maleLength == this.smallMales && (!this.smallMales || length >= this.minLength);
     }
 
+    /** Whether males stay so small that none is ever as long as a female: there is no fish of a length in between. */
+    public boolean hasDwarfMales()
+    {
+        return this.smallMales && this.maleLength < TankRules.matureLength(this.typicalLength);
+    }
+
     /** A length that shows a male, for a picture of both sexes. */
     public double maleExample()
     {
@@ -205,18 +211,22 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /**
      * A length for a new individual: half of them are shorter than the typical one and half are longer.
      * Each side has a spread of its own, because most species grow much further beyond their usual
-     * length than they stay below it. A few are giants beyond that, most of them by little.
+     * length than they stay below it. A few are giants beyond that, most of them by little. Of a species with dwarf males
+     * every other one is such a male.
      */
     public double randomLength(RandomSource random)
     {
+        if (hasDwarfMales() && random.nextBoolean())
+            return this.minLength + random.nextDouble() * 0.98 * (this.maleLength - this.minLength);
         if (this.maxLength > this.usualMaxLength && random.nextInt(GIANT_ODDS) == 0)
         {
             double share = random.nextDouble();
             return this.usualMaxLength + share * share * (this.maxLength - this.usualMaxLength);
         }
         double deviations = random.nextGaussian();
-        double limit = deviations < 0.0 ? this.minLength : this.usualMaxLength;
-        return usualLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT);
+        double shortest = hasDwarfMales() ? this.maleLength : this.minLength;
+        double limit = deviations < 0.0 ? shortest : this.usualMaxLength;
+        return Math.max(shortest, usualLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT));
     }
 
     /**

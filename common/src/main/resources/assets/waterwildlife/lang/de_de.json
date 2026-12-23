@@ -274,6 +274,8 @@
   "guide.waterwildlife.lesser_sand_eel": "Kein Aal, nur so schlank. Ganze Schwärme tauchen zum Schutz in den Sand ein und verbringen dort die Nacht.",
   "guide.waterwildlife.level.burrowing": "schaut aus seiner Höhle",
   "guide.waterwildlife.level.crawling": "kriecht über den Grund",
+  "guide.waterwildlife.level.deep": "im freien Wasser der Tiefe",
+  "guide.waterwildlife.level.deep_by_day": "tags tief, nachts weiter oben",
   "guide.waterwildlife.level.midwater": "im freien Wasser",
   "guide.waterwildlife.level.near_bottom": "nahe am Grund",
   "guide.waterwildlife.level.near_surface": "nahe der Oberfläche",

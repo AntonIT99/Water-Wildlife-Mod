@@ -274,6 +274,8 @@
   "guide.waterwildlife.lesser_sand_eel": "Not an eel, though as slender. Whole schools dive into the sand to hide, and spend the night buried there.",
   "guide.waterwildlife.level.burrowing": "peers out of its burrow",
   "guide.waterwildlife.level.crawling": "crawls over the bottom",
+  "guide.waterwildlife.level.deep": "in open water, far down",
+  "guide.waterwildlife.level.deep_by_day": "deep by day, higher at night",
   "guide.waterwildlife.level.midwater": "in open water",
   "guide.waterwildlife.level.near_bottom": "near the bottom",
   "guide.waterwildlife.level.near_surface": "near the surface",

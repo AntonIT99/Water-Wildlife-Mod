@@ -19,12 +19,16 @@ import net.minecraft.util.Mth;
  *
  * <p>
  * Its model holds a second, much simpler skin for fish that are small on the screen: a bone "body" that
- * looks different from afar has a child "body_far" with what to draw instead, or with nothing.
+ * looks different from afar has a child "body_far" with what to draw instead, or with nothing. In the same way
+ * "body_male" replaces it on a male, from near and afar, in a species whose males are built differently. A bone
+ * "lure_glow" gives light of its own.
  */
 public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
 {
     private static final float SHADOW_RADIUS = 0.08F;
     private static final String FAR = "_far";
+    private static final String MALE = "_male";
+    private static final String GLOW = "_glow";
     /** Pixels from snout to tail below which nobody can tell the two skins apart. */
     private static final float FAR_BELOW = 32.0F;
 
@@ -32,6 +36,7 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
     private static final float RAISED = 0.01F;
 
     private boolean far;
+    private boolean male;
 
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id)
     {
@@ -43,6 +48,7 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
     public void render(T fish, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light)
     {
         this.far = lengthOnScreen(fish) < FAR_BELOW;
+        this.male = fish.isMale();
         // Read right after this. One that has gone into the ground would leave its shadow behind.
         this.shadowRadius = fish.isHidden() ? 0.0F : SHADOW_RADIUS;
         super.render(fish, yaw, partialTick, poseStack, buffers, light);
@@ -64,23 +70,30 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
     @Override
     protected boolean isDrawn(GeoBone bone)
     {
-        return this.far ? !hasFarVersion(bone) : !isFarVersion(bone);
+        if (isVersion(bone, MALE))
+            return this.male;
+        boolean isFar = isVersion(bone, FAR);
+        if (this.male && hasVersion(isFar ? bone.getParent() : bone, MALE))
+            return false;
+        return this.far ? !hasVersion(bone, FAR) : !isFar;
     }
 
-    private static boolean isFarVersion(GeoBone bone)
+    @Override
+    protected boolean isGlowing(GeoBone bone)
     {
-        return bone.getName().endsWith(FAR);
+        return isVersion(bone, GLOW) || isVersion(bone, GLOW + FAR);
     }
 
-    private static boolean hasFarVersion(GeoBone bone)
+    private static boolean isVersion(GeoBone bone, String ending)
+    {
+        return bone.getName().endsWith(ending);
+    }
+
+    private static boolean hasVersion(GeoBone bone, String ending)
     {
         for (GeoBone child : bone.getChildBones())
-        {
-            if (isFarVersion(child))
-            {
+            if (isVersion(child, ending))
                 return true;
-            }
-        }
         return false;
     }
 

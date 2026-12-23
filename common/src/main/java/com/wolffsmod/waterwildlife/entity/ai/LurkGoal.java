@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-/** Hangs still among water plants, as an ambush hunter does, and seldom moves to another place. */
+/** Hangs still among water plants or in the dark, as an ambush hunter does, and seldom moves to another place. */
 public class LurkGoal extends Goal
 {
     private static final int SHORTEST_WAIT = 1200;
@@ -64,10 +65,15 @@ public class LurkGoal extends Goal
         this.fish.getNavigation().stop();
     }
 
-    /** The first place with cover, or else the lowest one. */
+    /** The first place with cover, or else the lowest one. A fish of the deep needs neither: the dark hides it in open water. */
     @Nullable
     private Vec3 findPlace()
     {
+        if (this.fish.biology().swimLevel() == SwimLevel.DEEP && this.fish.tank() == null)
+        {
+            Vec3 place = BehaviorUtils.getRandomSwimmablePos(this.fish, 10, 4);
+            return place == null ? null : CruiseGoal.farDown(this.fish, place);
+        }
         Vec3 lowest = null;
         for (int i = 0; i < PLACES_TO_COMPARE; i++)
         {

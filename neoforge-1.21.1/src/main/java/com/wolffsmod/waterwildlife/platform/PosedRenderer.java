@@ -7,6 +7,7 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 
@@ -26,12 +27,15 @@ public abstract class PosedRenderer<T extends Entity & GeoEntity> extends GeoEnt
     /** Whether to draw what hangs on this bone itself; the bones below it are asked for one by one. */
     protected abstract boolean isDrawn(GeoBone bone);
 
+    /** Whether what hangs on this bone itself gives light, so that it is as bright in the dark as by day. */
+    protected abstract boolean isGlowing(GeoBone bone);
+
     @Override
     public void renderCubesOfBone(PoseStack poseStack, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour)
     {
         if (isDrawn(bone))
         {
-            super.renderCubesOfBone(poseStack, bone, buffer, light, overlay, colour);
+            super.renderCubesOfBone(poseStack, bone, buffer, isGlowing(bone) ? LightTexture.FULL_BRIGHT : light, overlay, colour);
         }
     }
 
