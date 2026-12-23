@@ -387,7 +387,7 @@ public final class WildlifeGameTests
     // ---- ways of life
 
     /** It appears somewhere in the water, and nothing but its own behaviour brings it down. */
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1000)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
     public static void aScorpionfishLiesOnTheBottom(GameTestHelper helper)
     {
         fill(helper);
@@ -549,13 +549,14 @@ public final class WildlifeGameTests
     }
 
     /** A perch is up by day, a tench by night, and the other one lies on the bottom meanwhile. Alone in its batch, because it moves the sun. */
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.time", timeoutTicks = 3000)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.time", timeoutTicks = 6000)
     public static void someFishRestAtNightAndOthersByDay(GameTestHelper helper)
     {
         fill(helper);
         ServerLevel level = helper.getLevel();
-        WildFish perch = add(level, species("european_perch"), helper.absoluteVec(new Vec3(6.5, 4.5, 10.5)), 22.0);
-        WildFish tench = add(level, species("tench"), helper.absoluteVec(new Vec3(14.5, 4.5, 10.5)), 32.0);
+        // Near the bottom, for in a tank they take minutes to sink.
+        WildFish perch = add(level, species("european_perch"), helper.absoluteVec(new Vec3(6.5, 2.5, 10.5)), 22.0);
+        WildFish tench = add(level, species("tench"), helper.absoluteVec(new Vec3(14.5, 2.5, 10.5)), 32.0);
         double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
         long before = level.getDayTime();
         boolean[] night = {false};

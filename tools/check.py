@@ -149,7 +149,7 @@ def gradle(*arguments):
         lines = log.read_text(encoding='utf-8', errors='replace').splitlines()
         if any('stop command received' in line for line in lines):
             print('Gradle was stopped from outside: run this again')
-        print('\n'.join(line[:300] for line in lines if re.search(r'error:|FAILED|expected|went wrong|^> |disappeared', line))[-4000:], f'\nall of it: {log}')
+        print('\n'.join(line[:300] for line in lines if re.search(r'error:|FAILED$|went wrong|^> (?!Task |Run with|Get more|Process )|^\s+.*(expected|Error)', line))[-4000:], f'\nall of it: {log}')
     return done.returncode == 0
 
 
