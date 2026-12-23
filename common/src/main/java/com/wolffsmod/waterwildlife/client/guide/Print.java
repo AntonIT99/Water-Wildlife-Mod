@@ -5,6 +5,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** Writes a page from top to bottom, in ink rather than in the colours of a menu. */
 final class Print
 {
@@ -52,6 +55,12 @@ final class Print
         write(text, HEADING_INK, 0);
     }
 
+    /** A heading that is a name. */
+    void name(Component name)
+    {
+        write(splitName(this.font, name, GuideScreen.PRINT_WIDTH), HEADING_INK, 0);
+    }
+
     void text(Component text)
     {
         write(text, INK, 0);
@@ -70,10 +79,38 @@ final class Print
 
     private void write(Component text, int ink, int indent)
     {
-        for (FormattedCharSequence line : this.font.split(text, GuideScreen.PRINT_WIDTH - indent))
+        write(this.font.split(text, GuideScreen.PRINT_WIDTH - indent), ink, indent);
+    }
+
+    private void write(List<FormattedCharSequence> lines, int ink, int indent)
+    {
+        for (FormattedCharSequence line : lines)
         {
             this.graphics.drawString(this.font, line, this.x + indent, this.y, ink, false);
             this.y += LINE;
         }
+    }
+
+    /** The game breaks lines only at spaces, or else in the middle of a word, while many German names have a hyphen. */
+    static List<FormattedCharSequence> splitName(Font font, Component name, int width)
+    {
+        List<FormattedCharSequence> lines = new ArrayList<>();
+        String line = "";
+        for (String part : name.getString().split("(?<=[ -])"))
+        {
+            if (!line.isEmpty() && font.width(styled(line + part, name)) > width)
+            {
+                lines.addAll(font.split(styled(line, name), width));
+                line = "";
+            }
+            line += part;
+        }
+        lines.addAll(font.split(styled(line, name), width));
+        return lines;
+    }
+
+    private static Component styled(String part, Component name)
+    {
+        return Component.literal(part.stripTrailing()).withStyle(name.getStyle());
     }
 }

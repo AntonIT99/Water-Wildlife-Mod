@@ -170,6 +170,41 @@ public final class WildlifeGameTests
         helper.succeed();
     }
 
+    // ---- movement
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void clownfishKeepToTheirCoral(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(6000);
+        BlockPos coral = new BlockPos(5, 2, 5);
+        helper.setBlock(coral, Blocks.TUBE_CORAL_BLOCK);
+        helper.setBlock(coral.above(), Blocks.TUBE_CORAL);
+        Vec3 home = helper.absoluteVec(Vec3.atCenterOf(coral.above()));
+        List<WildFish> group = new ArrayList<>();
+        for (int i = 0; i < 3; i++)
+            group.add(add(helper.getLevel(), species("ocellaris_clownfish"), helper.absoluteVec(new Vec3(10.5 + i * 0.5, 4.5, 10.5)), 8.0));
+        // Time to find the coral and to swim there.
+        int settled = 400;
+        double[] way = new double[1];
+        Vec3[] last = new Vec3[1];
+        helper.onEachTick(() ->
+        {
+            if (helper.getTick() < settled)
+                return;
+            for (WildFish fish : group)
+                helper.assertTrue(fish.position().distanceTo(home) < 5.0, "A clownfish is " + fish.position().distanceTo(home) + " blocks from its coral");
+            Vec3 now = group.get(0).position();
+            way[0] += last[0] == null ? 0.0 : now.distanceTo(last[0]);
+            last[0] = now;
+        });
+        helper.runAtTickTime(1000, () ->
+        {
+            helper.assertTrue(way[0] > 1.0, "The clownfish swam only " + way[0] + " blocks");
+            helper.succeed();
+        });
+    }
+
     // ---- fishing
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)

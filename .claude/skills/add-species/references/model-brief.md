@@ -83,4 +83,4 @@ DONE MEANS: the files exist, the generator reproduces them, the limits are kept,
 unchanged, and you have looked at the final previews from every angle and in every animation. Report
 briefly: face count (full and far), texture size, the paths of your 3-5 best previews, and honestly what is still
 weak. Give as shares of the length: greatest body width, body height without fins, and the height at which the jaws
-meet above the lowest point of the body.
+meet above y = 0 (not above the belly: with long fins below it the two differ).

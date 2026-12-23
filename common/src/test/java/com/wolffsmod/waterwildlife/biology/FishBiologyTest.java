@@ -60,6 +60,19 @@ class FishBiologyTest
     }
 
     @Test
+    void reefFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.0074, Species.OCELLARIS_CLOWNFISH.massKilograms(8.0), 0.0001);
+        assertEquals(0.167, Species.REGAL_BLUE_TANG.massKilograms(20.0), 0.002);
+        assertEquals(0.193, Species.MOORISH_IDOL.massKilograms(21.0), 0.002);
+        assertEquals(0.716, Species.EMPEROR_ANGELFISH.massKilograms(40.0), 0.01);
+        // The heaviest on record weighed 2.7 kg, at a length above our longest.
+        assertTrue(Species.BULLETHEAD_PARROTFISH.massKilograms(48.6) < 2.7);
+        // 1.4 kg and 45.7 cm are the largest on record.
+        assertTrue(Species.RED_LIONFISH.massKilograms(45.7) > 0.9 && Species.RED_LIONFISH.massKilograms(45.7) < 1.4);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

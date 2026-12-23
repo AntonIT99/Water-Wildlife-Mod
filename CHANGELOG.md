@@ -16,12 +16,13 @@ The field guide.
 
 The first release: catch and keep.
 
-- Nine species that settle the waters where they really live: European perch, common roach and northern pike in rivers,
+- Fifteen species that settle the waters where they really live: European perch, common roach and northern pike in rivers,
   lakes and swamps; saddled and two-banded seabream, Mediterranean damselfish, Mediterranean rainbow wrasse, salema and
-  dusky grouper along lukewarm coasts.
+  dusky grouper along lukewarm coasts; ocellaris clownfish, regal blue tang, Moorish idol, emperor angelfish, bullethead
+  parrotfish and red lionfish on warm reefs.
 - Every fish has a length of its own, and its size, health and speed follow from it.
-- Fish shoal, flee, rest at night by their kind, and pike and grouper hunt smaller fish.
-- Rainbow wrasses change colour as they grow: from 18 cm they are males in green, blue and orange.
+- Fish shoal, flee, rest at night by their kind, and pike, grouper and lionfish hunt smaller fish. Clownfish keep to their coral.
+- Rainbow wrasses and parrotfish change colour as they grow: large ones are males in bright colours.
 - Fishing brings up what lives in that water. Real fish come to the bait, and the one that bites is the one you catch.
 - Fish drop themselves, with their length and weight. Crafting cuts them into fillets, more of them the heavier the fish.
 - Water buckets pick up fish of up to 40 cm. A fish set free from a bucket stays and keeps its length.

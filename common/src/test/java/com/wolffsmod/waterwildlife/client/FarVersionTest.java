@@ -20,7 +20,7 @@ class FarVersionTest
 {
     @ParameterizedTest
     @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream", "mediterranean_damselfish", "mediterranean_rainbow_wrasse", "salema",
-        "dusky_grouper"})
+        "dusky_grouper", "ocellaris_clownfish", "regal_blue_tang", "moorish_idol", "emperor_angelfish", "bullethead_parrotfish", "red_lionfish"})
     void farVersionHangsOnWhatItReplacesAndIsMuchSimpler(String species) throws IOException
     {
         int replaced = 0;

@@ -136,6 +136,76 @@ public final class Species
      */
     public static final Habitat DUSKY_GROUPER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.7, 0.6, 0.9, 300, 4, 3.0, 40.0, 1, 1);
 
+    /**
+     * FishBase gives 11 cm as the longest and the length-weight relationship, which it derives from
+     * related species. It lives in small groups in an anemone and hardly leaves it; the largest is the female. By
+     * night it rests in there. How far it strays from its host, common length, speeds and group size are estimates.
+     */
+    public static final FishBiology OCELLARIS_CLOWNFISH = new FishBiology("Amphiprion ocellaris", 8.0, 8.0, 4.0, 11.0, 0.01445, 3.0, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.16, 0.30, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Reefs and lagoons of the eastern Indian Ocean and the western Pacific, 1 to 15 m deep. The bottom of the game's
+     * warm oceans, where its corals are, lies a little deeper. How plentiful it is, is an estimate.
+     */
+    public static final Habitat OCELLARIS_CLOWNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.4), 0.8, 0.9, 1.5, 150, 2, 1.0, 25.0, 2, 5);
+
+    /**
+     * FishBase, species 6017, gives 31 cm as the longest and the length-weight relationship, which it derives from
+     * related species. Loose groups feed on plankton a little above the bottom by day and hide among branching corals
+     * at night. Common length, speeds and group size are estimates.
+     */
+    public static final FishBiology REGAL_BLUE_TANG = new FishBiology("Paracanthurus hepatus", 20.0, 20.0, 8.0, 31.0, 0.02291, 2.97, 1.1, 8.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.24, FishBiology.ONE_COLOUR, null);
+
+    /** Clear outer reefs from East Africa to Samoa, 2 to 40 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat REGAL_BLUE_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.6), 0.8, 0.9, 1.5, 200, 3, 2.0, 40.0, 3, 10);
+
+    /**
+     * FishBase, species 5950, gives 21 cm as common, 23 as the longest and the length-weight relationship, which it
+     * derives from related species. It mostly roams the reef in twos and threes and rests at the bottom by night.
+     * Speeds are estimates.
+     */
+    public static final FishBiology MOORISH_IDOL = new FishBiology("Zanclus cornutus", 20.0, 19.0, 10.0, 23.0, 0.01738, 3.06, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.17, 0.51, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs and lagoons of the whole Indian and Pacific Ocean, from the shallows down. How plentiful it is, is an estimate. */
+    public static final Habitat MOORISH_IDOL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.3), 0.8, 0.9, 1.5, 200, 2, 1.0, 40.0, 1, 3);
+
+    /**
+     * FishBase, species 6504, gives 40 cm as the longest and the length-weight relationship. The young are dark blue
+     * with white rings and change colour at 8 to 12 cm (Australian Museum); only the coloured adults are here. It
+     * lives alone or in pairs, by day. Common length and speeds are estimates.
+     */
+    public static final FishBiology EMPEROR_ANGELFISH = new FishBiology("Pomacanthus imperator", 30.0, 28.0, 12.0, 40.0, 0.01738, 2.88, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.30, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs with rich coral from the Red Sea to the Tuamotus, 1 to 100 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat EMPEROR_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.2), 0.7, 0.9, 1.5, 250, 3, 2.0, 50.0, 1, 2);
+
+    /**
+     * The length-weight relationship follows FishBase, which gives 48.6 cm to the fork of the tail as the longest;
+     * such giants are left out. Females and small males wear reddish brown and graze in groups by day; large fish are
+     * males in blue and green. The length at which they change, common length, speeds and group size are estimates.
+     */
+    public static final FishBiology BULLETHEAD_PARROTFISH = new FishBiology("Chlorurus spilurus", 25.0, 24.0, 10.0, 40.0, 0.01202, 3.04, 1.0, 8.0, 27.0, 12, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.17, 0.19, 27.0, null);
+
+    /** Reefs and lagoons of the western and central Pacific, where it is one of the most common grazers. */
+    public static final Habitat BULLETHEAD_PARROTFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.9, 0.9, 1.5, 200, 2, 1.0, 30.0, 4, 10);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 45.7 cm as the longest. It lives alone, hovers in cover
+     * and hunts mostly at dusk and dawn, but at night and by day too. Fish are 78 % of what it eats by volume (Morris
+     * and Akins 2009), and wild ones eat far more than the amounts long assumed from captive ones (Green, Akins and
+     * Côté 2011). Common length, speeds, the prey sizes, the daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8));
+
+    /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
+    public static final Habitat RED_LIONFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.7, 0.9, 1.5, 200, 2, 2.0, 50.0, 1, 1);
+
     private Species()
     {}
 }

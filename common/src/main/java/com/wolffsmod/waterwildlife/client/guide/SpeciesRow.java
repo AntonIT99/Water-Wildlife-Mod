@@ -45,7 +45,7 @@ final class SpeciesRow extends Button
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         // A long name takes two lines beside its icon.
         Font font = Minecraft.getInstance().font;
-        List<FormattedCharSequence> lines = font.split(getMessage(), getWidth() - ICON - 4);
+        List<FormattedCharSequence> lines = Print.splitName(font, getMessage(), getWidth() - ICON - 4);
         int y = getY() + (lines.size() > 1 ? 0 : 5);
         for (FormattedCharSequence line : lines.subList(0, Math.min(2, lines.size())))
         {

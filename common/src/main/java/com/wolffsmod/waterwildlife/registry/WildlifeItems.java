@@ -51,6 +51,24 @@ public final class WildlifeItems
     public static final Supplier<Item> DUSKY_GROUPER_SPAWN_EGG = ItemRegistry.spawnEgg("dusky_grouper_spawn_egg", WildlifeEntities.DUSKY_GROUPER, Species.DUSKY_GROUPER.scientificName(), 0x4A3023,
         0xD8C98A);
 
+    public static final Supplier<Item> OCELLARIS_CLOWNFISH_SPAWN_EGG = ItemRegistry.spawnEgg("ocellaris_clownfish_spawn_egg", WildlifeEntities.OCELLARIS_CLOWNFISH,
+        Species.OCELLARIS_CLOWNFISH.scientificName(), 0xF07A1E, 0xF4F2EA);
+
+    public static final Supplier<Item> REGAL_BLUE_TANG_SPAWN_EGG = ItemRegistry.spawnEgg("regal_blue_tang_spawn_egg", WildlifeEntities.REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG.scientificName(),
+        0x1F4FD8, 0xF7D21E);
+
+    public static final Supplier<Item> MOORISH_IDOL_SPAWN_EGG = ItemRegistry.spawnEgg("moorish_idol_spawn_egg", WildlifeEntities.MOORISH_IDOL, Species.MOORISH_IDOL.scientificName(), 0xF6E27A,
+        0x15151A);
+
+    public static final Supplier<Item> EMPEROR_ANGELFISH_SPAWN_EGG = ItemRegistry.spawnEgg("emperor_angelfish_spawn_egg", WildlifeEntities.EMPEROR_ANGELFISH,
+        Species.EMPEROR_ANGELFISH.scientificName(), 0x2A3FA0, 0xF5C832);
+
+    public static final Supplier<Item> BULLETHEAD_PARROTFISH_SPAWN_EGG = ItemRegistry.spawnEgg("bullethead_parrotfish_spawn_egg", WildlifeEntities.BULLETHEAD_PARROTFISH,
+        Species.BULLETHEAD_PARROTFISH.scientificName(), 0x3FA79A, 0xE58A6B);
+
+    public static final Supplier<Item> RED_LIONFISH_SPAWN_EGG = ItemRegistry.spawnEgg("red_lionfish_spawn_egg", WildlifeEntities.RED_LIONFISH, Species.RED_LIONFISH.scientificName(), 0x9C2F22,
+        0xF1E3D3);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
 
@@ -116,6 +134,7 @@ public final class WildlifeItems
     public static List<Supplier<Item>> spawnEggs()
     {
         return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG, MEDITERRANEAN_DAMSELFISH_SPAWN_EGG,
-            MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG);
+            MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG, OCELLARIS_CLOWNFISH_SPAWN_EGG, REGAL_BLUE_TANG_SPAWN_EGG, MOORISH_IDOL_SPAWN_EGG,
+            EMPEROR_ANGELFISH_SPAWN_EGG, BULLETHEAD_PARROTFISH_SPAWN_EGG, RED_LIONFISH_SPAWN_EGG);
     }
 }

@@ -45,7 +45,7 @@ final class SpeciesPages
 
     private static void printAnimal(Print page, WildSpecies species, Journal.Entry entry)
     {
-        page.heading(species.type().get().getDescription().copy().withStyle(ChatFormatting.BOLD));
+        page.name(species.type().get().getDescription().copy().withStyle(ChatFormatting.BOLD));
         page.faded(Component.literal(species.biology().scientificName()).withStyle(ChatFormatting.ITALIC));
         page.space(3);
         page.text(Component.translatable(KEY + species.id()));
@@ -105,6 +105,11 @@ final class SpeciesPages
     {
         if (biology.solitaryLength() <= biology.minLength())
             return "alone";
-        return biology.solitaryLength() == FishBiology.NEVER_SOLITARY ? "shoal" : "shoal_when_young";
+        if (biology.solitaryLength() != FishBiology.NEVER_SOLITARY)
+            return "shoal_when_young";
+        // A pair of angelfish or the few clownfish of one anemone are no shoal.
+        if (biology.maxShoal() <= 2)
+            return "pair";
+        return biology.maxShoal() <= 5 ? "small_group" : "shoal";
     }
 }

@@ -10,6 +10,7 @@ import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
 import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
+import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
@@ -145,7 +146,12 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
         this.goalSelector.addGoal(4, new ShoalGoal(this));
-        this.goalSelector.addGoal(5, biology().swimStyle() == SwimStyle.LURKING ? new LurkGoal(this) : new CruiseGoal(this));
+        this.goalSelector.addGoal(5, switch (biology().swimStyle())
+        {
+            case CRUISING -> new CruiseGoal(this);
+            case LURKING -> new LurkGoal(this);
+            case HOMEBOUND -> new HomeGoal(this);
+        });
     }
 
     // ---- length and what follows from it

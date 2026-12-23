@@ -100,6 +100,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Mediterranean rainbow wrasse, *Coris julis* | Coasts and shallow seas of lukewarm oceans | 7–24 cm, mostly around 14 | Small groups near the bottom by day; from 18 cm males in bright colours of their own, alone; rests at night |
 | Salema, *Sarpa salpa* | Coasts and shallow seas of lukewarm oceans | 12–45 cm, mostly around 25 | Shoals of 6–18 near the bottom by day; rests at night |
 | Dusky grouper, *Epinephelus marginatus* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 20–120 cm, mostly around 60 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 35 % of its own length |
+| Ocellaris clownfish, *Amphiprion ocellaris* | Coasts and shallow seas of warm oceans | 4–11 cm, mostly around 8 | Groups of 2–5 that never leave their home, a coral if there is one within 8 blocks; rests at night |
+| Regal blue tang, *Paracanthurus hepatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 8–31 cm, mostly around 20 | Groups of 3–10 near the bottom by day; rests at night |
+| Moorish idol, *Zanclus cornutus* | Coasts and shallow seas of warm oceans | 10–23 cm, mostly around 19 | Alone or in twos and threes near the bottom by day; rests at night |
+| Emperor angelfish, *Pomacanthus imperator* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–40 cm, mostly around 28 | Alone or in pairs near the bottom by day; rests at night |
+| Bullethead parrotfish, *Chlorurus spilurus* | Coasts and shallow seas of warm oceans | 10–40 cm, mostly around 24 | Groups of 4–10 near the bottom by day; from 27 cm males in blue and green, alone; rests at night |
+| Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -118,8 +124,8 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 
 A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind
 included. Only a hungry one looks for prey, within 10 blocks, and it tries another place more often than a
-sated one. It swims up, creeps the last stretch, strikes from about its own length away, holds the catch
-crosswise, turns it round and swallows it head first. In 3 of 10 strikes of a pike and 4 of 10 of a grouper the
+sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish from a third of it, holds the catch
+crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a lionfish, 3 of a pike and 4 of a grouper the
 prey notices in time and darts aside; then the hunter waits for half a minute. Everything it could eat nearby
 flees.
 

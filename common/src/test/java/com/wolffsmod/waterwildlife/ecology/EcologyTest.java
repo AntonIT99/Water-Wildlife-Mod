@@ -221,6 +221,18 @@ class EcologyTest
     }
 
     @Test
+    void reefFishKeepToWarmCoastsAndSeas()
+    {
+        for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,
+            Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 0.75, 1000));
+        }
+    }
+
+    @Test
     void pikeLivesInColdAndTemperateFreshWater()
     {
         Habitat pike = Species.NORTHERN_PIKE_HABITAT;

@@ -24,13 +24,19 @@ machines: just vanilla waters that feel alive.
 | Mediterranean rainbow wrasse, *Coris julis* | Lukewarm coasts, near the bottom | 7–24 cm |
 | Salema, *Sarpa salpa* | Lukewarm coasts, near the bottom | 12–45 cm |
 | Dusky grouper, *Epinephelus marginatus* | Lukewarm coasts, near the bottom | 20–120 cm |
+| Ocellaris clownfish, *Amphiprion ocellaris* | Warm coasts, at a coral | 4–11 cm |
+| Regal blue tang, *Paracanthurus hepatus* | Warm coasts, near the bottom | 8–31 cm |
+| Moorish idol, *Zanclus cornutus* | Warm coasts, near the bottom | 10–23 cm |
+| Emperor angelfish, *Pomacanthus imperator* | Warm coasts, near the bottom | 12–40 cm |
+| Bullethead parrotfish, *Chlorurus spilurus* | Warm coasts, near the bottom | 10–40 cm |
+| Red lionfish, *Pterois volitans* | Warm coasts, near the bottom | 12–45 cm |
 
 More are on the way.
 
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
-  plants, then strike at smaller fish.
+  plants, then strike at smaller fish. Clownfish never leave their coral.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 
 ## Fishing

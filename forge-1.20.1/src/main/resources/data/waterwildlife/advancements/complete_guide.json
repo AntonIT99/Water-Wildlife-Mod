@@ -13,10 +13,16 @@
     "frame": "challenge"
   },
   "criteria": {
+    "bullethead_parrotfish": {
+      "trigger": "minecraft:impossible"
+    },
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
     "dusky_grouper": {
+      "trigger": "minecraft:impossible"
+    },
+    "emperor_angelfish": {
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
@@ -28,7 +34,19 @@
     "mediterranean_rainbow_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "moorish_idol": {
+      "trigger": "minecraft:impossible"
+    },
     "northern_pike": {
+      "trigger": "minecraft:impossible"
+    },
+    "ocellaris_clownfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_lionfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "regal_blue_tang": {
       "trigger": "minecraft:impossible"
     },
     "saddled_seabream": {

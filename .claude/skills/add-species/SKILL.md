@@ -37,7 +37,7 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Males or old fish in other colours, and from what length | `maleLength`, with a texture `<name>_male.png`; all others get `ONE_COLOUR` |
-| Swims about or lies in wait | `SwimStyle` |
+| Swims about, lies in wait, or stays at one home such as an anemone | `SwimStyle` |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
@@ -149,7 +149,8 @@ running shows the old build, and that has cost hours.
 - **Habitat:** visit waters where it belongs and the nearest ones where it does not. `--biomes` finds seas
   and swamps; rivers and lakes need `--at`, because no biome says "lake" and a river biome says nothing
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
-  river -484,-740; desert river -32,10976; lukewarm coast with a river mouth 6800,800. A large swamp: `--seed 2 --at=-288,1824`.
+  river -484,-740; desert river -32,10976; lukewarm coast with a river mouth 6800,800;
+  warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
 - **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as

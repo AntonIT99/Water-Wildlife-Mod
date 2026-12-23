@@ -1,12 +1,18 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:bullethead_parrotfish_bucket",
     "waterwildlife:common_roach_bucket",
     "waterwildlife:dusky_grouper_bucket",
+    "waterwildlife:emperor_angelfish_bucket",
     "waterwildlife:european_perch_bucket",
     "waterwildlife:mediterranean_damselfish_bucket",
     "waterwildlife:mediterranean_rainbow_wrasse_bucket",
+    "waterwildlife:moorish_idol_bucket",
     "waterwildlife:northern_pike_bucket",
+    "waterwildlife:ocellaris_clownfish_bucket",
+    "waterwildlife:red_lionfish_bucket",
+    "waterwildlife:regal_blue_tang_bucket",
     "waterwildlife:saddled_seabream_bucket",
     "waterwildlife:salema_bucket",
     "waterwildlife:two_banded_seabream_bucket"

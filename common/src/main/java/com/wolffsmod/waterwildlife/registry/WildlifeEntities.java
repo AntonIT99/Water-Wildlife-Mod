@@ -1,12 +1,18 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
+import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
+import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
+import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
+import com.wolffsmod.waterwildlife.entity.RedLionfish;
+import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
@@ -38,6 +44,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<MediterraneanRainbowWrasse>> MEDITERRANEAN_RAINBOW_WRASSE = fish("mediterranean_rainbow_wrasse", MediterraneanRainbowWrasse::new, 0.10F, 0.05F);
     public static final Supplier<EntityType<Salema>> SALEMA = fish("salema", Salema::new, 0.20F, 0.115F);
     public static final Supplier<EntityType<DuskyGrouper>> DUSKY_GROUPER = fish("dusky_grouper", DuskyGrouper::new, 0.52F, 0.275F);
+    public static final Supplier<EntityType<OcellarisClownfish>> OCELLARIS_CLOWNFISH = fish("ocellaris_clownfish", OcellarisClownfish::new, 0.05F, 0.05F);
+    public static final Supplier<EntityType<RegalBlueTang>> REGAL_BLUE_TANG = fish("regal_blue_tang", RegalBlueTang::new, 0.13F, 0.10F);
+    public static final Supplier<EntityType<MoorishIdol>> MOORISH_IDOL = fish("moorish_idol", MoorishIdol::new, 0.13F, 0.19F);
+    public static final Supplier<EntityType<EmperorAngelfish>> EMPEROR_ANGELFISH = fish("emperor_angelfish", EmperorAngelfish::new, 0.20F, 0.18F);
+    public static final Supplier<EntityType<BulletheadParrotfish>> BULLETHEAD_PARROTFISH = fish("bullethead_parrotfish", BulletheadParrotfish::new, 0.16F, 0.10F);
+    public static final Supplier<EntityType<RedLionfish>> RED_LIONFISH = fish("red_lionfish", RedLionfish::new, 0.20F, 0.19F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
@@ -47,7 +59,13 @@ public final class WildlifeEntities
         new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT),
         new WildSpecies("mediterranean_damselfish", MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH_HABITAT),
         new WildSpecies("mediterranean_rainbow_wrasse", MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT),
-        new WildSpecies("salema", SALEMA, Species.SALEMA, Species.SALEMA_HABITAT), new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT));
+        new WildSpecies("salema", SALEMA, Species.SALEMA, Species.SALEMA_HABITAT), new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT),
+        new WildSpecies("ocellaris_clownfish", OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH_HABITAT),
+        new WildSpecies("regal_blue_tang", REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG_HABITAT),
+        new WildSpecies("moorish_idol", MOORISH_IDOL, Species.MOORISH_IDOL, Species.MOORISH_IDOL_HABITAT),
+        new WildSpecies("emperor_angelfish", EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH_HABITAT),
+        new WildSpecies("bullethead_parrotfish", BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH_HABITAT),
+        new WildSpecies("red_lionfish", RED_LIONFISH, Species.RED_LIONFISH, Species.RED_LIONFISH_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -86,6 +104,12 @@ public final class WildlifeEntities
         sink.accept(MEDITERRANEAN_RAINBOW_WRASSE.get(), WildFish.createAttributes().build());
         sink.accept(SALEMA.get(), WildFish.createAttributes().build());
         sink.accept(DUSKY_GROUPER.get(), WildFish.createAttributes().build());
+        sink.accept(OCELLARIS_CLOWNFISH.get(), WildFish.createAttributes().build());
+        sink.accept(REGAL_BLUE_TANG.get(), WildFish.createAttributes().build());
+        sink.accept(MOORISH_IDOL.get(), WildFish.createAttributes().build());
+        sink.accept(EMPEROR_ANGELFISH.get(), WildFish.createAttributes().build());
+        sink.accept(BULLETHEAD_PARROTFISH.get(), WildFish.createAttributes().build());
+        sink.accept(RED_LIONFISH.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -99,6 +123,12 @@ public final class WildlifeEntities
         sink.register(MEDITERRANEAN_RAINBOW_WRASSE.get(), OpenWater::canSpawn);
         sink.register(SALEMA.get(), OpenWater::canSpawn);
         sink.register(DUSKY_GROUPER.get(), OpenWater::canSpawn);
+        sink.register(OCELLARIS_CLOWNFISH.get(), OpenWater::canSpawn);
+        sink.register(REGAL_BLUE_TANG.get(), OpenWater::canSpawn);
+        sink.register(MOORISH_IDOL.get(), OpenWater::canSpawn);
+        sink.register(EMPEROR_ANGELFISH.get(), OpenWater::canSpawn);
+        sink.register(BULLETHEAD_PARROTFISH.get(), OpenWater::canSpawn);
+        sink.register(RED_LIONFISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

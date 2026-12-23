@@ -36,11 +36,11 @@ import net.minecraft.util.RandomSource;
  * @param swimLevel
  *            where in the water it keeps
  * @param swimStyle
- *            whether it keeps swimming or lies in wait
+ *            whether it keeps swimming, lies in wait or stays at a home
  * @param bodyWidth
  *            greatest width of the body without fins, as a share of the total length
  * @param mouthHeight
- *            how high the jaws meet above the lowest point of the body, as a share of the total length
+ *            how high the jaws meet above y = 0 of the model, as a share of the total length: long fins below the belly count
  * @param maleLength
  *            length from which all of them are males in colours of their own, in cm; {@link #ONE_COLOUR} if size does
  *            not show in the colours. Those are the texture of the species with "_male" added to its name

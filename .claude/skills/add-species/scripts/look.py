@@ -17,7 +17,7 @@ def main():
     parser.add_argument('species', help='for example saddled_seabream')
     parser.add_argument('folder', type=Path, help='where the pictures go; outside the repository')
     options = parser.parse_args()
-    latin, model, smallest, largest, shoal = facts(options.species)
+    latin, model, smallest, largest, shoal, mouth = facts(options.species)
     options.folder.mkdir(parents=True, exist_ok=True)
     bridge = Bridge(options.port)
     kind = 'waterwildlife:' + options.species
@@ -40,7 +40,7 @@ def main():
         print(shutil.copy(taken, options.folder / file), flush=True)
 
     def still(x, z, length, of=kind, y=-57):
-        answer = bridge.command(f'summon {of} {x} {y} {z} {{{STILL},Length:{length}d,Rotation:[90f,0f]}}')
+        answer = bridge.command(f'summon {of} {x:.4f} {y} {z:.4f} {{{STILL},Length:{length}d,Rotation:[90f,0f]}}')
         if not (isinstance(answer, dict) and answer.get('ok')):
             raise SystemExit(f'could not summon {of}: {answer}')
 
@@ -57,19 +57,22 @@ def main():
     bridge.wait(200)
 
     size = model / 100
-    middle = -57 + size * 0.2
+    # A fish with long fins below the belly floats high above its feet.
+    middle = -57 + size * max(0.2, mouth)
+    # Back from a high fish, and never so close to a tiny one that the game cuts its near side away.
+    away = max(size * max(1.0, mouth / 0.35), 0.14)
     still(0.5, 0.5, model)
     bridge.wait(20)
-    photo('side', 0.5, middle, 0.5 - 0.8 * size, 0, 0)
-    photo('front', 0.5 - 0.6 * size, middle + 0.2 * size, 0.5 - 0.6 * size, -45, 13)
-    photo('above', 0.5 + 0.55 * size, middle + 0.6 * size, 0.5 - 0.6 * size, 42, 36)
+    photo('side', 0.5, middle, 0.5 - 0.8 * away, 0, 0)
+    photo('front', 0.5 - 0.6 * away, middle + 0.2 * away, 0.5 - 0.6 * away, -45, 13)
+    photo('above', 0.5 + 0.55 * away, middle + 0.6 * away, 0.5 - 0.6 * away, 42, 36)
     clear()
 
     # Three headings under visible hitboxes: along each axis and between them.
     bridge.call('action', name='waterwildlife.hitboxes', shown='true')
     for number, turn in enumerate((90, 135, 180)):
         x = 0.5 + (1 - number) * 1.1 * size
-        bridge.command(f'summon {kind} {x} -57 2.5 {{{STILL},Length:{model}d,Rotation:[{turn}f,0f]}}')
+        bridge.command(f'summon {kind} {x:.4f} -57 2.5 {{{STILL},Length:{model}d,Rotation:[{turn}f,0f]}}')
     bridge.wait(20)
     photo('hitboxes', 0.5, middle + 0.9 * size, 2.5 - 1.6 * size, 0, 28)
     bridge.call('action', name='waterwildlife.hitboxes', shown='false')
@@ -83,7 +86,7 @@ def main():
         x -= length / 100 * 0.625
         still(x, 1.5 + width * 0.5, length, of)
         x -= length / 100 * 0.625
-    bridge.command(f'summon minecraft:cod {x - 0.85} -57 {1.5 + width * 0.5} {{{STILL},Rotation:[90f,0f]}}')
+    bridge.command(f'summon minecraft:cod {x - 0.85:.4f} -57 {1.5 + width * 0.5:.4f} {{{STILL},Rotation:[90f,0f]}}')
     bridge.wait(20)
     photo('sizes', 0.5, -56.95, 1.5, 0, 0)
     clear()
@@ -108,12 +111,13 @@ def main():
     try:
         for language in ('en_us', 'de_de', 'fr_fr'):
             texts = json.loads((ROOT / f'common/src/main/resources/assets/waterwildlife/lang/{language}.json').read_text(encoding='utf-8'))
-            egg = texts[f'item.waterwildlife.{options.species}_spawn_egg']
+            # A German egg joins the words of the name with hyphens, so that the name with its space finds only the fish.
+            items = {texts[f'item.waterwildlife.{options.species}{of}'] for of in ('', '_spawn_egg')}
             bridge.call('action', name='waterwildlife.language', code=language)
             bridge.wait(160)
             for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
                 found = bridge.call('action', name='waterwildlife.creative_search', text=text)
-                print(bridge.name, language, text, 'found' if egg in found.get('result', {}).get('found', []) else f'NOT FOUND: {found}', flush=True)
+                print(bridge.name, language, text, 'found' if items & set(found.get('result', {}).get('found', [])) else f'NOT FOUND: {found}', flush=True)
             # Caught, because then the pages hold the most text.
             guide(f'guide_{language}', largest)
         guide('guide_unseen', 0)

@@ -1,12 +1,18 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:bullethead_parrotfish",
     "waterwildlife:common_roach",
     "waterwildlife:dusky_grouper",
+    "waterwildlife:emperor_angelfish",
     "waterwildlife:european_perch",
     "waterwildlife:mediterranean_damselfish",
     "waterwildlife:mediterranean_rainbow_wrasse",
+    "waterwildlife:moorish_idol",
     "waterwildlife:northern_pike",
+    "waterwildlife:ocellaris_clownfish",
+    "waterwildlife:red_lionfish",
+    "waterwildlife:regal_blue_tang",
     "waterwildlife:saddled_seabream",
     "waterwildlife:salema",
     "waterwildlife:two_banded_seabream"
