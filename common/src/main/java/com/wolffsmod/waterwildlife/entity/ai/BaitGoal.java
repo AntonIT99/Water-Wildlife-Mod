@@ -166,7 +166,7 @@ public class BaitGoal extends Goal
         Vec3 way = target.subtract(from);
         Vec3 beyond = target.add(way.normalize().scale(0.5 * this.fish.lengthInBlocks()));
         this.fish.getNavigation().stop();
-        this.fish.getMoveControl().setWantedPosition(beyond.x, target.y, beyond.z, speed);
+        this.fish.getMoveControl().setWantedPosition(beyond.x, target.y - this.fish.biology().mouthHeight() * this.fish.lengthInBlocks(), beyond.z, speed);
     }
 
     private boolean reaches(Vec3 target)

@@ -16,13 +16,25 @@
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
+    "dusky_grouper": {
+      "trigger": "minecraft:impossible"
+    },
     "european_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "mediterranean_damselfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "mediterranean_rainbow_wrasse": {
       "trigger": "minecraft:impossible"
     },
     "northern_pike": {
       "trigger": "minecraft:impossible"
     },
     "saddled_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "salema": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {

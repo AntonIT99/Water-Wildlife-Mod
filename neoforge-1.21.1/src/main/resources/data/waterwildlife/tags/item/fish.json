@@ -2,9 +2,13 @@
   "replace": false,
   "values": [
     "waterwildlife:common_roach",
+    "waterwildlife:dusky_grouper",
     "waterwildlife:european_perch",
+    "waterwildlife:mediterranean_damselfish",
+    "waterwildlife:mediterranean_rainbow_wrasse",
     "waterwildlife:northern_pike",
     "waterwildlife:saddled_seabream",
+    "waterwildlife:salema",
     "waterwildlife:two_banded_seabream"
   ]
 }

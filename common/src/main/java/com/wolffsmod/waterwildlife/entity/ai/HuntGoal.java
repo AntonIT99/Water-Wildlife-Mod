@@ -208,7 +208,7 @@ public class HuntGoal extends Goal
     /** With the mouth, not with the middle of the body. */
     private void swimAt(WildFish target, double speed)
     {
-        this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - WildFish.MOUTH_HEIGHT * this.fish.lengthInBlocks(), target.getZ(), speed);
+        this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - this.fish.biology().mouthHeight() * this.fish.lengthInBlocks(), target.getZ(), speed);
     }
 
     private void hold(WildFish target)

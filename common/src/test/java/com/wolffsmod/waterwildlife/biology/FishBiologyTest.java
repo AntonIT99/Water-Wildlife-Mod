@@ -49,6 +49,28 @@ class FishBiologyTest
     }
 
     @Test
+    void mediterraneanFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.024, Species.MEDITERRANEAN_DAMSELFISH.massKilograms(13.0), 0.001);
+        assertEquals(0.059, Species.MEDITERRANEAN_RAINBOW_WRASSE.massKilograms(18.0), 0.001);
+        assertEquals(0.368, Species.SALEMA.massKilograms(30.0), 0.005);
+        // The heaviest grouper on record weighed 60 kg; the longest was 150 cm.
+        assertTrue(Species.DUSKY_GROUPER.massKilograms(150.0) > 45.0 && Species.DUSKY_GROUPER.massKilograms(150.0) < 60.0);
+        assertEquals(11.0, Species.DUSKY_GROUPER.health(120.0), 1.0);
+    }
+
+    @Test
+    void onlySomeWrassesAreLargeMales()
+    {
+        RandomSource random = RandomSource.create(2);
+        FishBiology wrasse = Species.MEDITERRANEAN_RAINBOW_WRASSE;
+        int males = 0;
+        for (int i = 0; i < 10_000; i++)
+            males += wrasse.randomLength(random) >= wrasse.maleLength() ? 1 : 0;
+        assertTrue(males > 500 && males < 2_500, "males: " + males);
+    }
+
+    @Test
     void healthGrowsWithTheFishAndIsNeverZero()
     {
         assertEquals(1.0, PERCH.health(12.0));

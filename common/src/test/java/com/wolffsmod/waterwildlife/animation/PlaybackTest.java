@@ -114,7 +114,8 @@ class PlaybackTest
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream"})
+    @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream", "mediterranean_damselfish", "mediterranean_rainbow_wrasse", "salema",
+        "dusky_grouper"})
     void everySpeciesHasItsMovementsAndTheyLoopWithoutAJump(String species) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

@@ -2,9 +2,13 @@ package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
+import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
+import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
+import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
+import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.EntityRegistry;
@@ -30,13 +34,20 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<TwoBandedSeabream>> TWO_BANDED_SEABREAM = fish("two_banded_seabream", TwoBandedSeabream::new, 0.14F, 0.10F);
     public static final Supplier<EntityType<NorthernPike>> NORTHERN_PIKE = fish("northern_pike", NorthernPike::new, 0.39F, 0.115F);
     public static final Supplier<EntityType<CommonRoach>> COMMON_ROACH = fish("common_roach", CommonRoach::new, 0.13F, 0.075F);
+    public static final Supplier<EntityType<MediterraneanDamselfish>> MEDITERRANEAN_DAMSELFISH = fish("mediterranean_damselfish", MediterraneanDamselfish::new, 0.08F, 0.055F);
+    public static final Supplier<EntityType<MediterraneanRainbowWrasse>> MEDITERRANEAN_RAINBOW_WRASSE = fish("mediterranean_rainbow_wrasse", MediterraneanRainbowWrasse::new, 0.10F, 0.05F);
+    public static final Supplier<EntityType<Salema>> SALEMA = fish("salema", Salema::new, 0.20F, 0.115F);
+    public static final Supplier<EntityType<DuskyGrouper>> DUSKY_GROUPER = fish("dusky_grouper", DuskyGrouper::new, 0.52F, 0.275F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
         new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT),
         new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT),
         new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT),
-        new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT));
+        new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT),
+        new WildSpecies("mediterranean_damselfish", MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH_HABITAT),
+        new WildSpecies("mediterranean_rainbow_wrasse", MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT),
+        new WildSpecies("salema", SALEMA, Species.SALEMA, Species.SALEMA_HABITAT), new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -71,6 +82,10 @@ public final class WildlifeEntities
         sink.accept(TWO_BANDED_SEABREAM.get(), WildFish.createAttributes().build());
         sink.accept(NORTHERN_PIKE.get(), WildFish.createAttributes().build());
         sink.accept(COMMON_ROACH.get(), WildFish.createAttributes().build());
+        sink.accept(MEDITERRANEAN_DAMSELFISH.get(), WildFish.createAttributes().build());
+        sink.accept(MEDITERRANEAN_RAINBOW_WRASSE.get(), WildFish.createAttributes().build());
+        sink.accept(SALEMA.get(), WildFish.createAttributes().build());
+        sink.accept(DUSKY_GROUPER.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -80,6 +95,10 @@ public final class WildlifeEntities
         sink.register(TWO_BANDED_SEABREAM.get(), OpenWater::canSpawn);
         sink.register(NORTHERN_PIKE.get(), OpenWater::canSpawn);
         sink.register(COMMON_ROACH.get(), OpenWater::canSpawn);
+        sink.register(MEDITERRANEAN_DAMSELFISH.get(), OpenWater::canSpawn);
+        sink.register(MEDITERRANEAN_RAINBOW_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(SALEMA.get(), OpenWater::canSpawn);
+        sink.register(DUSKY_GROUPER.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

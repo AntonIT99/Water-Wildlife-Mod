@@ -26,6 +26,8 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
 {
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    /** For a species whose males have colours of their own; no other ever asks for it. */
+    private final ResourceLocation maleTexture;
     private final ClipSet clips;
     private final float[] pose;
     /** The bones of the clips. GeckoLib may not have loaded them yet when this is built. */
@@ -34,6 +36,7 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
     WildFishModel(ResourceLocation id, ResourceManager resources)
     {
         super(id);
+        this.maleTexture = buildFormattedTexturePath(id.withSuffix("_male"));
         this.clips = read(id.withPath(name -> "animations/entity/" + name + ".animation.json"), resources);
         this.pose = this.clips.newPose();
     }
@@ -49,6 +52,12 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
             LOGGER.error("Cannot read {}, its animal will not move its body", file, e);
             return ClipSet.EMPTY;
         }
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(T fish)
+    {
+        return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
     }
 
     @Override

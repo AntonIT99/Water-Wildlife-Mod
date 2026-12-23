@@ -29,7 +29,7 @@ class HuntingTest
     }
 
     @Test
-    void onlyThePikeHunts()
+    void onlyFishEatersHunt()
     {
         assertTrue(Species.EUROPEAN_PERCH.hunting() == null && Species.COMMON_ROACH.hunting() == null);
     }

@@ -35,6 +35,8 @@ Search the web for what is still missing. The code needs:
 | Common, smallest and largest length (the spread of sizes follows from them); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
+| Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
+| Males or old fish in other colours, and from what length | `maleLength`, with a texture `<name>_male.png`; all others get `ONE_COLOUR` |
 | Swims about or lies in wait | `SwimStyle` |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |

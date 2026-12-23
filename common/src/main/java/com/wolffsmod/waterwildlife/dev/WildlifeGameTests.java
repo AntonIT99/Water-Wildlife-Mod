@@ -66,6 +66,12 @@ public final class WildlifeGameTests
     private WildlifeGameTests()
     {}
 
+    /** A length in cm that this species reaches, but not its usual one, and no whole number. */
+    private static double largeOne(WildSpecies species)
+    {
+        return Math.floor(0.5 * (species.biology().typicalLength() + species.biology().maxLength())) + 0.4;
+    }
+
     // ---- items
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
@@ -74,14 +80,18 @@ public final class WildlifeGameTests
         fill(helper);
         for (WildSpecies species : WildlifeEntities.species())
         {
-            WildFish fish = add(helper.getLevel(), species, helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), LENGTH);
+            WildFish fish = add(helper.getLevel(), species, helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), largeOne(species));
             fish.hurt(helper.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
         }
         helper.succeedWhen(() ->
         {
             List<ItemStack> dropped = items(helper);
             for (WildSpecies species : WildlifeEntities.species())
-                helper.assertTrue(dropped.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species && StackData.length(stack) == 33), "No " + species.id() + " of 33 cm among " + dropped);
+            {
+                int length = (int) largeOne(species);
+                helper.assertTrue(dropped.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species && StackData.length(stack) == length),
+                    "No " + species.id() + " of " + length + " cm among " + dropped);
+            }
         });
     }
 
@@ -104,12 +114,13 @@ public final class WildlifeGameTests
     {
         for (WildSpecies species : WildlifeEntities.species())
         {
-            WildFish fish = create(helper.getLevel(), species, LENGTH);
+            double length = largeOne(species);
+            WildFish fish = create(helper.getLevel(), species, length);
             fish.setHealth(0.5F);
             fish.setFromBucket(true);
             WildFish loaded = create(helper.getLevel(), species, species.biology().typicalLength());
             loaded.load(fish.saveWithoutId(new CompoundTag()));
-            helper.assertTrue(Math.abs(loaded.length() - LENGTH) < 0.01 && loaded.getHealth() == 0.5F && loaded.fromBucket(), species.id() + " changed on loading");
+            helper.assertTrue(Math.abs(loaded.length() - length) < 0.01 && loaded.getHealth() == 0.5F && loaded.fromBucket(), species.id() + " changed on loading");
         }
         helper.succeed();
     }

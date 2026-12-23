@@ -39,13 +39,20 @@ import net.minecraft.util.RandomSource;
  *            whether it keeps swimming or lies in wait
  * @param bodyWidth
  *            greatest width of the body without fins, as a share of the total length
+ * @param mouthHeight
+ *            how high the jaws meet above the lowest point of the body, as a share of the total length
+ * @param maleLength
+ *            length from which all of them are males in colours of their own, in cm; {@link #ONE_COLOUR} if size does
+ *            not show in the colours. Those are the texture of the species with "_male" added to its name
  * @param hunting
  *            how it hunts other fish, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
-    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, @Nullable Hunting hunting)
+    double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
+    @Nullable Hunting hunting)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
+    public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
 
     /** How many standard deviations lie between the typical length and either end of the range: about one fish in 400 reaches one. */
     private static final double DEVIATIONS_TO_LIMIT = 3.0;

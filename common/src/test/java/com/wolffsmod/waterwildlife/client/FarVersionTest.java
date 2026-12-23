@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class FarVersionTest
 {
     @ParameterizedTest
-    @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream"})
+    @ValueSource(strings = {"european_perch", "northern_pike", "common_roach", "saddled_seabream", "two_banded_seabream", "mediterranean_damselfish", "mediterranean_rainbow_wrasse", "salema",
+        "dusky_grouper"})
     void farVersionHangsOnWhatItReplacesAndIsMuchSimpler(String species) throws IOException
     {
         int replaced = 0;

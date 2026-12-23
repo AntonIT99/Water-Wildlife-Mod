@@ -119,6 +119,8 @@ def main():
         guide('guide_unseen', 0)
     finally:
         bridge.call('action', name='waterwildlife.language', code='en_us')
+        # A world opened while the texts still load makes the client wait for ever.
+        bridge.wait(160)
 
 
 if __name__ == '__main__':

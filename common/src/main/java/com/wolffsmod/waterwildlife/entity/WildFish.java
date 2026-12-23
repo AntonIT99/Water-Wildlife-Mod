@@ -68,8 +68,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
     private static final int LONGEST_FIRST_WAIT = 24000;
     private static final int LONGEST_UNHELD = 5;
-    /** Where the jaws close, from the middle of the lower edge of the fish and as shares of its length. */
-    public static final double MOUTH_HEIGHT = 0.05;
+    /** Where the jaws close, from the middle of the fish and as a share of its length. */
     private static final double MOUTH_AHEAD = 0.42;
     private static final double CENTIMETRES = 100.0;
     private static final double TICKS_PER_SECOND = 20.0;
@@ -152,6 +151,12 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public double length()
     {
         return syncedLength();
+    }
+
+    /** Whether it is so large that it must be a male, in a species whose males then have colours of their own. */
+    public boolean isMale()
+    {
+        return length() >= biology().maleLength();
     }
 
     public double lengthInBlocks()
@@ -539,7 +544,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** Where its jaws close. */
     public Vec3 mouth()
     {
-        return position().add(0.0, MOUTH_HEIGHT * lengthInBlocks(), 0.0).add(heading().scale(MOUTH_AHEAD * lengthInBlocks()));
+        return position().add(0.0, biology().mouthHeight() * lengthInBlocks(), 0.0).add(heading().scale(MOUTH_AHEAD * lengthInBlocks()));
     }
 
     /** A fast start: at once most of the fleeing speed, where swimming takes a second to build it up. */

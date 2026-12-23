@@ -40,6 +40,17 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_ROACH_SPAWN_EGG = ItemRegistry.spawnEgg("common_roach_spawn_egg", WildlifeEntities.COMMON_ROACH, Species.COMMON_ROACH.scientificName(), 0xB4BDBE,
         0xC8442A);
 
+    public static final Supplier<Item> MEDITERRANEAN_DAMSELFISH_SPAWN_EGG = ItemRegistry.spawnEgg("mediterranean_damselfish_spawn_egg", WildlifeEntities.MEDITERRANEAN_DAMSELFISH,
+        Species.MEDITERRANEAN_DAMSELFISH.scientificName(), 0x3A2A22, 0xC9A24A);
+
+    public static final Supplier<Item> MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG = ItemRegistry.spawnEgg("mediterranean_rainbow_wrasse_spawn_egg", WildlifeEntities.MEDITERRANEAN_RAINBOW_WRASSE,
+        Species.MEDITERRANEAN_RAINBOW_WRASSE.scientificName(), 0x2E8F7A, 0xF07A24);
+
+    public static final Supplier<Item> SALEMA_SPAWN_EGG = ItemRegistry.spawnEgg("salema_spawn_egg", WildlifeEntities.SALEMA, Species.SALEMA.scientificName(), 0xAEBBC2, 0xE0A32E);
+
+    public static final Supplier<Item> DUSKY_GROUPER_SPAWN_EGG = ItemRegistry.spawnEgg("dusky_grouper_spawn_egg", WildlifeEntities.DUSKY_GROUPER, Species.DUSKY_GROUPER.scientificName(), 0x4A3023,
+        0xD8C98A);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
 
@@ -104,6 +115,7 @@ public final class WildlifeItems
 
     public static List<Supplier<Item>> spawnEggs()
     {
-        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG);
+        return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG, MEDITERRANEAN_DAMSELFISH_SPAWN_EGG,
+            MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG);
     }
 }

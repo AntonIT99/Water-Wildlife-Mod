@@ -32,6 +32,10 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.TWO_BANDED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("two_banded_seabream")));
         sink.register(WildlifeEntities.NORTHERN_PIKE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_pike")));
         sink.register(WildlifeEntities.COMMON_ROACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_roach")));
+        sink.register(WildlifeEntities.MEDITERRANEAN_DAMSELFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_damselfish")));
+        sink.register(WildlifeEntities.MEDITERRANEAN_RAINBOW_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_rainbow_wrasse")));
+        sink.register(WildlifeEntities.SALEMA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("salema")));
+        sink.register(WildlifeEntities.DUSKY_GROUPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dusky_grouper")));
     }
 
     /** Called when the server sends what this player knows. */

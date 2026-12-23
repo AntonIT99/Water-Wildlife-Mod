@@ -2,9 +2,13 @@
   "replace": false,
   "values": [
     "waterwildlife:common_roach_bucket",
+    "waterwildlife:dusky_grouper_bucket",
     "waterwildlife:european_perch_bucket",
+    "waterwildlife:mediterranean_damselfish_bucket",
+    "waterwildlife:mediterranean_rainbow_wrasse_bucket",
     "waterwildlife:northern_pike_bucket",
     "waterwildlife:saddled_seabream_bucket",
+    "waterwildlife:salema_bucket",
     "waterwildlife:two_banded_seabream_bucket"
   ]
 }

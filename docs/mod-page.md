@@ -20,6 +20,10 @@ machines: just vanilla waters that feel alive.
 | Northern pike, *Esox lucius* | Lakes, rivers and swamps, cold to temperate | 20–110 cm |
 | Saddled seabream, *Oblada melanura* | Lukewarm coasts, in open water | 10–34 cm |
 | Two-banded seabream, *Diplodus vulgaris* | Lukewarm coasts, near the bottom | 10–40 cm |
+| Mediterranean damselfish, *Chromis chromis* | Lukewarm coasts, in open water | 6–18 cm |
+| Mediterranean rainbow wrasse, *Coris julis* | Lukewarm coasts, near the bottom | 7–24 cm |
+| Salema, *Sarpa salpa* | Lukewarm coasts, near the bottom | 12–45 cm |
+| Dusky grouper, *Epinephelus marginatus* | Lukewarm coasts, near the bottom | 20–120 cm |
 
 More are on the way.
 
