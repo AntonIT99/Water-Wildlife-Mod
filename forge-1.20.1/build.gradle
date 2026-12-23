@@ -48,7 +48,7 @@ legacyForge {
             gameDirectory = file('run/gametest')
             systemProperty 'forge.enabledGameTestNamespaces', mainModId
             // all, species, behaviour, cost or the names of tests, separated by commas (dev/GameTestSelection).
-            systemProperty 'waterwildlife.gameTests', providers.gradleProperty('gameTests').getOrElse('all')
+            systemProperty 'waterwildlife.gameTests', providers.gradleProperty("gameTests.${project.name}").orElse(providers.gradleProperty('gameTests')).getOrElse('all')
         }
     }
 

@@ -21,9 +21,10 @@ public final class GameTestSelection
     private static final String SPECIES = "species";
     private static final String BEHAVIOUR = "behaviour";
     private static final String COST = "cost";
-    /** What the data of a species can break: items, saving, buckets, the guide and its place in a community. */
+    /** What the facts of a species can break: items, saving, buckets, the guide and its place in a community. tools/check.py reads these names too. */
     private static final Set<String> OF_SPECIES = Set.of("aKilledFishIsAsLongAsItWas", "aFishCanBeCutIntoFillets", "anOctopusIsCutIntoItsArms", "aFishIsTheSameAfterLoading",
-        "aFishIsTheSameAfterABucket", "aLongFishDoesNotFitIntoABucket", "theGuideCanBeCompleted", "aLakeFillsWithWhatLivesInIt", "anOverfishedLakeRecovers");
+        "aFishIsTheSameAfterABucket", "aLongFishDoesNotFitIntoABucket", "theGuideCanBeCompleted", "revealingTheGuideCanBeUndone", "theGuideInHandTellsTheRegion", "aLakeFillsWithWhatLivesInIt",
+        "anOverfishedLakeRecovers");
     /** Takes as long as all others together, and only changed code can change its result. */
     private static final Set<String> OF_COST = Set.of("aFullServerStaysWithinItsBudget");
 
