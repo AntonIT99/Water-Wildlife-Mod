@@ -1,0 +1,29 @@
+// A client with other mods' biomes, to see whether our animals find their waters there: runClientBiomes.
+// Applied by both modules.
+//
+// Each module's biome_mods names the mods, every one followed by the libraries it needs.
+// -PbiomeMods=terralith picks another one, or several with commas; Biomes O' Plenty is the default. Given
+// for runClientBridge, it adds them there too.
+
+Map<String, List<List<String>>> known = biome_mods.tokenize(',')*.trim().collectEntries { String entry ->
+    List<List<String>> parts = entry.tokenize('+')*.tokenize(':')
+    [parts[0][0], parts]
+}
+def asked = providers.gradleProperty('biomeMods')
+List<List<String>> modIds = asked.getOrElse('biomes-o-plenty').tokenize(',').collectMany { String name ->
+    if (!known.containsKey(name))
+        throw new GradleException("$name is not in biome_mods of ${project.name}, only ${known.keySet()}")
+    known[name]
+}.unique()
+def addBiomeMods = extraMods('biome', modIds)
+
+// A game directory of its own: a world with other mods' biomes is broken without them.
+modDev.runs.create('clientBiomes') { run ->
+    run.client()
+    run.gameDirectory = file('run/biomes')
+    run.programArguments.addAll('--username', 'Player1')
+}
+addBiomeMods('clientBiomes')
+
+if (asked.isPresent())
+    addBiomeMods('clientBridge')

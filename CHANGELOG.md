@@ -26,6 +26,8 @@ Waters that remember.
   This replaces `disableVanillaFish`, which has to be set anew: turn off `cod`, `salmon`, `tropical_fish` and `pufferfish`.
 - `disableAllOtherAquaticSpawns` in the config leaves the Overworld's waters to this mod's animals alone, those of other mods
   included.
+- Biomes of other mods are recognised better: warm and cold seas, savannas, jungles and the sea below Terralith's islands in
+  the sky. The mods looked at are Biomes O' Plenty, Oh The Biomes We've Gone, Terralith, Regions Unexplored and Nature's Spirit.
 - Existing worlds start with full waters. Their lakes may hold other species than before.
 - Rare giants: about one fish in 200 grows beyond the usual largest size of its species, up to the longest on record.
   The field guide names that length.

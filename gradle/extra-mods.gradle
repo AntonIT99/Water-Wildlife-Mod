@@ -1,0 +1,53 @@
+// Mods from Modrinth that only certain runs load. Applied by both modules, before the scripts that use it.
+//
+// They are laid out as a Maven repository under build/ and handed to FML for one run only, like the test
+// bridge. In run/mods they would also load in the normal client, which uses the same folder, and on the
+// classpath FML overlooks some mods without a word.
+
+ext.isLegacy = pluginManager.hasPlugin('net.neoforged.moddev.legacyforge')
+ext.modDev = isLegacy ? extensions.getByName('legacyForge') : extensions.getByName('neoForge')
+
+/** Prepares mods, each a [name, version id], and returns what adds them to a run. */
+ext.extraMods = { String set, List<List<String>> modIds ->
+    Configuration mods = configurations.create("${set}Mods") {
+        canBeConsumed = false
+        transitive = false
+    }
+    // Mods for Forge 1.20.1 carry production names and have to be remapped to those of development runs.
+    Configuration source = isLegacy ? obfuscation.createRemappingConfiguration(mods) : mods
+    modIds.each { String name, String versionId ->
+        dependencies.add(source.name, "maven.modrinth:$name:$versionId")
+    }
+
+    Directory root = layout.buildDirectory.dir("$set-mods-maven").get()
+    boolean legacy = isLegacy
+    def syncMods = tasks.register("sync${set.capitalize()}Mods", Sync) { Sync sync ->
+        sync.group = 'development'
+        sync.description = "Lays the $set mods out as the Maven repository a run loads them from."
+        // Remapping reads the mappings this task writes, and does not ask for it by itself.
+        if (legacy)
+            sync.dependsOn('createMinecraftArtifacts')
+        sync.from(mods)
+        sync.into(root)
+        // Remapped jars keep their name-version.jar, so the name alone tells the folder.
+        sync.eachFile { FileCopyDetails details ->
+            List<String> mod = modIds.find { details.name == "${it[0]}-${it[1]}.jar".toString() }
+            if (mod == null)
+                throw new GradleException("Unexpected mod file $details.name")
+            details.path = "maven/modrinth/${mod[0]}/${mod[1]}/$details.name"
+        }
+        sync.includeEmptyDirs = false
+    }
+
+    return { String runName ->
+        modDev.runs.named(runName) { run ->
+            run.programArguments.addAll('--fml.mavenRoots', root.asFile.absolutePath)
+            modIds.each { String name, String versionId ->
+                run.programArguments.addAll('--fml.mods', "maven.modrinth:$name:$versionId".toString())
+            }
+        }
+        tasks.named("run${runName.capitalize()}") {
+            dependsOn syncMods
+        }
+    }
+}

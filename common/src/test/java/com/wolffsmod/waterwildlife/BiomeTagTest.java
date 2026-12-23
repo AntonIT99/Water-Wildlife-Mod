@@ -39,7 +39,7 @@ class BiomeTagTest
     void aBiomeHasOneClimate() throws IOException, URISyntaxException
     {
         Set<String> seen = new HashSet<>();
-        for (String climate : List.of("cold", "temperate", "warm"))
+        for (String climate : List.of("cold", "temperate", "warm", "hot"))
             for (JsonElement value : values(Path.of(BiomeTagTest.class.getResource(TAGS + "/climate/" + climate + ".json").toURI())))
                 assertTrue(seen.add(id(value)), () -> value + " is in two climates");
     }

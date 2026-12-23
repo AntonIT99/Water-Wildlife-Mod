@@ -19,7 +19,8 @@ def find(bridge, biome):
         bridge.command(f'tp @s {x} 120 {z}')
         bridge.wait(5)
         bridge.command(f'locate biome {biome}')
-        for _ in range(8):
+        # With other mods' biomes the search can take many seconds.
+        for _ in range(40):
             bridge.wait(15)
             answer = [line for line in bridge.log()[before:].splitlines() if 'CHAT' in line and biome in line]
             place = re.search(r'\[(-?\d+), [^,\]]+, (-?\d+)\]', answer[-1].split('CHAT', 1)[1]) if answer else None

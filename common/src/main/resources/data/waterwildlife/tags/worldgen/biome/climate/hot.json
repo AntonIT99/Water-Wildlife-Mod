@@ -1,0 +1,25 @@
+{
+  "values": [
+    { "id": "biomesoplenty:dryland", "required": false },
+    { "id": "biomesoplenty:lush_desert", "required": false },
+    { "id": "biomesoplenty:lush_savanna", "required": false },
+    { "id": "biomesoplenty:scrubland", "required": false },
+    { "id": "biomeswevegone:araucaria_savanna", "required": false },
+    { "id": "biomeswevegone:baobab_savanna", "required": false },
+    { "id": "biomeswevegone:ironwood_gour", "required": false },
+    { "id": "biomeswevegone:red_rock_peaks", "required": false },
+    { "id": "biomeswevegone:red_rock_valley", "required": false },
+    { "id": "biomeswevegone:rugged_badlands", "required": false },
+    { "id": "biomeswevegone:sierra_badlands", "required": false },
+    { "id": "natures_spirit:cedar_thicket", "required": false },
+    { "id": "natures_spirit:xeric_plains", "required": false },
+    { "id": "terralith:ashen_savanna", "required": false },
+    { "id": "terralith:brushland", "required": false },
+    { "id": "terralith:fractured_savanna", "required": false },
+    { "id": "terralith:granite_cliffs", "required": false },
+    { "id": "terralith:hot_shrubland", "required": false },
+    { "id": "terralith:painted_mountains", "required": false },
+    { "id": "terralith:savanna_badlands", "required": false },
+    { "id": "terralith:savanna_slopes", "required": false }
+  ]
+}

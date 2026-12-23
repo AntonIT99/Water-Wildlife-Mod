@@ -21,7 +21,7 @@ def answers(port):
         return False
 
 
-def start(stand_in, ports):
+def start(stand_in, ports, biome_mods):
     busy = [port for port in ports if answers(port)]
     if busy:
         raise SystemExit(f'ports {busy} are in use. If the client is yours, run "stop" first; if not, set WILDLIFE_PORT to another port, such as 9906')
@@ -30,7 +30,7 @@ def start(stand_in, ports):
     build = subprocess.run([GRADLE, 'spotlessApply', goal, '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if build.returncode:
         raise SystemExit('\n'.join(line for line in (build.stdout + build.stderr).splitlines() if re.search(r'error|FAILED|expected|went wrong|>', line))[-4000:])
-    started = {}
+    started, processes = {}, {}
     for port in ports:
         module = MODULES[port]
         if stand_in:
@@ -38,10 +38,16 @@ def start(stand_in, ports):
         hide_tutorial(ROOT / module / 'run/bridge/options.txt')
         log = open(ROOT / module / 'build' / 'bridge-client.log', 'w')
         # Without processResources, or Gradle would take the stand-in away again.
-        process = subprocess.Popen([GRADLE, f':{module}:runClientBridge', f'-PbridgePort={port}', '-x', 'processResources'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        mods = [f'-PbiomeMods={biome_mods}'] if biome_mods else []
+        process = subprocess.Popen([GRADLE, f':{module}:runClientBridge', f'-PbridgePort={port}', *mods, '-x', 'processResources'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         started[str(port)] = process.pid
+        processes[port] = process
     STATE.write_text(json.dumps(started))
     for port in ports:
+        while not answers(port):
+            if processes[port].poll() is not None:
+                raise SystemExit(f'{MODULES[port]} ended while starting, see its build/bridge-client.log')
+            time.sleep(1)
         Bridge(port).ready()
         print(MODULES[port], 'is ready on', port)
 
@@ -99,5 +105,6 @@ if __name__ == '__main__':
     parser.add_argument('action', choices=('start', 'stop'))
     parser.add_argument('--stand-in', action='store_true', help="lend the perch's model to species that have none yet; builds without the tests")
     parser.add_argument('--both', action='store_true', help='start Forge too, for what differs between the versions')
+    parser.add_argument('--biome-mods', help="other mods' biomes to load, as biome_mods in gradle.properties names them, such as biomes-o-plenty")
     options = parser.parse_args()
-    start(options.stand_in, list(MODULES) if options.both else list(MODULES)[:1]) if options.action == 'start' else stop()
+    start(options.stand_in, list(MODULES) if options.both else list(MODULES)[:1], options.biome_mods) if options.action == 'start' else stop()

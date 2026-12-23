@@ -1,5 +1,7 @@
 {
   "values": [
-    "minecraft:warm_ocean"
+    "minecraft:warm_ocean",
+    { "id": "#c:is_hot/overworld", "required": false },
+    { "id": "#forge:is_hot/overworld", "required": false }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:lukewarm_ocean",
-    "minecraft:deep_lukewarm_ocean"
+    "minecraft:deep_lukewarm_ocean",
+    { "id": "terralith:skylands_summer", "required": false }
   ]
 }

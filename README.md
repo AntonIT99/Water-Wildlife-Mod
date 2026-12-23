@@ -405,7 +405,9 @@ rest there are tags that data packs can extend:
 
 | Biome tag | Effect |
 | --- | --- |
-| `waterwildlife:climate/cold`, `temperate`, `warm` | The land counts as 0.25, 0.7 or 1.2, whatever its own temperature. For biomes whose temperature does not fit what they stand for, such as the mangrove swamp with that of plains. |
+| `waterwildlife:climate/cold`, `temperate`, `warm`, `hot` | The land counts as 0.25, 0.7, 1.2 or 2.0, whatever its own temperature. For biomes whose temperature does not fit what they stand for, such as the mangrove swamp with that of plains. `warm` is for jungles, `hot` for savannas and deserts. |
+| `waterwildlife:sea/frozen`, `cold`, `lukewarm`, `warm` | The sea counts as 0, 0.25, 0.75 or 1. `cold` and `warm` include the loaders' tags for cold and hot biomes, so most seas of other mods need no entry. |
+| `waterwildlife:above_deep_sea` | Islands in the sky whose biome reaches down to the sea below: up to sea level, the water counts as deep sea. |
 | `waterwildlife:lifeless` | No animal of this mod settles in its water, such as hot springs and dead seas. |
 
 The animals are registered in the category `MISC`, the only one vanilla does not count, so they take no
@@ -427,6 +429,26 @@ One of these tests measures the **server cost** with four players and 200 to 230
 cod. It fails if one of ours costs more than 1.5 cod, because a limit in milliseconds would judge the computer. In
 December 2026 ours took 1.9 to 4.7 ms per tick and the cod 2.5 to 5.4 ms, depending on how busy the computer was and
 alike on both versions. The spawner's part stayed below 0.1 ms.
+
+## Playing with other mods' biomes
+
+For checking whether the animals find their waters there. No test needs it, and no other client loads these mods.
+
+```powershell
+./gradlew :neoforge-1.21.1:runClientBiomes
+```
+
+```powershell
+./gradlew :forge-1.20.1:runClientBiomes
+```
+
+That is Biomes O' Plenty. `-PbiomeMods=terralith` picks another mod, or several with commas; each module's `gradle.properties`
+names and pins them as `biome_mods`. The worlds are kept in `<module>/run/biomes`. Given for `runClientBridge`,
+`-PbiomeMods` adds the mods there too. The scripts of the add-species skill do that with `clients.py start --biome-mods`, and
+`habitat.py --biomes biomesoplenty:lush_savanna` then visits a biome.
+
+`python tools/biomes/survey.py` lists how this mod sees every biome of the mods that `./gradlew syncBiomeMods -PbiomeMods=...` has
+fetched, without starting the game.
 
 ## Playing with shaders
 

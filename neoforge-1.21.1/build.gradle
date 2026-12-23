@@ -72,5 +72,10 @@ dependencies {
 // it can reach the mod's jar.
 apply from: 'scripts/test-bridge.gradle'
 
+apply from: rootProject.file('gradle/extra-mods.gradle')
+
 // Adds runClientShaders, the client with a shader mod and shader packs.
 apply from: rootProject.file('gradle/shaders.gradle')
+
+// Adds runClientBiomes, the client with other mods' biomes.
+apply from: rootProject.file('gradle/biomes.gradle')

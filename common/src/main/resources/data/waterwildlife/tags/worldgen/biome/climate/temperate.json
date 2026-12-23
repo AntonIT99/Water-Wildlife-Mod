@@ -1,9 +1,22 @@
 {
   "values": [
+    { "id": "natures_spirit:blooming_sugi_forest", "required": false },
+    { "id": "natures_spirit:carnation_fields", "required": false },
+    { "id": "natures_spirit:cypress_fields", "required": false },
+    { "id": "natures_spirit:lavender_fields", "required": false },
+    { "id": "natures_spirit:sugi_forest", "required": false },
+    { "id": "natures_spirit:white_cliffs", "required": false },
+    { "id": "natures_spirit:windswept_sugi_forest", "required": false },
     { "id": "regions_unexplored:clover_plains", "required": false },
     { "id": "regions_unexplored:flower_fields", "required": false },
+    { "id": "regions_unexplored:fungal_fen", "required": false },
+    { "id": "regions_unexplored:magnolia_woodland", "required": false },
     { "id": "regions_unexplored:marsh", "required": false },
+    { "id": "regions_unexplored:mauve_hills", "required": false },
     { "id": "regions_unexplored:redwoods", "required": false },
-    { "id": "regions_unexplored:sparse_redwoods", "required": false }
+    { "id": "regions_unexplored:rocky_meadow", "required": false },
+    { "id": "regions_unexplored:sparse_redwoods", "required": false },
+    { "id": "regions_unexplored:wisteria_grove", "required": false },
+    { "id": "terralith:shrubland", "required": false }
   ]
 }

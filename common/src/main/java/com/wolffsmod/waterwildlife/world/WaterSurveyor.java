@@ -37,6 +37,9 @@ final class WaterSurveyor
     private static final TagKey<Biome> COLD_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/cold"));
     private static final TagKey<Biome> TEMPERATE_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/temperate"));
     private static final TagKey<Biome> WARM_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/warm"));
+    private static final TagKey<Biome> HOT_LAND = TagKey.create(Registries.BIOME, WaterWildlife.id("climate/hot"));
+    /** Islands in the sky. The biome reaches down to the sea below them, but does not say so. */
+    private static final TagKey<Biome> ABOVE_DEEP_SEA = TagKey.create(Registries.BIOME, WaterWildlife.id("above_deep_sea"));
     /** Water no animal can live in, such as hot springs. */
     private static final TagKey<Biome> LIFELESS = TagKey.create(Registries.BIOME, WaterWildlife.id("lifeless"));
     /** Long, because water rarely changes, but not for ever, because players dig ponds. */
@@ -132,7 +135,7 @@ final class WaterSurveyor
                 double temperature = landTemperature(biome);
                 all += temperature;
                 samples++;
-                if (biome.is(BiomeTags.IS_OCEAN))
+                if (biome.is(BiomeTags.IS_OCEAN) || biome.is(ABOVE_DEEP_SEA))
                 {
                     // A dead sea says nothing about the living one beside it.
                     if (biome.is(LIFELESS))
@@ -160,10 +163,16 @@ final class WaterSurveyor
         if (biome.is(TEMPERATE_LAND))
             return 0.7;
         // Well above the limit of temperate species, so that some plains nearby do not let them in.
-        return biome.is(WARM_LAND) ? 1.2 : biome.value().getBaseTemperature();
+        if (biome.is(WARM_LAND))
+            return 1.2;
+        // As vanilla's savanna and desert.
+        return biome.is(HOT_LAND) ? 2.0 : biome.value().getBaseTemperature();
     }
 
-    /** Vanilla's oceans, warm or cold, all have the same temperature as biomes, so tags tell them apart. */
+    /**
+     * Vanilla's oceans, warm or cold, all have the same temperature as biomes, so tags tell them apart. Those of other
+     * mods are recognised by the loaders' tags for hot and cold biomes, which our own include.
+     */
     private static double seaTemperature(Holder<Biome> biome)
     {
         if (biome.is(FROZEN_SEA))
@@ -206,7 +215,10 @@ final class WaterSurveyor
         }
         if (depth < 1)
             return null;
-        return new WaterSurvey.Column(x, z, surface, depth, WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean, biome.is(BiomeTags.IS_DEEP_OCEAN), depth));
+        // A pond on such an island is no sea.
+        boolean belowIslands = biome.is(ABOVE_DEEP_SEA) && surface <= chunk.getLevel().getSeaLevel();
+        return new WaterSurvey.Column(x, z, surface, depth,
+            WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean || belowIslands, biome.is(BiomeTags.IS_DEEP_OCEAN) || belowIslands, depth));
     }
 
     private static boolean isWater(LevelChunk chunk, BlockPos pos)
