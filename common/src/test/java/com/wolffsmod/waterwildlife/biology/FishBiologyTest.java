@@ -45,6 +45,15 @@ class FishBiologyTest
         assertEquals(7.0, Species.NORTHERN_PIKE.health(110.0));
     }
 
+    /** Half hearts: a small moray hardly hurts, and even the largest shark of its kind does not kill at one blow. */
+    @Test
+    void bitesFollowTheMass()
+    {
+        assertEquals(0.7, Species.MEDITERRANEAN_MORAY.bite(80.0), 0.1);
+        assertEquals(3.5, Species.GREY_REEF_SHARK.bite(140.0), 0.2);
+        assertEquals(9.0, Species.GREY_REEF_SHARK.bite(255.0), 0.3);
+    }
+
     @Test
     void roachWeighsWhatFishBaseSays()
     {

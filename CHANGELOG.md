@@ -10,6 +10,10 @@ More than fish.
   from you, back into the water, and raises its claws if you stay close. It fits into a bucket and a small aquarium.
 - Loggerhead turtle: roams warm and temperate seas, comes up for air and sleeps on the bottom at night. It takes crabs, does you no harm
   and leaves nothing if you kill it. If you find one on land, it crawls back to the sea by itself. It does not lay eggs yet.
+- Grey reef shark: patrols tropical reefs in small groups. It leaves you alone, but if you rush at it or corner it, it arches its back. Back
+  off, and it swims away.
+- Animals can defend themselves: the shark, morays, wels catfish and wolffish bite once if you hurt or corner them, and then flee. The
+  heavier the animal, the harder the bite. None ever hunts you, none bites on Peaceful, and bites can be weakened or switched off.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
 - Silver carp leap out of the water when you or a boat startle them, the largest up to 3 blocks high. They hurt nobody.
 - Garfish leap too, less often and up to 1 block high, also when they get off your hook.

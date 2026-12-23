@@ -453,6 +453,63 @@ public final class WildlifeGameTests
         return player.removeEffect(MobEffects.POISON);
     }
 
+    // ---- defence
+
+    /** A diver who rushes at it, stays, and is bitten once. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aSharkWarnsBeforeItBites(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal shark = add(helper.getLevel(), species("grey_reef_shark"), helper.absoluteVec(new Vec3(5.5, 3.5, 10.5)), 140.0);
+        shark.setSettled();
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(17.5, 3.0, 10.5)));
+        boolean[] warned = {false};
+        helper.onEachTick(() ->
+        {
+            warned[0] |= shark.posture() == Posture.THREATENING;
+            // Nothing hurts a player in the first three seconds.
+            if (helper.getTick() < 80 || player.getHealth() < player.getMaxHealth())
+                return;
+            player.doTick();
+            Vec3 way = shark.position().subtract(player.position());
+            if (way.length() > 1.5)
+                player.setPos(player.position().add(way.normalize().scale(0.3)));
+        });
+        helper.succeedWhen(() ->
+        {
+            float lost = player.getMaxHealth() - player.getHealth();
+            helper.assertTrue(warned[0] && lost > 0.0F, "Warned: " + warned[0] + ", hearts lost: " + lost);
+            helper.assertTrue(shark.threat() != null, "It does not flee");
+            player.discard();
+        });
+    }
+
+    /** Hit twice within a second, it bites back once. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 300)
+    public static void aMorayBitesBackOnce(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal moray = add(helper.getLevel(), species("mediterranean_moray"), helper.absoluteVec(new Vec3(10.5, 2.5, 10.5)), 150.0);
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(10.5, 2.0, 12.0)));
+        int[] bites = {0};
+        float[] health = {player.getHealth()};
+        helper.onEachTick(() ->
+        {
+            player.doTick();
+            if (player.getHealth() < health[0])
+                bites[0]++;
+            health[0] = player.getHealth();
+        });
+        for (int delay : new int[]{80, 95})
+            helper.runAfterDelay(delay, () -> moray.hurt(player.damageSources().playerAttack(player), 0.5F));
+        helper.runAfterDelay(160, () ->
+        {
+            player.discard();
+            helper.assertTrue(bites[0] == 1, "It bit " + bites[0] + " times");
+            helper.succeed();
+        });
+    }
+
     // ---- fishing
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
@@ -674,21 +731,24 @@ public final class WildlifeGameTests
         });
     }
 
-    /** Only a hunter that eats crabs at all takes one, and it is not too large for a hunter that swallows fish of its weight. */
+    /** Only a hunter that eats crabs at all takes one, and it is not too large for a hunter that swallows fish of its weight. Several hunt, for one alone may miss too often. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void aSeabassCatchesACrab(GameTestHelper helper)
     {
         fill(helper);
         ServerLevel level = helper.getLevel();
         WildAnimal crab = add(level, species("shore_crab"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 5.0);
-        WildAnimal seabass = add(level, species("european_seabass"), helper.absoluteVec(new Vec3(7.5, 3.0, 10.5)), 70.0);
+        List<WildAnimal> seabass = new ArrayList<>();
+        for (double z : new double[]{4.5, 8.5, 12.5, 16.5})
+            seabass.add(add(level, species("european_seabass"), helper.absoluteVec(new Vec3(7.5, 3.0, z)), 70.0));
         helper.assertTrue(!species("salema").eats(45.0, species("shore_crab"), 5.0), "A salema hunts crabs");
         helper.onEachTick(() ->
         {
             crab.setNoActionTime(0);
-            seabass.setNoActionTime(0);
+            seabass.forEach(fish -> fish.setNoActionTime(0));
         });
-        helper.succeedWhen(() -> helper.assertTrue(!crab.isAlive() && seabass.catches() == 1, "It struck " + seabass.strikes() + " times"));
+        helper.succeedWhen(
+            () -> helper.assertTrue(!crab.isAlive() && seabass.stream().mapToInt(WildAnimal::catches).sum() == 1, "They struck " + seabass.stream().mapToInt(WildAnimal::strikes).sum() + " times"));
     }
 
     /** It starts at the bottom, comes up, and stays in the upper two of four blocks of water. */

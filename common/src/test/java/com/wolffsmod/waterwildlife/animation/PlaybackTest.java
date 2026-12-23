@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("shore_crab");
+    private static final Set<String> WARNING = Set.of("grey_reef_shark");
     private static final Set<String> TURTLES = Set.of("loggerhead_turtle");
 
     private static final float EPSILON = 1.0E-4F;
@@ -123,6 +124,8 @@ class PlaybackTest
     {
         if (WALKERS.contains(species))
             return List.of("idle", "walk_left", "walk_right", "threat", "flop");
+        if (WARNING.contains(species))
+            return List.of("idle", "swim", "dart", "threat", "flop");
         return TURTLES.contains(species) ? List.of("idle", "swim", "dart", "crawl", "rest") : List.of("idle", "swim", "dart", "flop");
     }
 

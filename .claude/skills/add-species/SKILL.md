@@ -76,6 +76,7 @@ Search the web for what is still missing. The code needs:
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
+| Whether it bites people who hurt or corner it, and whether it warns them; only with a source | `withDefence` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
@@ -129,6 +130,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
   `PlaybackTest` and, for a crab, to `CRABS` in `tools/items.py`.
 - `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `TURTLES` in `PlaybackTest` and in
   `tools/items.py`. Tell the agent that the length is that of the shell alone.
+- `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
   because icons draw the model without any movement.
 

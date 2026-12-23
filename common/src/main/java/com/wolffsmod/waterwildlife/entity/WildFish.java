@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.biology.Defence;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
@@ -9,6 +10,7 @@ import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
+import com.wolffsmod.waterwildlife.entity.ai.DefendGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
@@ -97,6 +99,9 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected void registerGoals()
     {
+        // Before flight, which it otherwise would not interrupt.
+        if (biology().defence() != Defence.NONE)
+            this.goalSelector.addGoal(-1, new DefendGoal(this));
         this.goalSelector.addGoal(0, new FleeGoal(this));
         if (isTurtle())
             this.goalSelector.addGoal(0, new ReturnGoal(this));
@@ -375,6 +380,7 @@ public abstract class WildFish extends WildAnimal
             {
                 case PEERING -> "burrow";
                 case HIDDEN -> "hide";
+                case THREATENING -> "threat";
                 default -> "puffed";
             };
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)

@@ -63,7 +63,7 @@ what was taken from them and recover over some days. Kept fish live calmly in ta
   the loggerhead turtle as the first reptile. Its eggs on the beach are still to come.
 - Activity at dusk and dawn, for species that rest both by day and by night (built).
 - Dangerous animals: attack strength from body mass, as health already is, and attacks only for real reasons,
-  such as being provoked or cornered.
+  such as being provoked or cornered. Built, with the grey reef shark, which warns before it bites.
 
 *Done when* one walking, one air-breathing and one dangerous animal live in the game.
 

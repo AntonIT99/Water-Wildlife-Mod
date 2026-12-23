@@ -211,6 +211,9 @@
     "greenland_shark": {
       "trigger": "minecraft:impossible"
     },
+    "grey_reef_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "gudgeon": {
       "trigger": "minecraft:impossible"
     },

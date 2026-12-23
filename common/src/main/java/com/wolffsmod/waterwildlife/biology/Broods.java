@@ -370,6 +370,8 @@ public final class Broods
         estimated(broods, "common_bleak", SpawningPlace.BOTTOM, 2.00);
         // Add-my-Pet: 18 years; Wikipedia: 17 to 33. The females dig their nests on beaches.
         published(broods, "loggerhead_turtle", SpawningPlace.LAND, 18.00);
+        // FishBase: mature at 128 cm on average, without an age, so ours is an estimate. It bears one to six live young, so no place is told.
+        guessed(broods, "grey_reef_shark", SpawningPlace.OPEN_WATER, 9.00);
         return Map.copyOf(broods);
     }
 }

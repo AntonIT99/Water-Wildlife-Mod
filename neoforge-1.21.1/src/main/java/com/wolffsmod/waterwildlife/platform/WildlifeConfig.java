@@ -31,6 +31,9 @@ public final class WildlifeConfig
     private static final ModConfigSpec.BooleanValue SHOW_HINT;
     private static final ModConfigSpec.BooleanValue SPECIES_CAN_DIE_OUT;
 
+    private static final ModConfigSpec.BooleanValue ANIMALS_BITE;
+    private static final ModConfigSpec.DoubleValue BITE_STRENGTH;
+
     private static final ModConfigSpec.BooleanValue SHOW_REGION;
     private static final ModConfigSpec.BooleanValue CALM_TANKS;
     private static final ModConfigSpec.IntValue LARGEST_TANK;
@@ -86,6 +89,11 @@ public final class WildlifeConfig
         SHOW_HINT = builder.comment("Tell a player who fishes where less than half of the fish are left.").define("showHint", true);
         SPECIES_CAN_DIE_OUT = builder.comment("Let a species disappear for good from a region of 64 by 64 blocks once the last one is taken. lowestLevel then has no effect.")
             .define("speciesCanDieOut", false);
+        builder.pop();
+        builder.comment("No animal of this mod goes after players. Some bite once when they are hurt, cornered or pressed on in spite of a warning.").push("defence");
+        ANIMALS_BITE = builder.comment("If false, they only warn and flee. On Peaceful they never bite.").define("animalsBite", true);
+        BITE_STRENGTH = builder.comment("How strong bites are: 2 is twice as strong. At 1 a shark of 130 kg takes four hearts of a player without armour, and most others far less.")
+            .defineInRange("biteStrength", 1.0, 0.0, 10.0);
         builder.pop();
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
@@ -191,6 +199,16 @@ public final class WildlifeConfig
     public static boolean speciesCanDieOut()
     {
         return SPECIES_CAN_DIE_OUT.get();
+    }
+
+    public static boolean animalsBite()
+    {
+        return ANIMALS_BITE.get();
+    }
+
+    public static double biteStrength()
+    {
+        return BITE_STRENGTH.get();
     }
 
     public static boolean showRegion()

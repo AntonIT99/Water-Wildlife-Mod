@@ -62,6 +62,8 @@ code against one version; `./gradlew build` checks both.
 | `populations.showHint` | `true` | Tells a player who fishes where less than half of the fish are left. |
 | `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
+| `defence.animalsBite` | `true` | Some animals bite once when they are hurt, cornered or pressed on in spite of a warning. If `false`, they only warn and flee. On Peaceful they never bite. |
+| `defence.biteStrength` | `1.0` | How strong bites are. At `1` a shark of 130 kg takes four hearts of a player without armour, most others far less. |
 | `aquariums.calmBehaviour` | `true` | Kept animals mind the walls of their tank, swim calmly and get used to people outside it. Kept are those from buckets, spawn eggs, commands and tanks. If `false`, they behave as in open water. |
 | `aquariums.largestTank` | `4096` | Waters of more blocks than this are no tanks: kept animals grow there but do not breed. A higher number costs more server time. |
 | `aquariums.breeding` | `true` | Kept animals breed in tanks. |
@@ -286,6 +288,7 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Silver carp, *Hypophthalmichthys molitrix* | Large rivers, lakes and ponds of temperate climates | 18–100 cm, rarely to 120, mostly around 58 | Schools of 3–6 near the surface, day and night |
 | Common bleak, *Alburnus alburnus* | Lakes, ponds and rivers of cold and temperate climates | 5–20 cm, rarely to 25, mostly around 13 | Shoals of 8–20 near the surface by day; rests at night |
 | Loggerhead turtle, *Caretta caretta* | Warm and temperate seas and coasts | Shell 45–105 cm, mostly around 80 | Alone; grazes the bottom for crabs and shellfish, sleeps on it at night and comes up for air every three minutes, less often at rest. Crawls back to the water when stranded. Drops nothing and does not take a bait |
+| Grey reef shark, *Carcharhinus amblyrhynchos* | Warm seas and coasts of the Red Sea, the Indian and the Pacific Ocean | 60–190 cm, rarely to 255, mostly around 140 | Small groups; hunts fish, octopuses and crabs. Arches its back at a diver who rushes at it or corners it, and bites once if that does not help |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -358,6 +361,15 @@ raise their claws at one who stays close (`ScuttleGoal`). They need no air and d
 long at its time of rest. It then
 rises until its mouth is out of the water, gulps and goes down again (`entity/ai/AirGoal`). Under ice or a roof it tries
 again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
+
+### Defence
+
+No animal goes after players. `defence` in `FishBiology` says what one does to somebody who hurts it from within four body lengths or 6 blocks, or
+keeps close to it for two seconds while it flees: with `BITES` it bites once and makes off, with `WARNS` it warns whoever
+corners it first, and bites at once only when it is hurt (`entity/ai/DefendGoal`). It also warns a player who rushes at it faster than one swims without sprinting, within 4 blocks, or 7 if
+it has no way out. Its movement is then `threat`; after two seconds it bites whoever is still within 2 blocks. Whoever backs off is left alone. After a bite it
+only flees for half a minute. How strong a bite is follows from its mass (`FishBiology.bite`), and the game adds the difficulty. Give a species a
+defence only if a source tells of it.
 
 ### Hunting
 

@@ -199,11 +199,11 @@ public final class Species
 
     /**
      * Length-weight relationship and lengths follow FishBase: 80 cm is common, 150 the longest. It lives alone, spends
-     * the day in holes and hunts at night for fish, crabs and octopus. Speeds, prey
+     * the day in holes and hunts at night for fish, crabs and octopus. It seldom bites unless provoked. Speeds, prey
      * sizes, daily ration and the share of strikes that hit are estimates.
      */
     public static final FishBiology MEDITERRANEAN_MORAY = new FishBiology("Muraena helena", 80.0, 80.0, 30.0, 150.0, 0.00055, 3.27, 0.5, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.1, 0.055, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.5, 0.6));
+        SwimStyle.CRUISING, 0.1, 0.055, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.5, 0.6)).withDefence(Defence.BITES);
 
     /** Rocky coasts, mostly deeper than Minecraft's seas but met by divers from a few metres down. How plentiful it is, is an estimate. */
     public static final Habitat MEDITERRANEAN_MORAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.8), 0.7, 0.6, 0.9, 300, 4, 3.0, 60.0, 1, 1)
@@ -1009,10 +1009,10 @@ public final class Species
      * FishBase gives the length-weight relationship and 273 cm as the longest; the usual length is an estimate. One of
      * 292 cm was caught in Poland in 2025; the 5 m of old reports were probably a sturgeon. It hunts at night and
      * spends the day in holes and under roots. It also takes frogs, birds and other animals; ours can only eat fish.
-     * Speeds and all numbers of the hunt are estimates.
+     * Those that bit swimmers, as in the Brombachsee in 2025, probably guarded a nest. Speeds and all numbers of the hunt are estimates.
      */
     public static final FishBiology WELS_CATFISH = new FishBiology("Silurus glanis", 150.0, 110.0, 40.0, 250.0, 0.00631, 2.99, 0.4, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.17, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6)).withGiants(292.0);
+        SwimStyle.LURKING, 0.17, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6)).withGiants(292.0).withDefence(Defence.BITES);
 
     /** Large lowland rivers, their backwaters and deep lakes; it needs warm summers. How plentiful it is, is an estimate. */
     public static final Habitat WELS_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.2), 0.4, 0.5, 0.9, 400, 3, 2.0, 30.0, 1, 1)
@@ -2167,6 +2167,21 @@ public final class Species
 
     public static final FieldNotes LOGGERHEAD_TURTLE_NOTES = new FieldNotes(0, 200, Food.MOLLUSCS, Food.CRUSTACEANS);
 
+    /**
+     * Length-weight relationship and the 255 cm of the longest follow FishBase; most stay below 190. In groups by day at the edge of reefs,
+     * and alone at night, which ours are not. When a diver rushes at it, above all where it has no way out, it arches its back
+     * and lowers its fins (Johnson & Nelson 1973); then it flees or bites once. One that attacked a submersible
+     * covered 6 m in a third of a second, so its haste here is rather low. The usual length, cruising speed and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology GREY_REEF_SHARK = new FishBiology("Carcharhinus amblyrhynchos", 150.0, 140.0, 60.0, 190.0, 0.00525, 3.12, 0.5, 5.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.032, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.3, 0.01, 0.8, 0.5)).withGiants(255.0).withDefence(Defence.WARNS);
+
+    /** Clear water at the outer edge of coral reefs, mostly less than 60 m deep, now and then the open sea. How plentiful it is, is an estimate. */
+    public static final Habitat GREY_REEF_SHARK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.2), 0.6, 0.9, 1.5, 500, 6, 3.0, 60.0, 2, 4)
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).withAtMost(0.6);
+
+    public static final FieldNotes GREY_REEF_SHARK_NOTES = new FieldNotes(0, 1000, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
     private Species()
     {}
 
@@ -2201,10 +2216,10 @@ public final class Species
     /**
      * Length-weight relationship and lengths follow FishBase: up to 150 cm, mature from 50 to 60. In the North Sea it
      * keeps to one place at 60 to 150 m and 3 to 12 degrees. The usual length and speeds are estimates, and so is that it is
-     * active by day and by night.
+     * active by day and by night. It is known to bite when it is handled, not to attack.
      */
     public static final FishBiology ATLANTIC_WOLFFISH = new FishBiology("Anarhichas lupus", 80.0, 70.0, 25.0, 125.0, 0.00417, 3.19, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null).withGiants(150.0);
+        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null).withGiants(150.0).withDefence(Defence.BITES);
 
     /**
      * Rocky bottoms from Spitsbergen to the Bay of Biscay, 1 to 600 m deep and mostly 18 to 110. Minecraft's seas are
