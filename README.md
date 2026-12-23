@@ -307,6 +307,13 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 `venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 
+### Leaping
+
+`withLeap` in `FishBiology` makes a species leap out of the water when startled (`biology/Leap`, `entity/Leaping`): by a player, by a blow, or by
+the oars of a boat within five blocks, which other fish do not mind. It says what part of them leaps and how high at most. The rest follows from the
+length and the greatest speed, for a fish leaves the water no faster than it swims. It leaps only where the arc is free and ends in water, never
+in a tank, and neither hurts nor pushes anyone.
+
 ### The deep
 
 `swimLevel` says where between surface and bottom a species swims. `DEEP` ones stay as far below the surface as `highest` in their

@@ -7,13 +7,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
 
-/** Watches for people who come too close, in open water and, with more patience, in a tank. */
+/** Watches for people who come too close, in open water and, with more patience, in a tank. Those that leap also fear boats. */
 final class Wariness
 {
     private static final double PLAYER_DISTANCE = 1.8;
     private static final double SNEAKING_PLAYER_DISTANCE = 0.8;
     private static final double TOUCH = 0.3;
+    private static final double BOAT_DISTANCE = 5.0;
 
     private final WildAnimal animal;
     /** How shy it is: a multiple of the distances at which most take fright. */
@@ -31,11 +33,27 @@ final class Wariness
         Tank tank = this.animal.tank();
         if (tank != null)
             return isTouchedIn(tank);
+        if (this.animal.biology().leap() != null && hearsBoat())
+            return true;
         Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
         if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.animal) > Mth.square(SNEAKING_PLAYER_DISTANCE * this.fear))
             return false;
         this.animal.startle(player.position());
         return true;
+    }
+
+    /** The oars frighten it, whoever holds them. The server does not know how fast a boat is that a player steers. */
+    private boolean hearsBoat()
+    {
+        for (Boat boat : this.animal.level().getEntitiesOfClass(Boat.class, this.animal.getBoundingBox().inflate(BOAT_DISTANCE)))
+        {
+            if (boat.getPaddleState(Boat.PADDLE_LEFT) || boat.getPaddleState(Boat.PADDLE_RIGHT))
+            {
+                this.animal.startle(boat.position());
+                return true;
+            }
+        }
+        return false;
     }
 
     /** It has got used to people. Only one who swims right up to it in its own water is too much. */

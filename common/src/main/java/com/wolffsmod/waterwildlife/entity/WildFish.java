@@ -73,6 +73,9 @@ public abstract class WildFish extends WildAnimal
     private Vec3 momentum = Vec3.ZERO;
     private int untilInk;
     private int inflatedTicks;
+    /** Null for a species that does not leap. */
+    @Nullable
+    private final Leaping leaping;
     /** The bait it has come to look at. */
     @Nullable
     private Bait bait;
@@ -81,6 +84,7 @@ public abstract class WildFish extends WildAnimal
     {
         super(type, level);
         this.moveControl = new FishMoveControl(this);
+        this.leaping = biology().leap() == null ? null : new Leaping(this, biology().leap());
         // A fish looks where it swims. Vanilla's look control would level its pitch every tick.
         this.lookControl = new LookControl(this)
         {
@@ -190,7 +194,11 @@ public abstract class WildFish extends WildAnimal
     @Override
     public void frighten(Vec3 from)
     {
+        // Each of a shoal frightens the others too, so one danger comes to its ears several times.
+        boolean surprised = threat() == null;
         super.frighten(from);
+        if (surprised && this.leaping != null)
+            this.leaping.startle();
         if (biology().body() == BodyPlan.PUFFER && isInWater() && !isCaught())
         {
             this.inflatedTicks = fearTicks() + LONGEST_INFLATED;
@@ -216,6 +224,8 @@ public abstract class WildFish extends WildAnimal
     {
         if (!isCaught())
             leaveShoal();
+        if (this.leaping != null)
+            this.leaping.stop();
         this.momentum = Vec3.ZERO;
         super.hold();
     }
@@ -281,6 +291,8 @@ public abstract class WildFish extends WildAnimal
             this.momentum = Vec3.ZERO;
             setDeltaMovement(Vec3.ZERO);
         }
+        else if (isEffectiveAi() && this.leaping != null && this.leaping.isUnderWay())
+            this.momentum = this.leaping.move();
         else if (isEffectiveAi() && isInWater())
         {
             float yaw = getYRot() * Mth.DEG_TO_RAD;
@@ -320,6 +332,8 @@ public abstract class WildFish extends WildAnimal
             this.untilInk--;
         if (this.inflatedTicks > 0 && --this.inflatedTicks == 0)
             setPosture(Posture.FREE);
+        if (this.leaping != null && isEffectiveAi())
+            this.leaping.tick();
         if (biology().body() != BodyPlan.OCTOPUS && !isTurtle() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -352,6 +366,8 @@ public abstract class WildFish extends WildAnimal
         String movement;
         if (isInBook())
             movement = biology().swimStyle().liesInWait() ? "idle" : "swim";
+        else if (posture() == Posture.LEAPING)
+            movement = "dart";
         else if (!isInWater())
             movement = !isTurtle() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
         else if (posture() != Posture.FREE)

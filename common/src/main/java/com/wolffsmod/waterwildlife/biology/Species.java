@@ -2124,10 +2124,12 @@ public final class Species
 
     /**
      * Length-weight relationship follows FishBase, which gives 120 cm as the longest and maturity at 52. It swims just below the
-     * surface. The usual length, that it is active by day and by night, speeds and the size of its schools are estimates.
+     * surface. The usual length, that it is active by day and by night, the cruising speed and the size of its schools are estimates.
+     * It is known for leaping when a boat passes, up to 3 m high. Hoover and others filmed leaping ones of 8 to 11 lengths per second, most
+     * below 10. How many of a school leap is an estimate.
      */
-    public static final FishBiology SILVER_CARP = new FishBiology("Hypophthalmichthys molitrix", 70.0, 58.0, 18.0, 100.0, 0.00891, 3.10, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 6,
-        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.14, 0.15, FishBiology.ONE_COLOUR, null).withGiants(120.0);
+    public static final FishBiology SILVER_CARP = new FishBiology("Hypophthalmichthys molitrix", 70.0, 58.0, 18.0, 100.0, 0.00891, 3.10, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 6,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.14, 0.15, FishBiology.ONE_COLOUR, null).withGiants(120.0).withLeap(0.5, 3.0);
 
     /** Large rivers and the lakes beside them from the Amur to the south of China, down to 20 m. How plentiful it is, is an estimate. */
     public static final Habitat SILVER_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 1.0), 0.7, 0.3, 1.0, 250, 2, 0.5, 5.0, 3, 6)

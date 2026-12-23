@@ -597,14 +597,14 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     public boolean isPushable()
     {
-        return !isCaught() && !posture().isInBurrow() && super.isPushable();
+        return !isCaught() && !posture().isInBurrow() && posture() != Posture.LEAPING && super.isPushable();
     }
 
     /** Else prey and hunter would push each other away as long as the one is in the other's mouth. */
     @Override
     protected void pushEntities()
     {
-        if (!isCaught())
+        if (!isCaught() && posture() != Posture.LEAPING)
             super.pushEntities();
     }
 

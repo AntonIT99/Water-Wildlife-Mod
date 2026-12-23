@@ -63,10 +63,12 @@ import java.util.List;
  *            largest individual that is no giant, in cm; the same as maxLength for a species without giants
  * @param variants
  *            colours that a few of them have instead of the usual ones, those of males included
+ * @param leap
+ *            how it leaps out of the water when startled, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants)
+    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -97,19 +99,19 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, maxLength, List.of());
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, maxLength, List.of(), null);
     }
 
     /** The same animal, but with males that are the smaller sex. */
     public FishBiology withSmallMales()
     {
-        return with(this.maxLength, true, this.body, this.usualMaxLength, this.variants);
+        return with(this.maxLength, true, this.body, this.usualMaxLength, this.variants, this.leap);
     }
 
     /** The same animal, but with another kind of body. */
     public FishBiology withBody(BodyPlan body)
     {
-        return with(this.maxLength, this.smallMales, body, this.usualMaxLength, this.variants);
+        return with(this.maxLength, this.smallMales, body, this.usualMaxLength, this.variants, this.leap);
     }
 
     /**
@@ -118,7 +120,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
      */
     public FishBiology withGiants(double longest)
     {
-        return with(longest, this.smallMales, this.body, this.maxLength, this.variants);
+        return with(longest, this.smallMales, this.body, this.maxLength, this.variants, this.leap);
     }
 
     /** The same animal, but one in so many has another colour. Each colour needs a texture and a spawn egg of its own. */
@@ -126,14 +128,20 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         List<ColourVariant> all = new ArrayList<>(this.variants);
         all.add(new ColourVariant(name, oneIn));
-        return with(this.maxLength, this.smallMales, this.body, this.usualMaxLength, List.copyOf(all));
+        return with(this.maxLength, this.smallMales, this.body, this.usualMaxLength, List.copyOf(all), this.leap);
     }
 
-    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants)
+    /** The same animal, but this part of the startled ones leap out of the water, at most so many metres high. */
+    public FishBiology withLeap(double share, double greatestHeight)
+    {
+        return with(this.maxLength, this.smallMales, this.body, this.usualMaxLength, this.variants, new Leap(share, greatestHeight));
+    }
+
+    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap)
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, usualMaxLength, variants);
+            smallMales, body, usualMaxLength, variants, leap);
     }
 
     /** Whether the colours of males differ, which is then told by the length. */

@@ -186,6 +186,7 @@ covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike.
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
 it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now (`venom`), as is
+leaping out of the water in fright (`withLeap`) and
 the body of an octopus (`body`).
 
 The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind`, `Climate` or `SpawningPlace` needs its text

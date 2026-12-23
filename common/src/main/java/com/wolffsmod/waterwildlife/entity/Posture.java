@@ -14,7 +14,9 @@ public enum Posture
     /** Shows what it has to defend itself with. */
     THREATENING,
     /** Is held by a hunter or cannot get away for another reason. */
-    STRUGGLING;
+    STRUGGLING,
+    /** Shoots out of the water and falls back into it. */
+    LEAPING;
 
     public boolean isInBurrow()
     {

@@ -62,6 +62,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -561,6 +562,37 @@ public final class WildlifeGameTests
             for (WildAnimal eel : colony)
                 helper.assertTrue(eel.posture() == Posture.PEERING, "A garden eel does not come out again");
         }).thenExecute(() -> ribbon.hurt(level.damageSources().generic(), 0.5F)).thenWaitUntil(() -> helper.assertTrue(ribbon.isHidden(), "The ribbon eel does not withdraw when hurt")).thenSucceed();
+    }
+
+    /** Of twelve, one that never leaps would need a chance of one in 4000. The oars are heard before anyone is close. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 200)
+    public static void silverCarpLeapFromABoatAndFallBackIntoTheWater(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        Boat boat = new Boat(level, 0.0, 0.0, 0.0);
+        boat.setPos(helper.absoluteVec(new Vec3(10.5, 5.6, 10.5)));
+        level.addFreshEntity(boat);
+        // Without someone in it, the boat draws its oars in at every tick. In creative mode the player alone frightens nobody.
+        ServerPlayer rower = player(helper, boat.position());
+        rower.startRiding(boat, true);
+        boat.setPaddleState(true, true);
+        List<WildAnimal> carps = new ArrayList<>();
+        for (int i = 0; i < 12; i++)
+            carps.add(add(level, species("silver_carp"), helper.absoluteVec(new Vec3(8.0 + i % 4 * 1.5, 4.5, 8.0 + i / 4 * 1.5)), 50.0));
+        // Kept ones would take the basin for a tank, where none leaps.
+        carps.forEach(WildAnimal::setSettled);
+        double surface = helper.absoluteVec(new Vec3(0.0, 5.9, 0.0)).y;
+        Set<WildAnimal> leapt = new HashSet<>();
+        helper.onEachTick(() -> carps.stream().filter(fish -> fish.posture() == Posture.LEAPING && fish.getY() > surface + 0.2).forEach(leapt::add));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(!leapt.isEmpty(), "None leaps");
+            helper.assertTrue(leapt.stream().allMatch(fish -> fish.isInWater() && fish.posture() != Posture.LEAPING), "It has not come back into the water");
+            helper.assertTrue(carps.stream().allMatch(fish -> fish.getHealth() == fish.getMaxHealth()), "One is hurt");
+            rower.discard();
+            boat.discard();
+        });
     }
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 600)

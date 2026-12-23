@@ -11,6 +11,7 @@ More than fish.
 - Loggerhead turtle: roams warm and temperate seas, comes up for air and sleeps on the bottom at night. It takes crabs, does you no harm
   and leaves nothing if you kill it. If you find one on land, it crawls back to the sea by itself. It does not lay eggs yet.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
+- Silver carp leap out of the water when you or a boat startle them, the largest up to 3 blocks high. They hurt nobody.
 - Zander, golden shiner and red lionfish are out at dusk and dawn and rest at noon and in the middle of the night.
 
 ## 0.5.0 – not published yet
