@@ -767,7 +767,7 @@ public final class Species
         0.11, 0.14, FishBiology.ONE_COLOUR, null);
 
     /** Clear rivers with stony ground from Hokkaido to southern China, and some lakes. How plentiful it is, is an estimate. */
-    public static final Habitat AYU_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.3, 5.0, 4, 10);
+    public static final Habitat AYU_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.3, 5.0, 4, 10).nativeTo(Realm.ASIA);
 
     public static final FieldNotes AYU_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
 
@@ -781,7 +781,8 @@ public final class Species
         SwimStyle.RESTING, 0.10, 0.04, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240);
 
     /** Muddy ponds, swamps, rice fields and slow rivers from the Amur to northern Vietnam. How plentiful it is, is an estimate. */
-    public static final Habitat POND_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.7, 0.15, 0.9, 30, 1, 0.5, 6.0, 1, 1);
+    public static final Habitat POND_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.7, 0.15, 0.9, 30, 1, 0.5, 6.0, 1, 1)
+        .nativeTo(Realm.ASIA);
 
     public static final FieldNotes POND_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS);
 
@@ -794,7 +795,8 @@ public final class Species
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.16, 0.11, FishBiology.ONE_COLOUR, null);
 
     /** Lakes and slow rivers about 2 m deep from the Amur, frozen in winter, to the Red River. How plentiful it is, is an estimate. */
-    public static final Habitat AMUR_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.8), 0.6, 0.15, 0.9, 200, 2, 0.5, 8.0, 2, 5);
+    public static final Habitat AMUR_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.8), 0.6, 0.15, 0.9, 200, 2, 0.5, 8.0, 2, 5)
+        .nativeTo(Realm.ASIA);
 
     public static final FieldNotes AMUR_CARP_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -807,7 +809,8 @@ public final class Species
         SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.02, 1.0, 0.6));
 
     /** Rivers and lakes with dense plants from the Amur to the Pearl River. How plentiful it is, is an estimate. */
-    public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 0.9, 150, 2, 1.0, 10.0, 1, 1);
+    public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 0.9, 150, 2, 1.0, 10.0, 1, 1)
+        .nativeTo(Realm.ASIA);
 
     public static final FieldNotes CHINESE_PERCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
 
@@ -821,7 +824,8 @@ public final class Species
         SwimStyle.CRUISING, 0.105, 0.15, FishBiology.ONE_COLOUR, null);
 
     /** Shallow pools, ditches, rice fields and slow streams of the Ganges and Brahmaputra. How plentiful it is, is an estimate. */
-    public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 20);
+    public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 20)
+        .nativeTo(Realm.ASIA);
 
     public static final FieldNotes ZEBRAFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
@@ -834,7 +838,8 @@ public final class Species
         SwimStyle.CRUISING, 0.125, 0.09, FishBiology.ONE_COLOUR, null);
 
     /** Rivers and their pools at the foot of the Himalaya, and lakes on them, at 13 to 30 degrees. How plentiful it is, is an estimate. */
-    public static final Habitat GOLDEN_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 250, 2, 0.5, 8.0, 2, 4);
+    public static final Habitat GOLDEN_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 250, 2, 0.5, 8.0, 2, 4)
+        .nativeTo(Realm.ASIA);
 
     public static final FieldNotes GOLDEN_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
 
