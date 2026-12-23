@@ -61,6 +61,12 @@ machines: just vanilla waters that feel alive.
 | Copper rockfish, *Sebastes caurinus* | Cold and temperate seas, near the bottom | 15–58 cm |
 | Lingcod, *Ophiodon elongatus* | Cold and temperate seas, on the bottom | 30–140 cm |
 | Yellowfin tuna, *Thunnus albacares* | Lukewarm and warm seas, in open water | 45–190 cm |
+| Ayu, *Plecoglossus altivelis* | Temperate rivers, near the bottom | 8–30 cm |
+| Pond loach, *Misgurnus anguillicaudatus* | Lakes, swamps and rivers, cold to temperate, on the bottom | 8–28 cm |
+| Amur carp, *Cyprinus rubrofuscus* | Lakes, swamps and rivers, cold to temperate, near the bottom | 15–80 cm |
+| Chinese perch, *Siniperca chuatsi* | Rivers, lakes and swamps, cold to temperate, near the bottom | 15–70 cm |
+| Zebrafish, *Danio rerio* | Jungle lakes, swamps and rivers | 2–5 cm |
+| Golden mahseer, *Tor putitora* | Jungle rivers and lakes | 25–150 cm |
 
 More are on the way.
 

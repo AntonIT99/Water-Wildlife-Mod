@@ -135,6 +135,18 @@ class FishBiologyTest
     }
 
     @Test
+    void asianFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.030, Species.AYU.massKilograms(18.0), 0.002);
+        assertEquals(0.020, Species.POND_LOACH.massKilograms(15.0), 0.001);
+        assertEquals(1.52, Species.AMUR_CARP.massKilograms(50.0), 0.05);
+        assertEquals(0.904, Species.CHINESE_PERCH.massKilograms(40.0), 0.01);
+        assertEquals(0.00044, Species.ZEBRAFISH.massKilograms(3.5), 0.00005);
+        // The heaviest mahseer on record weighed 54 kg, and the common length FishBase gives is 183 cm.
+        assertEquals(54.0, Species.GOLDEN_MAHSEER.massKilograms(180.0), 1.0);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

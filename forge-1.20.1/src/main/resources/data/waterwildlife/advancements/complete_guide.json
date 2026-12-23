@@ -13,6 +13,9 @@
     "frame": "challenge"
   },
   "criteria": {
+    "amur_carp": {
+      "trigger": "minecraft:impossible"
+    },
     "arapaima": {
       "trigger": "minecraft:impossible"
     },
@@ -22,6 +25,9 @@
     "atlantic_mackerel": {
       "trigger": "minecraft:impossible"
     },
+    "ayu": {
+      "trigger": "minecraft:impossible"
+    },
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
@@ -29,6 +35,9 @@
       "trigger": "minecraft:impossible"
     },
     "channel_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "chinese_perch": {
       "trigger": "minecraft:impossible"
     },
     "common_bluestripe_snapper": {
@@ -65,6 +74,9 @@
       "trigger": "minecraft:impossible"
     },
     "garibaldi": {
+      "trigger": "minecraft:impossible"
+    },
+    "golden_mahseer": {
       "trigger": "minecraft:impossible"
     },
     "golden_shiner": {
@@ -104,6 +116,9 @@
       "trigger": "minecraft:impossible"
     },
     "pollack": {
+      "trigger": "minecraft:impossible"
+    },
+    "pond_loach": {
       "trigger": "minecraft:impossible"
     },
     "powder_blue_tang": {
@@ -149,6 +164,9 @@
       "trigger": "minecraft:impossible"
     },
     "yellowmouth_barracuda": {
+      "trigger": "minecraft:impossible"
+    },
+    "zebrafish": {
       "trigger": "minecraft:impossible"
     }
   }

@@ -39,10 +39,11 @@ python .claude/skills/add-species/scripts/references.py "Oblada melanura" <scrat
 ```
 
 It fetches the Wikipedia text, its German and French titles (often only the Latin name; the common one is
-then in the article), FishBase's key facts, and photos from Wikimedia Commons with a numbered contact
-sheet. Look at the sheet, then at the best photos one by one. You need at least one exact side view; if there
+then in the article), FishBase's key facts, and photos with numbered contact sheets: `sheet.png` from Wikimedia Commons and
+`sheet_inaturalist.png` from iNaturalist (`iNN.jpg`), which often has wild fish photographed flat from the side. Look at
+the sheets, then at the best photos one by one. You need at least one exact side view; if there
 is none, raise `--most`; if the category of the species itself has few photos, search Commons for its Latin and common
-names, because many are filed elsewhere.
+names, because many are filed elsewhere. Some observations on iNaturalist show a hybrid or a pet form.
 
 Search the web for what is still missing. The code needs:
 

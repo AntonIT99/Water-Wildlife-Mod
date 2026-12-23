@@ -147,6 +147,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Copper rockfish, *Sebastes caurinus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 15–58 cm, mostly around 33 | Alone; stays in one place near the bottom for minutes at a time, day and night. Its spines are mildly venomous |
 | Lingcod, *Ophiodon elongatus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 30–140 cm, mostly around 70 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 45 % of its own length that come within 2.5 blocks |
 | Yellowfin tuna, *Thunnus albacares* | Seas of lukewarm and warm oceans, also deep ones, from 10 m of depth | 45–190 cm, mostly around 110 | Schools of 4–7 in open water, never at rest. Hunts fish up to 25 % of its own length, and stays with its school |
+| Ayu, *Plecoglossus altivelis* | Rivers, sometimes lakes and ponds, of temperate climates | 8–30 cm, mostly around 18 | Shoals of 4–10 near the bottom by day, alone from 21 cm; rests at night |
+| Pond loach, *Misgurnus anguillicaudatus* | Lakes, ponds, swamps and rivers of cold and temperate climates | 8–28 cm, mostly around 14 | Alone; lies on the bottom day and night. Comes up for air about every four minutes |
+| Amur carp, *Cyprinus rubrofuscus* | Lakes, ponds, swamps and rivers of cold and temperate climates, from 2 m of depth | 15–80 cm, mostly around 42 | Groups of 2–5 near the bottom, day and night |
+| Chinese perch, *Siniperca chuatsi* | Rivers, lakes, ponds and swamps of cold and temperate climates, from 2 m of depth | 15–70 cm, mostly around 35 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
+| Zebrafish, *Danio rerio* | Lakes, ponds, swamps and rivers of warm climates, such as jungles | 2–5 cm, mostly around 3 | Shoals of 8–20 in open water by day; rests at night |
+| Golden mahseer, *Tor putitora* | Rivers, sometimes lakes, of warm climates, from 2 m of depth | 25–150 cm, mostly around 65 | Groups of 2–4 in open water, alone from 100 cm; day and night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -178,8 +184,9 @@ A species with `Hunting` in its `FishBiology` eats other fish of this mod that f
 Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
-lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, coral hind, lingcod, bass, gar or
-piranha and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts aside; then the hunter waits for half a minute.
+lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, coral hind, lingcod, bass, gar,
+piranha or Chinese perch and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts aside; then the
+hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 

@@ -32,7 +32,8 @@ session edits them, or the agents overwrite each other.
 - If a species needs something shared, such as a new `SwimStyle`, the main session adds it once for all.
 
 Fetch the photos in one loop in the background. **Not in parallel:** Wikimedia Commons answered six fetches at
-once with HTTP 429, and no species got any photos.
+once with HTTP 429, and no species got any photos. Later species of a loop can still get none. iNaturalist did not
+refuse: `--only-inaturalist` fetches just its photos, and that loop may run beside the one for Commons.
 
 ```
 for pair in "Amphiprion ocellaris=clownfish" "Zanclus cornutus=idol"; do
@@ -40,7 +41,7 @@ for pair in "Amphiprion ocellaris=clownfish" "Zanclus cornutus=idol"; do
 done
 ```
 
-A species is ready for its agent when its `sheet.png` exists. Do not wait for the rest.
+A species is ready for its agent when one of its sheets shows an exact side view. Do not wait for the rest.
 
 ## 2. Start the agents
 

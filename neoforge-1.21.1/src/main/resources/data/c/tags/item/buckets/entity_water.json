@@ -1,12 +1,15 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:amur_carp_bucket",
     "waterwildlife:arapaima_bucket",
     "waterwildlife:atlantic_herring_bucket",
     "waterwildlife:atlantic_mackerel_bucket",
+    "waterwildlife:ayu_bucket",
     "waterwildlife:bullethead_parrotfish_bucket",
     "waterwildlife:california_sheephead_bucket",
     "waterwildlife:channel_catfish_bucket",
+    "waterwildlife:chinese_perch_bucket",
     "waterwildlife:common_bluestripe_snapper_bucket",
     "waterwildlife:common_roach_bucket",
     "waterwildlife:copper_rockfish_bucket",
@@ -19,6 +22,7 @@
     "waterwildlife:european_seabass_bucket",
     "waterwildlife:freshwater_angelfish_bucket",
     "waterwildlife:garibaldi_bucket",
+    "waterwildlife:golden_mahseer_bucket",
     "waterwildlife:golden_shiner_bucket",
     "waterwildlife:haddock_bucket",
     "waterwildlife:largemouth_bass_bucket",
@@ -32,6 +36,7 @@
     "waterwildlife:ocellaris_clownfish_bucket",
     "waterwildlife:oriental_sweetlips_bucket",
     "waterwildlife:pollack_bucket",
+    "waterwildlife:pond_loach_bucket",
     "waterwildlife:powder_blue_tang_bucket",
     "waterwildlife:pumpkinseed_bucket",
     "waterwildlife:rainbow_trout_bucket",
@@ -46,6 +51,7 @@
     "waterwildlife:tambaqui_bucket",
     "waterwildlife:two_banded_seabream_bucket",
     "waterwildlife:yellowfin_tuna_bucket",
-    "waterwildlife:yellowmouth_barracuda_bucket"
+    "waterwildlife:yellowmouth_barracuda_bucket",
+    "waterwildlife:zebrafish_bucket"
   ]
 }

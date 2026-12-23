@@ -710,6 +710,90 @@ public final class Species
 
     public static final FieldNotes YELLOWFIN_TUNA_NOTES = new FieldNotes(1, 250, Food.FISH, Food.CEPHALOPODS);
 
+    // Fresh waters of Asia. Those of Japan and China share the climate of the European and North American fish, those of
+    // India that of the South American ones.
+
+    /**
+     * FishBase, species 251, gives the length-weight relationship, which it derives from related species, and 15 cm without
+     * the tail fin as common; in rivers they reach 15 to 30, and the 70 it also lists are left out. By day it grazes the riffles, at
+     * night it rests in the pools (Kawanabe 1957). Adults defend a patch of stones or go in shoals; ours do so by their
+     * length. From what length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology AYU = new FishBiology("Plecoglossus altivelis", 20.0, 18.0, 8.0, 30.0, 0.00427, 3.07, 1.5, 10.0, 21.0, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.11, 0.14, FishBiology.ONE_COLOUR, null);
+
+    /** Clear rivers with stony ground from Hokkaido to southern China, and some lakes. How plentiful it is, is an estimate. */
+    public static final Habitat AYU_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.3, 5.0, 4, 10);
+
+    public static final FieldNotes AYU_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship follows FishBase, species 3016; 10 to 20 cm are usual and 28 the longest. It lies on or in
+     * the mud. Aquarium keepers see it active day and night, most after sunset. It can breathe air with its gut
+     * and does so more the less oxygen the water has; that ours takes a breath every 4 minutes is an estimate, and so
+     * are its speeds.
+     */
+    public static final FishBiology POND_LOACH = new FishBiology("Misgurnus anguillicaudatus", 15.0, 14.0, 8.0, 28.0, 0.00457, 3.09, 1.0, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.10, 0.04, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240);
+
+    /** Muddy ponds, swamps, rice fields and slow rivers from the Amur to northern Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat POND_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.7, 0.15, 0.9, 30, 1, 0.5, 6.0, 1, 1);
+
+    public static final FieldNotes POND_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * FishBase, species 59920, gives the length-weight relationship, which it derives from related species. It lists 28 cm
+     * without the tail fin as the longest, from Laos; elsewhere 30 to 60 are typical. Adults like to live in schools. The
+     * longest, that it is active day and night as the common carp is, speeds and shoal size are estimates.
+     */
+    public static final FishBiology AMUR_CARP = new FishBiology("Cyprinus rubrofuscus", 50.0, 42.0, 15.0, 80.0, 0.01122, 3.02, 0.8, 6.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.16, 0.11, FishBiology.ONE_COLOUR, null);
+
+    /** Lakes and slow rivers about 2 m deep from the Amur, frozen in winter, to the Red River. How plentiful it is, is an estimate. */
+    public static final Habitat AMUR_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.8), 0.6, 0.15, 0.9, 200, 2, 0.5, 8.0, 2, 5);
+
+    public static final FieldNotes AMUR_CARP_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Length-weight relationship follows FishBase, species 28054, which gives 70 cm as the longest and maturity from 20. It
+     * takes only live prey, all its life: by day fish, which it stalks by sight, at night shrimps too, which are not here. Prey
+     * of 30 to 40 % of its own length suits it best. Usual length, speeds and all other numbers of the hunt are estimates.
+     */
+    public static final FishBiology CHINESE_PERCH = new FishBiology("Siniperca chuatsi", 40.0, 35.0, 15.0, 70.0, 0.01413, 3.0, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.02, 1.0, 0.6));
+
+    /** Rivers and lakes with dense plants from the Amur to the Pearl River. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 0.9, 150, 2, 1.0, 10.0, 1, 1);
+
+    public static final FieldNotes CHINESE_PERCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives the length-weight relationship, which it derives from related species. Wild ones are mostly 1.8 to
+     * 3.7 cm long and at most 5. Males are only a little slimmer and yellower. In still water shoals of up to 22 were
+     * counted, in slow rivers of 4 to 12, and hundreds in a fast one (Suriyampola et al. 2016). Usual length and speeds
+     * are estimates.
+     */
+    public static final FishBiology ZEBRAFISH = new FishBiology("Danio rerio", 4.0, 3.0, 2.0, 5.0, 0.00977, 3.04, 2.5, 14.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.105, 0.15, FishBiology.ONE_COLOUR, null);
+
+    /** Shallow pools, ditches, rice fields and slow streams of the Ganges and Brahmaputra. How plentiful it is, is an estimate. */
+    public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 20);
+
+    public static final FieldNotes ZEBRAFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship follows FishBase, species 9194. The 54 kg of the heaviest fit about 180 cm, not the 275 also
+     * reported, and today even such fish are gone: ours grow to 150. Adults gather in deep pools. Usual length, from what
+     * length alone, that it is active day and night, speeds and shoal size are estimates.
+     */
+    public static final FishBiology GOLDEN_MAHSEER = new FishBiology("Tor putitora", 80.0, 65.0, 25.0, 150.0, 0.00933, 3.0, 1.0, 8.0, 100.0, 5, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.125, 0.09, FishBiology.ONE_COLOUR, null);
+
+    /** Rivers and their pools at the foot of the Himalaya, and lakes on them, at 13 to 30 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDEN_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 250, 2, 0.5, 8.0, 2, 4);
+
+    public static final FieldNotes GOLDEN_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
+
     private Species()
     {}
 }

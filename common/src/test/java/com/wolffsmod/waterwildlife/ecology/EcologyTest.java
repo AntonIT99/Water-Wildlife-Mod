@@ -253,6 +253,31 @@ class EcologyTest
     }
 
     @Test
+    void fishOfJapanAndChinaKeepToTemperateFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.AYU_HABITAT, Species.POND_LOACH_HABITAT, Species.AMUR_CARP_HABITAT, Species.CHINESE_PERCH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.8, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000) || habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000));
+        }
+        // The Amur freezes, the ayu goes no further north than Hokkaido.
+        for (Habitat habitat : List.of(Species.POND_LOACH_HABITAT, Species.AMUR_CARP_HABITAT, Species.CHINESE_PERCH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.25, 1000) && habitat.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertFalse(Species.AYU_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) || Species.AYU_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000));
+    }
+
+    @Test
+    void indianFishKeepToWarmFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.ZEBRAFISH_HABITAT, Species.GOLDEN_MAHSEER_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && habitat.accepts(WaterKind.STILL, 1.2, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000) || habitat.accepts(WaterKind.RIVER, 1.4, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+        assertTrue(Species.ZEBRAFISH_HABITAT.accepts(WaterKind.SWAMP, 1.2, 1000) && !Species.GOLDEN_MAHSEER_HABITAT.accepts(WaterKind.SWAMP, 1.2, 1000));
+    }
+
+    @Test
     void reefFishKeepToWarmCoastsAndSeas()
     {
         for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,

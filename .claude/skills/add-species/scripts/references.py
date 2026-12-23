@@ -1,4 +1,4 @@
-"""Collects facts and reference photos of a species: Wikipedia, FishBase and Wikimedia Commons."""
+"""Collects facts and reference photos of a species: Wikipedia, FishBase, Wikimedia Commons and iNaturalist."""
 import argparse
 import html
 import io
@@ -93,30 +93,71 @@ def photos(latin, folder, most):
     # Few at a time: Commons refuses eager clients.
     with ThreadPoolExecutor(2) as pool:
         loaded = list(pool.map(load, enumerate(sorted(info.items()))))
-    across = 6
-    sheet = Image.new('RGB', (across * 260, (max(len(loaded) - 1, 0) // across + 1) * 190))
-    draw = ImageDraw.Draw(sheet)
     for number, title, image, data in loaded:
         if image is None:
             print(number, title, 'FAILED', data)
+        else:
+            print(number, title[5:], data['extmetadata'].get('LicenseShortName', {}).get('value'), data['url'], sep=' | ')
+    contact_sheet([(f'{number:02d}', image) for number, _, image, _ in loaded], folder / 'sheet.png')
+
+
+def contact_sheet(images, path):
+    across = 6
+    sheet = Image.new('RGB', (across * 260, (max(len(images) - 1, 0) // across + 1) * 190))
+    draw = ImageDraw.Draw(sheet)
+    for index, (name, image) in enumerate(images):
+        if image is None:
             continue
-        print(number, title[5:], data['extmetadata'].get('LicenseShortName', {}).get('value'), data['url'], sep=' | ')
+        image = image.copy()
         image.thumbnail((256, 186))
-        place = (number % across * 260, number // across * 190)
+        place = (index % across * 260, index // across * 190)
         sheet.paste(image, place)
-        draw.text((place[0] + 4, place[1] + 4), str(number), fill=(255, 0, 0), stroke_width=2, stroke_fill=(255, 255, 255))
-    sheet.save(folder / 'sheet.png')
-    print('contact sheet:', folder / 'sheet.png')
+        draw.text((place[0] + 4, place[1] + 4), name, fill=(255, 0, 0), stroke_width=2, stroke_fill=(255, 255, 255))
+    sheet.save(path)
+    print('contact sheet:', path)
+
+
+def inaturalist(latin, folder, most):
+    """Observers' photos, best liked first: often living fish in hand or in water, where Commons has few."""
+    # By id, because a search by name also finds synonyms and similar names: "Tinca tinca" brought Symphodus tinca.
+    taxa = json.loads(get('https://api.inaturalist.org/v1/taxa?' + urllib.parse.urlencode({'q': latin, 'rank': 'species'})))['results']
+    taxon = next((taxon['id'] for taxon in taxa if taxon['name'].lower() == latin.lower()), None)
+    if taxon is None:
+        print('\n## iNaturalist: no species of exactly this name, only', ', '.join(taxon['name'] for taxon in taxa) or 'nothing')
+        return
+    query = urllib.parse.urlencode({'taxon_id': taxon, 'quality_grade': 'research', 'photos': 'true', 'photo_license': 'cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa',
+        'order_by': 'votes', 'per_page': most})
+    found = json.loads(get('https://api.inaturalist.org/v1/observations?' + query))['results']
+    print(f'\n## iNaturalist: {len(found)} observations')
+    for old in folder.glob('i[0-9][0-9].jpg'):
+        old.unlink()
+    images = []
+    for observation in found:
+        photo = observation['photos'][0]
+        name = f'i{len(images):02d}'
+        try:
+            image = Image.open(io.BytesIO(get(photo['url'].replace('/square.', '/large.')))).convert('RGB')
+        except Exception as error:
+            print(name, 'FAILED', error)
+            continue
+        image.save(folder / f'{name}.jpg')
+        images.append((name, image))
+        print(name, photo.get('license_code'), f"https://www.inaturalist.org/observations/{observation['id']}", sep=' | ')
+        time.sleep(0.5)
+    if images:
+        contact_sheet(images, folder / 'sheet_inaturalist.png')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('latin', help='scientific name, for example "Oblada melanura"')
     parser.add_argument('folder', type=Path, help='where the photos go; outside the repository')
-    parser.add_argument('--most', type=int, default=48, help='most photos to load')
+    parser.add_argument('--most', type=int, default=48, help='most photos to load from each source')
+    parser.add_argument('--only-inaturalist', action='store_true', help='add these photos to a folder that has the rest already')
     options = parser.parse_args()
     options.folder.mkdir(parents=True, exist_ok=True)
-    for step in (lambda: wikipedia(options.latin), lambda: fishbase(options.latin), lambda: photos(options.latin, options.folder, options.most)):
+    steps = [lambda: wikipedia(options.latin), lambda: fishbase(options.latin), lambda: photos(options.latin, options.folder, options.most)]
+    for step in ([] if options.only_inaturalist else steps) + [lambda: inaturalist(options.latin, options.folder, options.most)]:
         try:
             step()
         except Exception as error:  # one missing source must not cost the others

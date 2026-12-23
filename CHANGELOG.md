@@ -13,6 +13,15 @@ Waters that remember.
 - A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.
 - Existing worlds start with full waters.
 
+New animals in fresh water: six fish of Japan, China and India.
+
+- Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.
+- Pond loach: lies on the bottom of lakes, swamps and rivers and now and then comes up to swallow air.
+- Amur carp: the wild carp from which koi were bred, in small groups.
+- Chinese perch: waits among the plants for fish up to 40 % of its own length.
+- Zebrafish: tiny striped shoals in the waters of the jungle.
+- Golden mahseer: a mighty carp with golden scales, in jungle rivers.
+
 ## 0.3.0 – not published yet
 
 The field guide.

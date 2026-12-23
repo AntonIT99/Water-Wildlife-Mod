@@ -1,12 +1,15 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:amur_carp",
     "waterwildlife:arapaima",
     "waterwildlife:atlantic_herring",
     "waterwildlife:atlantic_mackerel",
+    "waterwildlife:ayu",
     "waterwildlife:bullethead_parrotfish",
     "waterwildlife:california_sheephead",
     "waterwildlife:channel_catfish",
+    "waterwildlife:chinese_perch",
     "waterwildlife:common_bluestripe_snapper",
     "waterwildlife:common_roach",
     "waterwildlife:copper_rockfish",
@@ -19,6 +22,7 @@
     "waterwildlife:european_seabass",
     "waterwildlife:freshwater_angelfish",
     "waterwildlife:garibaldi",
+    "waterwildlife:golden_mahseer",
     "waterwildlife:golden_shiner",
     "waterwildlife:haddock",
     "waterwildlife:largemouth_bass",
@@ -32,6 +36,7 @@
     "waterwildlife:ocellaris_clownfish",
     "waterwildlife:oriental_sweetlips",
     "waterwildlife:pollack",
+    "waterwildlife:pond_loach",
     "waterwildlife:powder_blue_tang",
     "waterwildlife:pumpkinseed",
     "waterwildlife:rainbow_trout",
@@ -46,6 +51,7 @@
     "waterwildlife:tambaqui",
     "waterwildlife:two_banded_seabream",
     "waterwildlife:yellowfin_tuna",
-    "waterwildlife:yellowmouth_barracuda"
+    "waterwildlife:yellowmouth_barracuda",
+    "waterwildlife:zebrafish"
   ]
 }
