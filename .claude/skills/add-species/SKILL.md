@@ -155,8 +155,9 @@ prints one. What belongs where, with `<name>` such as `saddled_seabream`:
 
 Choosing the habitat:
 
-- **Realms:** `nativeTo` with every `Realm` it is native to: continents for fresh water, seas for the sea, both for a
-  wanderer. The guide colours them on its map. Introduced populations do not count, so rainbow trout is not European.
+- **Realms:** `nativeTo` with every `Realm` it is native to: parts of continents for fresh water, seas for the sea, both
+  for a wanderer. The comments in `ecology/Realm` tell the borders. Seas such as the Arctic exist only in their climate; do
+  not name one whose climate the species does not reach. The guide colours them on its map. Introduced populations do not count, so rainbow trout is not European.
   `RealmsTest` fails for a species without one.
 - **Temperature** follows the land for fresh water (taiga 0.25, plains 0.8, desert 2) and is a scale of its
   own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the

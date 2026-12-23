@@ -1,4 +1,4 @@
-"""Checks without the game whether the field guide's pages of a species have room for their text in every language.
+"""Checks without the game whether the field guide's pages of a species have room for their text in every language, and its table of contents for the regions.
 
 It breaks the lines as client/guide/Print does, with the letters of the game's own font, which the build has unpacked."""
 import argparse
@@ -167,6 +167,24 @@ def pages(species, facts, texts, widths, width):
     return left, right
 
 
+def contents(texts, widths, width):
+    """What does not fit into the table of contents, as client/guide/RegionRow writes it."""
+    code = (CODE / 'ecology/Realm.java').read_text(encoding='utf-8')
+    realms = re.findall(r'^    ([A-Z_]+)(?:\(.*\))?[,;]$', code, re.M)
+    fresh = realms.index('EASTERN_ATLANTIC')
+    row, print_height = constant('RegionRow.java', 'HEIGHT'), constant('Print.java', 'PRINT_HEIGHT')
+    begin = constant('GuideScreen.java', 'CONTENTS_TOP') - constant('GuideScreen.java', 'TOP')
+    # Below the fresh waters stand two lines, below the seas the map.
+    if begin + fresh * row > print_height - 2 * 9 or begin + (len(realms) - fresh) * row > print_height - constant('RangeMap.java', 'HEIGHT'):
+        yield 'there are more regions than the table of contents has room for'
+    page = Page(widths, width)
+    room = width - constant('RegionRow.java', 'MARGIN') - constant('RegionRow.java', 'RIGHT_MARGIN') - page.measure('10/10')
+    for language in LANGUAGES:
+        for realm in realms:
+            if (over := page.measure(texts[language][KEY + 'realm.' + realm.lower()]) - room) > 0:
+                yield f'{language} {realm.lower()}: the name of the region is {over} pixel(s) too long for the table of contents'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('species', nargs='*', help='for example saddled_seabream; all species if none is named')
@@ -178,6 +196,9 @@ def main():
     # The map stands at the foot of the right page.
     world = constant('RangeMap.java', 'HEIGHT')
     full = 0
+    for fault in contents(texts, widths, width):
+        full += 1
+        print(fault)
     for species in names:
         for language in LANGUAGES:
             left, right = pages(species, facts, texts[language], widths, width)

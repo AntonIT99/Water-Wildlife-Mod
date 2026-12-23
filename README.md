@@ -410,21 +410,26 @@ a dimension taken off the list go once no player is near.
 
 ### Regions
 
-Every species names in its `Habitat` the realms it is native to (`ecology/Realm`): a continent for fresh water, a side of
-an ocean for the sea, because the two coasts of one continent share few fish. Only native ranges count, not where people
+Every species names in its `Habitat` the realms it is native to (`ecology/Realm`): a continent or a part of one for fresh
+water, a part of an ocean for the sea, because the two coasts of one continent share few fish. There are ten of each,
+divided where most fish differ and the climate alone does not keep them apart. Only native ranges count, not where people
 have introduced it.
+
+Some seas exist only in their climate: the Arctic is never warm, and the Red Sea never cold. So a species may only name
+them if it lives in that climate, which `RealmsTest` checks. `Realm.key()` is what worlds save and what the seed is mixed
+with; it never changes, so when a realm is divided, its largest part keeps the key and its areas in existing worlds.
 
 `ecology/Realms` divides the world into areas of about `nativeRegionSize` blocks with irregular borders. In each, the
 seed puts the realms in an order, once for rivers and lakes together, once for swamps and once for the sea. So a river
 keeps its fish whatever land it crosses, while two swamps may differ. The first realm that has a species for the water is
-its own. The next ones help out only as long as it lacks a shoal of small fish or a predator, so no water is empty and
-no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
+its own. Others help out only as long as it lacks a shoal of small fish or a predator, its neighbours (`Realm.isNear`)
+first, so no water is empty and no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
 
 Operators can look at a region and change it, wherever they stand or for a rectangle:
 
 ```
 /waterwildlife region
-/waterwildlife region set africa
+/waterwildlife region set east_asia
 /waterwildlife region set europe swamp
 /waterwildlife region set indo_pacific -2000 -2000 2000 2000
 /waterwildlife region reset

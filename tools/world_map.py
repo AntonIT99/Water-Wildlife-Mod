@@ -1,13 +1,17 @@
 """The little world map of the field guide: a plain one, and for each realm what is coloured on top of it.
 
-Coasts are drawn by hand from a few dozen points each, for one pixel is about three degrees wide.
+Coasts are drawn by hand from a few dozen points each, for one pixel is about three degrees wide. So the Red
+Sea is wider here than it is.
 """
+
+import re
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 WIDTH, HEIGHT = 122, 42
-WEST, NORTH, SOUTH = -168.0, 80.0, -57.0
+WEST, NORTH, SOUTH = -168.0, 78.0, -72.0
 FINE = 8
 FRAME, SEA, LAND = (140, 118, 87), (214, 212, 192), (188, 168, 130)
 COLOURED_LAND, COLOURED_SEA = (62, 116, 72), (70, 134, 152)
@@ -31,11 +35,11 @@ LANDS = {
         [-77.5, 8.5, -72, 12, -62, 10.7, -52, 5, -50, 0, -44, -2.5, -35, -5.5, -35, -9, -39, -13, -39, -18, -41, -22, -48, -26, -53, -33, -57, -35, -57, -38, -62, -39, -65, -43, -68, -50, -66, -55, -72, -54, -75, -47, -73, -38, -70.5, -20, -76, -14, -81, -5, -80, 1, -77.5, 5],
     ],
     "AFRICA": [
-        [-6, 35.8, 10, 37.2, 11, 34, 20, 31, 31, 31.4, 34, 28, 37, 20, 43, 12, 51, 11.8, 47, 4, 40, -4, 40.5, -15, 35, -20, 35, -24, 32, -28, 27, -33.8, 18.5, -34.3, 15, -26, 12, -17, 13.5, -11, 9, -1, 9.5, 4, 4, 6.3, -8, 4.4, -13, 9, -17, 14.5, -17, 21, -10, 30],
+        [-6, 35.8, 10, 37.2, 11, 34, 20, 31, 31, 31.4, 33.5, 28, 36.5, 20, 42.5, 11.5, 51, 11.8, 47, 4, 40, -4, 40.5, -15, 35, -20, 35, -24, 32, -28, 27, -33.8, 18.5, -34.3, 15, -26, 12, -17, 13.5, -11, 9, -1, 9.5, 4, 4, 6.3, -8, 4.4, -13, 9, -17, 14.5, -17, 21, -10, 30],
         [44, -16, 49.5, -12, 50, -16, 47, -25, 44, -24],
     ],
     "ASIA": [
-        [60, 69, 68, 68.5, 72, 73, 80, 73, 104, 77.5, 113, 74, 130, 71, 140, 72.5, 160, 70, 180, 69, 190, 66, 180, 62.5, 170, 60, 163, 59, 162, 56, 157, 51, 156, 57, 163, 62, 155, 59, 142, 59, 135, 54.5, 141, 52, 140, 48, 131, 43, 127.5, 40, 129, 36, 126.5, 34.5, 125, 39.5, 121, 40.5, 118, 39, 122, 37, 119.5, 35, 122, 31, 119, 25.5, 110, 21, 106, 19, 109, 13, 105, 9, 100.5, 13.5, 99.5, 9.5, 103.5, 1.5, 98.5, 8, 98, 16, 94, 17, 91, 22.5, 87, 21.5, 80, 15, 80, 11, 77.5, 8, 73, 18, 72.5, 21, 67, 25, 57, 27, 50, 30, 52, 25, 56, 26, 60, 22.5, 55, 17, 44, 12.7, 39, 21, 35, 28, 36, 36.5, 27, 37, 27, 40.5, 35, 42, 41, 41.5, 47, 42, 49, 38, 54, 37, 53, 45, 48, 46, 52, 51, 60, 55],
+        [60, 69, 68, 68.5, 72, 73, 80, 73, 104, 77.5, 113, 74, 130, 71, 140, 72.5, 160, 70, 180, 69, 190, 66, 180, 62.5, 170, 60, 163, 59, 162, 56, 157, 51, 156, 57, 163, 62, 155, 59, 142, 59, 135, 54.5, 141, 52, 140, 48, 131, 43, 127.5, 40, 129, 36, 126.5, 34.5, 125, 39.5, 121, 40.5, 118, 39, 122, 37, 119.5, 35, 122, 31, 119, 25.5, 110, 21, 106, 19, 109, 13, 105, 9, 100.5, 13.5, 99.5, 9.5, 103.5, 1.5, 98.5, 8, 98, 16, 94, 17, 91, 22.5, 87, 21.5, 80, 15, 80, 11, 77.5, 8, 73, 18, 72.5, 21, 67, 25, 57, 27, 50, 30, 52, 25, 56, 26, 60, 22.5, 55, 17, 46, 12.7, 41.5, 20, 36.5, 28, 36, 36.5, 27, 37, 27, 40.5, 35, 42, 41, 41.5, 47, 42, 49, 38, 54, 37, 53, 45, 48, 46, 52, 51, 60, 55],
         [130, 32, 135, 34, 140, 35, 142, 39, 141, 41.5, 137, 37, 131, 34.5], [140, 42, 145.5, 43.5, 142, 45.5], [142, 46, 144, 50, 142.5, 54], [80, 6.5, 82, 7, 80, 9.7],
         [95, 5.5, 104, -2, 106, -6, 102, -4.5], [105, -6.5, 114.5, -8.5, 114, -7, 106, -5.7], [109, 1.5, 113, 3.3, 117, 7, 119, 5, 116, -4, 110.5, -3],
         [119, 0, 125, 1.5, 121, -1, 123, -5, 120, -5.5], [120, 18.5, 122, 18.5, 122, 14, 124, 12.5, 120, 14], [122, 7, 125, 9.7, 126.5, 7, 125, 5.8], [120, 23, 121.5, 25, 121, 22],
@@ -45,15 +49,49 @@ LANDS = {
         [131, -1, 141, -2.7, 147, -6, 150, -10.5, 143, -8.5, 138, -8, 133, -4], [145, -41, 148.3, -41, 147, -43.6],
         [172.7, -34.5, 178.5, -37.7, 175, -41.5, 174.5, -39], [172.7, -40.6, 174, -42, 170.5, -46, 167, -46],
     ],
+    "ANTARCTICA": [
+        [-168, -78, -150, -77, -135, -74, -75, -73, -68, -68, -58, -63.5, -62, -70, -60, -77, -35, -78, -20, -73, 0, -70, 30, -69, 55, -66, 80, -68, 95, -66, 135, -66, 150, -69, 170, -72,
+            165, -78, 192, -78, 192, -90, -168, -90],
+    ],
 }
 
+# A part of these outlines belongs to another realm than the rest: which one, of which outlines, and where. Later ones go
+# first. Rivers and mountains are the borders, and they hold for land only, so they may run through the sea.
+PARTS = [
+    ("SIBERIA", "ASIA", [44, 82, 44, 41, 50, 37, 61, 37, 61, 30, 70, 36, 78, 35, 90, 36, 96, 41, 97, 48, 110, 50, 120, 53, 128, 55.5, 142, 56, 152, 50, 158, 45, 192, 45, 192, 82]),
+    ("SOUTH_ASIA", "ASIA", [61, 20, 61, 30, 70, 36, 78, 35, 88, 28.5, 97, 28.5, 101, 22, 105, 21.5, 112, 17, 119, 20.5, 130, 20.5, 130, -12, 90, -12]),
+    ("EUROPE", "ASIA", [25, 43.5, 48.5, 43.5, 49, 38, 54, 37, 61, 37, 61, 25, 57, 26.5, 50, 29.5, 44, 33, 38, 37, 36, 36, 25, 35]),
+    ("AFRICA", "ASIA", [33, 36.5, 38, 37, 44, 33, 50, 29.5, 57, 26.5, 62, 23, 56, 14, 43, 10, 33, 27]),
+    ("WESTERN_NORTH_AMERICA", "NORTH_AMERICA",
+        [-170, 73, -141, 72, -136, 67, -128, 60, -120, 54, -114, 49, -110, 43, -106, 39, -108, 32, -107, 26, -104, 21, -106, 18, -125, 18, -170, 45]),
+    ("SOUTH_AMERICA", "NORTH_AMERICA", [-102, 18.5, -96, 19.5, -92, 22, -86, 24.3, -79, 24.3, -60, 20, -60, 5, -102, 5]),
+    ("EAST_AFRICA", "AFRICA", [29, 1.5, 36, 1.5, 37, -9, 36, -17, 33.5, -17, 33.5, -10, 29, -9]),
+]
+# The realm of the rest. No fish of ours lives on the ice.
+RESTS = {"EUROPE": "EUROPE", "NORTH_AMERICA": "EASTERN_NORTH_AMERICA", "SOUTH_AMERICA": "SOUTH_AMERICA", "AFRICA": "AFRICA", "ASIA": "EAST_ASIA", "OCEANIA": "OCEANIA", "ANTARCTICA": None}
+
 # Waters may reach over land, which is cut out of them.
-SEAS = {
+OCEANS = {
     "EASTERN_ATLANTIC": [[-30, 72, 32, 72, 32, 60, 42, 47, 42, 41, 36, 40.8, 36, 31, 9, 30, 20, -34.5, 16, -58, -15, -58, -15, -5, -30, 10]],
-    "WESTERN_ATLANTIC": [[-60, 66, -30, 66, -30, 10, -15, -5, -15, -58, -66, -58, -45, -10, -62, 9, -79.5, 9, -84, 11, -98, 17, -98, 31, -70, 48]],
+    "WESTERN_ATLANTIC": [[-60, 66, -30, 66, -30, 10, -15, -5, -15, -58, -69, -58, -69, -40, -60, -10, -62, 9, -79.5, 9, -84, 11, -98, 17, -98, 31, -70, 48]],
     "INDO_PACIFIC": [[20, -34.5, 32.5, 30, 35, 30, 50, 31, 100, 23, 122, 41, 142, 54, 156, 51, 192, 50, 192, -58, 20, -58], [-168, 50, -160, 45, -135, 25, -125, 0, -125, -58, -168, -58]],
     "EASTERN_PACIFIC": [[-168, 52, -165, 62, -150, 62, -120, 52, -110, 32, -95, 17, -84, 10.5, -79.5, 8.8, -70, 5, -70, -58, -125, -58, -125, 0, -135, 25, -160, 45]],
 }
+# These are cut out of the oceans.
+MARGINS = {
+    "MEDITERRANEAN": [[-5.5, 36.8, -5.5, 35, 10, 30, 36, 30, 37, 37, 30, 41, 42, 41, 42, 47, 28, 47, 22, 41, 12, 46, 3, 44.5, -2, 38]],
+    "RED_SEA": [[32, 30.5, 48, 31, 58, 27.5, 61, 25.5, 61, 20, 56, 12, 43, 10, 36, 17]],
+    "NORTHWEST_PACIFIC": [[116, 41, 120, 24, 125, 26, 131, 30, 141, 32, 160, 40, 192, 48, 192, 65, 160, 63, 135, 60, 135, 45]],
+    "SOUTHERN_AUSTRALIA": [[110, -28, 153, -28, 170, -32, 182, -32, 182, -49, 165, -52, 140, -46, 112, -40]],
+    "ARCTIC": [[-168, 66, -168, 85, 192, 85, 192, 66, 60, 60, 33, 63, 31, 70, 15, 70.5, -10, 69, -24, 66.5, -38, 64, -43, 59, -62, 57, -78, 50.5, -97, 57, -97, 66]],
+    "SOUTHERN_OCEAN": [[-168, -58, -70, -58.5, -55, -55, -20, -50, 80, -48, 140, -56, 192, -60, 192, -90, -168, -90]],
+}
+
+
+def realms():
+    """The names of the enum, in its order."""
+    code = (Path(__file__).parents[1] / "common/src/main/java/com/wolffsmod/waterwildlife/ecology/Realm.java").read_text(encoding="utf-8")
+    return re.findall(r"^    ([A-Z_]+)(?:\(.*\))?[,;]$", code, re.M)
 
 
 def cover(shapes):
@@ -70,16 +108,25 @@ def layers():
     """The plain map, then one picture for each realm in the order of the enum Realm."""
     share = np.array([cover(shapes) for shapes in LANDS.values()])
     land = share.sum(0) > 0.45
-    nearest = share.argmax(0)
+    outline = np.array(list(LANDS))[share.argmax(0)]
+    owner = np.vectorize(RESTS.get, otypes=[object])(outline)
+    for realm, continent, shape in PARTS:
+        owner[(outline == continent) & (cover([shape]) > 0.5)] = realm
     plain = np.zeros((HEIGHT, WIDTH, 4), np.uint8)
     plain[...] = (*SEA, 255)
     plain[land] = (*LAND, 255)
     yield framed(plain)
-    for number in range(len(LANDS)):
-        yield coloured(land & (nearest == number), COLOURED_LAND)
-    seas = np.array([cover(shapes) for shapes in SEAS.values()])
-    for number in range(len(SEAS)):
-        yield coloured(~land & (seas[number] > 0) & (seas.argmax(0) == number), COLOURED_SEA)
+
+    margins = np.array([cover(shapes) for shapes in MARGINS.values()])
+    oceans = np.array([cover(shapes) for shapes in OCEANS.values()]) * (1 - margins.sum(0).clip(0, 1))
+    waters = np.concatenate((margins, oceans))
+    water = np.array([*MARGINS, *OCEANS], object)[waters.argmax(0)]
+    water[waters.max(0) == 0] = None
+    for realm in realms():
+        if realm in water:
+            yield coloured(~land & (water == realm), COLOURED_SEA)
+        else:
+            yield coloured(land & (owner == realm), COLOURED_LAND)
 
 
 def coloured(where, colour):
@@ -96,7 +143,7 @@ def framed(picture):
 
 def sheet():
     """Two beside each other. RangeMap in the mod knows this order."""
-    canvas = np.zeros((256, 256, 4), np.uint8)
+    canvas = np.zeros((512, 256, 4), np.uint8)
     for number, layer in enumerate(layers()):
         x, y = number % 2 * WIDTH, number // 2 * HEIGHT
         canvas[y : y + HEIGHT, x : x + WIDTH] = layer

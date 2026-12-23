@@ -29,6 +29,8 @@ Waters that remember.
 - Predators and their prey depend on each other: where roach stay scarce, pike slowly become fewer too.
 - Fish of different continents no longer share a lake. Every area has the fish of one part of the world, and the next one of
   another; swamps and seas have regions of their own. As long as a region has few species, neighbours fill in.
+- There are twenty regions, ten of rivers and lakes and ten of the sea. Siberia, East Asia and South Asia each have their own
+  fish, and so do the two sides of the Rocky Mountains, the Mediterranean and the Red Sea.
 - Server admins see and change the region of a place with `/waterwildlife region`. In the config, `nativeRegions` turns
   regions off and `nativeRegionSize` sets their size.
 - The field guide is sorted by region. A table of contents shows how many species you have seen in each and leads to its

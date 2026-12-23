@@ -22,7 +22,7 @@ public final class Species
      * its range from Scandinavia and Siberia to northern Italy; how plentiful it is, is an estimate.
      */
     public static final Habitat EUROPEAN_PERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.5), 0.85, -0.5, 0.9, 80, 1, 0.5, 10.0, 4,
-        12).nativeTo(Realm.EUROPE, Realm.ASIA);
+        12).nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes EUROPEAN_PERCH_NOTES = new FieldNotes(1, 30, Food.INVERTEBRATES, Food.FISH);
 
@@ -39,7 +39,7 @@ public final class Species
      * at most. The sea must be lukewarm: colder than for corals, warmer than for cod.
      */
     public static final Habitat SADDLED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.6, 0.9, 200, 2, 0.5, 15.0, 8, 24)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes SADDLED_SEABREAM_NOTES = new FieldNotes(0, 30, Food.INVERTEBRATES);
 
@@ -56,7 +56,7 @@ public final class Species
      * the young live in seagrass.
      */
     public static final Habitat TWO_BANDED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.75, 0.6, 0.9, 200, 2, 1.0, 20.0, 4, 14)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes TWO_BANDED_SEABREAM_NOTES = new FieldNotes(0, 160, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
 
@@ -76,7 +76,7 @@ public final class Species
      * deep. Its stay in the brackish Baltic is left out. How plentiful it is, is an estimate.
      */
     public static final Habitat NORTHERN_PIKE_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, -0.5, 0.9, 200, 1, 0.5, 5.0, 1, 1)
-        .nativeTo(Realm.EUROPE, Realm.ASIA, Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA);
 
     public static final FieldNotes NORTHERN_PIKE_NOTES = new FieldNotes(0, 30, Food.FISH, Food.FROGS, Food.CRUSTACEANS);
 
@@ -93,7 +93,7 @@ public final class Species
      * numerous fish in most of them.
      */
     public static final Habitat COMMON_ROACH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6), 0.9, -0.2, 0.9, 80, 1, 0.3, 8.0, 6, 16)
-        .nativeTo(Realm.EUROPE, Realm.ASIA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes COMMON_ROACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -107,7 +107,7 @@ public final class Species
 
     /** Above rocks and seagrass, 2 to 40 m deep, and one of the most numerous fish of the Mediterranean coasts. */
     public static final Habitat MEDITERRANEAN_DAMSELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.9), 0.9, 0.6, 0.9, 200, 3, 1.5, 25.0, 8, 24)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes MEDITERRANEAN_DAMSELFISH_NOTES = new FieldNotes(2, 40, Food.PLANKTON);
 
@@ -122,7 +122,7 @@ public final class Species
 
     /** Rocks and seagrass close to the shore, usually 1 to 60 m deep. */
     public static final Habitat MEDITERRANEAN_RAINBOW_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.3), 0.9, 0.6, 0.9, 150, 2, 1.0, 30.0, 2, 6)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes MEDITERRANEAN_RAINBOW_WRASSE_NOTES = new FieldNotes(0, 120, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.WORMS);
 
@@ -137,7 +137,7 @@ public final class Species
 
     /** Seagrass meadows and overgrown rocks, mostly in the upper 20 m, where plants have light. */
     public static final Habitat SALEMA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.3), 0.7, 0.6, 0.9, 250, 2, 0.5, 20.0, 6, 18)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes SALEMA_NOTES = new FieldNotes(5, 70, Food.PLANTS);
 
@@ -156,7 +156,7 @@ public final class Species
      * the tip of Africa to southern Mozambique and Madagascar.
      */
     public static final Habitat DUSKY_GROUPER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.7, 0.6, 0.9, 300, 4, 3.0, 40.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC);
 
     public static final FieldNotes DUSKY_GROUPER_NOTES = new FieldNotes(8, 300, Food.CRUSTACEANS, Food.CEPHALOPODS, Food.FISH);
 
@@ -175,7 +175,7 @@ public final class Species
      * predators, so it counts as a large fish. How plentiful it is, is an estimate.
      */
     public static final Habitat YELLOWMOUTH_BARRACUDA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.6, 0.6, 0.9, 400, 5, 2.0, 30.0, 4, 7)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes YELLOWMOUTH_BARRACUDA_NOTES = new FieldNotes(0, 100, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
@@ -194,7 +194,7 @@ public final class Species
      * seldom that deep, so ours begins at 8. How plentiful it is, is an estimate.
      */
     public static final Habitat RED_SCORPIONFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 1.0), 0.6, 0.6, 0.9, 300, 8, 8.0, 60.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes RED_SCORPIONFISH_NOTES = new FieldNotes(20, 500, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
 
@@ -208,7 +208,7 @@ public final class Species
 
     /** Rocky coasts, mostly deeper than Minecraft's seas but met by divers from a few metres down. How plentiful it is, is an estimate. */
     public static final Habitat MEDITERRANEAN_MORAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.8), 0.7, 0.6, 0.9, 300, 4, 3.0, 60.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes MEDITERRANEAN_MORAY_NOTES = new FieldNotes(1, 801, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
 
@@ -224,7 +224,7 @@ public final class Species
 
     /** Rocks, seagrass and sand from the shore down, wherever it finds a hole. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 2.0, 60.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes COMMON_OCTOPUS_NOTES = new FieldNotes(0, 347, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
 
@@ -238,7 +238,7 @@ public final class Species
 
     /** Shallow rocks and seagrass of the warmer Mediterranean. How plentiful it is, is an estimate. */
     public static final Habitat ORNATE_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.2), 0.7, 0.65, 0.9, 150, 2, 1.0, 25.0, 3, 8)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes ORNATE_WRASSE_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.CRUSTACEANS);
 
@@ -253,7 +253,7 @@ public final class Species
 
     /** Rocks and the edges of seagrass, mostly in the upper 30 m. How plentiful it is, is an estimate. */
     public static final Habitat PAINTED_COMBER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.9, 0.6, 0.9, 150, 2, 1.0, 30.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes PAINTED_COMBER_NOTES = new FieldNotes(5, 150, Food.CRUSTACEANS, Food.FISH);
 
@@ -267,7 +267,7 @@ public final class Species
 
     /** Sand beside rocks and seagrass, from the shore down. How plentiful it is, is an estimate. */
     public static final Habitat STRIPED_RED_MULLET_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 1.0, 50.0, 2, 5)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes STRIPED_RED_MULLET_NOTES = new FieldNotes(5, 409, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.FISH);
 
@@ -285,7 +285,7 @@ public final class Species
      * lives in deep seas. How plentiful it is, is an estimate.
      */
     public static final Habitat SWALLOWTAIL_SEAPERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 0.7), 0.8, 0.6, 0.9, 250, 11, 10.0, 80.0, 6, 18)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     /** Divers of the FFESSM meet it from 20 m down, FishBase knows it to 358. */
     public static final FieldNotes SWALLOWTAIL_SEAPERCH_NOTES = new FieldNotes(20, 358, Food.PLANKTON, Food.CRUSTACEANS, Food.FISH);
@@ -345,7 +345,7 @@ public final class Species
 
     /** Reefs with rich coral from the Red Sea to the Tuamotus, 1 to 100 m deep. How plentiful it is, is an estimate. */
     public static final Habitat EMPEROR_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.2), 0.7, 0.9, 1.5, 250, 3, 2.0, 50.0, 1, 2)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes EMPEROR_ANGELFISH_NOTES = new FieldNotes(1, 100, Food.INVERTEBRATES);
 
@@ -392,7 +392,7 @@ public final class Species
 
     /** Weedy, quiet and warm water, seldom below 6 m. How plentiful it is, is an estimate. */
     public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 0.9, 200, 1, 0.5, 6.0, 1, 1)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes LARGEMOUTH_BASS_NOTES = new FieldNotes(0, 6, Food.FISH, Food.CRUSTACEANS, Food.FROGS);
 
@@ -405,7 +405,7 @@ public final class Species
 
     /** Weedy shores of lakes, ponds and slow rivers. How plentiful it is, is an estimate. */
     public static final Habitat PUMPKINSEED_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.5, 8.0, 3, 6)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes PUMPKINSEED_NOTES = new FieldNotes(0, 41, Food.INVERTEBRATES, Food.MOLLUSCS, Food.FISH);
 
@@ -422,7 +422,7 @@ public final class Species
      * bottom dwellers are for smaller animals than this one. How plentiful it is, is an estimate.
      */
     public static final Habitat CHANNEL_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.3), 0.7, 0.5, 0.9, 150, 2, 1.5, 15.0, 1, 1)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes CHANNEL_CATFISH_NOTES = new FieldNotes(0, 15, Food.CRUSTACEANS, Food.MOLLUSCS, Food.INVERTEBRATES, Food.FISH);
 
@@ -439,7 +439,7 @@ public final class Species
      * of North America and to Kamchatka; in Europe and elsewhere people released it. How plentiful it is, is an estimate.
      */
     public static final Habitat RAINBOW_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, -0.2, 0.65, 80, 1, 0.5, 10.0, 1, 4)
-        .nativeTo(Realm.NORTH_AMERICA, Realm.ASIA);
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA, Realm.SIBERIA);
 
     public static final FieldNotes RAINBOW_TROUT_NOTES = new FieldNotes(0, 200, Food.INVERTEBRATES, Food.FISH);
 
@@ -453,7 +453,7 @@ public final class Species
 
     /** Sluggish pools, backwaters and oxbows of larger rivers, and lakes, near plants. How plentiful it is, is an estimate. */
     public static final Habitat LONGNOSE_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.7), 0.4, 0.6, 0.9, 300, 2, 0.3, 4.0, 1, 1)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes LONGNOSE_GAR_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
 
@@ -467,7 +467,7 @@ public final class Species
 
     /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 20)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes GOLDEN_SHINER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES, Food.MOLLUSCS);
 
@@ -578,7 +578,7 @@ public final class Species
 
     /** Open water of cold and temperate shelf seas, mostly in the upper 200 m, near the coast in summer. How plentiful it is, is an estimate. */
     public static final Habitat ATLANTIC_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 0.8, 0.15, 0.65, 400, 4, 1.0, 20.0,
-        8, 20).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+        8, 20).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
 
     public static final FieldNotes ATLANTIC_MACKEREL_NOTES = new FieldNotes(0, 1000, Food.PLANKTON, Food.FISH);
 
@@ -595,7 +595,7 @@ public final class Species
      * as numerous, so that it is never missing, is an estimate.
      */
     public static final Habitat ATLANTIC_HERRING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 0.65, 200, 3, 1.0, 25.0,
-        10, 24).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+        10, 24).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes ATLANTIC_HERRING_NOTES = new FieldNotes(0, 364, Food.PLANKTON);
 
@@ -613,7 +613,7 @@ public final class Species
      * Minecraft's seas are shallower, so ours begins at 12. How plentiful it is, is an estimate.
      */
     public static final Habitat HADDOCK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.8, 0.1, 0.65, 400, 12, 10.0, 60.0, 3, 6)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes HADDOCK_NOTES = new FieldNotes(10, 450, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
 
@@ -631,7 +631,7 @@ public final class Species
      * there the rainbow wrasse takes its place. How plentiful it is, is an estimate.
      */
     public static final Habitat CUCKOO_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.15), 0.8, 0.35, 0.65, 200, 3, 2.0, 40.0, 1, 2)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes CUCKOO_WRASSE_NOTES = new FieldNotes(2, 200, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS, Food.WORMS);
 
@@ -649,7 +649,7 @@ public final class Species
      * swims up estuaries; ours stays in the sea. How plentiful it is, is an estimate.
      */
     public static final Habitat EUROPEAN_SEABASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.7, 0.35, 0.9, 300, 3, 1.0, 20.0, 1, 3)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes EUROPEAN_SEABASS_NOTES = new FieldNotes(10, 100, Food.FISH, Food.CRUSTACEANS);
 
@@ -681,8 +681,8 @@ public final class Species
      * Reefs from East Africa and the Red Sea to Fiji, down to 55 m, above corals and drop-offs. That no other fish there is
      * as numerous, so that it is never missing, is an estimate.
      */
-    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 24)
-        .nativeTo(Realm.INDO_PACIFIC);
+    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 24).nativeTo(Realm.RED_SEA,
+        Realm.INDO_PACIFIC);
 
     public static final FieldNotes SEA_GOLDIE_NOTES = new FieldNotes(0, 55, Food.PLANKTON);
 
@@ -710,7 +710,7 @@ public final class Species
 
     /** Reefs from the Red Sea and East Africa to Polynesia, in lagoons and on outer slopes. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_BLUESTRIPE_SNAPPER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.75, 0.9, 1.5, 250, 3, 1.5, 45.0, 6, 16)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes COMMON_BLUESTRIPE_SNAPPER_NOTES = new FieldNotes(3, 265, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS);
 
@@ -739,8 +739,8 @@ public final class Species
         SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6)).withGiants(50.0);
 
     /** Clear, exposed reefs from the Red Sea and East Africa to the Line Islands, 2 to 150 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1)
-        .nativeTo(Realm.INDO_PACIFIC);
+    public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1).nativeTo(Realm.RED_SEA,
+        Realm.INDO_PACIFIC);
 
     public static final FieldNotes CORAL_HIND_NOTES = new FieldNotes(2, 150, Food.FISH, Food.CRUSTACEANS);
 
@@ -754,7 +754,7 @@ public final class Species
 
     /** Sand and rubble beside reefs from East Africa to Polynesia, down to 100 m. How plentiful it is, is an estimate. */
     public static final Habitat DASH_AND_DOT_GOATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.9, 1.5, 200, 2, 1.0, 50.0, 1, 4)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes DASH_AND_DOT_GOATFISH_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
 
@@ -838,7 +838,7 @@ public final class Species
      * it counts among the large fish. How plentiful it is, is an estimate.
      */
     public static final Habitat YELLOWFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.8, 0.7, 1.5, 600, 10, 2.0, 60.0, 4, 7)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes YELLOWFIN_TUNA_NOTES = new FieldNotes(1, 250, Food.FISH, Food.CEPHALOPODS);
 
@@ -855,7 +855,7 @@ public final class Species
         0.11, 0.14, FishBiology.ONE_COLOUR, null);
 
     /** Clear rivers with stony ground from Hokkaido to southern China, and some lakes. How plentiful it is, is an estimate. */
-    public static final Habitat AYU_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.3, 5.0, 4, 10).nativeTo(Realm.ASIA);
+    public static final Habitat AYU_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.3, 5.0, 4, 10).nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes AYU_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
 
@@ -870,7 +870,7 @@ public final class Species
 
     /** Muddy ponds, swamps, rice fields and slow rivers from the Amur to northern Vietnam. How plentiful it is, is an estimate. */
     public static final Habitat POND_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.7, 0.15, 0.9, 30, 1, 0.5, 6.0, 1, 1)
-        .nativeTo(Realm.ASIA);
+        .nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes POND_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS);
 
@@ -884,7 +884,7 @@ public final class Species
 
     /** Lakes and slow rivers about 2 m deep from the Amur, frozen in winter, to the Red River. How plentiful it is, is an estimate. */
     public static final Habitat AMUR_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.8), 0.6, 0.15, 0.9, 200, 2, 0.5, 8.0, 2, 5)
-        .nativeTo(Realm.ASIA);
+        .nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes AMUR_CARP_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -898,7 +898,7 @@ public final class Species
 
     /** Rivers and lakes with dense plants from the Amur to the Pearl River. How plentiful it is, is an estimate. */
     public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 0.9, 150, 2, 1.0, 10.0, 1, 1)
-        .nativeTo(Realm.ASIA);
+        .nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes CHINESE_PERCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
 
@@ -913,7 +913,7 @@ public final class Species
 
     /** Shallow pools, ditches, rice fields and slow streams of the Ganges and Brahmaputra. How plentiful it is, is an estimate. */
     public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 20)
-        .nativeTo(Realm.ASIA);
+        .nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes ZEBRAFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
@@ -928,7 +928,7 @@ public final class Species
 
     /** Rivers and their pools at the foot of the Himalaya, and lakes on them, at 13 to 30 degrees. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 250, 2, 0.5, 8.0, 2, 4)
-        .nativeTo(Realm.ASIA);
+        .nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes GOLDEN_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
 
@@ -971,7 +971,7 @@ public final class Species
 
     /** Warm, shallow, weedy lakes and backwaters with a muddy ground, rarely in the current. How plentiful it is, is an estimate. */
     public static final Habitat TENCH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.75, 0.3, 0.9, 100, 1, 0.5, 6.0, 1, 3)
-        .nativeTo(Realm.EUROPE, Realm.ASIA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes TENCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -986,7 +986,7 @@ public final class Species
 
     /** Lakes and slow rivers with a soft ground. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_BREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.3), 0.85, 0.0, 0.9, 250, 2, 1.0, 12.0, 4, 7)
-        .nativeTo(Realm.EUROPE, Realm.ASIA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes COMMON_BREAM_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANKTON);
 
@@ -1002,7 +1002,7 @@ public final class Species
 
     /** Large, murky rivers and lakes rich in food, usually below 2 m. How plentiful it is, is an estimate. */
     public static final Habitat ZANDER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9), 0.6, 0.2, 0.9, 300, 3, 2.0, 20.0, 1, 1).nativeTo(Realm.EUROPE,
-        Realm.ASIA);
+        Realm.SIBERIA);
 
     public static final FieldNotes ZANDER_NOTES = new FieldNotes(2, 30, Food.FISH);
 
@@ -1017,7 +1017,7 @@ public final class Species
 
     /** Large lowland rivers, their backwaters and deep lakes; it needs warm summers. How plentiful it is, is an estimate. */
     public static final Habitat WELS_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.2), 0.4, 0.5, 0.9, 400, 3, 2.0, 30.0, 1, 1)
-        .nativeTo(Realm.EUROPE, Realm.ASIA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes WELS_CATFISH_NOTES = new FieldNotes(0, 30, Food.FISH, Food.FROGS);
 
@@ -1035,7 +1035,7 @@ public final class Species
      * a water by themselves.
      */
     public static final Habitat NILE_TILAPIA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.8), 1.0, 1.3, 2.5, 60, 1, 0.4, 12.0, 5, 12)
-        .nativeTo(Realm.AFRICA);
+        .nativeTo(Realm.AFRICA, Realm.EAST_AFRICA);
 
     public static final FieldNotes NILE_TILAPIA_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES);
 
@@ -1054,7 +1054,7 @@ public final class Species
      * so it takes the room of the large fish, as the barracuda does. How plentiful it is, is an estimate.
      */
     public static final Habitat AFRICAN_TIGERFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.8, 1.3, 2.5, 200, 2, 0.6, 8.0, 3, 6)
-        .nativeTo(Realm.AFRICA);
+        .nativeTo(Realm.AFRICA, Realm.EAST_AFRICA);
 
     public static final FieldNotes AFRICAN_TIGERFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
 
@@ -1086,7 +1086,7 @@ public final class Species
      * pools that nearly dry out. How plentiful it is, is an estimate.
      */
     public static final Habitat AFRICAN_SHARPTOOTH_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.5, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.35), 0.85, 1.3, 2.5, 80, 1,
-        0.8, 20.0, 1, 1).nativeTo(Realm.AFRICA, Realm.ASIA);
+        0.8, 20.0, 1, 1).nativeTo(Realm.AFRICA, Realm.EAST_AFRICA);
 
     public static final FieldNotes AFRICAN_SHARPTOOTH_CATFISH_NOTES = new FieldNotes(0, 80, Food.INVERTEBRATES, Food.FISH, Food.MOLLUSCS, Food.PLANTS);
 
@@ -1117,7 +1117,7 @@ public final class Species
      * the large catfish do not have it to themselves. How plentiful it is, is an estimate.
      */
     public static final Habitat ELEPHANTNOSE_FISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.8), 1.0, 1.3, 2.5, 100, 2, 1.0,
-        15.0, 2, 4).nativeTo(Realm.AFRICA);
+        15.0, 2, 4).nativeTo(Realm.AFRICA, Realm.EAST_AFRICA);
 
     public static final FieldNotes ELEPHANTNOSE_FISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES);
 
@@ -1130,7 +1130,7 @@ public final class Species
 
     /** Lagoons and outer reefs of the Red Sea and the Chagos Islands, 1 to 30 m deep. How plentiful it is, is an estimate. */
     public static final Habitat RED_SEA_CLOWNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.35, WaterKind.SEA, 0.35), 0.7, 0.9, 1.5, 150, 2, 1.0, 30.0, 2, 4)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes RED_SEA_CLOWNFISH_NOTES = new FieldNotes(1, 30, Food.PLANKTON, Food.PLANTS);
 
@@ -1144,7 +1144,7 @@ public final class Species
 
     /** Reefs with rich coral in the Red Sea and the Gulf of Aden, 3 to 20 m deep. How plentiful it is, is an estimate. */
     public static final Habitat BLUECHEEK_BUTTERFLYFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.35), 0.75, 0.9, 1.5, 200, 3, 2.0, 25.0, 2, 4)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA);
 
     public static final FieldNotes BLUECHEEK_BUTTERFLYFISH_NOTES = new FieldNotes(3, 20, Food.INVERTEBRATES);
 
@@ -1159,7 +1159,7 @@ public final class Species
 
     /** The surf-beaten outer edge of reefs from the Red Sea to the Persian Gulf, mostly above 20 m. How plentiful it is, is an estimate. */
     public static final Habitat SOHAL_SURGEONFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.75, 0.9, 1.5, 200, 2, 1.0, 22.0, 1, 1)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA);
 
     public static final FieldNotes SOHAL_SURGEONFISH_NOTES = new FieldNotes(0, 20, Food.PLANTS);
 
@@ -1172,7 +1172,7 @@ public final class Species
 
     /** Shallow sand and rubble between corals, from the Red Sea to the Gulf of Oman. How plentiful it is, is an estimate. */
     public static final Habitat RED_SEA_PICASSO_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.25, WaterKind.SEA, 0.15), 0.75, 0.9, 1.5, 200, 2, 1.0, 25.0, 1, 1)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA);
 
     public static final FieldNotes RED_SEA_PICASSO_TRIGGERFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
 
@@ -1189,7 +1189,7 @@ public final class Species
      * never left out, so that the fish that live alone do not get a warm sea to themselves.
      */
     public static final Habitat KLUNZINGERS_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.7), 1.0, 0.9, 1.5, 150, 2, 1.0, 35.0, 2, 5)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA);
 
     public static final FieldNotes KLUNZINGERS_WRASSE_NOTES = new FieldNotes(0, 30, Food.INVERTEBRATES);
 
@@ -1203,7 +1203,7 @@ public final class Species
 
     /** Sand and rubble beside reefs from the Red Sea to South Africa, 1 to 15 m deep. How plentiful it is, is an estimate. */
     public static final Habitat INDIAN_OCEAN_CROCODILEFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.7, 0.9, 1.5, 250, 2, 1.0, 22.0, 1, 1)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes INDIAN_OCEAN_CROCODILEFISH_NOTES = new FieldNotes(1, 15, Food.CRUSTACEANS, Food.FISH);
 
@@ -1219,7 +1219,7 @@ public final class Species
 
     /** Cold, clear creeks and small rivers first of all, lakes too, in the east of North America. How plentiful it is, is an estimate. */
     public static final Habitat BROOK_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.4, WaterKind.STILL, 0.25), 0.8, -0.5, 0.65, 80, 1, 0.5, 6.0, 1, 1)
-        .nativeTo(Realm.NORTH_AMERICA);
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes BROOK_TROUT_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
 
@@ -1233,7 +1233,7 @@ public final class Species
 
     /** Weedy ponds, small lakes and channels from the Amur to the Pearl River. Europe has it only since the 1960s. How plentiful it is, is an estimate. */
     public static final Habitat TOPMOUTH_GUDGEON_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.4), 0.8, 0.15, 0.9, 40, 1, 0.3, 4.0, 8,
-        16).nativeTo(Realm.ASIA);
+        16).nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes TOPMOUTH_GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -1274,7 +1274,7 @@ public final class Species
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.155, FishBiology.ONE_COLOUR, null).withGiants(40.0);
 
     /** Large streams and rivers with some current over gravel. How plentiful it is, is an estimate. */
-    public static final Habitat COMMON_DACE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.8, 0.0, 0.85, 80, 1, 0.3, 5.0, 6, 14).nativeTo(Realm.EUROPE, Realm.ASIA);
+    public static final Habitat COMMON_DACE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.8, 0.0, 0.85, 80, 1, 0.3, 5.0, 6, 14).nativeTo(Realm.EUROPE);
 
     public static final FieldNotes COMMON_DACE_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
 
@@ -1289,7 +1289,7 @@ public final class Species
 
     /** Lakes and slow rivers with a soft ground, the more so the murkier they are. How plentiful it is, is an estimate. */
     public static final Habitat RUFFE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.6), 0.85, 0.0, 0.85, 80, 2, 1.0, 40.0, 3, 6).nativeTo(Realm.EUROPE,
-        Realm.ASIA);
+        Realm.SIBERIA);
 
     public static final FieldNotes RUFFE_NOTES = new FieldNotes(2, 85, Food.INVERTEBRATES, Food.WORMS, Food.PLANKTON);
 
@@ -1303,7 +1303,7 @@ public final class Species
 
     /** Weedy lakes, ponds and backwaters, seldom in the current. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_RUDD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.2), 0.8, 0.2, 0.9, 60, 1, 0.2, 3.0, 5, 12)
-        .nativeTo(Realm.EUROPE, Realm.ASIA);
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes COMMON_RUDD_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.PLANKTON);
 
@@ -1347,7 +1347,7 @@ public final class Species
 
     /** Sand, gravel, mud and seaweed from Norway to West Africa and in the whole Mediterranean, mostly 10 to 100 m deep. How plentiful it is, is an estimate. */
     public static final Habitat SMALL_SPOTTED_CATSHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.75, 0.35, 0.9, 300, 5,
-        3.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC);
+        3.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes SMALL_SPOTTED_CATSHARK_NOTES = new FieldNotes(10, 780, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
 
@@ -1364,7 +1364,7 @@ public final class Species
      * shallower, so ours begins at 8. How plentiful it is, is an estimate.
      */
     public static final Habitat ATLANTIC_WOLFFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.65, 0.1, 0.65, 300, 8, 6.0, 60.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes ATLANTIC_WOLFFISH_NOTES = new FieldNotes(1, 600, Food.MOLLUSCS, Food.CRUSTACEANS, Food.SEA_URCHINS);
 
@@ -1378,7 +1378,7 @@ public final class Species
 
     /** Open water and coasts from Norway to Morocco, the Baltic, and the whole Mediterranean, near the surface. How plentiful it is, is an estimate. */
     public static final Habitat GARFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.35, 0.9, 400, 3, 0.3, 3.0, 2, 4)
-        .nativeTo(Realm.EASTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes GARFISH_NOTES = new FieldNotes(2, 22, Food.FISH, Food.CRUSTACEANS);
 
@@ -1394,7 +1394,7 @@ public final class Species
 
     /** Rocky bottoms of cold and temperate seas, 0 to 868 m deep, near the coast in spring and summer. How plentiful it is, is an estimate. */
     public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
 
@@ -1498,7 +1498,7 @@ public final class Species
 
     /** Rivers, billabongs, swamps and coasts from the Persian Gulf to northern Australia; it spawns at river mouths. How plentiful it is, is an estimate. */
     public static final Habitat BARRAMUNDI_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.5, WaterKind.COAST, 0.3), 0.75, 0.91, 2.5, 300,
-        3, 0.8, 20.0, 1, 1).nativeTo(Realm.ASIA, Realm.OCEANIA, Realm.INDO_PACIFIC);
+        3, 0.8, 20.0, 1, 1).nativeTo(Realm.SOUTH_ASIA, Realm.OCEANIA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes BARRAMUNDI_NOTES = new FieldNotes(10, 40, Food.FISH, Food.CRUSTACEANS);
 
@@ -1515,7 +1515,7 @@ public final class Species
 
     /** Outer reef slopes, channels and lagoons, 0 to 100 m deep and mostly 2 to 60. It is rare everywhere; how rare it is here is an estimate. */
     public static final Habitat HUMPHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.15), 0.7, 0.9, 1.5, 300, 5, 3.0, 50.0, 1, 1)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes HUMPHEAD_WRASSE_NOTES = new FieldNotes(0, 100, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.FISH);
 
@@ -1529,8 +1529,8 @@ public final class Species
         SwimStyle.CRUISING, 0.15, 0.178, 100.0, new Hunting(0.08, 0.35, 0.03, 1.0, 0.5)).withGiants(170.0);
 
     /** Reefs, lagoons and coasts, 10 to 188 m deep, larger ones on seaward reefs. The young also enter rivers, ours do not. How plentiful it is, is an estimate. */
-    public static final Habitat GIANT_TREVALLY_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.2), 0.75, 0.9, 1.5, 400, 5, 2.0, 50.0, 1, 3)
-        .nativeTo(Realm.INDO_PACIFIC);
+    public static final Habitat GIANT_TREVALLY_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.2), 0.75, 0.9, 1.5, 400, 5, 2.0, 50.0, 1, 3).nativeTo(Realm.RED_SEA,
+        Realm.INDO_PACIFIC);
 
     public static final FieldNotes GIANT_TREVALLY_NOTES = new FieldNotes(10, 188, Food.FISH, Food.CRUSTACEANS);
 
@@ -1543,7 +1543,7 @@ public final class Species
 
     /** Reefs and open soft bottoms of all warm seas, 2 to 200 m deep and mostly less than 35. How plentiful it is, is an estimate. */
     public static final Habitat LONGSPINE_PORCUPINEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.3), 0.7, 0.9, 1.5, 200, 2, 1.5, 35.0, 1, 1)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes LONGSPINE_PORCUPINEFISH_NOTES = new FieldNotes(2, 200, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS);
 
@@ -1576,7 +1576,7 @@ public final class Species
      * would take the few places of the lone predators. How plentiful it is, is an estimate.
      */
     public static final Habitat MAHI_MAHI_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.75, 0.7, 1.5, 600, 8, 0.5, 10.0, 3, 6)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes MAHI_MAHI_NOTES = new FieldNotes(0, 85, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
 
@@ -1594,7 +1594,7 @@ public final class Species
      * an estimate; with less, its colonies would be of two or three.
      */
     public static final Habitat SPOTTED_GARDEN_EEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 2.0), 0.7, 0.9, 1.5, 200, 3, 2.0, 50.0, 7, 14)
-        .nativeTo(Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes SPOTTED_GARDEN_EEL_NOTES = new FieldNotes(1, 50, Food.PLANKTON);
 }

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -89,6 +90,45 @@ class RealmsTest
         }
     }
 
+    /** Else a fish of all oceans would name the cold ones too, which the guide would then colour on its map. */
+    @Test
+    void everySpeciesFindsItsClimateInItsRealms()
+    {
+        for (Fish fish : ALL)
+            for (Realm realm : fish.habitat().realms())
+                assertTrue(realm.has(fish.habitat().minTemperature(), fish.habitat().maxTemperature()), () -> fish.id() + " in " + realm);
+    }
+
+    /** Worlds were made with these. */
+    @Test
+    void aDividedRealmKeepsItsPlaceInExistingWorlds()
+    {
+        assertEquals("ASIA", Realm.EAST_ASIA.key());
+        assertEquals("NORTH_AMERICA", Realm.EASTERN_NORTH_AMERICA.key());
+        assertEquals("EUROPE", Realm.EUROPE.key());
+        assertEquals(Realm.values().length, Arrays.stream(Realm.values()).map(Realm::key).distinct().count());
+    }
+
+    @Test
+    void neighboursFillInBeforeDistantRealms()
+    {
+        List<Fish> all = List.of(fish("shoal", Guild.SMALL_FISH, 8, Realm.SOUTH_ASIA), fish("near", Guild.PREDATOR, 1, Realm.EAST_ASIA), fish("far", Guild.PREDATOR, 1, Realm.EUROPE),
+            fish("farther", Guild.PREDATOR, 1, Realm.AFRICA));
+        for (long seed = 0; seed < 50; seed++)
+            assertEquals(Set.of(Realm.SOUTH_ASIA, Realm.EAST_ASIA), new Realms(seed, SIZE, (cellX, cellZ, waters) -> Realm.SOUTH_ASIA).at(0, 0, WaterKind.STILL, 0.5, all));
+    }
+
+    @Test
+    void aSeaOfOneClimateNeverLiesInAnother()
+    {
+        for (int x = 0; x < 1000; x++)
+        {
+            assertFalse(realms(x, WaterKind.SEA, 1.0).contains(Realm.ARCTIC));
+            assertFalse(realms(x, WaterKind.SEA, 0.0).contains(Realm.MEDITERRANEAN));
+            assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.INDO_PACIFIC));
+        }
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {
@@ -150,13 +190,13 @@ class RealmsTest
     void aRealmThatLacksAPredatorBorrowsFromTheNext()
     {
         Fish shoal = fish("shoal", Guild.SMALL_FISH, 8, Realm.AFRICA);
-        Fish loner = fish("loner", Guild.SMALL_FISH, 1, Realm.ASIA);
+        Fish loner = fish("loner", Guild.SMALL_FISH, 1, Realm.EAST_ASIA);
         Fish otherShoal = fish("other_shoal", Guild.SMALL_FISH, 8, Realm.EUROPE);
         Fish predator = fish("predator", Guild.PREDATOR, 1, Realm.EUROPE);
         Set<Set<Realm>> seen = new HashSet<>();
         for (int x = 0; x < 2000; x++)
             seen.add(SEEDED.at(x, 0, WaterKind.STILL, 0.5, List.of(shoal, loner, otherShoal, predator)));
-        assertEquals(Set.of(Set.of(Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EUROPE), Set.of(Realm.ASIA, Realm.EUROPE), Set.of(Realm.AFRICA, Realm.ASIA, Realm.EUROPE)), seen);
+        assertEquals(Set.of(Set.of(Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EUROPE), Set.of(Realm.EAST_ASIA, Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EAST_ASIA, Realm.EUROPE)), seen);
     }
 
     @Test
@@ -173,8 +213,8 @@ class RealmsTest
     @Test
     void aNewRealmOnlyTakesOverSomeAreas()
     {
-        List<Fish> before = List.of(fish("a", Guild.SMALL_FISH, 8, Realm.EUROPE), fish("b", Guild.PREDATOR, 1, Realm.EUROPE), fish("c", Guild.SMALL_FISH, 8, Realm.ASIA),
-            fish("d", Guild.PREDATOR, 1, Realm.ASIA));
+        List<Fish> before = List.of(fish("a", Guild.SMALL_FISH, 8, Realm.EUROPE), fish("b", Guild.PREDATOR, 1, Realm.EUROPE), fish("c", Guild.SMALL_FISH, 8, Realm.EAST_ASIA),
+            fish("d", Guild.PREDATOR, 1, Realm.EAST_ASIA));
         List<Fish> after = new ArrayList<>(before);
         after.add(fish("e", Guild.SMALL_FISH, 8, Realm.AFRICA));
         after.add(fish("f", Guild.PREDATOR, 1, Realm.AFRICA));
@@ -222,10 +262,10 @@ class RealmsTest
     @Test
     void aChosenRealmGoesBeforeTheSeedInItsCellsOnly()
     {
-        Realms chosen = new Realms(7L, SIZE, (cellX, cellZ, waters) -> cellX < 50 && waters == Waters.INLAND ? Realm.NORTH_AMERICA : null);
+        Realms chosen = new Realms(7L, SIZE, (cellX, cellZ, waters) -> cellX < 50 && waters == Waters.INLAND ? Realm.EASTERN_NORTH_AMERICA : null);
         for (int x = 0; x < 100; x++)
         {
-            assertEquals(x < 50 ? Set.of(Realm.NORTH_AMERICA) : realms(x, WaterKind.RIVER, 0.8), chosen.at(x, 3, WaterKind.RIVER, 0.8, ALL));
+            assertEquals(x < 50 ? Set.of(Realm.EASTERN_NORTH_AMERICA) : realms(x, WaterKind.RIVER, 0.8), chosen.at(x, 3, WaterKind.RIVER, 0.8, ALL));
             assertEquals(realms(x, WaterKind.SWAMP, 0.8), chosen.at(x, 3, WaterKind.SWAMP, 0.8, ALL));
             // No South American fish suits a taiga, so its water has the fish it would have anyway.
             assertEquals(realms(x, WaterKind.STILL, 0.0), new Realms(7L, SIZE, (cellX, cellZ, waters) -> Realm.SOUTH_AMERICA).at(x, 3, WaterKind.STILL, 0.0, ALL));
@@ -250,11 +290,11 @@ class RealmsTest
     @Test
     void aWatersOwnRealmComesBeforeThoseThatFillIn()
     {
-        List<Fish> all = List.of(fish("shoal", Guild.SMALL_FISH, 10, Realm.EUROPE), fish("predator", Guild.PREDATOR, 1, Realm.ASIA));
-        for (Realm own : List.of(Realm.EUROPE, Realm.ASIA))
+        List<Fish> all = List.of(fish("shoal", Guild.SMALL_FISH, 10, Realm.EUROPE), fish("predator", Guild.PREDATOR, 1, Realm.EAST_ASIA));
+        for (Realm own : List.of(Realm.EUROPE, Realm.EAST_ASIA))
         {
             Set<Realm> realms = new Realms(1L, SIZE, (cellX, cellZ, waters) -> own).at(0, 0, WaterKind.STILL, 0.5, all);
-            assertEquals(Set.of(Realm.EUROPE, Realm.ASIA), realms);
+            assertEquals(Set.of(Realm.EUROPE, Realm.EAST_ASIA), realms);
             assertEquals(own, realms.iterator().next());
         }
     }

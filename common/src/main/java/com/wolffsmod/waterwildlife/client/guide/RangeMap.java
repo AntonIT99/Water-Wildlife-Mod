@@ -21,7 +21,8 @@ final class RangeMap
     static final int WIDTH = 122;
     static final int HEIGHT = 42;
     private static final ResourceLocation PICTURES = WaterWildlife.id("textures/gui/world_map.png");
-    private static final int TEXTURE_SIZE = 256;
+    private static final int TEXTURE_WIDTH = 256;
+    private static final int TEXTURE_HEIGHT = 512;
     private static final int COLUMNS = 2;
 
     private RangeMap()
@@ -41,7 +42,7 @@ final class RangeMap
 
     private static void drawPicture(GuiGraphics graphics, int x, int y, int number)
     {
-        graphics.blit(PICTURES, x, y, (float) (number % COLUMNS * WIDTH), (float) (number / COLUMNS * HEIGHT), WIDTH, HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        graphics.blit(PICTURES, x, y, (float) (number % COLUMNS * WIDTH), (float) (number / COLUMNS * HEIGHT), WIDTH, HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 
     /** The same in words. */

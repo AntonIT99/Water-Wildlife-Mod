@@ -67,7 +67,7 @@ public final class ChosenRealms extends LevelMemory implements Realms.Chosen
             Map<Realm, List<Long>> byRealm = new EnumMap<>(Realm.class);
             chosen.forEach((cell, realm) -> byRealm.computeIfAbsent(realm, key -> new ArrayList<>()).add(cell));
             CompoundTag realms = new CompoundTag();
-            byRealm.forEach((realm, cells) -> realms.putLongArray(realm.name(), cells.stream().mapToLong(Long::longValue).sorted().toArray()));
+            byRealm.forEach((realm, cells) -> realms.putLongArray(realm.key(), cells.stream().mapToLong(Long::longValue).sorted().toArray()));
             tag.put(waters.name(), realms);
         });
     }
@@ -80,7 +80,7 @@ public final class ChosenRealms extends LevelMemory implements Realms.Chosen
             CompoundTag realms = tag.getCompound(waters.name());
             Map<Long, Realm> chosen = new HashMap<>();
             for (Realm realm : Realm.values())
-                for (long cell : realms.getLongArray(realm.name()))
+                for (long cell : realms.getLongArray(realm.key()))
                     chosen.put(cell, realm);
             if (!chosen.isEmpty())
                 loaded.cells.put(waters, chosen);

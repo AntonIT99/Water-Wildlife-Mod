@@ -119,9 +119,17 @@ public final class GuideScreen extends Screen
         {
             if (realm.isSea() != seas)
                 continue;
-            addRenderableWidget(new RegionRow(x, y, realm, count(this.chapters.of(realm)), button -> turnTo(1 + this.chapters.firstPage(realm) / 2)));
+            addRenderableWidget(new RegionRow(x, y, realm, count(this.chapters.of(realm)), here(realm), button -> turnTo(1 + this.chapters.firstPage(realm) / 2)));
             y += RegionRow.HEIGHT;
         }
+    }
+
+    /** What is said about the waters around the reader that belong to a realm, or null if there are none. */
+    @Nullable
+    private Component here(Realm realm)
+    {
+        List<Component> texts = this.here.entrySet().stream().filter(entry -> entry.getValue() == realm).map(entry -> LocalWaters.text(entry.getKey(), realm)).toList();
+        return texts.isEmpty() ? null : ComponentUtils.formatList(texts, Component.literal("\n"), text -> text);
     }
 
     /** What is on the left page, 0, or on the right one, 1. Null if that is no page of a chapter. */
@@ -232,24 +240,18 @@ public final class GuideScreen extends Screen
     private void printContents(Print left, Print right)
     {
         left.heading(Component.translatable("guide.waterwildlife.fresh_water"));
-        printHere(left, false);
+        if (!this.here.isEmpty())
+        {
+            left.toFoot(2);
+            RegionRow.drawPin(left.graphics, left.x, left.y());
+            left.fact(Component.translatable("guide.waterwildlife.waters_around"));
+        }
         left.toFoot(1);
         left.text(Component.translatable("guide.waterwildlife.seen", seen(this.species), this.species.size()));
         right.heading(Component.translatable("guide.waterwildlife.salt_water"));
-        printHere(right, true);
         // All that have a chapter, or only the one under the pointer.
         List<Realm> pointed = children().stream().filter(child -> child instanceof RegionRow row && row.isHoveredOrFocused()).map(child -> ((RegionRow) child).realm()).toList();
         RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, pointed.isEmpty() ? this.chapters.realms() : pointed);
-    }
-
-    /** Below the regions: where the reader is now. */
-    private void printHere(Print print, boolean sea)
-    {
-        long rows = this.chapters.realms().stream().filter(realm -> realm.isSea() == sea).count();
-        print.space((int) (bookY() + CONTENTS_TOP + rows * RegionRow.HEIGHT + 4 - print.y()));
-        for (Waters waters : Waters.values())
-            if (this.here.containsKey(waters) && (waters == Waters.SEA) == sea)
-                print.text(LocalWaters.text(waters, this.here.get(waters)));
     }
 
     private void printChapter(Print print, @Nullable Chapters.Page<WildSpecies> page)

@@ -53,9 +53,10 @@ public record Realms(long seed, int areaSize, Chosen chosen)
     }
 
     /**
-     * The realms a water takes its species from. The first in the order is its own; the next ones help out only as
-     * long as the water lacks a shoal of small fish or a predator. So no water is empty because nothing is known of its
-     * realm yet, and every species lives somewhere. In that order, unless regions are {@link #isMixed() mixed}.
+     * The realms a water takes its species from. The first in the order is its own; others help out only as long as
+     * the water lacks a shoal of small fish or a predator, those {@link Realm#isNear near} its own before the rest. So no
+     * water is empty because nothing is known of its realm yet, and every species lives somewhere. In that order, unless
+     * regions are {@link #isMixed() mixed}.
      */
     public Set<Realm> at(int cellX, int cellZ, WaterKind kind, double temperature, Collection<? extends Inhabitant> all)
     {
@@ -64,11 +65,11 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         List<Habitat> suited = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(kind, temperature)).toList();
         Set<Realm> realms = new LinkedHashSet<>();
         Waters waters = Waters.of(kind);
-        for (Realm realm : order(cellX, cellZ, waters))
+        // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
+        List<Realm> settled = order(cellX, cellZ, waters).stream()
+            .filter(realm -> waters.canBelongTo(realm) && realm.has(temperature) && suited.stream().anyMatch(habitat -> habitat.realms().contains(realm))).toList();
+        for (Realm realm : nearestFirst(settled))
         {
-            // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
-            if (!waters.canBelongTo(realm) || suited.stream().noneMatch(habitat -> habitat.realms().contains(realm)))
-                continue;
             realms.add(realm);
             List<Habitat> present = suited.stream().filter(habitat -> habitat.isNativeTo(realms)).toList();
             if (present.stream().anyMatch(Realms::isShoalOfSmallFish) && present.stream().anyMatch(habitat -> habitat.guild() == Guild.PREDATOR))
@@ -77,11 +78,16 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         return realms;
     }
 
+    private static List<Realm> nearestFirst(List<Realm> order)
+    {
+        return order.stream().sorted(Comparator.comparingInt(realm -> realm == order.get(0) ? 0 : realm.isNear(order.get(0)) ? 1 : 2)).toList();
+    }
+
     private List<Realm> order(int cellX, int cellZ, Waters waters)
     {
         Area area = area(cellX, cellZ);
         Realm first = this.chosen.at(cellX, cellZ, waters);
-        return Arrays.stream(Realm.values()).sorted(Comparator.comparingDouble(realm -> realm == first ? -1.0 : SeedHash.of(this.seed, "realm/" + waters.name() + "/" + realm.name(), area.x, area.z)))
+        return Arrays.stream(Realm.values()).sorted(Comparator.comparingDouble(realm -> realm == first ? -1.0 : SeedHash.of(this.seed, "realm/" + waters.name() + "/" + realm.key(), area.x, area.z)))
             .toList();
     }
 

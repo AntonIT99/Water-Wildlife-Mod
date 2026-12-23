@@ -30,7 +30,7 @@ java = """
     public static final FishBiology TENCH = new FishBiology("Tinca tinca", ...);
 
     /** Where it lives. */
-    public static final Habitat TENCH_HABITAT = new Habitat(...).nativeTo(Realm.EUROPE, Realm.ASIA);
+    public static final Habitat TENCH_HABITAT = new Habitat(...).nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes TENCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS);
 """
