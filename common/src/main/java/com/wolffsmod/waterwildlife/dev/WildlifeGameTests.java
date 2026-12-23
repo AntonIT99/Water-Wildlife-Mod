@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
@@ -334,6 +335,47 @@ public final class WildlifeGameTests
     }
 
     // ---- whole waters
+
+    /** The spawner may only take away what it brought, or what vanilla spawned in the same way. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.leaving")
+    public static void onlyFishThatCameByThemselvesLeave(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildSpecies perch = species("european_perch");
+        BlockPos middle = helper.absolutePos(MIDDLE);
+        ServerPlayer player = player(helper, Vec3.atCenterOf(middle.above(4)));
+        int before = settledAround(level, player, perch);
+
+        List<WildFish> placed = new ArrayList<>();
+        placed.add(add(level, perch, Vec3.atCenterOf(middle), LENGTH));
+        for (MobSpawnType reason : List.of(MobSpawnType.SPAWN_EGG, MobSpawnType.COMMAND, MobSpawnType.SPAWNER, MobSpawnType.DISPENSER))
+            placed.add((WildFish) perch.type().get().spawn(level, middle, reason));
+        List<WildFish> settled = new ArrayList<>();
+        for (MobSpawnType reason : List.of(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION))
+            settled.add((WildFish) perch.type().get().spawn(level, middle, reason));
+        WildFish loaded = create(level, perch, LENGTH);
+        loaded.load(settled.get(0).saveWithoutId(new CompoundTag()));
+        helper.assertTrue(loaded.isSettled(), "It has forgotten that it came by itself");
+        WildFish named = (WildFish) perch.type().get().spawn(level, middle, MobSpawnType.NATURAL);
+        named.setCustomName(Component.literal("Paul"));
+        placed.add(named);
+
+        int now = settledAround(level, player, perch);
+        helper.assertTrue(now == before + settled.size(), now - before + " fish count towards the limit instead of " + settled.size());
+        player.setPos(Vec3.atCenterOf(middle.above(150)));
+        settledAround(level, player, perch);
+        helper.assertTrue(placed.stream().allMatch(Entity::isAlive), "A fish that someone put there was taken away");
+        helper.assertTrue(settled.stream().noneMatch(Entity::isAlive), "A fish that came by itself has stayed");
+        player.discard();
+        helper.succeed();
+    }
+
+    /** Also makes the spawner take away what is too far from everyone. */
+    private static int settledAround(ServerLevel level, ServerPlayer player, WildSpecies species)
+    {
+        return WildlifeSpawner.of(level).report(level, player).counts().getOrDefault(species.id(), 0);
+    }
 
     /** On a server without a player nothing spawns, so this one gets a player and a lake. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.spawning", timeoutTicks = 1200)

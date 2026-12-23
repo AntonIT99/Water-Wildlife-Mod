@@ -46,8 +46,8 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
     /** How large this individual is, as a multiple of its model and of its entity type's hitbox. */
     public abstract float sizeScale();
 
-    /** Called once for every new individual, with what the group it spawned in shares so far. */
-    protected abstract SpawnGroupData onSpawn(@Nullable SpawnGroupData group);
+    /** Called once for every new individual, with why it spawned and what its group shares so far. */
+    protected abstract SpawnGroupData onSpawn(MobSpawnType reason, @Nullable SpawnGroupData group);
 
     protected float syncedLength()
     {
@@ -96,7 +96,7 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData group, @Nullable CompoundTag tag)
     {
-        return super.finalizeSpawn(level, difficulty, reason, onSpawn(group), tag);
+        return super.finalizeSpawn(level, difficulty, reason, onSpawn(reason, group), tag);
     }
 
     /** None, because {@link PosedModel} moves the model without them. */

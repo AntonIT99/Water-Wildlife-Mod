@@ -115,15 +115,15 @@ public final class WildlifeSpawner
         }
     }
 
-    /** Counts the wild animals, and takes away those that nobody is near any more. */
+    /** Counts the animals that came by themselves, and takes away those that nobody is near any more. */
     private static Census takeCensus(ServerLevel level)
     {
         Census census = new Census();
         List<WildFish> left = new ArrayList<>();
         for (Entity entity : level.getAllEntities())
         {
-            // Kept animals are the player's own and take no room from the wild ones.
-            if (!(entity instanceof WildFish fish) || !fish.isWild())
+            // Those that someone keeps or put there stay, and take no room from the others.
+            if (!(entity instanceof WildFish fish) || !fish.isSettled())
                 continue;
             Entity nearest = level.getNearestPlayer(fish, -1.0);
             if (nearest != null && nearest.distanceToSqr(fish) > REMOVED_BEYOND * REMOVED_BEYOND)
@@ -278,6 +278,7 @@ public final class WildlifeSpawner
             WildFish fish = species.type().get().create(level);
             if (fish == null)
                 return false;
+            fish.setSettled();
             fish.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
             BlockPos pos = fish.blockPosition();
             if (!level.isPositionEntityTicking(pos) || !level.getFluidState(pos).is(FluidTags.WATER) || !level.noCollision(fish))

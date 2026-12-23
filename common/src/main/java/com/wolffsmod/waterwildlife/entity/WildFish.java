@@ -36,6 +36,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -63,6 +64,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private static final String LENGTH_TAG = "Length";
     private static final String SATED_TAG = "Sated";
     private static final String FROM_BUCKET_TAG = "FromBucket";
+    private static final String SETTLED_TAG = "Settled";
     /** Longest fish that fits into a bucket, in cm. */
     public static final double BUCKET_LENGTH = 40.0;
     /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
@@ -103,6 +105,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private int strikes;
     private int catches;
     private boolean fromBucket;
+    private boolean settled;
     /** The bait it has come to look at. */
     @Nullable
     private Bait bait;
@@ -191,6 +194,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             tag.putInt(SATED_TAG, this.satedTicks);
         if (this.fromBucket)
             tag.putBoolean(FROM_BUCKET_TAG, true);
+        if (this.settled)
+            tag.putBoolean(SETTLED_TAG, true);
     }
 
     @Override
@@ -201,6 +206,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             setLength(tag.getDouble(LENGTH_TAG));
         this.satedTicks = tag.getInt(SATED_TAG);
         this.fromBucket = tag.getBoolean(FROM_BUCKET_TAG);
+        this.settled = tag.getBoolean(SETTLED_TAG);
         super.readAdditionalSaveData(tag);
     }
 
@@ -215,8 +221,11 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
 
     /** Fish that spawn together are one shoal of similar size, as shoals are in nature. */
     @Override
-    protected SpawnGroupData onSpawn(@Nullable SpawnGroupData group)
+    protected SpawnGroupData onSpawn(MobSpawnType reason, @Nullable SpawnGroupData group)
     {
+        // Our spawner is not the only one: a data pack may have vanilla spawn the fish as well.
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
+            setSettled();
         this.satedTicks = this.random.nextInt(LONGEST_FIRST_WAIT);
         if (group instanceof Shoal shoal)
         {
@@ -241,7 +250,21 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         return !hasCustomName() && !isPersistenceRequired() && !requiresCustomPersistence();
     }
 
-    /** The {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} takes wild fish away, by its own distances. */
+    /**
+     * Whether it came by itself, and may leave the same way when nobody is near. Never true for a fish that
+     * someone put there: with a spawn egg, a command, a spawner block or another mod.
+     */
+    public boolean isSettled()
+    {
+        return this.settled && isWild();
+    }
+
+    public void setSettled()
+    {
+        this.settled = true;
+    }
+
+    /** The {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} takes settled fish away, by its own distances. */
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer)
     {

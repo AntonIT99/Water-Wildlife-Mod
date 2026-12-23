@@ -196,8 +196,9 @@ that know nothing of Minecraft and are tested without it:
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
    taken away.
 
-Named animals, those from a bucket and those with `PersistenceRequired` stay and do not count. The game rule `doMobSpawning`
-and the server option `spawn-animals` apply.
+Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
+put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those
+from a bucket and those with `PersistenceRequired`. The game rule `doMobSpawning` and the server option `spawn-animals` apply.
 
 Swamps are the biome tag `waterwildlife:is_swamp`; the other waters use vanilla's own tags, so most biomes of
 other mods work by themselves; [docs/supported-mods.md](docs/supported-mods.md) lists the ones looked at. For the
