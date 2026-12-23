@@ -335,6 +335,9 @@ def build():
         for side in ("right", "left"):
             parts[name].add_to(model.mesh(f"{name}_{side}"), origin, along, across, DENSITY, LAYOUT[name], name, outward=(1, 0.2, 0),
                                mirror=side == "left", mirrored=side == "left")
+
+    model.add_far(loft, corner, {"body": (0, FIRST_REAR), "rear": (FIRST_REAR, FIRST_TAIL), "tail": (FIRST_TAIL, FIRST_CAUDAL), "caudal_fin": (FIRST_CAUDAL, len(loft.rings) - 1)},
+                  mouth=2, lip=WIDEST, eye=[eye_point(EYE["radius"] * EYE_RIM, a, 0.02)[:2] for a in np.radians([45, 135, 225, 315])], keep=("caudal",), without=("jaw",))
     return model, parts
 
 
@@ -697,7 +700,7 @@ if __name__ == "__main__":
     parser.add_argument("--layout", action="store_true", help="write a picture of the layout instead of the painted texture")
     args = parser.parse_args()
     fish, fin_parts = build()
-    print(f"{len(fish.faces())} faces")
+    print(f"{len(fish.faces())} faces, {fish.far_faces()} from afar")
     if not args.layout:
         check_layout(fish)
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.05)))

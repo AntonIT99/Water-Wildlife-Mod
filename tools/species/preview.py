@@ -39,9 +39,12 @@ class Bone:
 
 
 class Model:
-    def __init__(self, name, assets=ASSETS):
+    def __init__(self, name, assets=ASSETS, far=False):
         geometry = json.loads((assets / f"geo/entity/{name}.geo.json").read_text("utf-8"))["minecraft:geometry"][0]
         self.bones = {entry["name"]: Bone(entry) for entry in geometry["bones"]}
+        # Each bone with a simpler version is drawn from near or from afar, as in the game.
+        for simple in [bone for bone in self.bones if bone.endswith("_far")]:
+            self.bones[simple.removesuffix("_far") if far else simple].polys = []
         self.texture = np.asarray(Image.open(assets / f"textures/entity/{name}.png").convert("RGBA"))
         size = geometry["description"]
         assert (size["texture_width"], size["texture_height"]) == self.texture.shape[1::-1], "texture size differs from the model's"
@@ -210,9 +213,10 @@ if __name__ == "__main__":
     parser.add_argument("--anim")
     parser.add_argument("--time", type=float, default=0.0)
     parser.add_argument("--scale", type=float, default=260)
+    parser.add_argument("--far", action="store_true", help="draw the simple version that is seen from afar")
     parser.add_argument("--only", choices=["stills", "strips"])
     args = parser.parse_args()
-    fish = Model(args.name)
+    fish = Model(args.name, far=args.far)
     target = Path(args.out)
     if args.view:
         render(fish, *args.view, animation=args.anim, time=args.time, scale=args.scale).save(target)

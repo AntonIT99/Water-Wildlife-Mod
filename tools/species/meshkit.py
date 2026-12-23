@@ -85,9 +85,29 @@ class Bone:
         self.name, self.parent, self.pivot, self.mesh = name, parent, tuple(pivot), Mesh()
 
 
+def sparse(lines, first, last, limit):
+    """Which lines of points, from `first` to `last`, are enough to keep every point within `limit` of the
+    shape. Takes away one at a time, always the one that is missed least."""
+    lines, kept = np.asarray(lines, float), list(range(first, last + 1))
+
+    def missed(i):
+        start, end = lines[kept[i - 1]], lines[kept[i + 1]]
+        way = end - start
+        between = lines[kept[i - 1] + 1:kept[i + 1]]
+        share = np.clip(np.sum((between - start) * way, axis=2) / np.maximum(np.sum(way * way, axis=1), 1e-12), 0, 1)
+        return np.linalg.norm(between - start - share[..., None] * way, axis=2).max()
+
+    while len(kept) > 2:
+        error, i = min((missed(i), i) for i in range(1, len(kept) - 1))
+        if error > limit:
+            break
+        del kept[i]
+    return kept
+
+
 class Model:
     def __init__(self, name, width, height):
-        self.name, self.width, self.height, self.bones = name, width, height, {}
+        self.name, self.width, self.height, self.bones, self.far = name, width, height, {}, {}
 
     def bone(self, name, parent, pivot):
         self.bones[name] = Bone(name, parent, pivot)
@@ -97,7 +117,51 @@ class Model:
         return self.bones[name].mesh
 
     def faces(self):
+        """Those seen from near, which are the ones to paint."""
         return [face for bone in self.bones.values() for face in bone.mesh.faces]
+
+    def far_faces(self):
+        """How many faces are drawn from afar, the fins included that look the same from everywhere."""
+        return sum(len(self.far.get(name, bone.mesh).faces) for name, bone in self.bones.items())
+
+    def add_far(self, loft, corner, stretches, mouth, lip, eye, keep=(), without=(), tolerance=0.012):
+        """Gives the fish a second, much simpler skin, which the game draws once the fish is small on the
+        screen. It shows the same texture and moves with the same bones.
+
+        `stretches` names the first and last ring of each bone's skin, the head's bone first; `corner` is
+        where the skin lies on the texture. Before the ring `mouth` a ring ends in the palate below the
+        point `lip`; from afar a closed lower jaw takes its place. `eye` holds four points of the right eye
+        and their places on the texture. Faces of the islands in `keep` are taken over; bones in `without`
+        vanish from afar. No point is further off than `tolerance` times the length of the fish."""
+        rings = np.stack(loft.rings)
+        limit = tolerance * np.ptp(rings[..., 2])
+        for i in range(mouth):  # the jaw: as the throat behind the mouth, but thinner towards its tip
+            share = 0.4 + 0.6 * (rings[i, lip, 2] - rings[0, lip, 2]) / (rings[mouth, lip, 2] - rings[0, lip, 2])
+            throat = rings[mouth, lip + 1:] - rings[mouth, lip]
+            rings[i, lip + 1:, 0] = rings[i, lip, 0] * rings[mouth, lip + 1:, 0] / rings[mouth, lip, 0]
+            rings[i, lip + 1:, 1] = rings[i, lip, 1] + share * throat[:, 1]
+            rings[i, lip + 1:, 2] = rings[i, lip, 2]
+        around = rings.transpose(1, 0, 2)
+        points = sorted({*sparse(around, 0, lip, limit), *sparse(around, lip, len(around) - 1, limit)})
+        for name, (first, last) in stretches.items():
+            mesh = self.far[name] = Mesh()
+            mesh.faces += [face for face in self.mesh(name).faces if face.island in keep]
+            cuts = sorted({first, last} | ({mouth} if first < mouth < last else set()))
+            kept = sorted({i for a, b in zip(cuts, cuts[1:]) for i in sparse(rings[:, points], a, b, limit)})
+            for a, b in zip(kept, kept[1:]):
+                middle = (0, np.mean([(rings[i, :, 1].min() + rings[i, :, 1].max()) / 2 for i in (a, b)]), rings[[a, b], :, 2].mean())
+                for k, m in zip(points, points[1:]):
+                    corners = [(a, k), (b, k), (b, m), (a, m)]
+                    # The jaw borrows the skin just behind the mouth.
+                    painted = [(mouth + (i == b), j) for i, j in corners] if a < mouth and k >= lip else corners
+                    uvs = [loft.flat[i][j] + corner for i, j in painted]
+                    for side in (1, -1):
+                        mesh.add([rings[i, j] * (side, 1, 1) for i, j in corners], uvs, inside=middle, island="skin", mirrored=True)
+        head = self.far[next(iter(stretches))]
+        for side in (1, -1):
+            head.add([point * (side, 1, 1) for point, _ in eye], [uv for _, uv in eye], outward=(side, 0, 0), island="eye", mirrored=True)
+        for name in without:
+            self.far[name] = Mesh()
 
     def json(self, bounds=(1, 1, 0.1)):
         bones = []
@@ -110,6 +174,12 @@ class Model:
             if bone.mesh.faces:
                 entry["poly_mesh"] = bone.mesh.json(self.width, self.height)
             bones.append(entry)
+            if bone.name in self.far:
+                # A bone with a child of this name is drawn as that child from afar.
+                far = {"name": f"{bone.name}_far", "parent": bone.name, "pivot": entry["pivot"]}
+                if self.far[bone.name].faces:
+                    far["poly_mesh"] = self.far[bone.name].json(self.width, self.height)
+                bones.append(far)
         return {"format_version": "1.12.0", "minecraft:geometry": [{
             "description": {"identifier": f"geometry.{self.name}", "texture_width": self.width, "texture_height": self.height,
                             "visible_bounds_width": bounds[0], "visible_bounds_height": bounds[1], "visible_bounds_offset": [0, bounds[2], 0]},

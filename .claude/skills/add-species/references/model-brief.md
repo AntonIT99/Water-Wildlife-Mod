@@ -51,6 +51,9 @@ LIMITS:
 - At most about `<300–360 for a shoaling fish, up to 600 for a large solitary one>` faces.
 - Texture at most 512x256 `<512x512 for an animal over 1 m>`, its size stated in the geo description. No mipmaps in
   the game, so keep contrast between single pixels low and put strong contrast into larger shapes.
+- The version seen from afar comes from `Model.add_far` in meshkit.py, called at the end of build() as in the
+  other scripts: about `<110–150>` faces. Look at it with preview.py --far, beside the full one; at 60 pixels
+  they must look alike.
 - Alpha is cutout, 0 or 255. Fins are single flat sheets visible from both sides.
 - No gaps where fins meet the body, nor between bones bent by up to 20 degrees. No stretched texels on back
   and belly. A mesh moves rigidly with its bone.

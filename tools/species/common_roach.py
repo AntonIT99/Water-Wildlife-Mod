@@ -299,7 +299,7 @@ def build():
         jaw.add([chin.rings[0][j] * (side, 1, 1) for j in corners], [chin.flat[0][max(j, 1)] * (0, 1) + (chin.flat[0][0][0] + 3, 0) + chin_corner for j in corners], outward=(0, 0, -1),
                 island="jaw", attrs=[(*chin.rings[0][j], j, 0, chin.girth[0][j]) for j in corners], mirrored=True)
 
-    add_eyes(body, loft)
+    far_eye = add_eyes(body, loft)
 
     # Fins.
     parts = fins()
@@ -311,12 +311,15 @@ def build():
             # both are lit from their upper side: hanging down as they do, the other one would always be dark
             parts[name].add_to(model.mesh(f"{name}_{side}"), origin, along, across, DENSITY, LAYOUT[name], name, outward=(0.2, 1, 0),
                                mirror=side == "left", mirrored=side == "left")
+
+    model.add_far(loft, corner, {"body": (0, FIRST_REAR), "rear": (FIRST_REAR, FIRST_TAIL), "tail": (FIRST_TAIL, FIRST_CAUDAL), "caudal_fin": (FIRST_CAUDAL, len(loft.rings) - 1)},
+                  mouth=CORNER_RING, lip=WIDEST, eye=far_eye, keep=("caudal",), without=("jaw",))
     return model, parts
 
 
 def add_eyes(body, loft):
     """Eyes: a low eight-sided dome inside the raised rim of the socket, on the flat of the cheek and
-    looking where that face looks."""
+    looking where that face looks. Returns a flat square that stands for the right one from afar."""
     centre, normal, _, _ = frame_of([loft.rings[a][b] for a, b in ((CORNER_RING, 3), (CHEEK_RING, 3), (CHEEK_RING, 4), (CORNER_RING, 4))])
     if normal[0] < 0:
         normal = -normal
@@ -341,6 +344,7 @@ def add_eyes(body, loft):
         for face in faces:
             body.add([p * (side, 1, 1) for p, _, _ in face], [uv for _, uv, _ in face], outward=normal * (side, 1, 1), island="eye",
                      attrs=[a for _, _, a in face], mirrored=side < 0)
+    return [(point, uv) for point, uv, _ in circle(EYE_RIM, 0.02)[::2]]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -679,7 +683,7 @@ if __name__ == "__main__":
     parser.add_argument("--layout", action="store_true", help="write a picture of the layout instead of the painted texture")
     args = parser.parse_args()
     fish, fin_parts = build()
-    print(f"{len(fish.faces())} faces")
+    print(f"{len(fish.faces())} faces, {fish.far_faces()} from afar")
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
