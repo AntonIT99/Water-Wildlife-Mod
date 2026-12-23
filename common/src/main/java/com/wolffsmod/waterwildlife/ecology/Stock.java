@@ -11,6 +11,8 @@ public final class Stock
 {
     /** Living space per animal. A river ten blocks wide and three deep holds about twenty per region. */
     private static final double BLOCKS_PER_ANIMAL = 90.0;
+    /** Little food gets into a cave, so its fish are sparse. How sparse is an estimate. */
+    private static final double BLOCKS_PER_ANIMAL_IN_CAVES = 270.0;
     private static final double MOST_PER_REGION = 48.0;
 
     private Stock()
@@ -21,18 +23,22 @@ public final class Stock
     {
         int cellX = Math.floorDiv(regionX * WaterSurvey.REGION_SIZE, Community.CELL_SIZE);
         int cellZ = Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE);
-        double capacity = 0.0;
+        // What lives in the caves below a lake takes no room from the lake.
+        double inCaves = capacity(survey, WaterKind.CAVE);
+        double above = -inCaves;
         for (WaterKind kind : WaterKind.values())
-            capacity += survey.volume(kind) / BLOCKS_PER_ANIMAL;
-        double crowding = Math.min(1.0, MOST_PER_REGION / Math.max(capacity, 1.0));
+            above += capacity(survey, kind);
 
         Map<S, Double> expected = new LinkedHashMap<>();
         for (WaterKind kind : WaterKind.values())
         {
-            double animals = survey.volume(kind) / BLOCKS_PER_ANIMAL * crowding;
-            if (animals > 0.0)
-                Community.of(seed, cellX, cellZ, kind, survey.temperature(kind), survey.area(kind), realms, all)
-                    .forEach((species, share) -> expected.merge(species, animals * species.habitat().guild().share() * share, Double::sum));
+            double animals = capacity(survey, kind) * crowding(kind == WaterKind.CAVE ? inCaves : above);
+            if (animals <= 0.0)
+                continue;
+            Map<S, Double> community = Community.of(seed, cellX, cellZ, kind, survey.temperature(kind), survey.area(kind), realms, all);
+            // A cave often has a single species. A lone bottom dweller would else be so rare that the cave seems empty.
+            double shared = kind == WaterKind.CAVE ? community.keySet().stream().map(species -> species.habitat().guild()).distinct().mapToDouble(Guild::share).sum() : 1.0;
+            community.forEach((species, share) -> expected.merge(species, animals * species.habitat().guild().share() / shared * share, Double::sum));
         }
 
         Map<S, Integer> stock = new LinkedHashMap<>();
@@ -43,6 +49,16 @@ public final class Stock
                 stock.put(species, whole);
         });
         return stock;
+    }
+
+    private static double capacity(WaterSurvey survey, WaterKind kind)
+    {
+        return survey.volume(kind) / (kind == WaterKind.CAVE ? BLOCKS_PER_ANIMAL_IN_CAVES : BLOCKS_PER_ANIMAL);
+    }
+
+    private static double crowding(double capacity)
+    {
+        return Math.min(1.0, MOST_PER_REGION / Math.max(capacity, 1.0));
     }
 
     /**

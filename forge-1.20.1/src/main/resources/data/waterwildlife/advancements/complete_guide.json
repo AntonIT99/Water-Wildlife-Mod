@@ -91,6 +91,9 @@
     "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
+    "blind_cave_tetra": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_discus": {
       "trigger": "minecraft:impossible"
     },
@@ -151,6 +154,9 @@
     "compass_jellyfish": {
       "trigger": "minecraft:impossible"
     },
+    "congo_blind_barb": {
+      "trigger": "minecraft:impossible"
+    },
     "copper_rockfish": {
       "trigger": "minecraft:impossible"
     },
@@ -188,6 +194,9 @@
       "trigger": "minecraft:impossible"
     },
     "emperor_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_cave_loach": {
       "trigger": "minecraft:impossible"
     },
     "european_chub": {
@@ -263,6 +272,9 @@
       "trigger": "minecraft:impossible"
     },
     "harlequin_rasbora": {
+      "trigger": "minecraft:impossible"
+    },
+    "horned_golden_line_barbel": {
       "trigger": "minecraft:impossible"
     },
     "humpback_anglerfish": {
@@ -358,6 +370,9 @@
     "nile_tilapia": {
       "trigger": "minecraft:impossible"
     },
+    "northern_cavefish": {
+      "trigger": "minecraft:impossible"
+    },
     "northern_pike": {
       "trigger": "minecraft:impossible"
     },
@@ -386,6 +401,9 @@
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
+      "trigger": "minecraft:impossible"
+    },
+    "pnar_mahseer": {
       "trigger": "minecraft:impossible"
     },
     "polar_cod": {

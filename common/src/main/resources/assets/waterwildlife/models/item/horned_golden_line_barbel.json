@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/horned_golden_line_barbel"
+  }
+}

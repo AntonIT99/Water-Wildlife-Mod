@@ -10,7 +10,7 @@ import java.util.List;
  * The water of one region of 64 by 64 blocks, known from columns {@link #STEP} blocks apart.
  *
  * @param columns
- *            the columns that hold water
+ *            the columns that hold water, and one more for each pool in a cave below them
  * @param landTemperature
  *            climate of the land around, which fresh water follows
  * @param seaTemperature
@@ -42,7 +42,7 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
         return kind.isSalt() ? this.seaTemperature : this.landTemperature;
     }
 
-    /** The column this place belongs to, or null if it is no part of the surveyed water, as a pool in a cave is not. */
+    /** The column this place belongs to, or null if it is no part of the surveyed water. */
     @Nullable
     public Column nearest(int x, int y, int z)
     {

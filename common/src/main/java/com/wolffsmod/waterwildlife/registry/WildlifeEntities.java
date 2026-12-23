@@ -27,6 +27,7 @@ import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
 import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
 import com.wolffsmod.waterwildlife.entity.BlackFacedBlenny;
 import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
+import com.wolffsmod.waterwildlife.entity.BlindCaveTetra;
 import com.wolffsmod.waterwildlife.entity.BlueDiscus;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
@@ -47,6 +48,7 @@ import com.wolffsmod.waterwildlife.entity.CommonOctopus;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.CommonRudd;
 import com.wolffsmod.waterwildlife.entity.CompassJellyfish;
+import com.wolffsmod.waterwildlife.entity.CongoBlindBarb;
 import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
@@ -60,6 +62,7 @@ import com.wolffsmod.waterwildlife.entity.ElectricYellowCichlid;
 import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmeraldRockcod;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
+import com.wolffsmod.waterwildlife.entity.EuropeanCaveLoach;
 import com.wolffsmod.waterwildlife.entity.EuropeanChub;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
@@ -85,6 +88,7 @@ import com.wolffsmod.waterwildlife.entity.GulperEel;
 import com.wolffsmod.waterwildlife.entity.Guppy;
 import com.wolffsmod.waterwildlife.entity.Haddock;
 import com.wolffsmod.waterwildlife.entity.HarlequinRasbora;
+import com.wolffsmod.waterwildlife.entity.HornedGoldenLineBarbel;
 import com.wolffsmod.waterwildlife.entity.HumpbackAnglerfish;
 import com.wolffsmod.waterwildlife.entity.HumpheadWrasse;
 import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
@@ -116,6 +120,7 @@ import com.wolffsmod.waterwildlife.entity.MurrayRiverRainbowfish;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NilePerch;
 import com.wolffsmod.waterwildlife.entity.NileTilapia;
+import com.wolffsmod.waterwildlife.entity.NorthernCavefish;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OldWife;
@@ -126,6 +131,7 @@ import com.wolffsmod.waterwildlife.entity.PacificHerring;
 import com.wolffsmod.waterwildlife.entity.PacificSardine;
 import com.wolffsmod.waterwildlife.entity.PaintedComber;
 import com.wolffsmod.waterwildlife.entity.PeruvianAnchoveta;
+import com.wolffsmod.waterwildlife.entity.PnarMahseer;
 import com.wolffsmod.waterwildlife.entity.PolarCod;
 import com.wolffsmod.waterwildlife.entity.Pollack;
 import com.wolffsmod.waterwildlife.entity.PondLoach;
@@ -404,6 +410,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<MexicanHogfish>> MEXICAN_HOGFISH = fish("mexican_hogfish", MexicanHogfish::new, 0.38F, 0.12F);
     public static final Supplier<EntityType<PacificHerring>> PACIFIC_HERRING = fish("pacific_herring", PacificHerring::new, 0.24F, 0.05F);
     public static final Supplier<EntityType<PacificHalibut>> PACIFIC_HALIBUT = fish("pacific_halibut", PacificHalibut::new, 0.72F, 0.12F);
+    public static final Supplier<EntityType<BlindCaveTetra>> BLIND_CAVE_TETRA = fish("blind_cave_tetra", BlindCaveTetra::new, 0.04F, 0.03F);
+    public static final Supplier<EntityType<NorthernCavefish>> NORTHERN_CAVEFISH = fish("northern_cavefish", NorthernCavefish::new, 0.05F, 0.03F);
+    public static final Supplier<EntityType<CongoBlindBarb>> CONGO_BLIND_BARB = fish("congo_blind_barb", CongoBlindBarb::new, 0.05F, 0.03F);
+    public static final Supplier<EntityType<EuropeanCaveLoach>> EUROPEAN_CAVE_LOACH = fish("european_cave_loach", EuropeanCaveLoach::new, 0.05F, 0.013F);
+    public static final Supplier<EntityType<HornedGoldenLineBarbel>> HORNED_GOLDEN_LINE_BARBEL = fish("horned_golden_line_barbel", HornedGoldenLineBarbel::new, 0.06F, 0.04F);
+    public static final Supplier<EntityType<PnarMahseer>> PNAR_MAHSEER = fish("pnar_mahseer", PnarMahseer::new, 0.23F, 0.09F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -593,7 +605,13 @@ public final class WildlifeEntities
         new WildSpecies("leopard_grouper", LEOPARD_GROUPER, Species.LEOPARD_GROUPER, Species.LEOPARD_GROUPER_HABITAT, Species.LEOPARD_GROUPER_NOTES),
         new WildSpecies("mexican_hogfish", MEXICAN_HOGFISH, Species.MEXICAN_HOGFISH, Species.MEXICAN_HOGFISH_HABITAT, Species.MEXICAN_HOGFISH_NOTES),
         new WildSpecies("pacific_herring", PACIFIC_HERRING, Species.PACIFIC_HERRING, Species.PACIFIC_HERRING_HABITAT, Species.PACIFIC_HERRING_NOTES),
-        new WildSpecies("pacific_halibut", PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT_HABITAT, Species.PACIFIC_HALIBUT_NOTES));
+        new WildSpecies("pacific_halibut", PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT_HABITAT, Species.PACIFIC_HALIBUT_NOTES),
+        new WildSpecies("blind_cave_tetra", BLIND_CAVE_TETRA, Species.BLIND_CAVE_TETRA, Species.BLIND_CAVE_TETRA_HABITAT, Species.BLIND_CAVE_TETRA_NOTES),
+        new WildSpecies("northern_cavefish", NORTHERN_CAVEFISH, Species.NORTHERN_CAVEFISH, Species.NORTHERN_CAVEFISH_HABITAT, Species.NORTHERN_CAVEFISH_NOTES),
+        new WildSpecies("congo_blind_barb", CONGO_BLIND_BARB, Species.CONGO_BLIND_BARB, Species.CONGO_BLIND_BARB_HABITAT, Species.CONGO_BLIND_BARB_NOTES),
+        new WildSpecies("european_cave_loach", EUROPEAN_CAVE_LOACH, Species.EUROPEAN_CAVE_LOACH, Species.EUROPEAN_CAVE_LOACH_HABITAT, Species.EUROPEAN_CAVE_LOACH_NOTES),
+        new WildSpecies("horned_golden_line_barbel", HORNED_GOLDEN_LINE_BARBEL, Species.HORNED_GOLDEN_LINE_BARBEL, Species.HORNED_GOLDEN_LINE_BARBEL_HABITAT, Species.HORNED_GOLDEN_LINE_BARBEL_NOTES),
+        new WildSpecies("pnar_mahseer", PNAR_MAHSEER, Species.PNAR_MAHSEER, Species.PNAR_MAHSEER_HABITAT, Species.PNAR_MAHSEER_NOTES));
 
     private WildlifeEntities()
     {}
@@ -806,6 +824,12 @@ public final class WildlifeEntities
         sink.accept(MEXICAN_HOGFISH.get(), WildAnimal.createAttributes().build());
         sink.accept(PACIFIC_HERRING.get(), WildAnimal.createAttributes().build());
         sink.accept(PACIFIC_HALIBUT.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLIND_CAVE_TETRA.get(), WildAnimal.createAttributes().build());
+        sink.accept(NORTHERN_CAVEFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(CONGO_BLIND_BARB.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_CAVE_LOACH.get(), WildAnimal.createAttributes().build());
+        sink.accept(HORNED_GOLDEN_LINE_BARBEL.get(), WildAnimal.createAttributes().build());
+        sink.accept(PNAR_MAHSEER.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -993,6 +1017,12 @@ public final class WildlifeEntities
         sink.register(MEXICAN_HOGFISH.get(), OpenWater::canSpawn);
         sink.register(PACIFIC_HERRING.get(), OpenWater::canSpawn);
         sink.register(PACIFIC_HALIBUT.get(), OpenWater::canSpawn);
+        sink.register(BLIND_CAVE_TETRA.get(), OpenWater::canSpawn);
+        sink.register(NORTHERN_CAVEFISH.get(), OpenWater::canSpawn);
+        sink.register(CONGO_BLIND_BARB.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_CAVE_LOACH.get(), OpenWater::canSpawn);
+        sink.register(HORNED_GOLDEN_LINE_BARBEL.get(), OpenWater::canSpawn);
+        sink.register(PNAR_MAHSEER.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

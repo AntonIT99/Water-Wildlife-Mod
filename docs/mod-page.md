@@ -198,6 +198,12 @@ machines: just vanilla waters that feel alive.
 | Mexican hogfish, *Bodianus diplotaenia* | Lukewarm and warm coasts of the eastern Pacific | 12–60 cm |
 | Pacific herring, *Clupea pallasii* | Cold and temperate seas of the North Pacific | 10–36 cm |
 | Pacific halibut, *Hippoglossus stenolepis* | Cold and temperate seas of the North Pacific | 30–190 cm |
+| Blind cave tetra, *Astyanax mexicanus* | Caves below jungles, savannas and deserts | 3–9 cm |
+| Northern cavefish, *Amblyopsis spelaea* | Caves below temperate land | 4–11 cm |
+| Congo blind barb, *Caecobarbus geertsii* | Caves below jungles, savannas and deserts | 4–12 cm |
+| European cave loach, *Barbatula barbatula* | Caves below cold and temperate land, on the bottom | 4–9 cm |
+| Horned golden-line barbel, *Sinocyclocheilus rhinocerous* | Caves below temperate land and jungles | 4–10 cm |
+| Pnar mahseer, *Neolissochilus pnar* | Caves below temperate land and jungles | 14–41 cm |
 
 More are on the way.
 
@@ -214,6 +220,8 @@ More are on the way.
   a mauve stinger burns, a lion's mane makes you ill, and the box jellyfish of warm Indo-Pacific coasts can kill. Look out for the
   tentacles: they trail far below the bell.
 - **Every water has its own community.** One lake may hold pike, the next one none.
+- **Caves are alive.** Take a torch far below the ground: dark pools hold pale, blind fish that live nowhere else, one kind for
+  each part of the world.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
   and gar. Where a region has few species yet, others fill in.
 

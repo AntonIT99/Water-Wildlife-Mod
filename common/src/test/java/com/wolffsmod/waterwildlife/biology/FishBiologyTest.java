@@ -81,6 +81,12 @@ class FishBiologyTest
         assertEquals(0.0495, Species.SWALLOWTAIL_SEAPERCH.massKilograms(15.0), 0.0005);
     }
 
+    @Test
+    void theHornedBarbelWeighsWhatOneInAStudyDid()
+    {
+        assertEquals(0.00484, Species.HORNED_GOLDEN_LINE_BARBEL.massKilograms(8.6), 0.0002);
+    }
+
     /** Weights are published against the mantle, a fifth of what our lengths count. */
     @Test
     void octopusWeighsWhatItsMantleSays()

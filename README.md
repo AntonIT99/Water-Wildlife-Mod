@@ -312,6 +312,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Mexican hogfish, *Bodianus diplotaenia* | Coasts and shallow seas of lukewarm and warm oceans | 12–60 cm, rarely to 76, mostly around 33 | Alone or in twos and threes near the bottom by day; from 36 cm males with a hump and long streamers, alone; rests at night |
 | Pacific herring, *Clupea pallasii* | Coasts, shallow and deep seas of cold and temperate oceans | 10–36 cm, rarely to 46, mostly around 24 | Shoals of 10–24 in open water, day and night |
 | Pacific halibut, *Hippoglossus stenolepis* | Coasts, shallow and deep seas of cold and temperate oceans, from 6 m of depth | 30–190 cm, rarely to 267, mostly around 95 | Alone; lies on the bottom, day and night. Hunts fish up to 40 % of its own length |
+| Blind cave tetra, *Astyanax mexicanus* | Caves below warm and hot land | 3–9 cm, mostly around 6 | Alone, always on the move, day and night |
+| Northern cavefish, *Amblyopsis spelaea* | Caves below temperate land | 3.5–11 cm, mostly around 6.5 | Alone near the bottom, day and night |
+| Congo blind barb, *Caecobarbus geertsii* | Caves below warm and hot land | 4–12 cm, mostly around 8 | Alone or up to 3 in open water, day and night |
+| European cave loach, *Barbatula barbatula* | Caves below cold and temperate land | 4–8.5 cm, mostly around 7 | Alone on the bottom, day and night |
+| Horned golden-line barbel, *Sinocyclocheilus rhinocerous* | Caves below temperate and warm land | 4–10 cm, mostly around 8 | Alone or up to 3 in open water, day and night |
+| Pnar mahseer, *Neolissochilus pnar* | Caves below temperate and warm land | 14–41 cm, mostly around 30 | Groups of 2–4 in open water, day and night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -549,19 +555,24 @@ small fish one common limit. `world/WildlifeSpawner` settles the waters instead,
 that know nothing of Minecraft and are tested without it:
 
 1. **Survey.** Every region of 64×64 blocks is sampled for water: its kind (river, still water, swamp,
-   coast, sea, deep sea), area and depth. The climate comes from the land around, because a river biome
+   coast, sea, deep sea, cave), area and depth. The climate comes from the land around, because a river biome
    has the same temperature in a desert as in a taiga. The sea has a temperature of its own, by the biome
    tags `waterwildlife:sea/frozen`, `cold`, `lukewarm` and `warm`; an ocean in none of them counts as
    temperate, or as its own temperature says.
+   Caves are dark pools of still source water at least 10 blocks below the top of the ground, one below the other if
+   there are several, but not below an ocean. They have the climate of the land above.
 2. **Region.** The seed decides which part of the real world a water takes its species from; see below.
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
    and bottom dwellers have a share each, so no group crowds out another. Drifters come on top, and small fish give up as many
    places as these take. A pond too small for a whole
-   shoal has either one or none.
+   shoal has either one or none. Caves have a stock of their own, which takes nothing from the lake above, and the room
+   of guilds that a cave lacks goes to those it has, because most have a single species.
+   Each animal there has three times the water, for caves have little food.
 5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike. The last
-   animal of a species always stays, unless a very low budget has fewer places than the group has species.
+   animal of a species always stays, unless a very low budget has fewer places than the group has species. It is spent on
+   the player's side of the ground only: on caves below, on all other waters above.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
    what the budget leaves; see below.
 7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
@@ -575,7 +586,7 @@ put there stay for good, whether with a spawn egg, a command, a spawner block or
 from a bucket and those with `PersistenceRequired`. The game rule `doMobSpawning` and the server option `spawn-animals` apply.
 
 Only the Overworld is settled, and the dimensions in `spawning.additionalDimensions` (`world/Dimensions`). There the same
-rules apply, so the climate has to suit a species, and water under a solid ceiling is not found. Animals that are left in
+rules apply, so the climate has to suit a species, and water under a ceiling counts as a cave. Animals that are left in
 a dimension taken off the list go once no player is near.
 
 ### Regions
@@ -590,10 +601,11 @@ them if it lives in that climate, which `RealmsTest` checks. `Realm.key()` is wh
 with; it never changes, so when a realm is divided, its largest part keeps the key and its areas in existing worlds.
 
 `ecology/Realms` divides the world into areas of about `nativeRegionSize` blocks with irregular borders. In each, the
-seed puts the realms in an order, once for rivers and lakes together, once for swamps and once for the sea. So a river
+seed puts the realms in an order, once for rivers and lakes together, once for swamps, once for the sea and once for caves. So a river
 keeps its fish whatever land it crosses, while two swamps may differ. The first realm that has a species for the water is
 its own. Others help out only as long as it lacks a shoal of small fish or a predator, its neighbours (`Realm.isNear`)
 first, so no water is empty and no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
+Caves never borrow: their fish live nowhere else, and a cave needs no predator.
 
 Operators can look at a region and change it, wherever they stand or for a rectangle:
 
@@ -605,7 +617,7 @@ Operators can look at a region and change it, wherever they stand or for a recta
 /waterwildlife region reset
 ```
 
-Without corners, the command changes the whole area around. `inland`, `swamp` or `sea` limits it to these waters; without
+Without corners, the command changes the whole area around. `inland`, `swamp`, `sea` or `cave` limits it to these waters; without
 one, it covers all that suit the region. Fish that no longer belong there go at once, but not those that a player put there.
 The choice is by cells of 256×256 blocks, goes before the seed, and is saved in `data/waterwildlife_regions.dat` of each
 dimension (`world/ChosenRealms`).

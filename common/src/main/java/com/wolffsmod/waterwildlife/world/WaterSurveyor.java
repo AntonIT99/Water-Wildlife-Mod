@@ -6,8 +6,10 @@ import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -15,11 +17,14 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FluidState;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -47,6 +52,8 @@ final class WaterSurveyor
     private static final int INCOMPLETE_VALID_TICKS = 60;
     static final int MAX_REMEMBERED = 512;
     private static final int DEEPEST_UNDER_ICE = 48;
+    /** Below the top of the ground, in blocks: what is less deep may be a cellar or an overhanging bank. */
+    private static final int CAVE_ROOF = 10;
     private static final int CLIMATE_RADIUS = 96;
     private static final int CLIMATE_STEP = 32;
 
@@ -79,6 +86,7 @@ final class WaterSurveyor
     private static Entry look(ServerLevel level, int fromX, int fromZ, long now, @Nullable Climate remembered)
     {
         List<WaterSurvey.Column> columns = new ArrayList<>();
+        Map<LevelChunk, boolean[]> wetSections = new HashMap<>();
         boolean complete = true;
         for (int x = fromX + WaterSurvey.STEP / 2; x < fromX + WaterSurvey.REGION_SIZE; x += WaterSurvey.STEP)
         {
@@ -99,6 +107,9 @@ final class WaterSurveyor
                 WaterSurvey.Column column = column(chunk, x, z, top, biome, river, ocean);
                 if (column != null)
                     columns.add(column);
+                // The caves below the sea floor belong to the sea, for which no animals of caves are known here.
+                if (!ocean)
+                    addCaves(chunk, x, z, wetSections.computeIfAbsent(chunk, WaterSurveyor::wetSections), columns);
             }
         }
         Climate climate = remembered;
@@ -219,6 +230,61 @@ final class WaterSurveyor
         boolean belowIslands = biome.is(ABOVE_DEEP_SEA) && surface <= chunk.getLevel().getSeaLevel();
         return new WaterSurvey.Column(x, z, surface, depth,
             WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean || belowIslands, biome.is(BiomeTags.IS_DEEP_OCEAN) || belowIslands, depth));
+    }
+
+    /** Which sections hold any water. That spares looking at each block of the many that do not. */
+    private static boolean[] wetSections(LevelChunk chunk)
+    {
+        LevelChunkSection[] sections = chunk.getSections();
+        boolean[] wet = new boolean[sections.length];
+        for (int i = 0; i < sections.length; i++)
+            wet[i] = !sections[i].hasOnlyAir() && sections[i].maybeHas(state -> state.getFluidState().is(FluidTags.WATER));
+        return wet;
+    }
+
+    /** Adds every pool under the ground at this place, of which there may be several, one below the other. */
+    private static void addCaves(LevelChunk chunk, int x, int z, boolean[] wetSections, List<WaterSurvey.Column> columns)
+    {
+        int ground = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x & 15, z & 15);
+        int bottom = chunk.getMinBuildHeight();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, ground - CAVE_ROOF, z);
+        while (pos.getY() >= bottom)
+        {
+            int section = chunk.getSectionIndex(pos.getY());
+            if (!wetSections[section])
+            {
+                pos.setY(SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(section)) - 1);
+                continue;
+            }
+            if (!isWater(chunk, pos))
+            {
+                pos.move(0, -1, 0);
+                continue;
+            }
+            int surface = pos.getY() + 1;
+            boolean isPool = isPool(chunk, pos) && chunk.getLevel().getBrightness(LightLayer.SKY, pos) == 0;
+            while (pos.getY() >= bottom && isWater(chunk, pos))
+                pos.move(0, -1, 0);
+            if (isPool)
+                columns.add(new WaterSurvey.Column(x, z, surface, surface - 1 - pos.getY(), WaterKind.CAVE));
+        }
+    }
+
+    /** Whether the water stands still here and to all four sides. A spring that runs down a wall is no place to live. */
+    private static boolean isPool(LevelChunk chunk, BlockPos pos)
+    {
+        // Columns lie two blocks or more from the edge of their chunk, so all of these are in it.
+        return chunk.getFluidState(pos).isSource() && Direction.Plane.HORIZONTAL.stream().allMatch(side ->
+        {
+            FluidState beside = chunk.getFluidState(pos.relative(side));
+            return beside.is(FluidTags.WATER) && beside.isSource();
+        });
+    }
+
+    /** Whether this place lies under the ground, as the caves do that are surveyed. */
+    static boolean isUnderground(ServerLevel level, BlockPos pos)
+    {
+        return level.getHeight(Heightmap.Types.OCEAN_FLOOR, pos.getX(), pos.getZ()) - pos.getY() >= CAVE_ROOF && level.getBrightness(LightLayer.SKY, pos) == 0;
     }
 
     private static boolean isWater(LevelChunk chunk, BlockPos pos)

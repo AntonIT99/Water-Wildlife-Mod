@@ -43,6 +43,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.stream.Collectors;
 
 /**
  * Settles waters around players with the species that belong there.
@@ -200,7 +201,10 @@ public final class WildlifeSpawner
             return Map.of();
         WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
         Map<Waters, WaterKind> nearest = new LinkedHashMap<>();
-        survey.columns().stream().sorted(Comparator.comparingInt(column -> Math.abs(column.x() - pos.getX()) + Math.abs(column.z() - pos.getZ())))
+        // Whoever walks through a cave does not ask about the river above it, nor the other way round.
+        boolean below = WaterSurveyor.isUnderground(level, pos);
+        survey.columns().stream().filter(column -> column.kind() == WaterKind.CAVE == below)
+            .sorted(Comparator.comparingInt(column -> Math.abs(column.x() - pos.getX()) + Math.abs(column.z() - pos.getZ())))
             .forEach(column -> nearest.putIfAbsent(Waters.of(column.kind()), column.kind()));
         Map<Waters, Realm> homes = new LinkedHashMap<>();
         nearest.forEach(
@@ -257,7 +261,11 @@ public final class WildlifeSpawner
             }
         }
         present.replaceAll((species, amount) -> amount / belongs.get(species));
-        return new Surroundings(regions, present, Stock.around(belongs, present, WildlifeConfig.maxAnimalsPerPlayer()), counts);
+        // Only on the player's side of the ground: the caves below a lake would else use up what the lake may have.
+        boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
+        Map<WildSpecies, Integer> here = new LinkedHashMap<>(belongs);
+        here.keySet().removeIf(species -> species.habitat().isOnlyInCaves() != below);
+        return new Surroundings(regions, present, Stock.around(here, present, WildlifeConfig.maxAnimalsPerPlayer()), counts);
     }
 
     /** Adds at most one group, of the species that is furthest below what belongs here. */
@@ -304,13 +312,13 @@ public final class WildlifeSpawner
     private static Vec3 findPlace(ServerLevel level, WaterSurvey survey, WildSpecies species, boolean arriving)
     {
         Habitat habitat = species.habitat();
-        List<WaterSurvey.Column> columns = survey.columns();
+        // Chosen among those that suit it: beside a lake, a small cave would hardly ever be drawn.
+        Set<WaterKind> kinds = habitat.abundance().keySet().stream().filter(kind -> habitat.accepts(kind, survey.temperature(kind), survey.area(kind))).collect(Collectors.toSet());
+        List<WaterSurvey.Column> columns = survey.columns().stream().filter(column -> column.depth() >= habitat.minWaterDepth() && kinds.contains(column.kind())).toList();
         if (columns.isEmpty())
             return null;
         RandomSource random = level.random;
         WaterSurvey.Column column = columns.get(random.nextInt(columns.size()));
-        if (column.depth() < habitat.minWaterDepth() || !habitat.accepts(column.kind(), survey.temperature(column.kind()), survey.area(column.kind())))
-            return null;
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
         double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
         if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING)
@@ -453,7 +461,7 @@ public final class WildlifeSpawner
         return community;
     }
 
-    /** The kind of water at this place, or null if it is none that the spawner knows, as in a cave. */
+    /** The kind of water at this place, or null if it is none that the spawner knows, as in a well. */
     @Nullable
     public WaterKind kindAt(ServerLevel level, BlockPos pos)
     {

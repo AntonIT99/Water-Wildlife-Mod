@@ -418,6 +418,18 @@ public final class Broods
         published(broods, "pacific_herring", SpawningPlace.PLANTS, 3.00);
         // Males mature at 7-8 years, females at 8-12.
         published(broods, "pacific_halibut", SpawningPlace.OPEN_WATER, 9.00);
+        // The eggs sink to the bottom; the age is an estimate after those bred in laboratories.
+        estimated(broods, "blind_cave_tetra", SpawningPlace.BOTTOM, 0.70);
+        // The female carries the eggs in her gill chamber for months, which no place here stands for; mature at about 6 years.
+        published(broods, "northern_cavefish", SpawningPlace.BOTTOM, 6.00);
+        // Sticky eggs that end up in crevices of the bottom; the age is an estimate, as it grows slowly.
+        estimated(broods, "congo_blind_barb", SpawningPlace.BOTTOM, 3.00);
+        // As the stone loach above ground, which spawns over gravel and stones; nobody has seen it in the caves.
+        estimated(broods, "european_cave_loach", SpawningPlace.BOTTOM, 2.00);
+        // Nothing found.
+        guessed(broods, "horned_golden_line_barbel", SpawningPlace.BOTTOM, 2.00);
+        // Nothing found.
+        guessed(broods, "pnar_mahseer", SpawningPlace.BOTTOM, 4.00);
         return Map.copyOf(broods);
     }
 }

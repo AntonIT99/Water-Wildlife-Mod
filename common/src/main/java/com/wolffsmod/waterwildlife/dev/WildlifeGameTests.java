@@ -73,6 +73,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -1196,6 +1197,56 @@ public final class WildlifeGameTests
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
             player.discard();
         });
+    }
+
+    /** A hall in the dark below solid rock has the fish of caves, and none of those that live above. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.caves", timeoutTicks = 1200)
+    public static void aCaveFillsWithFishOfCaves(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        // Beyond all lakes of the cost test: one of those would still be remembered as it was under the sky.
+        BlockPos lake = lake(level, FIRST_LAKE + 4 * (PLAYERS + 2));
+        bury(level, lake);
+        // The first look at a water is remembered for minutes, so the light has to be gone by then.
+        helper.runAfterDelay(100, () ->
+        {
+            helper.assertTrue(level.getBrightness(LightLayer.SKY, lake) == 0, "It is not dark");
+            ServerPlayer player = player(helper, Vec3.atCenterOf(lake.above(3)));
+            // Not every realm has cave fish for every climate, and not every cave has those of its realm.
+            for (Realm realm : Realm.values())
+            {
+                if (WildlifeSpawner.of(level).report(level, player).belongs().isEmpty())
+                    region(player, "set " + realm.name().toLowerCase(Locale.ROOT), 2);
+            }
+            helper.assertTrue(LocalWaters.around(player).keySet().equals(Set.of(Waters.CAVE)), "Around are " + LocalWaters.around(player));
+            level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+            helper.succeedWhen(() ->
+            {
+                List<WildAnimal> settled = level.getEntitiesOfClass(WildAnimal.class, new AABB(lake).inflate(40.0));
+                helper.assertTrue(settled.size() >= 3, settled.size() + " fish live in the cave: " + WildlifeSpawner.of(level).report(level, player));
+                for (WildAnimal fish : settled)
+                    helper.assertTrue(fish.species().habitat().isOnlyInCaves(), fish.species().id() + " does not live in caves");
+                level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
+                region(player, "reset", 2);
+                player.discard();
+            });
+        });
+    }
+
+    /** Closes the room above a lake with rock, high enough for a player and deep enough to count as a cave. */
+    private static void bury(ServerLevel level, BlockPos lake)
+    {
+        int half = WaterSurvey.REGION_SIZE / 2;
+        int roof = 12;
+        for (int dx = -half; dx < half; dx++)
+        {
+            for (int dz = -half; dz < half; dz++)
+            {
+                boolean wall = dx == -half || dz == -half || dx == half - 1 || dz == half - 1;
+                for (int dy = wall ? -LAKE_DEPTH : roof; dy <= roof; dy++)
+                    level.setBlock(lake.offset(dx, dy, dz), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
     }
 
     /** The End is temperate and would suit perch, but nobody has asked for animals there. */

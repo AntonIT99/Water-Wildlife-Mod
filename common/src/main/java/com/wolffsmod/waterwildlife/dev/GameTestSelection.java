@@ -24,7 +24,7 @@ public final class GameTestSelection
     /** What the facts of a species can break: items, saving, buckets, the guide and its place in a community. tools/check.py reads these names too. */
     private static final Set<String> OF_SPECIES = Set.of("aKilledFishIsAsLongAsItWas", "aFishCanBeCutIntoFillets", "anOctopusIsCutIntoItsArms", "aFishIsTheSameAfterLoading",
         "aFishIsTheSameAfterABucket", "aRareColourHasItsOwnEggAndStays", "aLongFishDoesNotFitIntoABucket", "theGuideCanBeCompleted", "revealingTheGuideCanBeUndone", "theGuideInHandTellsTheRegion",
-        "aLakeFillsWithWhatLivesInIt", "anOverfishedLakeRecovers");
+        "aLakeFillsWithWhatLivesInIt", "aCaveFillsWithFishOfCaves", "anOverfishedLakeRecovers");
     /** Takes as long as all others together, and only changed code can change its result. */
     private static final Set<String> OF_COST = Set.of("aFullServerStaysWithinItsBudget");
 

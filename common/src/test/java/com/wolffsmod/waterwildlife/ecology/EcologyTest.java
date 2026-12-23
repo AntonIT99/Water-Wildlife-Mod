@@ -122,6 +122,25 @@ class EcologyTest
         assertNull(survey.nearest(2, 20, 0));
     }
 
+    /** The lake above keeps its fish, however large the caves below it are, and the other way round. */
+    @Test
+    void cavesAndTheWatersAboveThemDoNotShareTheirFish()
+    {
+        Fish blind = new Fish("blind", new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.0, 0.9, 16, 1, 0.3, 8.0, 1, 1));
+        List<Fish> all = List.of(PERCH, blind);
+        List<WaterSurvey.Column> lake = water(WaterKind.STILL, 200, 12).columns();
+        List<WaterSurvey.Column> both = new ArrayList<>(lake);
+        for (int i = 0; i < 200; i++)
+            both.add(new WaterSurvey.Column(i, 0, 10, 12, WaterKind.CAVE));
+        Map<Fish, Integer> stock = Stock.of(1L, 0, 0, new WaterSurvey(both, 0.8, 0.5), Realms.MIXED, all);
+        assertEquals(Stock.of(1L, 0, 0, new WaterSurvey(lake, 0.8, 0.5), Realms.MIXED, all).get(PERCH), stock.get(PERCH));
+        // The only species of the cave has all of its room, not only that of its guild.
+        assertEquals(48, stock.get(blind));
+        assertTrue(blind.habitat().isOnlyInCaves());
+        assertFalse(PERCH.habitat().isOnlyInCaves());
+        assertFalse(blind.habitat().suits(WaterKind.RIVER, 0.8));
+    }
+
     @Test
     void commonnessIsTheShareOfWatersThatHaveASpecies()
     {
@@ -334,6 +353,15 @@ class EcologyTest
         for (Habitat habitat : List.of(Species.POND_LOACH_HABITAT, Species.AMUR_CARP_HABITAT, Species.CHINESE_PERCH_HABITAT))
             assertTrue(habitat.accepts(WaterKind.RIVER, 0.25, 1000) && habitat.accepts(WaterKind.SWAMP, 0.8, 1000));
         assertFalse(Species.AYU_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) || Species.AYU_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000));
+    }
+
+    @Test
+    void fishOfCavesLiveNowhereElse()
+    {
+        for (Habitat habitat : List.of(Species.BLIND_CAVE_TETRA_HABITAT, Species.CONGO_BLIND_BARB_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.CAVE, 1.2, 100) && !habitat.accepts(WaterKind.CAVE, 0.8, 100) && !habitat.accepts(WaterKind.STILL, 1.2, 100));
+        for (Habitat habitat : List.of(Species.NORTHERN_CAVEFISH_HABITAT, Species.EUROPEAN_CAVE_LOACH_HABITAT, Species.HORNED_GOLDEN_LINE_BARBEL_HABITAT, Species.PNAR_MAHSEER_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.CAVE, 0.8, 100) && !habitat.accepts(WaterKind.CAVE, 2.0, 100) && !habitat.accepts(WaterKind.RIVER, 0.8, 100));
     }
 
     @Test

@@ -11,7 +11,7 @@ import java.util.List;
  * @param deepest
  *            the greatest one, or {@link #UNKNOWN_DEPTH}
  * @param food
- *            what it mainly eats, the most important first
+ *            what it mainly eats, the most important first. Empty if nobody has published it
  */
 public record FieldNotes(int shallowest, int deepest, List<Food> food)
 {

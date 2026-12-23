@@ -17,6 +17,10 @@ More than fish.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
 - Silver carp leap out of the water when you or a boat startle them, the largest up to 3 blocks high. They hurt nobody.
 - Garfish leap too, less often and up to 1 block high, also when they get off your hook.
+- Life in caves: dark pools and lakes deep below the ground have fish of their own, pale and mostly blind, by the region and the climate
+  of the land above. The waters above keep all their fish.
+- Blind cave tetra and northern cavefish of North America, Congo blind barb, European cave loach, the golden barbel with a horn
+  on its nape from China, and the pnar mahseer of India, the largest cave fish of the world.
 - Zander, golden shiner and red lionfish are out at dusk and dawn and rest at noon and in the middle of the night.
 
 ## 0.5.0 – not published yet

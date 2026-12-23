@@ -232,6 +232,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.MEXICAN_HOGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mexican_hogfish")));
         sink.register(WildlifeEntities.PACIFIC_HERRING.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_herring")));
         sink.register(WildlifeEntities.PACIFIC_HALIBUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_halibut")));
+        sink.register(WildlifeEntities.BLIND_CAVE_TETRA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blind_cave_tetra")));
+        sink.register(WildlifeEntities.NORTHERN_CAVEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_cavefish")));
+        sink.register(WildlifeEntities.CONGO_BLIND_BARB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("congo_blind_barb")));
+        sink.register(WildlifeEntities.EUROPEAN_CAVE_LOACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_cave_loach")));
+        sink.register(WildlifeEntities.HORNED_GOLDEN_LINE_BARBEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("horned_golden_line_barbel")));
+        sink.register(WildlifeEntities.PNAR_MAHSEER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pnar_mahseer")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

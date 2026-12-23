@@ -56,7 +56,8 @@ public record Realms(long seed, int areaSize, Chosen chosen)
      * The realms a water takes its species from. The first in the order is its own; others help out only as long as
      * the water lacks a shoal of small fish or a predator, those {@link Realm#isNear near} its own before the rest. So no
      * water is empty because nothing is known of its realm yet, and every species lives somewhere. In that order, unless
-     * regions are {@link #isMixed() mixed}.
+     * regions are {@link #isMixed() mixed}. Caves never borrow: their few species are found nowhere else, and most have no
+     * predator among them.
      */
     public Set<Realm> at(int cellX, int cellZ, WaterKind kind, double temperature, Collection<? extends Inhabitant> all)
     {
@@ -72,6 +73,8 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         for (Realm realm : nearestFirst(settled))
         {
             realms.add(realm);
+            if (waters == Waters.CAVE)
+                break;
             List<Habitat> present = suited.stream().filter(habitat -> habitat.isNativeTo(realms)).toList();
             if (present.stream().anyMatch(Realms::isShoalOfSmallFish) && present.stream().anyMatch(habitat -> habitat.guild() == Guild.PREDATOR))
                 break;

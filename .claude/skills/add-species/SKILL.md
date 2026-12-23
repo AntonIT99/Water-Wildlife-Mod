@@ -78,7 +78,7 @@ Search the web for what is still missing. The code needs:
 | Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | Whether it bites people who hurt or corner it, and whether it warns them; only with a source | `withDefence` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
-| River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
+| River, still water, swamp, coast, open or deep sea, cave; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
 | What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
@@ -183,7 +183,8 @@ Choosing the habitat:
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
 - **A species that lives alone must not fill a water** because the seed left out the others of its guild there: one of
   the plentiful species of that climate needs a `commonness` of 1, as the herring has. One that is scarce everywhere, as a
-  sea turtle is, gets `withAtMost`: the rest of the guild's places then stay empty.
+  sea turtle is, gets `withAtMost`: the rest of the guild's places then stay empty. The only
+  cave fish of a realm needs 1 too, or some caves there stay empty for ever.
 - **Neighbouring climates:** let the range end where the species of the next climate take over, and test that border:
   a reef fish of the warm sea (1) has to refuse the lukewarm one (0.75).
 
@@ -233,6 +234,8 @@ running shows the old build, and that has cost hours.
   warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
   For still water in any other climate, such as a savanna, `--pond savanna_plateau` digs one there. Do not take a biome that lies
   on the coast there, as the `savanna` of seed 1 does: the pond would be counted as sea.
+  For caves, `--cave plains` digs a dark flooded hall below that biome. Fish of `WaterKind.CAVE` come only while the player is below
+  the ground too.
   Visit warm seas by these coordinates, never with `--biomes warm_ocean`: seed 1 has none near its start, and the
   search blocked the server until the client hung.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,

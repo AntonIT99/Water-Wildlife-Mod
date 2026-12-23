@@ -78,6 +78,12 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
         return this.abundance.getOrDefault(kind, 0.0);
     }
 
+    /** Whether it lives under the ground and nowhere else. */
+    public boolean isOnlyInCaves()
+    {
+        return this.abundance.keySet().equals(Set.of(WaterKind.CAVE));
+    }
+
     /** Whether it can live in such water, if there is enough of it. */
     public boolean suits(WaterKind kind, double temperature)
     {

@@ -2529,6 +2529,89 @@ public final class Species
 
     public static final FieldNotes PACIFIC_HALIBUT_NOTES = new FieldNotes(0, 1200, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
 
+    // Caves. All of these have lost colour and most of their eyes, and none of them needs day or night.
+
+    /**
+     * The cave form of the Mexican tetra. FishBase gives the species up to 12 cm, mostly 7.5, and the length-weight
+     * relationship. Those of the caves stay smaller: experiments use fish of about 5.5 cm. Unlike the river form it does
+     * not school (Kowalko and others, 2013) and hardly sleeps (Duboue and others, 2011). Range of lengths and speeds are
+     * estimates.
+     */
+    public static final FishBiology BLIND_CAVE_TETRA = new FishBiology("Astyanax mexicanus", 6.0, 6.0, 3.0, 9.0, 0.00912, 3.05, 1.0, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.146, 0.325, FishBiology.ONE_COLOUR, null);
+
+    /** Caves of the Sierra de El Abra and its neighbours in the north-east of Mexico, at 20 to 25 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat BLIND_CAVE_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.91, 2.0, 16, 1, 0.3, 6.0, 1, 1).nativeTo(Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes BLIND_CAVE_TETRA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * FishBase: up to 11 cm, mostly 6.5, and the length-weight relationship, from fish of the same shape. It lives alone
+     * and can last two years without food. Smallest length and speeds are estimates.
+     */
+    public static final FishBiology NORTHERN_CAVEFISH = new FishBiology("Amblyopsis spelaea", 8.0, 6.5, 3.5, 11.0, 0.00389, 3.12, 0.5, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.175, 0.22, FishBiology.ONE_COLOUR, null);
+
+    /** Streams in the caves of Kentucky and southern Indiana, whose northern ones count as a species of their own since 2014. How plentiful it is, is an estimate. */
+    public static final Habitat NORTHERN_CAVEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.4, 0.9, 16, 1, 0.3, 8.0, 1, 1).nativeTo(Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes NORTHERN_CAVEFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase: up to 12 cm, and the length-weight relationship, from its relatives. It grows slowly, lives for 9 to 14
+     * years or longer and shuns light. Common and smallest length, speeds and that it keeps in loose groups are estimates.
+     */
+    public static final FishBiology CONGO_BLIND_BARB = new FishBiology("Caecobarbus geertsii", 8.0, 8.0, 4.0, 12.0, 0.00603, 3.06, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.128, 0.21, FishBiology.ONE_COLOUR, null);
+
+    /** Caves near Mbanza-Ngungu at 700 to 850 m, in the savanna of the lower Congo. How plentiful it is, is an estimate. */
+    public static final Habitat CONGO_BLIND_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.91, 2.0, 16, 1, 0.3, 6.0, 1, 3).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes CONGO_BLIND_BARB_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS);
+
+    /**
+     * The cave form of the stone loach, found in 2015 (Behrmann-Godel and others, 2017): two adults measured 6.5 and 8.2 cm,
+     * later reports speak of 8.5, although the species reaches 21 cm above ground. FishBase gives the length-weight
+     * relationship of the species. Common length, activity and speeds are estimates.
+     */
+    public static final FishBiology EUROPEAN_CAVE_LOACH = new FishBiology("Barbatula barbatula", 8.0, 7.0, 4.0, 8.5, 0.01096, 2.96, 1.0, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.144, 0.045, FishBiology.ONE_COLOUR, null);
+
+    /** Flooded caves between the Danube and the spring of the Aach in southern Germany. How plentiful it is, and how cold its caves may be, is an estimate. */
+    public static final Habitat EUROPEAN_CAVE_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.15, 0.9, 16, 1, 0.3, 12.0, 1, 1).nativeTo(Realm.EUROPE);
+
+    /** The food of the species; what it finds in the caves has not been studied. */
+    public static final FieldNotes EUROPEAN_CAVE_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Studies used fish of 4 to 10 cm, one of 8.6 cm weighing 4.84 g, that swam at up to 0.4 lengths a second in bursts, kept
+     * near the walls and did not mind light. FishBase gives the length-weight relationship, from its relatives. What the
+     * horn is for is not known. Common length, fleeing speed and group size are estimates.
+     */
+    public static final FishBiology HORNED_GOLDEN_LINE_BARBEL = new FishBiology("Sinocyclocheilus rhinocerous", 9.0, 8.0, 4.0, 10.0, 0.00646, 3.09, 0.4, 6.0, FishBiology.NEVER_SOLITARY, 3,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.127, 0.25, FishBiology.ONE_COLOUR, null);
+
+    /** Caves of eastern Yunnan, about 17 degrees cool. How plentiful it is, is an estimate. */
+    public static final Habitat HORNED_GOLDEN_LINE_BARBEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.6, 1.25, 16, 1, 0.3, 6.0, 1, 3).nativeTo(Realm.EAST_ASIA);
+
+    /** Nothing was found on its food. */
+    public static final FieldNotes HORNED_GOLDEN_LINE_BARBEL_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH);
+
+    /**
+     * The largest cave fish known. Dahanukar and others (2023) measured one of 41 cm and saw one that was longer, which is
+     * left out because its whole length is not known. FishBase gives the length-weight relationship, from its relatives.
+     * Photos show loose groups in one pool. Common and smallest length, speeds and group size are estimates. The young still
+     * have small eyes, which is left out.
+     */
+    public static final FishBiology PNAR_MAHSEER = new FishBiology("Neolissochilus pnar", 35.0, 30.0, 14.0, 41.0, 0.00468, 3.10, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.122, 0.10, FishBiology.ONE_COLOUR, null);
+
+    /** Pools of some metres in the caves of Meghalaya, between jungles. How plentiful it is, is an estimate. */
+    public static final Habitat PNAR_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.6, 1.25, 32, 1, 0.4, 8.0, 2, 4).nativeTo(Realm.SOUTH_ASIA);
+
+    /** Its food has not been studied. */
+    public static final FieldNotes PNAR_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH);
+
     private Species()
     {}
 

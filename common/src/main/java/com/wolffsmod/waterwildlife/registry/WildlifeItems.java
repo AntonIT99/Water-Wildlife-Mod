@@ -550,6 +550,24 @@ public final class WildlifeItems
     public static final Supplier<Item> PACIFIC_HALIBUT_SPAWN_EGG = ItemRegistry.spawnEgg("pacific_halibut_spawn_egg", WildlifeEntities.PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT.scientificName(),
         0x4A4232, 0xE6E2D6);
 
+    public static final Supplier<Item> BLIND_CAVE_TETRA_SPAWN_EGG = ItemRegistry.spawnEgg("blind_cave_tetra_spawn_egg", WildlifeEntities.BLIND_CAVE_TETRA, Species.BLIND_CAVE_TETRA.scientificName(),
+        0xEFD3D6, 0xB7C9DC);
+
+    public static final Supplier<Item> NORTHERN_CAVEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("northern_cavefish_spawn_egg", WildlifeEntities.NORTHERN_CAVEFISH,
+        Species.NORTHERN_CAVEFISH.scientificName(), 0xF2DEDC, 0xD79A9C);
+
+    public static final Supplier<Item> CONGO_BLIND_BARB_SPAWN_EGG = ItemRegistry.spawnEgg("congo_blind_barb_spawn_egg", WildlifeEntities.CONGO_BLIND_BARB, Species.CONGO_BLIND_BARB.scientificName(),
+        0xF0CFCB, 0x9E4A5C);
+
+    public static final Supplier<Item> EUROPEAN_CAVE_LOACH_SPAWN_EGG = ItemRegistry.spawnEgg("european_cave_loach_spawn_egg", WildlifeEntities.EUROPEAN_CAVE_LOACH,
+        Species.EUROPEAN_CAVE_LOACH.scientificName(), 0xEDB49B, 0xC4685A);
+
+    public static final Supplier<Item> HORNED_GOLDEN_LINE_BARBEL_SPAWN_EGG = ItemRegistry.spawnEgg("horned_golden_line_barbel_spawn_egg", WildlifeEntities.HORNED_GOLDEN_LINE_BARBEL,
+        Species.HORNED_GOLDEN_LINE_BARBEL.scientificName(), 0xF0C06A, 0xC8574A);
+
+    public static final Supplier<Item> PNAR_MAHSEER_SPAWN_EGG = ItemRegistry.spawnEgg("pnar_mahseer_spawn_egg", WildlifeEntities.PNAR_MAHSEER, Species.PNAR_MAHSEER.scientificName(), 0xEBD5DF,
+        0xB5687F);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -695,6 +713,7 @@ public final class WildlifeItems
             THREE_SPINED_STICKLEBACK_SPAWN_EGG, WESTERN_MOSQUITOFISH_SPAWN_EGG, GRASS_CARP_SPAWN_EGG, SILVER_CARP_SPAWN_EGG, COMMON_BLEAK_SPAWN_EGG, LOGGERHEAD_TURTLE_SPAWN_EGG,
             GREY_REEF_SHARK_SPAWN_EGG, MOON_JELLYFISH_SPAWN_EGG, MAUVE_STINGER_SPAWN_EGG, BARREL_JELLYFISH_SPAWN_EGG, FRIED_EGG_JELLYFISH_SPAWN_EGG, COMPASS_JELLYFISH_SPAWN_EGG,
             LIONS_MANE_JELLYFISH_SPAWN_EGG, AUSTRALIAN_BOX_JELLYFISH_SPAWN_EGG, PORTUGUESE_MAN_O_WAR_SPAWN_EGG, GILTHEAD_SEABREAM_SPAWN_EGG, EAST_ATLANTIC_PEACOCK_WRASSE_SPAWN_EGG,
-            CARDINALFISH_SPAWN_EGG, BIG_SCALE_SAND_SMELT_SPAWN_EGG, BLACK_FACED_BLENNY_SPAWN_EGG, WIDE_EYED_FLOUNDER_SPAWN_EGG);
+            CARDINALFISH_SPAWN_EGG, BIG_SCALE_SAND_SMELT_SPAWN_EGG, BLACK_FACED_BLENNY_SPAWN_EGG, WIDE_EYED_FLOUNDER_SPAWN_EGG, BLIND_CAVE_TETRA_SPAWN_EGG, NORTHERN_CAVEFISH_SPAWN_EGG,
+            CONGO_BLIND_BARB_SPAWN_EGG, EUROPEAN_CAVE_LOACH_SPAWN_EGG, HORNED_GOLDEN_LINE_BARBEL_SPAWN_EGG, PNAR_MAHSEER_SPAWN_EGG);
     }
 }

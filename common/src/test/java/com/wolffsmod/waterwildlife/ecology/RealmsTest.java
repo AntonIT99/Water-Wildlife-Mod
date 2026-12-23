@@ -242,6 +242,9 @@ class RealmsTest
     {
         for (WaterKind kind : WaterKind.values())
         {
+            // Caves do without.
+            if (kind == WaterKind.CAVE)
+                continue;
             for (double temperature : new double[]{0.0, 0.25, 0.5, 0.75, 0.8, 0.95, 1.0, 1.2})
             {
                 for (int x = 0; x < 300; x++)
@@ -271,6 +274,26 @@ class RealmsTest
         for (int x = 0; x < 2000; x++)
             seen.add(SEEDED.at(x, 0, WaterKind.STILL, 0.5, List.of(shoal, loner, otherShoal, predator)));
         assertEquals(Set.of(Set.of(Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EUROPE), Set.of(Realm.EAST_ASIA, Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EAST_ASIA, Realm.EUROPE)), seen);
+    }
+
+    /** Fish of two continents would never meet in a cave, and no cave needs a predator. */
+    @Test
+    void cavesTakeTheirFishFromOneRealmOnly()
+    {
+        for (double temperature : new double[]{0.25, 0.5, 0.8, 1.2, 2.0})
+        {
+            Set<Realm> seen = EnumSet.noneOf(Realm.class);
+            for (int x = 0; x < 1000; x++)
+            {
+                Set<Realm> realms = realms(x, WaterKind.CAVE, temperature);
+                assertEquals(1, realms.size(), realms::toString);
+                seen.addAll(realms);
+            }
+            for (Fish fish : ALL)
+                if (fish.habitat().suits(WaterKind.CAVE, temperature))
+                    assertTrue(seen.containsAll(fish.habitat().realms()), () -> fish.id() + " at " + temperature);
+        }
+        assertTrue(realms(0, WaterKind.CAVE, 0.0).isEmpty());
     }
 
     @Test

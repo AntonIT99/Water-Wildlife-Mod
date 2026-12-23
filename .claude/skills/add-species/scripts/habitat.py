@@ -2,7 +2,8 @@
 
     habitat.py 9896 tench,zander --region europe --biomes swamp --at 3000,3032 --at=-3840,2852 --pond savanna_plateau
 
-checks two species in a swamp, at two places and in a pond that is dug in a savanna, all in one world.
+checks two species in a swamp, at two places and in a pond that is dug in a savanna, all in one world. For animals of caves,
+--cave plains digs a flooded hall far below the plains and visits that.
 """
 import argparse
 import re
@@ -59,6 +60,13 @@ def dig(bridge, x, z):
                    *(f'fill {x - 26} {y} {z - 26} {x + 26} {y + 10} {z + 26} air' for y in (63, 74, 85)))
 
 
+def dig_cave(bridge, x, z):
+    """A hall with a lake in it, 41 by 41 blocks, whose surface is at 0. Lit, or the pictures would show nothing."""
+    bridge.command(f'fill {x - 21} -6 {z - 21} {x + 21} 0 {z + 21} stone', f'fill {x - 20} -5 {z - 20} {x + 20} -1 {z + 20} water',
+                   f'fill {x - 21} 0 {z - 21} {x + 21} 8 {z + 21} stone', f'fill {x - 20} 0 {z - 20} {x + 20} 7 {z + 20} air',
+                   f'fill {x - 1} 0 {z - 1} {x + 1} 0 {z + 1} glowstone', f'tp @s {x} 1 {z}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('port', type=int, choices=MODULES)
@@ -66,6 +74,7 @@ def main():
     parser.add_argument('--biomes', default='', help='comma-separated, visited first')
     parser.add_argument('--at', action='append', default=[], metavar='X,Z', help='a place to visit, may be repeated; write --at=-32,10976 for negative numbers')
     parser.add_argument('--pond', action='append', default=[], metavar='BIOME', help='digs a pond of 51 by 51 blocks, 9 deep, in this biome and visits it; may be repeated')
+    parser.add_argument('--cave', action='append', default=[], metavar='BIOME', help='digs a flooded hall under this biome and visits it; may be repeated')
     parser.add_argument('--region', help='gives the visited waters this realm, for example europe or indo_pacific')
     parser.add_argument('--seed', default='1')
     options = parser.parse_args()
@@ -77,22 +86,23 @@ def main():
     def full(biome):
         return biome if ':' in biome else 'minecraft:' + biome
 
-    targets = [(full(biome), False) for biome in options.biomes.split(',') if biome]
-    targets += [(tuple(int(number) for number in at.split(',')), False) for at in options.at]
-    targets += [(full(biome), True) for biome in options.pond]
-    for target, pond in targets:
+    targets = [(full(biome), None) for biome in options.biomes.split(',') if biome]
+    targets += [(tuple(int(number) for number in at.split(',')), None) for at in options.at]
+    targets += [(full(biome), dig) for biome in options.pond]
+    targets += [(full(biome), dig_cave) for biome in options.cave]
+    for target, digger in targets:
         place = find(bridge, target) if isinstance(target, str) else target
         if place is None:
             print(f'{bridge.name} | {target} | not found')
             continue
         there = True
-        biome = ('pond in ' if pond else '') + target if isinstance(target, str) else 'place'
+        biome = {dig: 'pond in ', dig_cave: 'cave under '}.get(digger, '') + target if isinstance(target, str) else 'place'
         bridge.command('effect give @s minecraft:slow_falling 60 0 true', f'tp @s {place[0]} 75 {place[1]}')
-        if pond:
+        if digger:
             # Nothing is dug where the land is still being generated.
             for _ in range(6):
                 bridge.wait(100)
-                dig(bridge, *place)
+                digger(bridge, *place)
                 bridge.wait(60)
                 if sum(bridge.state().get('waters', {}).get('area', {}).values()) > 400:
                     break

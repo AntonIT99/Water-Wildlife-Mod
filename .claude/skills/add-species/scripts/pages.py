@@ -154,7 +154,7 @@ def pages(species, facts, texts, widths, width):
     left.used += 2 * 9
 
     right.write(say('lives_in'))
-    kinds = [kind for kind in ('river', 'still', 'swamp', 'coast', 'sea', 'deep_sea') if f'WaterKind.{kind.upper()},' in habitat[1]]
+    kinds = [kind for kind in ('river', 'still', 'swamp', 'coast', 'sea', 'deep_sea', 'cave') if f'WaterKind.{kind.upper()},' in habitat[1]]
     right.write(', '.join(say('water.' + kind) for kind in kinds), 4)
     if notes[1] != 'FieldNotes.UNKNOWN_DEPTH':
         right.write(say('depth.down_to', notes[1]) if notes[0] == '0' else say('depth.range', *notes[:2]), 4)
@@ -177,7 +177,8 @@ def pages(species, facts, texts, widths, width):
         right.write(say('sting.' + sting), 4)
     if fish[17] != 'null' and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
-    right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
+    if notes[2:]:
+        right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
     if species in broods():
         right.write(say('spawns.' + broods()[species]), 4)
     return left, right

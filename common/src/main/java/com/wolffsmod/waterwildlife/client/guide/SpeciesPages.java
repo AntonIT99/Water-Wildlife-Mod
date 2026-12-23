@@ -95,7 +95,9 @@ final class SpeciesPages
         // Where fish are but a part of the food, their name among the rest tells enough.
         if (biology.hunting() != null && biology.body() != BodyPlan.TURTLE && notes.food().indexOf(Food.FISH) <= 0)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
-        page.fact(Component.translatable(KEY + "eats", food(notes)));
+        // Of some rare species, nobody has found out yet.
+        if (!notes.food().isEmpty())
+            page.fact(Component.translatable(KEY + "eats", food(notes)));
         Breeding breeding = Broods.of(species.id());
         if (breeding.isPlacePublished())
             page.fact(Component.translatable(KEY + "spawns." + name(breeding.place())));
