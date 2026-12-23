@@ -53,6 +53,14 @@ legacyForge {
     mods.maybeCreate(mainModId).sourceSet(sourceSets.main)
 }
 
+// The world would outlast the run, and fish that an older build left in it have failed a test.
+tasks.named('runGameTestServer') {
+    def world = file('run/gametest/world')
+    doFirst {
+        world.deleteDir()
+    }
+}
+
 // Unit tests touch Minecraft types, so they need the modding classpath.
 legacyForge.addModdingDependenciesTo(sourceSets.test)
 
