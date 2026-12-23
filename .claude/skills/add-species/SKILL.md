@@ -127,6 +127,8 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `SwimStyle.WALKING`, with `base = "WildWalker"` in the file for `entries.py`: `idle`, `walk_left`, `walk_right` (sideways, for exactly
   1.0 lengths per second), `threat` and `flop` (held by a hunter), feet at y = 0. No `swim`, `dart` or `gape`. Add the name to `WALKERS` in
   `PlaybackTest` and, for a crab, to `CRABS` in `tools/items.py`.
+- `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `TURTLES` in `PlaybackTest` and in
+  `tools/items.py`. Tell the agent that the length is that of the shell alone.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
   because icons draw the model without any movement.
 
@@ -173,7 +175,8 @@ Choosing the habitat:
   65, bottom dwellers 15, large fish 12, predators 8, shared by all species of the guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
 - **A species that lives alone must not fill a water** because the seed left out the others of its guild there: one of
-  the plentiful species of that climate needs a `commonness` of 1, as the herring has.
+  the plentiful species of that climate needs a `commonness` of 1, as the herring has. One that is scarce everywhere, as a
+  sea turtle is, gets `withAtMost`: the rest of the guild's places then stay empty.
 - **Neighbouring climates:** let the range end where the species of the next climate take over, and test that border:
   a reef fish of the warm sea (1) has to refuse the lukewarm one (0.75).
 

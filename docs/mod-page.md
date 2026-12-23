@@ -173,6 +173,7 @@ machines: just vanilla waters that feel alive.
 | Grass carp, *Ctenopharyngodon idella* | Temperate lakes and large rivers | 20–150 cm |
 | Silver carp, *Hypophthalmichthys molitrix* | Temperate lakes and large rivers, near the surface | 18–120 cm |
 | Common bleak, *Alburnus alburnus* | Cold and temperate lakes and rivers, near the surface | 5–25 cm |
+| Loggerhead turtle, *Caretta caretta* | Warm and temperate seas, comes up for air | Shell 45–105 cm |
 
 More are on the way.
 
@@ -182,7 +183,7 @@ More are on the way.
   plants, then strike at smaller fish. Scorpionfish and lingcod lie on the rocks and hope you overlook them. Clownfish
   never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
   and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
-  gulp. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
+  gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
   and gar. Where a region has few species yet, others fill in.

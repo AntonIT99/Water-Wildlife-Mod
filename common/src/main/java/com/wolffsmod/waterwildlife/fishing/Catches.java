@@ -83,7 +83,9 @@ public final class Catches
     /** How likely each species that lives here is to bite, as long as the water is as full as usual. */
     private static Map<WildSpecies, Double> chances(ServerLevel level, BlockPos pos)
     {
-        return BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity().isResting(level));
+        Map<WildSpecies, Double> chances = BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity().isResting(level));
+        chances.keySet().removeIf(species -> species.biology().body().isSpared());
+        return chances;
     }
 
     /** How full the water at a bobber is of what could bite there: 1 is as full as usual. */

@@ -472,6 +472,9 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_BLEAK_SPAWN_EGG = ItemRegistry.spawnEgg("common_bleak_spawn_egg", WildlifeEntities.COMMON_BLEAK, Species.COMMON_BLEAK.scientificName(), 0x4E7468,
         0xE2E9EA);
 
+    public static final Supplier<Item> LOGGERHEAD_TURTLE_SPAWN_EGG = ItemRegistry.spawnEgg("loggerhead_turtle_spawn_egg", WildlifeEntities.LOGGERHEAD_TURTLE,
+        Species.LOGGERHEAD_TURTLE.scientificName(), 0x8A4B26, 0xE3C98A);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -561,7 +564,7 @@ public final class WildlifeItems
     {
         List<ItemStack> stacks = Stream.of(FIELD_GUIDE, RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
             .collect(Collectors.toCollection(ArrayList::new));
-        FISH.keySet().forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
+        FISH.keySet().stream().filter(species -> !species.biology().body().isSpared()).forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
         return stacks;
     }
 
@@ -613,6 +616,6 @@ public final class WildlifeItems
             WHITE_STURGEON_SPAWN_EGG, SIBERIAN_TAIMEN_SPAWN_EGG, ARCTIC_GRAYLING_SPAWN_EGG, SIBERIAN_STURGEON_SPAWN_EGG, REDSIDE_SHINER_SPAWN_EGG, ELECTRIC_YELLOW_CICHLID_SPAWN_EGG,
             ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG, SHORE_CRAB_SPAWN_EGG, VEILED_ANGLEMOUTH_SPAWN_EGG, PERUVIAN_ANCHOVETA_SPAWN_EGG, ALASKA_POLLOCK_SPAWN_EGG,
             SKIPJACK_TUNA_SPAWN_EGG, FLATHEAD_GREY_MULLET_SPAWN_EGG, LARGEHEAD_HAIRTAIL_SPAWN_EGG, THREE_SPINED_STICKLEBACK_SPAWN_EGG, WESTERN_MOSQUITOFISH_SPAWN_EGG, GRASS_CARP_SPAWN_EGG,
-            SILVER_CARP_SPAWN_EGG, COMMON_BLEAK_SPAWN_EGG);
+            SILVER_CARP_SPAWN_EGG, COMMON_BLEAK_SPAWN_EGG, LOGGERHEAD_TURTLE_SPAWN_EGG);
     }
 }

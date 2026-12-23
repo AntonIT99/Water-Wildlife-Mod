@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 /**
- * Comes up for air as an arapaima does: rises until its mouth is out of the water, gulps loudly and goes down again.
+ * Comes up for air as an arapaima or a turtle does: rises until its mouth is out of the water, gulps loudly and goes down again.
  * Under ice or a roof it tries again later. It never drowns, or a player's building could kill it unseen.
  */
 public class AirGoal extends Goal
@@ -136,7 +137,9 @@ public class AirGoal extends Goal
         this.fish.breathe();
         this.fish.setMouthOpen(true);
         float size = (float) Math.min(1.0, 0.5 * this.fish.lengthInBlocks());
-        this.fish.playSound(SoundEvents.GENERIC_DRINK, size, 0.5F);
+        // A turtle does not swallow the air but blows out the old and draws in new.
+        boolean hasLungs = this.fish.biology().body() == BodyPlan.TURTLE;
+        this.fish.playSound(hasLungs ? SoundEvents.PLAYER_BREATH : SoundEvents.GENERIC_DRINK, size, 0.5F);
         this.fish.playSound(SoundEvents.FISHING_BOBBER_SPLASH, 0.3F * size, 0.7F);
         Vec3 mouth = this.fish.mouth();
         if (this.fish.level() instanceof ServerLevel level)

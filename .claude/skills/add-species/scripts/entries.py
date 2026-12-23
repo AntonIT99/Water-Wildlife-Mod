@@ -35,8 +35,8 @@ java = """
 
     public static final FieldNotes TENCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS);
 """
-# How it breeds: published, estimated (only the place is known) or guessed (neither); PLANTS, BOTTOM, ROCK or OPEN_WATER; age
-# at maturity in years; the source.
+# How it breeds: published, estimated (only the place is known) or guessed (neither); PLANTS, BOTTOM, ROCK, OPEN_WATER or LAND;
+# age at maturity in years; the source.
 breeding = ["published", "PLANTS", 3.8, "FishBase: males 2-3, females 3-7."]
 readme = "Lakes, ponds, swamps and slow rivers of temperate climates | 15–65 cm, rarely to 70, mostly around 32 | Alone or in twos and threes"
 modpage = "Temperate lakes, swamps and rivers, near the bottom, at night | 15–65 cm"
@@ -122,7 +122,7 @@ def check(species):
             if f' {constant} =' not in one['java']:
                 sys.exit(f"{one['id']}: java does not declare {constant}")
         known, place, years, _ = one['breeding']
-        if known not in ('published', 'estimated', 'guessed') or place not in ('PLANTS', 'BOTTOM', 'ROCK', 'OPEN_WATER') or years <= 0:
+        if known not in ('published', 'estimated', 'guessed') or place not in ('PLANTS', 'BOTTOM', 'ROCK', 'OPEN_WATER', 'LAND') or years <= 0:
             sys.exit(f"{one['id']}: breeding is not understood")
         one['latin'] = re.search(r'new FishBiology\("([^"]+)"', one['java'])[1]
         for language in LANGUAGES:

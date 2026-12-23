@@ -18,6 +18,7 @@ import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.PaceGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
+import com.wolffsmod.waterwildlife.entity.ai.ReturnGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -40,7 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** An animal that swims, and lies helpless on land. */
+/** An animal that swims. On land it lies helpless, unless it is a turtle. */
 public abstract class WildFish extends WildAnimal
 {
     /** Part of the fleeing speed that a fast start reaches in its first moment. */
@@ -58,6 +59,9 @@ public abstract class WildFish extends WildAnimal
     /** How long it takes to calm down once the danger is over. */
     private static final int LONGEST_INFLATED = 100;
     private static final double INFLATED_SPEED = 0.35;
+    /** Slower than this, in body lengths per second, a turtle on land is seen as resting. */
+    private static final float CRAWLING = 0.08F;
+    private static final double GROUND = 0.06;
 
     @Nullable
     private WildFish leader;
@@ -90,6 +94,8 @@ public abstract class WildFish extends WildAnimal
     protected void registerGoals()
     {
         this.goalSelector.addGoal(0, new FleeGoal(this));
+        if (isTurtle())
+            this.goalSelector.addGoal(0, new ReturnGoal(this));
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
             this.goalSelector.addGoal(1, new AirGoal(this));
@@ -116,6 +122,11 @@ public abstract class WildFish extends WildAnimal
             case CRAWLING -> new CrawlGoal(this);
             case WALKING -> throw new IllegalStateException("One that walks is no " + WildFish.class.getSimpleName());
         });
+    }
+
+    private boolean isTurtle()
+    {
+        return biology().body() == BodyPlan.TURTLE;
     }
 
     // ---- shoaling
@@ -285,6 +296,23 @@ public abstract class WildFish extends WildAnimal
         }
     }
 
+    /** Up the edge of a bank, or a turtle that someone put into a hollow would never get out. */
+    @Override
+    public float maxUpStep()
+    {
+        return isTurtle() && !isInWater() ? 1.0F : super.maxUpStep();
+    }
+
+    /** Vanilla lets everything that swims suffocate on land. */
+    @Override
+    protected void handleAirSupply(int air)
+    {
+        if (isTurtle())
+            setAirSupply(getMaxAirSupply());
+        else
+            super.handleAirSupply(air);
+    }
+
     @Override
     public void aiStep()
     {
@@ -292,7 +320,7 @@ public abstract class WildFish extends WildAnimal
             this.untilInk--;
         if (this.inflatedTicks > 0 && --this.inflatedTicks == 0)
             setPosture(Posture.FREE);
-        if (biology().body() != BodyPlan.OCTOPUS && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
+        if (biology().body() != BodyPlan.OCTOPUS && !isTurtle() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             setOnGround(false);
@@ -325,7 +353,7 @@ public abstract class WildFish extends WildAnimal
         if (isInBook())
             movement = biology().swimStyle().liesInWait() ? "idle" : "swim";
         else if (!isInWater())
-            movement = "flop";
+            movement = !isTurtle() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
         else if (posture() != Posture.FREE)
             movement = switch (posture())
             {
@@ -336,8 +364,14 @@ public abstract class WildFish extends WildAnimal
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)
             movement = "dart";
         else
-            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? "swim" : "idle";
+            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? "swim" : isTurtle() && liesOnGround() ? "rest" : "idle";
         return animationPrefix() + movement;
+    }
+
+    private boolean liesOnGround()
+    {
+        AABB feet = getDimensions(getPose()).makeBoundingBox(position());
+        return !level().noCollision(this, new AABB(feet.minX, feet.minY - GROUND, feet.minZ, feet.maxX, feet.minY, feet.maxZ));
     }
 
     // ---- sound: vanilla's fish sounds
@@ -345,13 +379,13 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : SoundEvents.COD_HURT;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : SoundEvents.COD_DEATH;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : SoundEvents.COD_DEATH;
     }
 
     @Override

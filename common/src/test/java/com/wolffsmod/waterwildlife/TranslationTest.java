@@ -57,7 +57,7 @@ class TranslationTest
         addKeys(needed, "active", Activity.values());
         addKeys(needed, "level", SwimLevel.values());
         needed.addAll(List.of("guide.waterwildlife.level.on_bottom", "guide.waterwildlife.level.crawling", "guide.waterwildlife.level.burrowing", "guide.waterwildlife.level.walking",
-            "guide.waterwildlife.size.shell_width", "guide.waterwildlife.company.colony"));
+            "guide.waterwildlife.size.shell_width", "guide.waterwildlife.size.shell_length", "guide.waterwildlife.company.colony"));
         addKeys(needed, "climate", Climate.values());
         addKeys(needed, "water", WaterKind.values());
         addKeys(needed, "food", Food.values());

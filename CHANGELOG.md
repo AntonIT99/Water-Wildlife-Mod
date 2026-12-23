@@ -8,6 +8,8 @@ More than fish.
 
 - Shore crab: walks sideways over the bottom of cold and temperate coasts, and at night or in the rain a little way up the beach. It runs
   from you, back into the water, and raises its claws if you stay close. It fits into a bucket and a small aquarium.
+- Loggerhead turtle: roams warm and temperate seas, comes up for air and sleeps on the bottom at night. It takes crabs, does you no harm
+  and leaves nothing if you kill it. If you find one on land, it crawls back to the sea by itself. It does not lay eggs yet.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
 - Zander, golden shiner and red lionfish are out at dusk and dawn and rest at noon and in the middle of the night.
 

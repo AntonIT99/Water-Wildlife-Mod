@@ -101,6 +101,13 @@ def giants():
 
 
 @functools.cache
+def turtles():
+    """These hunt crabs, of which the food tells already."""
+    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    return re.findall(r'FishBiology (\w+) = [^;]*?\.withBody\(BodyPlan\.TURTLE\)', text)
+
+
+@functools.cache
 def broods():
     """What each species spawns on, where that is published."""
     text = (CODE / 'biology/Broods.java').read_text(encoding='utf-8')
@@ -159,7 +166,7 @@ def pages(species, facts, texts, widths, width):
     right.write(say('active.' + fish[11].split('.')[-1].lower()), 4)
     style = fish[13].split('.')[-1]
     right.write(say('level.' + {'RESTING': 'on_bottom', 'CRAWLING': 'crawling', 'BURROWING': 'burrowing', 'WALKING': 'walking'}.get(style, fish[12].split('.')[-1].lower())), 4)
-    if fish[17] != 'null' and 'Food.FISH' not in notes[3:]:
+    if fish[17] != 'null' and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
     if species in broods():

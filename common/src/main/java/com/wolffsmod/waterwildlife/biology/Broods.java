@@ -368,6 +368,8 @@ public final class Broods
         published(broods, "silver_carp", SpawningPlace.OPEN_WATER, 5.00);
         // FishBase: spawns in shallow riffles or along stony shores. The age is an estimate.
         estimated(broods, "common_bleak", SpawningPlace.BOTTOM, 2.00);
+        // Add-my-Pet: 18 years; Wikipedia: 17 to 33. The females dig their nests on beaches.
+        published(broods, "loggerhead_turtle", SpawningPlace.LAND, 18.00);
         return Map.copyOf(broods);
     }
 }

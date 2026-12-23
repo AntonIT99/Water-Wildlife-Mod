@@ -35,6 +35,9 @@ final class Portrait
     private static final float TIP_OF_CRAB = 35.0F;
     /** That then takes up so much of the page, as a multiple of the width of its shell. */
     private static final double CRAB_HEIGHT = 1.3;
+    /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
+    private static final float TIP_OF_TURTLE = 30.0F;
+    private static final double TURTLE_HEIGHT = 0.95;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -141,6 +144,7 @@ final class Portrait
         {
             case FLATFISH -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
+            case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight();
         };
         return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
@@ -152,6 +156,7 @@ final class Portrait
         {
             case FLATFISH -> TIP;
             case CRAB -> TIP_OF_CRAB;
+            case TURTLE -> TIP_OF_TURTLE;
             default -> 0.0F;
         };
     }

@@ -47,6 +47,8 @@ RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 OCTOPUSES = ["common_octopus"]
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["shore_crab"]
+# These are protected: nothing is left of a dead one, so its picture only serves the guide.
+TURTLES = ["loggerhead_turtle"]
 
 
 class Version:
@@ -109,7 +111,7 @@ def fish(name, size, angle, look=""):
     low, high = preview.bounds(model)
     crab = name in CRABS
     longest = max(high[0] - low[0], high[2] - low[2]) if crab else high[2] - low[2]
-    image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH else 40 if crab else 0, scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
+    image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH else 40 if crab else 50 if name in TURTLES else 0, scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
     image = image.rotate(angle, resample=Image.NEAREST)
@@ -389,10 +391,10 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES]
 
     for name in species:
-        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
+        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
 
     def tag(namespace, name, values):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})

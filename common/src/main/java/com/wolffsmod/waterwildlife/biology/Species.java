@@ -2147,6 +2147,24 @@ public final class Species
 
     public static final FieldNotes COMMON_BLEAK_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
 
+    /**
+     * Its length is that of the shell in a straight line. The weights are those of the Add-my-Pet collection, 79 kg at 80 cm and
+     * 163 at 105, which is also the greatest length there; SeaLifeBase's 125 cm follow the curve of the shell. Smaller ones than
+     * 45 cm drift in the open ocean. It travels at 1.6 km/h; its haste is an estimate. In shallow water it stays down for two to
+     * four minutes. Older males have a longer tail, and else both look the same.
+     */
+    public static final FishBiology LOGGERHEAD_TURTLE = new FishBiology("Caretta caretta", 80.0, 80.0, 45.0, 105.0, 0.791, 2.627, 0.55, 2.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.8, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.4, 0.8), FishBiology.NOT_VENOMOUS, 180).withBody(BodyPlan.TURTLE);
+
+    /**
+     * Shelf seas of 13 to 28 °C, mostly down to 40 m, and the open ocean between them. How plentiful it is, is an estimate: about two
+     * around one player.
+     */
+    public static final Habitat LOGGERHEAD_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.2), 0.6, 0.45, 1.5, 600, 4, 0.5, 40.0,
+        1, 1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC).withAtMost(0.2);
+
+    public static final FieldNotes LOGGERHEAD_TURTLE_NOTES = new FieldNotes(0, 200, Food.MOLLUSCS, Food.CRUSTACEANS);
+
     private Species()
     {}
 

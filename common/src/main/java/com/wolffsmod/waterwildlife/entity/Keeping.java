@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.biology.Broods;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Food;
+import com.wolffsmod.waterwildlife.biology.SpawningPlace;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.TankRules;
@@ -240,7 +241,8 @@ public final class Keeping
         List<WildAnimal> grownUps = grownUps(all);
         if (grownUps.size() < company() || this.fish.biology().hasMaleColours() && grownUps.stream().allMatch(other -> other.isMale() == this.fish.isMale()))
             missing.add(BreedingNeed.COMPANY);
-        if (WildlifeConfig.breedingNeedsPlace() && !this.tank.offers(breeding().place()))
+        // Whatever the config says, nothing lays its eggs into the water that lays them on land.
+        if ((WildlifeConfig.breedingNeedsPlace() || breeding().place() == SpawningPlace.LAND) && !this.tank.offers(breeding().place()))
             missing.add(BreedingNeed.PLACE);
         if (WildlifeConfig.breedingNeedsWarmth() && compareWarmth() != 0)
             missing.add(BreedingNeed.WARMTH);

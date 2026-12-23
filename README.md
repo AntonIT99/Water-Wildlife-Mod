@@ -285,6 +285,7 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Grass carp, *Ctenopharyngodon idella* | Lakes, ponds, large rivers and swamps of temperate climates | 20–115 cm, rarely to 150, mostly around 65 | Groups of 2–5, day and night |
 | Silver carp, *Hypophthalmichthys molitrix* | Large rivers, lakes and ponds of temperate climates | 18–100 cm, rarely to 120, mostly around 58 | Schools of 3–6 near the surface, day and night |
 | Common bleak, *Alburnus alburnus* | Lakes, ponds and rivers of cold and temperate climates | 5–20 cm, rarely to 25, mostly around 13 | Shoals of 8–20 near the surface by day; rests at night |
+| Loggerhead turtle, *Caretta caretta* | Warm and temperate seas and coasts | Shell 45–105 cm, mostly around 80 | Alone; grazes the bottom for crabs and shellfish, sleeps on it at night and comes up for air every three minutes, less often at rest. Crawls back to the water when stranded. Drops nothing and does not take a bait |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -331,7 +332,9 @@ ground they swim about. They do not come to a bait. The `Posture` of an animal t
 `body` in `FishBiology` says what kind of animal it is. An `OCTOPUS` counts its length to the tip of a stretched arm but takes up only
 three fifths of that, leaves ink when frightened, at most every 30 seconds, does not leap on land, does not come up to a bait and is
 cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
-is itself again five seconds after the danger is over. That keeps no hunter off yet.
+is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
+shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
+no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
 
 ### Walking
 
@@ -344,7 +347,8 @@ raise their claws at one who stays close (`ScuttleGoal`). They need no air and d
 
 ### Breathing air
 
-`breathInterval` in `FishBiology` says how many seconds a species that needs air stays under between two breaths. It then
+`breathInterval` in `FishBiology` says how many seconds a species that needs air stays under between two breaths, three times as
+long at its time of rest. It then
 rises until its mouth is out of the water, gulps and goes down again (`entity/ai/AirGoal`). Under ice or a roof it tries
 again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
 

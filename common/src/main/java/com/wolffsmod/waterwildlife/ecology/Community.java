@@ -23,7 +23,8 @@ public final class Community
     {}
 
     /**
-     * The species present, each with its share of its guild. The shares of a guild add up to 1.
+     * The species present, each with its share of its guild. The shares of a guild add up to 1, or to less if a scarce
+     * species has too few rivals: then places stay empty.
      *
      * @param realms
      *            which part of the real world the waters take their species from
@@ -49,7 +50,7 @@ public final class Community
                 total += amount;
             }
             for (S species : present)
-                community.put(species, community.get(species) / total);
+                community.put(species, Math.min(community.get(species) / total, species.habitat().largestShare()));
         }
         return community;
     }

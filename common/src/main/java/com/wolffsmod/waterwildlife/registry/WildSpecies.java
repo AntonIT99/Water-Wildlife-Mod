@@ -32,8 +32,8 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
     /** Whether one of this length, in cm, takes one of the other species and that length as food. */
     public boolean eats(double length, WildSpecies prey, double preyLength)
     {
-        // Not every hunter can crack a shell.
-        return this.biology.hunting() != null && (prey.biology.body() != BodyPlan.CRAB || this.notes.food().contains(Food.CRUSTACEANS))
-            && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
+        // Not every hunter can crack a shell, and turtles are too slow for anything else.
+        boolean isFood = prey.biology.body() == BodyPlan.CRAB ? this.notes.food().contains(Food.CRUSTACEANS) : this.biology.body() != BodyPlan.TURTLE;
+        return this.biology.hunting() != null && isFood && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

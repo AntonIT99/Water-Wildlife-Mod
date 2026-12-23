@@ -33,9 +33,12 @@ import java.util.Set;
  * @param realms
  *            the parts of the real world it is native to, not those where people have released it. Empty for one that is
  *            at home everywhere
+ * @param largestShare
+ *            the part of its guild it makes up at most, 1 for all. Only an animal that is scarce even where it has no rivals
+ *            needs it, for else it would take their places too
  */
 public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
-    int minGroup, int maxGroup, Set<Realm> realms)
+    int minGroup, int maxGroup, Set<Realm> realms, double largestShare)
 {
     public Habitat
     {
@@ -48,13 +51,20 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
     public Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
         int minGroup, int maxGroup)
     {
-        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of());
+        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0);
     }
 
     public Habitat nativeTo(Realm... realms)
     {
         return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
-            this.maxGroup, Set.of(realms));
+            this.maxGroup, Set.of(realms), this.largestShare);
+    }
+
+    /** The same habitat, but it never makes up more than this part of its guild. */
+    public Habitat withAtMost(double share)
+    {
+        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
+            this.maxGroup, this.realms, share);
     }
 
     /** Whether it comes from any of these. */

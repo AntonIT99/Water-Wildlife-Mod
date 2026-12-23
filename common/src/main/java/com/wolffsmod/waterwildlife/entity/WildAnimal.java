@@ -66,8 +66,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
     private static final int LONGEST_FIRST_WAIT = 24000;
     private static final int LONGEST_UNHELD = 5;
-    /** Where the jaws close, from the middle of the animal and as a share of its length. */
-    private static final double MOUTH_AHEAD = 0.42;
+    /** So much longer its breath lasts while it rests. An estimate: sleeping sea turtles stay down for hours, fish that breathe air a little longer. */
+    private static final int CALM = 3;
     private static final double CENTIMETRES = 100.0;
     protected static final double TICKS_PER_SECOND = 20.0;
     /** How far off a small fish is still drawn, in blocks. Vanilla would drop a perch after 9. */
@@ -637,7 +637,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     /** Where its jaws close. */
     public Vec3 mouth()
     {
-        return position().add(0.0, biology().mouthHeight() * lengthInBlocks(), 0.0).add(heading().scale(MOUTH_AHEAD * lengthInBlocks()));
+        return position().add(0.0, biology().mouthHeight() * lengthInBlocks(), 0.0).add(heading().scale(biology().body().mouthAhead() * lengthInBlocks()));
     }
 
     // ---- breath
@@ -692,7 +692,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
             this.heldTicks--;
         if (this.untilPrick > 0)
             this.untilPrick--;
-        if (this.breathTicks > 0)
+        if (this.breathTicks > 0 && (this.tickCount % CALM == 0 || !biology().activity().isResting(level())))
             this.breathTicks--;
         if (level() instanceof ServerLevel level)
             this.keeping.tick(level);

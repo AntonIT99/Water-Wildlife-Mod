@@ -84,6 +84,7 @@ import com.wolffsmod.waterwildlife.entity.LargeheadHairtail;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.LesserSandEel;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
+import com.wolffsmod.waterwildlife.entity.LoggerheadTurtle;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.LongspinePorcupinefish;
 import com.wolffsmod.waterwildlife.entity.Lumpfish;
@@ -354,6 +355,7 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<GrassCarp>> GRASS_CARP = fish("grass_carp", GrassCarp::new, 0.52F, 0.20F);
     public static final Supplier<EntityType<SilverCarp>> SILVER_CARP = fish("silver_carp", SilverCarp::new, 0.46F, 0.22F);
     public static final Supplier<EntityType<CommonBleak>> COMMON_BLEAK = fish("common_bleak", CommonBleak::new, 0.09F, 0.03F);
+    public static final Supplier<EntityType<LoggerheadTurtle>> LOGGERHEAD_TURTLE = fish("loggerhead_turtle", LoggerheadTurtle::new, 0.80F, 0.30F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -517,7 +519,8 @@ public final class WildlifeEntities
         new WildSpecies("western_mosquitofish", WESTERN_MOSQUITOFISH, Species.WESTERN_MOSQUITOFISH, Species.WESTERN_MOSQUITOFISH_HABITAT, Species.WESTERN_MOSQUITOFISH_NOTES),
         new WildSpecies("grass_carp", GRASS_CARP, Species.GRASS_CARP, Species.GRASS_CARP_HABITAT, Species.GRASS_CARP_NOTES),
         new WildSpecies("silver_carp", SILVER_CARP, Species.SILVER_CARP, Species.SILVER_CARP_HABITAT, Species.SILVER_CARP_NOTES),
-        new WildSpecies("common_bleak", COMMON_BLEAK, Species.COMMON_BLEAK, Species.COMMON_BLEAK_HABITAT, Species.COMMON_BLEAK_NOTES));
+        new WildSpecies("common_bleak", COMMON_BLEAK, Species.COMMON_BLEAK, Species.COMMON_BLEAK_HABITAT, Species.COMMON_BLEAK_NOTES),
+        new WildSpecies("loggerhead_turtle", LOGGERHEAD_TURTLE, Species.LOGGERHEAD_TURTLE, Species.LOGGERHEAD_TURTLE_HABITAT, Species.LOGGERHEAD_TURTLE_NOTES));
 
     private WildlifeEntities()
     {}
@@ -705,6 +708,7 @@ public final class WildlifeEntities
         sink.accept(GRASS_CARP.get(), WildAnimal.createAttributes().build());
         sink.accept(SILVER_CARP.get(), WildAnimal.createAttributes().build());
         sink.accept(COMMON_BLEAK.get(), WildAnimal.createAttributes().build());
+        sink.accept(LOGGERHEAD_TURTLE.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -867,6 +871,7 @@ public final class WildlifeEntities
         sink.register(GRASS_CARP.get(), OpenWater::canSpawn);
         sink.register(SILVER_CARP.get(), OpenWater::canSpawn);
         sink.register(COMMON_BLEAK.get(), OpenWater::canSpawn);
+        sink.register(LOGGERHEAD_TURTLE.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

@@ -59,7 +59,8 @@ what was taken from them and recover over some days. Kept fish live calmly in ta
 ## 0.6 – More than fish
 
 - A shared base for animals that are not fish: those that walk on the bottom, such as crabs, and those that
-  come up to breathe, such as turtles and seals. Built: the base, and the shore crab as the first that walks.
+  come up to breathe, such as turtles and seals. Built: the base, the shore crab as the first that walks, and
+  the loggerhead turtle as the first reptile. Its eggs on the beach are still to come.
 - Activity at dusk and dawn, for species that rest both by day and by night (built).
 - Dangerous animals: attack strength from body mass, as health already is, and attacks only for real reasons,
   such as being provoked or cornered.

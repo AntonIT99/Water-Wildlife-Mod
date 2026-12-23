@@ -133,6 +133,11 @@ public final class WildlifeGameTests
             List<ItemStack> dropped = items(helper);
             for (WildSpecies species : WildlifeEntities.species())
             {
+                if (species.biology().body().isSpared())
+                {
+                    helper.assertTrue(dropped.stream().noneMatch(stack -> WildlifeItems.speciesOf(stack) == species), "A dead " + species.id() + " left something");
+                    continue;
+                }
                 int length = (int) largeOne(species);
                 helper.assertTrue(dropped.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species && StackData.length(stack) == length),
                     "No " + species.id() + " of " + length + " cm among " + dropped);
@@ -355,6 +360,29 @@ public final class WildlifeGameTests
     public static void aRestingCatfishComesUpForAir(GameTestHelper helper)
     {
         comesUpForAir(helper, "african_sharptooth_catfish", 60.0);
+    }
+
+    /** A reptile, with its beak far ahead of its shell. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void aTurtleComesUpForAir(GameTestHelper helper)
+    {
+        comesUpForAir(helper, "loggerhead_turtle", 60.0);
+    }
+
+    /** From a dry place four blocks from the edge. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void aTurtleCrawlsBackToTheWater(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int x = 10; x <= 19; x++)
+            for (int z = 6; z <= 14; z++)
+                for (int y = 2; y <= WATER; y++)
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.SAND);
+        WildAnimal turtle = add(helper.getLevel(), species("loggerhead_turtle"), helper.absoluteVec(new Vec3(13.5, WATER + 1.0, 10.5)), 100.0);
+        float health = turtle.getHealth();
+        boolean[] lay = {false};
+        helper.onEachTick(() -> lay[0] |= turtle.onGround() && !turtle.isInWater());
+        helper.succeedWhen(() -> helper.assertTrue(lay[0] && turtle.isInWater() && turtle.getHealth() == health, "It is at " + turtle.position() + " with " + turtle.getHealth() + " of " + health));
     }
 
     /** It starts at the bottom and is due for a breath. */

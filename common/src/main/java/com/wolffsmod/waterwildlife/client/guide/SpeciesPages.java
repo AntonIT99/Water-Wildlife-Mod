@@ -62,7 +62,12 @@ final class SpeciesPages
         Component large = Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())));
         // As low as it goes, so that a long name and text have room above. The size of a giant can take two lines.
         page.toFoot((entry.isCaught() ? 3 : 1) + page.lines(common) + page.lines(large));
-        page.heading(Component.translatable(KEY + (biology.body() == BodyPlan.CRAB ? "size.shell_width" : "size")));
+        page.heading(Component.translatable(KEY + switch (biology.body())
+        {
+            case CRAB -> "size.shell_width";
+            case TURTLE -> "size.shell_length";
+            default -> "size";
+        }));
         page.fact(common);
         page.fact(large);
         if (!entry.isCaught())
@@ -91,7 +96,7 @@ final class SpeciesPages
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
         page.fact(Component.translatable(KEY + "level." + level(biology)));
         // Where fish are but a part of the food, their name among the rest tells enough.
-        if (biology.hunting() != null && notes.food().indexOf(Food.FISH) <= 0)
+        if (biology.hunting() != null && biology.body() != BodyPlan.TURTLE && notes.food().indexOf(Food.FISH) <= 0)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         page.fact(Component.translatable(KEY + "eats", food(notes)));
         Breeding breeding = Broods.of(species.id());

@@ -3,26 +3,47 @@ package com.wolffsmod.waterwildlife.biology;
 /** What kind of body an animal has, as far as that decides how it moves, sounds, defends itself and is shown. */
 public enum BodyPlan
 {
-    FISH(1.0),
+    FISH(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Lies and swims on one side, so that only a look from above shows what it is. */
-    FLATFISH(1.0),
+    FLATFISH(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Its length counts to the tip of a stretched arm, but it sits on curled ones. Out of water it cannot leap, and in fright it leaves a cloud of ink. */
-    OCTOPUS(0.66),
+    OCTOPUS(0.66, BodyPlan.NEAR_THE_FRONT),
     /** In fright it swells up into a ball, some with spines, and can hardly swim until it is itself again. */
-    PUFFER(1.0),
+    PUFFER(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Its length is the width of its shell, as crabs are measured. It walks on legs that reach out far beyond that, and what eats it has to crack it. */
-    CRAB(2.37);
+    CRAB(2.37, BodyPlan.NEAR_THE_FRONT),
+    /**
+     * Its length is that of its shell, as turtles are measured, and head and flippers reach out beyond it. On land it crawls
+     * back to the water. Killing one yields nothing and no angler gets one, because turtles are protected.
+     */
+    TURTLE(1.45, 0.82);
+
+    private static final double NEAR_THE_FRONT = 0.42;
 
     private final double extent;
+    private final double mouthAhead;
 
-    BodyPlan(double extent)
+    BodyPlan(double extent, double mouthAhead)
     {
         this.extent = extent;
+        this.mouthAhead = mouthAhead;
     }
 
     /** How much room it takes up from front to back, as a share of its total length. */
     public double extent()
     {
         return this.extent;
+    }
+
+    /** Where the jaws close, from the middle of the animal and as a share of its length. */
+    public double mouthAhead()
+    {
+        return this.mouthAhead;
+    }
+
+    /** Whether players get nothing for its death, and a rod does not catch it. */
+    public boolean isSpared()
+    {
+        return this == TURTLE;
     }
 }

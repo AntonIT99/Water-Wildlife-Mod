@@ -10,5 +10,7 @@ public enum SpawningPlace
     /** On hard surfaces or in holes: stone, coral, shells, wood. */
     ROCK,
     /** Into the open water, where the eggs drift. */
-    OPEN_WATER
+    OPEN_WATER,
+    /** On a beach, where the female comes ashore. No tank offers that. */
+    LAND
 }

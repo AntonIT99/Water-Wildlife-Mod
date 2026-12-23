@@ -86,6 +86,15 @@ class EcologyTest
         assertEquals(1.0, community.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToDouble(Map.Entry::getValue).sum(), 1.0E-9);
     }
 
+    /** Alone in its guild it would otherwise have all of the twelve places around a player. */
+    @Test
+    void aScarceSpeciesLeavesPlacesEmpty()
+    {
+        Fish turtle = new Fish("loggerhead_turtle", Species.LOGGERHEAD_TURTLE_HABITAT);
+        for (int x = 0; x < 100; x++)
+            assertTrue(Community.of(4L, x, 0, WaterKind.SEA, 0.75, 2000, Realms.MIXED, List.of(turtle)).getOrDefault(turtle, 0.0) <= 0.2);
+    }
+
     @Test
     void theRodCatchesWhatLivesThereAsOftenAsItOccurs()
     {

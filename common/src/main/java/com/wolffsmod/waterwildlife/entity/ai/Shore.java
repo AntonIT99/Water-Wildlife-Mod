@@ -65,7 +65,13 @@ final class Shore
     @Nullable
     static Vec3 waterNear(WildAnimal animal)
     {
-        return BlockPos.findClosestMatch(animal.blockPosition(), REACH + 2, 2, pos -> isWater(animal.level(), pos)).map(Vec3::atBottomCenterOf).orElse(null);
+        return waterNear(animal, REACH + 2);
+    }
+
+    @Nullable
+    static Vec3 waterNear(WildAnimal animal, int reach)
+    {
+        return BlockPos.findClosestMatch(animal.blockPosition(), reach, 2, pos -> isWater(animal.level(), pos)).map(Vec3::atBottomCenterOf).orElse(null);
     }
 
     private static boolean isWater(Level level, BlockPos pos)
