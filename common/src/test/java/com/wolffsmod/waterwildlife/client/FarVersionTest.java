@@ -27,7 +27,7 @@ class FarVersionTest
         "california_sheephead", "copper_rockfish", "lingcod", "yellowfin_tuna", "ayu", "pond_loach", "amur_carp", "chinese_perch", "zebrafish", "golden_mahseer", "brown_trout", "gudgeon", "tench",
         "common_bream", "zander", "wels_catfish", "nile_tilapia", "african_tigerfish", "nile_perch", "african_sharptooth_catfish", "african_jewelfish", "elephantnose_fish", "red_sea_clownfish",
         "bluecheek_butterflyfish", "sohal_surgeonfish", "red_sea_picasso_triggerfish", "klunzingers_wrasse", "indian_ocean_crocodilefish", "european_plaice", "small_spotted_catshark",
-        "atlantic_wolffish", "garfish", "lumpfish", "lesser_sand_eel"})
+        "atlantic_wolffish", "garfish", "lumpfish", "lesser_sand_eel", "murray_cod", "golden_perch", "murray_river_rainbowfish", "australian_lungfish", "eel_tailed_catfish", "barramundi"})
     void farVersionHangsOnWhatItReplacesAndIsMuchSimpler(String species) throws IOException
     {
         int replaced = 0;

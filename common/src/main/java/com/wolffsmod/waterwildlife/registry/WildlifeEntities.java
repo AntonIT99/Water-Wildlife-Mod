@@ -9,7 +9,9 @@ import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
 import com.wolffsmod.waterwildlife.entity.AtlanticWolffish;
+import com.wolffsmod.waterwildlife.entity.AustralianLungfish;
 import com.wolffsmod.waterwildlife.entity.Ayu;
+import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BrownTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
@@ -25,6 +27,7 @@ import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
 import com.wolffsmod.waterwildlife.entity.DashAndDotGoatfish;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
+import com.wolffsmod.waterwildlife.entity.EelTailedCatfish;
 import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
@@ -34,6 +37,7 @@ import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.Garfish;
 import com.wolffsmod.waterwildlife.entity.Garibaldi;
 import com.wolffsmod.waterwildlife.entity.GoldenMahseer;
+import com.wolffsmod.waterwildlife.entity.GoldenPerch;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
 import com.wolffsmod.waterwildlife.entity.Haddock;
@@ -48,6 +52,8 @@ import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanMoray;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
+import com.wolffsmod.waterwildlife.entity.MurrayCod;
+import com.wolffsmod.waterwildlife.entity.MurrayRiverRainbowfish;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NilePerch;
 import com.wolffsmod.waterwildlife.entity.NileTilapia;
@@ -191,6 +197,18 @@ public final class WildlifeEntities
 
     public static final Supplier<EntityType<IndianOceanCrocodilefish>> INDIAN_OCEAN_CROCODILEFISH = fish("indian_ocean_crocodilefish", IndianOceanCrocodilefish::new, 0.325F, 0.06F);
 
+    public static final Supplier<EntityType<MurrayCod>> MURRAY_COD = fish("murray_cod", MurrayCod::new, 0.52F, 0.31F);
+
+    public static final Supplier<EntityType<GoldenPerch>> GOLDEN_PERCH = fish("golden_perch", GoldenPerch::new, 0.29F, 0.19F);
+
+    public static final Supplier<EntityType<MurrayRiverRainbowfish>> MURRAY_RIVER_RAINBOWFISH = fish("murray_river_rainbowfish", MurrayRiverRainbowfish::new, 0.06F, 0.04F);
+
+    public static final Supplier<EntityType<AustralianLungfish>> AUSTRALIAN_LUNGFISH = fish("australian_lungfish", AustralianLungfish::new, 0.72F, 0.26F);
+
+    public static final Supplier<EntityType<EelTailedCatfish>> EEL_TAILED_CATFISH = fish("eel_tailed_catfish", EelTailedCatfish::new, 0.29F, 0.13F);
+
+    public static final Supplier<EntityType<Barramundi>> BARRAMUNDI = fish("barramundi", Barramundi::new, 0.59F, 0.31F);
+
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
         new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT, Species.SADDLED_SEABREAM_NOTES),
@@ -277,7 +295,13 @@ public final class WildlifeEntities
         new WildSpecies("atlantic_wolffish", ATLANTIC_WOLFFISH, Species.ATLANTIC_WOLFFISH, Species.ATLANTIC_WOLFFISH_HABITAT, Species.ATLANTIC_WOLFFISH_NOTES),
         new WildSpecies("garfish", GARFISH, Species.GARFISH, Species.GARFISH_HABITAT, Species.GARFISH_NOTES),
         new WildSpecies("lumpfish", LUMPFISH, Species.LUMPFISH, Species.LUMPFISH_HABITAT, Species.LUMPFISH_NOTES),
-        new WildSpecies("lesser_sand_eel", LESSER_SAND_EEL, Species.LESSER_SAND_EEL, Species.LESSER_SAND_EEL_HABITAT, Species.LESSER_SAND_EEL_NOTES));
+        new WildSpecies("lesser_sand_eel", LESSER_SAND_EEL, Species.LESSER_SAND_EEL, Species.LESSER_SAND_EEL_HABITAT, Species.LESSER_SAND_EEL_NOTES),
+        new WildSpecies("murray_cod", MURRAY_COD, Species.MURRAY_COD, Species.MURRAY_COD_HABITAT, Species.MURRAY_COD_NOTES),
+        new WildSpecies("golden_perch", GOLDEN_PERCH, Species.GOLDEN_PERCH, Species.GOLDEN_PERCH_HABITAT, Species.GOLDEN_PERCH_NOTES),
+        new WildSpecies("murray_river_rainbowfish", MURRAY_RIVER_RAINBOWFISH, Species.MURRAY_RIVER_RAINBOWFISH, Species.MURRAY_RIVER_RAINBOWFISH_HABITAT, Species.MURRAY_RIVER_RAINBOWFISH_NOTES),
+        new WildSpecies("australian_lungfish", AUSTRALIAN_LUNGFISH, Species.AUSTRALIAN_LUNGFISH, Species.AUSTRALIAN_LUNGFISH_HABITAT, Species.AUSTRALIAN_LUNGFISH_NOTES),
+        new WildSpecies("eel_tailed_catfish", EEL_TAILED_CATFISH, Species.EEL_TAILED_CATFISH, Species.EEL_TAILED_CATFISH_HABITAT, Species.EEL_TAILED_CATFISH_NOTES),
+        new WildSpecies("barramundi", BARRAMUNDI, Species.BARRAMUNDI, Species.BARRAMUNDI_HABITAT, Species.BARRAMUNDI_NOTES));
 
     private WildlifeEntities()
     {}
@@ -389,6 +413,12 @@ public final class WildlifeEntities
         sink.accept(GARFISH.get(), WildFish.createAttributes().build());
         sink.accept(LUMPFISH.get(), WildFish.createAttributes().build());
         sink.accept(LESSER_SAND_EEL.get(), WildFish.createAttributes().build());
+        sink.accept(MURRAY_COD.get(), WildFish.createAttributes().build());
+        sink.accept(GOLDEN_PERCH.get(), WildFish.createAttributes().build());
+        sink.accept(MURRAY_RIVER_RAINBOWFISH.get(), WildFish.createAttributes().build());
+        sink.accept(AUSTRALIAN_LUNGFISH.get(), WildFish.createAttributes().build());
+        sink.accept(EEL_TAILED_CATFISH.get(), WildFish.createAttributes().build());
+        sink.accept(BARRAMUNDI.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -475,6 +505,12 @@ public final class WildlifeEntities
         sink.register(GARFISH.get(), OpenWater::canSpawn);
         sink.register(LUMPFISH.get(), OpenWater::canSpawn);
         sink.register(LESSER_SAND_EEL.get(), OpenWater::canSpawn);
+        sink.register(MURRAY_COD.get(), OpenWater::canSpawn);
+        sink.register(GOLDEN_PERCH.get(), OpenWater::canSpawn);
+        sink.register(MURRAY_RIVER_RAINBOWFISH.get(), OpenWater::canSpawn);
+        sink.register(AUSTRALIAN_LUNGFISH.get(), OpenWater::canSpawn);
+        sink.register(EEL_TAILED_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(BARRAMUNDI.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

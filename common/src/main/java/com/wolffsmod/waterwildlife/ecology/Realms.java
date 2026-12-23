@@ -62,9 +62,11 @@ public record Realms(long seed, int areaSize, Chosen chosen)
             return EnumSet.allOf(Realm.class);
         List<Habitat> suited = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(kind, temperature)).toList();
         Set<Realm> realms = EnumSet.noneOf(Realm.class);
-        for (Realm realm : order(cellX, cellZ, Waters.of(kind)))
+        Waters waters = Waters.of(kind);
+        for (Realm realm : order(cellX, cellZ, waters))
         {
-            if (suited.stream().noneMatch(habitat -> habitat.realms().contains(realm)))
+            // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
+            if (!waters.canBelongTo(realm) || suited.stream().noneMatch(habitat -> habitat.realms().contains(realm)))
                 continue;
             realms.add(realm);
             List<Habitat> present = suited.stream().filter(habitat -> habitat.isNativeTo(realms)).toList();

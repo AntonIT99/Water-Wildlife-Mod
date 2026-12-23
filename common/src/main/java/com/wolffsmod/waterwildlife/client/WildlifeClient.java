@@ -116,6 +116,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("garfish")));
         sink.register(WildlifeEntities.LUMPFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lumpfish")));
         sink.register(WildlifeEntities.LESSER_SAND_EEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lesser_sand_eel")));
+        sink.register(WildlifeEntities.MURRAY_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("murray_cod")));
+        sink.register(WildlifeEntities.GOLDEN_PERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("golden_perch")));
+        sink.register(WildlifeEntities.MURRAY_RIVER_RAINBOWFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("murray_river_rainbowfish")));
+        sink.register(WildlifeEntities.AUSTRALIAN_LUNGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("australian_lungfish")));
+        sink.register(WildlifeEntities.EEL_TAILED_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("eel_tailed_catfish")));
+        sink.register(WildlifeEntities.BARRAMUNDI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("barramundi")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */

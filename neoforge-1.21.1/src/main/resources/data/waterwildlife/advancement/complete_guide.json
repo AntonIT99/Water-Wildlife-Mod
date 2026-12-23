@@ -37,7 +37,13 @@
     "atlantic_wolffish": {
       "trigger": "minecraft:impossible"
     },
+    "australian_lungfish": {
+      "trigger": "minecraft:impossible"
+    },
     "ayu": {
+      "trigger": "minecraft:impossible"
+    },
+    "barramundi": {
       "trigger": "minecraft:impossible"
     },
     "bluecheek_butterflyfish": {
@@ -85,6 +91,9 @@
     "dusky_grouper": {
       "trigger": "minecraft:impossible"
     },
+    "eel_tailed_catfish": {
+      "trigger": "minecraft:impossible"
+    },
     "elephantnose_fish": {
       "trigger": "minecraft:impossible"
     },
@@ -110,6 +119,9 @@
       "trigger": "minecraft:impossible"
     },
     "golden_mahseer": {
+      "trigger": "minecraft:impossible"
+    },
+    "golden_perch": {
       "trigger": "minecraft:impossible"
     },
     "golden_shiner": {
@@ -152,6 +164,12 @@
       "trigger": "minecraft:impossible"
     },
     "moorish_idol": {
+      "trigger": "minecraft:impossible"
+    },
+    "murray_cod": {
+      "trigger": "minecraft:impossible"
+    },
+    "murray_river_rainbowfish": {
       "trigger": "minecraft:impossible"
     },
     "neon_tetra": {

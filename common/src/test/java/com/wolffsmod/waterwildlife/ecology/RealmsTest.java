@@ -159,6 +159,16 @@ class RealmsTest
         assertEquals(Set.of(Set.of(Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EUROPE), Set.of(Realm.ASIA, Realm.EUROPE), Set.of(Realm.AFRICA, Realm.ASIA, Realm.EUROPE)), seen);
     }
 
+    @Test
+    void aFishOfRiversAndCoastsGivesNeitherTheRealmOfTheOther()
+    {
+        for (int x = 0; x < 1000; x++)
+        {
+            for (WaterKind kind : WaterKind.values())
+                assertTrue(realms(x, kind, 1.0).stream().allMatch(Waters.of(kind)::canBelongTo), kind::name);
+        }
+    }
+
     /** Else an update with fish of another continent would replace those of every water in a world. */
     @Test
     void aNewRealmOnlyTakesOverSomeAreas()

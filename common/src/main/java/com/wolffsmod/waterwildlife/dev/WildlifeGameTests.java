@@ -246,6 +246,13 @@ public final class WildlifeGameTests
         comesUpForAir(helper, "arapaima", 100.0);
     }
 
+    /** Its mouth lies low, almost under the head. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void aLungfishComesUpForAir(GameTestHelper helper)
+    {
+        comesUpForAir(helper, "australian_lungfish", 100.0);
+    }
+
     /** It rests by day, and has to breathe all the same. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
     public static void aRestingCatfishComesUpForAir(GameTestHelper helper)

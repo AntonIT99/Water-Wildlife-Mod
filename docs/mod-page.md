@@ -97,6 +97,12 @@ machines: just vanilla waters that feel alive.
 | Garfish, *Belone belone* | Temperate and lukewarm seas, near the surface | 25–90 cm |
 | Lumpfish, *Cyclopterus lumpus* | Cold and temperate seas, on the bottom | 22–50 cm |
 | Lesser sand eel, *Ammodytes tobianus* | Cold and temperate coasts | 8–20 cm |
+| Murray cod, *Maccullochella peelii* | Temperate rivers and lakes | 25–140 cm |
+| Golden perch, *Macquaria ambigua* | Fresh water from temperate climate to deserts | 15–65 cm |
+| Murray River rainbowfish, *Melanotaenia fluviatilis* | Temperate fresh water | 4–13 cm |
+| Australian lungfish, *Neoceratodus forsteri* | Rivers and lakes, temperate to jungle | 60–140 cm |
+| Eel-tailed catfish, *Tandanus tandanus* | Fresh water, temperate to jungle, near the bottom | 15–70 cm |
+| Barramundi, *Lates calcarifer* | Hot rivers, lakes and swamps, and warm coasts | 25–140 cm |
 
 More are on the way.
 

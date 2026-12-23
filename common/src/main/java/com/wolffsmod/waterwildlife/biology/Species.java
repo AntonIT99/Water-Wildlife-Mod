@@ -1298,4 +1298,94 @@ public final class Species
         .nativeTo(Realm.EASTERN_ATLANTIC);
 
     public static final FieldNotes LESSER_SAND_EEL_NOTES = new FieldNotes(1, 96, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase; the 113.5 kg of the heaviest are more than it gives at 180 cm, the
+     * longest. In a river, tagged ones were most active at dusk and at night in the warm months and at any hour in the
+     * others. They keep to sunken wood and come back to the same log. Usual length, speeds, prey sizes, daily ration
+     * and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology MURRAY_COD = new FishBiology("Maccullochella peelii", 80.0, 65.0, 25.0, 140.0, 0.01047, 3.01, 0.4, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.194, 0.20, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 0.8, 0.7)).withGiants(180.0);
+
+    /** Rivers of the Murray-Darling basin, from clear streams to slow and muddy ones, and the lakes beside them. How plentiful it is, is an estimate. */
+    public static final Habitat MURRAY_COD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.8, 0.45, 0.9, 250, 3, 1.0, 15.0, 1, 1).nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes MURRAY_COD_NOTES = new FieldNotes(0, 5, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship as measured on wild ones. FishBase gives 76 cm without the tail fin as the longest;
+     * its length with it is not documented, so ours stop there. Yabbies are most of its food, so it does not hunt here. It is said to live alone, but also to have
+     * wandered in shoals. Usual length, speeds, group size and that it is active day and night are estimates.
+     * Females grow larger than males, but no source describes another difference.
+     */
+    public static final FishBiology GOLDEN_PERCH = new FishBiology("Macquaria ambigua", 45.0, 42.0, 15.0, 65.0, 0.00891, 3.12, 0.6, 7.0, 50.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.149, 0.174, FishBiology.ONE_COLOUR, null).withGiants(76.0);
+
+    /** Rivers, floodplain lakes and backwaters from the Murray to the deserts round Lake Eyre; it endures 4 to 35 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDEN_PERCH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.9, WaterKind.SWAMP, 0.4), 0.9, 0.45, 2.5, 100, 2, 0.6, 12.0, 1, 3)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes GOLDEN_PERCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: without the tail fin, males reach 11 cm and females 7. Males
+     * are larger, deeper and more colourful; in truth small ones are males too, but here length tells them apart. Speeds,
+     * shoal size and usual length are estimates.
+     */
+    public static final FishBiology MURRAY_RIVER_RAINBOWFISH = new FishBiology("Melanotaenia fluviatilis", 9.0, 8.0, 4.0, 13.0, 0.01122, 3.04, 1.2, 12.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.105, 0.28, 8.5, null);
+
+    /**
+     * Slow rivers, wetlands, billabongs and ponds of the Murray-Darling basin, along banks and sunken wood. The only rainbowfish that
+     * endures winters of 10 to 15 degrees. How plentiful it is, is an estimate; as the shoal of its waters it is always there.
+     */
+    public static final Habitat MURRAY_RIVER_RAINBOWFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8), 1.0, 0.45, 0.9, 40, 1, 0.3,
+        4.0, 8, 20).nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes MURRAY_RIVER_RAINBOWFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: commonly 100 cm, up to 170. Active at night. It takes its
+     * oxygen from the water while that is good, and in a drought comes up once or twice an hour; that ours breathes every ten
+     * minutes, so that it can be seen, and its speeds are estimates. Males redden while they breed, which is not shown.
+     */
+    public static final FishBiology AUSTRALIAN_LUNGFISH = new FishBiology("Neoceratodus forsteri", 110.0, 100.0, 60.0, 140.0, 0.00389, 3.12, 0.3, 3.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.156, 0.097, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 600).withGiants(170.0);
+
+    /** Slow rivers and still pools of two river systems of Queensland, best at 15 to 25 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat AUSTRALIAN_LUNGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 0.7, WaterKind.STILL, 0.8), 0.6, 0.65, 1.25, 250, 3, 1.5, 12.0, 1, 1)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes AUSTRALIAN_LUNGFISH_NOTES = new FieldNotes(3, 10, Food.INVERTEBRATES, Food.MOLLUSCS, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: commonly 45 cm, up to 90 and 6.8 kg. Tagged ones moved mostly
+     * at night. The spines of its first dorsal fin and its pectoral fins are venomous and very painful; for how long they
+     * poison here, and its speeds, are estimates. Small fish are the least of its food, so it does not hunt.
+     */
+    public static final FishBiology EEL_TAILED_CATFISH = new FishBiology("Tandanus tandanus", 45.0, 45.0, 15.0, 70.0, 0.00631, 3.08, 0.5, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.169, 0.133, FishBiology.ONE_COLOUR, null, 6, FishBiology.BREATHES_WATER).withGiants(90.0);
+
+    /** Lakes, ponds and slow streams of eastern Australia, over sand and gravel; more in lakes than in rivers. How plentiful it is, is an estimate. */
+    public static final Habitat EEL_TAILED_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.6, WaterKind.RIVER, 0.4, WaterKind.SWAMP, 0.4), 0.85, 0.5, 1.25, 80, 2, 0.8,
+        12.0, 1, 1).nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes EEL_TAILED_CATFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase. The 200 cm it reports are left out: the 60 kg of the heaviest fit about
+     * 180 cm, which others give as the longest. It is male first and turns female at
+     * about 80 to 100 cm, without looking different. It waits in cover and sucks in prey; young ones took some of
+     * up to 60 % of their own length. Usual length, speeds, daily ration, the share of strikes that hit and that it is
+     * active day and night are estimates.
+     */
+    public static final FishBiology BARRAMUNDI = new FishBiology("Lates calcarifer", 90.0, 80.0, 25.0, 140.0, 0.00977, 3.0, 0.5, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.14, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 0.8, 0.7)).withGiants(180.0);
+
+    /** Rivers, billabongs, swamps and coasts from the Persian Gulf to northern Australia; it spawns at river mouths. How plentiful it is, is an estimate. */
+    public static final Habitat BARRAMUNDI_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.5, WaterKind.COAST, 0.3), 0.75, 0.91, 2.5, 300,
+        3, 0.8, 20.0, 1, 1).nativeTo(Realm.ASIA, Realm.OCEANIA, Realm.INDO_PACIFIC);
+
+    public static final FieldNotes BARRAMUNDI_NOTES = new FieldNotes(10, 40, Food.FISH, Food.CRUSTACEANS);
 }

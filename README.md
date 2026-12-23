@@ -188,6 +188,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Garfish, *Belone belone* | Coasts and seas of temperate and lukewarm oceans | 25–90 cm, rarely to 104, mostly around 50 | Groups of 2–4 near the surface by day; rests at night. Hunts fish up to 30 % of its own length |
 | Lumpfish, *Cyclopterus lumpus* | Coasts and seas of cold and temperate oceans | 22–50 cm, rarely to 61, mostly around 34 | Alone; sits on the bottom, day and night; below 33 cm males in orange-red |
 | Lesser sand eel, *Ammodytes tobianus* | Coasts and shallow seas of cold and temperate oceans | 8–20 cm, mostly around 14 | Shoals of 10–24 by day; lies on the bottom at night |
+| Murray cod, *Maccullochella peelii* | Rivers and lakes in temperate climate | 25–140 cm, rarely to 180, mostly around 65 | Alone near the bottom, day and night; waits for fish up to 35 % of its own length |
+| Golden perch, *Macquaria ambigua* | Rivers, lakes and swamps from temperate climate to deserts | 15–65 cm, rarely to 76, mostly around 42 | Alone or up to 3 near the bottom, day and night; from 50 cm alone |
+| Murray River rainbowfish, *Melanotaenia fluviatilis* | Rivers, lakes, ponds and swamps in temperate climate | 4–13 cm, mostly around 8 | Shoals of 8–20 by day; rests at night; from 8.5 cm males with red-flecked fins |
+| Australian lungfish, *Neoceratodus forsteri* | Rivers and lakes from temperate climate to jungles | 60–140 cm, rarely to 170, mostly around 100 | Alone near the bottom at night; rests by day. Comes up for air every ten minutes |
+| Eel-tailed catfish, *Tandanus tandanus* | Lakes, ponds, rivers and swamps from temperate climate to jungles | 15–70 cm, rarely to 90, mostly around 45 | Alone near the bottom at night; rests by day. Its spines are venomous |
+| Barramundi, *Lates calcarifer* | Rivers, lakes and swamps of jungles, savannas and deserts, and warm coasts | 25–140 cm, rarely to 180, mostly around 80 | Alone near the bottom, day and night; waits for fish up to 50 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -232,9 +238,10 @@ A species with `Hunting` in its `FishBiology` eats other fish of this mod that f
 Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
-lionfish, 3 of a pike, scorpionfish, crocodilefish, redtail catfish or arapaima, 4 of a grouper, moray, coral hind,
-lingcod, bass, gar, piranha, Chinese perch, zander, wels or Nile perch and 5 of a barracuda, seabass, pollack, garfish, tuna or
-tigerfish the prey notices in time and darts aside; then the hunter waits for half a minute.
+lionfish, 3 of a pike, scorpionfish, crocodilefish, redtail catfish, arapaima, Murray cod or barramundi, 4 of a
+grouper, moray, coral hind, lingcod, bass, gar, piranha, Chinese perch, zander, wels or Nile perch and 5 of a
+barracuda, seabass, pollack, garfish, tuna or tigerfish the prey notices in time and darts aside; then the hunter waits
+for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 

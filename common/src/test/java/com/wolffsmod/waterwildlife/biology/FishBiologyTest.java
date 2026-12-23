@@ -115,6 +115,30 @@ class FishBiologyTest
         assertTrue(Species.AFRICAN_TIGERFISH.hunting().suits(Species.AFRICAN_TIGERFISH.typicalLength(), Species.AFRICAN_JEWELFISH.typicalLength()));
     }
 
+    @Test
+    void australianFishWeighWhatIsPublished()
+    {
+        assertEquals(10.9, Species.MURRAY_COD.massKilograms(100.0), 0.2);
+        assertEquals(1.28, Species.GOLDEN_PERCH.massKilograms(45.0), 0.02);
+        assertEquals(0.0062, Species.MURRAY_RIVER_RAINBOWFISH.massKilograms(8.0), 0.0002);
+        assertEquals(0.78, Species.EEL_TAILED_CATFISH.massKilograms(45.0), 0.03);
+        assertEquals(9.77, Species.BARRAMUNDI.massKilograms(100.0), 0.01);
+        // The heaviest on record weighed 113.5, 24, 43, 6.8 and 60 kg. Our giants grow about as long.
+        assertTrue(Species.MURRAY_COD.massKilograms(180.0) < 113.5);
+        assertTrue(Species.GOLDEN_PERCH.massKilograms(76.0) < 24.0);
+        assertTrue(Species.AUSTRALIAN_LUNGFISH.massKilograms(170.0) < 43.0);
+        assertEquals(6.8, Species.EEL_TAILED_CATFISH.massKilograms(90.0), 0.3);
+        assertTrue(Species.BARRAMUNDI.massKilograms(180.0) < 60.0);
+    }
+
+    /** The rainbowfish is the only shoal of their waters. */
+    @Test
+    void australianHuntersFindPrey()
+    {
+        assertTrue(Species.MURRAY_COD.hunting().suits(Species.MURRAY_COD.typicalLength(), Species.MURRAY_RIVER_RAINBOWFISH.typicalLength()));
+        assertTrue(Species.BARRAMUNDI.hunting().suits(Species.BARRAMUNDI.typicalLength(), Species.MURRAY_RIVER_RAINBOWFISH.typicalLength()));
+    }
+
     /** Else a shoal of piranhas would empty a stream of its tetras within minutes. */
     @Test
     void tetrasAreTooSmallForMostHunters()

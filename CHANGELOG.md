@@ -60,6 +60,15 @@ New animals of the Atlantic, the North Sea and the Baltic.
 - Lumpfish: round and knobbly, holding on to the ground by a suction disc. Males are the smaller ones, in orange-red.
 - Lesser sand eel: shoals of thin silver fish along the shore, and food for almost everything larger.
 
+New animals in fresh water: six fish of Australia, the first of Oceania.
+
+- Murray cod: a huge hunter, marbled in green, that waits near the bottom of temperate rivers.
+- Golden perch: bronze and high-backed, at home from temperate rivers to those of the desert.
+- Murray River rainbowfish: shimmering shoals; the males have red-flecked fins.
+- Australian lungfish: large scales and four fleshy paddles. It is active at night and comes up for air.
+- Eel-tailed catfish: searches the bottom at night. Its spines sting whoever touches it.
+- Barramundi: a silver hunter of hot rivers and swamps that also lives along warm coasts.
+
 ## 0.3.0 – not published yet
 
 The field guide.

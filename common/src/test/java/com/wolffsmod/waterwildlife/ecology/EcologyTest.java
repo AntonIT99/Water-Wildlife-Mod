@@ -446,6 +446,25 @@ class EcologyTest
         assertTrue(crowded < 20, crowded + " of 1000 streams");
     }
 
+    @Test
+    void australianFishKeepToTheirClimates()
+    {
+        for (Habitat habitat : List.of(Species.MURRAY_COD_HABITAT, Species.GOLDEN_PERCH_HABITAT, Species.MURRAY_RIVER_RAINBOWFISH_HABITAT, Species.AUSTRALIAN_LUNGFISH_HABITAT,
+            Species.EEL_TAILED_CATFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.8, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.25, 1000) || habitat.accepts(WaterKind.COAST, 0.8, 1000));
+        }
+        for (Habitat habitat : List.of(Species.MURRAY_COD_HABITAT, Species.MURRAY_RIVER_RAINBOWFISH_HABITAT))
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000));
+        for (Habitat habitat : List.of(Species.AUSTRALIAN_LUNGFISH_HABITAT, Species.EEL_TAILED_CATFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && !habitat.accepts(WaterKind.RIVER, 1.6, 1000));
+        assertTrue(Species.GOLDEN_PERCH_HABITAT.accepts(WaterKind.RIVER, 1.6, 1000));
+        Habitat barramundi = Species.BARRAMUNDI_HABITAT;
+        assertTrue(barramundi.accepts(WaterKind.RIVER, 0.95, 1000) && barramundi.accepts(WaterKind.RIVER, 1.6, 1000) && barramundi.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(barramundi.accepts(WaterKind.RIVER, 0.8, 1000) || barramundi.accepts(WaterKind.COAST, 0.75, 1000) || barramundi.accepts(WaterKind.SEA, 1.0, 1000));
+    }
+
     /** A desert river averages about 1.6, a wide savanna or desert 2. */
     @Test
     void africanFishKeepToHotFreshWater()
