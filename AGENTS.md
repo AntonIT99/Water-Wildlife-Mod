@@ -77,6 +77,9 @@ Testing is there to find faults, not to be repeated. It may not take longer than
   unchanged. `--quick` is for in between: some seconds, NeoForge only, no game. `--all` is for a release, a new Minecraft,
   loader or GeckoLib, or when the user asks.
 - Check once, when a piece of work is complete, not after every file.
+- Never check the same thing twice. Finish every edit, comments and source notes too, before the full check: it goes by the
+  content of files, so a reworded comment in shared code brings all game tests back. Whatever small thing comes to mind after it
+  has passed waits for the next change, unless it is a real fault. `--plan` says beforehand what an edit would cost.
 - A test that fails is read, not repeated: `check.py` itself gives a test of behaviour one second try. If that passes
   it says UNSTABLE: go on, and name the test in your report. If the test covers what you changed, mend it. Never run a
   test in a loop to see how often it fails, unless mending that test is the task.
