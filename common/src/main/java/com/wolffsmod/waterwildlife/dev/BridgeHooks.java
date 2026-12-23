@@ -75,6 +75,7 @@ public final class BridgeHooks
         // The bridge itself clicks only in containers. These two lead to the mod list.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".close_screen", (request, result) -> Minecraft.getInstance().setScreen(null));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hover_screen",
             (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));

@@ -9,6 +9,7 @@ from bridge import MODULES, ROOT, Bridge, facts
 
 STILL = 'NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b'
 EYES = 1.62
+PARTS = ('single', 'hitboxes', 'sizes', 'shoal', 'land', 'guide')
 
 
 def main():
@@ -16,7 +17,11 @@ def main():
     parser.add_argument('port', type=int, choices=MODULES)
     parser.add_argument('species', help='for example saddled_seabream')
     parser.add_argument('folder', type=Path, help='where the pictures go; outside the repository')
+    parser.add_argument('--only', type=lambda names: set(names.split(',')), help=f'just these, to look again at what was corrected: {",".join(PARTS)}')
     options = parser.parse_args()
+    wanted = options.only or set(PARTS)
+    if wanted - set(PARTS):
+        parser.error(f'--only knows {",".join(PARTS)}')
     latin, model, smallest, largest, shoal, mouth = facts(options.species)
     options.folder.mkdir(parents=True, exist_ok=True)
     bridge = Bridge(options.port)
@@ -25,6 +30,8 @@ def main():
     def photo(name, x, y, z, yaw, pitch):
         """Puts the camera, not the feet, at the place."""
         bridge.command(f'tp @s {x} {y - EYES} {z} {yaw} {pitch}')
+        # A key pressed at the computer may have opened the chat or the menu over the picture.
+        bridge.call('action', name='waterwildlife.close_screen')
         bridge.wait(12)
         save(name)
 
@@ -56,62 +63,70 @@ def main():
     middle = -57 + size * max(0.2, mouth)
     # Back from a high fish, and never so close to a tiny one that the game cuts its near side away.
     away = max(size * max(1.0, mouth / 0.35), 0.14)
-    still(0.5, 0.5, model)
-    bridge.wait(20)
-    photo('side', 0.5, middle, 0.5 - 0.8 * away, 0, 0)
-    photo('front', 0.5 - 0.6 * away, middle + 0.2 * away, 0.5 - 0.6 * away, -45, 13)
-    photo('above', 0.5 + 0.55 * away, middle + 0.6 * away, 0.5 - 0.6 * away, 42, 36)
-    clear()
+    if 'single' in wanted:
+        still(0.5, 0.5, model)
+        bridge.wait(20)
+        photo('side', 0.5, middle, 0.5 - 0.8 * away, 0, 0)
+        photo('front', 0.5 - 0.6 * away, middle + 0.2 * away, 0.5 - 0.6 * away, -45, 13)
+        photo('above', 0.5 + 0.55 * away, middle + 0.6 * away, 0.5 - 0.6 * away, 42, 36)
+        clear()
 
-    # Three headings under visible hitboxes: along each axis and between them.
-    bridge.call('action', name='waterwildlife.hitboxes', shown='true')
-    for number, turn in enumerate((90, 135, 180)):
-        x = 0.5 + (1 - number) * 1.1 * size
-        bridge.command(f'summon {kind} {x:.4f} -57 2.5 {{{STILL},Length:{model}d,Rotation:[{turn}f,0f]}}')
-    bridge.wait(20)
-    photo('hitboxes', 0.5, middle + 0.9 * size, 2.5 - 1.6 * size, 0, 28)
-    bridge.call('action', name='waterwildlife.hitboxes', shown='false')
-    clear()
+    if 'hitboxes' in wanted:
+        # Three headings under visible hitboxes: along each axis and between them.
+        bridge.call('action', name='waterwildlife.hitboxes', shown='true')
+        for number, turn in enumerate((90, 135, 180)):
+            x = 0.5 + (1 - number) * 1.1 * size
+            bridge.command(f'summon {kind} {x:.4f} -57 2.5 {{{STILL},Length:{model}d,Rotation:[{turn}f,0f]}}')
+        bridge.wait(20)
+        photo('hitboxes', 0.5, middle + 0.9 * size, 2.5 - 1.6 * size, 0, 28)
+        bridge.call('action', name='waterwildlife.hitboxes', shown='false')
+        clear()
 
-    # Beside a perch of 25 cm and vanilla's cod, which is far larger than it looks.
-    row = [(smallest, kind), (model, kind), (largest, kind), (25.0, 'waterwildlife:european_perch')]
-    width = sum(length for length, _ in row) / 100 * 1.25 + 1.3
-    x = 0.5 + width / 2
-    for length, of in row:
-        x -= length / 100 * 0.625
-        still(x, 1.5 + width * 0.5, length, of)
-        x -= length / 100 * 0.625
-    bridge.command(f'summon minecraft:cod {x - 0.85:.4f} -57 {1.5 + width * 0.5:.4f} {{{STILL},Rotation:[90f,0f]}}')
-    bridge.wait(20)
-    photo('sizes', 0.5, -56.95, 1.5, 0, 0)
-    clear()
+    if 'sizes' in wanted:
+        # Beside a perch of 25 cm and vanilla's cod, which is far larger than it looks.
+        row = [(smallest, kind), (model, kind), (largest, kind), (25.0, 'waterwildlife:european_perch')]
+        width = sum(length for length, _ in row) / 100 * 1.25 + 1.3
+        x = 0.5 + width / 2
+        for length, of in row:
+            x -= length / 100 * 0.625
+            still(x, 1.5 + width * 0.5, length, of)
+            x -= length / 100 * 0.625
+        bridge.command(f'summon minecraft:cod {x - 0.85:.4f} -57 {1.5 + width * 0.5:.4f} {{{STILL},Rotation:[90f,0f]}}')
+        bridge.wait(20)
+        photo('sizes', 0.5, -56.95, 1.5, 0, 0)
+        clear()
 
-    for number in range(min(shoal, 20)):
-        bridge.command(f'summon {kind} {number % 5 * 0.4 - 0.3} {-57.6 + number % 4 * 0.25} {2 + number // 5 * 0.45} {{Length:{model * (0.9 + number * 0.01)}d}}')
-    bridge.wait(300)
-    fish = bridge.state()['fish']
-    centre = [median(one['position'][axis] for one in fish) for axis in range(3)]
-    photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, centre[2] - 6 * size, 0, 5)
-    clear()
+    if 'shoal' in wanted:
+        for number in range(min(shoal, 20)):
+            bridge.command(f'summon {kind} {number % 5 * 0.4 - 0.3} {-57.6 + number % 4 * 0.25} {2 + number // 5 * 0.45} {{Length:{model * (0.9 + number * 0.01)}d}}')
+        bridge.wait(300)
+        fish = bridge.state()['fish']
+        centre = [median(one['position'][axis] for one in fish) for axis in range(3)]
+        photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, centre[2] - 6 * size, 0, 5)
+        clear()
 
-    bridge.command('fill -3 -52 -3 3 -52 3 minecraft:smooth_sandstone')
-    still(0.5, 0.5, largest, y=-51)
-    bridge.wait(20)
-    photo('land', 0.5, -51 + 0.9 * largest / 100, 0.5 - 0.7 * largest / 100, 0, 50)
-    clear()
+    if 'land' in wanted:
+        bridge.command('fill -3 -52 -3 3 -52 3 minecraft:smooth_sandstone')
+        still(0.5, 0.5, largest, y=-51)
+        bridge.wait(20)
+        photo('land', 0.5, -51 + 0.9 * largest / 100, 0.5 - 0.7 * largest / 100, 0, 50)
+        clear()
 
-    # Only creative mode has the search. English is enough: the texts of the other languages are checked without the game.
-    bridge.command('gamemode creative')
-    bridge.wait(10)
-    texts = json.loads((ROOT / 'common/src/main/resources/assets/waterwildlife/lang/en_us.json').read_text(encoding='utf-8'))
-    items = {texts[f'item.waterwildlife.{options.species}{of}'] for of in ('', '_spawn_egg')}
-    for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
-        found = bridge.call('action', name='waterwildlife.creative_search', text=text)
-        print(bridge.name, text, 'found' if items & set(found.get('result', {}).get('found', [])) else f'NOT FOUND: {found}', flush=True)
-    # Caught, because then the pages hold the most text.
-    bridge.call('action', name='waterwildlife.guide', species=options.species, length=largest)
-    bridge.wait(10)
-    save('guide')
+    if 'guide' in wanted:
+        # Only creative mode has the search. English is enough: the texts of the other languages are checked without the game.
+        bridge.command('gamemode creative')
+        bridge.wait(10)
+        texts = json.loads((ROOT / 'common/src/main/resources/assets/waterwildlife/lang/en_us.json').read_text(encoding='utf-8'))
+        items = {texts[f'item.waterwildlife.{options.species}{of}'] for of in ('', '_spawn_egg')}
+        for text in (texts[f'entity.waterwildlife.{options.species}'], latin):
+            found = bridge.call('action', name='waterwildlife.creative_search', text=text)
+            print(bridge.name, text, 'found' if items & set(found.get('result', {}).get('found', [])) else f'NOT FOUND: {found}', flush=True)
+        # Caught, because then the pages hold the most text.
+        bridge.call('action', name='waterwildlife.guide', species=options.species, length=largest)
+        bridge.wait(10)
+        save('guide')
+        # Left open, it would hide whatever is photographed next.
+        bridge.call('action', name='waterwildlife.close_screen')
 
 
 if __name__ == '__main__':

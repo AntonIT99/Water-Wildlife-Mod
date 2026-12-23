@@ -19,18 +19,33 @@ repository: most photo licences are share-alike.
 
 ## Where to work
 
-**Work on `master` directly, in the main checkout, whenever you can.** No branch and no worktree are needed if all of
-this holds:
+Look who else is at work, before anything else:
 
-- You were not given another branch, by the user or by the session's own instructions, as cloud sessions often are. If
-  you were, stay on it.
-- `git status` is clean, or the changes are yours, and no other session works in this checkout. Changes you did not
-  make mean that one probably does: leave them alone.
-- After `git fetch`, `git pull --ff-only` brings `master` up to date.
+```
+python .claude/skills/add-species/scripts/sessions.py list
+git status && git fetch && git worktree list
+```
 
-Agents that only model are no reason for a branch: they own separate files and never commit. If another session does
-work here, use a worktree as [references/batches.md](references/batches.md) describes, and bring it back to `master`.
+**Alone: work on `master` directly, in the main checkout.** No branch and no worktree are needed if nobody is listed,
+`git status` is clean or the changes are yours, there is no worktree of another session, and `git pull --ff-only` brings
+`master` up to date. Join all the same (below), so that a session that starts later sees you.
+
+**Not alone: take a worktree with its own branch**, and leave the main checkout to landing: uncommitted work in it once
+held up several finished sessions. Changes there that you did not make belong to somebody, so leave them alone.
+If you were given another branch, by the user or by the session's own instructions as cloud sessions often are, stay on it.
+
+```
+git worktree add <scratch>/wt -b <branch> master
+cd <scratch>/wt
+python .claude/skills/add-species/scripts/sessions.py join --about "European fresh water" --species tench,zander --shared "fish that rest at night"
+```
+
+`join` refuses a species that another session has, and gives this checkout a port of its own, which the other scripts
+then use by themselves. [references/batches.md](references/batches.md) says how to land on `master` again.
+Agents that only model are no reason for a branch: they own separate files and never commit.
 Commit to `master` only what is finished, so that it always builds. Push only if the user has asked for it.
+
+**Never run `gradlew --stop`:** it ends the builds and tests of every session, which then look as if they had failed.
 
 ## 1. Collect facts and photos
 
@@ -102,7 +117,8 @@ each movement goes.
 
 ## 3. Write the species
 
-With `<name>` such as `saddled_seabream`, following the species that are there:
+`scripts/entries.py` does steps 1 to 6, 8 and the tables of 9 from one description file, also for a single species; `--example`
+prints one. What belongs where, with `<name>` such as `saddled_seabream`:
 
 1. `biology/Species`: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
@@ -164,16 +180,17 @@ the text or name fewer foods until it reports none.
 
 Clients run on ports 9896 (NeoForge) and 9897 (Forge). Check on NeoForge; the build and the game tests cover Forge. Start
 both with `--both` only if the species needed something that differs between the versions, and check that part there.
-If another session works in the project, set `WILDLIFE_PORT=9894` or the like and use that port instead of 9896.
+If you have joined, `sessions.py list` names your port: write it instead of 9896 below.
 
 ```
 python .claude/skills/add-species/scripts/clients.py start --stand-in
-python .claude/skills/add-species/scripts/habitat.py 9896 <name> --region eastern_atlantic --biomes ocean,lukewarm_ocean --at 3000,3032
+python .claude/skills/add-species/scripts/habitat.py 9896 <name>[,<name>...] --region eastern_atlantic --biomes ocean,lukewarm_ocean --at 3000,3032 --at=-3840,2852
 python .claude/skills/add-species/scripts/look.py 9896 <name> <scratch>/shots
 python .claude/skills/add-species/scripts/clients.py stop
 ```
 
-Starting takes a minute or more, and so do the others: run them in the background or with a long timeout.
+Starting takes a minute or more, and so do the others: run them in the background or with a long timeout. After a
+correction, `look.py … --only single,guide` takes just the pictures concerned.
 
 `--stand-in` lets a species without a model borrow the perch's, in the build folder only, so spawning can
 be tested while the model is being made. Stop the clients before every rebuild: a client that keeps
@@ -184,6 +201,8 @@ running shows the old build, and that has cost hours.
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
   river -484,-740; desert river -32,10976; jungle river 6184,744; lukewarm coast with a river mouth 6800,800;
   warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
+  For still water in any other climate, such as a savanna, `--pond savanna_plateau` digs one there. Do not take a biome that lies
+  on the coast there, as the `savanna` of seed 1 does: the pond would be counted as sea.
   Visit warm seas by these coordinates, never with `--biomes warm_ocean`: seed 1 has none near its start, and the
   search blocked the server until the client hung.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
@@ -218,7 +237,7 @@ to do yourself in the generator script. Never edit the generated files by hand.
 ## 6. Finish
 
 - `./gradlew spotlessCheck build` passes.
-- Commit, on `master` if "Where to work" allows it, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py`: `git status`
+- Commit, on `master` if "Where to work" allows it, in English and without AI attribution. Then run the generators in `tools/species/` and `tools/items.py --all`: `git status`
   has to stay clean.
 - Show the user pictures from the game: side, three-quarter view, sizes, shoal. Report the facts, what is
   estimated, what was checked on which version, and what is still weak. Then wait for their feedback.

@@ -2,6 +2,7 @@
 
     python tools/items.py            all files
     python tools/items.py --names    also prints which texts are missing
+    python tools/items.py --all      draws every icon again, also those whose model and texture are as last time
 
 A species is what has a geometry file. Run it after a model or texture has changed, or a species was added.
 Recipes, tags, loot tables and advancements differ in folder and format between the versions, so each module gets its own.
@@ -9,6 +10,7 @@ Recipes, tags, loot tables and advancements differ in folder and format between 
 
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import struct
@@ -29,6 +31,8 @@ MOD = "waterwildlife"
 ASSETS = ROOT / "common/src/main/resources/assets" / MOD
 SIZE = 32
 KEY = (255, 0, 255)
+# Only this computer's memory of what is up to date: drawing all takes more than a minute.
+DRAWN = ROOT / "build/drawn-items.json"
 LARGE = 512
 MALE = "_male"
 # These lie on one side, and only a look from above shows them.
@@ -140,16 +144,18 @@ def arm(skin, sucker, edge):
     length = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(way, axis=0).T))])
     share = length / length[-1]
     half = 0.115 * (1 - share) ** 0.75 + 0.022
-    for i in range(len(way)):
-        distance = np.hypot(x - way[i, 0], y - way[i, 1])
-        rim = (distance < half[i]) & (pixels[..., 3] == 0)
-        pixels[rim] = (*edge, 255)
+
+    def discs(reach, colour):
+        """Only looks at the pixels near each one: over the whole picture this takes ten seconds."""
+        for (across, down), r in zip(way, reach):
+            near = tuple(slice(max(0, int((at - r) * n) - 1), int((at + r) * n) + 2) for at in (down, across))
+            pixels[near][np.hypot(x[near] - across, y[near] - down) < r] = (*colour, 255)
+
+    discs(half, edge)
     ahead = np.gradient(way, axis=0)
     ahead /= np.maximum(np.hypot(*ahead.T), 1e-9)[:, None]
     inside = np.stack([-ahead[:, 1], ahead[:, 0]], 1)
-    for i in range(len(way)):
-        distance = np.hypot(x - way[i, 0], y - way[i, 1])
-        pixels[distance < half[i] * 0.72] = (*skin, 255)
+    discs(half * 0.72, skin)
     for at in np.arange(0.05, 0.86, 0.105):
         i = int(np.searchsorted(share, at))
         centre = way[i] + inside[i] * half[i] * 0.42
@@ -292,12 +298,35 @@ def animal_pictures(name):
         in_bucket(name, sex).save(folder / f"{name}_bucket{sex}.png")
 
 
-def pictures(species):
+def fingerprints(species):
+    """Of what each species' pictures are made from, this code included, and of the pictures themselves."""
+
+    def of(files):
+        found = hashlib.sha256()
+        for file in files:
+            found.update(file.name.encode() + file.read_bytes())
+        return found.hexdigest()
+
+    code = of([Path(__file__), *(ROOT / f"tools/species/{name}.py" for name in ("preview", "raster"))])
+    result = {}
+    for name in species:
+        files = [ASSETS / f"geo/entity/{name}.geo.json"]
+        files += [ASSETS / f"textures/{folder}/{name}{kind}{sex}.png" for sex in sexes(name) for folder, kind in (("entity", ""), ("item", ""), ("item", "_bucket"))]
+        result[name] = code + of(files) if all(file.exists() for file in files) else None
+    return result
+
+
+def pictures(species, every=False):
     folder = ASSETS / "textures/item"
     folder.mkdir(parents=True, exist_ok=True)
+    drawn = json.loads(DRAWN.read_text(encoding="utf-8")) if DRAWN.exists() and not every else {}
+    before = fingerprints(species)
+    changed = [name for name in species if before[name] is None or drawn.get(name) != before[name]]
     # Drawing the models takes seconds each. A few processes at once leave the computer room for a running game.
     with ProcessPoolExecutor(max_workers=max(1, min(6, (os.cpu_count() or 2) // 2))) as pool:
-        list(pool.map(animal_pictures, species))
+        list(pool.map(animal_pictures, changed))
+    DRAWN.parent.mkdir(exist_ok=True)
+    DRAWN.write_text(json.dumps(fingerprints(species)), encoding="utf-8")
     guide_icon().save(folder / "field_guide.png")
     (ASSETS / "textures/gui").mkdir(exist_ok=True)
     guide_pages().save(ASSETS / "textures/gui/field_guide.png")
@@ -433,9 +462,10 @@ def missing_names(species):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--names", action="store_true")
+    parser.add_argument("--all", action="store_true")
     arguments = parser.parse_args()
     species = sorted(file.name.removesuffix(".geo.json") for file in (ASSETS / "geo/entity").glob("*.geo.json"))
-    pictures(species)
+    pictures(species, arguments.all)
     models(species)
     for version in (NEOFORGE, FORGE):
         data(version, species)

@@ -26,14 +26,19 @@ session edits them, or the agents overwrite each other.
   form a community. The first batch had six.
 - Settle ids, model lengths, face budgets and habitats of all species before the first agent starts, side by side
   in one table. Set how common they are against each other there, and against the residents of the same guild.
-- Work on `master`, as "Where to work" in `SKILL.md` says. Only if other sessions work in the project, take a git
-  worktree with its own branch in the scratch folder. Base it on `master`, or on the branch whose features the new
-  species need, and then note the commit, for the later `git rebase --onto`. "Back to master" below ends it.
-- If a species needs something shared, such as a new `SwimStyle`, the main session adds it once for all.
+- Work where "Where to work" in `SKILL.md` says, and `sessions.py join` as soon as the ids are settled, before the
+  first agent starts. It is no use to find out at the end that two sessions made the same fish.
+- If a species needs something shared, such as a new `SwimStyle`, the main session adds it once for all. First see in
+  `sessions.py list` whether another session builds it already: two once taught fish to rest on the bottom, each in
+  its own way, and that had to be merged by hand. Ask that session to commit it on its own first, and base your branch on that
+  commit. State what you change yourself with `--shared`; `join` again when that changes.
+- Put shared code into a commit of its own, before the species. It is easier to rebase, and others can use it early.
 
-Fetch the photos in one loop in the background. **Not in parallel:** Wikimedia Commons answered six fetches at
-once with HTTP 429, and no species got any photos. Later species of a loop can still get none. iNaturalist did not
-refuse: `--only-inaturalist` fetches just its photos, and that loop may run beside the one for Commons.
+Look whether the user has pictures of the species, and give them to the agent as `user.jpg`: that is the fish they expect.
+
+Fetch the photos of iNaturalist first, with `--only-inaturalist`: it never refused, and most species can start with them.
+Those of Wikimedia Commons follow in one loop in the background, **one species after another:** of four fetches at once
+half came back with HTTP 429 and no photos, and even one by one it refuses now and then.
 
 ```
 for pair in "Amphiprion ocellaris=clownfish" "Zanclus cornutus=idol"; do
@@ -60,9 +65,16 @@ A species is ready for its agent when one of its sheets shows an exact side view
 ## 3. Write the code meanwhile
 
 Do "Write the species" for all species at once, except the step with `tools/items.py`, which needs the models. Estimate what comes from the model, such as
-`bodyWidth` and the box, and mark it for yourself. A small script that adds the same entries for each species to the
-registries and language files saves time and forgets none; run it once and read its diff. The text of each species in the
-field guide is written by hand, in three languages; read them side by side, so that similar species are told apart.
+`bodyWidth` and the box, and mark it for yourself. Write one file in the scratch folder that describes all species, then let
+`scripts/entries.py` put them into the registries, spawn eggs, renderers, language files and tables:
+
+```
+python .claude/skills/add-species/scripts/entries.py --example > <scratch>/batch.toml
+python .claude/skills/add-species/scripts/entries.py <scratch>/batch.toml
+```
+
+Read its diff. By hand remain the tests, `CHANGELOG.md` and what is special about a species, such as sounds or a body plan.
+Read the guide texts of similar species side by side, so that they are told apart.
 
 Compile and run the unit tests as soon as the code is complete. That needs neither models nor the game.
 
@@ -93,25 +105,36 @@ python .claude/skills/add-species/scripts/clients.py stop
 - In the right water, look at the community as a whole: does every species turn up, in the intended proportion, with
   room left for the residents and for vanilla fish? A rare species may need a second place.
 - Do not stop at the first fault. Finish the list, then correct everything together, rebuild once and look again only
-  at what changed.
-- If other sessions work in the project, set `WILDLIFE_PORT` for every script to a free port other than 9896, such as 9894,
-  and pass it as the port; Forge then takes the next one. Two sessions on one port once drove the same client, and both got
-  false results: teleports nobody asked for, waters with an `area` of `{}`, a world that vanished.
+  at what changed, with `look.py … --only`.
+- Pass the port that `sessions.py join` gave you instead of 9896. Two sessions on one port once drove the same client, and
+  both got false results: teleports nobody asked for, waters with an `area` of `{}`, a world that vanished.
 - `start` refuses a port in use. The client there may belong to another session on this same project, which `stop`
   cannot tell from yours: only stop a client that you started.
 
 ## 6. Back to master, from a worktree
 
-Sessions side by side all add to the same lists, so conflicts are normal. One session at a time brings its work back:
+Land as soon as the batch is finished: every other batch that lands first makes the rebase longer. One session lands at
+a time, in the order in which they asked. No messages are needed for that.
 
-1. Commit, then rebase onto the current `master`.
-2. In `Species`, the registries, the language files, the tests and the docs, keep the entries of both sides. Correct
-   sentences that count or list species, in `CHANGELOG.md` and `README.md`.
-3. Do not merge generated files by hand: take either side and run `python tools/items.py --names` again.
-4. `./gradlew spotlessApply build` and the game tests, on the combined result. If both sides added to one guild and
-   climate, check that water in the game again: they now share its room.
-5. `git merge --ff-only <branch>` in the main checkout, if that is clean; otherwise leave the branch and tell the user.
-   Then remove the worktree.
+1. Commit. Then ask for your turn, in the background: `python .claude/skills/add-species/scripts/sessions.py turn`. It
+   ends when the turn is yours. Do not ask before you are finished, for the others then wait for you.
+2. While you wait, you can `rebase.py --onto <branch ahead of you>` and test that. If it lands unchanged, only step 5 is left.
+3. `python .claude/skills/add-species/scripts/rebase.py`. It keeps the entries of both sides in the registries, language
+   files, tests and tables, and writes generated files anew. It stops at what needs a decision, such as a sentence both
+   sides changed, or code both built: settle that, `git add` it, and run the script again. Correct sentences that
+   count or list species, and read the diff of `CHANGELOG.md` and `README.md`.
+4. `./gradlew spotlessApply build --parallel --continue`, `pages.py`, then `./gradlew runGameTestServer --parallel --continue`,
+   on the combined result. Commit what Spotless wrapped anew. Start the game again only if master brought species of your guilds and
+   climate, which now share their room, or a change to spawning or the guide: one visit with `habitat.py` and one page do.
+5. In the main checkout, if it is clean: `git merge --ff-only <branch>`. If it is not clean, tell the user whose changes
+   are in the way, and `leave`, so that nobody waits for you.
+6. At once: `sessions.py leave`. Then remove your worktree and branch.
+
+If the turn does not come for long, `sessions.py list` says who has it. Ask that session, or the user; never delete
+another one's entry. Entries whose worktree is gone vanish by themselves.
+
+A test that fails here and passed before: first see whether Gradle was stopped from outside ("stop command received"), then
+look for what the other batch brought. Do not run it again until it passes.
 
 ## 7. Finish
 

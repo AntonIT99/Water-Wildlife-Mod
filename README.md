@@ -238,11 +238,8 @@ again every ten seconds, but it does not drown: a player's building should not k
 A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind included.
 Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
-from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
-lionfish, 3 of a pike, scorpionfish, crocodilefish, redtail catfish, arapaima, Murray cod or barramundi, 4 of a
-grouper, moray, coral hind, lingcod, bass, gar, piranha, Chinese perch, zander, wels or Nile perch and 5 of a
-barracuda, seabass, pollack, garfish, tuna or tigerfish the prey notices in time and darts aside; then the hunter waits
-for half a minute.
+from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 to 5 of 10 strikes,
+as `Hunting` says for each species, the prey notices in time and darts aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 

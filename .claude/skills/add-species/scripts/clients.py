@@ -25,7 +25,9 @@ def start(stand_in, ports):
     busy = [port for port in ports if answers(port)]
     if busy:
         raise SystemExit(f'ports {busy} are in use. If the client is yours, run "stop" first; if not, set WILDLIFE_PORT to another port, such as 9906')
-    build = subprocess.run([GRADLE, 'spotlessApply', 'build', '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
+    # The tests rightly fail while a model is missing, so they wait until all are there.
+    goal = 'assemble' if stand_in else 'build'
+    build = subprocess.run([GRADLE, 'spotlessApply', goal, '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if build.returncode:
         raise SystemExit('\n'.join(line for line in (build.stdout + build.stderr).splitlines() if re.search(r'error|FAILED|expected|went wrong|>', line))[-4000:])
     started = {}
@@ -95,7 +97,7 @@ def stop():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('start', 'stop'))
-    parser.add_argument('--stand-in', action='store_true', help="lend the perch's model to species that have none yet")
+    parser.add_argument('--stand-in', action='store_true', help="lend the perch's model to species that have none yet; builds without the tests")
     parser.add_argument('--both', action='store_true', help='start Forge too, for what differs between the versions')
     options = parser.parse_args()
     start(options.stand_in, list(MODULES) if options.both else list(MODULES)[:1]) if options.action == 'start' else stop()

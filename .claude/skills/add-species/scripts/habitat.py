@@ -1,4 +1,9 @@
-"""Visits waters and reports which species settle there, by day and in the last one also at night."""
+"""Visits waters and reports which species settle there, by day and in the last one also at night.
+
+    habitat.py 9896 tench,zander --region europe --biomes swamp --at 3000,3032 --at=-3840,2852 --pond savanna_plateau
+
+checks two species in a swamp, at two places and in a pond that is dug in a savanna, all in one world.
+"""
 import argparse
 import re
 
@@ -37,12 +42,19 @@ def report(bridge, label, species):
           f" | {water.get('spawnerMicros', 0):.0f} µs", flush=True)
 
 
+def dig(bridge, x, z):
+    """Still water for climates in which the seed has none that is known. Below sea level, so that it does not matter how high the land is."""
+    bridge.command(f'fill {x - 26} 52 {z - 26} {x + 26} 62 {z + 26} sand', f'fill {x - 25} 54 {z - 25} {x + 25} 62 {z + 25} water',
+                   *(f'fill {x - 26} {y} {z - 26} {x + 26} {y + 10} {z + 26} air' for y in (63, 74, 85)))
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('port', type=int, choices=MODULES)
     parser.add_argument('species', type=lambda names: names.split(','), help='for example saddled_seabream; several with commas are checked in the same visit')
     parser.add_argument('--biomes', default='', help='comma-separated, visited first')
     parser.add_argument('--at', action='append', default=[], metavar='X,Z', help='a place to visit, may be repeated; write --at=-32,10976 for negative numbers')
+    parser.add_argument('--pond', action='append', default=[], metavar='BIOME', help='digs a pond of 51 by 51 blocks, 9 deep, in this biome and visits it; may be repeated')
     parser.add_argument('--region', help='gives the visited waters this realm, for example europe or indo_pacific')
     parser.add_argument('--seed', default='1')
     options = parser.parse_args()
@@ -51,15 +63,30 @@ def main():
     bridge.world(preset='normal', seed=options.seed)
     bridge.command('gamerule sendCommandFeedback true')
     there = False
-    targets = [biome if ':' in biome else 'minecraft:' + biome for biome in options.biomes.split(',') if biome]
-    for target in targets + [tuple(int(number) for number in at.split(',')) for at in options.at]:
+    def full(biome):
+        return biome if ':' in biome else 'minecraft:' + biome
+
+    targets = [(full(biome), False) for biome in options.biomes.split(',') if biome]
+    targets += [(tuple(int(number) for number in at.split(',')), False) for at in options.at]
+    targets += [(full(biome), True) for biome in options.pond]
+    for target, pond in targets:
         place = find(bridge, target) if isinstance(target, str) else target
         if place is None:
             print(f'{bridge.name} | {target} | not found')
             continue
         there = True
-        biome = target if isinstance(target, str) else 'place'
+        biome = ('pond in ' if pond else '') + target if isinstance(target, str) else 'place'
         bridge.command('effect give @s minecraft:slow_falling 60 0 true', f'tp @s {place[0]} 75 {place[1]}')
+        if pond:
+            # Nothing is dug where the land is still being generated.
+            for _ in range(6):
+                bridge.wait(100)
+                dig(bridge, *place)
+                bridge.wait(60)
+                if sum(bridge.state().get('waters', {}).get('area', {}).values()) > 400:
+                    break
+            # The chunks around are new, and fish settle group by group.
+            bridge.wait(400)
         if options.region:
             # What settled on arrival under the old one goes again.
             bridge.command(f'waterwildlife region set {options.region}')

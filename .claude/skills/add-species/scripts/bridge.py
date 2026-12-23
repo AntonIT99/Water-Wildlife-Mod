@@ -9,10 +9,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import sessions
+
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = Path(__file__).resolve().parents[4]
-# Sessions that work side by side each set a port of their own, or one drives the other's client. Forge takes the next one.
-PORT = int(os.environ.get('WILDLIFE_PORT', '9896'))
+# Sessions side by side need a port each, or one drives the other's client: sessions.py gave this worktree one. Forge takes the next.
+PORT = int(os.environ.get('WILDLIFE_PORT') or sessions.port())
 MODULES = {PORT: 'neoforge-1.21.1', PORT + 1: 'forge-1.20.1'}
 
 
