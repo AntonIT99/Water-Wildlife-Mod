@@ -43,8 +43,8 @@ import java.util.WeakHashMap;
  * <p>
  * It replaces vanilla's spawning for this mod's animals. Vanilla draws a species by biome alone and
  * gives all small fish one common limit, which the first shoal uses up. Here every region of water
- * has a {@link Stock} that follows from its size and its {@link Community}, and only the difference
- * between that and what is there is ever added.
+ * has a {@link Stock} that follows from its size and its {@link Community}, less what players took from
+ * it lately, and only the difference between that and what is there is ever added.
  */
 public final class WildlifeSpawner
 {
@@ -143,7 +143,7 @@ public final class WildlifeSpawner
     // ---- settling
 
     /** The waters around one player: what belongs there and what there is. */
-    private record Surroundings(List<Region> regions, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
+    private record Surroundings(List<Region> regions, Map<WildSpecies, Double> levels, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
     {}
 
     private record Region(int x, int z, WaterSurvey survey, Map<WildSpecies, Integer> stock)
@@ -164,12 +164,21 @@ public final class WildlifeSpawner
         return region;
     }
 
+    /** How many of a species there is room for in a region, as full as it is now. */
+    private static int room(ServerLevel level, Region region, WildSpecies species)
+    {
+        // Rounded up: how many come is a matter of the limit, and this only of where.
+        return (int) Math.ceil(region.stock.getOrDefault(species, 0) * Populations.of(level).levels(region.x, region.z, region.stock).getOrDefault(species.id(), 1.0));
+    }
+
     private Surroundings lookAround(ServerLevel level, ServerPlayer player, Census census)
     {
         Collection<WildSpecies> all = WildlifeEntities.species();
         List<Region> regions = new ArrayList<>();
         Map<WildSpecies, Integer> belongs = new LinkedHashMap<>();
+        Map<WildSpecies, Double> present = new HashMap<>();
         Map<WildSpecies, Integer> counts = new HashMap<>();
+        Populations populations = Populations.of(level);
         int centreX = regionOf(player.getX());
         int centreZ = regionOf(player.getZ());
         for (int x = centreX - 1; x <= centreX + 1; x++)
@@ -177,14 +186,20 @@ public final class WildlifeSpawner
             for (int z = centreZ - 1; z <= centreZ + 1; z++)
             {
                 Region region = region(level, x, z);
-                region.stock.forEach((species, amount) -> belongs.merge(species, amount, Integer::sum));
+                Map<String, Double> levels = populations.levels(x, z, region.stock);
+                region.stock.forEach((species, amount) ->
+                {
+                    belongs.merge(species, amount, Integer::sum);
+                    present.merge(species, amount * levels.getOrDefault(species.id(), 1.0), Double::sum);
+                });
                 for (WildSpecies species : all)
                     counts.merge(species, census.count(x, z, species.type().get()), Integer::sum);
                 if (!region.stock.isEmpty())
                     regions.add(region);
             }
         }
-        return new Surroundings(regions, Stock.withinBudget(belongs, WildlifeConfig.maxAnimalsPerPlayer()), counts);
+        present.replaceAll((species, amount) -> amount / belongs.get(species));
+        return new Surroundings(regions, present, Stock.around(belongs, present, WildlifeConfig.maxAnimalsPerPlayer()), counts);
     }
 
     /** Adds at most one group, of the species that is furthest below what belongs here. */
@@ -197,13 +212,13 @@ public final class WildlifeSpawner
         for (WildSpecies species : missing)
         {
             EntityType<?> type = species.type().get();
-            List<Region> room = around.regions.stream().filter(region -> region.stock.getOrDefault(species, 0) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
+            List<Region> room = around.regions.stream().filter(region -> room(level, region, species) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
             int wanted = around.limits.get(species) - around.counts.get(species);
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
                 Vec3 place = findPlace(level, region.survey, species.habitat(), arriving);
-                if (place != null && spawnGroup(level, species, place, Math.min(wanted, region.stock.get(species) - census.count(region.x, region.z, type)), census))
+                if (place != null && spawnGroup(level, species, place, Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
                     return;
             }
         }
@@ -297,6 +312,54 @@ public final class WildlifeSpawner
 
     // ---- what lives where
 
+    /** Notes that this animal has left its water for good, unless someone put it there. */
+    public static void taken(WildFish fish)
+    {
+        if (fish.isSettled() && fish.level() instanceof ServerLevel level)
+            of(level).taken(level, fish.blockPosition(), fish.species());
+    }
+
+    /** Notes that one of this species is gone from the water at this place. */
+    public void taken(ServerLevel level, BlockPos pos, WildSpecies species)
+    {
+        Region home = home(level, pos, species);
+        Populations.of(level).lose(home.x, home.z, species, home.stock);
+    }
+
+    /** How full the water at this place is of a species: 1 is the usual number. */
+    public double levelAt(ServerLevel level, BlockPos pos, WildSpecies species)
+    {
+        Region home = home(level, pos, species);
+        return Populations.of(level).levels(home.x, home.z, home.stock).getOrDefault(species.id(), 1.0);
+    }
+
+    /** The region an animal at this place belongs to. Where none of its kind live, it has come from next door. */
+    private Region home(ServerLevel level, BlockPos pos, WildSpecies species)
+    {
+        int x = regionOf(pos.getX());
+        int z = regionOf(pos.getZ());
+        Region here = region(level, x, z);
+        if (here.stock.containsKey(species))
+            return here;
+        Region nearest = here;
+        double least = Double.MAX_VALUE;
+        for (int otherX = x - 1; otherX <= x + 1; otherX++)
+        {
+            for (int otherZ = z - 1; otherZ <= z + 1; otherZ++)
+            {
+                double distance = pos.distToCenterSqr((otherX + 0.5) * WaterSurvey.REGION_SIZE, pos.getY(), (otherZ + 0.5) * WaterSurvey.REGION_SIZE);
+                if (distance >= least)
+                    continue;
+                Region other = region(level, otherX, otherZ);
+                if (!other.stock.containsKey(species))
+                    continue;
+                nearest = other;
+                least = distance;
+            }
+        }
+        return nearest;
+    }
+
     /** The species in the water at this place, each with its share of its guild. Empty if none live there. */
     public Map<WildSpecies, Double> communityAt(ServerLevel level, BlockPos pos)
     {
@@ -329,8 +392,8 @@ public final class WildlifeSpawner
     }
 
     /** What the spawner knows about a player's surroundings, for tests and tuning. */
-    public record Report(Map<WaterKind, Double> areas, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Integer> limits,
-        Map<String, Integer> counts, double averageMicros)
+    public record Report(Map<WaterKind, Double> areas, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Double> levels,
+        Map<String, Integer> limits, Map<String, Integer> counts, double averageMicros)
     {}
 
     public Report report(ServerLevel level, ServerPlayer player)
@@ -350,12 +413,12 @@ public final class WildlifeSpawner
         }
         Map<String, Integer> belongs = new LinkedHashMap<>();
         around.regions.forEach(region -> region.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
-        return new Report(areas, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.limits), byId(around.counts), this.averageMicros);
+        return new Report(areas, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.levels), byId(around.limits), byId(around.counts), this.averageMicros);
     }
 
-    private static Map<String, Integer> byId(Map<WildSpecies, Integer> amounts)
+    private static <T> Map<String, T> byId(Map<WildSpecies, T> amounts)
     {
-        Map<String, Integer> named = new LinkedHashMap<>();
+        Map<String, T> named = new LinkedHashMap<>();
         amounts.forEach((species, amount) -> named.put(species.id(), amount));
         return named;
     }

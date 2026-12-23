@@ -3,9 +3,11 @@ package com.wolffsmod.waterwildlife.fishing;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -38,6 +40,8 @@ public final class Bait
     /** Part of the bites that are no fish: vanilla's junk and treasure, 15 of 100. */
     private static final double NO_FISH = 0.15;
     private static final int LONGEST_APPROACH = 240;
+    /** Below this level of the water a player is told that it is nearly empty. */
+    private static final double FEW = 0.5;
     /** The bait hangs just under the bobber. */
     private static final double DEPTH = 0.15;
 
@@ -64,6 +68,7 @@ public final class Bait
     private boolean dipped;
     /** Whether fish were here and left the bait alone, so that something else has to be on the hook. */
     private boolean refused;
+    private boolean hinted;
     @Nullable
     private WildFish biter;
 
@@ -170,7 +175,13 @@ public final class Bait
     {
         if (this.hook.timeUntilHooked > 0)
         {
-            beginBite();
+            double full = Catches.level(level, this.hook.blockPosition());
+            hint(full);
+            if (WildlifeConfig.fewerBites() && this.random.nextDouble() >= BaitDraw.bites(full))
+                // Vanilla then draws a new wait, with all that shortens it.
+                holdBackVanilla(0);
+            else
+                beginBite();
             return;
         }
         if (this.untilLook-- > 0)
@@ -178,6 +189,14 @@ public final class Bait
         this.untilLook = LOOK_INTERVAL;
         if (this.visitors.size() < MOST_VISITORS)
             attract(level);
+    }
+
+    private void hint(double full)
+    {
+        if (this.hinted || full >= FEW || !WildlifeConfig.showHint() || this.hook.getPlayerOwner() == null)
+            return;
+        this.hinted = true;
+        this.hook.getPlayerOwner().displayClientMessage(Component.translatable("message.waterwildlife.few_fish_left"), true);
     }
 
     private void attract(ServerLevel level)

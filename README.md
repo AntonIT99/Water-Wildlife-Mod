@@ -48,6 +48,15 @@ code against one version; `./gradlew build` checks both.
 | --- | --- | --- |
 | `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. The rod then catches them only where no fish of this mod lives. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
 | `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
+| `populations.enabled` | `true` | Waters remember what players take. If `false`, whatever is caught is simply replaced. |
+| `populations.fishPerVisibleFish` | `10` | How many animals live in a water for each one that swims there. The higher, the less a single catch matters. |
+| `populations.lowestLevel` | `0.25` | Part of the usual number of a species that always remains. |
+| `populations.recoverySpeed` | `1.0` | `2` is twice as fast, `0` is never. |
+| `populations.countAllDeaths` | `false` | Also counts accidents, killing machines and fishing machines. An animal eaten by another of this mod never counts. |
+| `populations.fewerBites` | `true` | Fish bite less often where few are left. |
+| `populations.predatorInfluence` | `1.0` | How strongly predators and prey affect each other's number. `0` is not at all. |
+| `populations.showHint` | `true` | Tells a player who fishes where less than half of the fish are left. |
+| `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
 
 ## Models and textures
 
@@ -201,7 +210,9 @@ that know nothing of Minecraft and are tested without it:
    and bottom dwellers have a share each, so no group crowds out another. A pond too small for a whole
    shoal has either one or none.
 4. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike.
-5. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
+5. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
+   what the budget leaves; see below.
+6. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
    and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
@@ -210,6 +221,23 @@ that know nothing of Minecraft and are tested without it:
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those
 from a bucket and those with `PersistenceRequired`. The game rule `doMobSpawning` and the server option `spawn-animals` apply.
+
+### Populations
+
+A visible fish stands for `fishPerVisibleFish` animals, so taking one lowers its species' level by a small step. Players
+do that by rod, by bucket and by killing, and only animals that came by themselves count. `ecology/PopulationRules` says
+what time does then, in days of the game:
+
+- **Growth** follows from body mass, light species being faster, so a new species needs no number for it. Newcomers from
+  elsewhere add a little each day. From the lowest level, small fish are back at 90 % within 2 to 3 days and pike within 4 to 5.
+- **Predators and prey.** The usual number already includes the usual hunting, so an eaten fish is replaced and changes no
+  level. If prey is scarce, its predators decline to at least 55 % within about a week; if predators are scarce, their
+  prey rises by at most 30 %. Who hunts whom follows from `Hunting` and the typical lengths.
+- **Bites** come as often as the square root of the level says: half as often at a quarter.
+
+`world/Populations` saves the regions that are not at their usual number, in `data/waterwildlife_populations.dat` of
+each dimension. What happened while nobody was near is worked out when someone comes back. Sleeping counts as the time
+it skips. The growth rates and the strength of the bond between predator and prey are estimates.
 
 Swamps are the biome tag `waterwildlife:is_swamp`; the other waters use vanilla's own tags, so most biomes of
 other mods work by themselves; [docs/supported-mods.md](docs/supported-mods.md) lists the ones looked at. For the
@@ -226,7 +254,8 @@ room from cod, salmon or squid. Other mods that read vanilla's spawn lists do no
 ## Tests
 
 Unit tests in `common/src/test` cover the rules that need no game. `dev/WildlifeGameTests` covers the rest in a
-running server: drops, recipes, saving, buckets, both ways of fishing, the field guide, and that a lake fills with its community.
+running server: drops, recipes, saving, buckets, both ways of fishing, the field guide, that a lake fills with its community,
+and that it recovers from overfishing.
 
 ```powershell
 ./gradlew runGameTestServer --continue

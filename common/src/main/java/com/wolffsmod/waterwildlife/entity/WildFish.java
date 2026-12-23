@@ -20,14 +20,17 @@ import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.AnimatedWaterAnimal;
 import com.wolffsmod.waterwildlife.platform.StackData;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -311,7 +314,10 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         }
         // Asked before, because the one that comes out of the bucket is no longer wild.
         boolean wild = isWild();
+        boolean settledHere = isSettled();
         InteractionResult result = Bucketable.bucketMobPickup(player, hand, this).orElse(InteractionResult.PASS);
+        if (settledHere && result.consumesAction() && level() instanceof ServerLevel level)
+            WildlifeSpawner.of(level).taken(level, blockPosition(), species());
         if (wild && result.consumesAction() && player instanceof ServerPlayer catcher)
             FieldGuide.caught(catcher, this);
         return result;
@@ -321,6 +327,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public void die(DamageSource source)
     {
         super.die(source);
+        if (source.getEntity() instanceof ServerPlayer || WildlifeConfig.countAllDeaths())
+            WildlifeSpawner.taken(this);
         if (source.getEntity() instanceof ServerPlayer killer)
             FieldGuide.killed(killer, this);
     }

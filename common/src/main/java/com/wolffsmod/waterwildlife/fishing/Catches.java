@@ -24,6 +24,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -50,6 +51,7 @@ public final class Catches
             WildFish fish = bait.land();
             if (fish != null)
             {
+                WildlifeSpawner.taken(fish);
                 if (hook.getPlayerOwner() instanceof ServerPlayer angler)
                     FieldGuide.hooked(angler, fish);
                 return List.of(FishStacks.of(fish.species(), fish.length()));
@@ -78,9 +80,28 @@ public final class Catches
         return found;
     }
 
+    /** How likely each species that lives here is to bite, as long as the water is as full as usual. */
+    private static Map<WildSpecies, Double> chances(ServerLevel level, BlockPos pos)
+    {
+        return BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity() == Activity.DAY && level.isNight());
+    }
+
+    /** How full the water at a bobber is of what could bite there: 1 is as full as usual. */
+    static double level(ServerLevel level, BlockPos pos)
+    {
+        Map<WildSpecies, Double> chances = chances(level, pos);
+        Map<WildSpecies, Double> levels = new HashMap<>();
+        chances.keySet().forEach(species -> levels.put(species, WildlifeSpawner.of(level).levelAt(level, pos, species)));
+        return BaitDraw.level(chances, levels);
+    }
+
     private static List<ItemStack> drawFromWater(List<ItemStack> loot, ServerLevel level, BlockPos pos, RandomSource random, @Nullable ServerPlayer angler)
     {
-        Map<WildSpecies, Double> chances = BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity() == Activity.DAY && level.isNight());
+        WildlifeSpawner spawner = WildlifeSpawner.of(level);
+        Map<WildSpecies, Double> chances = chances(level, pos);
+        chances.replaceAll((species, chance) -> chance * spawner.levelAt(level, pos, species));
+        // One that has died out here.
+        chances.values().removeIf(chance -> chance <= 0.0);
         if (chances.isEmpty())
             return loot;
         double vanilla = WildlifeConfig.disableVanillaFish() ? 0.0 : VANILLA_FISH;
@@ -95,6 +116,8 @@ public final class Catches
             }
             double length = species.biology().randomLength(random);
             caught.add(FishStacks.of(species, length));
+            if (angler != null || WildlifeConfig.countAllDeaths())
+                spawner.taken(level, pos, species);
             if (angler != null)
                 FieldGuide.landed(angler, species, length);
         }

@@ -10,6 +10,16 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.BooleanValue DISABLE_VANILLA_FISH;
     private static final ForgeConfigSpec.IntValue MAX_ANIMALS_PER_PLAYER;
 
+    private static final ForgeConfigSpec.BooleanValue POPULATIONS_ENABLED;
+    private static final ForgeConfigSpec.IntValue FISH_PER_VISIBLE_FISH;
+    private static final ForgeConfigSpec.DoubleValue LOWEST_LEVEL;
+    private static final ForgeConfigSpec.DoubleValue RECOVERY_SPEED;
+    private static final ForgeConfigSpec.BooleanValue COUNT_ALL_DEATHS;
+    private static final ForgeConfigSpec.BooleanValue FEWER_BITES;
+    private static final ForgeConfigSpec.DoubleValue PREDATOR_INFLUENCE;
+    private static final ForgeConfigSpec.BooleanValue SHOW_HINT;
+    private static final ForgeConfigSpec.BooleanValue SPECIES_CAN_DIE_OUT;
+
     static
     {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -18,6 +28,21 @@ public final class WildlifeConfig
             "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.").define("disableVanillaFish", false);
         MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
             "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 100, 0, 400);
+        builder.pop();
+        builder.comment("Waters remember how many animals players take, and recover over the following days.").push("populations");
+        POPULATIONS_ENABLED = builder.comment("If false, whatever is caught is simply replaced.").define("enabled", true);
+        FISH_PER_VISIBLE_FISH = builder.comment("How many animals live in a water for each one that swims there. The higher, the less a single catch matters.").defineInRange("fishPerVisibleFish", 10,
+            1, 1000);
+        LOWEST_LEVEL = builder.comment("Part of the usual number of a species that always remains, however many are caught.").defineInRange("lowestLevel", 0.25, 0.0, 1.0);
+        RECOVERY_SPEED = builder.comment("How fast waters recover: 2 is twice as fast, 0 is never.").defineInRange("recoverySpeed", 1.0, 0.0, 100.0);
+        COUNT_ALL_DEATHS = builder.comment("Also count what no player catches or kills: accidents, killing machines and fishing machines.", "An animal eaten by another of this mod never counts.")
+            .define("countAllDeaths", false);
+        FEWER_BITES = builder.comment("Let fish bite less often where few are left.").define("fewerBites", true);
+        PREDATOR_INFLUENCE = builder.comment("How strongly predators and their prey affect each other's number: 2 is twice as strongly, 0 is not at all.").defineInRange("predatorInfluence", 1.0, 0.0,
+            3.0);
+        SHOW_HINT = builder.comment("Tell a player who fishes where less than half of the fish are left.").define("showHint", true);
+        SPECIES_CAN_DIE_OUT = builder.comment("Let a species disappear for good from a region of 64 by 64 blocks once the last one is taken. lowestLevel then has no effect.")
+            .define("speciesCanDieOut", false);
         builder.pop();
         SPEC = builder.build();
     }
@@ -33,5 +58,50 @@ public final class WildlifeConfig
     public static int maxAnimalsPerPlayer()
     {
         return MAX_ANIMALS_PER_PLAYER.get();
+    }
+
+    public static boolean populationsEnabled()
+    {
+        return POPULATIONS_ENABLED.get();
+    }
+
+    public static int fishPerVisibleFish()
+    {
+        return FISH_PER_VISIBLE_FISH.get();
+    }
+
+    public static double lowestLevel()
+    {
+        return LOWEST_LEVEL.get();
+    }
+
+    public static double recoverySpeed()
+    {
+        return RECOVERY_SPEED.get();
+    }
+
+    public static boolean countAllDeaths()
+    {
+        return COUNT_ALL_DEATHS.get();
+    }
+
+    public static boolean fewerBites()
+    {
+        return FEWER_BITES.get();
+    }
+
+    public static double predatorInfluence()
+    {
+        return PREDATOR_INFLUENCE.get();
+    }
+
+    public static boolean showHint()
+    {
+        return SHOW_HINT.get();
+    }
+
+    public static boolean speciesCanDieOut()
+    {
+        return SPECIES_CAN_DIE_OUT.get();
     }
 }

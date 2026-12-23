@@ -2,6 +2,17 @@
 
 What players and server owners notice, newest first. Both versions of a release have the same content.
 
+## 0.4.0 – not published yet
+
+Waters that remember.
+
+- A water notices what players take from it. The more of a species you catch or kill there, the fewer swim around and the
+  less often they bite. A normal fishing trip hardly shows; to empty a pond takes dozens of catches.
+- Waters recover by themselves within a few days, small species faster than large ones. Some of each always remain.
+- Predators and their prey depend on each other: where roach stay scarce, pike slowly become fewer too.
+- A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.
+- Existing worlds start with full waters.
+
 ## 0.3.0 – not published yet
 
 The field guide.

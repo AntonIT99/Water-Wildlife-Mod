@@ -25,7 +25,19 @@ class EcologyTest
     private static final List<Fish> ALL = List.of(PERCH, ROACH, PIKE, TROPICAL);
 
     private record Fish(String id, Habitat habitat) implements Inhabitant
-    {}
+    {
+        @Override
+        public double kilograms()
+        {
+            return 0.1;
+        }
+
+        @Override
+        public boolean hunts(Inhabitant other)
+        {
+            return false;
+        }
+    }
 
     private static Fish fish(String id, Guild guild, double commonness, double coldest, double warmest, int area, int group)
     {

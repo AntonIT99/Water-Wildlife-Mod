@@ -75,4 +75,22 @@ public final class Stock
         });
         return limited;
     }
+
+    /**
+     * What really swims around a player. A surplus fills room that the budget leaves, but a loss counts
+     * after the budget: else a large water would hide it by sending the animals that the budget left out.
+     *
+     * @param stock
+     *            the usual stock of all regions around the player
+     * @param levels
+     *            the level of each species, on average over these regions
+     */
+    public static <S extends Inhabitant> Map<S, Integer> around(Map<S, Integer> stock, Map<S, Double> levels, int budget)
+    {
+        Map<S, Integer> most = new LinkedHashMap<>();
+        stock.forEach((species, amount) -> most.put(species, (int) Math.round(amount * Math.max(1.0, levels.getOrDefault(species, 1.0)))));
+        Map<S, Integer> limited = withinBudget(most, budget);
+        limited.replaceAll((species, amount) -> (int) Math.round(amount * Math.min(1.0, levels.getOrDefault(species, 1.0))));
+        return limited;
+    }
 }

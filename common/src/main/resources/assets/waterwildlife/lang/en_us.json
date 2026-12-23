@@ -126,6 +126,7 @@
   "item.waterwildlife.two_banded_seabream": "Two-Banded Seabream",
   "item.waterwildlife.two_banded_seabream_bucket": "Bucket of Two-Banded Seabream",
   "item.waterwildlife.two_banded_seabream_spawn_egg": "Two-Banded Seabream Spawn Egg",
+  "message.waterwildlife.few_fish_left": "There are few fish left here",
   "message.waterwildlife.longest_catch": "Your longest catch, %1$s: %2$s",
   "message.waterwildlife.new_species": "New in your field guide: %s",
   "message.waterwildlife.too_long_for_bucket": "This fish is too long for a bucket",

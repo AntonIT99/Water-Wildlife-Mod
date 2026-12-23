@@ -7,8 +7,22 @@ import com.wolffsmod.waterwildlife.entity.WildFish;
 
 import net.minecraft.world.entity.EntityType;
 
+import java.util.Collections;
 import java.util.function.Supplier;
 
 /** A species that settles in waters by itself. */
 public record WildSpecies(String id, Supplier<? extends EntityType<? extends WildFish>> type, FishBiology biology, Habitat habitat) implements Inhabitant
-{}
+{
+    @Override
+    public double kilograms()
+    {
+        return this.biology.massKilograms(this.biology.typicalLength());
+    }
+
+    @Override
+    public boolean hunts(Inhabitant other)
+    {
+        return this.biology.hunting() != null && other instanceof WildSpecies prey && !Collections.disjoint(this.habitat.abundance().keySet(), prey.habitat.abundance().keySet())
+            && this.biology.hunting().suits(this.biology.typicalLength(), prey.biology.typicalLength());
+    }
+}

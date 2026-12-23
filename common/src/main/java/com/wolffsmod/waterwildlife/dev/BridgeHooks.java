@@ -204,6 +204,7 @@ public final class BridgeHooks
         waters.put("landTemperature", report.landTemperature()).put("seaTemperature", report.seaTemperature()).put("spawnerMicros", report.averageMicros());
         waters.object("community", community -> report.community().forEach(community::put));
         waters.object("belongs", belongs -> report.belongs().forEach((species, amount) -> belongs.put(species, (long) amount)));
+        waters.object("levels", levels -> report.levels().forEach(levels::put));
         waters.object("limits", limits -> report.limits().forEach((species, amount) -> limits.put(species, (long) amount)));
         waters.object("counts", counts -> report.counts().forEach((species, amount) -> counts.put(species, (long) amount)));
     }

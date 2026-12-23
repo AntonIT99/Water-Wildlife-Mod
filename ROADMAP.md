@@ -9,7 +9,8 @@ collecting, or it is left out.
 ## Where it stands
 
 Fish settle waters by habitat, shoal, flee, hunt, rest at night and have a size of their own, which they keep on
-the hook, in the bucket and as an item. A field guide records what each player has watched and caught.
+the hook, in the bucket and as an item. A field guide records what each player has watched and caught. Waters remember
+what was taken from them and recover over some days.
 
 ## 0.2 – Catch and keep: the first release (built, not published yet)
 
@@ -34,13 +35,14 @@ the hook, in the bucket and as an item. A field guide records what each player h
 
 *Done when* a new species appears in the guide with no more than its own texts to write.
 
-## 0.4 – Waters that remember
+## 0.4 – Waters that remember (built, not published yet)
 
-- Each area stores how many of each species live there. Fishing lowers the number, and it recovers over
-  in-game days. Today a caught fish is simply replaced.
-- Predators take from the same numbers, so pike and roach depend on each other. A species never dies out for
-  good unless the config allows it.
-- Numbers for areas nobody is near are worked out on return, not simulated.
+- Each region stores how full it is of each species. What players catch and kill lowers that, and it recovers over
+  in-game days. The defaults are gentle: a normal fishing trip hardly shows, and some always remain.
+- Predators and prey depend on each other through these numbers. An eaten fish itself is still replaced: a pike eats so
+  seldom that counting it would only make waters poorer where players are. A species never dies out for good
+  unless the config allows it.
+- What happens where nobody is near is worked out on return, not simulated.
 
 *Done when* an overfished pond is visibly emptier, and full again after some days left alone.
 

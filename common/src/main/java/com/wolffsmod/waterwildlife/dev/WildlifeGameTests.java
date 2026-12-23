@@ -13,9 +13,11 @@ import com.wolffsmod.waterwildlife.item.Fillets;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.TestPlayers;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import com.wolffsmod.waterwildlife.world.Populations;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -39,6 +41,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -47,6 +50,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** What only a running server can tell. Both versions run these with {@code runGameTestServer}. */
 public final class WildlifeGameTests
@@ -477,6 +481,70 @@ public final class WildlifeGameTests
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
             player.discard();
         });
+    }
+
+    /** Only what a player takes from the fish that live here counts, it outlasts a restart, and some days heal it. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.populations")
+    public static void anOverfishedLakeRecovers(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        WildlifeSpawner spawner = WildlifeSpawner.of(level);
+        BlockPos lake = lakeWithFish(level);
+        BlockPos water = lake.below(2);
+        ServerPlayer player = player(helper, Vec3.atCenterOf(lake.above(3)));
+        player.getAbilities().instabuild = false;
+        long time = level.getDayTime();
+        // The one there is most of, so that a quarter of it is still some.
+        WildSpecies species = spawner.report(level, player).limits().entrySet().stream().max(Map.Entry.comparingByValue()).map(entry -> species(entry.getKey())).orElseThrow();
+        int usual = spawner.report(level, player).limits().get(species.id());
+
+        kill(level, add(level, species, Vec3.atCenterOf(water), 15.0), player);
+        kill(level, settled(level, species, water), null);
+        settled(level, species, water).discard();
+        helper.assertTrue(spawner.levelAt(level, water, species) == 1.0, "A placed fish, an accident or an eaten one was counted");
+
+        kill(level, settled(level, species, water), player);
+        double afterKill = spawner.levelAt(level, water, species);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        settled(level, species, water).interact(player, InteractionHand.MAIN_HAND);
+        double afterBucket = spawner.levelAt(level, water, species);
+        helper.assertTrue(afterKill < 1.0 && Math.abs(1.0 - afterBucket - 2.0 * (1.0 - afterKill)) < 1.0e-6, "One less gave " + afterKill + ", two less " + afterBucket);
+
+        for (int i = 0; i < 1000; i++)
+            spawner.taken(level, water, species);
+        double lowest = spawner.levelAt(level, water, species);
+        int left = spawner.report(level, player).limits().get(species.id());
+        helper.assertTrue(lowest == WildlifeConfig.lowestLevel() && left == Math.round(lowest * usual), left + " of " + usual + " are left at " + lowest);
+
+        CompoundTag saved = new CompoundTag();
+        Populations.of(level).write(saved);
+        CompoundTag again = new CompoundTag();
+        Populations.load(level, saved).write(again);
+        helper.assertTrue(saved.equals(again) && saved.toString().contains(species.id()), "Saved was " + saved + ", loaded " + again);
+
+        level.setDayTime(time + Level.TICKS_PER_DAY);
+        double nextDay = spawner.levelAt(level, water, species);
+        level.setDayTime(time + 7L * Level.TICKS_PER_DAY);
+        double nextWeek = spawner.levelAt(level, water, species);
+        // Until nothing is remembered, so that the other tests find a full lake.
+        level.setDayTime(time + 60L * Level.TICKS_PER_DAY);
+        double later = spawner.levelAt(level, water, species);
+        level.setDayTime(time);
+        player.discard();
+        helper.assertTrue(nextDay > lowest && nextDay < 0.9 && nextWeek > 0.9 && later == 1.0, "After a day " + nextDay + ", after a week " + nextWeek + ", later " + later);
+        helper.succeed();
+    }
+
+    private static WildFish settled(ServerLevel level, WildSpecies species, BlockPos place)
+    {
+        WildFish fish = add(level, species, Vec3.atCenterOf(place), 15.0);
+        fish.setSettled();
+        return fish;
+    }
+
+    private static void kill(ServerLevel level, WildFish fish, @Nullable ServerPlayer killer)
+    {
+        fish.hurt(killer == null ? level.damageSources().genericKill() : level.damageSources().playerAttack(killer), Float.MAX_VALUE);
     }
 
     /**

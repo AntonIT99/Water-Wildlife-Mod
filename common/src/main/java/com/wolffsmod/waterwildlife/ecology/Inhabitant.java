@@ -7,4 +7,10 @@ public interface Inhabitant
     String id();
 
     Habitat habitat();
+
+    /** What a typical one weighs. */
+    double kilograms();
+
+    /** Whether a typical one feeds on typical ones of the other species, where they meet. */
+    boolean hunts(Inhabitant other);
 }
