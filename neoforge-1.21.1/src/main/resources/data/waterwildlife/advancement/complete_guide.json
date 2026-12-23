@@ -100,6 +100,9 @@
     "blue_discus": {
       "trigger": "minecraft:impossible"
     },
+    "blue_whale": {
+      "trigger": "minecraft:impossible"
+    },
     "bluecheek_butterflyfish": {
       "trigger": "minecraft:impossible"
     },
@@ -556,6 +559,9 @@
     "sohal_surgeonfish": {
       "trigger": "minecraft:impossible"
     },
+    "sperm_whale": {
+      "trigger": "minecraft:impossible"
+    },
     "spotted_garden_eel": {
       "trigger": "minecraft:impossible"
     },
@@ -611,6 +617,9 @@
       "trigger": "minecraft:impossible"
     },
     "western_mosquitofish": {
+      "trigger": "minecraft:impossible"
+    },
+    "whale_shark": {
       "trigger": "minecraft:impossible"
     },
     "white_sturgeon": {

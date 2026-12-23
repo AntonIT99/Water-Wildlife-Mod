@@ -25,6 +25,8 @@ public final class FishStacks
     /** From these weights on nobody misses the decimal, and the shorter text fits the lines of the guide. */
     private static final double WHOLE_GRAMS = 10.0;
     private static final double WHOLE_KILOGRAMS = 100.0;
+    private static final double WHOLE_TONNES = 100.0;
+    private static final double KILOGRAMS_PER_TONNE = 1000.0;
 
     private FishStacks()
     {}
@@ -92,20 +94,35 @@ public final class FishStacks
         return Component.literal(biology.scientificName()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     }
 
-    /** Length in cm and the weight that goes with it. The decimal sign is part of the translation, because half of Europe writes a comma. */
+    /** Length in cm and the weight that goes with it, or metres and tonnes for the heaviest. The decimal sign is part of the translation, because half of Europe writes a comma. */
     public static MutableComponent size(FishBiology biology, int length)
     {
         double kilograms = biology.massKilograms(length);
         double grams = kilograms * GRAMS;
+        if (Math.round(kilograms) >= KILOGRAMS_PER_TONNE)
+        {
+            String[] metres = decimal(length / 100.0);
+            double tonnes = kilograms / KILOGRAMS_PER_TONNE;
+            if (tonnes >= WHOLE_TONNES)
+                return Component.translatable("tooltip.waterwildlife.size_in_whole_tonnes", metres[0], metres[1], Math.round(tonnes));
+            String[] parts = decimal(tonnes);
+            return Component.translatable("tooltip.waterwildlife.size_in_tonnes", metres[0], metres[1], parts[0], parts[1]);
+        }
         if (Math.round(grams) >= GRAMS)
             return weight("kilograms", length, kilograms, WHOLE_KILOGRAMS);
         return weight("grams", length, grams, WHOLE_GRAMS);
     }
 
+    /** The whole number and its first decimal. */
+    private static String[] decimal(double number)
+    {
+        return String.format(Locale.ROOT, "%.1f", number).split("\\.");
+    }
+
     /** With one decimal below a certain weight, so that a tiny fish does not weigh nothing. */
     private static MutableComponent weight(String unit, int length, double weight, double wholeFrom)
     {
-        String[] parts = String.format(Locale.ROOT, "%.1f", weight).split("\\.");
+        String[] parts = decimal(weight);
         if (weight >= wholeFrom)
             return Component.translatable("tooltip.waterwildlife.size_in_whole_" + unit, length, Math.round(weight));
         return Component.translatable("tooltip.waterwildlife.size_in_" + unit, length, parts[0], parts[1]);

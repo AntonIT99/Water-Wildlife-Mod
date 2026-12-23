@@ -49,6 +49,8 @@ OCTOPUSES = ["common_octopus"]
 CRABS = ["shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["loggerhead_turtle"]
+# Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
+GIANTS = ["blue_whale", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 
@@ -431,10 +433,10 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS]
 
     for name in species:
-        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
+        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
 
     def tag(namespace, name, values):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})

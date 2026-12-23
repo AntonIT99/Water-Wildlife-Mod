@@ -222,6 +222,9 @@ machines: just vanilla waters that feel alive.
 | Congo tetra, *Phenacogrammus interruptus* | Jungle rivers of Africa | 2.5–8 cm |
 | Upside-down catfish, *Synodontis nigriventris* | Jungle rivers of Africa, at night | 3–9.6 cm |
 | Chubbyhead barb, *Enteromius anoplus* | Temperate rivers and lakes of Africa | 3.5–10 cm |
+| Blue whale, *Balaenoptera musculus* | Open and deep sea of all climates | 17–30 m |
+| Sperm whale, *Physeter macrocephalus* | Deep sea of all climates | 7.5–18 m |
+| Whale shark, *Rhincodon typus* | Warm open and deep sea, near the surface | 4–18.8 m |
 
 More are on the way.
 

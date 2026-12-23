@@ -336,6 +336,9 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Congo tetra, *Phenacogrammus interruptus* | Rivers, swamps, lakes and ponds of warm climates | 2.5–8 cm, mostly around 6 | Shoals of 8–20 in open water by day; from 6.2 cm males in full colour with long fins; rests at night |
 | Upside-down catfish, *Synodontis nigriventris* | Rivers, swamps, lakes and ponds of warm climates | 3–9.6 cm, mostly around 7.5 | Groups of 3–8 near the bottom at night, belly up; rests by day |
 | Chubbyhead barb, *Enteromius anoplus* | Rivers, lakes, ponds and swamps of temperate climates | 3.5–10 cm, rarely to 12, mostly around 7 | Shoals of 8–16 in open water by day; below 7 cm golden males; rests at night |
+| Blue whale, *Balaenoptera musculus* | Open and deep sea of all climates, without the Mediterranean | 17–27 m, rarely to 29.9, mostly around 23.5 | Alone; comes up to blow, and swims with its mouth open |
+| Sperm whale, *Physeter macrocephalus* | Deep sea of all climates, with the Mediterranean | 7.5–17 m, rarely to 18; males from 12.5 | Groups of three to five, old males alone; comes up to blow |
+| Whale shark, *Rhincodon typus* | Warm open and deep sea, without the Mediterranean | 4–13 m, rarely to 18.8, mostly around 9 | Alone near the surface; swims with its mouth open |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -427,6 +430,23 @@ raise their claws at one who stays close (`ScuttleGoal`). They need no air and d
 long at its time of rest. It then
 rises until its mouth is out of the water, gulps and goes down again (`entity/ai/AirGoal`). Under ice or a roof it tries
 again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
+
+A whale (`BodyPlan.WHALE`, set by `withBlow`) breathes through the hole on its head instead: it rises while it swims on, blows three to five times and
+dives (`BlowGoal`). `biology/Blow` says where the hole is, how high the blow rises and whether it leans forwards and to the left.
+
+### Giants
+
+A species that is usually 5 m long or more (`FishBiology.isHuge`) needs rules of its own, because the game only looks at the small box in an
+animal's middle:
+
+- **Being hit:** `platform/BodyPart` lines three to eight parts up along the body. What hits one hits the animal. Its own box cannot be hit.
+- **Finding a way:** no paths from block to block. `entity/ai/OpenWater` looks at the water along the whole body, on the way there and beyond, and
+  `RoamGoal` strings such ways together. It swims in curves that are wider the longer it is, and never steeply.
+- **Settling:** it appears 64 to 96 blocks away, only where it fits into the water from snout to tail, and goes beyond 128. That is
+  wider than a region, so it comes in any of the regions around the player that suits it, and all within these 128 blocks are counted.
+- **Players:** it does not flee from divers and boats, only when hurt. It leaves nothing, and no angler catches it (`isSpared`).
+
+`withSieve` is for those that filter their food: now and then they swim with an open mouth (`SieveGoal`).
 
 ### Defence
 
@@ -583,7 +603,7 @@ that know nothing of Minecraft and are tested without it:
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
-   and bottom dwellers have a share each, so no group crowds out another. Drifters come on top, and small fish give up as many
+   and bottom dwellers have a share each, so no group crowds out another. Drifters and giants come on top, and small fish give up as many
    places as these take. A pond too small for a whole
    shoal has either one or none. Caves have a stock of their own, which takes nothing from the lake above, and the room
    of guilds that a cave lacks goes to those it has, because most have a single species.
@@ -597,7 +617,7 @@ that know nothing of Minecraft and are tested without it:
    and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
-   taken away.
+   taken away. Giants come and go farther off, see "Giants".
 
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those

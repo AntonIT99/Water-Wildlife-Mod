@@ -617,6 +617,12 @@ public final class WildlifeItems
     public static final Supplier<Item> CHUBBYHEAD_BARB_SPAWN_EGG = ItemRegistry.spawnEgg("chubbyhead_barb_spawn_egg", WildlifeEntities.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB.scientificName(),
         0x8C8A5A, 0xE2B93B);
 
+    public static final Supplier<Item> BLUE_WHALE_SPAWN_EGG = ItemRegistry.spawnEgg("blue_whale_spawn_egg", WildlifeEntities.BLUE_WHALE, Species.BLUE_WHALE.scientificName(), 0x5B7488, 0xA9BAC4);
+
+    public static final Supplier<Item> SPERM_WHALE_SPAWN_EGG = ItemRegistry.spawnEgg("sperm_whale_spawn_egg", WildlifeEntities.SPERM_WHALE, Species.SPERM_WHALE.scientificName(), 0x4E4742, 0x9A9088);
+
+    public static final Supplier<Item> WHALE_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("whale_shark_spawn_egg", WildlifeEntities.WHALE_SHARK, Species.WHALE_SHARK.scientificName(), 0x3F5266, 0xE6E9DC);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -706,7 +712,7 @@ public final class WildlifeItems
     {
         List<ItemStack> stacks = Stream.of(FIELD_GUIDE, RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
             .collect(Collectors.toCollection(ArrayList::new));
-        FISH.keySet().stream().filter(species -> !species.biology().body().isSpared()).forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
+        FISH.keySet().stream().filter(species -> !species.biology().isSpared()).forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
         return stacks;
     }
 
@@ -766,6 +772,6 @@ public final class WildlifeItems
             CONGO_BLIND_BARB_SPAWN_EGG, EUROPEAN_CAVE_LOACH_SPAWN_EGG, HORNED_GOLDEN_LINE_BARBEL_SPAWN_EGG, PNAR_MAHSEER_SPAWN_EGG, COMMON_GALAXIAS_SPAWN_EGG, CREOLE_PERCH_SPAWN_EGG,
             TRAHIRA_SPAWN_EGG, GOLDEN_DORADO_SPAWN_EGG, BLOODFIN_TETRA_SPAWN_EGG, SHORT_FINNED_EEL_SPAWN_EGG, EASTERN_RAINBOWFISH_SPAWN_EGG, DESERT_PUPFISH_SPAWN_EGG, COLORADO_PIKEMINNOW_SPAWN_EGG,
             RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG, CONGO_TETRA_SPAWN_EGG,
-            UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG);
+            UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG, BLUE_WHALE_SPAWN_EGG, SPERM_WHALE_SPAWN_EGG, WHALE_SHARK_SPAWN_EGG);
     }
 }

@@ -466,6 +466,12 @@ public final class Broods
         guessed(broods, "upside_down_catfish", SpawningPlace.BOTTOM, 1.50);
         // Wikipedia: mature after one year; eggs on plants.
         published(broods, "chubbyhead_barb", SpawningPlace.PLANTS, 1.00);
+        // Bears one calf in the open sea. Mature at 5 to 15 years, females at about 10.
+        guessed(broods, "blue_whale", SpawningPlace.OPEN_WATER, 10.00);
+        // Bears one calf in the open sea.
+        guessed(broods, "sperm_whale", SpawningPlace.OPEN_WATER, 9.00);
+        // Bears about 300 living young. Males mature at about 25 years.
+        guessed(broods, "whale_shark", SpawningPlace.OPEN_WATER, 25.00);
         return Map.copyOf(broods);
     }
 }

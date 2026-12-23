@@ -6,6 +6,10 @@ What players and server owners notice, newest first. Both versions of a release 
 
 More than fish.
 
+- The giants of the sea, rare and only in wide, deep water: blue whale, the largest animal there is, sperm whale and whale shark. They
+  swim in wide curves, let you come close and are hit along their whole body. Killing one leaves nothing.
+- Whales come up to breathe, and their blow is seen from afar: upright and high for the blue whale, slanted to the left for the sperm
+  whale. Blue whales and whale sharks swim with their mouth open now and then to filter their food.
 - Shore crab: walks sideways over the bottom of cold and temperate coasts, and at night or in the rain a little way up the beach. It runs
   from you, back into the water, and raises its claws if you stay close. It fits into a bucket and a small aquarium.
 - Loggerhead turtle: roams warm and temperate seas, comes up for air and sleeps on the bottom at night. It takes crabs, does you no harm

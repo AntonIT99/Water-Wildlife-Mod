@@ -30,6 +30,7 @@ import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
 import com.wolffsmod.waterwildlife.entity.BlindCaveTetra;
 import com.wolffsmod.waterwildlife.entity.BloodfinTetra;
 import com.wolffsmod.waterwildlife.entity.BlueDiscus;
+import com.wolffsmod.waterwildlife.entity.BlueWhale;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
 import com.wolffsmod.waterwildlife.entity.BrookTrout;
@@ -182,6 +183,7 @@ import com.wolffsmod.waterwildlife.entity.SloanesViperfish;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SockeyeSalmon;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
+import com.wolffsmod.waterwildlife.entity.SpermWhale;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
@@ -201,6 +203,7 @@ import com.wolffsmod.waterwildlife.entity.VenustusCichlid;
 import com.wolffsmod.waterwildlife.entity.Vundu;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
 import com.wolffsmod.waterwildlife.entity.WesternMosquitofish;
+import com.wolffsmod.waterwildlife.entity.WhaleShark;
 import com.wolffsmod.waterwildlife.entity.WhiteSturgeon;
 import com.wolffsmod.waterwildlife.entity.WideEyedFlounder;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
@@ -452,6 +455,9 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<CongoTetra>> CONGO_TETRA = fish("congo_tetra", CongoTetra::new, 0.07F, 0.03F);
     public static final Supplier<EntityType<UpsideDownCatfish>> UPSIDE_DOWN_CATFISH = fish("upside_down_catfish", UpsideDownCatfish::new, 0.08F, 0.03F);
     public static final Supplier<EntityType<ChubbyheadBarb>> CHUBBYHEAD_BARB = fish("chubbyhead_barb", ChubbyheadBarb::new, 0.08F, 0.02F);
+    public static final Supplier<EntityType<BlueWhale>> BLUE_WHALE = giant("blue_whale", BlueWhale::new, 3.10F, 3.45F);
+    public static final Supplier<EntityType<SpermWhale>> SPERM_WHALE = giant("sperm_whale", SpermWhale::new, 1.90F, 2.40F);
+    public static final Supplier<EntityType<WhaleShark>> WHALE_SHARK = giant("whale_shark", WhaleShark::new, 1.70F, 1.65F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -665,7 +671,10 @@ public final class WildlifeEntities
         new WildSpecies("goonch", GOONCH, Species.GOONCH, Species.GOONCH_HABITAT, Species.GOONCH_NOTES),
         new WildSpecies("congo_tetra", CONGO_TETRA, Species.CONGO_TETRA, Species.CONGO_TETRA_HABITAT, Species.CONGO_TETRA_NOTES),
         new WildSpecies("upside_down_catfish", UPSIDE_DOWN_CATFISH, Species.UPSIDE_DOWN_CATFISH, Species.UPSIDE_DOWN_CATFISH_HABITAT, Species.UPSIDE_DOWN_CATFISH_NOTES),
-        new WildSpecies("chubbyhead_barb", CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB_HABITAT, Species.CHUBBYHEAD_BARB_NOTES));
+        new WildSpecies("chubbyhead_barb", CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB, Species.CHUBBYHEAD_BARB_HABITAT, Species.CHUBBYHEAD_BARB_NOTES),
+        new WildSpecies("blue_whale", BLUE_WHALE, Species.BLUE_WHALE, Species.BLUE_WHALE_HABITAT, Species.BLUE_WHALE_NOTES),
+        new WildSpecies("sperm_whale", SPERM_WHALE, Species.SPERM_WHALE, Species.SPERM_WHALE_HABITAT, Species.SPERM_WHALE_NOTES),
+        new WildSpecies("whale_shark", WHALE_SHARK, Species.WHALE_SHARK, Species.WHALE_SHARK_HABITAT, Species.WHALE_SHARK_NOTES));
 
     private WildlifeEntities()
     {}
@@ -691,6 +700,12 @@ public final class WildlifeEntities
     private static <T extends WildAnimal> Supplier<EntityType<T>> fish(String name, EntityType.EntityFactory<T> factory, float width, float height)
     {
         return EntityRegistry.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(4).build(name));
+    }
+
+    /** One that is seen from much farther away. Its box is as wide as the body, not half as long: {@link WildAnimal} looks after the rest of it. */
+    private static <T extends WildAnimal> Supplier<EntityType<T>> giant(String name, EntityType.EntityFactory<T> factory, float width, float height)
+    {
+        return EntityRegistry.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(8).build(name));
     }
 
     public static void registerAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> sink)
@@ -902,6 +917,9 @@ public final class WildlifeEntities
         sink.accept(CONGO_TETRA.get(), WildAnimal.createAttributes().build());
         sink.accept(UPSIDE_DOWN_CATFISH.get(), WildAnimal.createAttributes().build());
         sink.accept(CHUBBYHEAD_BARB.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLUE_WHALE.get(), WildAnimal.createAttributes().build());
+        sink.accept(SPERM_WHALE.get(), WildAnimal.createAttributes().build());
+        sink.accept(WHALE_SHARK.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1113,6 +1131,9 @@ public final class WildlifeEntities
         sink.register(CONGO_TETRA.get(), OpenWater::canSpawn);
         sink.register(UPSIDE_DOWN_CATFISH.get(), OpenWater::canSpawn);
         sink.register(CHUBBYHEAD_BARB.get(), OpenWater::canSpawn);
+        sink.register(BLUE_WHALE.get(), OpenWater::canSpawn);
+        sink.register(SPERM_WHALE.get(), OpenWater::canSpawn);
+        sink.register(WHALE_SHARK.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

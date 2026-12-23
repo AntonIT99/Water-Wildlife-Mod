@@ -2862,6 +2862,57 @@ public final class Species
 
     public static final FieldNotes CHUBBYHEAD_BARB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON, Food.PLANTS);
 
+    /**
+     * Lockyer (1976) gives W = 2.899 * L^3.25 in kg and m, from weighed whales. Adults average 21 to 26 m, by population and sex, and
+     * young ones are weaned at about 16. The longest one measured by scientists had 29.9 m; longer ones of the whaling records are
+     * disputed. It travels at 2 to 8 km/h, and the most accurate measurement of its haste is 7.5 m per second. Rorquals dive for 6.8 minutes
+     * on average. Its blow rises 9 to 12 m. It mostly swims alone, now and then in pairs, which ours do not. Both sexes look the same. That it is active at all
+     * times and how often it feeds are estimates.
+     */
+    public static final FishBiology BLUE_WHALE = new FishBiology("Balaenoptera musculus", 2400.0, 2350.0, 1700.0, 2700.0, 0.00091674, 3.25, 0.07, 0.31, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.07, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 400).withBlow(new Blow(0.316, 0.118, 10.5, false)).withSieve().withGiants(2990.0);
+
+    /**
+     * All oceans from the edge of the ice to the tropics, but not the Mediterranean. It feeds at 100 m and more by day and near the surface at night; Minecraft's seas are
+     * shallower. How rare it is, is an estimate: where it occurs at all, about every other player has one around.
+     */
+    public static final Habitat BLUE_WHALE_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.35, -0.5, 1.5, 2000, 14, 5.0, 40.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA, Realm.SOUTHERN_OCEAN)
+        .withAtMost(0.03);
+
+    /** The deepest dive is that of a tagged pygmy blue whale, a subspecies. */
+    public static final FieldNotes BLUE_WHALE_NOTES = new FieldNotes(0, 506, Food.CRUSTACEANS);
+
+    /**
+     * Lockyer (1976) gives W = 6.648 * L^3.18 in kg and m. Females reach 11 m and 15 t, males 16 m and 45 t, the largest of them 18 to 19; older reports of
+     * more than 20 m are doubtful. Groups count six to nine, and old males live alone; ours are smaller, because the sea holds few large animals. It
+     * hastens at 7 to 9.6 m per second. A usual dive lasts 35 minutes and goes 400 m deep, but there is no such depth here, so ours come up after ten. The blow goes forwards and to the
+     * left, 2 m or more. In males the head is larger, and in old ones scarred. It eats squid of the deep, which this mod
+     * does not have, so it does not hunt here. The unhurried speed is an estimate.
+     */
+    public static final FishBiology SPERM_WHALE = new FishBiology("Physeter macrocephalus", 1100.0, 1100.0, 750.0, 1700.0, 0.00290196, 3.18, 0.12, 0.65, 1350.0, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.175, 0.035, 1250.0, null, FishBiology.NOT_VENOMOUS, 600).withBlow(new Blow(0.473, 0.17, 3.0, true)).withGiants(1800.0);
+
+    /** Deep water of all oceans from the ice to the equator, with the Mediterranean. How rare it is, is an estimate. */
+    public static final Habitat SPERM_WHALE_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.DEEP_SEA, 1.0), 0.35, -0.5, 1.5, 2000, 16, 3.5, 60.0, 3, 5).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA, Realm.SOUTHERN_OCEAN).withAtMost(0.15);
+
+    public static final FieldNotes SPERM_WHALE_NOTES = new FieldNotes(0, 2250, Food.CEPHALOPODS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 10 m as common, 5 as the length at maturity and 18.8 as the greatest. Sharks of 4 and 7 m
+     * swam at 0.58 to 0.81 m per second, measured by tags (Frontiers in Marine Science, 2015). Both sexes look the same. Its
+     * haste, the smallest length and how often it feeds are estimates.
+     */
+    public static final FishBiology WHALE_SHARK = new FishBiology("Rhincodon typus", 1000.0, 900.0, 400.0, 1300.0, 0.00389, 3.12, 0.09, 0.4, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.17, 0.07, FishBiology.ONE_COLOUR, null).withSieve().withGiants(1880.0);
+
+    /** All warm seas of 18 to 30 °C but the Mediterranean, near the coast and far from it, mostly in the upper 100 m. How rare it is, is an estimate. */
+    public static final Habitat WHALE_SHARK_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.4, 0.7, 1.5, 2000, 11, 2.5, 12.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.04);
+
+    public static final FieldNotes WHALE_SHARK_NOTES = new FieldNotes(0, 1928, Food.PLANKTON, Food.FISH);
+
     private Species()
     {}
 

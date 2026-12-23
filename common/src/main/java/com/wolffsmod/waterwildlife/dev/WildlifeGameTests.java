@@ -136,7 +136,7 @@ public final class WildlifeGameTests
             List<ItemStack> dropped = items(helper);
             for (WildSpecies species : WildlifeEntities.species())
             {
-                if (species.biology().body().isSpared())
+                if (species.biology().isSpared())
                 {
                     helper.assertTrue(dropped.stream().noneMatch(stack -> WildlifeItems.speciesOf(stack) == species), "A dead " + species.id() + " left something");
                     continue;
@@ -403,6 +403,46 @@ public final class WildlifeGameTests
             helper.assertTrue(highest[0] > surface - 0.1, "It breathed under water");
             helper.assertTrue(!fish.isMouthOpen() && fish.mouth().y < surface - 1.0, "It has not gone down again");
             helper.assertTrue(fish.isInWater(), "It has left the water");
+        });
+    }
+
+    // ---- giants
+
+    /** Its own box is but its middle, so whoever strikes at head or tail has to hit a part. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void aWhaleIsHitAnywhereAlongItsBody(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal whale = add(helper.getLevel(), species("sperm_whale"), helper.absoluteVec(new Vec3(10.5, 2.5, 10.5)), 1100.0);
+        whale.setNoAi(true);
+        helper.runAfterDelay(2, () ->
+        {
+            Entity tail = whale.getParts()[0];
+            Entity head = whale.getParts()[whale.getParts().length - 1];
+            helper.assertTrue(!whale.isPickable() && head.isPickable() && tail.isPickable(), "It is hit in the wrong place");
+            helper.assertTrue(head.distanceTo(tail) > 7.0F && head.getBoundingBox().contains(whale.position().add(whale.heading().scale(4.6)).add(0.0, 0.5 * whale.getBbHeight(), 0.0)),
+                "From tail to head there are " + head.distanceTo(tail) + " blocks");
+            helper.assertTrue(helper.getLevel().getEntities((Entity) null, head.getBoundingBox(), entity -> entity == head).size() == 1, "The level does not know its head");
+            float health = whale.getHealth();
+            head.hurt(helper.getLevel().damageSources().generic(), 5.0F);
+            helper.assertTrue(whale.getHealth() == health - 5.0F, "A blow on its head left it " + whale.getHealth() + " of " + health);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void aWhaleComesUpToBlow(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal whale = add(helper.getLevel(), species("sperm_whale"), helper.absoluteVec(new Vec3(10.5, 2.2, 5.5)), 750.0);
+        whale.runOutOfAir();
+        double surface = helper.absoluteVec(new Vec3(0.0, 5.8, 0.0)).y;
+        double[] highest = {Double.NEGATIVE_INFINITY};
+        helper.onEachTick(() -> highest[0] = Math.max(highest[0], whale.blowhole().y));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(!whale.needsAir(), "It has not breathed; its blowhole came up to " + (highest[0] - surface) + " blocks from the surface");
+            helper.assertTrue(highest[0] > surface - 0.1 && whale.isInWater(), "It breathed under water, or has left it");
         });
     }
 

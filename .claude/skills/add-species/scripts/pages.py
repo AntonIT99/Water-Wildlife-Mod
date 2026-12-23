@@ -91,7 +91,7 @@ def split(arguments):
 def constants():
     """The arguments of every constant in biology/Species."""
     text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\([^)]*\))*;', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
 
 
 def giants():
@@ -135,6 +135,11 @@ def pages(species, facts, texts, widths, width):
 
     def size(length):
         grams = float(fish[5]) * length ** float(fish[6])
+        if round(grams / 1000) >= 1000:
+            metres, tonnes = f'{float(length) / 100:.1f}'.split('.'), grams / 1000000
+            if tonnes >= 100:
+                return fill(texts['tooltip.waterwildlife.size_in_whole_tonnes'], *metres, round(tonnes))
+            return fill(texts['tooltip.waterwildlife.size_in_tonnes'], *metres, *f'{tonnes:.1f}'.split('.'))
         unit, weight = ('kilograms', grams / 1000) if round(grams) >= 1000 else ('grams', grams)
         if weight >= WHOLE[unit]:
             return fill(texts[f'tooltip.waterwildlife.size_in_whole_{unit}'], length, round(weight))

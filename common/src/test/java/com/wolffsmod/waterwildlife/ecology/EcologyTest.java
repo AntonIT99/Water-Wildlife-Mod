@@ -812,4 +812,18 @@ class EcologyTest
         assertTrue(Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
         assertTrue(Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && !Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
     }
+
+    @Test
+    void giantsNeedAWideSea()
+    {
+        for (Habitat whale : List.of(Species.BLUE_WHALE_HABITAT, Species.SPERM_WHALE_HABITAT))
+        {
+            assertTrue(whale.accepts(WaterKind.DEEP_SEA, 0.0, 4096) && whale.accepts(WaterKind.DEEP_SEA, 0.5, 4096) && whale.accepts(WaterKind.DEEP_SEA, 1.0, 4096));
+            assertFalse(whale.accepts(WaterKind.COAST, 0.5, 4096) || whale.accepts(WaterKind.STILL, 0.8, 4096) || whale.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        }
+        assertTrue(Species.BLUE_WHALE_HABITAT.accepts(WaterKind.SEA, 0.5, 4096) && !Species.SPERM_WHALE_HABITAT.accepts(WaterKind.SEA, 0.5, 4096));
+        assertTrue(Species.SPERM_WHALE_HABITAT.isNativeTo(Set.of(Realm.MEDITERRANEAN)) && !Species.BLUE_WHALE_HABITAT.isNativeTo(Set.of(Realm.MEDITERRANEAN)));
+        assertTrue(Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 1.0, 4096) && Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 0.75, 4096));
+        assertFalse(Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 0.5, 4096));
+    }
 }

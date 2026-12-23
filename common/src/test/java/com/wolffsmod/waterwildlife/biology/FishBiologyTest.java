@@ -659,4 +659,21 @@ class FishBiologyTest
         assertTrue(!Species.GIANT_TREVALLY.isMale(80.0) && Species.GIANT_TREVALLY.isMale(130.0));
         assertTrue(!Species.MAHI_MAHI.isMale(80.0) && Species.MAHI_MAHI.isMale(130.0));
     }
+
+    /** Lockyer's formulas give what whalers weighed, and the game allows no more health than 1024. */
+    @Test
+    void theLargestAnimalsWeighWhatIsPublished()
+    {
+        assertEquals(88700.0, Species.BLUE_WHALE.massKilograms(2400.0), 900.0);
+        assertEquals(13600.0, Species.SPERM_WHALE.massKilograms(1100.0), 200.0);
+        assertEquals(45000.0, Species.SPERM_WHALE.massKilograms(1600.0), 1200.0);
+        assertEquals(8911.0, Species.WHALE_SHARK.massKilograms(1000.0), 90.0);
+        for (FishBiology giant : List.of(Species.BLUE_WHALE, Species.SPERM_WHALE, Species.WHALE_SHARK))
+        {
+            assertTrue(giant.isHuge() && giant.isSpared());
+            assertTrue(giant.health(giant.maxLength()) < 1024.0);
+        }
+        assertFalse(Species.GREENLAND_SHARK.isHuge() || Species.GREENLAND_SHARK.isSpared());
+        assertTrue(!Species.SPERM_WHALE.isMale(1100.0) && Species.SPERM_WHALE.isMale(1600.0));
+    }
 }
