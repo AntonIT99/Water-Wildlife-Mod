@@ -33,6 +33,8 @@ final class SpeciesPages
     {
         portrait.draw(left.graphics, left.x, left.y(), GuideScreen.PRINT_WIDTH, PICTURE_HEIGHT, partialTick);
         left.space(PICTURE_HEIGHT + 3);
+        // Also of one not seen yet, for the chapter it stands in tells as much.
+        RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, species);
         if (entry == null)
         {
             left.heading(Component.translatable(KEY + "unknown").withStyle(ChatFormatting.BOLD));
@@ -43,7 +45,6 @@ final class SpeciesPages
         }
         printAnimal(left, species, entry);
         printFacts(right, species);
-        RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, species);
     }
 
     private static void printAnimal(Print page, WildSpecies species, Journal.Entry entry)

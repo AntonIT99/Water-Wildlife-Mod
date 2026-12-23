@@ -14,7 +14,8 @@ Waters that remember.
   another; swamps and seas have regions of their own. As long as a region has few species, neighbours fill in.
 - Server admins see and change the region of a place with `/waterwildlife region`. In the config, `nativeRegions` turns
   regions off and `nativeRegionSize` sets their size.
-- The field guide shows on a small world map where each species is native, and its book is a little taller.
+- The field guide is sorted by region. A table of contents shows how many species you have seen in each and leads to its
+  chapter, and a small world map shows where each species is native. The book is a little taller.
 - A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.
 - Existing worlds start with full waters. Their lakes may hold other species than before.
 

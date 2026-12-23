@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.client.guide;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.platform.Backdrop;
@@ -23,8 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The open field guide. First come the lists of species, fresh water on the left and salt water on the
- * right, then two pages for each species.
+ * The open field guide. First comes the table of contents, continents on the left and seas on the right, then a
+ * chapter with the list of species for each of them, then two pages for each species.
  */
 public final class GuideScreen extends Screen
 {
@@ -41,12 +42,12 @@ public final class GuideScreen extends Screen
     static final int PRINT_WIDTH = 122;
     private static final int FOOT = 191;
 
-    private static final int LIST_TOP = 38;
-    private static final int ROWS = 9;
+    private static final int CONTENTS_TOP = 27;
+    private static final int LIST_TOP = 27;
+    private static final int LIST_TOP_BELOW_MAP = 70;
 
     private final Journal journal;
-    private final List<WildSpecies> fresh;
-    private final List<WildSpecies> salt;
+    private final Chapters<WildSpecies> chapters;
     /** In the order of their pages. */
     private final List<WildSpecies> species;
     private final int listSpreads;
@@ -59,11 +60,9 @@ public final class GuideScreen extends Screen
     {
         super(Component.translatable("item.waterwildlife.field_guide"));
         this.journal = journal;
-        this.fresh = livingIn(false);
-        this.salt = livingIn(true);
-        this.species = new ArrayList<>(this.fresh);
-        this.salt.stream().filter(one -> !this.fresh.contains(one)).forEach(this.species::add);
-        this.listSpreads = Math.max(1, (Math.max(this.fresh.size(), this.salt.size()) + ROWS - 1) / ROWS);
+        this.chapters = new Chapters<>(WildlifeEntities.species(), (FOOT - LIST_TOP_BELOW_MAP) / SpeciesRow.HEIGHT, (FOOT - LIST_TOP) / SpeciesRow.HEIGHT);
+        this.species = this.chapters.species();
+        this.listSpreads = 1 + (this.chapters.pages().size() + 1) / 2;
     }
 
     /** Opens at the pages of one species instead of the lists. */
@@ -71,12 +70,6 @@ public final class GuideScreen extends Screen
     {
         this(journal);
         this.spread = this.listSpreads + this.species.indexOf(species);
-    }
-
-    /** A wanderer between both, such as an eel, is in both lists. */
-    private static List<WildSpecies> livingIn(boolean salt)
-    {
-        return WildlifeEntities.species().stream().filter(species -> species.habitat().abundance().keySet().stream().anyMatch(water -> water.isSalt() == salt)).toList();
     }
 
     // ---- turning pages
@@ -99,8 +92,13 @@ public final class GuideScreen extends Screen
         if (shown == null)
         {
             this.portrait = null;
-            addRows(this.fresh, x + LEFT);
-            addRows(this.salt, x + RIGHT);
+            if (this.spread == 0)
+            {
+                addRegions(false, x + LEFT);
+                addRegions(true, x + RIGHT);
+            }
+            addRows(chapterPage(0), x + LEFT);
+            addRows(chapterPage(1), x + RIGHT);
         }
         else if (this.portrait == null || this.portrait.species() != shown)
         {
@@ -108,14 +106,35 @@ public final class GuideScreen extends Screen
         }
     }
 
-    private void addRows(List<WildSpecies> list, int x)
+    private void addRegions(boolean seas, int x)
     {
-        List<WildSpecies> rows = list.subList(Math.min(list.size(), this.spread * ROWS), Math.min(list.size(), (this.spread + 1) * ROWS));
-        for (int i = 0; i < rows.size(); i++)
+        int y = bookY() + CONTENTS_TOP;
+        for (Realm realm : this.chapters.realms())
         {
-            WildSpecies one = rows.get(i);
-            addRenderableWidget(
-                new SpeciesRow(x, bookY() + LIST_TOP + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()) != null, button -> turnTo(this.listSpreads + this.species.indexOf(one))));
+            if (realm.isSea() != seas)
+                continue;
+            addRenderableWidget(new RegionRow(x, y, realm, count(this.chapters.of(realm)), button -> turnTo(1 + this.chapters.firstPage(realm) / 2)));
+            y += RegionRow.HEIGHT;
+        }
+    }
+
+    /** What is on the left page, 0, or on the right one, 1. Null if that is no page of a chapter. */
+    @Nullable
+    private Chapters.Page<WildSpecies> chapterPage(int side)
+    {
+        int page = (this.spread - 1) * 2 + side;
+        return this.spread == 0 || page >= this.chapters.pages().size() ? null : this.chapters.pages().get(page);
+    }
+
+    private void addRows(@Nullable Chapters.Page<WildSpecies> page, int x)
+    {
+        if (page == null)
+            return;
+        int top = bookY() + (page.first() ? LIST_TOP_BELOW_MAP : LIST_TOP);
+        for (int i = 0; i < page.rows().size(); i++)
+        {
+            WildSpecies one = page.rows().get(i);
+            addRenderableWidget(new SpeciesRow(x, top + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()) != null, button -> turnTo(this.listSpreads + this.species.indexOf(one))));
         }
     }
 
@@ -183,10 +202,14 @@ public final class GuideScreen extends Screen
         Print left = new Print(graphics, this.font, bookX() + LEFT, bookY() + TOP);
         Print right = new Print(graphics, this.font, bookX() + RIGHT, bookY() + TOP);
         WildSpecies shown = shown();
-        if (shown == null)
+        if (this.spread == 0)
         {
-            printListHead(left, "guide.waterwildlife.fresh_water", this.fresh);
-            printListHead(right, "guide.waterwildlife.salt_water", this.salt);
+            printContents(left, right);
+        }
+        else if (shown == null)
+        {
+            printChapter(left, chapterPage(0));
+            printChapter(right, chapterPage(1));
         }
         else
         {
@@ -196,15 +219,39 @@ public final class GuideScreen extends Screen
             widget.render(graphics, mouseX, mouseY, partialTick);
         int fromLeft = mouseX - right.x;
         int fromFoot = right.foot() - mouseY;
-        if (shown != null && this.journal.entry(shown.id()) != null && fromLeft >= 0 && fromLeft < RangeMap.WIDTH && fromFoot > 0 && fromFoot <= RangeMap.HEIGHT)
+        if (shown != null && fromLeft >= 0 && fromLeft < RangeMap.WIDTH && fromFoot > 0 && fromFoot <= RangeMap.HEIGHT)
             graphics.renderTooltip(this.font, RangeMap.names(shown), mouseX, mouseY);
     }
 
-    private void printListHead(Print page, String title, List<WildSpecies> list)
+    private void printContents(Print left, Print right)
     {
-        long seen = list.stream().filter(species -> this.journal.entry(species.id()) != null).count();
-        page.heading(Component.translatable(title));
-        page.text(Component.translatable("guide.waterwildlife.seen", seen, list.size()));
+        left.heading(Component.translatable("guide.waterwildlife.fresh_water"));
+        left.toFoot(1);
+        left.text(Component.translatable("guide.waterwildlife.seen", seen(this.species), this.species.size()));
+        right.heading(Component.translatable("guide.waterwildlife.salt_water"));
+        // All that have a chapter, or only the one under the pointer.
+        List<Realm> pointed = children().stream().filter(child -> child instanceof RegionRow row && row.isHoveredOrFocused()).map(child -> ((RegionRow) child).realm()).toList();
+        RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, pointed.isEmpty() ? this.chapters.realms() : pointed);
+    }
+
+    private void printChapter(Print print, @Nullable Chapters.Page<WildSpecies> page)
+    {
+        if (page == null)
+            return;
+        print.heading(RangeMap.title(page.realm()), count(this.chapters.of(page.realm())));
+        print.space(2);
+        if (page.first())
+            RangeMap.draw(print.graphics, print.x, print.y(), List.of(page.realm()));
+    }
+
+    private long seen(List<WildSpecies> list)
+    {
+        return list.stream().filter(species -> this.journal.entry(species.id()) != null).count();
+    }
+
+    private String count(List<WildSpecies> list)
+    {
+        return seen(list) + "/" + list.size();
     }
 
     /** What kinds of water a species lives in, separated by commas. */

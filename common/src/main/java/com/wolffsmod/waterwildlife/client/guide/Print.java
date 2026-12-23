@@ -56,6 +56,13 @@ final class Print
         this.y = foot() - lines * LINE;
     }
 
+    /** A heading with something short at the other end of its line. */
+    void heading(Component text, String end)
+    {
+        this.graphics.drawString(this.font, end, this.x + GuideScreen.PRINT_WIDTH - this.font.width(end), this.y, FADED_INK, false);
+        heading(text);
+    }
+
     void heading(Component text)
     {
         write(text, HEADING_INK, 0);

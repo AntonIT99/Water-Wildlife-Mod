@@ -229,11 +229,15 @@ the player). A species has three stages:
 
 | Stage | How | What the guide shows |
 | --- | --- | --- |
-| Unseen | | A dark outline and the kinds of water it lives in |
-| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life, and a map of where it is native |
+| Unseen | | A dark outline, the kinds of water it lives in and the map of where it is native |
+| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life |
 | Caught | By rod or bucket | Also the longest catch, with weight and day |
 
 The guide need not be carried for this. A fish that was set free from a bucket counts for neither.
+
+The book opens at a table of contents: each region with the number of species seen there leads to its chapter, a list
+with a small map. `client/guide/Chapters` makes one for every `Realm` that has species. A species native to several is
+in each of their chapters and counts there, but has its own pages only once.
 
 Operators, and players in a world with cheats, can show everything that is still hidden:
 
