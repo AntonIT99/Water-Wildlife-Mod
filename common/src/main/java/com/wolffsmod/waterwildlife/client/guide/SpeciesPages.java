@@ -2,7 +2,6 @@ package com.wolffsmod.waterwildlife.client.guide;
 
 import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
-import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -83,7 +82,7 @@ final class SpeciesPages
         page.heading(Component.translatable(KEY + "way_of_life"));
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
-        page.fact(Component.translatable(KEY + (biology.swimStyle() == SwimStyle.RESTING ? "level.on_bottom" : "level." + name(biology.swimLevel()))));
+        page.fact(Component.translatable(KEY + "level." + level(biology)));
         if (biology.hunting() != null)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         page.fact(Component.translatable(KEY + "eats", food(notes)));
@@ -111,6 +110,16 @@ final class SpeciesPages
     private static String name(Enum<?> fact)
     {
         return fact.name().toLowerCase(Locale.ROOT);
+    }
+
+    private static String level(FishBiology biology)
+    {
+        return switch (biology.swimStyle())
+        {
+            case RESTING -> "on_bottom";
+            case CRAWLING -> "crawling";
+            default -> name(biology.swimLevel());
+        };
     }
 
     private static String company(FishBiology biology)

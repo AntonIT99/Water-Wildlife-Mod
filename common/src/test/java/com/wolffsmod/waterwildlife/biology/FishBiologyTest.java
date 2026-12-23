@@ -62,6 +62,22 @@ class FishBiologyTest
         // The ends of the range that was measured off Algeria.
         assertEquals(0.025, Species.YELLOWMOUTH_BARRACUDA.massKilograms(18.4), 0.001);
         assertEquals(7.1, Species.YELLOWMOUTH_BARRACUDA.massKilograms(121.0), 0.1);
+        assertEquals(1.91, Species.MEDITERRANEAN_MORAY.massKilograms(100.0), 0.02);
+        assertEquals(0.0386, Species.ORNATE_WRASSE.massKilograms(15.0), 0.0005);
+        assertEquals(0.088, Species.PAINTED_COMBER.massKilograms(20.0), 0.001);
+        assertEquals(0.203, Species.STRIPED_RED_MULLET.massKilograms(25.0), 0.002);
+        assertEquals(0.0495, Species.SWALLOWTAIL_SEAPERCH.massKilograms(15.0), 0.0005);
+    }
+
+    /** Weights are published against the mantle, a fifth of what our lengths count. */
+    @Test
+    void octopusWeighsWhatItsMantleSays()
+    {
+        for (double mantle : new double[]{6.0, 12.0, 20.0})
+            assertEquals(0.51 * Math.pow(mantle, 2.87) / 1000.0, Species.COMMON_OCTOPUS.massKilograms(5.0 * mantle), 0.01);
+        // The heaviest on record has 10 kg.
+        assertTrue(Species.COMMON_OCTOPUS.massKilograms(130.0) < 10.0);
+        assertEquals(8, Species.COMMON_OCTOPUS.fillets(130.0));
     }
 
     @Test

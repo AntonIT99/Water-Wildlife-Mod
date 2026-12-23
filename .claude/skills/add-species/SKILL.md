@@ -54,7 +54,7 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR` |
-| Swims about, hangs in wait, lies on the bottom, or stays at one home such as an anemone | `SwimStyle` |
+| Swims about, hangs in wait, lies on the bottom, creeps over it, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day, by night or both: a species rests on the bottom in the other half and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
@@ -95,7 +95,9 @@ the head or the outline of the fins, or the fish looks flat. Species made before
 
 The brief assumes the body plan of a typical fish. A ray, eel, seahorse, jellyfish or whale needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
-species a larger piece of work.
+species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
+takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how
+each movement goes.
 
 ## 3. Write the species
 
@@ -145,7 +147,8 @@ If the animal does something no species does yet, add it as a fact in `biology` 
 covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. Fish-eaters
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
-it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now: `venom`.
+it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now (`venom`), as is
+the body of an octopus (`body`).
 
 The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind` or `Climate` needs its text
 there in three languages (`TranslationTest` checks this). A new kind of fact needs a line in

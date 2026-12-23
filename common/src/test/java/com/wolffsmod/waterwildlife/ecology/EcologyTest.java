@@ -225,12 +225,21 @@ class EcologyTest
     void mediterraneanFishKeepToLukewarmCoastsAndSeas()
     {
         for (Habitat habitat : List.of(Species.MEDITERRANEAN_DAMSELFISH_HABITAT, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT, Species.SALEMA_HABITAT, Species.DUSKY_GROUPER_HABITAT,
-            Species.YELLOWMOUTH_BARRACUDA_HABITAT, Species.RED_SCORPIONFISH_HABITAT))
+            Species.YELLOWMOUTH_BARRACUDA_HABITAT, Species.RED_SCORPIONFISH_HABITAT, Species.MEDITERRANEAN_MORAY_HABITAT, Species.COMMON_OCTOPUS_HABITAT, Species.ORNATE_WRASSE_HABITAT,
+            Species.PAINTED_COMBER_HABITAT, Species.STRIPED_RED_MULLET_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.75, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
             assertFalse(habitat.accepts(WaterKind.COAST, 0.5, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));
         }
+    }
+
+    @Test
+    void seaperchStandsOffTheCoast()
+    {
+        Habitat seaperch = Species.SWALLOWTAIL_SEAPERCH_HABITAT;
+        assertTrue(seaperch.accepts(WaterKind.SEA, 0.75, 1000) && seaperch.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        assertFalse(seaperch.accepts(WaterKind.COAST, 0.75, 1000) || seaperch.accepts(WaterKind.SEA, 0.5, 1000) || seaperch.accepts(WaterKind.SEA, 1.0, 1000));
     }
 
     /**

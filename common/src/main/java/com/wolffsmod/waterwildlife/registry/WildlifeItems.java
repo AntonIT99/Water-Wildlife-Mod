@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.registry;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class WildlifeItems
@@ -56,6 +58,24 @@ public final class WildlifeItems
 
     public static final Supplier<Item> RED_SCORPIONFISH_SPAWN_EGG = ItemRegistry.spawnEgg("red_scorpionfish_spawn_egg", WildlifeEntities.RED_SCORPIONFISH, Species.RED_SCORPIONFISH.scientificName(),
         0xB4452F, 0xEBC4A4);
+
+    public static final Supplier<Item> MEDITERRANEAN_MORAY_SPAWN_EGG = ItemRegistry.spawnEgg("mediterranean_moray_spawn_egg", WildlifeEntities.MEDITERRANEAN_MORAY,
+        Species.MEDITERRANEAN_MORAY.scientificName(), 0x3A2A20, 0xE0B848);
+
+    public static final Supplier<Item> COMMON_OCTOPUS_SPAWN_EGG = ItemRegistry.spawnEgg("common_octopus_spawn_egg", WildlifeEntities.COMMON_OCTOPUS, Species.COMMON_OCTOPUS.scientificName(), 0x9A5A3C,
+        0xE6D3B8);
+
+    public static final Supplier<Item> ORNATE_WRASSE_SPAWN_EGG = ItemRegistry.spawnEgg("ornate_wrasse_spawn_egg", WildlifeEntities.ORNATE_WRASSE, Species.ORNATE_WRASSE.scientificName(), 0x5E9A3C,
+        0x2E6FC0);
+
+    public static final Supplier<Item> PAINTED_COMBER_SPAWN_EGG = ItemRegistry.spawnEgg("painted_comber_spawn_egg", WildlifeEntities.PAINTED_COMBER, Species.PAINTED_COMBER.scientificName(), 0xB98A6A,
+        0x5A86D8);
+
+    public static final Supplier<Item> STRIPED_RED_MULLET_SPAWN_EGG = ItemRegistry.spawnEgg("striped_red_mullet_spawn_egg", WildlifeEntities.STRIPED_RED_MULLET,
+        Species.STRIPED_RED_MULLET.scientificName(), 0xC8543C, 0xEBC94E);
+
+    public static final Supplier<Item> SWALLOWTAIL_SEAPERCH_SPAWN_EGG = ItemRegistry.spawnEgg("swallowtail_seaperch_spawn_egg", WildlifeEntities.SWALLOWTAIL_SEAPERCH,
+        Species.SWALLOWTAIL_SEAPERCH.scientificName(), 0xE86A7C, 0xF2CF4A);
 
     public static final Supplier<Item> OCELLARIS_CLOWNFISH_SPAWN_EGG = ItemRegistry.spawnEgg("ocellaris_clownfish_spawn_egg", WildlifeEntities.OCELLARIS_CLOWNFISH,
         Species.OCELLARIS_CLOWNFISH.scientificName(), 0xF07A1E, 0xF4F2EA);
@@ -182,6 +202,8 @@ public final class WildlifeItems
 
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
+    public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
+    public static final Supplier<Item> COOKED_OCTOPUS_ARM = ItemRegistry.item("cooked_octopus_arm", () -> new Item.Properties().food(Foods.COOKED_COD));
 
     /** Dead fish and living ones in a bucket. Every species has both, under its own id and {@code <id>_bucket}. */
     private static final Map<WildSpecies, Supplier<Item>> FISH = forEverySpecies(
@@ -222,6 +244,12 @@ public final class WildlifeItems
         return FISH.entrySet().stream().filter(entry -> stack.is(entry.getValue().get())).map(Map.Entry::getKey).findFirst().orElse(null);
     }
 
+    /** What one of this species is cut into. */
+    public static Item rawMeat(WildSpecies species)
+    {
+        return (species.biology().body() == BodyPlan.OCTOPUS ? RAW_OCTOPUS_ARM : RAW_FISH_FILLET).get();
+    }
+
     /** What this mod adds to one of vanilla's creative tabs. */
     public static List<ItemStack> inTab(ResourceKey<CreativeModeTab> tab)
     {
@@ -231,7 +259,8 @@ public final class WildlifeItems
             return Stream.concat(Stream.of(FIELD_GUIDE), BUCKETS.values().stream()).map(item -> new ItemStack(item.get())).toList();
         if (tab != CreativeModeTabs.FOOD_AND_DRINKS)
             return List.of();
-        List<ItemStack> food = new ArrayList<>(List.of(new ItemStack(RAW_FISH_FILLET.get()), new ItemStack(COOKED_FISH_FILLET.get())));
+        List<ItemStack> food = Stream.of(RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
+            .collect(Collectors.toCollection(ArrayList::new));
         FISH.keySet().forEach(species -> food.add(FishStacks.of(species, species.biology().typicalLength())));
         return food;
     }
@@ -245,7 +274,8 @@ public final class WildlifeItems
     public static List<Supplier<Item>> spawnEggs()
     {
         return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG, MEDITERRANEAN_DAMSELFISH_SPAWN_EGG,
-            MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG, YELLOWMOUTH_BARRACUDA_SPAWN_EGG, RED_SCORPIONFISH_SPAWN_EGG, OCELLARIS_CLOWNFISH_SPAWN_EGG,
+            MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG, YELLOWMOUTH_BARRACUDA_SPAWN_EGG, RED_SCORPIONFISH_SPAWN_EGG, MEDITERRANEAN_MORAY_SPAWN_EGG,
+            COMMON_OCTOPUS_SPAWN_EGG, ORNATE_WRASSE_SPAWN_EGG, PAINTED_COMBER_SPAWN_EGG, STRIPED_RED_MULLET_SPAWN_EGG, SWALLOWTAIL_SEAPERCH_SPAWN_EGG, OCELLARIS_CLOWNFISH_SPAWN_EGG,
             REGAL_BLUE_TANG_SPAWN_EGG, MOORISH_IDOL_SPAWN_EGG, EMPEROR_ANGELFISH_SPAWN_EGG, BULLETHEAD_PARROTFISH_SPAWN_EGG, RED_LIONFISH_SPAWN_EGG, LARGEMOUTH_BASS_SPAWN_EGG, PUMPKINSEED_SPAWN_EGG,
             CHANNEL_CATFISH_SPAWN_EGG, RAINBOW_TROUT_SPAWN_EGG, LONGNOSE_GAR_SPAWN_EGG, GOLDEN_SHINER_SPAWN_EGG, NEON_TETRA_SPAWN_EGG, FRESHWATER_ANGELFISH_SPAWN_EGG, RED_BELLIED_PIRANHA_SPAWN_EGG,
             TAMBAQUI_SPAWN_EGG, REDTAIL_CATFISH_SPAWN_EGG, ARAPAIMA_SPAWN_EGG, ATLANTIC_MACKEREL_SPAWN_EGG, ATLANTIC_HERRING_SPAWN_EGG, HADDOCK_SPAWN_EGG, CUCKOO_WRASSE_SPAWN_EGG,

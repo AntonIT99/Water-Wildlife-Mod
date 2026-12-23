@@ -4,8 +4,8 @@ import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Finds places on the bottom of any water. */
@@ -13,9 +13,7 @@ final class Seabed
 {
     private static final int SEARCH_RADIUS = 5;
     private static final int SEARCH_DEPTH = 24;
-    /** In blocks per tick. */
-    private static final double SINKING = 0.03;
-    private static final double GROUND = 0.03;
+    private static final int SHELTERS_TO_COMPARE = 12;
 
     private Seabed()
     {}
@@ -39,23 +37,34 @@ final class Seabed
         return new Vec3(pos.getX() + 0.5, pos.getY() + 0.05, pos.getZ() + 0.5);
     }
 
-    /** Vanilla's own answer is only right in a tick in which the fish moved down. */
-    static boolean isUnder(WildFish fish)
+    /** The place among several on the bottom that has the most walls and the best roof, or null if there is no water beside the fish. */
+    @Nullable
+    static Vec3 shelterNear(WildFish fish)
     {
-        double half = 0.49 * fish.getBbWidth();
-        Vec3 at = fish.position();
-        return !fish.level().noCollision(fish, new AABB(at.x - half, at.y - GROUND, at.z - half, at.x + half, at.y, at.z + half));
+        Vec3 best = null;
+        int most = -1;
+        for (int i = 0; i < SHELTERS_TO_COMPARE; i++)
+        {
+            Vec3 place = near(fish, 0);
+            int cover = place == null ? -1 : cover(fish, BlockPos.containing(place));
+            if (cover <= most)
+                continue;
+            best = place;
+            most = cover;
+        }
+        return best;
     }
 
-    /**
-     * Fish have no weight here, and the one way that ends right on the ground is to sink the last bit: a way counts as
-     * finished up to a block above its goal.
-     */
-    static void sinkOnto(WildFish fish)
+    private static int cover(WildFish fish, BlockPos place)
     {
-        // Without a halt, the last point of its way, which can be out of reach, would pull it up again.
-        ((FishMoveControl) fish.getMoveControl()).stop();
-        fish.setDeltaMovement(fish.getDeltaMovement().x, -SINKING, fish.getDeltaMovement().z);
+        int cover = 0;
+        for (Direction side : Direction.values())
+        {
+            BlockPos beside = place.relative(side);
+            if (side != Direction.DOWN && fish.level().getBlockState(beside).isFaceSturdy(fish.level(), beside, side.getOpposite()))
+                cover++;
+        }
+        return cover;
     }
 
     private static boolean isWater(WildFish fish, BlockPos pos)

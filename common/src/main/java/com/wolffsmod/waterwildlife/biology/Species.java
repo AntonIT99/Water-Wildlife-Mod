@@ -203,6 +203,98 @@ public final class Species
     public static final FieldNotes RED_SCORPIONFISH_NOTES = new FieldNotes(20, 500, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
 
     /**
+     * Length-weight relationship and lengths follow FishBase: 80 cm is common, 150 the longest. It lives alone, spends
+     * the day in holes and hunts at night for fish, crabs and octopus; ours can only eat animals of this mod. Speeds, prey
+     * sizes, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology MEDITERRANEAN_MORAY = new FishBiology("Muraena helena", 80.0, 80.0, 30.0, 150.0, 0.00055, 3.27, 0.5, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.1, 0.055, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.5, 0.6));
+
+    /** Rocky coasts, mostly deeper than Minecraft's seas but met by divers from a few metres down. How plentiful it is, is an estimate. */
+    public static final Habitat MEDITERRANEAN_MORAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.8), 0.7, 0.6, 0.9, 300, 4, 3.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes MEDITERRANEAN_MORAY_NOTES = new FieldNotes(1, 801, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * SeaLifeBase gives 180 cm with the arms as the longest, a mantle of up to 25 cm and 10 kg; most stay below a metre. The
+     * weight follows octopuses from the Gulf of Alicante, W = 0.51 * mantle^2.87. That a whole one is five times
+     * as long as its mantle is an estimate, and so are typical length and speeds. In the Mediterranean it is out
+     * mostly at night, spends the day in a den and lives alone. The sexes look alike. It eats crabs, shellfish and
+     * fish; ours only looks as if it did.
+     */
+    public static final FishBiology COMMON_OCTOPUS = new FishBiology("Octopus vulgaris", 80.0, 70.0, 25.0, 130.0, 0.00503, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, FishBiology.BREATHES_WATER, BodyPlan.OCTOPUS);
+
+    /** Rocks, seagrass and sand from the shore down, wherever it finds a hole. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes COMMON_OCTOPUS_NOTES = new FieldNotes(0, 347, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 25 cm without the tail fin as the longest; most measure 10
+     * to 20. Large ones are males, most of which were females before. It feeds by day and spends the night buried in
+     * sand; ours lies on the bottom instead. From what length all are males, speeds and group size are estimates.
+     */
+    public static final FishBiology ORNATE_WRASSE = new FishBiology("Thalassoma pavo", 16.0, 14.0, 6.0, 26.0, 0.01, 3.05, 1.3, 9.0, 18.0, 8, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.11, 0.167, 18.0, null);
+
+    /** Shallow rocks and seagrass of the warmer Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat ORNATE_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.2), 0.7, 0.65, 0.9, 150, 2, 1.0, 25.0, 3, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes ORNATE_WRASSE_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 36 cm without the tail fin as the longest; most measure 10
+     * to 25. Every one is male and female at once, so there is only one appearance. It lives alone, holds a territory and
+     * eats decapods before fish, for which ours does not hunt. That it hovers in one place for minutes, its rest at
+     * night and the speeds are estimates.
+     */
+    public static final FishBiology PAINTED_COMBER = new FishBiology("Serranus scriba", 20.0, 18.0, 8.0, 34.0, 0.00977, 3.04, 0.7, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING,
+        0.148, 0.208, FishBiology.ONE_COLOUR, null);
+
+    /** Rocks and the edges of seagrass, mostly in the upper 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat PAINTED_COMBER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.9, 0.6, 0.9, 150, 2, 1.0, 30.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes PAINTED_COMBER_NOTES = new FieldNotes(5, 150, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 25 cm without the tail fin as common and 40 as
+     * the longest. It feels for small animals in the sand by day, in small groups. Its rest at night, speeds and group
+     * size are estimates.
+     */
+    public static final FishBiology STRIPED_RED_MULLET = new FishBiology("Mullus surmuletus", 24.0, 24.0, 9.0, 40.0, 0.00912, 3.11, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.13, FishBiology.ONE_COLOUR, null);
+
+    /** Sand beside rocks and seagrass, from the shore down. How plentiful it is, is an estimate. */
+    public static final Habitat STRIPED_RED_MULLET_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 1.0, 50.0, 2, 5)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes STRIPED_RED_MULLET_NOTES = new FieldNotes(5, 409, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 27 cm without the tail fin as the longest; most measure 12
+     * to 18. Large ones are males, with the longest fins, and most of them were females before. Shoals stand in front
+     * of drop-offs. Sources disagree on whether it feeds by day or by night; ours is active by day, as divers see it. That,
+     * from what length all are males, speeds and shoal size are estimates.
+     */
+    public static final FishBiology SWALLOWTAIL_SEAPERCH = new FishBiology("Anthias anthias", 16.0, 14.0, 6.0, 26.0, 0.01549, 2.98, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 18, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.129, 0.231, 18.0, null);
+
+    /**
+     * Drop-offs and caves, from 20 m down. Minecraft's lukewarm seas are seldom that deep, so ours begins at 10 and also
+     * lives in deep seas. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SWALLOWTAIL_SEAPERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 0.7), 0.8, 0.6, 0.9, 250, 11, 10.0, 80.0, 6, 18)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    /** Divers of the FFESSM meet it from 20 m down, FishBase knows it to 358. */
+    public static final FieldNotes SWALLOWTAIL_SEAPERCH_NOTES = new FieldNotes(20, 358, Food.PLANKTON, Food.CRUSTACEANS, Food.FISH);
+
+    /**
      * FishBase gives 11 cm as the longest and the length-weight relationship, which it derives from
      * related species. It lives in small groups in an anemone and hardly leaves it; the largest is the female. By
      * night it rests in there. How far it strays from its host, common length, speeds and group size are estimates.

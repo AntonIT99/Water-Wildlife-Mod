@@ -115,7 +115,7 @@ final class Portrait
     /** Pixels per block at which this fish just fits. */
     private static double scale(WildFish fish, double width, double height)
     {
-        return Math.min(width / (1.05 * fish.lengthInBlocks()), height / (1.3 * fish.getBbHeight()));
+        return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * fish.getBbHeight()));
     }
 
     private void draw(GuiGraphics graphics, WildFish fish, double x, double y, double scale, float partialTick)

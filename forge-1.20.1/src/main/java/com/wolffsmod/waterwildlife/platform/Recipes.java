@@ -27,8 +27,10 @@ import java.util.function.Supplier;
 final class Recipes
 {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, WaterWildlife.MOD_ID);
-    private static final Supplier<RecipeSerializer<?>> FILLET = SERIALIZERS.register("fillet", () -> new SimpleCraftingRecipeSerializer<>(FilletRecipe::new));
-    private static final TagKey<Item> FISH = TagKey.create(Registries.ITEM, WaterWildlife.id("fish"));
+    private static final Supplier<RecipeSerializer<?>> FILLET = SERIALIZERS.register("fillet",
+        () -> new SimpleCraftingRecipeSerializer<>((id, category) -> new CuttingRecipe(id, category, Recipes.FILLET, "fish", WildlifeItems.RAW_FISH_FILLET)));
+    private static final Supplier<RecipeSerializer<?>> OCTOPUS_ARM = SERIALIZERS.register("octopus_arm",
+        () -> new SimpleCraftingRecipeSerializer<>((id, category) -> new CuttingRecipe(id, category, Recipes.OCTOPUS_ARM, "octopuses", WildlifeItems.RAW_OCTOPUS_ARM)));
 
     private Recipes()
     {}
@@ -38,18 +40,25 @@ final class Recipes
         SERIALIZERS.register(modBus);
     }
 
-    /** One fish becomes as many fillets as it is large. */
-    private static final class FilletRecipe extends CustomRecipe
+    /** One animal becomes as many pieces of its meat as it is large. */
+    private static final class CuttingRecipe extends CustomRecipe
     {
-        private FilletRecipe(ResourceLocation id, CraftingBookCategory category)
+        private final Supplier<RecipeSerializer<?>> serializer;
+        private final TagKey<Item> animals;
+        private final Supplier<Item> meat;
+
+        private CuttingRecipe(ResourceLocation id, CraftingBookCategory category, Supplier<RecipeSerializer<?>> serializer, String animals, Supplier<Item> meat)
         {
             super(id, category);
+            this.serializer = serializer;
+            this.animals = TagKey.create(Registries.ITEM, WaterWildlife.id(animals));
+            this.meat = meat;
         }
 
         @Override
         public boolean matches(CraftingContainer grid, Level level)
         {
-            return !Fillets.cut(grid.getItems()).isEmpty();
+            return Fillets.cut(grid.getItems()).is(this.meat.get());
         }
 
         @Override
@@ -75,19 +84,19 @@ final class Recipes
         @Override
         public NonNullList<Ingredient> getIngredients()
         {
-            return NonNullList.of(Ingredient.EMPTY, Ingredient.of(FISH));
+            return NonNullList.of(Ingredient.EMPTY, Ingredient.of(this.animals));
         }
 
         @Override
         public ItemStack getResultItem(RegistryAccess registries)
         {
-            return new ItemStack(WildlifeItems.RAW_FISH_FILLET.get());
+            return new ItemStack(this.meat.get());
         }
 
         @Override
         public RecipeSerializer<?> getSerializer()
         {
-            return FILLET.get();
+            return this.serializer.get();
         }
     }
 }

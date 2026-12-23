@@ -13,6 +13,7 @@ import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.ChinesePerch;
 import com.wolffsmod.waterwildlife.entity.CommonBluestripeSnapper;
 import com.wolffsmod.waterwildlife.entity.CommonBream;
+import com.wolffsmod.waterwildlife.entity.CommonOctopus;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
@@ -32,12 +33,15 @@ import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
+import com.wolffsmod.waterwildlife.entity.MediterraneanMoray;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OrientalSweetlips;
+import com.wolffsmod.waterwildlife.entity.OrnateWrasse;
+import com.wolffsmod.waterwildlife.entity.PaintedComber;
 import com.wolffsmod.waterwildlife.entity.Pollack;
 import com.wolffsmod.waterwildlife.entity.PondLoach;
 import com.wolffsmod.waterwildlife.entity.PowderBlueTang;
@@ -51,6 +55,8 @@ import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
+import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
+import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
 import com.wolffsmod.waterwildlife.entity.Tench;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
@@ -89,6 +95,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<DuskyGrouper>> DUSKY_GROUPER = fish("dusky_grouper", DuskyGrouper::new, 0.52F, 0.275F);
     public static final Supplier<EntityType<YellowmouthBarracuda>> YELLOWMOUTH_BARRACUDA = fish("yellowmouth_barracuda", YellowmouthBarracuda::new, 0.39F, 0.09F);
     public static final Supplier<EntityType<RedScorpionfish>> RED_SCORPIONFISH = fish("red_scorpionfish", RedScorpionfish::new, 0.20F, 0.09F);
+    public static final Supplier<EntityType<MediterraneanMoray>> MEDITERRANEAN_MORAY = fish("mediterranean_moray", MediterraneanMoray::new, 0.45F, 0.10F);
+    public static final Supplier<EntityType<CommonOctopus>> COMMON_OCTOPUS = fish("common_octopus", CommonOctopus::new, 0.36F, 0.16F);
+    public static final Supplier<EntityType<OrnateWrasse>> ORNATE_WRASSE = fish("ornate_wrasse", OrnateWrasse::new, 0.10F, 0.06F);
+    public static final Supplier<EntityType<PaintedComber>> PAINTED_COMBER = fish("painted_comber", PaintedComber::new, 0.13F, 0.07F);
+    public static final Supplier<EntityType<StripedRedMullet>> STRIPED_RED_MULLET = fish("striped_red_mullet", StripedRedMullet::new, 0.16F, 0.07F);
+    public static final Supplier<EntityType<SwallowtailSeaperch>> SWALLOWTAIL_SEAPERCH = fish("swallowtail_seaperch", SwallowtailSeaperch::new, 0.10F, 0.06F);
     public static final Supplier<EntityType<OcellarisClownfish>> OCELLARIS_CLOWNFISH = fish("ocellaris_clownfish", OcellarisClownfish::new, 0.05F, 0.05F);
     public static final Supplier<EntityType<RegalBlueTang>> REGAL_BLUE_TANG = fish("regal_blue_tang", RegalBlueTang::new, 0.13F, 0.10F);
     public static final Supplier<EntityType<MoorishIdol>> MOORISH_IDOL = fish("moorish_idol", MoorishIdol::new, 0.13F, 0.19F);
@@ -150,6 +162,12 @@ public final class WildlifeEntities
         new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT, Species.DUSKY_GROUPER_NOTES),
         new WildSpecies("yellowmouth_barracuda", YELLOWMOUTH_BARRACUDA, Species.YELLOWMOUTH_BARRACUDA, Species.YELLOWMOUTH_BARRACUDA_HABITAT, Species.YELLOWMOUTH_BARRACUDA_NOTES),
         new WildSpecies("red_scorpionfish", RED_SCORPIONFISH, Species.RED_SCORPIONFISH, Species.RED_SCORPIONFISH_HABITAT, Species.RED_SCORPIONFISH_NOTES),
+        new WildSpecies("mediterranean_moray", MEDITERRANEAN_MORAY, Species.MEDITERRANEAN_MORAY, Species.MEDITERRANEAN_MORAY_HABITAT, Species.MEDITERRANEAN_MORAY_NOTES),
+        new WildSpecies("common_octopus", COMMON_OCTOPUS, Species.COMMON_OCTOPUS, Species.COMMON_OCTOPUS_HABITAT, Species.COMMON_OCTOPUS_NOTES),
+        new WildSpecies("ornate_wrasse", ORNATE_WRASSE, Species.ORNATE_WRASSE, Species.ORNATE_WRASSE_HABITAT, Species.ORNATE_WRASSE_NOTES),
+        new WildSpecies("painted_comber", PAINTED_COMBER, Species.PAINTED_COMBER, Species.PAINTED_COMBER_HABITAT, Species.PAINTED_COMBER_NOTES),
+        new WildSpecies("striped_red_mullet", STRIPED_RED_MULLET, Species.STRIPED_RED_MULLET, Species.STRIPED_RED_MULLET_HABITAT, Species.STRIPED_RED_MULLET_NOTES),
+        new WildSpecies("swallowtail_seaperch", SWALLOWTAIL_SEAPERCH, Species.SWALLOWTAIL_SEAPERCH, Species.SWALLOWTAIL_SEAPERCH_HABITAT, Species.SWALLOWTAIL_SEAPERCH_NOTES),
         new WildSpecies("ocellaris_clownfish", OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH_HABITAT, Species.OCELLARIS_CLOWNFISH_NOTES),
         new WildSpecies("regal_blue_tang", REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG_HABITAT, Species.REGAL_BLUE_TANG_NOTES),
         new WildSpecies("moorish_idol", MOORISH_IDOL, Species.MOORISH_IDOL, Species.MOORISH_IDOL_HABITAT, Species.MOORISH_IDOL_NOTES),
@@ -237,6 +255,12 @@ public final class WildlifeEntities
         sink.accept(DUSKY_GROUPER.get(), WildFish.createAttributes().build());
         sink.accept(YELLOWMOUTH_BARRACUDA.get(), WildFish.createAttributes().build());
         sink.accept(RED_SCORPIONFISH.get(), WildFish.createAttributes().build());
+        sink.accept(MEDITERRANEAN_MORAY.get(), WildFish.createAttributes().build());
+        sink.accept(COMMON_OCTOPUS.get(), WildFish.createAttributes().build());
+        sink.accept(ORNATE_WRASSE.get(), WildFish.createAttributes().build());
+        sink.accept(PAINTED_COMBER.get(), WildFish.createAttributes().build());
+        sink.accept(STRIPED_RED_MULLET.get(), WildFish.createAttributes().build());
+        sink.accept(SWALLOWTAIL_SEAPERCH.get(), WildFish.createAttributes().build());
         sink.accept(OCELLARIS_CLOWNFISH.get(), WildFish.createAttributes().build());
         sink.accept(REGAL_BLUE_TANG.get(), WildFish.createAttributes().build());
         sink.accept(MOORISH_IDOL.get(), WildFish.createAttributes().build());
@@ -299,6 +323,12 @@ public final class WildlifeEntities
         sink.register(DUSKY_GROUPER.get(), OpenWater::canSpawn);
         sink.register(YELLOWMOUTH_BARRACUDA.get(), OpenWater::canSpawn);
         sink.register(RED_SCORPIONFISH.get(), OpenWater::canSpawn);
+        sink.register(MEDITERRANEAN_MORAY.get(), OpenWater::canSpawn);
+        sink.register(COMMON_OCTOPUS.get(), OpenWater::canSpawn);
+        sink.register(ORNATE_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(PAINTED_COMBER.get(), OpenWater::canSpawn);
+        sink.register(STRIPED_RED_MULLET.get(), OpenWater::canSpawn);
+        sink.register(SWALLOWTAIL_SEAPERCH.get(), OpenWater::canSpawn);
         sink.register(OCELLARIS_CLOWNFISH.get(), OpenWater::canSpawn);
         sink.register(REGAL_BLUE_TANG.get(), OpenWater::canSpawn);
         sink.register(MOORISH_IDOL.get(), OpenWater::canSpawn);

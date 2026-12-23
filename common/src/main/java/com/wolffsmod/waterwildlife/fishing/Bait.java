@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.fishing;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
@@ -219,7 +220,9 @@ public final class Bait
 
     private boolean couldCome(WildFish fish)
     {
-        return fish.isAlive() && fish.isWild() && fish.isInWater() && fish.threat() == null && !fish.isCaught() && fish.bait() == null && !fish.isHunting() && !this.asked.contains(fish);
+        return fish.isAlive() && fish.isWild() && fish.isInWater() && fish.threat() == null && !fish.isCaught() && fish.bait() == null && !fish.isHunting() && !this.asked.contains(fish)
+        // It does not leave the ground for a bait under the surface.
+            && fish.biology().swimStyle() != SwimStyle.CRAWLING;
     }
 
     /** Vanilla has waited long enough. Who bites? */

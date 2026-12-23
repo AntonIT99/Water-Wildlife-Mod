@@ -2,10 +2,12 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.animation.Playback;
 import com.wolffsmod.waterwildlife.biology.Activity;
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
@@ -29,6 +31,7 @@ import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -92,6 +95,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** Between two pricks by the same fish, or staying close would hurt far more than the venom. */
     private static final int PRICK_INTERVAL = 40;
     public static final double STARTLE_RADIUS = 4.0;
+    /** It takes an octopus a while to have ink again. */
+    private static final int INK_INTERVAL = 600;
+    private static final int INK_PARTICLES = 24;
 
     @Nullable
     private WildFish leader;
@@ -116,6 +122,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private int heldTicks;
     private int untilPrick;
     private int breathTicks;
+    private int untilInk;
     private int strikes;
     private int catches;
     private boolean fromBucket;
@@ -169,6 +176,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
+            case CRAWLING -> new CrawlGoal(this);
         });
     }
 
@@ -189,6 +197,12 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public double lengthInBlocks()
     {
         return length() / CENTIMETRES;
+    }
+
+    /** How much room it takes up from front to back, in blocks. */
+    public double bodyLength()
+    {
+        return biology().body().extent() * lengthInBlocks();
     }
 
     public void setLength(double length)
@@ -482,6 +496,19 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         this.threat = from;
         this.fleeTicks = 40 + this.random.nextInt(30);
+        if (hasInk() && level() instanceof ServerLevel level)
+        {
+            this.untilInk = INK_INTERVAL;
+            double spread = 0.2 * bodyLength();
+            level.sendParticles(ParticleTypes.SQUID_INK, getX(), getY(0.5), getZ(), INK_PARTICLES, spread, spread, spread, 0.02);
+            playSound(SoundEvents.SQUID_SQUIRT, getSoundVolume(), getVoicePitch());
+        }
+    }
+
+    /** Whether it would leave a cloud of ink behind if something frightened it now. */
+    public boolean hasInk()
+    {
+        return biology().body() == BodyPlan.OCTOPUS && this.untilInk <= 0 && isInWater();
     }
 
     /** Where the danger was, or null once the fish has calmed down. */
@@ -703,7 +730,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.untilPrick--;
         if (this.breathTicks > 0)
             this.breathTicks--;
-        if (!isInWater() && onGround() && this.verticalCollision && !isNoAi())
+        if (this.untilInk > 0)
+            this.untilInk--;
+        if (biology().body() == BodyPlan.FISH && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             setOnGround(false);
@@ -723,8 +752,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         if (this.moving)
             return getDimensions(getPose()).makeBoundingBox(position());
-        double length = lengthInBlocks();
-        double width = length * biology().bodyWidth();
+        double length = bodyLength();
+        double width = lengthInBlocks() * biology().bodyWidth();
         double yaw = getYRot() * Mth.DEG_TO_RAD;
         double halfX = Math.max(width, length * Math.abs(Math.sin(yaw))) / 2.0;
         double halfZ = Math.max(width, length * Math.abs(Math.cos(yaw))) / 2.0;
@@ -811,13 +840,13 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return SoundEvents.COD_HURT;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return SoundEvents.COD_DEATH;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : SoundEvents.COD_DEATH;
     }
 
     @Override

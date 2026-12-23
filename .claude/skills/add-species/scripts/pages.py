@@ -144,7 +144,7 @@ def pages(species, facts, texts, widths, width):
     right.write(say('company.' + company), 4)
     right.write(say('active.' + fish[11].split('.')[-1].lower()), 4)
     style = fish[13].split('.')[-1]
-    right.write(say('level.on_bottom' if style == 'RESTING' else 'level.' + fish[12].split('.')[-1].lower()), 4)
+    right.write(say('level.' + {'RESTING': 'on_bottom', 'CRAWLING': 'crawling'}.get(style, fish[12].split('.')[-1].lower())), 4)
     if fish[17] != 'null':
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)

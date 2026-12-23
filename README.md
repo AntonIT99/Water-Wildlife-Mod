@@ -114,6 +114,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Dusky grouper, *Epinephelus marginatus* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 20–120 cm, mostly around 60 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 35 % of its own length |
 | Yellowmouth barracuda, *Sphyraena viridensis* | Coasts and shallow seas of lukewarm oceans, from 5 m of depth | 20–120 cm, mostly around 50 | Schools of 4–7 in open water, day and night. Hunts fish up to 35 % of its own length, and stays with its school |
 | Red scorpionfish, *Scorpaena scrofa* | Coasts and shallow seas of lukewarm oceans, from 8 m of depth | 12–50 cm, mostly around 30 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 40 % of its own length that come within 2.5 blocks. Its spines are venomous |
+| Mediterranean moray, *Muraena helena* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 30–150 cm, mostly around 80 | Alone; roams the bottom at night and lies in a sheltered place by day. Hunts fish and octopuses up to 30 % of its own length |
+| Common octopus, *Octopus vulgaris* | Coasts and shallow seas of lukewarm oceans | 25–130 cm with its arms, mostly around 70 | Alone; creeps over the bottom at night, with many stops, and lies in a sheltered place by day. Jets away backwards behind a cloud of ink |
+| Ornate wrasse, *Thalassoma pavo* | Coasts and shallow seas of lukewarm oceans | 6–26 cm, mostly around 14 | Groups of 3–8 near the bottom by day, alone from 18 cm; rests at night. Males from 18 cm |
+| Painted comber, *Serranus scriba* | Coasts and shallow seas of lukewarm oceans | 8–34 cm, mostly around 18 | Alone near the bottom; stays in one place for minutes at a time; rests at night |
+| Striped red mullet, *Mullus surmuletus* | Coasts and shallow seas of lukewarm oceans | 9–40 cm, mostly around 24 | Groups of 2–5 near the bottom by day; rests at night |
+| Swallowtail seaperch, *Anthias anthias* | Shallow and deep seas of lukewarm oceans, from 11 m of depth | 6–26 cm, mostly around 14 | Shoals of 6–18 near the bottom by day; rests at night. Males from 18 cm |
 | Ocellaris clownfish, *Amphiprion ocellaris* | Coasts and shallow seas of warm oceans | 4–11 cm, mostly around 8 | Groups of 2–5 that never leave their home, a coral if there is one within 8 blocks; rests at night |
 | Regal blue tang, *Paracanthurus hepatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 8–31 cm, mostly around 20 | Groups of 3–10 near the bottom by day; rests at night |
 | Moorish idol, *Zanclus cornutus* | Coasts and shallow seas of warm oceans | 10–23 cm, mostly around 19 | Alone or in twos and threes near the bottom by day; rests at night |
@@ -180,6 +186,17 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 `venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 
+### Lying, crawling and shelter
+
+`swimStyle` says how a species spends its active hours. What lies or creeps on the bottom sinks onto it (`entity/ai/Landing`),
+as all do for their rest. `CRAWLING` moves over the ground from place to place, seldom up or down by more than two blocks, and
+swims only to flee. Species that are active at night compare twelve places before they rest and take the one with the most walls and roof
+around it.
+
+`body` in `FishBiology` says what kind of animal it is. An `OCTOPUS` counts its length to the tip of a stretched arm but takes up only
+three fifths of that, leaves ink when frightened, at most every 30 seconds, does not leap on land, does not come up to a bait and is
+cut into arms instead of fillets.
+
 ### Breathing air
 
 `breathInterval` in `FishBiology` says how many seconds a species that needs air stays under between two breaths. It then
@@ -192,7 +209,7 @@ A species with `Hunting` in its `FishBiology` eats other fish of this mod that f
 Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
-lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, coral hind, lingcod, bass, gar,
+lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, moray, coral hind, lingcod, bass, gar,
 piranha, Chinese perch, zander or wels and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts
 aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks

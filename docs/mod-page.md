@@ -26,6 +26,12 @@ machines: just vanilla waters that feel alive.
 | Dusky grouper, *Epinephelus marginatus* | Lukewarm coasts, near the bottom | 20–120 cm |
 | Yellowmouth barracuda, *Sphyraena viridensis* | Lukewarm coasts, in open water | 20–120 cm |
 | Red scorpionfish, *Scorpaena scrofa* | Lukewarm seas, on the bottom | 12–50 cm |
+| Mediterranean moray, *Muraena helena* | Lukewarm coasts, near the bottom | 30–150 cm |
+| Common octopus, *Octopus vulgaris* | Lukewarm coasts, on the bottom | 25–130 cm |
+| Ornate wrasse, *Thalassoma pavo* | Lukewarm coasts, near the bottom | 6–26 cm |
+| Painted comber, *Serranus scriba* | Lukewarm coasts, near the bottom | 8–34 cm |
+| Striped red mullet, *Mullus surmuletus* | Lukewarm coasts, near the bottom | 9–40 cm |
+| Swallowtail seaperch, *Anthias anthias* | Lukewarm seas, near the bottom | 6–26 cm |
 | Ocellaris clownfish, *Amphiprion ocellaris* | Warm coasts, at a coral | 4–11 cm |
 | Regal blue tang, *Paracanthurus hepatus* | Warm coasts, near the bottom | 8–31 cm |
 | Moorish idol, *Zanclus cornutus* | Warm coasts, near the bottom | 10–23 cm |
@@ -80,8 +86,9 @@ More are on the way.
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
   plants, then strike at smaller fish. Scorpionfish and lingcod lie on the rocks and hope you overlook them. Clownfish
-  never leave their coral. An arapaima, longer than you are tall, comes up for air with a loud gulp. Touch a scorpionfish,
-  a lionfish or a rockfish, and its spines poison you.
+  never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
+  and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
+  gulp. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
   and gar. Where a region has few species yet, others fill in.
@@ -102,7 +109,8 @@ longest is noted too. The guide has a chapter for each part of the world, and it
 
 - Scoop up a fish of up to 40 cm with a water bucket. Set free in your pond, it stays there, at the length it had.
 - Every fish item shows its length and weight, so you can compare your best catches.
-- Cut a fish into fillets on the crafting grid. A pike of 110 cm gives nine, a small roach one.
+- Cut a fish into fillets on the crafting grid. A pike of 110 cm gives nine, a small roach one. An octopus gives
+  its arms.
 
 ## Settings
 

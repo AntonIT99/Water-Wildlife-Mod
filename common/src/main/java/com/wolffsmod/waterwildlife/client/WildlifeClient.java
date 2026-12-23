@@ -46,6 +46,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.DUSKY_GROUPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dusky_grouper")));
         sink.register(WildlifeEntities.YELLOWMOUTH_BARRACUDA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellowmouth_barracuda")));
         sink.register(WildlifeEntities.RED_SCORPIONFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_scorpionfish")));
+        sink.register(WildlifeEntities.MEDITERRANEAN_MORAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_moray")));
+        sink.register(WildlifeEntities.COMMON_OCTOPUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_octopus")));
+        sink.register(WildlifeEntities.ORNATE_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ornate_wrasse")));
+        sink.register(WildlifeEntities.PAINTED_COMBER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("painted_comber")));
+        sink.register(WildlifeEntities.STRIPED_RED_MULLET.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("striped_red_mullet")));
+        sink.register(WildlifeEntities.SWALLOWTAIL_SEAPERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("swallowtail_seaperch")));
         sink.register(WildlifeEntities.OCELLARIS_CLOWNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ocellaris_clownfish")));
         sink.register(WildlifeEntities.REGAL_BLUE_TANG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("regal_blue_tang")));
         sink.register(WildlifeEntities.MOORISH_IDOL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("moorish_idol")));

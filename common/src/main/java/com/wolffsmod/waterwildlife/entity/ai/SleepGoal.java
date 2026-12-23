@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,14 +15,15 @@ public class SleepGoal extends Goal
     private static final int SEARCH_INTERVAL = 100;
 
     private final WildFish fish;
+    private final Landing landing;
     private int untilSearch;
     @Nullable
     private Vec3 bed;
-    private boolean lying;
 
     public SleepGoal(WildFish fish)
     {
         this.fish = fish;
+        this.landing = new Landing(fish);
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -32,7 +34,8 @@ public class SleepGoal extends Goal
             return false;
         // Spread out, so a shoal settles one by one and not on the same tick.
         this.untilSearch = reducedTickDelay(SEARCH_INTERVAL / 2 + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
-        this.bed = Seabed.near(this.fish, 0);
+        // What is out at night spends the day in a hole, or as near to one as the ground allows.
+        this.bed = this.fish.biology().activity() == Activity.NIGHT ? Seabed.shelterNear(this.fish) : Seabed.near(this.fish, 0);
         return this.bed != null;
     }
 
@@ -50,7 +53,7 @@ public class SleepGoal extends Goal
     @Override
     public void start()
     {
-        this.lying = false;
+        this.landing.leave();
         if (this.bed != null)
             this.fish.getNavigation().moveTo(this.bed.x, this.bed.y, this.bed.z, 0.8);
     }
@@ -58,12 +61,9 @@ public class SleepGoal extends Goal
     @Override
     public void tick()
     {
-        if (this.lying || this.bed == null || !this.fish.getNavigation().isDone())
-            return;
         // Not deeper than its bed: in the open sea there may be no ground for a long way.
-        this.lying = this.fish.getY() <= this.bed.y || Seabed.isUnder(this.fish);
-        if (!this.lying)
-            Seabed.sinkOnto(this.fish);
+        if (this.bed != null && this.fish.getY() > this.bed.y && this.fish.getNavigation().isDone())
+            this.landing.settle();
     }
 
     @Override

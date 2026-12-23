@@ -44,6 +44,9 @@ New animals along lukewarm coasts.
 - Yellowmouth barracuda: long silver hunters that roam open water in schools.
 - Red scorpionfish: lies still on the bottom, hard to see, and snaps at small fish that come too near. Its spines are venomous,
   so mind where you put your feet.
+- Mediterranean moray: lies in a hole by day and hunts at night.
+- Common octopus: creeps over the bottom at night and jets away behind a cloud of ink. It is cut into arms, which can be cooked.
+- Ornate wrasse, painted comber and striped red mullet above rocks and sand, and shoals of swallowtail seaperch in deeper water.
 
 New animals of the Indian Ocean, on warm reefs.
 
@@ -68,7 +71,8 @@ New animals in the fresh waters of Europe.
 
 Also:
 
-- Male rainbow wrasses, cuckoo wrasses, parrotfish, sea goldies and sheephead have icons of their own, as items and in the bucket.
+- Male rainbow wrasses, ornate wrasses, cuckoo wrasses, parrotfish, sea goldies, seaperch and sheephead have icons of their own,
+  as items and in the bucket.
 
 ## 0.2.0 – not published yet
 

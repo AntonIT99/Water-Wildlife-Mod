@@ -36,6 +36,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -46,6 +47,7 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -119,6 +121,19 @@ public final class WildlifeGameTests
         helper.assertTrue(fillets.is(WildlifeItems.RAW_FISH_FILLET.get()) && fillets.getCount() == 9, "A pike of 110 cm gave " + fillets);
         helper.assertTrue(Fillets.cut(List.of(FishStacks.of(pike, 110.0), new ItemStack(Items.STICK))).isEmpty(), "A stick was cut up too");
         for (String recipe : List.of("raw_fish_fillet", "cooked_fish_fillet", "cooked_fish_fillet_from_smoking", "cooked_fish_fillet_from_campfire_cooking"))
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(WaterWildlife.id(recipe)).isPresent(), "There is no recipe " + recipe);
+        helper.succeed();
+    }
+
+    /** It is no fish, for cooks as little as for the tags that other mods read. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void anOctopusIsCutIntoItsArms(GameTestHelper helper)
+    {
+        ItemStack octopus = FishStacks.of(species("common_octopus"), 130.0);
+        ItemStack arms = Fillets.cut(List.of(octopus));
+        helper.assertTrue(arms.is(WildlifeItems.RAW_OCTOPUS_ARM.get()) && arms.getCount() == 8, "An octopus of 130 cm gave " + arms);
+        helper.assertTrue(!octopus.is(ItemTags.FISHES), "It counts as a fish");
+        for (String recipe : List.of("raw_octopus_arm", "cooked_octopus_arm", "cooked_octopus_arm_from_smoking", "cooked_octopus_arm_from_campfire_cooking"))
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(WaterWildlife.id(recipe)).isPresent(), "There is no recipe " + recipe);
         helper.succeed();
     }
@@ -350,6 +365,40 @@ public final class WildlifeGameTests
         {
             helper.assertTrue(fish.getY() - bottom < 0.02, "It is " + (fish.getY() - bottom) + " blocks above the bottom");
             helper.assertTrue(places.size() > 60 && places.get(places.size() - 60).distanceTo(fish.position()) < 0.01, "It does not lie still");
+        });
+    }
+
+    /** By night, for by day it keeps to its den. The time is that of the whole server, hence a batch of its own. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.night", timeoutTicks = 2400)
+    public static void anOctopusCreepsAtNightAndInksWhenHurt(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        level.setDayTime(18000);
+        level.updateSkyBrightness();
+        WildFish octopus = add(level, species("common_octopus"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 70.0);
+        double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
+        int[] ticks = new int[2];
+        double[] way = new double[1];
+        helper.onEachTick(() ->
+        {
+            // It appeared above the ground and has to sink first.
+            if (helper.getTick() < 200 || way[0] > 3.0)
+                return;
+            ticks[0]++;
+            if (octopus.getY() - bottom < 0.15)
+                ticks[1]++;
+            way[0] += Math.hypot(octopus.getX() - octopus.xOld, octopus.getZ() - octopus.zOld);
+        });
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(way[0] > 3.0, "It crept only " + way[0] + " blocks");
+            helper.assertTrue(ticks[1] > 0.9 * ticks[0], "It was on the bottom for " + ticks[1] + " of " + ticks[0] + " ticks");
+            helper.assertTrue(octopus.hasInk(), "It has no ink");
+            octopus.hurt(level.damageSources().generic(), 1.0F);
+            helper.assertTrue(!octopus.hasInk() && octopus.threat() != null, "It neither inks nor flees");
+            level.setDayTime(6000);
+            level.updateSkyBrightness();
         });
     }
 
@@ -881,6 +930,10 @@ public final class WildlifeGameTests
     {
         // The world is kept from run to run, and on Forge the tanks always stand in the same place.
         fish(helper).forEach(Entity::discard);
+        // Without a player or a chunk that is kept loaded, a server stops moving animals after 300 ticks. An older
+        // test world has such chunks, a new one may not.
+        ChunkPos.rangeClosed(new ChunkPos(helper.absolutePos(BlockPos.ZERO)), new ChunkPos(helper.absolutePos(new BlockPos(WIDTH, 0, WIDTH))))
+            .forEach(chunk -> helper.getLevel().setChunkForced(chunk.x, chunk.z, true));
         for (int x = 0; x < WIDTH; x++)
             for (int z = 0; z < WIDTH; z++)
                 for (int y = 1; y <= WATER; y++)

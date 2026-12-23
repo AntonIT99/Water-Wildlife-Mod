@@ -49,6 +49,9 @@
     "common_bream": {
       "trigger": "minecraft:impossible"
     },
+    "common_octopus": {
+      "trigger": "minecraft:impossible"
+    },
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
@@ -106,6 +109,9 @@
     "mediterranean_damselfish": {
       "trigger": "minecraft:impossible"
     },
+    "mediterranean_moray": {
+      "trigger": "minecraft:impossible"
+    },
     "mediterranean_rainbow_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -122,6 +128,12 @@
       "trigger": "minecraft:impossible"
     },
     "oriental_sweetlips": {
+      "trigger": "minecraft:impossible"
+    },
+    "ornate_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "painted_comber": {
       "trigger": "minecraft:impossible"
     },
     "pollack": {
@@ -161,6 +173,12 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "striped_red_mullet": {
+      "trigger": "minecraft:impossible"
+    },
+    "swallowtail_seaperch": {
       "trigger": "minecraft:impossible"
     },
     "tambaqui": {

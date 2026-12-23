@@ -10,8 +10,10 @@ Recipes, tags, loot tables and advancements differ in folder and format between 
 import argparse
 import gzip
 import json
+import os
 import struct
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +32,8 @@ KEY = (255, 0, 255)
 LARGE = 512
 MALE = "_male"
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
+# These are cut into arms, and neither vanilla nor other mods should take them for fish.
+OCTOPUSES = ["common_octopus"]
 
 
 class Version:
@@ -118,6 +122,102 @@ def fillet(flesh, seam, edge):
     return shrink(Image.fromarray(pixels, "RGBA"), SIZE)
 
 
+def arm(skin, sucker, edge):
+    """An arm of an octopus, cut off at the thick end and curled at the thin one, with its suckers on the inside."""
+    n = SIZE * 16
+    y, x = np.mgrid[0:n, 0:n] / n
+    pixels = np.zeros((n, n, 4), np.uint8)
+    # A straight piece from the lower left that runs into a spiral.
+    turn = np.linspace(0, 1, 400)
+    angle = np.pi * (0.75 - 2.0 * turn)
+    radius = 0.27 * (1 - 0.62 * turn)
+    bend = np.stack([0.60 + radius * np.cos(angle), 0.38 - radius * np.sin(angle)], 1)
+    start = bend[0]
+    straight = np.linspace((0.16, 0.86), start, 200)[:-1]
+    way = np.concatenate([straight, bend])
+    length = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(way, axis=0).T))])
+    share = length / length[-1]
+    half = 0.115 * (1 - share) ** 0.75 + 0.022
+    for i in range(len(way)):
+        distance = np.hypot(x - way[i, 0], y - way[i, 1])
+        rim = (distance < half[i]) & (pixels[..., 3] == 0)
+        pixels[rim] = (*edge, 255)
+    ahead = np.gradient(way, axis=0)
+    ahead /= np.maximum(np.hypot(*ahead.T), 1e-9)[:, None]
+    inside = np.stack([-ahead[:, 1], ahead[:, 0]], 1)
+    for i in range(len(way)):
+        distance = np.hypot(x - way[i, 0], y - way[i, 1])
+        pixels[distance < half[i] * 0.72] = (*skin, 255)
+    for at in np.arange(0.05, 0.86, 0.105):
+        i = int(np.searchsorted(share, at))
+        centre = way[i] + inside[i] * half[i] * 0.42
+        pixels[np.hypot(x - centre[0], y - centre[1]) < half[i] * 0.4] = (*sucker, 255)
+    return shrink(Image.fromarray(pixels, "RGBA"), SIZE)
+
+
+def octopus():
+    """An octopus from the front. Its model has too many thin arms to stay recognisable in so few pixels, so this one is drawn."""
+    n = SIZE * 16
+    y, x = np.mgrid[0:n, 0:n] / n
+    skin, pale, dark = (np.array(colour, float) for colour in ((158, 104, 64), (206, 160, 108), (76, 48, 36)))
+    colour = np.zeros((n, n, 3))
+    inside = np.zeros((n, n), bool)
+
+    def paint(shape, core, light):
+        """A rounded part with a dark edge, lit from the upper left."""
+        colour[shape] = dark
+        shade = np.clip(light, 0, 1)[..., None]
+        colour[core] = (skin * (1 - shade) + pale * shade)[core]
+        inside[shape] = True
+
+    def limb(points, thick, thin):
+        """An arm through the given points, thinner towards its tip."""
+        points = np.array(points, float)
+        at = np.linspace(0, len(points) - 1, 160)
+        # Catmull-Rom, so that the arm bends smoothly.
+        i = np.minimum(at.astype(int), len(points) - 2)
+        t = (at - i)[:, None]
+        a, b, c, d = points[np.maximum(i - 1, 0)], points[i], points[i + 1], points[np.minimum(i + 2, len(points) - 1)]
+        way = 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t**2 + (3 * b - a - 3 * c + d) * t**3)
+        shape, core = np.zeros((n, n), bool), np.zeros((n, n), bool)
+        light = np.zeros((n, n))
+        for place, half in zip(way, np.linspace(thick, thin, len(way))):
+            distance = np.hypot(x - place[0], y - place[1])
+            shape |= distance < half
+            core |= distance < half - 0.022
+            light = np.where(distance < half, np.maximum(light, 0.25 + 0.55 * ((place[0] - x) + (place[1] - y)) / half), light)
+        paint(shape, core, light)
+
+    for side in (-1, 1):
+        for points, thick in (
+            (((0.08, 0.58), (0.24, 0.62), (0.37, 0.52), (0.43, 0.61), (0.37, 0.67)), 0.062),
+            (((0.09, 0.64), (0.22, 0.78), (0.37, 0.76), (0.42, 0.86), (0.34, 0.90)), 0.064),
+            (((0.05, 0.66), (0.08, 0.84), (0.17, 0.92), (0.23, 0.87)), 0.066),
+        ):
+            limb([(0.5 + side * across, down) for across, down in points], thick, 0.028)
+    mantle = ((x - 0.5) / 0.215) ** 2 + ((y - 0.27) / 0.245) ** 2
+    head = ((x - 0.5) / 0.18) ** 2 + ((y - 0.56) / 0.16) ** 2
+    light = 0.45 + 1.5 * ((0.5 - x) + (0.27 - y))
+    paint((mantle < 1) | (head < 1), (mantle < 0.8) | (head < 0.74), light)
+    for across, down, size in ((0.42, 0.17, 0.03), (0.55, 0.13, 0.026), (0.60, 0.27, 0.032), (0.48, 0.30, 0.026), (0.40, 0.34, 0.024)):
+        colour[np.hypot(x - across, y - down) < size] = pale
+    for across in (0.375, 0.625):
+        eye = np.hypot(x - across, y - 0.53)
+        colour[eye < 0.075] = dark
+        colour[eye < 0.066] = (226, 190, 104)
+        colour[(np.abs(x - across) < 0.047) & (np.abs(y - 0.53) < 0.024)] = (20, 16, 16)
+        inside[eye < 0.075] = True
+    return shrink(Image.fromarray(np.dstack([colour, inside * 255]).astype(np.uint8), "RGBA"), SIZE)
+
+
+def octopus_in_bucket():
+    """Mantle and eyes above the rim of the bucket."""
+    icon = Image.new("RGBA", (SIZE, SIZE))
+    whole = octopus().crop((8, 0, 24, 22)).resize((9, 12), Image.NEAREST)
+    icon.alpha_composite(whole.crop((0, 0, 9, 11)), (12, 1))
+    return icon
+
+
 GUIDE = """
 ................
 ..kkkkkkkkkkk...
@@ -178,19 +278,32 @@ def guide_pages():
     return Image.fromarray(canvas, "RGBA")
 
 
+def animal_pictures(name):
+    """A species as an item and in the bucket."""
+    folder = ASSETS / "textures/item"
+    if name in OCTOPUSES:
+        octopus().save(folder / f"{name}.png")
+        octopus_in_bucket().save(folder / f"{name}_bucket.png")
+        return
+    for sex in sexes(name):
+        fish(name, SIZE, -35, sex).save(folder / f"{name}{sex}.png")
+        in_bucket(name, sex).save(folder / f"{name}_bucket{sex}.png")
+
+
 def pictures(species):
     folder = ASSETS / "textures/item"
     folder.mkdir(parents=True, exist_ok=True)
-    for name in species:
-        for sex in sexes(name):
-            fish(name, SIZE, -35, sex).save(folder / f"{name}{sex}.png")
-            in_bucket(name, sex).save(folder / f"{name}_bucket{sex}.png")
+    # Drawing the models takes seconds each. A few processes at once leave the computer room for a running game.
+    with ProcessPoolExecutor(max_workers=max(1, min(6, (os.cpu_count() or 2) // 2))) as pool:
+        list(pool.map(animal_pictures, species))
     guide_icon().save(folder / "field_guide.png")
     (ASSETS / "textures/gui").mkdir(exist_ok=True)
     guide_pages().save(ASSETS / "textures/gui/field_guide.png")
     world_map.sheet().save(ASSETS / "textures/gui/world_map.png")
     fillet((232, 190, 178), (246, 220, 210), (196, 140, 128)).save(folder / "raw_fish_fillet.png")
     fillet((226, 188, 132), (246, 226, 184), (158, 104, 54)).save(folder / "cooked_fish_fillet.png")
+    arm((186, 130, 126), (240, 220, 210), (128, 78, 84)).save(folder / "raw_octopus_arm.png")
+    arm((190, 84, 62), (244, 214, 176), (118, 44, 40)).save(folder / "cooked_octopus_arm.png")
 
 
 def models(species):
@@ -205,15 +318,15 @@ def models(species):
             model(f"{name}{sex}", f"{MOD}:item/{name}{sex}", male=male)
             model(f"{name}_bucket{sex}", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket{sex}", male=male)
     model("field_guide", f"{MOD}:item/field_guide")
-    model("raw_fish_fillet", f"{MOD}:item/raw_fish_fillet")
-    model("cooked_fish_fillet", f"{MOD}:item/cooked_fish_fillet")
+    for name in ("raw_fish_fillet", "cooked_fish_fillet", "raw_octopus_arm", "cooked_octopus_arm"):
+        model(name, f"{MOD}:item/{name}")
 
 
 # ---- data
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
@@ -222,12 +335,13 @@ def data(version, species):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})
 
     tag(MOD, "fish", fishes)
+    tag(MOD, "octopuses", [f"{MOD}:{name}" for name in OCTOPUSES])
     tag("minecraft", "fishes", [f"#{MOD}:fish", RAW, COOKED])
     for namespace, tags in version.common_tags.items():
         for name, values in tags.items():
             tag(namespace, name, values)
     if version is NEOFORGE:
-        tag("c", "buckets/entity_water", [f"{name}_bucket" for name in fishes])
+        tag("c", "buckets/entity_water", [f"{MOD}:{name}_bucket" for name in species])
 
     tag("minecraft", "bookshelf_books", [f"{MOD}:field_guide"])
 
@@ -237,17 +351,23 @@ def data(version, species):
     unlock(version, "field_guide", "minecraft:ink_sac", "minecraft:book", "minecraft:fishing_rod", f"#{MOD}:fish", group="tools")
     advancements(version, species)
 
-    version.write(MOD, "recipe", "raw_fish_fillet", {"type": f"{MOD}:fillet", "category": "misc"})
-    unlock(version, "raw_fish_fillet", f"#{MOD}:fish")
-    for kind, ticks, suffix in (("smelting", 200, ""), ("smoking", 100, "_from_smoking"), ("campfire_cooking", 600, "_from_campfire_cooking")):
-        recipe = {"type": f"minecraft:{kind}", "category": "food", "ingredient": {"item": RAW}, "result": {"id": COOKED} if version.singular else COOKED, "experience": 0.35, "cookingtime": ticks}
-        version.write(MOD, "recipe", f"cooked_fish_fillet{suffix}", recipe)
-        unlock(version, f"cooked_fish_fillet{suffix}", RAW)
+    for animals, kind, raw, cooked in (("fish", "fillet", "raw_fish_fillet", "cooked_fish_fillet"), ("octopuses", "octopus_arm", "raw_octopus_arm", "cooked_octopus_arm")):
+        version.write(MOD, "recipe", raw, {"type": f"{MOD}:{kind}", "category": "misc"})
+        unlock(version, raw, f"#{MOD}:{animals}")
+        cook(version, f"{MOD}:{raw}", cooked)
 
     loader = "neoforge" if version is NEOFORGE else "forge"
     version.write(loader, "loot_modifiers", "global_loot_modifiers", {"replace": False, "entries": [f"{MOD}:fishing"]})
     version.write(MOD, "loot_modifiers", "fishing", {"type": f"{MOD}:fishing", "conditions": [{"condition": f"{loader}:loot_table_id", "loot_table_id": "minecraft:gameplay/fishing"}]})
     structure(version.data / MOD / version.folder("structure") / "wildlifegametests.basin.nbt", (21, 8, 21), 3955 if version.singular else 3465)
+
+
+def cook(version, raw, cooked):
+    for kind, ticks, suffix in (("smelting", 200, ""), ("smoking", 100, "_from_smoking"), ("campfire_cooking", 600, "_from_campfire_cooking")):
+        result = f"{MOD}:{cooked}"
+        recipe = {"type": f"minecraft:{kind}", "category": "food", "ingredient": {"item": raw}, "result": {"id": result} if version.singular else result, "experience": 0.35, "cookingtime": ticks}
+        version.write(MOD, "recipe", f"{cooked}{suffix}", recipe)
+        unlock(version, f"{cooked}{suffix}", raw)
 
 
 def unlock(version, recipe, *items, group="food"):

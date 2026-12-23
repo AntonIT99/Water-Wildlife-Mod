@@ -50,10 +50,12 @@ import net.minecraft.util.RandomSource;
  *            how long a prick by its spines poisons a player, in seconds; {@link #NOT_VENOMOUS} if it has none
  * @param breathInterval
  *            how long it stays under between two breaths of air, in seconds; {@link #BREATHES_WATER} if its gills are enough
+ * @param body
+ *            what kind of body it has
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom, int breathInterval)
+    @Nullable Hunting hunting, int venom, int breathInterval, BodyPlan body)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -74,6 +76,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
             bodyWidth, mouthHeight, maleLength, hunting, NOT_VENOMOUS, BREATHES_WATER);
+    }
+
+    /** Of every fish. */
+    public FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
+        double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
+        @Nullable Hunting hunting, int venom, int breathInterval)
+    {
+        this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, BodyPlan.FISH);
     }
 
     public double massKilograms(double length)

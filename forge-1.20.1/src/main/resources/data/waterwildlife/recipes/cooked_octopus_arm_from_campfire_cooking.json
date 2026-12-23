@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "waterwildlife:raw_octopus_arm"
+  },
+  "result": "waterwildlife:cooked_octopus_arm",
+  "experience": 0.35,
+  "cookingtime": 600
+}

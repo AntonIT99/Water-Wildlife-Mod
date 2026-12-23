@@ -11,7 +11,7 @@ public final class Fillets
     private Fillets()
     {}
 
-    /** What the things on a crafting grid give: the fillets of the only fish on it, or nothing. */
+    /** What the things on a crafting grid give: the fillets of the only fish on it, the arms of the only octopus, or nothing. */
     public static ItemStack cut(Iterable<ItemStack> grid)
     {
         ItemStack fish = ItemStack.EMPTY;
@@ -24,6 +24,6 @@ public final class Fillets
             fish = stack;
         }
         WildSpecies species = WildlifeItems.speciesOf(fish);
-        return species == null ? ItemStack.EMPTY : new ItemStack(WildlifeItems.RAW_FISH_FILLET.get(), species.biology().fillets(FishStacks.length(species, fish)));
+        return species == null ? ItemStack.EMPTY : new ItemStack(WildlifeItems.rawMeat(species), species.biology().fillets(FishStacks.length(species, fish)));
     }
 }

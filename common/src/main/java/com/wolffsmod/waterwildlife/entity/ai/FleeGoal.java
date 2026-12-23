@@ -1,6 +1,5 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
-import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 
 import net.minecraft.util.Mth;
@@ -31,7 +30,7 @@ public class FleeGoal extends Goal
     public FleeGoal(WildFish fish)
     {
         this.fish = fish;
-        this.fear = fish.biology().swimStyle() == SwimStyle.RESTING ? TRUST : 1.0;
+        this.fear = fish.biology().swimStyle().staysOnBottom() ? TRUST : 1.0;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 

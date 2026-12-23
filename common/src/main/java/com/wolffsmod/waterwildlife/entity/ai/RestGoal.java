@@ -15,21 +15,19 @@ public class RestGoal extends Goal
     private static final int LONGEST_REST = 7200;
     /** Hunger makes it restless: it tries another place after a quarter of the time. */
     private static final int HUNGRY_HASTE = 4;
-    /** How often it feels for the ground, which someone may have dug away. */
-    private static final int FEEL_INTERVAL = 20;
     private static final int PLACES_TO_TRY = 5;
     private static final int LOOK_FROM_ABOVE = 2;
     /** As a multiple of its cruising speed. In open water it has no cover, so it does not linger there. */
     private static final double HASTE = 2.5;
 
     private final WildFish fish;
+    private final Landing landing;
     private int untilMove;
-    private int untilFeel;
-    private boolean lying;
 
     public RestGoal(WildFish fish)
     {
         this.fish = fish;
+        this.landing = new Landing(fish);
         this.untilMove = restingTime();
         setFlags(EnumSet.of(Flag.MOVE));
     }
@@ -44,9 +42,8 @@ public class RestGoal extends Goal
     @Override
     public void start()
     {
-        this.lying = false;
-        this.untilFeel = 0;
-        if (!Seabed.isUnder(this.fish))
+        this.landing.leave();
+        if (!this.landing.isOnGround())
             swimToNewPlace();
     }
 
@@ -66,18 +63,11 @@ public class RestGoal extends Goal
         if (this.untilMove <= 0)
         {
             this.untilMove = restingTime();
-            this.lying = false;
+            this.landing.leave();
             swimToNewPlace();
             return;
         }
-        if (!this.lying || this.untilFeel-- <= 0)
-        {
-            this.untilFeel = adjustedTickDelay(FEEL_INTERVAL);
-            this.lying = Seabed.isUnder(this.fish);
-        }
-        if (this.lying)
-            return;
-        Seabed.sinkOnto(this.fish);
+        this.landing.settle();
     }
 
     private int restingTime()
