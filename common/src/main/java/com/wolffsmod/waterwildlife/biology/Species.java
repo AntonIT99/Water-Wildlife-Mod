@@ -2218,10 +2218,11 @@ public final class Species
     /**
      * Length-weight relationship and lengths follow FishBase, which gives 45 cm without the tail fin as common and 104 as
      * the longest. It lives in schools close to the surface and hunts herring, sprat and sand eels. Speeds, size of the
-     * schools, prey sizes, daily ration, the share of strikes that hit and its rest at night are estimates.
+     * schools, prey sizes, daily ration, the share of strikes that hit and its rest at night are estimates. FishBase says that it leaps
+     * when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology GARFISH = new FishBiology("Belone belone", 60.0, 50.0, 25.0, 90.0, 0.001, 3.09, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY, SwimLevel.NEAR_SURFACE,
-        SwimStyle.CRUISING, 0.055, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.6, 0.5)).withGiants(104.0);
+        SwimStyle.CRUISING, 0.055, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.6, 0.5)).withGiants(104.0).withLeap(0.3, 1.0);
 
     /** Open water and coasts from Norway to Morocco, the Baltic, and the whole Mediterranean, near the surface. How plentiful it is, is an estimate. */
     public static final Habitat GARFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.35, 0.9, 400, 3, 0.3, 3.0, 2, 4)
