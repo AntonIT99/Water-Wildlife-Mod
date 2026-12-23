@@ -15,6 +15,7 @@
   "commands.waterwildlife.guide.revealed": "The field guide of %s now shows every species",
   "commands.waterwildlife.region.here": "%1$s: %2$s",
   "commands.waterwildlife.region.here_chosen": "%1$s: %2$s (set by command)",
+  "commands.waterwildlife.region.no_animals": "No fish settle in this dimension: see additionalDimensions in the config",
   "commands.waterwildlife.region.no_water": "There is no water here that fish settle in",
   "commands.waterwildlife.region.nobody": "No fish of %1$s suit this water (%2$s), so these fill in: %3$s",
   "commands.waterwildlife.region.reset": "%1$s: the world decides again, in %2$s squares of 256×256 blocks",

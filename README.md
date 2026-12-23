@@ -48,6 +48,7 @@ code against one version; `./gradlew build` checks both.
 | --- | --- | --- |
 | `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. The rod then catches them only where no fish of this mod lives. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
 | `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
+| `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
 | `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
 | `populations.enabled` | `true` | Waters remember what players take. If `false`, whatever is caught is simply replaced. |
@@ -328,6 +329,10 @@ that know nothing of Minecraft and are tested without it:
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those
 from a bucket and those with `PersistenceRequired`. The game rule `doMobSpawning` and the server option `spawn-animals` apply.
+
+Only the Overworld is settled, and the dimensions in `spawning.additionalDimensions` (`world/Dimensions`). There the same
+rules apply, so the climate has to suit a species, and water under a solid ceiling is not found. Animals that are left in
+a dimension taken off the list go once no player is near.
 
 ### Regions
 

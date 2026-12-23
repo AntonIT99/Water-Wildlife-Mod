@@ -95,7 +95,7 @@ public final class WildlifeSpawner
     {
         long start = System.nanoTime();
         Census census = takeCensus(level);
-        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals() && WildlifeConfig.maxAnimalsPerPlayer() > 0)
+        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals() && WildlifeConfig.maxAnimalsPerPlayer() > 0 && Dimensions.haveAnimals(level))
             for (ServerPlayer player : level.players())
                 if (!player.isSpectator())
                     settle(level, player, census);
@@ -152,7 +152,7 @@ public final class WildlifeSpawner
     private record Surroundings(List<Region> regions, Map<WildSpecies, Double> levels, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
     {}
 
-    private record Region(int x, int z, WaterSurvey survey, int realmSize, Map<WildSpecies, Integer> stock)
+    private record Region(int x, int z, WaterSurvey survey, int realmSize, boolean settled, Map<WildSpecies, Integer> stock)
     {}
 
     /** A region's stock, worked out again only when its water has been surveyed again or the config has changed. */
@@ -160,13 +160,14 @@ public final class WildlifeSpawner
     {
         WaterSurvey survey = this.surveyor.survey(level, x, z);
         Realms realms = realms(level);
+        boolean settled = Dimensions.haveAnimals(level);
         long key = ChunkPos.asLong(x, z);
         Region known = this.regions.get(key);
-        if (known != null && known.survey == survey && known.realmSize == realms.areaSize())
+        if (known != null && known.survey == survey && known.realmSize == realms.areaSize() && known.settled == settled)
             return known;
         if (this.regions.size() >= WaterSurveyor.MAX_REMEMBERED)
             this.regions.clear();
-        Region region = new Region(x, z, survey, realms.areaSize(), Stock.of(level.getSeed(), x, z, survey, realms, WildlifeEntities.species()));
+        Region region = new Region(x, z, survey, realms.areaSize(), settled, settled ? Stock.of(level.getSeed(), x, z, survey, realms, WildlifeEntities.species()) : Map.of());
         this.regions.put(key, region);
         return region;
     }
@@ -359,6 +360,9 @@ public final class WildlifeSpawner
     /** Notes that one of this species is gone from the water at this place. */
     public void taken(ServerLevel level, BlockPos pos, WildSpecies species)
     {
+        // A leftover from before the dimension was taken off the list.
+        if (!Dimensions.haveAnimals(level))
+            return;
         Region home = home(level, pos, species);
         Populations.of(level).lose(home.x, home.z, species, home.stock);
     }
@@ -400,6 +404,8 @@ public final class WildlifeSpawner
     /** The species in the water at this place, each with its share of its guild. Empty if none live there. */
     public Map<WildSpecies, Double> communityAt(ServerLevel level, BlockPos pos)
     {
+        if (!Dimensions.haveAnimals(level))
+            return Map.of();
         int regionX = regionOf(pos.getX());
         int regionZ = regionOf(pos.getZ());
         WaterSurvey survey = this.surveyor.survey(level, regionX, regionZ);

@@ -2,6 +2,10 @@ package com.wolffsmod.waterwildlife.platform;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.List;
+
 /** The common config, waterwildlife-common.toml. Keep names, defaults and comments equal in both versions. */
 public final class WildlifeConfig
 {
@@ -9,6 +13,7 @@ public final class WildlifeConfig
 
     private static final ForgeConfigSpec.BooleanValue DISABLE_VANILLA_FISH;
     private static final ForgeConfigSpec.IntValue MAX_ANIMALS_PER_PLAYER;
+    private static final ForgeConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ForgeConfigSpec.BooleanValue NATIVE_REGIONS;
     private static final ForgeConfigSpec.IntValue NATIVE_REGION_SIZE;
 
@@ -30,6 +35,10 @@ public final class WildlifeConfig
             "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.").define("disableVanillaFish", false);
         MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
             "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 100, 0, 400);
+        ADDITIONAL_DIMENSIONS = builder
+            .comment("Dimensions besides the Overworld where animals of this mod settle and bite, such as [\"twilightforest:twilight_forest\"].",
+                "Only for waters under an open sky, and where the climate suits them. Buckets and spawn eggs work in every dimension.")
+            .defineListAllowEmpty(List.of("additionalDimensions"), List::of, name -> name instanceof String text && ResourceLocation.tryParse(text) != null);
         NATIVE_REGIONS = builder.comment("Let each water have fish of one part of the real world only, such as Europe or North America, so that another lake far away has others.",
             "If false, species from all over the world live together wherever water and climate suit them.").define("nativeRegions", true);
         NATIVE_REGION_SIZE = builder
@@ -66,6 +75,11 @@ public final class WildlifeConfig
     public static int maxAnimalsPerPlayer()
     {
         return MAX_ANIMALS_PER_PLAYER.get();
+    }
+
+    public static List<? extends String> additionalDimensions()
+    {
+        return ADDITIONAL_DIMENSIONS.get();
     }
 
     public static boolean nativeRegions()

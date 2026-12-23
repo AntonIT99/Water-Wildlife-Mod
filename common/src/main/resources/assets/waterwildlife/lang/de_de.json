@@ -15,6 +15,7 @@
   "commands.waterwildlife.guide.revealed": "Der Naturführer von %s zeigt jetzt alle Arten",
   "commands.waterwildlife.region.here": "%1$s: %2$s",
   "commands.waterwildlife.region.here_chosen": "%1$s: %2$s (per Befehl festgelegt)",
+  "commands.waterwildlife.region.no_animals": "In dieser Dimension siedeln sich keine Fische an: siehe additionalDimensions in der Konfiguration",
   "commands.waterwildlife.region.no_water": "Hier gibt es kein Gewässer, in dem sich Fische ansiedeln",
   "commands.waterwildlife.region.nobody": "Für dieses Gewässer (%2$s) gibt es keine passenden Fische der Region %1$s. Dafür kommen: %3$s",
   "commands.waterwildlife.region.reset": "%1$s: wieder von der Welt bestimmt, in %2$s Feldern von 256×256 Blöcken",

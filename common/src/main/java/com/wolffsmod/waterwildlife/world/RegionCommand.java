@@ -44,6 +44,7 @@ public final class RegionCommand
     /** A square of 80 kilometres, so that a mistyped number does not stop the server. */
     private static final long MOST_CELLS = 100_000;
     private static final SimpleCommandExceptionType TURNED_OFF = new SimpleCommandExceptionType(Component.translatable(KEY + "turned_off"));
+    private static final SimpleCommandExceptionType NO_ANIMALS = new SimpleCommandExceptionType(Component.translatable(KEY + "no_animals"));
     private static final SimpleCommandExceptionType NO_WATER = new SimpleCommandExceptionType(Component.translatable(KEY + "no_water"));
     private static final Dynamic2CommandExceptionType TOO_LARGE = new Dynamic2CommandExceptionType((most, number) -> Component.translatable(KEY + "too_large", most, number));
 
@@ -79,8 +80,7 @@ public final class RegionCommand
     {
         ServerLevel level = source.getLevel();
         BlockPos pos = BlockPos.containing(source.getPosition());
-        if (WildlifeSpawner.realms(level).isMixed())
-            throw TURNED_OFF.create();
+        requireRegions(level);
         Map<Waters, Set<Realm>> here = WildlifeSpawner.of(level).realmsAt(level, pos);
         if (here.isEmpty())
             throw NO_WATER.create();
@@ -95,8 +95,7 @@ public final class RegionCommand
     private static int change(CommandSourceStack source, Collection<Long> cells, List<Waters> waters, @Nullable Realm realm) throws CommandSyntaxException
     {
         ServerLevel level = source.getLevel();
-        if (WildlifeSpawner.realms(level).isMixed())
-            throw TURNED_OFF.create();
+        requireRegions(level);
         waters.forEach(one -> ChosenRealms.of(level).choose(cells, one, realm));
         WildlifeSpawner spawner = WildlifeSpawner.of(level);
         spawner.realmsChanged(level, cells);
@@ -114,6 +113,14 @@ public final class RegionCommand
         return cells.size();
     }
 
+    private static void requireRegions(ServerLevel level) throws CommandSyntaxException
+    {
+        if (!Dimensions.haveAnimals(level))
+            throw NO_ANIMALS.create();
+        if (WildlifeSpawner.realms(level).isMixed())
+            throw TURNED_OFF.create();
+    }
+
     // ---- places
 
     private static int cell(int block)
@@ -123,8 +130,7 @@ public final class RegionCommand
 
     private static Collection<Long> areaAround(CommandSourceStack source) throws CommandSyntaxException
     {
-        if (WildlifeSpawner.realms(source.getLevel()).isMixed())
-            throw TURNED_OFF.create();
+        requireRegions(source.getLevel());
         BlockPos pos = BlockPos.containing(source.getPosition());
         Collection<Long> cells = new HashSet<>();
         WildlifeSpawner.realms(source.getLevel()).forEachCellOfArea(cell(pos.getX()), cell(pos.getZ()), (x, z) -> cells.add(ChunkPos.asLong(x, z)));

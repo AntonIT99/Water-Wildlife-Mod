@@ -20,6 +20,11 @@ mods ship, and from this mod's own tags where a biome needs correcting (see *Spa
 
 Checked in December 2026. Not looked at yet: Tectonic, William Wythers' Overhauled Overworld.
 
+## Dimensions
+
+Animals settle only in the Overworld. The config option `spawning.additionalDimensions` adds dimensions of other mods by
+their id. None has been looked at yet, so their climate may need correcting by tag.
+
 ## Keeping this list
 
 Update it in the same change that adds or corrects a mod's biomes in

@@ -731,6 +731,19 @@ public final class WildlifeGameTests
         });
     }
 
+    /** The End is temperate and would suit perch, but nobody has asked for animals there. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.dimensions")
+    public static void otherDimensionsStayEmptyUnlessListed(GameTestHelper helper)
+    {
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        helper.assertTrue(end != null && WildlifeConfig.additionalDimensions().isEmpty(), "Needs an End and the default config");
+        BlockPos lake = lake(end, FIRST_LAKE);
+        WildlifeSpawner spawner = WildlifeSpawner.of(end);
+        helper.assertTrue(spawner.kindAt(end, lake) != null, "The lake was not found");
+        helper.assertTrue(spawner.communityAt(end, lake).isEmpty(), "In the End live " + spawner.communityAt(end, lake).keySet());
+        helper.succeed();
+    }
+
     /** An administrator can give a water another part of the world, and take that back. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.regions")
     public static void aCommandChoosesTheRegion(GameTestHelper helper)
