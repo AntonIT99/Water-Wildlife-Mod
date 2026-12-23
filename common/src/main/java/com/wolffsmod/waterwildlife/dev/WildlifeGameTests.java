@@ -1311,6 +1311,8 @@ public final class WildlifeGameTests
     {
         // The world is kept from run to run, and on Forge the tanks always stand in the same place.
         fish(helper).forEach(Entity::discard);
+        // A kept fish swims after food that an earlier test dropped, and does not rest.
+        helper.getLevel().getEntitiesOfClass(ItemEntity.class, bounds(helper)).forEach(Entity::discard);
         // Without a player or a chunk that is kept loaded, a server stops moving animals after 300 ticks. An older
         // test world has such chunks, a new one may not.
         ChunkPos.rangeClosed(new ChunkPos(helper.absolutePos(BlockPos.ZERO)), new ChunkPos(helper.absolutePos(new BlockPos(WIDTH, 0, WIDTH))))
