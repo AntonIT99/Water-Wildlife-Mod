@@ -191,7 +191,7 @@ class EcologyTest
         Map<Fish, Integer> limited = Stock.withinBudget(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), 60);
         assertEquals(Map.of(PERCH, 29, ROACH, 10, PIKE, 2), limited);
         assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinBudget(Map.of(PERCH, 60, PIKE, 2), 0));
-        assertEquals(1.0 + Guild.DRIFTER.share(), List.of(Guild.values()).stream().mapToDouble(Guild::share).sum(), 1.0E-9);
+        assertEquals(1.0, List.of(Guild.values()).stream().filter(guild -> !guild.isOnTop()).mapToDouble(Guild::share).sum(), 1.0E-9);
     }
 
     /** Jellyfish come on top of the fish in a wide sea, but never on top of what the server may spend. */

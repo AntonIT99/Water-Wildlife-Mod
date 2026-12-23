@@ -30,6 +30,11 @@ public class ShoalGoal extends Goal
     private static final double HASTE_IN_TANK = 1.6;
     /** In a tank, in body lengths. */
     private static final double LEFT_BEHIND = 15.0;
+    /** Of very long animals, for which the distances in blocks above are too small. In body lengths. */
+    private static final double SEARCH_RADIUS_OF_HUGE = 3.0;
+    private static final double LOST_DISTANCE_OF_HUGE = 5.0;
+    /** The sea is flat for them: one at the usual height above the other would be in the air or in the ground. */
+    private static final double HUGE_ABOVE_EACH_OTHER = 0.1;
 
     private final WildFish fish;
     private int untilSearch;
@@ -54,7 +59,8 @@ public class ShoalGoal extends Goal
         if (this.untilSearch-- > 0)
             return false;
         this.untilSearch = reducedTickDelay(SEARCH_INTERVAL / 2 + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
-        for (WildFish other : this.fish.level().getEntitiesOfClass(this.fish.getClass(), this.fish.getBoundingBox().inflate(SEARCH_RADIUS),
+        for (WildFish other : this.fish.level().getEntitiesOfClass(this.fish.getClass(),
+            this.fish.getBoundingBox().inflate(this.fish.biology().isHuge() ? SEARCH_RADIUS_OF_HUGE * this.fish.lengthInBlocks() : SEARCH_RADIUS),
             candidate -> candidate.canLead(this.fish) && isWithUs(candidate)))
         {
             this.fish.follow(other);
@@ -74,7 +80,12 @@ public class ShoalGoal extends Goal
     public boolean canContinueToUse()
     {
         WildFish leader = this.fish.leader();
-        return leader != null && leader.isAlive() && !leader.isCaught() && this.fish.isInWater() && this.fish.distanceToSqr(leader) < LOST_DISTANCE * LOST_DISTANCE && isWithUs(leader);
+        return leader != null && leader.isAlive() && !leader.isCaught() && this.fish.isInWater() && this.fish.distanceToSqr(leader) < Mth.square(lostDistance()) && isWithUs(leader);
+    }
+
+    private double lostDistance()
+    {
+        return this.fish.biology().isHuge() ? LOST_DISTANCE_OF_HUGE * this.fish.lengthInBlocks() : LOST_DISTANCE;
     }
 
     @Override
@@ -115,7 +126,7 @@ public class ShoalGoal extends Goal
             target = leader.position();
 
         double distance = target.distanceTo(this.fish.position());
-        if (this.fish.horizontalCollision && distance > 1.0)
+        if (this.fish.horizontalCollision && distance > 1.0 && !this.fish.biology().isHuge())
         {
             this.fish.getNavigation().moveTo(leader, 1.5);
             return;
@@ -137,7 +148,7 @@ public class ShoalGoal extends Goal
     private Vec3 choosePlace()
     {
         var random = this.fish.getRandom();
-        Vec3 direction = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.5, random.nextGaussian()).normalize();
+        Vec3 direction = new Vec3(random.nextGaussian(), random.nextGaussian() * (this.fish.biology().isHuge() ? HUGE_ABOVE_EACH_OTHER : 0.5), random.nextGaussian()).normalize();
         return direction.scale(0.6 + 0.6 * random.nextDouble());
     }
 }

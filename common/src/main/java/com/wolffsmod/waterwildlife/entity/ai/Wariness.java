@@ -33,6 +33,9 @@ final class Wariness
         Tank tank = this.animal.tank();
         if (tank != null)
             return isTouchedIn(tank);
+        // Divers and boats come close to whales and whale sharks, which swim on. Only what hurts them drives them away.
+        if (this.animal.biology().isHuge())
+            return false;
         if (this.animal.biology().leap() != null && hearsBoat())
             return true;
         Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);

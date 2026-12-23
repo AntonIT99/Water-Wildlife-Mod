@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.biology.Defence;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
@@ -21,7 +22,9 @@ import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.PaceGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ReturnGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RoamGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
+import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import org.jetbrains.annotations.Nullable;
@@ -107,7 +110,9 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(0, new ReturnGoal(this));
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
-            this.goalSelector.addGoal(1, new AirGoal(this));
+            this.goalSelector.addGoal(1, isWhale() ? new BlowGoal(this) : new AirGoal(this));
+        if (biology().sieves())
+            this.goalSelector.addGoal(1, new SieveGoal(this));
         boolean burrows = biology().swimStyle() == SwimStyle.BURROWING;
         if (biology().activity() != Activity.DAY_AND_NIGHT && !burrows)
             this.goalSelector.addGoal(2, new SleepGoal(this));
@@ -124,7 +129,7 @@ public abstract class WildFish extends WildAnimal
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
         {
             // One that finds no ground to dig in has to swim on.
-            case CRUISING, BURROWING -> new CruiseGoal(this);
+            case CRUISING, BURROWING -> biology().isHuge() ? new RoamGoal(this) : new CruiseGoal(this);
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
@@ -136,6 +141,11 @@ public abstract class WildFish extends WildAnimal
     private boolean isTurtle()
     {
         return biology().body() == BodyPlan.TURTLE;
+    }
+
+    private boolean isWhale()
+    {
+        return biology().body() == BodyPlan.WHALE;
     }
 
     // ---- shoaling
@@ -262,7 +272,11 @@ public abstract class WildFish extends WildAnimal
     @Override
     public void goTo(Vec3 place, double speed)
     {
-        getNavigation().moveTo(place.x, place.y, place.z, speed);
+        // Paths are made for bodies that fit into a few blocks. For one like this the game would look at thousands.
+        if (biology().isHuge())
+            getMoveControl().setWantedPosition(place.x, place.y, place.z, speed);
+        else
+            getNavigation().moveTo(place.x, place.y, place.z, speed);
     }
 
     @Override
@@ -324,7 +338,7 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected void handleAirSupply(int air)
     {
-        if (isTurtle())
+        if (isTurtle() || isWhale())
             setAirSupply(getMaxAirSupply());
         else
             super.handleAirSupply(air);
@@ -339,7 +353,7 @@ public abstract class WildFish extends WildAnimal
             setPosture(Posture.FREE);
         if (this.leaping != null && isEffectiveAi())
             this.leaping.tick();
-        if (biology().body() != BodyPlan.OCTOPUS && !isTurtle() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
+        if (biology().body() != BodyPlan.OCTOPUS && !isTurtle() && !biology().isHuge() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             setOnGround(false);
@@ -401,13 +415,20 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : SoundEvents.COD_HURT;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isWhale() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : SoundEvents.COD_DEATH;
+        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isWhale() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
+    }
+
+    /** A dolphin's voice for a whale, but as deep as the game allows. */
+    @Override
+    public float getVoicePitch()
+    {
+        return isWhale() ? 0.5F : super.getVoicePitch();
     }
 
     @Override

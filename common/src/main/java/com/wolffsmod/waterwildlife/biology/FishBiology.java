@@ -69,11 +69,15 @@ import java.util.List;
  *            how it leaps out of the water when startled, or null if it does not
  * @param tentacles
  *            what hangs from the bell of a jellyfish, or null for all others
+ * @param blow
+ *            how a whale breathes out, or null for all others
+ * @param sieves
+ *            whether it now and then swims with its mouth open to filter its food from the water
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -90,6 +94,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
     private static final double PLAYER_BITE = 6.0;
     /** A fish of this weight, in kg, is one portion. */
     private static final double PORTION = 0.1;
+    /** In cm. */
+    private static final double HUGE = 500.0;
 
     /** Of most species, which have no venom and breathe with their gills. */
     public FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
@@ -106,7 +112,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -159,9 +165,42 @@ public record FishBiology(String scientificName, double modelLength, double typi
     private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
         @Nullable Tentacles tentacles)
     {
+        return with(maxLength, smallMales, body, defence, usualMaxLength, variants, leap, tentacles, this.blow, this.sieves);
+    }
+
+    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
+        @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves)
+    {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves);
+    }
+
+    /** The same facts for a whale. */
+    public FishBiology withBlow(Blow blow)
+    {
+        return with(this.maxLength, this.smallMales, BodyPlan.WHALE, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, blow, this.sieves);
+    }
+
+    /** The same animal, but one that now and then swims with its mouth open and filters its food from the water. */
+    public FishBiology withSieve()
+    {
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true);
+    }
+
+    /**
+     * Whether it is so long that it needs room along its whole body, can be hit piece by piece, turns slowly and is seen from
+     * afar. Of the species, not of one animal, for it decides what the animal is made of.
+     */
+    public boolean isHuge()
+    {
+        return this.typicalLength >= HUGE;
+    }
+
+    /** Whether players get nothing for its death, and a rod does not catch it. Nobody carries home a fish of ten tonnes, and those are protected. */
+    public boolean isSpared()
+    {
+        return this.body.isSpared() || isHuge();
     }
 
     public boolean isJellyfish()

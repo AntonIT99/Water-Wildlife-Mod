@@ -84,7 +84,7 @@ public final class Catches
     private static Map<WildSpecies, Double> chances(ServerLevel level, BlockPos pos)
     {
         Map<WildSpecies, Double> chances = BaitDraw.chances(WildlifeSpawner.of(level).communityAt(level, pos), species -> species.biology().activity().isResting(level));
-        chances.keySet().removeIf(species -> species.biology().body().isSpared());
+        chances.keySet().removeIf(species -> species.biology().isSpared());
         return chances;
     }
 

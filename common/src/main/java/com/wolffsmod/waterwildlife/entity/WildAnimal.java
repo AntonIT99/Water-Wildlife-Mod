@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.animation.Playback;
+import com.wolffsmod.waterwildlife.biology.Blow;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
@@ -82,6 +83,18 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     /** The least part of an item that it eats. */
     private static final double SMALLEST_BITE = 0.1;
     private static final Posture[] POSTURES = Posture.values();
+    private static final int MOST_PARTS = 8;
+    /** How thick a very long animal still is at the end of its tail, as a share of its greatest width. */
+    private static final double TAIL = 0.3;
+    /** How far fins and flukes reach out beyond the body, as a share of its length. For drawing only. */
+    private static final double FINS = 0.15;
+    /** Tells the clients that a whale breathes out. Vanilla's own numbers end well below. */
+    private static final byte BLOW_EVENT = 100;
+    private static final int BLOW_TICKS = 14;
+    /** Particles per tick for each block that the blow rises. */
+    private static final double DROPLETS = 2.5;
+    /** Blocks that most particles of a cloud cover for every block per tick they start with: they lose a twenty-fifth of their speed each tick, and vanish after about 25. */
+    private static final double DRIFT = 15.0;
 
     @Nullable
     private Vec3 threat;
@@ -100,6 +113,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private int heldTicks;
     private int untilPrick;
     private int breathTicks;
+    /** Client only: for how long its breath still leaves the blowhole. */
+    private int blowTicks;
     private int strikes;
     private int catches;
     private boolean fromBucket;
@@ -109,6 +124,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     protected WildAnimal(EntityType<? extends WildAnimal> type, Level level)
     {
         super(type, level);
+        if (biology().isHuge())
+            createParts(Mth.clamp((int) Math.round(biology().body().extent() / biology().bodyWidth()), 3, MOST_PARTS));
         setLength(biology().typicalLength());
         // Not saved, for a breath more or less on loading makes no difference.
         this.breathTicks = this.random.nextInt((int) (biology().breathInterval() * TICKS_PER_SECOND) + 1);
@@ -454,7 +471,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     /** Frightens this animal and those near it: a shoal scatters as one. */
     public void startle(Vec3 from)
     {
-        for (WildAnimal fish : level().getEntitiesOfClass(getClass(), getBoundingBox().inflate(STARTLE_RADIUS)))
+        for (WildAnimal fish : level().getEntitiesOfClass(getClass(), getBoundingBox().inflate(biology().isHuge() ? 2.0 * lengthInBlocks() : STARTLE_RADIUS)))
             // Those in the next tank have not noticed anything.
             if (tank() == null || tank().contains(fish.blockPosition()))
                 fish.frighten(from);
@@ -464,7 +481,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void frighten(Vec3 from)
     {
         this.threat = from;
-        this.fleeTicks = 40 + this.random.nextInt(30);
+        // It takes tonnes a while to gather speed.
+        this.fleeTicks = (40 + this.random.nextInt(30)) * (biology().isHuge() ? 4 : 1);
     }
 
     /** How long it will still be afraid, in ticks. */
@@ -500,6 +518,13 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
 
     @Override
     public boolean isPickable()
+    {
+        // Its parts are, all along its body.
+        return !isMultipartEntity() && canBeTouched();
+    }
+
+    @Override
+    public boolean canBeTouched()
     {
         return !isHidden() && super.isPickable();
     }
@@ -664,6 +689,46 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         this.breathTicks = 0;
     }
 
+    /** Where a whale breathes, or the mouth of all others. */
+    public Vec3 blowhole()
+    {
+        Blow blow = biology().blow();
+        return blow == null ? mouth() : position().add(0.0, blow.up() * lengthInBlocks(), 0.0).add(heading().scale(blow.ahead() * lengthInBlocks()));
+    }
+
+    /** Breathes out for all to see and hear. */
+    public void blow()
+    {
+        level().broadcastEntityEvent(this, BLOW_EVENT);
+        playSound(SoundEvents.PLAYER_BREATH, 2.0F, 0.5F);
+        playSound(SoundEvents.FISHING_BOBBER_SPLASH, 0.6F, 0.5F);
+    }
+
+    @Override
+    public void handleEntityEvent(byte event)
+    {
+        if (event == BLOW_EVENT)
+            this.blowTicks = BLOW_TICKS;
+        else
+            super.handleEntityEvent(event);
+    }
+
+    /** The cloud above a whale, dense at first and thinner as the lungs empty. Drawn from farther away than other particles, as it is what one looks out for. */
+    private void showBlow(Blow blow)
+    {
+        Vec3 from = blowhole();
+        Vec3 ahead = Vec3.directionFromRotation(0.0F, getYRot());
+        Vec3 way = blow.slanted() ? ahead.add(ahead.z, 0.0, -ahead.x).normalize().add(0.0, 1.0, 0.0).normalize() : new Vec3(0.0, 1.0, 0.0);
+        double height = blow.height() * sizeScale();
+        double fastest = height / DRIFT * this.blowTicks / BLOW_TICKS;
+        for (int i = 0; i < DROPLETS * height; i++)
+        {
+            double speed = fastest * (0.2 + 0.8 * this.random.nextDouble());
+            Vec3 drift = way.scale(speed).add(new Vec3(this.random.nextGaussian(), this.random.nextGaussian(), this.random.nextGaussian()).scale(0.1 * speed));
+            level().addParticle(ParticleTypes.CLOUD, true, from.x, from.y, from.z, drift.x, drift.y, drift.z);
+        }
+    }
+
     // ---- movement
 
     /** A fast start in this direction. */
@@ -702,7 +767,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     protected AABB makeBoundingBox()
     {
-        return this.moving ? getDimensions(getPose()).makeBoundingBox(position()) : outline();
+        // A very long one always keeps the small box: its parts are hit in its place, and the game looks at every block of water inside the box.
+        return this.moving || biology().isHuge() ? getDimensions(getPose()).makeBoundingBox(position()) : outline();
     }
 
     /**
@@ -718,6 +784,31 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         double halfX = Math.max(width, length * Math.abs(Math.sin(yaw))) / 2.0;
         double halfZ = Math.max(width, length * Math.abs(Math.cos(yaw))) / 2.0;
         return new AABB(getX() - halfX, getY(), getZ() - halfZ, getX() + halfX, getY() + getBbHeight(), getZ() + halfZ);
+    }
+
+    /** Its own box is but the middle of a very long one, which would vanish as soon as that is off the screen. */
+    @Override
+    public AABB getBoundingBoxForCulling()
+    {
+        if (!biology().isHuge())
+            return super.getBoundingBoxForCulling();
+        double fins = FINS * lengthInBlocks();
+        double tilt = Math.abs(heading().y) * 0.5 * bodyLength();
+        return outline().inflate(fins, fins + tilt, fins);
+    }
+
+    /** Lines its parts up from tail to snout. They are as wide as the body there, and the tail tapers. */
+    private void placeParts()
+    {
+        int count = getParts().length;
+        double width = lengthInBlocks() * biology().bodyWidth();
+        for (int i = 0; i < count; i++)
+        {
+            double along = (i + 0.5) / count - 0.5;
+            double thickness = Mth.clamp(1.0 + 2.0 * (1.0 - TAIL) * (along + 0.1), TAIL, 1.0);
+            Vec3 middle = position().add(0.0, 0.5 * getBbHeight(), 0.0).add(heading().scale(along * bodyLength()));
+            getParts()[i].place(middle.add(0.0, -0.5 * thickness * getBbHeight(), 0.0), Math.max(thickness * width, bodyLength() / count * 0.75), thickness * getBbHeight());
+        }
     }
 
     /**
@@ -740,8 +831,15 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         super.tick();
         // Moving renews the box, turning on the spot does not.
         setBoundingBox(makeBoundingBox());
+        if (isMultipartEntity())
+            placeParts();
         if (level().isClientSide())
         {
+            if (this.blowTicks > 0 && biology().blow() != null)
+            {
+                showBlow(biology().blow());
+                this.blowTicks--;
+            }
             double moved = Math.sqrt(Mth.square(getX() - this.xo) + Mth.square(getY() - this.yo) + Mth.square(getZ() - this.zo));
             this.visibleSpeed += (float) (moved * TICKS_PER_SECOND / lengthInBlocks() - this.visibleSpeed) * SPEED_SMOOTHING;
         }
@@ -768,7 +866,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public String openMouthAnimation()
     {
         // The beak of an octopus is out of sight below its arms.
-        return (biology().hunting() != null || breathesAir()) && biology().body() != BodyPlan.OCTOPUS ? animationPrefix() + "gape" : null;
+        return (biology().hunting() != null || breathesAir() || biology().sieves()) && biology().body() != BodyPlan.OCTOPUS ? animationPrefix() + "gape" : null;
     }
 
     /** How far it is in its movements, in ticks. Only the differences count. */

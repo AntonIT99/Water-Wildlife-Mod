@@ -8,8 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -168,16 +168,23 @@ public class AirGoal extends Goal
     @Nullable
     private Vec3 surfaceAbove(Vec3 place)
     {
+        return surfaceAbove(this.fish.level(), place);
+    }
+
+    /** Where the water ends above this place, or null if there is a roof or ice, or no water at all. */
+    @Nullable
+    static Vec3 surfaceAbove(Level level, Vec3 place)
+    {
         BlockPos.MutableBlockPos pos = BlockPos.containing(place).mutable();
-        if (!isWater(pos))
+        if (!OpenWater.isWater(level, pos))
             return null;
         for (int height = 0; height < SEARCH_HEIGHT; height++)
         {
-            double top = pos.getY() + this.fish.level().getFluidState(pos).getHeight(this.fish.level(), pos);
+            double top = pos.getY() + level.getFluidState(pos).getHeight(level, pos);
             pos.move(0, 1, 0);
-            if (this.fish.level().getBlockState(pos).isAir())
+            if (level.getBlockState(pos).isAir())
                 return new Vec3(place.x, top, place.z);
-            if (!isWater(pos))
+            if (!OpenWater.isWater(level, pos))
                 return null;
         }
         return null;
@@ -185,6 +192,6 @@ public class AirGoal extends Goal
 
     private boolean isWater(BlockPos pos)
     {
-        return this.fish.level().getFluidState(pos).is(FluidTags.WATER);
+        return OpenWater.isWater(this.fish.level(), pos);
     }
 }

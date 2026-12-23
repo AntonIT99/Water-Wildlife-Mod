@@ -18,6 +18,7 @@ public class FleeGoal extends Goal
     /** One that lies on the bottom trusts its camouflage until it is nearly touched. */
     private static final double TRUST = 0.4;
     private static final int PLACES_TO_COMPARE = 8;
+    private static final int SEARCH_INTERVAL_OF_HUGE = 60;
 
     private final WildFish fish;
     private final Wariness wariness;
@@ -80,6 +81,14 @@ public class FleeGoal extends Goal
         // After every search, not only a failed one: in a tight pond the way found may end where it began.
         this.untilSearch = adjustedTickDelay(SEARCH_INTERVAL + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
         Tank tank = this.fish.tank();
+        if (tank == null && this.fish.biology().isHuge())
+        {
+            this.untilSearch = adjustedTickDelay(SEARCH_INTERVAL_OF_HUGE);
+            Vec3 way = OpenWater.findWay(this.fish, threat);
+            if (way != null)
+                this.fish.goTo(way, this.fish.burst());
+            return;
+        }
         Vec3 refuge = tank != null ? farthestFrom(threat, tank) : DefaultRandomPos.getPosAway(this.fish, 7, 3, threat);
         if (refuge == null)
             return;

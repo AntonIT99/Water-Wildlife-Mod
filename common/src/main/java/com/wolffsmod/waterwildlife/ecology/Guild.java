@@ -4,19 +4,34 @@ package com.wolffsmod.waterwildlife.ecology;
 public enum Guild
 {
     SMALL_FISH(0.65), LARGE_FISH(0.12), PREDATOR(0.08), BOTTOM_DWELLER(0.15),
-    /** Jellyfish. They come on top of what a water holds, but what the server may spend on them the small fish give up. */
-    DRIFTER(0.08);
+    /** Jellyfish. */
+    DRIFTER(0.08, true),
+    /** Whales and whale sharks, too few to compete with other large fish. */
+    GIANT(0.05, true);
 
     private final double share;
+    private final boolean onTop;
 
     Guild(double share)
     {
+        this(share, false);
+    }
+
+    Guild(double share, boolean onTop)
+    {
         this.share = share;
+        this.onTop = onTop;
     }
 
     /** Part of all animals of a water that belongs to this guild. */
     public double share()
     {
         return this.share;
+    }
+
+    /** Whether they come on top of what a water holds. What the server may spend on them the small fish give up. */
+    public boolean isOnTop()
+    {
+        return this.onTop;
     }
 }

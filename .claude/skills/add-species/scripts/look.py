@@ -27,15 +27,22 @@ def main():
     every = {species: facts(species) for species in options.species}
     bridge = Bridge(options.port)
     bridge.world(preset='flat')
+    # Wide and deep enough for the row of sizes. The usual tank is enough for all but giants.
+    longest = max(of[3] for of in every.values()) / 100
+    wide, back, top = 14, 14, -53
+    if longest > 5:
+        wide, back, top = int(1.6 * longest + 8), int(2.3 * longest + 8), int(-52 + 0.4 * longest)
+        bridge.command('gamerule commandModificationBlockLimit 2000000', f'forceload add {-wide - 1} {-back - 1} {wide + 1} {back + 1}')
+        bridge.wait(100)
     bridge.command('gamerule doMobSpawning false', 'gamerule doMobLoot false', 'effect give @s minecraft:night_vision infinite 0 true',
-                   'fill -15 -61 -15 15 -53 15 minecraft:stone', 'fill -14 -60 -14 14 -53 14 minecraft:water', 'fill -14 -61 -14 14 -61 14 minecraft:sand',
-                   'fill -8 -60 8 8 -60 10 minecraft:seagrass replace minecraft:water')
+                   f'fill {-wide - 1} -61 {-back - 1} {wide + 1} {top} {back + 1} minecraft:stone', f'fill {-wide} -60 {-back} {wide} {top} {back} minecraft:water',
+                   f'fill {-wide} -61 {-back} {wide} -61 {back} minecraft:sand', 'fill -8 -60 8 8 -60 10 minecraft:seagrass replace minecraft:water')
     bridge.wait(60)
     for species, of in every.items():
-        look(bridge, species, of, options.folder, wanted)
+        look(bridge, species, of, options.folder, wanted, top)
 
 
-def look(bridge, species, of, folder, wanted):
+def look(bridge, species, of, folder, wanted, top=-53):
     latin, model, smallest, largest, shoal, mouth, hanging = of
     kind = 'waterwildlife:' + species
 
@@ -65,7 +72,7 @@ def look(bridge, species, of, folder, wanted):
         bridge.command('kill @e[type=!player]')
         bridge.wait(5)
 
-    bridge.command('gamerule sendCommandFeedback false', 'gamemode spectator', 'fill -3 -52 -3 3 -52 3 minecraft:air')
+    bridge.command('gamerule sendCommandFeedback false', 'gamemode spectator', f'fill -3 {top + 1} -3 3 {top + 1} 3 minecraft:air')
     clear()
 
     size = model / 100
@@ -120,10 +127,10 @@ def look(bridge, species, of, folder, wanted):
         clear()
 
     if 'land' in wanted:
-        bridge.command('fill -3 -52 -3 3 -52 3 minecraft:smooth_sandstone')
-        still(0.5, 0.5, largest, y=-51)
+        bridge.command(f'fill -3 {top + 1} -3 3 {top + 1} 3 minecraft:smooth_sandstone')
+        still(0.5, 0.5, largest, y=top + 2)
         bridge.wait(20)
-        photo('land', 0.5, -51 + 0.9 * largest / 100, 0.5 - 0.7 * largest / 100, 0, 50)
+        photo('land', 0.5, top + 2 + 0.9 * largest / 100, 0.5 - 0.7 * largest / 100, 0, 50)
         clear()
 
     if 'guide' in wanted:

@@ -80,7 +80,7 @@ Search the web for what is still missing. The code needs:
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea, cave; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
-| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
+| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `GIANT` from about 5 m on, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
 | What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
 
 Sources contradict each other. For looks, trust photos over text: Wikipedia gives the saddled seabream
@@ -108,12 +108,13 @@ Our guide for the brief:
 | up to 20 cm | 280 | 90–120 |
 | up to 50 cm | 360 | 110–150 |
 | longer, or with large unusual fins | 600 | 110–150 |
+| from 5 m | 900 | 150–200 |
 
 Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do not save on the rounded cross-section,
 the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
 
 The brief assumes the body plan of a typical fish. A flatfish lying on its side is
-`.withBody(BodyPlan.FLATFISH)`. A ray, eel, seahorse, jellyfish or whale needs other
+`.withBody(BodyPlan.FLATFISH)`. A ray, eel or seahorse needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
 species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
 takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how
@@ -123,6 +124,12 @@ A jellyfish is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.
 count the width of its bell. `tools/species/jellykit.py` builds bells, arms and tentacles, `moon_jellyfish.py` is the example, and
 `JELLYFISHES` in `tools/items.py` lists it. Its movements are `idle`, `swim`, `flop` and `book`, which draws in long tentacles for the
 page of the guide. Its texture may have clear pixels, so look at it against open water and against the ground.
+
+A whale is `.withBlow(new Blow(…))`, which also sets `BodyPlan.WHALE`. Its tail beats up and down, `gape` opens the lower jaw, and `flop` is a slow
+heave on land. Ask the agent where the blowhole is, ahead of the middle and above the origin, as shares of the length. Every species from 5 m on is a giant
+by itself; "Giants" in the README says what that changes. In `WildlifeEntities` it is registered with `giant(…)`, its box is as wide and high as the
+body, not 0.65 × the length, and `GIANTS` in `tools/items.py` lists it. `highest` in its `Habitat` has to exceed the height of its body, and
+`withAtMost` keeps it rare. Look for it in the game in deep water that is really wide.
 
 Some animals need movements beyond the usual ones, which `WildFish` plays by the `Posture`. Ask for them in the brief:
 
@@ -238,6 +245,8 @@ running shows the old build, and that has cost hours.
   the ground too.
   Visit warm seas by these coordinates, never with `--biomes warm_ocean`: seed 1 has none near its start, and the
   search blocked the server until the client hung.
+  A script of your own should wait some 500 ticks before it leaves a world, and `timeout` should not cut it off: leaving while chunks
+  still load can catch Minecraft in an endless loop at "Saving worlds". Then end that client by its process id; it is no fault of ours.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
 - **Region:** `--region` gives the waters visited one of the species' own realms; without it, most places belong to others and

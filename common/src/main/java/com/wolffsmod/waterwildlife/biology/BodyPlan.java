@@ -21,7 +21,12 @@ public enum BodyPlan
      * Its length is the width of the bell, or of the float of a man o' war. It has no head and no fear, drifts instead of
      * swimming to a goal, lies still when stranded, and neither hunter nor angler has a use for it.
      */
-    JELLYFISH(1.0, 0.0);
+    JELLYFISH(1.0, 0.0),
+    /**
+     * Beats its tail up and down, breathes air through a blowhole and does not suffocate on land, where it lies helpless. Killing one yields nothing
+     * and no angler gets one, because whales are protected.
+     */
+    WHALE(1.0, BodyPlan.NEAR_THE_FRONT);
 
     private static final double NEAR_THE_FRONT = 0.42;
 
@@ -49,6 +54,6 @@ public enum BodyPlan
     /** Whether players get nothing for its death, and a rod does not catch it. */
     public boolean isSpared()
     {
-        return this == TURTLE;
+        return this == TURTLE || this == WHALE;
     }
 }

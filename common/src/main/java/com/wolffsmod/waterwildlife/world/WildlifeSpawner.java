@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.world;
 
+import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
@@ -10,6 +11,7 @@ import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
+import com.wolffsmod.waterwildlife.entity.ai.OpenWater;
 import com.wolffsmod.waterwildlife.platform.NaturalSpawn;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -66,6 +68,12 @@ public final class WildlifeSpawner
     private static final double NEAREST = 24.0;
     private static final double FARTHEST = 80.0;
     private static final double REMOVED_BEYOND = 96.0;
+    /** Very long animals are seen from farther away, so they come and go farther off. */
+    private static final double NEAREST_HUGE = 64.0;
+    private static final double OUT_OF_VIEW_OF_HUGE = 76.0;
+    private static final double FARTHEST_HUGE = 96.0;
+    private static final double HUGE_REMOVED_BEYOND = 128.0;
+    private static final int COURSES_TRIED = 6;
     /** Someone who has just arrived finds the water alive, and is still looking at a loading screen. */
     private static final int ARRIVAL_TICKS = 100;
     private static final double NEAREST_ON_ARRIVAL = 10.0;
@@ -113,10 +121,19 @@ public final class WildlifeSpawner
     private static final class Census
     {
         private final Map<Long, Map<EntityType<?>, Integer>> regions = new HashMap<>();
+        private final List<WildAnimal> giants = new ArrayList<>();
 
         private void add(Entity entity)
         {
             this.regions.computeIfAbsent(ChunkPos.asLong(regionOf(entity.getX()), regionOf(entity.getZ())), key -> new HashMap<>()).merge(entity.getType(), 1, Integer::sum);
+            if (entity instanceof WildAnimal animal && animal.biology().isHuge())
+                this.giants.add(animal);
+        }
+
+        /** All that are not yet so far away that they go. One that has just left the regions around the player would else be replaced again and again. */
+        private int countGiants(ServerPlayer player, EntityType<?> type)
+        {
+            return (int) this.giants.stream().filter(giant -> giant.getType() == type && giant.distanceToSqr(player) < HUGE_REMOVED_BEYOND * HUGE_REMOVED_BEYOND).count();
         }
 
         private int count(int regionX, int regionZ, EntityType<?> type)
@@ -136,7 +153,7 @@ public final class WildlifeSpawner
             if (!(entity instanceof WildAnimal fish) || !fish.isSettled())
                 continue;
             Entity nearest = level.getNearestPlayer(fish, -1.0);
-            if (nearest != null && nearest.distanceToSqr(fish) > REMOVED_BEYOND * REMOVED_BEYOND)
+            if (nearest != null && nearest.distanceToSqr(fish) > Mth.square(fish.biology().isHuge() ? HUGE_REMOVED_BEYOND : REMOVED_BEYOND))
                 left.add(fish);
             else
                 census.add(fish);
@@ -260,6 +277,9 @@ public final class WildlifeSpawner
                     regions.add(region);
             }
         }
+        for (WildSpecies species : all)
+            if (species.biology().isHuge())
+                counts.put(species, census.countGiants(player, species.type().get()));
         present.replaceAll((species, amount) -> amount / belongs.get(species));
         // Only on the player's side of the ground: the caves below a lake would else use up what the lake may have.
         boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
@@ -278,13 +298,17 @@ public final class WildlifeSpawner
         for (WildSpecies species : missing)
         {
             EntityType<?> type = species.type().get();
-            List<Region> room = around.regions.stream().filter(region -> room(level, region, species) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
             int wanted = around.limits.get(species) - around.counts.get(species);
+            // Giants roam over all these regions. Bound to the player's own, they could never appear: all of it is too near.
+            boolean roams = species.biology().isHuge();
+            List<Region> room = roams
+                ? around.regions
+                : around.regions.stream().filter(region -> room(level, region, species) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
                 Vec3 place = findPlace(level, region.survey, species, arriving);
-                if (place != null && spawnGroup(level, species, place, Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
+                if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
                     return;
             }
         }
@@ -333,24 +357,26 @@ public final class WildlifeSpawner
         Vec3 place = new Vec3(column.x() + random.nextDouble(), column.surface() - below, column.z() + random.nextDouble());
         BlockPos pos = BlockPos.containing(place);
         // The chunk first: asking about a block in one that is not loaded would load it.
-        return level.isPositionEntityTicking(pos) && level.getFluidState(pos).is(FluidTags.WATER) && isUnnoticed(level, place, arriving) ? place : null;
+        return level.isPositionEntityTicking(pos) && level.getFluidState(pos).is(FluidTags.WATER) && isUnnoticed(level, place, arriving, species.biology()) ? place : null;
     }
 
     /** Whether a group can appear here without anyone seeing it happen, and near enough to be found. */
-    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving)
+    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving, FishBiology biology)
     {
+        boolean huge = biology.isHuge();
+        double nearest = arriving ? NEAREST_ON_ARRIVAL + (huge ? biology.typicalLength() / 100.0 : 0.0) : huge ? NEAREST_HUGE : NEAREST;
         boolean near = false;
         for (ServerPlayer player : level.players())
         {
             if (player.isSpectator())
                 continue;
             double distance = player.getEyePosition().distanceTo(place);
-            if (distance < (arriving ? NEAREST_ON_ARRIVAL : NEAREST))
+            if (distance < nearest)
                 return false;
-            if (!arriving && distance < OUT_OF_VIEW
+            if (!arriving && distance < (huge ? OUT_OF_VIEW_OF_HUGE : OUT_OF_VIEW)
                 && level.clip(new ClipContext(player.getEyePosition(), place, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS)
                 return false;
-            near |= distance < FARTHEST;
+            near |= distance < (huge ? FARTHEST_HUGE : FARTHEST);
         }
         return near;
     }
@@ -359,14 +385,14 @@ public final class WildlifeSpawner
     {
         Habitat habitat = species.habitat();
         int size = Math.min(most, level.random.nextIntBetweenInclusive(habitat.minGroup(), habitat.maxGroup()));
-        double spread = 0.25 * Math.cbrt(size);
+        double spread = (species.biology().isHuge() ? species.biology().typicalLength() / 100.0 : 0.25) * Math.cbrt(size);
         SpawnGroupData group = null;
         int spawned = 0;
         for (int tries = 0; tries < size * 3 && spawned < size; tries++)
         {
             RandomSource random = level.random;
             Vec3 at = spawned == 0 ? place : place.add(random.nextGaussian() * spread, random.nextGaussian() * spread * 0.5, random.nextGaussian() * spread);
-            if (species.biology().swimStyle() == SwimStyle.FLOATING)
+            if (species.biology().swimStyle() == SwimStyle.FLOATING || species.biology().isHuge())
                 at = new Vec3(at.x, place.y, at.z);
             WildAnimal fish = species.type().get().create(level);
             if (fish == null)
@@ -375,6 +401,8 @@ public final class WildlifeSpawner
             fish.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
             BlockPos pos = fish.blockPosition();
             if (!level.isPositionEntityTicking(pos) || !level.getFluidState(pos).is(FluidTags.WATER) || !level.noCollision(fish))
+                continue;
+            if (species.biology().isHuge() && !findCourse(fish, random))
                 continue;
             group = NaturalSpawn.prepare(fish, level, group);
             // The place was measured for a fish of the length the model has. A giant may not fit into it.
@@ -389,6 +417,20 @@ public final class WildlifeSpawner
                 break;
         }
         return spawned > 0;
+    }
+
+    /** Turns a very long animal so that it lies in the water from snout to tail. */
+    private static boolean findCourse(WildAnimal fish, RandomSource random)
+    {
+        for (int i = 0; i < COURSES_TRIED; i++)
+        {
+            float yaw = random.nextFloat() * 360.0F;
+            if (!OpenWater.fits(fish, fish.position(), yaw))
+                continue;
+            fish.moveTo(fish.getX(), fish.getY(), fish.getZ(), yaw, 0.0F);
+            return true;
+        }
+        return false;
     }
 
     // ---- what lives where

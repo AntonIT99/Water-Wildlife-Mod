@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -24,6 +25,8 @@ public final class Watching
     /** Around the middle of the screen, where a player looks. The spyglass shows hardly more than this. */
     private static final double ANGLE = 25.0;
     private static final double SPYGLASS_ANGLE = 6.0;
+    /** The middle of the longest animals may be so many blocks from the part in view, and they are seen from so much farther away. */
+    private static final double WHALE = 32.0;
 
     /** How many looks in a row each player has seen a species. By species, because in a shoal no fish stays in view for long. */
     private static final Map<ServerPlayer, Map<WildSpecies, Integer>> LOOKS_AT = new WeakHashMap<>();
@@ -69,7 +72,7 @@ public final class Watching
         Vec3 eye = player.getEyePosition();
         double range = range(player);
         double width = range * Math.sin(angle(player) * Mth.DEG_TO_RAD);
-        AABB view = new AABB(eye, eye.add(player.getLookAngle().scale(range))).inflate(width);
+        AABB view = new AABB(eye, eye.add(player.getLookAngle().scale(range))).inflate(Math.max(width, WHALE));
         Map<WildSpecies, WildAnimal> seen = new HashMap<>();
         for (WildAnimal fish : player.level().getEntitiesOfClass(WildAnimal.class, view, fish -> fish.isAlive() && fish.isWild() && !fish.isHidden() && isInCone(player, fish)))
             // The line of sight costs most, and one fish of a shoal is enough.
@@ -80,9 +83,20 @@ public final class Watching
 
     private static boolean isInCone(ServerPlayer player, WildAnimal fish)
     {
-        Vec3 way = fish.getBoundingBox().getCenter().subtract(player.getEyePosition());
+        if (!fish.isMultipartEntity())
+            return isInCone(player, fish.getBoundingBox().getCenter(), range(player));
+        // Whoever looks at the head of a whale has its middle far beside the view. It is also made out from farther away.
+        for (Entity part : fish.getParts())
+            if (isInCone(player, part.getBoundingBox().getCenter(), range(player) + fish.bodyLength()))
+                return true;
+        return false;
+    }
+
+    private static boolean isInCone(ServerPlayer player, Vec3 point, double range)
+    {
+        Vec3 way = point.subtract(player.getEyePosition());
         double distance = way.length();
-        return distance <= range(player) && way.dot(player.getLookAngle()) >= distance * Math.cos(angle(player) * Mth.DEG_TO_RAD);
+        return distance <= range && way.dot(player.getLookAngle()) >= distance * Math.cos(angle(player) * Mth.DEG_TO_RAD);
     }
 
     private static double range(ServerPlayer player)

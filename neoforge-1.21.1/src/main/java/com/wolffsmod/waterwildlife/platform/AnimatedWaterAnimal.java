@@ -31,6 +31,7 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
     private static final EntityDataAccessor<Byte> VARIANT = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.BYTE);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private BodyPart[] parts = {};
 
     protected AnimatedWaterAnimal(EntityType<? extends AnimatedWaterAnimal> type, Level level)
     {
@@ -49,6 +50,39 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
 
     /** Called once for every new individual, with why it spawned and what its group shares so far. */
     protected abstract SpawnGroupData onSpawn(MobSpawnType reason, @Nullable SpawnGroupData group);
+
+    /** Gives a very long animal pieces that are hit in place of its own box. Only its constructor may do so. */
+    protected void createParts(int count)
+    {
+        this.parts = new BodyPart[count];
+        for (int i = 0; i < count; i++)
+            this.parts[i] = new BodyPart(this);
+        // Client and server have to know the parts by the same numbers, so these follow the animal's own.
+        setId(ENTITY_COUNTER.getAndAdd(count + 1) + 1);
+    }
+
+    /** Whether a player can hit or touch it now. */
+    public abstract boolean canBeTouched();
+
+    @Override
+    public void setId(int id)
+    {
+        super.setId(id);
+        for (int i = 0; i < this.parts.length; i++)
+            this.parts[i].setId(id + i + 1);
+    }
+
+    @Override
+    public boolean isMultipartEntity()
+    {
+        return this.parts.length > 0;
+    }
+
+    @Override
+    public BodyPart[] getParts()
+    {
+        return this.parts;
+    }
 
     protected float syncedLength()
     {
