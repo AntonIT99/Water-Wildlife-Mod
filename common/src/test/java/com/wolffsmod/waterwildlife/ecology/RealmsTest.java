@@ -201,6 +201,41 @@ class RealmsTest
         }
     }
 
+    /** South America reaches from the tropics to Patagonia, and has fish of its own in each climate. */
+    @Test
+    void southAmericaNeedsNoFishOfOtherRegions()
+    {
+        for (double temperature : new double[]{0.25, 0.5, 0.8, 0.95, 2.0})
+        {
+            int lakes = 0;
+            for (int x = 0; x < 2000; x++)
+            {
+                Set<Realm> realms = realms(x, WaterKind.STILL, temperature);
+                if (realms.iterator().next() != Realm.SOUTH_AMERICA)
+                    continue;
+                assertEquals(Set.of(Realm.SOUTH_AMERICA), realms);
+                lakes++;
+            }
+            assertTrue(lakes > 100, lakes + " South American lakes at " + temperature);
+        }
+    }
+
+    /** The rivers at the foot of the Himalaya have a shoal and a hunter of their own. */
+    @Test
+    void temperateRiversOfSouthAsiaNeedNoFishOfOtherRegions()
+    {
+        int rivers = 0;
+        for (int x = 0; x < 2000; x++)
+        {
+            Set<Realm> realms = realms(x, WaterKind.RIVER, 0.8);
+            if (realms.iterator().next() != Realm.SOUTH_ASIA)
+                continue;
+            assertEquals(Set.of(Realm.SOUTH_ASIA), realms);
+            rivers++;
+        }
+        assertTrue(rivers > 100, rivers + " South Asian rivers");
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {
@@ -343,8 +378,9 @@ class RealmsTest
     @Test
     void visitorsFromTheSeaOpenNoRegionInland()
     {
+        List<Fish> onlyVisitorsInAfrica = ALL.stream().filter(fish -> fish.id().equals("flathead_grey_mullet") || !fish.habitat().realms().contains(Realm.AFRICA)).toList();
         for (int x = 0; x < 500; x++)
-            assertFalse(realms(x, WaterKind.RIVER, 0.8).contains(Realm.AFRICA));
+            assertFalse(REALMS.at(x, 3, WaterKind.RIVER, 0.8, onlyVisitorsInAfrica).contains(Realm.AFRICA));
     }
 
     /** Along a line, areas of 1500 blocks are crossed about every 1200, and not all of their neighbours differ. */

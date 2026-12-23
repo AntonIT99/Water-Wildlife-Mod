@@ -430,6 +430,36 @@ public final class Broods
         guessed(broods, "horned_golden_line_barbel", SpawningPlace.BOTTOM, 2.00);
         // Nothing found.
         guessed(broods, "pnar_mahseer", SpawningPlace.BOTTOM, 4.00);
+        // Wikipedia, FishBase: mature at one year; eggs on flooded plants of the shore.
+        published(broods, "common_galaxias", SpawningPlace.PLANTS, 1.00);
+        // Negro River: mature at 1-2 years, at about 25 cm; gathers over shallow water plants of the shore to spawn.
+        published(broods, "creole_perch", SpawningPlace.PLANTS, 1.50);
+        // FishBase and a study of the Pantanal: pits in shallow sand, guarded by the male; no age found.
+        estimated(broods, "trahira", SpawningPlace.BOTTOM, 1.50);
+        // Wikipedia: females at 4-5 years; migrates upstream and sheds drifting eggs.
+        published(broods, "golden_dorado", SpawningPlace.OPEN_WATER, 4.50);
+        // FishBase: hundreds of clear eggs, shed freely in the tank; no age found.
+        estimated(broods, "bloodfin_tetra", SpawningPlace.PLANTS, 0.80);
+        // Tasmania's fisheries service: males at 8-12 years, females at 10-20 and more; spawns once, in the Coral Sea.
+        published(broods, "short_finned_eel", SpawningPlace.OPEN_WATER, 14.00);
+        // FishBase: eggs attached to water plants and roots, mature at 3-4 cm; no age found.
+        estimated(broods, "eastern_rainbowfish", SpawningPlace.PLANTS, 0.80);
+        // Males defend a patch of the bottom where females lay single eggs; mature within months, no figure settled.
+        estimated(broods, "desert_pupfish", SpawningPlace.BOTTOM, 0.50);
+        // Colorado Parks and Wildlife: 5-7 years; gravel bars.
+        published(broods, "colorado_pikeminnow", SpawningPlace.BOTTOM, 6.00);
+        // US Fish and Wildlife Service: 3-4 years; over gravel and cobble.
+        published(broods, "razorback_sucker", SpawningPlace.BOTTOM, 4.00);
+        // Nothing found; place as in its smaller relative, the African tigerfish.
+        guessed(broods, "goliath_tigerfish", SpawningPlace.PLANTS, 5.00);
+        // FishBase: males at 6.4 years, females at 9; gravel beds.
+        published(broods, "largemouth_yellowfish", SpawningPlace.BOTTOM, 7.50);
+        // Nothing found; place as in its relative, the African sharptooth catfish.
+        guessed(broods, "vundu", SpawningPlace.PLANTS, 3.00);
+        // Sheds many eggs among plants in shallow water; mature at 6 cm, no age found.
+        estimated(broods, "rosy_barb", SpawningPlace.PLANTS, 1.00);
+        // Spawning migrations when rivers rise; neither place nor age found.
+        guessed(broods, "goonch", SpawningPlace.BOTTOM, 5.00);
         return Map.copyOf(broods);
     }
 }

@@ -2622,6 +2622,203 @@ public final class Species
     /** Its food has not been studied. */
     public static final FieldNotes PNAR_MAHSEER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH);
 
+    /**
+     * Lengths from FishBase, species 7579, and Wikipedia: adults mostly 8 to 11 cm, up to 19. The length-weight relationship is FishBase's for this
+     * species. Both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology COMMON_GALAXIAS = new FishBiology("Galaxias maculatus", 10.0, 9.5, 4.0, 14.0, 0.00501, 3.16, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.097, 0.10, FishBiology.ONE_COLOUR, null).withGiants(19.0);
+
+    /** Cool lakes and slow streams of Patagonia, New Zealand, Tasmania and southern Australia, 10 to 22 °C. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_GALAXIAS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.4), 0.95, 0.1, 0.65, 40, 1, 0.3, 8.0, 8,
+        20).nativeTo(Realm.SOUTH_AMERICA, Realm.OCEANIA);
+
+    public static final FieldNotes COMMON_GALAXIAS_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * FishBase, species 12129, gives 40 cm; Negro River fish were measured up to 43.2 cm and 1042 g. The length-weight relationship is FishBase's
+     * estimate from related species. The usual lengths, largest prey, daily ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology CREOLE_PERCH = new FishBiology("Percichthys trucha", 35.0, 29.0, 9.0, 40.0, 0.01047, 3.01, 0.7, 7.0, 30.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.147, 0.148, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.35, 0.015, 0.7, 0.5)).withGiants(43.2);
+
+    /** Rivers and lakes of Patagonia, east and west of the Andes. How plentiful it is, is an estimate. */
+    public static final Habitat CREOLE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8), 0.85, 0.1, 0.65, 100, 2, 0.6, 20.0, 1, 3)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes CREOLE_PERCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Longest length and length-weight relationship from FishBase, species 4757: 65 cm, mature from 17. The usual lengths, largest prey, daily
+     * ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology TRAHIRA = new FishBiology("Hoplias malabaricus", 35.0, 30.0, 10.0, 50.0, 0.00891, 3.10, 0.5, 8.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING,
+        0.175, 0.11, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.012, 0.7, 0.6)).withGiants(65.0);
+
+    /** Streams, ditches, ponds and swamps from Costa Rica to Argentina. How plentiful it is, is an estimate. */
+    public static final Habitat TRAHIRA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.6), 0.85, 0.66, 2.5, 60, 1, 0.4, 6.0, 1, 1)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes TRAHIRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Longest length, 100 cm, and length-weight relationship from FishBase, species 56329, mature at 38. Females grow larger than males, but look
+     * the same. The usual lengths, largest prey, daily ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology GOLDEN_DORADO = new FishBiology("Salminus brasiliensis", 65.0, 58.0, 18.0, 90.0, 0.01000, 3.09, 1.0, 10.0, 60.0, 4, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.123, 0.147, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.018, 1.2, 0.6)).withGiants(100.0);
+
+    /** Fast rivers of the basins of Paraná, Paraguay and Uruguay. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDEN_DORADO_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.2), 0.8, 0.66, 2.5, 200, 2, 0.8, 15.0, 1, 3)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes GOLDEN_DORADO_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /** Longest length from FishBase: 5.5 cm; its length-weight relationship is an estimate from the body shape. The usual length, both speeds and the shoal size are estimates. */
+    public static final FishBiology BLOODFIN_TETRA = new FishBiology("Aphyocharax anisitsi", 5.0, 4.5, 2.0, 5.5, 0.01122, 3.04, 2.0, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.115, 0.171, FishBiology.ONE_COLOUR, null);
+
+    /** Streams and ponds of the Paraná basin, 18 to 28 °C. How plentiful it is, is an estimate. */
+    public static final Habitat BLOODFIN_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.7), 0.95, 0.66, 2.5, 40, 1, 0.3, 5.0, 8,
+        20).nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes BLOODFIN_TETRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Lengths and length-weight relationship from FishBase, species 297: males commonly 45 cm, females 65, up to 130. Both look the same. The largest prey, daily
+     * ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology SHORT_FINNED_EEL = new FishBiology("Anguilla australis", 65.0, 55.0, 20.0, 100.0, 0.00068, 3.17, 0.6, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.063, 0.046, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.01, 0.6, 0.6)).withGiants(130.0);
+
+    /** Still and slow waters of New Zealand, Tasmania and south-eastern Australia. How plentiful it is, is an estimate. */
+    public static final Habitat SHORT_FINNED_EEL_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.6), 0.85, 0.1, 0.9, 40, 1, 0.4, 15.0, 1, 1)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes SHORT_FINNED_EEL_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS,
+        Food.FISH);
+
+    /**
+     * Fishes of Australia gives at most 14 cm, commonly 8 or less. FishBase, species 13102, names 20 cm, which this contradicts, so it is left
+     * out. The length-weight relationship is FishBase's estimate from the body shape. Full colour comes after about a year, so the length from
+     * which males wear it is an estimate, as are both speeds and the shoal size.
+     */
+    public static final FishBiology EASTERN_RAINBOWFISH = new FishBiology("Melanotaenia splendida", 10.0, 9.0, 3.5, 14.0, 0.01122, 3.04, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.108, 0.30, 9.5, null);
+
+    /** Streams and lakes of tropical Queensland, 20 to 30 °C. How plentiful it is, is an estimate. */
+    public static final Habitat EASTERN_RAINBOWFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7), 1.0, 0.91, 2.5, 40, 1, 0.3, 5.0,
+        8, 20).nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes EASTERN_RAINBOWFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Lengths: FishBase, species 3174, up to 7.2 cm, and California's wildlife department, seldom more than 7.5. The length-weight relationship is
+     * FishBase's estimate from related species. Males wear blue and yellow in the warm half of the year; from which length ours do, is an
+     * estimate, as are the usual length, both speeds and the group size.
+     */
+    public static final FishBiology DESERT_PUPFISH = new FishBiology("Cyprinodon macularius", 5.0, 4.5, 1.5, 7.2, 0.01380, 3.14, 1.8, 10.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.175, 0.196, 4.6, null);
+
+    /** Springs, marshes and shallow pools of the deserts of the lower Colorado, up to 42 °C and more. How plentiful it is, is an estimate. */
+    public static final Habitat DESERT_PUPFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 1.0, 1.3, 2.5, 12, 1, 0.2, 3.0, 6, 16)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes DESERT_PUPFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * The US Fish and Wildlife Service: once nearly 6 ft and 80 lb, today seldom above 3 ft. FishBase, species 2939, gives 180 cm; its length-weight relationship is
+     * an estimate from the body shape and fits that weight. The usual lengths, largest prey, daily ration, both speeds and the success of
+     * its strikes are estimates.
+     */
+    public static final FishBiology COLORADO_PIKEMINNOW = new FishBiology("Ptychocheilus lucius", 70.0, 62.0, 20.0, 100.0, 0.00389, 3.12, 0.7, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.132, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 1.0, 0.5)).withGiants(180.0);
+
+    /** Pools of the large, warm and muddy rivers of the Colorado basin. How plentiful it is, is an estimate. */
+    public static final Habitat COLORADO_PIKEMINNOW_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, 0.7, 2.5, 200, 2, 0.8, 15.0, 1, 1)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes COLORADO_PIKEMINNOW_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 3015: up to 91 cm; commonly about 50. Its length-weight relationship is an estimate from related species. In the spawning season
+     * males are black above and orange below (Colorado Parks and Wildlife); from which length ours are, is an estimate, as are both speeds and
+     * the group size.
+     */
+    public static final FishBiology RAZORBACK_SUCKER = new FishBiology("Xyrauchen texanus", 50.0, 48.0, 18.0, 75.0, 0.00537, 3.05, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.138, 0.09, 49.0, null).withGiants(91.0);
+
+    /** Backwaters and deep pools of the large rivers of the Colorado basin, and reservoirs. How plentiful it is, is an estimate. */
+    public static final Habitat RAZORBACK_SUCKER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8), 0.85, 0.7, 2.5, 120, 2, 0.8, 20.0, 2, 5)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes RAZORBACK_SUCKER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * Longest length, 133 cm, from FishBase, species 8682; its length-weight relationship is an estimate from the body shape. The usual lengths,
+     * largest prey, daily ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology GOLIATH_TIGERFISH = new FishBiology("Hydrocynus goliath", 100.0, 85.0, 30.0, 120.0, 0.01072, 3.02, 0.9, 9.0, 60.0, 3, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.147, 0.18, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 1.5, 0.6)).withGiants(133.0);
+
+    /** The Congo and its great tributaries, 23 to 26 °C. Also reported from Lake Tanganyika, which is left out. How plentiful it is, is an estimate. */
+    public static final Habitat GOLIATH_TIGERFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.4), 0.7, 0.91, 1.25, 300, 3, 0.8, 25.0, 1,
+        2).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes GOLIATH_TIGERFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH);
+
+    /**
+     * FishBase, species 4673: up to 82.5 cm to the fork and 22.2 kg; eats fish from 30 cm. Its length-weight relationship is an estimate from
+     * related species. The usual lengths, daily ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology LARGEMOUTH_YELLOWFISH = new FishBiology("Labeobarbus kimberleyensis", 60.0, 50.0, 16.0, 75.0, 0.00912, 3.06, 0.8, 8.0, 45.0, 3, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.139, 0.143, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.3, 0.012, 0.9, 0.5)).withGiants(82.5);
+
+    /** The Orange and Vaal rivers of South Africa's highveld and their reservoirs. How plentiful it is, is an estimate. */
+    public static final Habitat LARGEMOUTH_YELLOWFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.2), 0.8, 0.45, 0.9, 150, 2, 0.8, 20.0,
+        1, 2).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes LARGEMOUTH_YELLOWFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 2319: up to 150 cm without the tail fin and 55 kg, active at night, twelve years and older. The length-weight relationship is
+     * FishBase's for this species. The usual lengths, largest prey, daily ration, both speeds and the success of its strikes are estimates.
+     */
+    public static final FishBiology VUNDU = new FishBiology("Heterobranchus longifilis", 100.0, 85.0, 25.0, 130.0, 0.00759, 2.93, 0.5, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.21, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.8, 0.6)).withGiants(150.0);
+
+    /** Large, deep rivers and lakes from the Nile and the Niger to the Zambezi. Also in Lake Tanganyika, which is left out: that region has no rivers. How plentiful it is, is an estimate. */
+    public static final Habitat VUNDU_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.65, 1.3, 2.5, 300, 3, 1.5, 30.0, 1, 1).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes VUNDU_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Longest length, 14 cm, and length-weight relationship from FishBase, species 4714; mature at about 6 cm (Wikipedia). Ours are mostly far smaller, as
+     * in the aquarium. From which length males are red, both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology ROSY_BARB = new FishBiology("Pethia conchonius", 8.0, 7.0, 2.5, 11.0, 0.00891, 2.96, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 18, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.152, 0.234, 7.1, null).withGiants(14.0);
+
+    /** Hill streams, lakes and ponds from Afghanistan to Bangladesh, 18 to 27 °C. How plentiful it is, is an estimate. */
+    public static final Habitat ROSY_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.9, WaterKind.SWAMP, 0.6), 0.95, 0.6, 2.5, 40, 1, 0.3, 5.0, 8, 18)
+        .nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes ROSY_BARB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Wikipedia gives 2 m, FishBase, species 12006, 230 cm; the shorter length is taken. Bagarius yarrelli has been the same species since 2021. The
+     * length-weight relationship is FishBase's for this species. The usual lengths, largest prey, daily ration, both speeds and the success of its
+     * strikes are estimates.
+     */
+    public static final FishBiology GOONCH = new FishBiology("Bagarius bagarius", 100.0, 85.0, 25.0, 150.0, 0.00646, 3.02, 0.4, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.19, 0.023, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.4, 0.01, 0.9, 0.6)).withGiants(200.0);
+
+    /** Large rivers of the Indian subcontinent, mostly in rapids, 16 to 25 °C. How plentiful it is, is an estimate. */
+    public static final Habitat GOONCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3, WaterKind.SWAMP, 0.1), 0.75, 0.6, 1.25, 200, 2, 1.0, 20.0, 1, 1)
+        .nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes GOONCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.FROGS, Food.CRUSTACEANS);
+
     private Species()
     {}
 

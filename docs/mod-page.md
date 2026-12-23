@@ -204,6 +204,21 @@ machines: just vanilla waters that feel alive.
 | European cave loach, *Barbatula barbatula* | Caves below cold and temperate land, on the bottom | 4–9 cm |
 | Horned golden-line barbel, *Sinocyclocheilus rhinocerous* | Caves below temperate land and jungles | 4–10 cm |
 | Pnar mahseer, *Neolissochilus pnar* | Caves below temperate land and jungles | 14–41 cm |
+| Common galaxias or inanga, *Galaxias maculatus* | Cold and temperate lakes and rivers of Patagonia and Oceania | 4–14 cm |
+| Creole perch, *Percichthys trucha* | Cold and temperate lakes and rivers of Patagonia | 9–40 cm |
+| Trahira or wolf fish, *Hoplias malabaricus* | Temperate, warm and hot waters of South America, at night | 10–50 cm |
+| Golden dorado, *Salminus brasiliensis* | Temperate, warm and hot rivers of South America | 18–90 cm |
+| Bloodfin tetra, *Aphyocharax anisitsi* | Temperate, warm and hot waters of South America | 2–5.5 cm |
+| Short-finned eel, *Anguilla australis* | Cold and temperate waters of Oceania, at night | 20–100 cm |
+| Eastern rainbowfish, *Melanotaenia splendida* | Warm and hot waters of Oceania | 3.5–14 cm |
+| Desert pupfish, *Cyprinodon macularius* | Ponds and rivers of the deserts of western North America | 1.5–7.2 cm |
+| Colorado pikeminnow, *Ptychocheilus lucius* | Temperate and hot rivers of western North America | 20–100 cm |
+| Razorback sucker, *Xyrauchen texanus* | Temperate and hot rivers and lakes of western North America | 18–75 cm |
+| Goliath tigerfish, *Hydrocynus goliath* | Jungle rivers of Africa | 30–120 cm |
+| Largemouth yellowfish, *Labeobarbus kimberleyensis* | Temperate rivers and lakes of Africa | 16–75 cm |
+| Vundu, *Heterobranchus longifilis* | Rivers and lakes of savannas and deserts, at night | 25–130 cm |
+| Rosy barb, *Pethia conchonius* | Temperate, warm and hot waters of South Asia | 2.5–11 cm |
+| Goonch or giant devil catfish, *Bagarius bagarius* | Temperate and warm rivers of South Asia | 25–150 cm |
 
 More are on the way.
 

@@ -137,6 +137,27 @@ New animals of the temperate seas of Japan and southern Australia.
 - Port Jackson shark: rests by day and searches the bottom at night. Dark stripes lie on it like a harness.
 - Australian salmon: schools that chase small fish along the beaches of southern Australia.
 
+New animals of the rivers of Africa and South Asia.
+
+- Goliath tigerfish: the great hunter of the Congo, with teeth like daggers.
+- Largemouth yellowfish: a golden barb that hunts fish in the temperate rivers of South Africa.
+- Vundu: the largest catfish of the Zambezi, up at night.
+- Rosy barb: shoals of silver females and claret red males.
+- Goonch: lies pressed to the bed of Himalayan rivers and grows up to 2 m long.
+
+New animals in the fresh waters of the Americas and Oceania, from Patagonia to the deserts of the Colorado.
+
+- Common galaxias: slender shoals of cool lakes, the same in Patagonia and in New Zealand.
+- Creole perch: the perch of Patagonia.
+- Trahira: waits among water plants at night with a mouth full of fangs.
+- Golden dorado: a golden hunter of fast rivers.
+- Bloodfin tetra: silver shoals with red fins.
+- Short-finned eel: hunts at night in lakes and swamps of Oceania.
+- Eastern rainbowfish: shimmering shoals of tropical Australia. Males are more colourful.
+- Desert pupfish: lives in the hot pools of deserts. Males are blue with a yellow tail.
+- Colorado pikeminnow: a carp that hunts like a pike, up to 1.8 m long.
+- Razorback sucker: feeds along the bottom, with a sharp keel on its back. Males are black and orange.
+
 New animals of the warm Atlantic, the tropical coast of western America and the North Pacific. These regions no longer borrow fish from others.
 
 - Sergeant major: striped shoals over every reef of the warm Atlantic.

@@ -472,6 +472,38 @@ class FishBiologyTest
     }
 
     @Test
+    void riverFishOfTheSouthernAndWesternAmericasWeighWhatWasMeasured()
+    {
+        assertEquals(1.042, Species.CREOLE_PERCH.massKilograms(43.2), 0.25);
+        assertEquals(3.8, Species.TRAHIRA.massKilograms(65.0), 0.5);
+        // Nearly 80 lb at nearly 6 ft.
+        assertEquals(36.0, Species.COLORADO_PIKEMINNOW.massKilograms(180.0), 8.0);
+        // Slender: as long as a bass, but a few hundred grams.
+        assertEquals(0.38, Species.SHORT_FINNED_EEL.massKilograms(65.0), 0.05);
+    }
+
+    @Test
+    void grownMalesOfThePupfishTheRainbowfishAndTheSuckerWearTheirColours()
+    {
+        for (FishBiology fish : List.of(Species.DESERT_PUPFISH, Species.EASTERN_RAINBOWFISH, Species.RAZORBACK_SUCKER))
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+    }
+
+    @Test
+    void largeFishOfAfricaAndSouthAsiaStayBelowTheirRecords()
+    {
+        assertEquals(27.8, Species.GOLIATH_TIGERFISH.massKilograms(133.0), 3.0);
+        assertEquals(57.0, Species.GOONCH.massKilograms(200.0), 5.0);
+        assertTrue(Species.VUNDU.massKilograms(150.0) < 55.0 && Species.LARGEMOUTH_YELLOWFISH.massKilograms(82.5) < 22.2);
+    }
+
+    @Test
+    void onlyGrownMalesOfTheRosyBarbAreRed()
+    {
+        assertTrue(Species.ROSY_BARB.isMale(Species.ROSY_BARB.maleExample()) && !Species.ROSY_BARB.isMale(Species.ROSY_BARB.femaleExample()));
+    }
+
+    @Test
     void smallSculpinsAreMales()
     {
         FishBiology sculpin = Species.SHORTHORN_SCULPIN;

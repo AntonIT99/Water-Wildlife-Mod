@@ -629,6 +629,51 @@ class EcologyTest
     }
 
     @Test
+    void fishOfPatagoniaAndNewZealandKeepToCoolFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.COMMON_GALAXIAS_HABITAT, Species.CREOLE_PERCH_HABITAT, Species.SHORT_FINNED_EEL_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.25, 1000) && habitat.accepts(WaterKind.RIVER, 0.6, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.95, 1000) || habitat.accepts(WaterKind.STILL, 0.0, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000));
+        }
+    }
+
+    @Test
+    void fishOfTheParanaKeepToTemperateAndHotFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.TRAHIRA_HABITAT, Species.GOLDEN_DORADO_HABITAT, Species.BLOODFIN_TETRA_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.RIVER, 2.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.5, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+    }
+
+    @Test
+    void desertFishBearTheHeat()
+    {
+        for (Habitat habitat : List.of(Species.DESERT_PUPFISH_HABITAT, Species.COLORADO_PIKEMINNOW_HABITAT, Species.RAZORBACK_SUCKER_HABITAT, Species.EASTERN_RAINBOWFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 2.0, 1000) && !habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        assertFalse(Species.DESERT_PUPFISH_HABITAT.accepts(WaterKind.STILL, 1.2, 1000) || Species.EASTERN_RAINBOWFISH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000));
+    }
+
+    @Test
+    void goliathTigerfishKeepToTheJungle()
+    {
+        Habitat habitat = Species.GOLIATH_TIGERFISH_HABITAT;
+        assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && habitat.accepts(WaterKind.SWAMP, 0.95, 1000));
+        assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000) || habitat.accepts(WaterKind.RIVER, 2.0, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));
+    }
+
+    @Test
+    void fishOfTheHighveldAndTheHimalayaLiveInTemperateRivers()
+    {
+        for (Habitat habitat : List.of(Species.LARGEMOUTH_YELLOWFISH_HABITAT, Species.ROSY_BARB_HABITAT, Species.GOONCH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && !habitat.accepts(WaterKind.RIVER, 0.25, 1000));
+        assertFalse(Species.LARGEMOUTH_YELLOWFISH_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000) || Species.GOONCH_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000));
+        assertTrue(Species.VUNDU_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000) && !Species.VUNDU_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+    }
+
+    @Test
     void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))
