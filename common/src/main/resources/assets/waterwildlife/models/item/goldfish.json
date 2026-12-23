@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "waterwildlife:item/goldfish"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:gold": 1
+      },
+      "model": "waterwildlife:item/goldfish_gold"
+    }
+  ]
 }

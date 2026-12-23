@@ -1449,11 +1449,12 @@ public final class Species
     /**
      * FishBase, species 271, gives 10 cm as common, 48 as the longest and the length-weight relationship as measured on this
      * species. Wild ones usually grow to 12 to 22 cm, so our usual length lies between; speeds, shoal size and that it is
-     * active by day are estimates. The wild fish is bronze: gold is a colour that people in China have bred for more than a
-     * thousand years. The sexes look alike but for the fine tubercles of males at spawning time.
+     * active by day are estimates. The wild fish is bronze. Now and then one is golden, and from such fish people in China have
+     * bred the golden ones for more than a thousand years; how many, is an estimate and more than nature has, or nobody would
+     * ever see one. The sexes look alike but for the fine tubercles of males at spawning time.
      */
     public static final FishBiology GOLDFISH = new FishBiology("Carassius auratus", 20.0, 14.0, 6.0, 35.0, 0.01148, 3.04, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.166, 0.195, FishBiology.ONE_COLOUR, null).withGiants(48.0);
+        SwimStyle.CRUISING, 0.166, 0.195, FishBiology.ONE_COLOUR, null).withGiants(48.0).withVariant("gold", 100);
 
     /** Weedy ponds, lakes, ditches and slow rivers of China and Japan. How plentiful it is, is an estimate. */
     public static final Habitat GOLDFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.3), 0.7, 0.15, 0.9, 50, 1, 0.4, 6.0, 3, 8)

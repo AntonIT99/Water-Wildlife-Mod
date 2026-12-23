@@ -7,16 +7,23 @@ import net.minecraftforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
@@ -34,7 +41,13 @@ public final class ItemRegistry
 
     public static Supplier<Item> spawnEgg(String name, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
     {
-        return ITEMS.register(name, () -> new WildlifeSpawnEgg(type, scientificName, background, spots));
+        return spawnEgg(name, type, scientificName, background, spots, new CompoundTag());
+    }
+
+    /** One whose animals all have these traits, given in the words of their saved data. */
+    public static Supplier<Item> spawnEgg(String name, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots, CompoundTag traits)
+    {
+        return ITEMS.register(name, () -> new WildlifeSpawnEgg(type, scientificName, background, spots, traits));
     }
 
     public static Supplier<Item> item(String name, Supplier<Item.Properties> properties)
@@ -128,11 +141,54 @@ public final class ItemRegistry
     private static final class WildlifeSpawnEgg extends ForgeSpawnEggItem
     {
         private final Component scientificName;
+        private final CompoundTag traits;
 
-        private WildlifeSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
+        private WildlifeSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots, CompoundTag traits)
         {
             super(type, background, spots, new Properties());
             this.scientificName = Component.literal(scientificName).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+            this.traits = traits;
+        }
+
+        /** An item of this version cannot have data from the start, so it gets it at the last moment. What somebody else wrote there stays. */
+        private void prepare(ItemStack stack)
+        {
+            if (!this.traits.isEmpty() && stack.getTagElement(EntityType.ENTITY_TAG) == null)
+                stack.addTagElement(EntityType.ENTITY_TAG, this.traits.copy());
+        }
+
+        /** With its data already, so that those from the creative inventory stack before and after use. */
+        @Override
+        public ItemStack getDefaultInstance()
+        {
+            ItemStack stack = super.getDefaultInstance();
+            prepare(stack);
+            return stack;
+        }
+
+        @Override
+        public InteractionResult useOn(UseOnContext context)
+        {
+            prepare(context.getItemInHand());
+            return super.useOn(context);
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+        {
+            prepare(player.getItemInHand(hand));
+            return super.use(level, player, hand);
+        }
+
+        @Override
+        protected DispenseItemBehavior createDispenseBehavior()
+        {
+            DispenseItemBehavior usual = super.createDispenseBehavior();
+            return (source, stack) ->
+            {
+                prepare(stack);
+                return usual.dispense(source, stack);
+            };
         }
 
         @Override

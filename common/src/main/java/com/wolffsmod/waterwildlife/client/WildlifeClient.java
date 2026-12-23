@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.client;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.aquarium.AquariumNews;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.client.aquarium.AquariumScreen;
 import com.wolffsmod.waterwildlife.client.aquarium.CubeRenderer;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
@@ -169,15 +170,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.ATLANTIC_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_cod")));
     }
 
-    /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */
+    /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */
     public static void registerItemProperties()
     {
         for (WildSpecies species : WildlifeEntities.species())
         {
-            if (!species.biology().hasMaleColours())
-                continue;
             for (Item item : List.of(WildlifeItems.fish(species), WildlifeItems.bucket(species)))
-                ItemProperties.register(item, WaterWildlife.id("male"), (stack, level, holder, seed) -> FishStacks.isMale(species, stack) ? 1.0F : 0.0F);
+            {
+                for (ColourVariant variant : species.biology().variants())
+                    ItemProperties.register(item, WaterWildlife.id(variant.name()), (stack, level, holder, seed) -> variant.equals(FishStacks.variant(species, stack)) ? 1.0F : 0.0F);
+                if (species.biology().hasMaleColours())
+                    ItemProperties.register(item, WaterWildlife.id("male"), (stack, level, holder, seed) -> FishStacks.isMale(species, stack) ? 1.0F : 0.0F);
+            }
         }
     }
 

@@ -6,6 +6,9 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * What is known about a species, in the units the literature uses. Size, mass, health, speed and
  * shoaling all follow from these numbers, so a new species states facts and not game values.
@@ -58,10 +61,12 @@ import net.minecraft.util.RandomSource;
  *            what kind of body it has
  * @param usualMaxLength
  *            largest individual that is no giant, in cm; the same as maxLength for a species without giants
+ * @param variants
+ *            colours that a few of them have instead of the usual ones, those of males included
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, double usualMaxLength)
+    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -92,19 +97,19 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, maxLength);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, maxLength, List.of());
     }
 
     /** The same animal, but with males that are the smaller sex. */
     public FishBiology withSmallMales()
     {
-        return with(this.maxLength, true, this.body, this.usualMaxLength);
+        return with(this.maxLength, true, this.body, this.usualMaxLength, this.variants);
     }
 
     /** The same animal, but with another kind of body. */
     public FishBiology withBody(BodyPlan body)
     {
-        return with(this.maxLength, this.smallMales, body, this.usualMaxLength);
+        return with(this.maxLength, this.smallMales, body, this.usualMaxLength, this.variants);
     }
 
     /**
@@ -113,14 +118,22 @@ public record FishBiology(String scientificName, double modelLength, double typi
      */
     public FishBiology withGiants(double longest)
     {
-        return with(longest, this.smallMales, this.body, this.maxLength);
+        return with(longest, this.smallMales, this.body, this.maxLength, this.variants);
     }
 
-    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, double usualMaxLength)
+    /** The same animal, but one in so many has another colour. Each colour needs a texture and a spawn egg of its own. */
+    public FishBiology withVariant(String name, int oneIn)
+    {
+        List<ColourVariant> all = new ArrayList<>(this.variants);
+        all.add(new ColourVariant(name, oneIn));
+        return with(this.maxLength, this.smallMales, this.body, this.usualMaxLength, List.copyOf(all));
+    }
+
+    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, double usualMaxLength, List<ColourVariant> variants)
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, usualMaxLength);
+            smallMales, body, usualMaxLength, variants);
     }
 
     /** Whether the colours of males differ, which is then told by the length. */
@@ -145,6 +158,25 @@ public record FishBiology(String scientificName, double modelLength, double typi
     public double femaleExample()
     {
         return this.smallMales ? (this.maleLength + this.usualMaxLength) / 2.0 : this.typicalLength;
+    }
+
+    /** The colour of this name, or null for the usual one, which has no name. */
+    @Nullable
+    public ColourVariant variant(String name)
+    {
+        return this.variants.stream().filter(variant -> variant.name().equals(name)).findFirst().orElse(null);
+    }
+
+    /** The colour of a new wild one: nearly always null, which is the usual one. */
+    @Nullable
+    public ColourVariant randomVariant(RandomSource random)
+    {
+        for (ColourVariant variant : this.variants)
+        {
+            if (random.nextInt(variant.oneIn()) == 0)
+                return variant;
+        }
+        return null;
     }
 
     public double massKilograms(double length)

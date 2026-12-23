@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A living picture of a species, both sexes if they look different: the real model, swimming on the spot, or no more than its outline. */
+/** A living picture of a species, both sexes if they look different, or else its rare colours beside the usual one: the real model, swimming on the spot, or no more than its outline. */
 final class Portrait
 {
     /** Side on, so that the whole fish shows, but turning a little to either side, so that its body does. */
@@ -42,9 +42,11 @@ final class Portrait
     private static final Component MALE = Component.literal("\u2642");
 
     private final WildSpecies species;
-    /** One, or a female and a male of a species whose sexes look different. */
+    /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour. */
     private final List<WildFish> fish = new ArrayList<>();
     private final boolean outline;
+    /** 0 if the two are no pair, which then have no signs. */
+    private final int signWidth;
     private int ticks;
 
     Portrait(WildSpecies species, Level level, boolean outline)
@@ -55,6 +57,13 @@ final class Portrait
         this.fish.add(create(level, biology.femaleExample()));
         if (biology.hasMaleColours())
             this.fish.add(create(level, biology.maleExample()));
+        else if (!outline && !biology.variants().isEmpty())
+        {
+            WildFish rare = create(level, biology.typicalLength());
+            rare.setVariant(biology.variants().get(0));
+            this.fish.add(rare);
+        }
+        this.signWidth = biology.hasMaleColours() ? SIGN_WIDTH : 0;
     }
 
     private WildFish create(Level level, double length)
@@ -89,25 +98,31 @@ final class Portrait
         WildFish female = this.fish.get(0);
         WildFish male = this.fish.get(1);
         // Long fish have more room one above the other, high ones side by side.
-        double stacked = Math.min(scale(male, width - SIGN_WIDTH, height * share(male, female)), scale(female, width - SIGN_WIDTH, height * share(female, male)));
-        double beside = Math.min(scale(male, width * share(male, female) - SIGN_WIDTH, height), scale(female, width * share(female, male) - SIGN_WIDTH, height));
+        double stacked = Math.min(scale(male, width - this.signWidth, height * share(male, female)), scale(female, width - this.signWidth, height * share(female, male)));
+        double beside = Math.min(scale(male, width * share(male, female) - this.signWidth, height), scale(female, width * share(female, male) - this.signWidth, height));
         Font font = Minecraft.getInstance().font;
         if (stacked >= beside)
         {
             double middle = height * share(female, male);
-            draw(graphics, female, x + (width + SIGN_WIDTH) / 2.0, y + middle / 2.0, stacked, partialTick);
-            draw(graphics, male, x + (width + SIGN_WIDTH) / 2.0, y + (middle + height) / 2.0, stacked, partialTick);
-            graphics.drawString(font, FEMALE, x, y + (int) middle / 2 - font.lineHeight / 2, Print.FADED_INK, false);
-            graphics.drawString(font, MALE, x, y + (int) (middle + height) / 2 - font.lineHeight / 2, Print.FADED_INK, false);
+            draw(graphics, female, x + (width + this.signWidth) / 2.0, y + middle / 2.0, stacked, partialTick);
+            draw(graphics, male, x + (width + this.signWidth) / 2.0, y + (middle + height) / 2.0, stacked, partialTick);
+            sign(graphics, FEMALE, x, y + (int) middle / 2 - font.lineHeight / 2);
+            sign(graphics, MALE, x, y + (int) (middle + height) / 2 - font.lineHeight / 2);
         }
         else
         {
             double middle = width * share(female, male);
-            draw(graphics, female, x + (middle + SIGN_WIDTH) / 2.0, y + height / 2.0, beside, partialTick);
-            draw(graphics, male, x + (middle + width + SIGN_WIDTH) / 2.0, y + height / 2.0, beside, partialTick);
-            graphics.drawString(font, FEMALE, x, y, Print.FADED_INK, false);
-            graphics.drawString(font, MALE, x + (int) middle, y, Print.FADED_INK, false);
+            draw(graphics, female, x + (middle + this.signWidth) / 2.0, y + height / 2.0, beside, partialTick);
+            draw(graphics, male, x + (middle + width + this.signWidth) / 2.0, y + height / 2.0, beside, partialTick);
+            sign(graphics, FEMALE, x, y);
+            sign(graphics, MALE, x + (int) middle, y);
         }
+    }
+
+    private void sign(GuiGraphics graphics, Component sign, int x, int y)
+    {
+        if (this.signWidth > 0)
+            graphics.drawString(Minecraft.getInstance().font, sign, x, y, Print.FADED_INK, false);
     }
 
     private static double share(WildFish one, WildFish other)

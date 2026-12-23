@@ -70,6 +70,7 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
+| Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
 | Swims about, hangs in wait, lies on the bottom, creeps over it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |

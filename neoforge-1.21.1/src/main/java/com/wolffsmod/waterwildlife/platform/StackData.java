@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.platform;
 
+import com.mojang.serialization.Codec;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,6 +24,9 @@ public final class StackData
     private static final Supplier<DataComponentType<Integer>> LENGTH = COMPONENTS.register("length",
         () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.POSITIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    private static final Supplier<DataComponentType<String>> VARIANT = COMPONENTS.register("variant",
+        () -> DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
+
     private StackData()
     {}
 
@@ -41,6 +45,17 @@ public final class StackData
     public static CompoundTag blockData(ItemStack stack)
     {
         return stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY).copyTag();
+    }
+
+    /** The name of its colour, or an empty one if it has the usual one. */
+    public static String variant(ItemStack stack)
+    {
+        return stack.getOrDefault(VARIANT.get(), "");
+    }
+
+    public static void setVariant(ItemStack stack, String variant)
+    {
+        stack.set(VARIANT.get(), variant);
     }
 
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */

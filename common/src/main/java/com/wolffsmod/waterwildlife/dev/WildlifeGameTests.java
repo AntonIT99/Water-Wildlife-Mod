@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
@@ -59,9 +60,11 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -171,9 +174,12 @@ public final class WildlifeGameTests
             WildFish fish = create(helper.getLevel(), species, length);
             fish.setHealth(0.5F);
             fish.setFromBucket(true);
+            List<ColourVariant> variants = species.biology().variants();
+            ColourVariant variant = variants.isEmpty() ? null : variants.get(0);
+            fish.setVariant(variant);
             WildFish loaded = create(helper.getLevel(), species, species.biology().typicalLength());
             loaded.load(fish.saveWithoutId(new CompoundTag()));
-            helper.assertTrue(Math.abs(loaded.length() - length) < 0.01 && loaded.getHealth() == 0.5F && loaded.fromBucket(), species.id() + " changed on loading");
+            helper.assertTrue(Math.abs(loaded.length() - length) < 0.01 && loaded.getHealth() == 0.5F && loaded.fromBucket() && loaded.variant() == variant, species.id() + " changed on loading");
         }
         helper.succeed();
     }
@@ -205,6 +211,79 @@ public final class WildlifeGameTests
         helper.assertTrue(again.hasCustomName() && "Paul".equals(again.getCustomName().getString()), "It has lost its name");
         helper.assertTrue(!again.isWild(), "It counts as a wild one");
         helper.succeed();
+    }
+
+    /** From its egg into a bucket, out of it again and into the pan, and the usual egg always gives the usual colour. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void aRareColourHasItsOwnEggAndStays(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        BlockPos place = helper.absolutePos(MIDDLE);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
+        player.getAbilities().instabuild = false;
+        for (WildSpecies species : WildlifeEntities.species())
+        {
+            for (ColourVariant variant : species.biology().variants())
+            {
+                Item egg = WildlifeItems.spawnEgg(species, variant);
+                helper.assertTrue(egg != Items.AIR && egg != WildlifeItems.spawnEgg(species, null), species.id() + " has no egg for " + variant);
+                helper.assertTrue(hatch(helper, player, WildlifeItems.spawnEgg(species, null)).variant() == null, "The usual egg gives a rare colour");
+                WildFish fish = hatch(helper, player, egg);
+                helper.assertTrue(fish.variant() == variant && fish.getPickResult().is(egg), "The egg gives " + fish.variant());
+
+                fish.setLength(species.biology().typicalLength());
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+                fish.interact(player, InteractionHand.MAIN_HAND);
+                ItemStack bucket = player.getMainHandItem();
+                helper.assertTrue(FishStacks.variant(species, bucket) == variant, "The bucket does not show the colour");
+                ((MobBucketItem) bucket.getItem()).checkExtraContent(null, level, bucket, place);
+                WildFish again = fish(helper).stream().filter(one -> one.variant() == variant).findFirst().orElse(null);
+                helper.assertTrue(again != null, "It has lost its colour in the bucket");
+                again.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
+                helper.assertTrue(items(helper).stream().anyMatch(stack -> FishStacks.variant(species, stack) == variant), "The dead one has lost its colour");
+                fish(helper).forEach(Entity::discard);
+            }
+        }
+        player.discard();
+        helper.succeed();
+    }
+
+    /** Uses a new egg on the ground of the basin, as a player does. */
+    private static WildFish hatch(GameTestHelper helper, ServerPlayer player, Item egg)
+    {
+        fish(helper).forEach(Entity::discard);
+        ItemStack stack = new ItemStack(egg);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos ground = helper.absolutePos(new BlockPos(MIDDLE.getX(), 1, MIDDLE.getZ()));
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(ground).add(0.0, 0.5, 0.0), Direction.UP, ground, false)));
+        List<WildFish> hatched = fish(helper);
+        helper.assertTrue(hatched.size() == 1, hatched.size() + " came out of " + egg);
+        return hatched.get(0);
+    }
+
+    /** Eggs laid by two golden fish, about to hatch. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aRareColourIsPassedOn(GameTestHelper helper)
+    {
+        glass(helper);
+        carve(helper, new BlockPos(5, 2, 5), new BlockPos(11, 5, 10));
+        WildSpecies species = species("goldfish");
+        ColourVariant gold = species.biology().variant("gold");
+        WildFish mother = add(helper.getLevel(), species, helper.absoluteVec(new Vec3(8.0, 3.5, 7.0)), species.biology().typicalLength());
+        mother.setVariant(gold);
+        CompoundTag saved = mother.saveWithoutId(new CompoundTag());
+        CompoundTag keeping = new CompoundTag();
+        keeping.putLong("Brood", 1L);
+        keeping.putString("Father", gold.name());
+        saved.put("Keeping", keeping);
+        mother.load(saved);
+        helper.succeedWhen(() ->
+        {
+            List<WildFish> all = fish(helper);
+            helper.assertTrue(all.size() > 1, "There are no young yet");
+            helper.assertTrue(all.stream().allMatch(fish -> fish.variant() == gold), "Not all young are golden");
+        });
     }
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)

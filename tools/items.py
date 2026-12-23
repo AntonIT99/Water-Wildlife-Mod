@@ -13,9 +13,11 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -78,15 +80,27 @@ def shrink(image, size):
     return Image.fromarray(np.dstack([colour, (weight.mean((1, 3)) > 0.4) * 255]).astype(np.uint8), "RGBA")
 
 
-def sexes(name):
-    """The endings of a species' textures: males of some have one of their own."""
-    return ["", MALE] if (ASSETS / f"textures/entity/{name}{MALE}.png").exists() else [""]
+@cache
+def rare_colours():
+    """The colours of each species that has some, by the spawn eggs that the code registers for them."""
+    code = (ROOT / "common/src/main/java/com/wolffsmod/waterwildlife/registry/WildlifeItems.java").read_text(encoding="utf-8")
+    colours = {}
+    for name, colour in re.findall(r'variantEgg\(\s*"(\w+)_spawn_egg",\s*"(\w+)"', code):
+        colours.setdefault(name, []).append(f"_{colour}")
+    return colours
 
 
-def fish(name, size, angle, sex=""):
+def looks(name):
+    """The endings of a species' textures: males of some have one of their own, and so has every rare colour."""
+    male = [MALE] if (ASSETS / f"textures/entity/{name}{MALE}.png").exists() else []
+    # The game takes the last that fits, and a rare colour hides that of a male.
+    return ["", *male, *rare_colours().get(name, [])]
+
+
+def fish(name, size, angle, look=""):
     """The model from the side, or a flatfish from above, turned by an angle and fitted into a square."""
     model = preview.Model(name)
-    model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{sex}.png").convert("RGBA"))
+    model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{look}.png").convert("RGBA"))
     low, high = preview.bounds(model)
     image = preview.render(model, 0, 90 if name in FLATFISH else 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)
     pixels = np.asarray(image)
@@ -98,10 +112,10 @@ def fish(name, size, angle, sex=""):
     return shrink(image.crop((x - half, y - half, x + half, y + half)).resize((size * 16, size * 16), Image.NEAREST), size)
 
 
-def in_bucket(name, sex=""):
+def in_bucket(name, look=""):
     """The head of a fish that looks out of vanilla's water bucket, over which the item model lays it."""
     icon = Image.new("RGBA", (SIZE, SIZE))
-    whole = fish(name, 26, -55, sex)
+    whole = fish(name, 26, -55, look)
     if whole.crop((0, 0, 13, 13)).getbbox() is None:
         whole = whole.transpose(Image.FLIP_LEFT_RIGHT)
     left, top, _, _ = whole.getbbox()
@@ -293,9 +307,9 @@ def animal_pictures(name):
         octopus().save(folder / f"{name}.png")
         octopus_in_bucket().save(folder / f"{name}_bucket.png")
         return
-    for sex in sexes(name):
-        fish(name, SIZE, -35, sex).save(folder / f"{name}{sex}.png")
-        in_bucket(name, sex).save(folder / f"{name}_bucket{sex}.png")
+    for look in looks(name):
+        fish(name, SIZE, -35, look).save(folder / f"{name}{look}.png")
+        in_bucket(name, look).save(folder / f"{name}_bucket{look}.png")
 
 
 def fingerprints(species):
@@ -311,7 +325,7 @@ def fingerprints(species):
     result = {}
     for name in species:
         files = [ASSETS / f"geo/entity/{name}.geo.json"]
-        files += [ASSETS / f"textures/{folder}/{name}{kind}{sex}.png" for sex in sexes(name) for folder, kind in (("entity", ""), ("item", ""), ("item", "_bucket"))]
+        files += [ASSETS / f"textures/{folder}/{name}{kind}{look}.png" for look in looks(name) for folder, kind in (("entity", ""), ("item", ""), ("item", "_bucket"))]
         result[name] = code + of(files) if all(file.exists() for file in files) else None
     return result
 
@@ -338,16 +352,18 @@ def pictures(species, every=False):
 
 
 def models(species):
-    def model(name, *layers, male=False):
-        """The mod tells by the length of a fish whether it is a male."""
-        overrides = {"overrides": [{"predicate": {f"{MOD}:male": 1}, "model": f"{MOD}:item/{name}{MALE}"}]} if male else {}
+    def model(name, *layers, others=()):
+        """The mod tells of a fish whether it is a male, by its length, and which rare colour it has."""
+        overrides = {"overrides": [{"predicate": {f"{MOD}:{look[1:]}": 1}, "model": f"{MOD}:item/{name}{look}"} for look in others]} if others else {}
         save(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {f"layer{i}": layer for i, layer in enumerate(layers)}, **overrides})
 
     for name in species:
-        for sex in sexes(name):
-            male = not sex and len(sexes(name)) > 1
-            model(f"{name}{sex}", f"{MOD}:item/{name}{sex}", male=male)
-            model(f"{name}_bucket{sex}", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket{sex}", male=male)
+        for look in looks(name):
+            others = looks(name)[1:] if not look else ()
+            model(f"{name}{look}", f"{MOD}:item/{name}{look}", others=others)
+            model(f"{name}_bucket{look}", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket{look}", others=others)
+            if look and look != MALE:
+                save(ASSETS / f"models/item/{name}_spawn_egg{look}.json", {"parent": "minecraft:item/template_spawn_egg"})
     model("field_guide", f"{MOD}:item/field_guide")
     for name in ("raw_fish_fillet", "cooked_fish_fillet", "raw_octopus_arm", "cooked_octopus_arm"):
         model(name, f"{MOD}:item/{name}")
@@ -452,6 +468,7 @@ def structure(path, size, data_version):
 
 def missing_names(species):
     keys = [f"item.{MOD}.{name}{suffix}" for name in species for suffix in ("", "_bucket")] + [f"guide.{MOD}.{name}" for name in species]
+    keys += [f"item.{MOD}.{name}_spawn_egg{look}" for name in species for look in looks(name) if look not in ("", MALE)]
     for file in sorted((ASSETS / "lang").glob("*.json")):
         texts = json.loads(file.read_text(encoding="utf-8"))
         for key in keys:

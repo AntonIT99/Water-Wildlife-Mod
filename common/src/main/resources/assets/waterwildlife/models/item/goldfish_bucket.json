@@ -3,5 +3,13 @@
   "textures": {
     "layer0": "minecraft:item/water_bucket",
     "layer1": "waterwildlife:item/goldfish_bucket"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:gold": 1
+      },
+      "model": "waterwildlife:item/goldfish_bucket_gold"
+    }
+  ]
 }

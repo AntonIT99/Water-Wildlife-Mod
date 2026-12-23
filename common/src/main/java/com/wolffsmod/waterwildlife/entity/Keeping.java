@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Breeding;
 import com.wolffsmod.waterwildlife.biology.Broods;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
@@ -41,6 +42,7 @@ public final class Keeping
     private static final String FED_TAG = "Fed";
     private static final String REST_TAG = "Rest";
     private static final String BROOD_TAG = "Brood";
+    private static final String FATHER_TAG = "Father";
     private static final String NEST_TAG = "Nest";
     private static final String FINAL_LENGTH_TAG = "FinalLength";
 
@@ -69,6 +71,9 @@ public final class Keeping
     private long rest;
     /** Until the eggs it laid have become young, or 0 if there are none. */
     private long brood;
+    /** The colour of their father, because he may be gone by then. */
+    @Nullable
+    private ColourVariant father;
     @Nullable
     private BlockPos nest;
     /** What it would reach in the end, or 0 as long as nobody has asked. */
@@ -331,6 +336,7 @@ public final class Keeping
         this.rest = pause;
         other.keeping().rest = pause;
         this.brood = HATCHING;
+        this.father = other.variant();
         Vec3 place = this.nest == null ? this.fish.position() : Vec3.atCenterOf(this.nest);
         level.sendParticles(ParticleTypes.BUBBLE, place.x, place.y, place.z, SPAWNING_BUBBLES, 0.2, 0.2, 0.2, 0.02);
         endCourtship();
@@ -433,6 +439,7 @@ public final class Keeping
             if (!(this.fish.getType().create(level) instanceof WildFish child))
                 return;
             child.setLength(TankRules.youngLength(typicalLength()) * (0.9 + 0.2 * random.nextDouble()));
+            child.setVariant(random.nextBoolean() ? this.fish.variant() : this.father);
             Vec3 middle = Vec3.atCenterOf(place);
             Vec3 at = this.tank.fit(child, middle, middle.add(random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5));
             child.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
@@ -456,6 +463,8 @@ public final class Keeping
         this.since.write(last);
         own.put(SINCE_TAG, last);
         own.putLong(BROOD_TAG, this.brood);
+        if (this.father != null)
+            own.putString(FATHER_TAG, this.father.name());
         if (this.nest != null)
             own.putLong(NEST_TAG, this.nest.asLong());
         writePortable(own);
@@ -485,6 +494,7 @@ public final class Keeping
         this.fed = own.getLong(FED_TAG);
         this.rest = own.getLong(REST_TAG);
         this.brood = own.getLong(BROOD_TAG);
+        this.father = this.fish.biology().variant(own.getString(FATHER_TAG));
         this.finalLength = own.getDouble(FINAL_LENGTH_TAG);
         this.nest = own.contains(NEST_TAG) ? BlockPos.of(own.getLong(NEST_TAG)) : null;
         this.since = own.contains(SINCE_TAG) ? Moment.read(own.getCompound(SINCE_TAG)) : null;

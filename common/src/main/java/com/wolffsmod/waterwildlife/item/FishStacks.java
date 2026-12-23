@@ -1,9 +1,12 @@
 package com.wolffsmod.waterwildlife.item;
 
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -26,12 +29,25 @@ public final class FishStacks
     private FishStacks()
     {}
 
-    /** In whole centimetres, so that fish of the same length stack. */
-    public static ItemStack of(WildSpecies species, double length)
+    public static ItemStack of(WildSpecies species, double length, @Nullable ColourVariant variant)
     {
         ItemStack stack = new ItemStack(WildlifeItems.fish(species));
-        StackData.setLength(stack, (int) Math.round(length));
+        describe(stack, length, variant);
         return stack;
+    }
+
+    /** One of the usual colour. */
+    public static ItemStack of(WildSpecies species, double length)
+    {
+        return of(species, length, null);
+    }
+
+    /** Notes what the living one was like, in whole centimetres, so that fish of the same length stack. */
+    public static void describe(ItemStack stack, double length, @Nullable ColourVariant variant)
+    {
+        StackData.setLength(stack, (int) Math.round(length));
+        if (variant != null)
+            StackData.setVariant(stack, variant.name());
     }
 
     /** A fish that came from a command has no length of its own and counts as a typical one. */
@@ -62,6 +78,13 @@ public final class FishStacks
     {
         double length = stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getDouble(BUCKET_LENGTH) : StackData.length(stack);
         return length > 0.0 && species.biology().isMale(length);
+    }
+
+    /** The colour of the fish, dead or in a bucket, or null if it is the usual one. */
+    @Nullable
+    public static ColourVariant variant(WildSpecies species, ItemStack stack)
+    {
+        return species.biology().variant(stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getString(WildFish.VARIANT_TAG) : StackData.variant(stack));
     }
 
     private static Component scientificName(FishBiology biology)

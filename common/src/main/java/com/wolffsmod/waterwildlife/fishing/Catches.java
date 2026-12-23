@@ -54,7 +54,7 @@ public final class Catches
                 WildlifeSpawner.taken(fish);
                 if (hook.getPlayerOwner() instanceof ServerPlayer angler)
                     FieldGuide.hooked(angler, fish);
-                return List.of(FishStacks.of(fish.species(), fish.length()));
+                return List.of(FishStacks.of(fish.species(), fish.length(), fish.variant()));
             }
         }
         if (loot.stream().noneMatch(stack -> stack.is(ItemTags.FISHES)))
@@ -116,7 +116,7 @@ public final class Catches
                 continue;
             }
             double length = species.biology().randomLength(random);
-            caught.add(FishStacks.of(species, length));
+            caught.add(FishStacks.of(species, length, species.biology().randomVariant(random)));
             if (angler != null || WildlifeConfig.countAllDeaths())
                 spawner.taken(level, pos, species);
             if (angler != null)

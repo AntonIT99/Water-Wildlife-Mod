@@ -245,6 +245,18 @@ class FishBiologyTest
         assertTrue(Species.DWARF_GOURAMI.isMale(8.0) && !Species.DWARF_GOURAMI.isMale(5.0));
     }
 
+    @Test
+    void fewGoldfishAreGolden()
+    {
+        RandomSource random = RandomSource.create(4);
+        int golden = 0;
+        for (int i = 0; i < 10_000; i++)
+            golden += Species.GOLDFISH.randomVariant(random) == null ? 0 : 1;
+        assertTrue(golden > 60 && golden < 140, "golden: " + golden);
+        assertEquals("gold", Species.GOLDFISH.variant("gold").name());
+        assertTrue(Species.GOLDFISH.variant("") == null && PERCH.randomVariant(random) == null);
+    }
+
     /** The field guide draws these two beside each other. */
     @Test
     void theExamplesOfBothSexesDiffer() throws IllegalAccessException

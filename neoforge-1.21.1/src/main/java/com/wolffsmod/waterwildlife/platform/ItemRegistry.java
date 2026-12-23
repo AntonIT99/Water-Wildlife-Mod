@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -34,7 +35,13 @@ public final class ItemRegistry
 
     public static Supplier<Item> spawnEgg(String name, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
     {
-        return ITEMS.register(name, () -> new WildlifeSpawnEgg(type, scientificName, background, spots));
+        return spawnEgg(name, type, scientificName, background, spots, new CompoundTag());
+    }
+
+    /** One whose animals all have these traits, given in the words of their saved data. */
+    public static Supplier<Item> spawnEgg(String name, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots, CompoundTag traits)
+    {
+        return ITEMS.register(name, () -> new WildlifeSpawnEgg(type, scientificName, background, spots, traits));
     }
 
     public static Supplier<Item> item(String name, Supplier<Item.Properties> properties)
@@ -129,10 +136,18 @@ public final class ItemRegistry
     {
         private final Component scientificName;
 
-        private WildlifeSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
+        private WildlifeSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots, CompoundTag traits)
         {
-            super(type, background, spots, new Properties());
+            super(type, background, spots, traits.isEmpty() ? new Properties() : new Properties().component(DataComponents.ENTITY_DATA, CustomData.of(complete(type.get(), traits))));
             this.scientificName = Component.literal(scientificName).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+        }
+
+        /** The game saves no entity data without the kind of entity. */
+        private static CompoundTag complete(EntityType<?> type, CompoundTag traits)
+        {
+            CompoundTag data = traits.copy();
+            data.putString("id", EntityType.getKey(type).toString());
+            return data;
         }
 
         @Override

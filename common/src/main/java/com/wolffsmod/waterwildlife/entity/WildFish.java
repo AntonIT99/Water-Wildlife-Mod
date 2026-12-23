@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife.entity;
 import com.wolffsmod.waterwildlife.animation.Playback;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
@@ -79,6 +80,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** Part of the fleeing speed that a fast start reaches in its first moment. */
     private static final double DASH = 0.7;
     private static final String LENGTH_TAG = "Length";
+    /** Under which an animal, a bucket and a spawn egg keep the name of its colour, if that is not the usual one. */
+    public static final String VARIANT_TAG = "Variant";
     private static final String SATED_TAG = "Sated";
     private static final String FROM_BUCKET_TAG = "FromBucket";
     private static final String SETTLED_TAG = "Settled";
@@ -224,6 +227,19 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         return biology().isMale(length());
     }
 
+    /** Its colour if that is not the usual one, else null. */
+    @Nullable
+    public ColourVariant variant()
+    {
+        int number = syncedVariant();
+        return number == 0 ? null : biology().variants().get(number - 1);
+    }
+
+    public void setVariant(@Nullable ColourVariant variant)
+    {
+        setSyncedVariant(variant == null ? 0 : biology().variants().indexOf(variant) + 1);
+    }
+
     public double lengthInBlocks()
     {
         return length() / CENTIMETRES;
@@ -266,6 +282,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         super.addAdditionalSaveData(tag);
         tag.putDouble(LENGTH_TAG, length());
+        if (variant() != null)
+            tag.putString(VARIANT_TAG, variant().name());
         if (this.satedTicks > 0)
             tag.putInt(SATED_TAG, this.satedTicks);
         if (this.fromBucket)
@@ -281,6 +299,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         // The length first: it sets the maximum that the saved health is then measured against.
         if (tag.contains(LENGTH_TAG))
             setLength(tag.getDouble(LENGTH_TAG));
+        setVariant(biology().variant(tag.getString(VARIANT_TAG)));
         this.satedTicks = tag.getInt(SATED_TAG);
         this.fromBucket = tag.getBoolean(FROM_BUCKET_TAG);
         this.settled = tag.getBoolean(SETTLED_TAG);
@@ -305,6 +324,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
             setSettled();
         this.satedTicks = this.random.nextInt(LONGEST_FIRST_WAIT);
+        // Whoever takes an egg has chosen the colour: each has one of its own.
+        if (reason != MobSpawnType.SPAWN_EGG && reason != MobSpawnType.DISPENSER)
+            setVariant(biology().randomVariant(this.random));
         if (group instanceof Shoal shoal)
         {
             // A giant has ordinary company.
@@ -391,13 +413,13 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
 
     // ---- what a player can take home
 
-    /** A dead fish is as long as the living one was, which its loot table cannot know. */
+    /** A dead fish is as long as the living one was and has its colour, which its loot table cannot know. */
     @Nullable
     @Override
     public ItemEntity spawnAtLocation(ItemStack stack, float offset)
     {
         if (WildlifeItems.speciesOf(stack) != null)
-            StackData.setLength(stack, (int) Math.round(length()));
+            FishStacks.describe(stack, length(), variant());
         return super.spawnAtLocation(stack, offset);
     }
 
@@ -460,6 +482,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         StackData.updateBucketData(stack, tag ->
         {
             tag.putDouble(FishStacks.BUCKET_LENGTH, length());
+            if (variant() != null)
+                tag.putString(VARIANT_TAG, variant().name());
             tag.putInt(SATED_TAG, this.satedTicks);
             this.keeping.writeToBucket(tag);
         });
@@ -471,6 +495,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         // A bucket from the creative inventory says nothing about its fish, which then has to be one that fits.
         setLength(tag.contains(FishStacks.BUCKET_LENGTH) ? tag.getDouble(FishStacks.BUCKET_LENGTH) : Math.min(length(), BUCKET_LENGTH));
+        setVariant(biology().variant(tag.getString(VARIANT_TAG)));
         if (tag.contains(SATED_TAG))
             this.satedTicks = tag.getInt(SATED_TAG);
         this.keeping.read(tag);
@@ -481,6 +506,13 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public ItemStack getBucketItemStack()
     {
         return new ItemStack(WildlifeItems.bucket(species()));
+    }
+
+    /** The egg of its own colour. The game knows only one egg for each kind of animal. */
+    @Override
+    public ItemStack getPickResult()
+    {
+        return new ItemStack(WildlifeItems.spawnEgg(species(), variant()));
     }
 
     @Override

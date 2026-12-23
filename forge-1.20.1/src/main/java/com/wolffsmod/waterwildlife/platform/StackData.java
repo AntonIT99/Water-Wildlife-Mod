@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 public final class StackData
 {
     private static final String LENGTH = "FishLength";
+    private static final String VARIANT = "FishVariant";
 
     private StackData()
     {}
@@ -31,6 +32,18 @@ public final class StackData
     {
         CompoundTag tag = BlockItem.getBlockEntityData(stack);
         return tag == null ? new CompoundTag() : tag.copy();
+    }
+
+    /** The name of its colour, or an empty one if it has the usual one. */
+    public static String variant(ItemStack stack)
+    {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? "" : tag.getString(VARIANT);
+    }
+
+    public static void setVariant(ItemStack stack, String variant)
+    {
+        stack.getOrCreateTag().putString(VARIANT, variant);
     }
 
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */

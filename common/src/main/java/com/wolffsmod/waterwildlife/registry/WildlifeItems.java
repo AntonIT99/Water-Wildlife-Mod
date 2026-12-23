@@ -3,16 +3,22 @@ package com.wolffsmod.waterwildlife.registry;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -329,7 +335,10 @@ public final class WildlifeItems
     public static final Supplier<Item> DWARF_GOURAMI_SPAWN_EGG = ItemRegistry.spawnEgg("dwarf_gourami_spawn_egg", WildlifeEntities.DWARF_GOURAMI, Species.DWARF_GOURAMI.scientificName(), 0xC4452B,
         0x6FC3D6);
 
-    public static final Supplier<Item> GOLDFISH_SPAWN_EGG = ItemRegistry.spawnEgg("goldfish_spawn_egg", WildlifeEntities.GOLDFISH, Species.GOLDFISH.scientificName(), 0x8A7A3C, 0xF08A24);
+    // Before the usual egg: of several for one animal, other mods are given the last.
+    public static final Supplier<Item> GOLDEN_GOLDFISH_SPAWN_EGG = variantEgg("goldfish_spawn_egg", "gold", WildlifeEntities.GOLDFISH, Species.GOLDFISH.scientificName(), 0xF47C1C, 0xFFD27A);
+
+    public static final Supplier<Item> GOLDFISH_SPAWN_EGG = ItemRegistry.spawnEgg("goldfish_spawn_egg", WildlifeEntities.GOLDFISH, Species.GOLDFISH.scientificName(), 0x8A7A3C, 0xD8C684);
 
     public static final Supplier<Item> ANTARCTIC_SILVERFISH_SPAWN_EGG = ItemRegistry.spawnEgg("antarctic_silverfish_spawn_egg", WildlifeEntities.ANTARCTIC_SILVERFISH,
         Species.ANTARCTIC_SILVERFISH.scientificName(), 0xB9AEC4, 0x6E6480);
@@ -384,6 +393,14 @@ public final class WildlifeItems
     public static void initialize()
     {}
 
+    /** Gives one of this colour. Its name follows from that of the usual egg, see {@link #spawnEgg(WildSpecies, ColourVariant)}. */
+    private static Supplier<Item> variantEgg(String usualEgg, String variant, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
+    {
+        CompoundTag traits = new CompoundTag();
+        traits.putString(WildFish.VARIANT_TAG, variant);
+        return ItemRegistry.spawnEgg(usualEgg + "_" + variant, type, scientificName, background, spots, traits);
+    }
+
     private static Map<WildSpecies, Supplier<Item>> forEverySpecies(Function<WildSpecies, Supplier<Item>> registration)
     {
         Map<WildSpecies, Supplier<Item>> items = new LinkedHashMap<>();
@@ -401,6 +418,12 @@ public final class WildlifeItems
         return BUCKETS.get(species).get();
     }
 
+    /** The egg from which one of this colour comes, or of the usual colour for null. */
+    public static Item spawnEgg(WildSpecies species, @Nullable ColourVariant variant)
+    {
+        return BuiltInRegistries.ITEM.get(WaterWildlife.id(species.id() + "_spawn_egg" + (variant == null ? "" : "_" + variant.name())));
+    }
+
     /** The species of a dead fish, or null if this is something else. */
     @Nullable
     public static WildSpecies speciesOf(ItemStack stack)
@@ -416,7 +439,7 @@ public final class WildlifeItems
 
     static List<ItemStack> spawnEggStacks()
     {
-        return spawnEggs().stream().map(egg -> new ItemStack(egg.get())).toList();
+        return spawnEggs().stream().map(egg -> egg.get().getDefaultInstance()).toList();
     }
 
     static List<ItemStack> bucketStacks()
@@ -474,6 +497,7 @@ public final class WildlifeItems
             EUROPEAN_CHUB_SPAWN_EGG, COMMON_DACE_SPAWN_EGG, RUFFE_SPAWN_EGG, COMMON_RUDD_SPAWN_EGG, LAKE_CHAR_SPAWN_EGG, HUMPHEAD_WRASSE_SPAWN_EGG, GIANT_TREVALLY_SPAWN_EGG,
             LONGSPINE_PORCUPINEFISH_SPAWN_EGG, RIBBON_EEL_SPAWN_EGG, MAHI_MAHI_SPAWN_EGG, SPOTTED_GARDEN_EEL_SPAWN_EGG, GUPPY_SPAWN_EGG, BRONZE_CORYDORAS_SPAWN_EGG, BLUE_DISCUS_SPAWN_EGG,
             SIAMESE_FIGHTING_FISH_SPAWN_EGG, TIGER_BARB_SPAWN_EGG, HARLEQUIN_RASBORA_SPAWN_EGG, CLOWN_LOACH_SPAWN_EGG, DWARF_GOURAMI_SPAWN_EGG, GOLDFISH_SPAWN_EGG, ANTARCTIC_SILVERFISH_SPAWN_EGG,
-            ANTARCTIC_TOOTHFISH_SPAWN_EGG, BLACKFIN_ICEFISH_SPAWN_EGG, EMERALD_ROCKCOD_SPAWN_EGG, POLAR_COD_SPAWN_EGG, GREENLAND_SHARK_SPAWN_EGG, SHORTHORN_SCULPIN_SPAWN_EGG, ATLANTIC_COD_SPAWN_EGG);
+            ANTARCTIC_TOOTHFISH_SPAWN_EGG, BLACKFIN_ICEFISH_SPAWN_EGG, EMERALD_ROCKCOD_SPAWN_EGG, POLAR_COD_SPAWN_EGG, GREENLAND_SHARK_SPAWN_EGG, SHORTHORN_SCULPIN_SPAWN_EGG, ATLANTIC_COD_SPAWN_EGG,
+            GOLDEN_GOLDFISH_SPAWN_EGG);
     }
 }

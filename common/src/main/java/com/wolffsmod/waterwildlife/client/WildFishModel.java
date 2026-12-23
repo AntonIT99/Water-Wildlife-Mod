@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife.client;
 import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.animation.Clip;
 import com.wolffsmod.waterwildlife.animation.ClipSet;
+import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.PosedModel;
 import org.jetbrains.annotations.Nullable;
@@ -14,6 +15,8 @@ import net.minecraft.server.packs.resources.ResourceManager;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * The files named after a species, with its movements played by us instead of GeckoLib.
@@ -28,6 +31,8 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
 
     /** For a species whose males have colours of their own; no other ever asks for it. */
     private final ResourceLocation maleTexture;
+    private final Map<ColourVariant, ResourceLocation> variantTextures = new HashMap<>();
+    private final ResourceLocation id;
     private final ClipSet clips;
     private final float[] pose;
     /** The bones of the clips. GeckoLib may not have loaded them yet when this is built. */
@@ -36,6 +41,7 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
     WildFishModel(ResourceLocation id, ResourceManager resources)
     {
         super(id);
+        this.id = id;
         this.maleTexture = buildFormattedTexturePath(id.withSuffix("_male"));
         this.clips = read(id.withPath(name -> "animations/entity/" + name + ".animation.json"), resources);
         this.pose = this.clips.newPose();
@@ -57,6 +63,9 @@ class WildFishModel<T extends WildFish> extends PosedModel<T>
     @Override
     public ResourceLocation getTextureResource(T fish)
     {
+        ColourVariant variant = fish.variant();
+        if (variant != null)
+            return this.variantTextures.computeIfAbsent(variant, one -> buildFormattedTexturePath(this.id.withSuffix("_" + one.name())));
         return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
     }
 

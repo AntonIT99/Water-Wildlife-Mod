@@ -35,7 +35,8 @@ New animals in fresh water: nine fish that people know from their aquariums, in 
 - Tiger barb and harlequin rasbora: lively shoals of the jungle's rivers and swamps.
 - Clown loach: orange with three black bands, in groups on the bottom of jungle rivers.
 - Dwarf gourami: striped red and light blue males and silvery females, among the plants of jungle swamps.
-- Goldfish: the wild form, bronze and without barbels, in temperate lakes and ponds.
+- Goldfish: the wild form, bronze and without barbels, in temperate lakes and ponds. About one in a hundred is golden; it
+  stays so in a bucket and as an item, and passes its colour on to about half of its young. Each colour has a spawn egg.
 
 ## 0.4.0 – not published yet
 
