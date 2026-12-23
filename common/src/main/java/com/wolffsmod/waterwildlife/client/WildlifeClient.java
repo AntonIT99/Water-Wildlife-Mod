@@ -3,7 +3,9 @@ package com.wolffsmod.waterwildlife.client;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.client.mesh.MeshModelFactory;
+import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
@@ -136,10 +138,10 @@ public final class WildlifeClient
         }
     }
 
-    /** Called when the server sends what this player knows. */
-    public static void openGuide(CompoundTag journal)
+    /** Called when the server sends what this player knows, and which waters are around. */
+    public static void openGuide(CompoundTag contents)
     {
-        Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(journal)));
+        Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(contents.getCompound(FieldGuide.PAGES)), LocalWaters.load(contents.getCompound(FieldGuide.WATERS))));
     }
 
     /** The shape of both loaders' renderer registration. */

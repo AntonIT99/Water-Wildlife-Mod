@@ -4,7 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.platform.Backdrop;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
@@ -22,6 +24,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The open field guide. First comes the table of contents, continents on the left and seas on the right, then a
@@ -47,6 +50,8 @@ public final class GuideScreen extends Screen
     private static final int LIST_TOP_BELOW_MAP = 70;
 
     private final Journal journal;
+    /** What the waters around the reader belong to. */
+    private final Map<Waters, Realm> here;
     private final Chapters<WildSpecies> chapters;
     /** In the order of their pages. */
     private final List<WildSpecies> species;
@@ -56,10 +61,11 @@ public final class GuideScreen extends Screen
     @Nullable
     private Portrait portrait;
 
-    public GuideScreen(Journal journal)
+    public GuideScreen(Journal journal, Map<Waters, Realm> here)
     {
         super(Component.translatable("item.waterwildlife.field_guide"));
         this.journal = journal;
+        this.here = here;
         this.chapters = new Chapters<>(WildlifeEntities.species(), (FOOT - LIST_TOP_BELOW_MAP) / SpeciesRow.HEIGHT, (FOOT - LIST_TOP) / SpeciesRow.HEIGHT);
         this.species = this.chapters.species();
         this.listSpreads = 1 + (this.chapters.pages().size() + 1) / 2;
@@ -68,7 +74,7 @@ public final class GuideScreen extends Screen
     /** Opens at the pages of one species instead of the lists. */
     public GuideScreen(Journal journal, WildSpecies species)
     {
-        this(journal);
+        this(journal, Map.of());
         this.spread = this.listSpreads + this.species.indexOf(species);
     }
 
@@ -226,12 +232,24 @@ public final class GuideScreen extends Screen
     private void printContents(Print left, Print right)
     {
         left.heading(Component.translatable("guide.waterwildlife.fresh_water"));
+        printHere(left, false);
         left.toFoot(1);
         left.text(Component.translatable("guide.waterwildlife.seen", seen(this.species), this.species.size()));
         right.heading(Component.translatable("guide.waterwildlife.salt_water"));
+        printHere(right, true);
         // All that have a chapter, or only the one under the pointer.
         List<Realm> pointed = children().stream().filter(child -> child instanceof RegionRow row && row.isHoveredOrFocused()).map(child -> ((RegionRow) child).realm()).toList();
         RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, pointed.isEmpty() ? this.chapters.realms() : pointed);
+    }
+
+    /** Below the regions: where the reader is now. */
+    private void printHere(Print print, boolean sea)
+    {
+        long rows = this.chapters.realms().stream().filter(realm -> realm.isSea() == sea).count();
+        print.space((int) (bookY() + CONTENTS_TOP + rows * RegionRow.HEIGHT + 4 - print.y()));
+        for (Waters waters : Waters.values())
+            if (this.here.containsKey(waters) && (waters == Waters.SEA) == sea)
+                print.text(LocalWaters.text(waters, this.here.get(waters)));
     }
 
     private void printChapter(Print print, @Nullable Chapters.Page<WildSpecies> page)

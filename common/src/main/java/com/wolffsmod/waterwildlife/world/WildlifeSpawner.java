@@ -34,9 +34,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -177,16 +177,33 @@ public final class WildlifeSpawner
         return WildlifeConfig.nativeRegions() ? new Realms(level.getSeed(), WildlifeConfig.nativeRegionSize(), ChosenRealms.of(level)) : Realms.MIXED;
     }
 
-    /** Which realms the waters around this place take their animals from. Empty if there is no water. */
+    /** Which realms the waters around this place take their animals from, their own first. Empty if there is no water. */
     Map<Waters, Set<Realm>> realmsAt(ServerLevel level, BlockPos pos)
     {
         WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
         Map<Waters, Set<Realm>> found = new EnumMap<>(Waters.class);
         for (WaterKind kind : WaterKind.values())
             if (survey.area(kind) > 0.0)
-                found.computeIfAbsent(Waters.of(kind), key -> EnumSet.noneOf(Realm.class)).addAll(
+                found.computeIfAbsent(Waters.of(kind), key -> new LinkedHashSet<>()).addAll(
                     realms(level).at(Math.floorDiv(pos.getX(), Community.CELL_SIZE), Math.floorDiv(pos.getZ(), Community.CELL_SIZE), kind, survey.temperature(kind), WildlifeEntities.species()));
         return found;
+    }
+
+    /** The realm that each of the waters around this place belongs to, without those that fill in. Nearest water first. */
+    public Map<Waters, Realm> homeRealms(ServerLevel level, BlockPos pos)
+    {
+        Realms realms = realms(level);
+        if (realms.isMixed() || !Dimensions.haveAnimals(level))
+            return Map.of();
+        WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
+        Map<Waters, WaterKind> nearest = new LinkedHashMap<>();
+        survey.columns().stream().sorted(Comparator.comparingInt(column -> Math.abs(column.x() - pos.getX()) + Math.abs(column.z() - pos.getZ())))
+            .forEach(column -> nearest.putIfAbsent(Waters.of(column.kind()), column.kind()));
+        Map<Waters, Realm> homes = new LinkedHashMap<>();
+        nearest.forEach(
+            (waters, kind) -> realms.at(Math.floorDiv(pos.getX(), Community.CELL_SIZE), Math.floorDiv(pos.getZ(), Community.CELL_SIZE), kind, survey.temperature(kind), WildlifeEntities.species())
+                .stream().findFirst().ifPresent(realm -> homes.put(waters, realm)));
+        return homes;
     }
 
     /** Animals that no longer belong in these cells go at once, or both kinds would share the water for as long as a player stays. */

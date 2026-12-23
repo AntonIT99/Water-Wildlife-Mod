@@ -23,6 +23,9 @@ import net.minecraft.world.level.Level;
 public final class FieldGuide
 {
     private static final String JOURNAL = WaterWildlife.MOD_ID + ":journal";
+    /** The two parts of what is sent to the player's game. */
+    public static final String PAGES = "pages";
+    public static final String WATERS = "waters";
     private static final String REVEALED = WaterWildlife.MOD_ID + ":guide_revealed";
     /** Part of the greatest usual length of a species, giants aside, from which a catch counts as a big one. */
     private static final double BIG = 0.8;
@@ -66,7 +69,10 @@ public final class FieldGuide
 
     public static void open(ServerPlayer player)
     {
-        Network.openGuide(player, pagesFor(player).save());
+        CompoundTag contents = new CompoundTag();
+        contents.put(PAGES, pagesFor(player).save());
+        contents.put(WATERS, LocalWaters.save(LocalWaters.around(player)));
+        Network.openGuide(player, contents);
     }
 
     /** Called again and again while the player keeps watching: the same species may be in another water by then. */

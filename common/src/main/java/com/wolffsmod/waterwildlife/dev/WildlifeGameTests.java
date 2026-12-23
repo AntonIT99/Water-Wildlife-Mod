@@ -11,6 +11,7 @@ import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.guide.Watching;
 import com.wolffsmod.waterwildlife.item.Fillets;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -63,6 +64,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /** What only a running server can tell. Both versions run these with {@code runGameTestServer}. */
@@ -839,6 +841,39 @@ public final class WildlifeGameTests
         region(player, "reset", 2);
         helper.assertTrue(chosen.at(x, z, Waters.SWAMP) == null && chosen.at(x + 2, z, Waters.SEA) == null, "Not reset");
         player.discard();
+        helper.succeed();
+    }
+
+    /** Whoever holds the guide learns the region of the nearest water once, and again when it is another. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.regions_told")
+    public static void theGuideInHandTellsTheRegion(GameTestHelper helper)
+    {
+        ServerPlayer player = player(helper, Vec3.atCenterOf(lakeWithFish(helper.getLevel()).above(3)));
+        try
+        {
+            // The seed may have put the lake into an ocean.
+            Waters waters = LocalWaters.around(player).keySet().iterator().next();
+            Realm first = waters == Waters.SEA ? Realm.EASTERN_ATLANTIC : Realm.EUROPE;
+            Realm second = waters == Waters.SEA ? Realm.INDO_PACIFIC : Realm.ASIA;
+            region(player, "set " + first.name().toLowerCase(Locale.ROOT), 2);
+            helper.assertTrue(LocalWaters.around(player).get(waters) == first, "Around are " + LocalWaters.around(player));
+            helper.assertTrue(LocalWaters.news(player) == null, "Told without the guide");
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(WildlifeItems.FIELD_GUIDE.get()));
+            helper.assertTrue(LocalWaters.text(waters, first).equals(LocalWaters.news(player)), "Not told on taking the guide in hand");
+            helper.assertTrue(LocalWaters.news(player) == null, "Told twice");
+            region(player, "set " + second.name().toLowerCase(Locale.ROOT), 2);
+            helper.assertTrue(LocalWaters.text(waters, second).equals(LocalWaters.news(player)), "Not told about another region");
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            LocalWaters.news(player);
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(WildlifeItems.FIELD_GUIDE.get()));
+            helper.assertTrue(LocalWaters.news(player) != null, "Not told on taking the guide in hand again");
+        }
+        finally
+        {
+            // The other tests use the same lake.
+            region(player, "reset", 2);
+            player.discard();
+        }
         helper.succeed();
     }
 

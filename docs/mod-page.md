@@ -127,7 +127,7 @@ water. Junk and treasure stay as you know them.
 
 Make a **field guide** from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a
 spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, on a map where in the world it is native, how big it gets, what it eats. Catch one, and your
-longest is noted too. The guide has a chapter for each part of the world, and its first page leads you there. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
+longest is noted too. The guide has a chapter for each part of the world, and its first page leads you there and tells which part the waters around you belong to. Hold the book as you travel, and it tells you when you enter another. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
 
 ## Take them home
 

@@ -245,4 +245,17 @@ class RealmsTest
         REALMS.forEachCellOfArea(other.get(0), other.get(1), (x, z) -> again.add(List.of(x, z)));
         assertEquals(area, again);
     }
+
+    /** The field guide names only the first one. */
+    @Test
+    void aWatersOwnRealmComesBeforeThoseThatFillIn()
+    {
+        List<Fish> all = List.of(fish("shoal", Guild.SMALL_FISH, 10, Realm.EUROPE), fish("predator", Guild.PREDATOR, 1, Realm.ASIA));
+        for (Realm own : List.of(Realm.EUROPE, Realm.ASIA))
+        {
+            Set<Realm> realms = new Realms(1L, SIZE, (cellX, cellZ, waters) -> own).at(0, 0, WaterKind.STILL, 0.5, all);
+            assertEquals(Set.of(Realm.EUROPE, Realm.ASIA), realms);
+            assertEquals(own, realms.iterator().next());
+        }
+    }
 }

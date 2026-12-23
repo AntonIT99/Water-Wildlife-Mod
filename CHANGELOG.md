@@ -16,6 +16,8 @@ Waters that remember.
   regions off and `nativeRegionSize` sets their size.
 - The field guide is sorted by region. A table of contents shows how many species you have seen in each and leads to its
   chapter, and a small world map shows where each species is native. The book is a little taller.
+- The field guide tells which part of the world the waters around you belong to: on its first page, and above the hotbar
+  while you hold it and enter another region. `showRegion` in the config turns the message off.
 - Animals settle only in the Overworld now. `additionalDimensions` in the config adds dimensions of other mods; buckets and
   spawn eggs work everywhere.
 - A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.

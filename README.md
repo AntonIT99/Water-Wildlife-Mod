@@ -61,6 +61,7 @@ code against one version; `./gradlew build` checks both.
 | `populations.predatorInfluence` | `1.0` | How strongly predators and prey affect each other's number. `0` is not at all. |
 | `populations.showHint` | `true` | Tells a player who fishes where less than half of the fish are left. |
 | `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
+| `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
 
 ## Models and textures
 
@@ -291,6 +292,10 @@ The guide need not be carried for this. A fish that was set free from a bucket c
 The book opens at a table of contents: each region with the number of species seen there leads to its chapter, a list
 with a small map. `client/guide/Chapters` makes one for every `Realm` that has species. A species native to several is
 in each of their chapters and counts there, but has its own pages only once.
+
+Below the regions, the contents name the one that each kind of water around the reader belongs to. Whoever holds the book
+also reads it above the hotbar, for the nearest water, when taking it in hand and on entering another region
+(`guide/LocalWaters`). Both leave out the realms that only fill in, and everything where regions do not apply.
 
 Operators, and players in a world with cheats, can show everything that is still hidden:
 

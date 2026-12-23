@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -54,14 +55,14 @@ public record Realms(long seed, int areaSize, Chosen chosen)
     /**
      * The realms a water takes its species from. The first in the order is its own; the next ones help out only as
      * long as the water lacks a shoal of small fish or a predator. So no water is empty because nothing is known of its
-     * realm yet, and every species lives somewhere.
+     * realm yet, and every species lives somewhere. In that order, unless regions are {@link #isMixed() mixed}.
      */
     public Set<Realm> at(int cellX, int cellZ, WaterKind kind, double temperature, Collection<? extends Inhabitant> all)
     {
         if (isMixed())
             return EnumSet.allOf(Realm.class);
         List<Habitat> suited = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(kind, temperature)).toList();
-        Set<Realm> realms = EnumSet.noneOf(Realm.class);
+        Set<Realm> realms = new LinkedHashSet<>();
         Waters waters = Waters.of(kind);
         for (Realm realm : order(cellX, cellZ, waters))
         {

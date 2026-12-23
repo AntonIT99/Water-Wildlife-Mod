@@ -31,6 +31,8 @@ public final class WildlifeConfig
     private static final ModConfigSpec.BooleanValue SHOW_HINT;
     private static final ModConfigSpec.BooleanValue SPECIES_CAN_DIE_OUT;
 
+    private static final ModConfigSpec.BooleanValue SHOW_REGION;
+
     static
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -72,6 +74,10 @@ public final class WildlifeConfig
         SHOW_HINT = builder.comment("Tell a player who fishes where less than half of the fish are left.").define("showHint", true);
         SPECIES_CAN_DIE_OUT = builder.comment("Let a species disappear for good from a region of 64 by 64 blocks once the last one is taken. lowestLevel then has no effect.")
             .define("speciesCanDieOut", false);
+        builder.pop();
+        builder.push("fieldGuide");
+        SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
+            "The first page of the guide shows it in any case.").define("showRegion", true);
         builder.pop();
         SPEC = builder.build();
     }
@@ -152,5 +158,10 @@ public final class WildlifeConfig
     public static boolean speciesCanDieOut()
     {
         return SPECIES_CAN_DIE_OUT.get();
+    }
+
+    public static boolean showRegion()
+    {
+        return SHOW_REGION.get();
     }
 }

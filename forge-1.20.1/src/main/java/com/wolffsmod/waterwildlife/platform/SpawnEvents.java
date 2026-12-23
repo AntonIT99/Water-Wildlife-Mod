@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.fishing.Angling;
+import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.guide.Watching;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.OtherAquatics;
@@ -51,6 +52,7 @@ final class SpawnEvents
         WildlifeSpawner.tick(level);
         Angling.tick(level);
         Watching.tick(level);
+        LocalWaters.tick(level);
     }
 
     static void onRegisterPlacements(SpawnPlacementRegisterEvent event)

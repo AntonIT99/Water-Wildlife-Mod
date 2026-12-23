@@ -15,25 +15,25 @@ import net.minecraft.server.level.ServerPlayer;
 /** The one message of this mod: the server tells a player's game to open the field guide, and what is in it. */
 public final class Network
 {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
 
     private Network()
     {}
 
-    public static void openGuide(ServerPlayer player, CompoundTag journal)
+    public static void openGuide(ServerPlayer player, CompoundTag contents)
     {
-        PacketDistributor.sendToPlayer(player, new OpenGuide(journal));
+        PacketDistributor.sendToPlayer(player, new OpenGuide(contents));
     }
 
     static void onRegisterPayloads(RegisterPayloadHandlersEvent event)
     {
-        event.registrar(VERSION).playToClient(OpenGuide.TYPE, OpenGuide.CODEC, (message, context) -> WildlifeClient.openGuide(message.journal));
+        event.registrar(VERSION).playToClient(OpenGuide.TYPE, OpenGuide.CODEC, (message, context) -> WildlifeClient.openGuide(message.contents));
     }
 
-    private record OpenGuide(CompoundTag journal) implements CustomPacketPayload
+    private record OpenGuide(CompoundTag contents) implements CustomPacketPayload
     {
         private static final Type<OpenGuide> TYPE = new Type<>(WaterWildlife.id("open_guide"));
-        private static final StreamCodec<ByteBuf, OpenGuide> CODEC = ByteBufCodecs.COMPOUND_TAG.map(OpenGuide::new, OpenGuide::journal);
+        private static final StreamCodec<ByteBuf, OpenGuide> CODEC = ByteBufCodecs.COMPOUND_TAG.map(OpenGuide::new, OpenGuide::contents);
 
         @Override
         public Type<OpenGuide> type()
