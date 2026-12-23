@@ -4,7 +4,6 @@ import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -22,9 +21,6 @@ public class RestGoal extends Goal
     private static final int LOOK_FROM_ABOVE = 2;
     /** As a multiple of its cruising speed. In open water it has no cover, so it does not linger there. */
     private static final double HASTE = 2.5;
-    /** In blocks per tick. */
-    private static final double SINKING = 0.03;
-    private static final double GROUND = 0.03;
 
     private final WildFish fish;
     private int untilMove;
@@ -50,7 +46,7 @@ public class RestGoal extends Goal
     {
         this.lying = false;
         this.untilFeel = 0;
-        if (!isOnGround())
+        if (!Seabed.isUnder(this.fish))
             swimToNewPlace();
     }
 
@@ -77,14 +73,11 @@ public class RestGoal extends Goal
         if (!this.lying || this.untilFeel-- <= 0)
         {
             this.untilFeel = adjustedTickDelay(FEEL_INTERVAL);
-            this.lying = isOnGround();
+            this.lying = Seabed.isUnder(this.fish);
         }
         if (this.lying)
             return;
-        // Fish have no weight here, and the one way that ends right on the ground is to sink the last bit. Without a
-        // halt, the last point of its way, which can be out of reach, would pull it up again.
-        ((FishMoveControl) this.fish.getMoveControl()).stop();
-        this.fish.setDeltaMovement(this.fish.getDeltaMovement().x, -SINKING, this.fish.getDeltaMovement().z);
+        Seabed.sinkOnto(this.fish);
     }
 
     private int restingTime()
@@ -109,13 +102,5 @@ public class RestGoal extends Goal
                 return place;
         }
         return null;
-    }
-
-    /** Vanilla's own answer is only right in a tick in which the fish moved down. */
-    private boolean isOnGround()
-    {
-        double half = 0.49 * this.fish.getBbWidth();
-        Vec3 at = this.fish.position();
-        return !this.fish.level().noCollision(this.fish, new AABB(at.x - half, at.y - GROUND, at.z - half, at.x + half, at.y, at.z + half));
     }
 }

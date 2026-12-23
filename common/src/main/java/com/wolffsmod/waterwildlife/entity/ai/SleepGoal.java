@@ -17,6 +17,7 @@ public class SleepGoal extends Goal
     private int untilSearch;
     @Nullable
     private Vec3 bed;
+    private boolean lying;
 
     public SleepGoal(WildFish fish)
     {
@@ -49,8 +50,20 @@ public class SleepGoal extends Goal
     @Override
     public void start()
     {
+        this.lying = false;
         if (this.bed != null)
             this.fish.getNavigation().moveTo(this.bed.x, this.bed.y, this.bed.z, 0.8);
+    }
+
+    @Override
+    public void tick()
+    {
+        if (this.lying || this.bed == null || !this.fish.getNavigation().isDone())
+            return;
+        // Not deeper than its bed: in the open sea there may be no ground for a long way.
+        this.lying = this.fish.getY() <= this.bed.y || Seabed.isUnder(this.fish);
+        if (!this.lying)
+            Seabed.sinkOnto(this.fish);
     }
 
     @Override
