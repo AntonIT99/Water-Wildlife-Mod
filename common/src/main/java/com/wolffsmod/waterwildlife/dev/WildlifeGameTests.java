@@ -211,6 +211,25 @@ public final class WildlifeGameTests
         });
     }
 
+    /** It starts at the bottom and is due for a breath. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void anArapaimaComesUpForAir(GameTestHelper helper)
+    {
+        fill(helper);
+        WildFish fish = add(helper.getLevel(), species("arapaima"), helper.absoluteVec(new Vec3(10.5, 2.2, 10.5)), 100.0);
+        fish.runOutOfAir();
+        double surface = helper.absoluteVec(new Vec3(0.0, 5.8, 0.0)).y;
+        double[] highest = {Double.NEGATIVE_INFINITY};
+        helper.onEachTick(() -> highest[0] = Math.max(highest[0], fish.mouth().y));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(!fish.needsAir(), "It has not breathed; its mouth came up to " + (highest[0] - surface) + " blocks from the surface");
+            helper.assertTrue(highest[0] > surface - 0.1, "It breathed under water");
+            helper.assertTrue(!fish.isMouthOpen() && fish.mouth().y < surface - 1.0, "It has not gone down again");
+            helper.assertTrue(fish.isInWater(), "It has left the water");
+        });
+    }
+
     // ---- venom
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)

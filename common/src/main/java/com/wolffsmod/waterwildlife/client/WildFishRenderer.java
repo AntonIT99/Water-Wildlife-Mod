@@ -28,6 +28,9 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
     /** Pixels from snout to tail below which nobody can tell the two skins apart. */
     private static final float FAR_BELOW = 32.0F;
 
+    /** GeckoLib raises every model by this much, in blocks: a third of a neon tetra, which would swim above its own hitbox. */
+    private static final float RAISED = 0.01F;
+
     private boolean far;
 
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id)
@@ -87,5 +90,6 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
         poseStack.mulPose(Axis.XP.rotationDegrees(-Mth.lerp(partialTick, fish.xRotO, fish.getXRot())));
         poseStack.translate(0.0F, -middle, 0.0F);
         poseStack.scale(fish.sizeScale(), fish.sizeScale(), fish.sizeScale());
+        poseStack.translate(0.0F, -RAISED, 0.0F);
     }
 }

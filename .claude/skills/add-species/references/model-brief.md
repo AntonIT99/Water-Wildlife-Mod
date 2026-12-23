@@ -36,7 +36,8 @@ each fin with shape, colour and ray counts; ground colours of back, flank and be
 is known by; lines, scales, bars; what the text sources get wrong.>`
 
 SIZE: an adult of exactly `<model length>` cm total length, snout to tip of the caudal fin, at real size: 16
-units = 1 block = 1 m, so `<length × 0.16>` units. Head towards -Z, lowest point of the belly near y = 0.2,
+units = 1 block = 1 m, so `<length × 0.16>` units. Head towards -Z, lowest point of the belly near y = 0.2
+(fish under 6 cm: 0.03, or they float above their own hitbox; with long fins below: fin tips at 0),
 x = 0 the plane of symmetry, middle of the length at z = 0. The game scales it for fish of `<min>` to `<max>`
 cm.
 

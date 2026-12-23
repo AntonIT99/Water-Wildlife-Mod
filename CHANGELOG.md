@@ -27,14 +27,15 @@ The field guide.
 
 The first release: catch and keep.
 
-- Twenty-one species that settle the waters where they really live: European perch, common roach and northern pike in
+- Twenty-seven species that settle the waters where they really live: European perch, common roach and northern pike in
   rivers, lakes and swamps; saddled and two-banded seabream, Mediterranean damselfish, Mediterranean rainbow wrasse, salema and
   dusky grouper along lukewarm coasts; ocellaris clownfish, regal blue tang, Moorish idol, emperor angelfish, bullethead
-  parrotfish and red lionfish on warm reefs; and from North America golden shiner, pumpkinseed, largemouth bass, longnose
-  gar and channel catfish in temperate fresh water, rainbow trout in cold rivers.
+  parrotfish and red lionfish on warm reefs; from North America golden shiner, pumpkinseed, largemouth bass, longnose
+  gar and channel catfish in temperate fresh water, rainbow trout in cold rivers; and from South America neon tetra,
+  freshwater angelfish, red-bellied piranha, tambaqui, redtail catfish and arapaima in the fresh waters of the jungle.
 - Every fish has a length of its own, and its size, health and speed follow from it.
-- Fish shoal, flee, rest at night by their kind, and pike, bass, gar, grouper and lionfish hunt smaller fish. Clownfish
-  keep to their coral.
+- Fish shoal, flee, rest at night by their kind, and pike, bass, gar, grouper, lionfish, piranha, redtail catfish and
+  arapaima hunt smaller fish. Clownfish keep to their coral, and arapaimas come up for air.
 - The spines of a red lionfish are venomous: do not swim into one or hit it with a bare hand.
 - Rainbow wrasses and parrotfish change colour as they grow: large ones are males in bright colours.
 - Fishing brings up what lives in that water. Real fish come to the bait, and the one that bites is the one you catch.

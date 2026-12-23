@@ -26,7 +26,8 @@ python .claude/skills/add-species/scripts/references.py "Oblada melanura" <scrat
 It fetches the Wikipedia text, its German and French titles (often only the Latin name; the common one is
 then in the article), FishBase's key facts, and photos from Wikimedia Commons with a numbered contact
 sheet. Look at the sheet, then at the best photos one by one. You need at least one exact side view; if there
-is none, raise `--most`.
+is none, raise `--most`; if the category of the species itself has few photos, search Commons for its Latin and common
+names, because many are filed elsewhere.
 
 Search the web for what is still missing. The code needs:
 
@@ -96,7 +97,8 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
    `python tools/items.py --names`, which draws the icon from the model and writes loot table, tags and recipes. Run it
    again after every change of model or texture. German buckets are `<Name>-Eimer`, French ones `Seau de …`.
 8. Field guide: `guide.waterwildlife.<name>` in the three languages, one or two short sentences of at most about
-   110 characters: how to tell the species from similar ones, and what is special about it. Only published facts.
+   110 characters, or 70 if its names take two lines each: how to tell the species from similar ones, and what is
+   special about it. Only published facts.
    The rest of its pages follows from `FishBiology` and `Habitat`, so do not repeat it. `--names` reports a missing
    text, and `tools/items.py` adds the species to the advancement for the complete guide.
 9. README and `docs/mod-page.md`: a row in the species table; `CHANGELOG.md`: a line.
@@ -107,7 +109,8 @@ Choosing the habitat:
 
 - **Temperature** follows the land for fresh water (taiga 0.25, plains 0.8, desert 2) and is a scale of its
   own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the
-  surroundings, so leave a margin at both ends.
+  surroundings, so leave a margin at both ends. A desert river averages about 1.6 and the regions beside it less
+  than 1.5, not 2, so fish of the jungle stop at 1.25.
 - **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 100, small fish get
   65, bottom dwellers 15, large fish 12, predators 8, shared by all species of the guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
@@ -150,7 +153,7 @@ running shows the old build, and that has cost hours.
 - **Habitat:** visit waters where it belongs and the nearest ones where it does not. `--biomes` finds seas
   and swamps; rivers and lakes need `--at`, because no biome says "lake" and a river biome says nothing
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
-  river -484,-740; desert river -32,10976; lukewarm coast with a river mouth 6800,800;
+  river -484,-740; desert river -32,10976; jungle river 6184,744; lukewarm coast with a river mouth 6800,800;
   warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.

@@ -24,7 +24,7 @@ def answers(port):
 def start(stand_in, ports):
     busy = [port for port in ports if answers(port)]
     if busy:
-        raise SystemExit(f'ports {busy} are in use; run "stop" first, or see whose client it is')
+        raise SystemExit(f'ports {busy} are in use. If the client is yours, run "stop" first; if not, set WILDLIFE_PORT to another port, such as 9906')
     build = subprocess.run([GRADLE, 'spotlessApply', 'build', '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if build.returncode:
         raise SystemExit('\n'.join(line for line in (build.stdout + build.stderr).splitlines() if re.search(r'error|FAILED|expected|went wrong|>', line))[-4000:])

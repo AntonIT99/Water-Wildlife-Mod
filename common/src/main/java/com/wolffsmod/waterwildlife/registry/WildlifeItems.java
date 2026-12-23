@@ -86,6 +86,21 @@ public final class WildlifeItems
     public static final Supplier<Item> GOLDEN_SHINER_SPAWN_EGG = ItemRegistry.spawnEgg("golden_shiner_spawn_egg", WildlifeEntities.GOLDEN_SHINER, Species.GOLDEN_SHINER.scientificName(), 0xC9A537,
         0x4A4A22);
 
+    public static final Supplier<Item> NEON_TETRA_SPAWN_EGG = ItemRegistry.spawnEgg("neon_tetra_spawn_egg", WildlifeEntities.NEON_TETRA, Species.NEON_TETRA.scientificName(), 0x2FC4E8, 0xD8242C);
+
+    public static final Supplier<Item> FRESHWATER_ANGELFISH_SPAWN_EGG = ItemRegistry.spawnEgg("freshwater_angelfish_spawn_egg", WildlifeEntities.FRESHWATER_ANGELFISH,
+        Species.FRESHWATER_ANGELFISH.scientificName(), 0xC9CCBE, 0x23221F);
+
+    public static final Supplier<Item> RED_BELLIED_PIRANHA_SPAWN_EGG = ItemRegistry.spawnEgg("red_bellied_piranha_spawn_egg", WildlifeEntities.RED_BELLIED_PIRANHA,
+        Species.RED_BELLIED_PIRANHA.scientificName(), 0x6F7C80, 0xD0432A);
+
+    public static final Supplier<Item> TAMBAQUI_SPAWN_EGG = ItemRegistry.spawnEgg("tambaqui_spawn_egg", WildlifeEntities.TAMBAQUI, Species.TAMBAQUI.scientificName(), 0x7A7440, 0x1C1C1A);
+
+    public static final Supplier<Item> REDTAIL_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("redtail_catfish_spawn_egg", WildlifeEntities.REDTAIL_CATFISH, Species.REDTAIL_CATFISH.scientificName(),
+        0x3B3A36, 0xD9481F);
+
+    public static final Supplier<Item> ARAPAIMA_SPAWN_EGG = ItemRegistry.spawnEgg("arapaima_spawn_egg", WildlifeEntities.ARAPAIMA, Species.ARAPAIMA.scientificName(), 0x5E6A55, 0xB3322B);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
 
@@ -153,6 +168,7 @@ public final class WildlifeItems
         return List.of(EUROPEAN_PERCH_SPAWN_EGG, SADDLED_SEABREAM_SPAWN_EGG, TWO_BANDED_SEABREAM_SPAWN_EGG, NORTHERN_PIKE_SPAWN_EGG, COMMON_ROACH_SPAWN_EGG, MEDITERRANEAN_DAMSELFISH_SPAWN_EGG,
             MEDITERRANEAN_RAINBOW_WRASSE_SPAWN_EGG, SALEMA_SPAWN_EGG, DUSKY_GROUPER_SPAWN_EGG, OCELLARIS_CLOWNFISH_SPAWN_EGG, REGAL_BLUE_TANG_SPAWN_EGG, MOORISH_IDOL_SPAWN_EGG,
             EMPEROR_ANGELFISH_SPAWN_EGG, BULLETHEAD_PARROTFISH_SPAWN_EGG, RED_LIONFISH_SPAWN_EGG, LARGEMOUTH_BASS_SPAWN_EGG, PUMPKINSEED_SPAWN_EGG, CHANNEL_CATFISH_SPAWN_EGG, RAINBOW_TROUT_SPAWN_EGG,
-            LONGNOSE_GAR_SPAWN_EGG, GOLDEN_SHINER_SPAWN_EGG);
+            LONGNOSE_GAR_SPAWN_EGG, GOLDEN_SHINER_SPAWN_EGG, NEON_TETRA_SPAWN_EGG, FRESHWATER_ANGELFISH_SPAWN_EGG, RED_BELLIED_PIRANHA_SPAWN_EGG, TAMBAQUI_SPAWN_EGG, REDTAIL_CATFISH_SPAWN_EGG,
+            ARAPAIMA_SPAWN_EGG);
     }
 }

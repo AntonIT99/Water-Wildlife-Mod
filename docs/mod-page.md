@@ -36,13 +36,20 @@ machines: just vanilla waters that feel alive.
 | Rainbow trout, *Oncorhynchus mykiss* | Cold rivers and lakes | 12–65 cm |
 | Longnose gar, *Lepisosteus osseus* | Temperate swamps, rivers and lakes | 40–150 cm |
 | Golden shiner, *Notemigonus crysoleucas* | Temperate lakes, swamps and rivers, in open water | 5–25 cm |
+| Neon tetra, *Paracheirodon innesi* | Jungle rivers, lakes and swamps | 2–4 cm |
+| Freshwater angelfish, *Pterophyllum scalare* | Jungle rivers, lakes and swamps | 5–15 cm |
+| Red-bellied piranha, *Pygocentrus nattereri* | Jungle rivers, lakes and swamps | 10–35 cm |
+| Tambaqui, *Colossoma macropomum* | Jungle rivers, lakes and swamps | 25–100 cm |
+| Redtail catfish, *Phractocephalus hemioliopterus* | Jungle rivers, lakes and swamps, near the bottom | 25–130 cm |
+| Arapaima, *Arapaima gigas* | Jungle rivers, lakes and swamps | 80–250 cm |
 
 More are on the way.
 
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
-  plants, then strike at smaller fish. Clownfish never leave their coral. Touch a lionfish, and its spines poison you.
+  plants, then strike at smaller fish. Clownfish never leave their coral. An arapaima, longer
+  than you are tall, comes up for air with a loud gulp. Touch a lionfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 
 ## Fishing

@@ -121,6 +121,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Rainbow trout, *Oncorhynchus mykiss* | Rivers, lakes and ponds of cold climates | 12–65 cm, mostly around 28 | Alone or in loose groups of up to 4 by day, alone from 35 cm; rests at night |
 | Longnose gar, *Lepisosteus osseus* | Swamps, rivers and lakes of temperate climates, from 2 m of depth | 40–150 cm, mostly around 80 | Alone; hangs still in open water for minutes at a time, day and night. Hunts fish up to 25 % of its own length |
 | Golden shiner, *Notemigonus crysoleucas* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, mostly around 12 | Shoals of 8–20 in open water by day; rests at night |
+| Neon tetra, *Paracheirodon innesi* | Rivers, swamps, lakes and ponds of warm climates, such as jungles | 2–4 cm, mostly around 3 | Shoals of 8–24 in open water by day; rests at night |
+| Freshwater angelfish, *Pterophyllum scalare* | Swamps, lakes, ponds and rivers of warm climates | 5–15 cm, mostly around 10 | Groups of 2–5 in open water by day; rests at night |
+| Red-bellied piranha, *Pygocentrus nattereri* | Rivers, lakes, ponds and swamps of warm climates | 10–35 cm, mostly around 20 | Shoals of 6–12 in open water, day and night. Each hunts for itself, fish of 20 to 30 % of its own length. Harmless to players |
+| Tambaqui, *Colossoma macropomum* | Swamps, lakes and rivers of warm climates | 25–100 cm, mostly around 60 | Alone in open water, day and night |
+| Redtail catfish, *Phractocephalus hemioliopterus* | Rivers, lakes and swamps of warm climates | 25–130 cm, mostly around 60 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
+| Arapaima, *Arapaima gigas* | Lakes, swamps and rivers of warm climates, from 3 m of depth | 80–250 cm, mostly around 160 | Alone in open water, day and night. Comes up for air about every five minutes. Hunts fish up to 30 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -140,14 +146,20 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 `venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 
+### Breathing air
+
+`breathInterval` in `FishBiology` says how many seconds a species that needs air stays under between two breaths. It then
+rises until its mouth is out of the water, gulps and goes down again (`entity/ai/AirGoal`). Under ice or a roof it tries
+again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
+
 ### Hunting
 
 A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind included.
 Only a hungry one looks for prey, within 10 blocks, and it tries another place more often than a sated one. It swims
 up, creeps the last stretch, strikes from about its own length away, a lionfish or gar from a third of it, holds the
-catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a lionfish, 3 of a pike and 4 of a
-grouper, bass or gar the prey notices in time and darts aside; then the hunter waits for half a minute. Everything it
-could eat nearby flees.
+catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a lionfish, 3 of a pike, redtail
+catfish or arapaima and 4 of a grouper, bass, gar or piranha the prey notices in time and darts aside; then the hunter
+waits for half a minute. Everything it could eat nearby flees.
 
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
@@ -245,7 +257,8 @@ do that by rod, by bucket and by killing, and only animals that came by themselv
 what time does then, in days of the game:
 
 - **Growth** follows from body mass, light species being faster, so a new species needs no number for it. Newcomers from
-  elsewhere add a little each day. From the lowest level, small fish are back at 90 % within 2 to 3 days and pike within 4 to 5.
+  elsewhere add a little each day. From the lowest level, small fish are back at 90 % within 2 to 3 days and pike
+  within 4 to 5; a tiny neon tetra needs one day, a huge arapaima ten.
 - **Predators and prey.** The usual number already includes the usual hunting, so an eaten fish is replaced and changes no
   level. If prey is scarce, its predators decline to at least 55 % within about a week; if predators are scarce, their
   prey rises by at most 30 %. Who hunts whom follows from `Hunting` and the typical lengths.

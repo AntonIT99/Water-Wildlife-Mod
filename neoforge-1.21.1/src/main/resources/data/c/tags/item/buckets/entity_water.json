@@ -1,26 +1,32 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:arapaima_bucket",
     "waterwildlife:bullethead_parrotfish_bucket",
     "waterwildlife:channel_catfish_bucket",
     "waterwildlife:common_roach_bucket",
     "waterwildlife:dusky_grouper_bucket",
     "waterwildlife:emperor_angelfish_bucket",
     "waterwildlife:european_perch_bucket",
+    "waterwildlife:freshwater_angelfish_bucket",
     "waterwildlife:golden_shiner_bucket",
     "waterwildlife:largemouth_bass_bucket",
     "waterwildlife:longnose_gar_bucket",
     "waterwildlife:mediterranean_damselfish_bucket",
     "waterwildlife:mediterranean_rainbow_wrasse_bucket",
     "waterwildlife:moorish_idol_bucket",
+    "waterwildlife:neon_tetra_bucket",
     "waterwildlife:northern_pike_bucket",
     "waterwildlife:ocellaris_clownfish_bucket",
     "waterwildlife:pumpkinseed_bucket",
     "waterwildlife:rainbow_trout_bucket",
+    "waterwildlife:red_bellied_piranha_bucket",
     "waterwildlife:red_lionfish_bucket",
+    "waterwildlife:redtail_catfish_bucket",
     "waterwildlife:regal_blue_tang_bucket",
     "waterwildlife:saddled_seabream_bucket",
     "waterwildlife:salema_bucket",
+    "waterwildlife:tambaqui_bucket",
     "waterwildlife:two_banded_seabream_bucket"
   ]
 }

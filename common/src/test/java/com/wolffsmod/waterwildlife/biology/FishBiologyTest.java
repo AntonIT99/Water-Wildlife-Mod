@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import net.minecraft.util.RandomSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FishBiologyTest
@@ -57,6 +58,27 @@ class FishBiologyTest
         // The heaviest grouper on record weighed 60 kg; the longest was 150 cm.
         assertTrue(Species.DUSKY_GROUPER.massKilograms(150.0) > 45.0 && Species.DUSKY_GROUPER.massKilograms(150.0) < 60.0);
         assertEquals(11.0, Species.DUSKY_GROUPER.health(120.0), 1.0);
+    }
+
+    @Test
+    void southAmericanFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.00033, Species.NEON_TETRA.massKilograms(3.0), 0.00001);
+        assertEquals(0.031, Species.FRESHWATER_ANGELFISH.massKilograms(10.0), 0.001);
+        assertEquals(0.276, Species.RED_BELLIED_PIRANHA.massKilograms(20.0), 0.003);
+        // The heaviest on record weighed 40, 44.2 and 200 kg. The longest lengths come from other fish.
+        assertTrue(Species.TAMBAQUI.massKilograms(108.0) < 40.0);
+        assertTrue(Species.REDTAIL_CATFISH.massKilograms(135.0) < 44.2);
+        assertTrue(Species.ARAPAIMA.massKilograms(250.0) > 100.0 && Species.ARAPAIMA.massKilograms(250.0) < 200.0);
+    }
+
+    /** Else a shoal of piranhas would empty a stream of its tetras within minutes. */
+    @Test
+    void tetrasAreTooSmallForMostHunters()
+    {
+        assertFalse(Species.RED_BELLIED_PIRANHA.hunting().suits(22.0, Species.NEON_TETRA.maxLength()));
+        assertFalse(Species.REDTAIL_CATFISH.hunting().suits(60.0, Species.NEON_TETRA.maxLength()));
+        assertTrue(Species.ARAPAIMA.hunting().suits(160.0, Species.RED_BELLIED_PIRANHA.typicalLength()));
     }
 
     @Test

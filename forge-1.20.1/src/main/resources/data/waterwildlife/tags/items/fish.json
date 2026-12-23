@@ -1,26 +1,32 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:arapaima",
     "waterwildlife:bullethead_parrotfish",
     "waterwildlife:channel_catfish",
     "waterwildlife:common_roach",
     "waterwildlife:dusky_grouper",
     "waterwildlife:emperor_angelfish",
     "waterwildlife:european_perch",
+    "waterwildlife:freshwater_angelfish",
     "waterwildlife:golden_shiner",
     "waterwildlife:largemouth_bass",
     "waterwildlife:longnose_gar",
     "waterwildlife:mediterranean_damselfish",
     "waterwildlife:mediterranean_rainbow_wrasse",
     "waterwildlife:moorish_idol",
+    "waterwildlife:neon_tetra",
     "waterwildlife:northern_pike",
     "waterwildlife:ocellaris_clownfish",
     "waterwildlife:pumpkinseed",
     "waterwildlife:rainbow_trout",
+    "waterwildlife:red_bellied_piranha",
     "waterwildlife:red_lionfish",
+    "waterwildlife:redtail_catfish",
     "waterwildlife:regal_blue_tang",
     "waterwildlife:saddled_seabream",
     "waterwildlife:salema",
+    "waterwildlife:tambaqui",
     "waterwildlife:two_banded_seabream"
   ]
 }

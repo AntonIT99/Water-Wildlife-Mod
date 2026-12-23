@@ -48,14 +48,17 @@ import net.minecraft.util.RandomSource;
  *            how it hunts other fish, or null if it does not
  * @param venom
  *            how long a prick by its spines poisons a player, in seconds; {@link #NOT_VENOMOUS} if it has none
+ * @param breathInterval
+ *            how long it stays under between two breaths of air, in seconds; {@link #BREATHES_WATER} if its gills are enough
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom)
+    @Nullable Hunting hunting, int venom, int breathInterval)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
     public static final int NOT_VENOMOUS = 0;
+    public static final int BREATHES_WATER = 0;
 
     /** How many standard deviations lie between the typical length and either end of the range: about one fish in 400 reaches one. */
     private static final double DEVIATIONS_TO_LIMIT = 3.0;
@@ -64,13 +67,13 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /** A fish of this weight, in kg, is one portion. */
     private static final double PORTION = 0.1;
 
-    /** Of most species, which have no venom. */
+    /** Of most species, which have no venom and breathe with their gills. */
     public FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
         double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
         @Nullable Hunting hunting)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, NOT_VENOMOUS);
+            bodyWidth, mouthHeight, maleLength, hunting, NOT_VENOMOUS, BREATHES_WATER);
     }
 
     public double massKilograms(double length)

@@ -13,6 +13,9 @@
     "frame": "challenge"
   },
   "criteria": {
+    "arapaima": {
+      "trigger": "minecraft:impossible"
+    },
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
@@ -29,6 +32,9 @@
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "freshwater_angelfish": {
       "trigger": "minecraft:impossible"
     },
     "golden_shiner": {
@@ -49,6 +55,9 @@
     "moorish_idol": {
       "trigger": "minecraft:impossible"
     },
+    "neon_tetra": {
+      "trigger": "minecraft:impossible"
+    },
     "northern_pike": {
       "trigger": "minecraft:impossible"
     },
@@ -61,7 +70,13 @@
     "rainbow_trout": {
       "trigger": "minecraft:impossible"
     },
+    "red_bellied_piranha": {
+      "trigger": "minecraft:impossible"
+    },
     "red_lionfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "redtail_catfish": {
       "trigger": "minecraft:impossible"
     },
     "regal_blue_tang": {
@@ -71,6 +86,9 @@
       "trigger": "minecraft:impossible"
     },
     "salema": {
+      "trigger": "minecraft:impossible"
+    },
+    "tambaqui": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {

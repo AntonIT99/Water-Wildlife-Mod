@@ -203,7 +203,7 @@ public final class Species
      * length, speeds, the prey sizes, the daily ration, the share of strikes that hit and how long the poison lasts are estimates.
      */
     public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10);
+        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10, FishBiology.BREATHES_WATER);
 
     /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
     public static final Habitat RED_LIONFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.7, 0.9, 1.5, 200, 2, 2.0, 50.0, 1, 1);
@@ -277,6 +277,86 @@ public final class Species
 
     /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 20);
+
+    // Fresh waters of South America. They begin a little above the climate where the European fish end, so that no
+    // river has both.
+
+    /**
+     * FishBase, species 10691, gives 2.5 cm without the tail fin as the longest and the length-weight relationship, which
+     * it derives from related species. It lives in shoals and is active by day. Common length, speeds and shoal size are
+     * estimates; wild shoals can be far larger.
+     */
+    public static final FishBiology NEON_TETRA = new FishBiology("Paracheirodon innesi", 3.0, 3.0, 2.0, 4.0, 0.01122, 3.08, 3.0, 12.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null);
+
+    /** Shaded forest streams and flooded ground of the upper Amazon. How plentiful it is, is an estimate. */
+    public static final Habitat NEON_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9, WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.7), 0.85, 0.91, 1.25, 60, 1, 0.3, 5.0, 8, 24);
+
+    /**
+     * FishBase, species 4717, gives 15 cm as the longest and the length-weight relationship. It lives in small groups
+     * and eats fry, shrimps and insects, mostly too small to be fish of ours. Common length, speeds and group size are
+     * estimates.
+     */
+    public static final FishBiology FRESHWATER_ANGELFISH = new FishBiology("Pterophyllum scalare", 12.0, 10.0, 5.0, 15.0, 0.03236, 2.98, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.65, FishBiology.ONE_COLOUR, null);
+
+    /** Swamps and flooded ground with dense plants, and slow rivers. How plentiful it is, is an estimate. */
+    public static final Habitat FRESHWATER_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 0.5, WaterKind.STILL, 0.4, WaterKind.RIVER, 0.2), 0.8, 0.91, 1.25, 100, 2, 0.5,
+        6.0, 2, 5);
+
+    /**
+     * The length-weight relationship follows FishBase, species 4501, which gives 50 cm without the tail fin as the longest;
+     * fish above 35 cm are rare and left out. The large feed at dusk, dawn and night, the small by day, on fish, insects and
+     * worms. They shoal for safety and not to hunt (Queiroz and Magurran 2005). Real ones mostly bite pieces out of fish;
+     * ours swallow small ones whole. Common length, speeds, shoal size and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology RED_BELLIED_PIRANHA = new FishBiology("Pygocentrus nattereri", 24.0, 20.0, 10.0, 35.0, 0.02138, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 20,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6));
+
+    /**
+     * Rivers, creeks and ponds. It hunts, but its shoals would take the few places of the lone predators, so it counts
+     * among the small fish. How plentiful it is, is an estimate.
+     */
+    public static final Habitat RED_BELLIED_PIRANHA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.5, WaterKind.STILL, 0.5, WaterKind.SWAMP, 0.3), 0.75, 0.91, 1.25, 150, 2, 0.5,
+        8.0, 6, 12);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 263: commonly 70 cm, at most 108. It lives alone
+     * and cracks fruits and seeds that fall into the flooded forest; the young eat plankton. Speeds, and that it is active
+     * day and night, are estimates.
+     */
+    public static final FishBiology TAMBAQUI = new FishBiology("Colossoma macropomum", 70.0, 60.0, 25.0, 100.0, 0.02239, 2.99, 0.6, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.17, 0.22, FishBiology.ONE_COLOUR, null);
+
+    /** Flooded forests, their lakes and the large rivers. How plentiful it is, is an estimate. */
+    public static final Habitat TAMBAQUI_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.9, WaterKind.RIVER, 0.7), 0.7, 0.91, 1.25, 250, 2, 0.8, 10.0, 1, 1);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 6421: commonly 60 cm, at most 135. It lies still for
+     * long and eats fish, crabs and fallen fruit; ours can only eat fish. Aquarium keepers see it hunt mostly in the
+     * evening and at night. Speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology REDTAIL_CATFISH = new FishBiology("Phractocephalus hemioliopterus", 80.0, 60.0, 25.0, 130.0, 0.00912, 3.07, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.22, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.01, 0.5, 0.7));
+
+    /**
+     * The bottom of rivers and lakes. It counts as a predator, because the many places of the bottom dwellers are for
+     * smaller animals than this one. How plentiful it is, is an estimate.
+     */
+    public static final Habitat REDTAIL_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.5), 0.75, 0.91, 1.25, 250, 2, 1.5, 20.0, 1,
+        1);
+
+    /**
+     * Length-weight relationship and common length follow FishBase, species 2076: commonly 200 cm. 450 are reported, but
+     * fish above 250 have become rare and are left out, and because of fishing most are smaller. It has to breathe air:
+     * tagged ones came up after 4 to 46 minutes, on average 16. Ours take a breath every 5 minutes, near the short end,
+     * so that a player gets to see it. Speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology ARAPAIMA = new FishBiology("Arapaima gigas", 200.0, 160.0, 80.0, 250.0, 0.01096, 2.94, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.13, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 300);
+
+    /** Lakes of the floodplain, flooded forest and slow rivers. How plentiful it is, is an estimate. */
+    public static final Habitat ARAPAIMA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.5), 0.7, 0.91, 1.25, 400, 3, 1.0, 10.0, 1, 1);
 
     private Species()
     {}

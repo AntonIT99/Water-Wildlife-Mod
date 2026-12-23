@@ -16,6 +16,8 @@ from PIL import Image, ImageDraw
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 AGENT = {'User-Agent': 'species-reference-fetch/1.0'}
+# Commons makes thumbnails for scripts only in its standard sizes.
+WIDTHS = (960, 500, 330, 250)
 NOT_A_PHOTO = re.compile(r'\.(ogg|ogv|webm|svg|pdf|tiff?|gif|stl)$|distribution|range ?map|\bmap\b', re.I)
 
 
@@ -57,6 +59,11 @@ def fishbase(latin):
             print('-', text[at:at + length])
 
 
+def sizes(titles, width):
+    pages = api('commons.wikimedia.org', titles='|'.join(titles), prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=width)['query']['pages']
+    return {page['title']: page['imageinfo'][0] for page in pages.values() if 'imageinfo' in page}
+
+
 def photos(latin, folder, most):
     listed = api('commons.wikimedia.org', list='categorymembers', cmtitle='Category:' + latin.replace(' ', '_'), cmlimit=500, cmtype='file')
     titles = [member['title'] for member in listed['query']['categorymembers'] if not NOT_A_PHOTO.search(member['title'])]
@@ -67,8 +74,12 @@ def photos(latin, folder, most):
     for old in folder.glob('[0-9][0-9]*.jpg'):
         old.unlink()
     for start in range(0, len(titles), 24):
-        pages = api('commons.wikimedia.org', titles='|'.join(titles[start:start + 24]), prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=960)['query']['pages']
-        info.update({page['title']: page['imageinfo'][0] for page in pages.values() if 'imageinfo' in page})
+        info.update(sizes(titles[start:start + 24], WIDTHS[0]))
+    # Of a photo narrower than that, Commons names the original instead, which it refuses to scripts.
+    for width in WIDTHS[1:]:
+        narrow = [title for title, data in info.items() if data.get('thumburl') == data['url'] and data['width'] > width]
+        for start in range(0, len(narrow), 24):
+            info.update(sizes(narrow[start:start + 24], width))
 
     def load(numbered):
         number, (title, data) = numbered

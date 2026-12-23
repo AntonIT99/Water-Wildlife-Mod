@@ -1,26 +1,32 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
 import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
+import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
+import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
 import com.wolffsmod.waterwildlife.entity.RainbowTrout;
+import com.wolffsmod.waterwildlife.entity.RedBelliedPiranha;
 import com.wolffsmod.waterwildlife.entity.RedLionfish;
+import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
+import com.wolffsmod.waterwildlife.entity.Tambaqui;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.EntityRegistry;
@@ -62,6 +68,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<RainbowTrout>> RAINBOW_TROUT = fish("rainbow_trout", RainbowTrout::new, 0.23F, 0.10F);
     public static final Supplier<EntityType<LongnoseGar>> LONGNOSE_GAR = fish("longnose_gar", LongnoseGar::new, 0.58F, 0.14F);
     public static final Supplier<EntityType<GoldenShiner>> GOLDEN_SHINER = fish("golden_shiner", GoldenShiner::new, 0.08F, 0.05F);
+    public static final Supplier<EntityType<NeonTetra>> NEON_TETRA = fish("neon_tetra", NeonTetra::new, 0.02F, 0.01F);
+    public static final Supplier<EntityType<FreshwaterAngelfish>> FRESHWATER_ANGELFISH = fish("freshwater_angelfish", FreshwaterAngelfish::new, 0.08F, 0.12F);
+    public static final Supplier<EntityType<RedBelliedPiranha>> RED_BELLIED_PIRANHA = fish("red_bellied_piranha", RedBelliedPiranha::new, 0.16F, 0.13F);
+    public static final Supplier<EntityType<Tambaqui>> TAMBAQUI = fish("tambaqui", Tambaqui::new, 0.45F, 0.32F);
+    public static final Supplier<EntityType<RedtailCatfish>> REDTAIL_CATFISH = fish("redtail_catfish", RedtailCatfish::new, 0.52F, 0.20F);
+    public static final Supplier<EntityType<Arapaima>> ARAPAIMA = fish("arapaima", Arapaima::new, 1.30F, 0.42F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
@@ -83,7 +95,13 @@ public final class WildlifeEntities
         new WildSpecies("channel_catfish", CHANNEL_CATFISH, Species.CHANNEL_CATFISH, Species.CHANNEL_CATFISH_HABITAT),
         new WildSpecies("rainbow_trout", RAINBOW_TROUT, Species.RAINBOW_TROUT, Species.RAINBOW_TROUT_HABITAT),
         new WildSpecies("longnose_gar", LONGNOSE_GAR, Species.LONGNOSE_GAR, Species.LONGNOSE_GAR_HABITAT),
-        new WildSpecies("golden_shiner", GOLDEN_SHINER, Species.GOLDEN_SHINER, Species.GOLDEN_SHINER_HABITAT));
+        new WildSpecies("golden_shiner", GOLDEN_SHINER, Species.GOLDEN_SHINER, Species.GOLDEN_SHINER_HABITAT),
+        new WildSpecies("neon_tetra", NEON_TETRA, Species.NEON_TETRA, Species.NEON_TETRA_HABITAT),
+        new WildSpecies("freshwater_angelfish", FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH_HABITAT),
+        new WildSpecies("red_bellied_piranha", RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA_HABITAT),
+        new WildSpecies("tambaqui", TAMBAQUI, Species.TAMBAQUI, Species.TAMBAQUI_HABITAT),
+        new WildSpecies("redtail_catfish", REDTAIL_CATFISH, Species.REDTAIL_CATFISH, Species.REDTAIL_CATFISH_HABITAT),
+        new WildSpecies("arapaima", ARAPAIMA, Species.ARAPAIMA, Species.ARAPAIMA_HABITAT));
 
     private WildlifeEntities()
     {}
@@ -134,6 +152,12 @@ public final class WildlifeEntities
         sink.accept(RAINBOW_TROUT.get(), WildFish.createAttributes().build());
         sink.accept(LONGNOSE_GAR.get(), WildFish.createAttributes().build());
         sink.accept(GOLDEN_SHINER.get(), WildFish.createAttributes().build());
+        sink.accept(NEON_TETRA.get(), WildFish.createAttributes().build());
+        sink.accept(FRESHWATER_ANGELFISH.get(), WildFish.createAttributes().build());
+        sink.accept(RED_BELLIED_PIRANHA.get(), WildFish.createAttributes().build());
+        sink.accept(TAMBAQUI.get(), WildFish.createAttributes().build());
+        sink.accept(REDTAIL_CATFISH.get(), WildFish.createAttributes().build());
+        sink.accept(ARAPAIMA.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -159,6 +183,12 @@ public final class WildlifeEntities
         sink.register(RAINBOW_TROUT.get(), OpenWater::canSpawn);
         sink.register(LONGNOSE_GAR.get(), OpenWater::canSpawn);
         sink.register(GOLDEN_SHINER.get(), OpenWater::canSpawn);
+        sink.register(NEON_TETRA.get(), OpenWater::canSpawn);
+        sink.register(FRESHWATER_ANGELFISH.get(), OpenWater::canSpawn);
+        sink.register(RED_BELLIED_PIRANHA.get(), OpenWater::canSpawn);
+        sink.register(TAMBAQUI.get(), OpenWater::canSpawn);
+        sink.register(REDTAIL_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(ARAPAIMA.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

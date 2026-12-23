@@ -232,6 +232,25 @@ class EcologyTest
         }
     }
 
+    /**
+     * Jungles have 0.95, warm swamps 1.2. The nearest others are plains with 0.8 and savannas and deserts with 2, which
+     * their rivers and neighbours bring down below 1.5 in some regions.
+     */
+    @Test
+    void southAmericanFishKeepToWarmFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.NEON_TETRA_HABITAT, Species.FRESHWATER_ANGELFISH_HABITAT, Species.RED_BELLIED_PIRANHA_HABITAT, Species.TAMBAQUI_HABITAT, Species.REDTAIL_CATFISH_HABITAT,
+            Species.ARAPAIMA_HABITAT))
+        {
+            for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
+            {
+                assertTrue(habitat.accepts(kind, 0.95, 1000) && habitat.accepts(kind, 1.2, 1000));
+                assertFalse(habitat.accepts(kind, 0.8, 1000) || habitat.accepts(kind, 1.4, 1000));
+            }
+            assertFalse(habitat.accepts(WaterKind.COAST, 1.0, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+    }
+
     @Test
     void reefFishKeepToWarmCoastsAndSeas()
     {

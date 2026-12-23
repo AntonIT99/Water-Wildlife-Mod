@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
+import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
@@ -114,6 +115,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private int satedTicks;
     private int heldTicks;
     private int untilPrick;
+    private int breathTicks;
     private int strikes;
     private int catches;
     private boolean fromBucket;
@@ -134,6 +136,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             {}
         };
         setLength(biology().typicalLength());
+        // Not saved, for a breath more or less on loading makes no difference.
+        this.breathTicks = this.random.nextInt((int) (biology().breathInterval() * TICKS_PER_SECOND) + 1);
     }
 
     public static AttributeSupplier.Builder createAttributes()
@@ -152,6 +156,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         this.goalSelector.addGoal(0, new FleeGoal(this));
         this.goalSelector.addGoal(1, new BaitGoal(this));
+        if (breathesAir())
+            this.goalSelector.addGoal(1, new AirGoal(this));
         if (biology().activity() == Activity.DAY)
             this.goalSelector.addGoal(2, new NightRestGoal(this));
         if (biology().hunting() != null)
@@ -620,6 +626,30 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         this.momentum = way.normalize().scale(DASH * biology().burstSpeed() * lengthInBlocks() / TICKS_PER_SECOND);
     }
 
+    // ---- breath
+
+    public boolean breathesAir()
+    {
+        return biology().breathInterval() != FishBiology.BREATHES_WATER;
+    }
+
+    public boolean needsAir()
+    {
+        return breathesAir() && this.breathTicks <= 0;
+    }
+
+    /** Lasts for four to six fifths of the usual time, or animals that came together would all rise at once. */
+    public void breathe()
+    {
+        this.breathTicks = (int) (biology().breathInterval() * TICKS_PER_SECOND * (0.8 + 0.4 * this.random.nextDouble()));
+    }
+
+    /** For the game tests, which cannot wait for minutes. */
+    public void runOutOfAir()
+    {
+        this.breathTicks = 0;
+    }
+
     // ---- movement
 
     @Override
@@ -670,6 +700,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.heldTicks--;
         if (this.untilPrick > 0)
             this.untilPrick--;
+        if (this.breathTicks > 0)
+            this.breathTicks--;
         if (!isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -756,7 +788,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     @Override
     public String openMouthAnimation()
     {
-        return biology().hunting() != null ? animationPrefix() + "gape" : null;
+        return biology().hunting() != null || breathesAir() ? animationPrefix() + "gape" : null;
     }
 
     /** Made when first drawn, because only by then a client knows the fish by the id the server gave it. */
