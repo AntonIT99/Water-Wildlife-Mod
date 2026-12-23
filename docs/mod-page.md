@@ -36,7 +36,7 @@ More are on the way.
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
-  plants, then strike at smaller fish. Clownfish never leave their coral.
+  plants, then strike at smaller fish. Clownfish never leave their coral. Touch a lionfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 
 ## Fishing

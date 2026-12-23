@@ -46,13 +46,16 @@ import net.minecraft.util.RandomSource;
  *            not show in the colours. Those are the texture of the species with "_male" added to its name
  * @param hunting
  *            how it hunts other fish, or null if it does not
+ * @param venom
+ *            how long a prick by its spines poisons a player, in seconds; {@link #NOT_VENOMOUS} if it has none
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting)
+    @Nullable Hunting hunting, int venom)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
+    public static final int NOT_VENOMOUS = 0;
 
     /** How many standard deviations lie between the typical length and either end of the range: about one fish in 400 reaches one. */
     private static final double DEVIATIONS_TO_LIMIT = 3.0;
@@ -60,6 +63,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     private static final double PLAYER_MASS = 75.0;
     /** A fish of this weight, in kg, is one portion. */
     private static final double PORTION = 0.1;
+
+    /** Of most species, which have no venom. */
+    public FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
+        double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
+        @Nullable Hunting hunting)
+    {
+        this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
+            bodyWidth, mouthHeight, maleLength, hunting, NOT_VENOMOUS);
+    }
 
     public double massKilograms(double length)
     {

@@ -119,7 +119,7 @@ If the animal does something no species does yet, add it as a fact in `biology` 
 covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. Fish-eaters
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
-it and say so. Examples are the venom of a lionfish and an anemone as a block for clownfish.
+it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now: `venom`.
 
 The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind` or `Climate` needs its text
 there in three languages (`TranslationTest` checks this). A new kind of fact needs a line in

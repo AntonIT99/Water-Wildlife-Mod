@@ -198,10 +198,12 @@ public final class Species
      * Length-weight relationship follows FishBase, which gives 45.7 cm as the longest. It lives alone, hovers in cover
      * and hunts mostly at dusk and dawn, but at night and by day too. Fish are 78 % of what it eats by volume (Morris
      * and Akins 2009), and wild ones eat far more than the amounts long assumed from captive ones (Green, Akins and
-     * Côté 2011). Common length, speeds, the prey sizes, the daily ration and the share of strikes that hit are estimates.
+     * Côté 2011). About 18 spines on its back, belly and anal fin are venomous. Of 101 people pricked in the USA most had
+     * severe pain, one in eight felt ill all over and none died, which the game's poison fits: it never kills. Common
+     * length, speeds, the prey sizes, the daily ration, the share of strikes that hit and how long the poison lasts are estimates.
      */
     public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8));
+        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10);
 
     /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
     public static final Habitat RED_LIONFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.7, 0.9, 1.5, 200, 2, 2.0, 50.0, 1, 1);

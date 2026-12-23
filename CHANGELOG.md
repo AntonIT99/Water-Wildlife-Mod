@@ -22,6 +22,7 @@ The first release: catch and keep.
   parrotfish and red lionfish on warm reefs.
 - Every fish has a length of its own, and its size, health and speed follow from it.
 - Fish shoal, flee, rest at night by their kind, and pike, grouper and lionfish hunt smaller fish. Clownfish keep to their coral.
+- The spines of a red lionfish are venomous: do not swim into one or hit it with a bare hand.
 - Rainbow wrasses and parrotfish change colour as they grow: large ones are males in bright colours.
 - Fishing brings up what lives in that water. Real fish come to the bait, and the one that bites is the one you catch.
 - Fish drop themselves, with their length and weight. Crafting cuts them into fillets, more of them the heavier the fish.

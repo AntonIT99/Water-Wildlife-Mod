@@ -105,7 +105,7 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Moorish idol, *Zanclus cornutus* | Coasts and shallow seas of warm oceans | 10–23 cm, mostly around 19 | Alone or in twos and threes near the bottom by day; rests at night |
 | Emperor angelfish, *Pomacanthus imperator* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–40 cm, mostly around 28 | Alone or in pairs near the bottom by day; rests at night |
 | Bullethead parrotfish, *Chlorurus spilurus* | Coasts and shallow seas of warm oceans | 10–40 cm, mostly around 24 | Groups of 4–10 near the bottom by day; from 27 cm males in blue and green, alone; rests at night |
-| Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
+| Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length. Its spines are venomous |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -119,6 +119,11 @@ its entity type, because a long one would grow into the bank on a turn and let t
 
 Health is `20 × √(mass / 75 kg)` in half hearts, at least 1, with the mass from the published
 length-weight relationship. A player is the measure: 75 kg and 20.
+
+### Venom
+
+`venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
+pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 
 ### Hunting
 

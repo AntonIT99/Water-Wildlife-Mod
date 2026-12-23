@@ -17,6 +17,7 @@ import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -28,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -203,6 +205,51 @@ public final class WildlifeGameTests
             helper.assertTrue(way[0] > 1.0, "The clownfish swam only " + way[0] + " blocks");
             helper.succeed();
         });
+    }
+
+    // ---- venom
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void lionfishPrickWhoTouchesThem(GameTestHelper helper)
+    {
+        fill(helper);
+        Vec3 place = helper.absoluteVec(new Vec3(10.5, 2.5, 10.5));
+        ServerPlayer player = player(helper, place.add(0.0, 0.0, 6.0));
+        player.getAbilities().invulnerable = false;
+        // Nothing hurts a player in the first three seconds.
+        helper.runAfterDelay(80, () ->
+        {
+            boolean beside = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 0.8), null);
+            boolean touched = isPoisoned(helper, player, "red_lionfish", place, place, null);
+            boolean harmless = isPoisoned(helper, player, "european_perch", place, place, null);
+            boolean slain = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 2.0), new ItemStack(Items.IRON_SWORD));
+            boolean punched = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 2.0), ItemStack.EMPTY);
+            float health = player.getHealth();
+            player.discard();
+            helper.assertTrue(!beside, "Its spines reach too far");
+            helper.assertTrue(touched, "It can be touched");
+            helper.assertTrue(!harmless, "A perch is venomous");
+            helper.assertTrue(!slain, "The spines reach along a sword");
+            helper.assertTrue(punched, "It can be punched with a bare hand");
+            helper.assertTrue(health == player.getMaxHealth() - 2.0F, "Two pricks left a health of " + health);
+            helper.succeed();
+        });
+    }
+
+    /** Whether one moment at this place poisons the player, who strikes the fish if there is something to do it with. */
+    private static boolean isPoisoned(GameTestHelper helper, ServerPlayer player, String species, Vec3 place, Vec3 where, @Nullable ItemStack weapon)
+    {
+        WildFish fish = add(helper.getLevel(), species(species), place, 25.0);
+        fish.setNoAi(true);
+        player.setPos(where);
+        player.invulnerableTime = 0;
+        player.setItemInHand(InteractionHand.MAIN_HAND, weapon == null ? ItemStack.EMPTY : weapon);
+        // The server itself calls this only for players with a real connection.
+        player.doTick();
+        if (weapon != null)
+            player.attack(fish);
+        fish.discard();
+        return player.removeEffect(MobEffects.POISON);
     }
 
     // ---- fishing

@@ -35,6 +35,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -80,6 +82,11 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** How far off a small fish is still drawn, in blocks. Vanilla would drop a perch after 9. */
     private static final double RENDER_DISTANCE = 40.0;
     private static final float SPEED_SMOOTHING = 0.25F;
+    /** How far venomous spines stand out from the body, as a share of its length. */
+    private static final double SPINES = 0.15;
+    private static final float PRICK = 1.0F;
+    /** Between two pricks by the same fish, or staying close would hurt far more than the venom. */
+    private static final int PRICK_INTERVAL = 40;
     public static final double STARTLE_RADIUS = 4.0;
 
     @Nullable
@@ -103,6 +110,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private boolean moving;
     private int satedTicks;
     private int heldTicks;
+    private int untilPrick;
     private int strikes;
     private int catches;
     private boolean fromBucket;
@@ -474,7 +482,29 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide() && isInWater())
             startle(source.getSourcePosition() != null ? source.getSourcePosition() : position());
+        // A weapon keeps the spines at a distance, a bare hand does not.
+        if (hurt && source.getDirectEntity() instanceof Player player && player.getMainHandItem().isEmpty())
+            prick(player);
         return hurt;
+    }
+
+    // ---- venom
+
+    /** The game calls this for everything within a block of the player, which is not yet a touch. */
+    @Override
+    public void playerTouch(Player player)
+    {
+        super.playerTouch(player);
+        if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox()))
+            prick(player);
+    }
+
+    private void prick(Player player)
+    {
+        if (biology().venom() == FishBiology.NOT_VENOMOUS || level().isClientSide() || this.untilPrick > 0 || !player.hurt(damageSources().mobAttack(this), PRICK))
+            return;
+        this.untilPrick = PRICK_INTERVAL;
+        player.addEffect(new MobEffectInstance(MobEffects.POISON, (int) (biology().venom() * TICKS_PER_SECOND)), this);
     }
 
     // ---- hunting
@@ -630,6 +660,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.satedTicks--;
         if (this.heldTicks > 0)
             this.heldTicks--;
+        if (this.untilPrick > 0)
+            this.untilPrick--;
         if (!isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
