@@ -1,12 +1,34 @@
 """Writes Bedrock animation files for GeckoLib from functions of time.
 
 The game interpolates linearly between keyframes, so a clip is sampled densely enough to keep a
-sine round. Rotations are in degrees in Bedrock's convention: positive X pitches the front down,
+sine round. GeckoLib searches them one by one, for every fish and frame, so those that would hardly be
+missed are left out again. Rotations are in degrees in Bedrock's convention: positive X pitches the front down,
 and positive Y turns what lies behind the pivot towards the animal's left (-X in the game).
 """
 import numpy as np
 
 from meshkit import write_json
+
+# How far leaving out keyframes may move a bone: degrees, units, share of its size.
+TOLERANCE = {"rotation": 0.2, "position": 0.003, "scale": 0.005}
+
+
+def sparse(times, values, limit):
+    """Which keyframes are enough to stay within `limit` of all of them. Takes away one at a time,
+    always the one that is missed least; the first and the last stay."""
+    times, values, kept = np.asarray(times, float), np.asarray(values, float), list(range(len(times)))
+
+    def missed(i):
+        a, b = kept[i - 1], kept[i + 1]
+        share = ((times[a:b + 1] - times[a]) / (times[b] - times[a]))[:, None]
+        return np.abs(values[a:b + 1] - values[a] - share * (values[b] - values[a])).max()
+
+    while len(kept) > 2:
+        error, i = min((missed(i), i) for i in range(1, len(kept) - 1))
+        if error > limit:
+            break
+        del kept[i]
+    return kept
 
 
 class Clip:
@@ -15,13 +37,14 @@ class Clip:
         self.times = [round(length * i / steps, 4) for i in range(steps + 1)]
 
     def track(self, bone, channel, function):
-        """Samples function(phase), phase 0..1 over the clip, at every keyframe. With a loop the
-        last keyframe repeats the first exactly."""
-        keys = {}
+        """Samples function(phase), phase 0..1 over the clip, and keeps the keyframes that matter. With a
+        loop the last keyframe repeats the first exactly."""
+        values = []
         for i, time in enumerate(self.times):
             phase = 0.0 if self.loop and i == len(self.times) - 1 else time / self.length
-            keys[f"{time:g}" if "." in f"{time:g}" else f"{time:.1f}"] = [round(float(v), 3) for v in function(phase)]
-        self.bones.setdefault(bone, {})[channel] = keys
+            values.append([round(float(v), 3) for v in function(phase)])
+        kept = [(self.times[i], values[i]) for i in sparse(self.times, values, TOLERANCE[channel])]
+        self.bones.setdefault(bone, {})[channel] = {f"{time:g}" if "." in f"{time:g}" else f"{time:.1f}": value for time, value in kept}
         return self
 
     def rotate(self, bone, function):
