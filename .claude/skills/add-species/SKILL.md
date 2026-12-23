@@ -108,8 +108,8 @@ Choosing the habitat:
 - **Temperature** follows the land for fresh water (taiga 0.25, plains 0.8, desert 2) and is a scale of its
   own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the
   surroundings, so leave a margin at both ends.
-- **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 60, small fish get
-  39, bottom dwellers 9, large fish 7, predators 5, shared by all species of the guild.
+- **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 100, small fish get
+  65, bottom dwellers 15, large fish 12, predators 8, shared by all species of the guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
 - **Neighbouring climates:** let the range end where the species of the next climate take over, and test that border:
   a reef fish of the warm sea (1) has to refuse the lukewarm one (0.75).

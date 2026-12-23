@@ -47,7 +47,7 @@ code against one version; `./gradlew build` checks both.
 | Option | Default | Effect |
 | --- | --- | --- |
 | `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. The rod then catches them only where no fish of this mod lives. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
-| `spawning.maxAnimalsPerPlayer` | `60` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
+| `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
 
 ## Models and textures
 
