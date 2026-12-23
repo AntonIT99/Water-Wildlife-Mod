@@ -10,6 +10,8 @@ The goal is an animal someone who studies fish recognises at once, living where 
 things work; this file is the order of work and what experience added to it.
 
 Unless the user asked for several, make one species, show it and wait: feedback on it improves the next.
+For several, read [references/batches.md](references/batches.md) too: agents model them side by side, nothing
+starts the game until all are built, and one client then checks them all.
 
 Scripts are in `scripts/` beside this file, need Python 3 (`references.py` also Pillow) and explain
 themselves with `--help`. Put photos, previews and screenshots in a scratch folder, never in the
@@ -55,6 +57,20 @@ Delegate it as `AGENTS.md` says, with the brief in [references/model-brief.md](r
 Fill in every placeholder from what **you saw** in the photos, and name the best photos by number. Do this
 before the code, because the agent takes the longest and both can go on side by side.
 
+**Faces follow the length.** The user wants the number of polygons balanced: a very small fish is only a few pixels
+large and comes in numbers, so many faces are wasted on it. The quality should still be consistent across species.
+Our guide for the brief:
+
+| Model length | Faces at most | Seen from afar |
+| --- | --- | --- |
+| up to 10 cm | 200 | 70–100 |
+| up to 20 cm | 280 | 90–120 |
+| up to 50 cm | 360 | 110–150 |
+| longer, or with large unusual fins | 600 | 110–150 |
+
+Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do not save on the rounded cross-section,
+the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
+
 The brief assumes the body plan of a typical fish. A ray, eel, seahorse, jellyfish or whale needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
 species a larger piece of work.
@@ -88,13 +104,15 @@ Choosing the habitat:
 - **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 60, small fish get
   39, bottom dwellers 9, large fish 7, predators 5, shared by all species of the guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
+- **Neighbouring climates:** let the range end where the species of the next climate take over, and test that border:
+  a reef fish of the warm sea (1) has to refuse the lukewarm one (0.75).
 
 If the animal does something no species does yet, add it as a fact in `biology` that shared code reads
 (as `Activity` was), not as an override in its entity class, so that the next species can have it too. That
 covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike. Fish-eaters
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
-it and say so.
+it and say so. Examples are the venom of a lionfish and an anemone as a block for clownfish.
 
 Then `./gradlew spotlessApply build`.
 

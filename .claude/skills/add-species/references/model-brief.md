@@ -1,7 +1,8 @@
 # Brief for the modelling agent
 
 Copy the text below into the agent's prompt, fill in what is in `<…>` and delete what does not apply. The
-agent knows nothing else. The bracketed notes are for you.
+agent knows nothing else. The bracketed notes are for you. For several species at once, [batches.md](batches.md)
+says how to split it into a common file and a short prompt for each.
 
 ---
 
@@ -48,11 +49,12 @@ Paired fins stand off the body. `<What is hard about this species, for example s
 into dull grey.>`
 
 LIMITS:
-- At most about `<300–360 for a shoaling fish, up to 600 for a large solitary one>` faces.
+- At most about `<number for this length, from the table in SKILL.md>` faces. Spend them on the rounded cross-section, the
+  head and the outline of the fins; gill cover, lips, fin rays and small relief can be painted.
 - Texture at most 512x256 `<512x512 for an animal over 1 m>`, its size stated in the geo description. No mipmaps in
   the game, so keep contrast between single pixels low and put strong contrast into larger shapes.
 - The version seen from afar comes from `Model.add_far` in meshkit.py, called at the end of build() as in the
-  other scripts: about `<110–150>` faces. Look at it with preview.py --far, beside the full one; at 60 pixels
+  other scripts: about `<number from the same table>` faces. Look at it with preview.py --far, beside the full one; at 60 pixels
   they must look alike.
 - Alpha is cutout, 0 or 255. Fins are single flat sheets visible from both sides.
 - No gaps where fins meet the body, nor between bones bent by up to 20 degrees. No stretched texels on back
@@ -79,5 +81,6 @@ several rounds. Keep each script run short.
 
 DONE MEANS: the files exist, the generator reproduces them, the limits are kept, the other species are
 unchanged, and you have looked at the final previews from every angle and in every animation. Report
-briefly: face count, texture size, body height and width, the paths of your 3-5 best previews, and
-honestly what is still weak.
+briefly: face count (full and far), texture size, the paths of your 3-5 best previews, and honestly what is still
+weak. Give as shares of the length: greatest body width, body height without fins, and the height at which the jaws
+meet above the lowest point of the body.

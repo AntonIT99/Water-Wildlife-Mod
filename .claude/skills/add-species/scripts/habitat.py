@@ -28,7 +28,8 @@ def find(bridge, biome):
 def report(bridge, label, species):
     state = bridge.state()
     water = state.get('waters', {})
-    print(f"{bridge.name} | {label} | {species} {water.get('counts', {}).get(species, 0)} of {water.get('limits', {}).get(species, 0)}"
+    counts = ', '.join(f"{name} {water.get('counts', {}).get(name, 0)} of {water.get('limits', {}).get(name, 0)}" for name in species)
+    print(f"{bridge.name} | {label} | {counts}"
           f" | belongs {water.get('belongs')} | community {({key: round(share, 2) for key, share in water.get('community', {}).items()})}"
           f" | nearby {({name.split(':')[1]: number for name, number in state['creatures'].items()})}"
           f" | area {water.get('area')} | land {water.get('landTemperature', 0):.2f}, sea {water.get('seaTemperature', 0):.2f}"
@@ -38,7 +39,7 @@ def report(bridge, label, species):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('port', type=int, choices=MODULES)
-    parser.add_argument('species', help='for example saddled_seabream')
+    parser.add_argument('species', type=lambda names: names.split(','), help='for example saddled_seabream; several with commas are checked in the same visit')
     parser.add_argument('--biomes', default='', help='comma-separated, visited first')
     parser.add_argument('--at', action='append', default=[], metavar='X,Z', help='a place to visit, may be repeated; write --at=-32,10976 for negative numbers')
     parser.add_argument('--seed', default='1')
@@ -63,8 +64,10 @@ def main():
         bridge.command('time set midnight')
         bridge.wait(300)
         report(bridge, 'midnight', options.species)
-        goals = [fish.get('goal') for fish in bridge.state()['fish'] if fish['species'].endswith(':' + options.species)]
-        print(f'{bridge.name} | goals of the nearest fish at midnight: {({goal: goals.count(goal) for goal in goals})}')
+        nearest = bridge.state()['fish']
+        for species in options.species:
+            goals = [fish.get('goal') for fish in nearest if fish['species'].endswith(':' + species)]
+            print(f'{bridge.name} | goals of the nearest {species} at midnight: {({goal: goals.count(goal) for goal in goals})}')
 
 
 if __name__ == '__main__':
