@@ -36,7 +36,7 @@ def main():
 
 
 def look(bridge, species, of, folder, wanted):
-    latin, model, smallest, largest, shoal, mouth = of
+    latin, model, smallest, largest, shoal, mouth, hanging = of
     kind = 'waterwildlife:' + species
 
     def photo(name, x, y, z, yaw, pitch):
@@ -79,6 +79,9 @@ def look(bridge, species, of, folder, wanted):
         photo('side', 0.5, middle, 0.5 - 0.8 * away, 0, 0)
         photo('front', 0.5 - 0.6 * away, middle + 0.2 * away, 0.5 - 0.6 * away, -45, 13)
         photo('above', 0.5 + 0.55 * away, middle + 0.6 * away, 0.5 - 0.6 * away, 42, 36)
+        if hanging:
+            tall = size * (hanging + 0.6)
+            photo('whole', 0.5, -57 + size * 0.6 - tall / 2, 0.5 - max(tall, 1.5 * size), 0, 0)
         clear()
 
     if 'hitboxes' in wanted:
@@ -113,7 +116,7 @@ def look(bridge, species, of, folder, wanted):
         bridge.command('gamerule sendCommandFeedback false')
         fish = bridge.state()['fish']
         centre = [median(one['position'][axis] for one in fish) for axis in range(3)]
-        photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, centre[2] - 6 * size, 0, 5)
+        photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, centre[2] - (6 + hanging) * size, 0, 5)
         clear()
 
     if 'land' in wanted:

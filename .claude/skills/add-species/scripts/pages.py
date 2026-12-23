@@ -100,6 +100,12 @@ def giants():
     return {name: float(longest) for name, longest in re.findall(r'FishBiology (\w+) = [^;]*?\.withGiants\(([\d.]+)\)', text)}
 
 
+def stings():
+    """What the tentacles of each jellyfish do."""
+    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    return {name: sting.lower() for name, sting in re.findall(r'FishBiology (\w+) = [^;]*?\.withTentacles\([\d.]+, Sting\.(\w+)\)', text)}
+
+
 @functools.cache
 def turtles():
     """These hunt crabs, of which the food tells already."""
@@ -141,7 +147,8 @@ def pages(species, facts, texts, widths, width):
     left.used += 3
     left.write(say(species))
     # At the foot, with the longest catch in two lines.
-    left.write(say('size'))
+    style, sting = fish[13].split('.')[-1], stings().get(species.upper())
+    left.write(say('size' if not sting else 'size.float' if style == 'FLOATING' else 'size.bell'))
     left.write(say('size.common', size(round(float(fish[2])))), 4)
     left.write(say('size.large', size(round(giants().get(species.upper(), float(fish[4]))))), 4)
     left.used += 2 * 9
@@ -159,13 +166,15 @@ def pages(species, facts, texts, widths, width):
     # Of company, the longest text that can apply.
     solitary, least, shoal = fish[9], float(fish[3]), int(fish[10])
     if 'NEVER_SOLITARY' in solitary:
-        company = 'pair' if shoal <= 2 else 'small_group' if shoal <= 5 else 'shoal'
+        company = 'swarm' if sting else 'pair' if shoal <= 2 else 'small_group' if shoal <= 5 else 'shoal'
     else:
         company = 'alone' if float(solitary) <= least else 'shoal_when_young'
     right.write(say('company.' + company), 4)
     right.write(say('active.' + fish[11].split('.')[-1].lower()), 4)
     style = fish[13].split('.')[-1]
-    right.write(say('level.' + {'RESTING': 'on_bottom', 'CRAWLING': 'crawling', 'BURROWING': 'burrowing', 'WALKING': 'walking'}.get(style, fish[12].split('.')[-1].lower())), 4)
+    right.write(say('level.' + {'RESTING': 'on_bottom', 'CRAWLING': 'crawling', 'BURROWING': 'burrowing', 'WALKING': 'walking', 'FLOATING': 'floating'}.get(style, fish[12].split('.')[-1].lower())), 4)
+    if sting:
+        right.write(say('sting.' + sting), 4)
     if fish[17] != 'null' and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)

@@ -129,7 +129,7 @@ public abstract class WildFish extends WildAnimal
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
             case CRAWLING -> new CrawlGoal(this);
-            case WALKING -> throw new IllegalStateException("One that walks is no " + WildFish.class.getSimpleName());
+            case WALKING, DRIFTING, FLOATING -> throw new IllegalStateException("One that walks or drifts is no " + WildFish.class.getSimpleName());
         });
     }
 

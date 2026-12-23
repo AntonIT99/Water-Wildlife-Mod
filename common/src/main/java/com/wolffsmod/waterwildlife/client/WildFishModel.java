@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import software.bernie.geckolib.cache.object.GeoBone;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -67,6 +68,13 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         if (variant != null)
             return this.variantTextures.computeIfAbsent(variant, one -> buildFormattedTexturePath(this.id.withSuffix("_" + one.name())));
         return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
+    }
+
+    /** One can see through a jellyfish. Blending costs more than cutting out, so all others do without. */
+    @Override
+    public RenderType getRenderType(T fish, ResourceLocation texture)
+    {
+        return fish.biology().isJellyfish() ? RenderType.entityTranslucent(texture) : super.getRenderType(fish, texture);
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.mojang.math.Axis;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
+import com.wolffsmod.waterwildlife.entity.WildJellyfish;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import org.joml.Vector3f;
 
@@ -38,6 +39,8 @@ final class Portrait
     /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
     private static final float TIP_OF_TURTLE = 30.0F;
     private static final double TURTLE_HEIGHT = 0.95;
+    /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
+    private static final double DRAWN_IN = 1.2;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -145,9 +148,15 @@ final class Portrait
             case FLATFISH -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
-            default -> fish.getBbHeight();
+            default -> fish.getBbHeight() + hanging(fish);
         };
         return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
+    }
+
+    /** What of the picture hangs below the body itself, in blocks. */
+    private static double hanging(WildAnimal fish)
+    {
+        return fish instanceof WildJellyfish jellyfish ? Math.min(jellyfish.tentacleReach(), DRAWN_IN * fish.lengthInBlocks()) : 0.0;
     }
 
     private static float tip(WildAnimal fish)
@@ -174,7 +183,7 @@ final class Portrait
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
-        pose.translate(0.0, -fish.getBbHeight() / 2.0, 0.0);
+        pose.translate(0.0, (hanging(fish) - fish.getBbHeight()) / 2.0, 0.0);
 
         graphics.flush();
         RenderSystem.setShaderLights(LIGHT, SECOND_LIGHT);

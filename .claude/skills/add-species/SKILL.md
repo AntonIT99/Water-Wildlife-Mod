@@ -119,6 +119,11 @@ species a larger piece of work. `BodyPlan` holds what differs, and the octopus i
 takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how
 each movement goes.
 
+A jellyfish is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.DRIFTING` or `FLOATING`, `Guild.DRIFTER` and lengths that
+count the width of its bell. `tools/species/jellykit.py` builds bells, arms and tentacles, `moon_jellyfish.py` is the example, and
+`JELLYFISHES` in `tools/items.py` lists it. Its movements are `idle`, `swim`, `flop` and `book`, which draws in long tentacles for the
+page of the guide. Its texture may have clear pixels, so look at it against open water and against the ground.
+
 Some animals need movements beyond the usual ones, which `WildFish` plays by the `Posture`. Ask for them in the brief:
 
 - Males that are built differently (`body_male`) and light organs (`lure_glow`): "Models and textures" in the README says how the
@@ -241,6 +246,7 @@ running shows the old build, and that has cost hours.
   should stay together.
 - **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
   little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
+- **Tentacles:** an animal `withTentacles` gets a picture `whole` that shows them to their ends.
 - **Field guide:** the `guide` picture shows its pages as caught, in English. The animal has to fit its frame. The
   climate, waters and coloured parts of the map have to be right, for they come from the `Habitat`. A body plan far from a fish may need another
   angle in `client/guide/Portrait`.

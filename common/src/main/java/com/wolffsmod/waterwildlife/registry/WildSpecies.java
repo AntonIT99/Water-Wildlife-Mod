@@ -34,6 +34,6 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
     {
         // Not every hunter can crack a shell, and turtles are too slow for anything else.
         boolean isFood = prey.biology.body() == BodyPlan.CRAB ? this.notes.food().contains(Food.CRUSTACEANS) : this.biology.body() != BodyPlan.TURTLE;
-        return this.biology.hunting() != null && isFood && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
+        return this.biology.hunting() != null && isFood && !prey.biology.isJellyfish() && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

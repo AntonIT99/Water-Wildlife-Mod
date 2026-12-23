@@ -58,6 +58,8 @@ public final class WildlifeSpawner
     private static final Map<ServerLevel, WildlifeSpawner> SPAWNERS = new WeakHashMap<>();
 
     public static final int INTERVAL = 10;
+    /** How deep below the surface one is set down that lies on it. */
+    private static final double AFLOAT = 0.05;
     /** Fish are drawn up to 40 blocks away, so beyond this nobody sees them appear. */
     private static final double OUT_OF_VIEW = 44.0;
     private static final double NEAREST = 24.0;
@@ -318,6 +320,8 @@ public final class WildlifeSpawner
                 return null;
             below = column.depth() - 0.3;
         }
+        if (species.biology().swimStyle() == SwimStyle.FLOATING)
+            below = AFLOAT;
         Vec3 place = new Vec3(column.x() + random.nextDouble(), column.surface() - below, column.z() + random.nextDouble());
         BlockPos pos = BlockPos.containing(place);
         // The chunk first: asking about a block in one that is not loaded would load it.
@@ -354,6 +358,8 @@ public final class WildlifeSpawner
         {
             RandomSource random = level.random;
             Vec3 at = spawned == 0 ? place : place.add(random.nextGaussian() * spread, random.nextGaussian() * spread * 0.5, random.nextGaussian() * spread);
+            if (species.biology().swimStyle() == SwimStyle.FLOATING)
+                at = new Vec3(at.x, place.y, at.z);
             WildAnimal fish = species.type().get().create(level);
             if (fish == null)
                 return false;

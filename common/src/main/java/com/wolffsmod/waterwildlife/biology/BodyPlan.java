@@ -16,7 +16,12 @@ public enum BodyPlan
      * Its length is that of its shell, as turtles are measured, and head and flippers reach out beyond it. On land it crawls
      * back to the water. Killing one yields nothing and no angler gets one, because turtles are protected.
      */
-    TURTLE(1.45, 0.82);
+    TURTLE(1.45, 0.82),
+    /**
+     * Its length is the width of the bell, or of the float of a man o' war. It has no head and no fear, drifts instead of
+     * swimming to a goal, lies still when stranded, and neither hunter nor angler has a use for it.
+     */
+    JELLYFISH(1.0, 0.0);
 
     private static final double NEAR_THE_FRONT = 0.42;
 

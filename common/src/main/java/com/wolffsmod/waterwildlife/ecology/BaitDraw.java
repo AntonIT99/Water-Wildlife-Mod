@@ -25,7 +25,12 @@ public final class BaitDraw
     public static <S extends Inhabitant> Map<S, Double> chances(Map<S, Double> community, Predicate<S> resting)
     {
         Map<S, Double> chances = new LinkedHashMap<>();
-        community.forEach((species, share) -> chances.put(species, species.habitat().guild().share() * share * (resting.test(species) ? RESTING : 1.0)));
+        community.forEach((species, share) ->
+        {
+            // A jellyfish does not bite.
+            if (species.habitat().guild() != Guild.DRIFTER)
+                chances.put(species, species.habitat().guild().share() * share * (resting.test(species) ? RESTING : 1.0));
+        });
         return chances;
     }
 

@@ -1,5 +1,6 @@
 """Draws an exported model as the game would: the geometry, texture and animation files themselves,
-flat shading per face, nearest texel, alpha cut out, faces visible from both sides.
+flat shading per face, nearest texel, alpha cut out, faces visible from both sides. A texture that is partly
+translucent, as those of jellyfish are, is blended instead, the farthest face first.
 
     python tools/species/preview.py european_perch --out DIR            still views and animation strips
     python tools/species/preview.py european_perch --view 0 20 --anim swim --time 0.1 --out FILE.png
@@ -129,31 +130,40 @@ def render(model, yaw=0, pitch=0, animation=None, time=0.0, scale=220, size=(100
     centre = np.asarray(centre, float)
     turn = np.radians(heading)
     lights = [np.array([l[0] * np.cos(turn) + l[2] * np.sin(turn), l[1], l[2] * np.cos(turn) - l[0] * np.sin(turn)]) for l in LIGHTS]
+    faces = []
     for name, matrix in model.pose(animation, time).items():
-        for points, uvs in model.bones[name].polys:
-            world = points @ matrix[:3, :3].T + matrix[:3, 3]
-            p, q = world, np.roll(world, -1, axis=0)
-            normal = np.array([np.sum((p[:, 1] - q[:, 1]) * (p[:, 2] + q[:, 2])), np.sum((p[:, 2] - q[:, 2]) * (p[:, 0] + q[:, 0])),
-                               np.sum((p[:, 0] - q[:, 0]) * (p[:, 1] + q[:, 1]))])
-            length = np.linalg.norm(normal)
-            normal = normal / length if length > 0 else np.array([0.0, 1.0, 0.0])
-            shade = 1.0 if light == "flat" else min(1.0, 0.4 + 0.6 * sum(max(0.0, float(np.dot(normal, l))) for l in lights))
-            relative = world - centre
-            screen = np.stack([width / 2 + relative @ right * scale, height / 2 - relative @ up * scale], axis=1)
-            far = relative @ forward
-            for corners in fan(4):
-                corners = list(corners)
-                hit = triangle(screen[corners], width, height)
-                if hit is None:
-                    continue
-                ys, xs, weights = hit
-                z = weights @ far[corners]
-                uv = weights @ uvs[corners]
-                texel = texture[np.clip((uv[:, 1] * th).astype(int), 0, th - 1), np.clip((uv[:, 0] * tw).astype(int), 0, tw - 1)]
-                keep = (texel[:, 3] > 25) & (z < depth[ys, xs])
-                ys, xs = ys[keep], xs[keep]
-                depth[ys, xs] = z[keep]
-                image[ys, xs] = np.clip(texel[keep, :3] * shade * (1.0 if light != "dark" or glows(name) else 0.12), 0, 255)
+        lit = 1.0 if light != "dark" or glows(name) else 0.12
+        faces += [(points @ matrix[:3, :3].T + matrix[:3, 3], uvs, lit) for points, uvs in model.bones[name].polys]
+    translucent = bool(((texture[..., 3] > 25) & (texture[..., 3] < 250)).any())
+    if translucent:
+        faces.sort(key=lambda face: -float((face[0].mean(axis=0) - centre) @ forward))
+    for world, uvs, lit in faces:
+        p, q = world, np.roll(world, -1, axis=0)
+        normal = np.array([np.sum((p[:, 1] - q[:, 1]) * (p[:, 2] + q[:, 2])), np.sum((p[:, 2] - q[:, 2]) * (p[:, 0] + q[:, 0])),
+                           np.sum((p[:, 0] - q[:, 0]) * (p[:, 1] + q[:, 1]))])
+        length = np.linalg.norm(normal)
+        normal = normal / length if length > 0 else np.array([0.0, 1.0, 0.0])
+        shade = 1.0 if light == "flat" else min(1.0, 0.4 + 0.6 * sum(max(0.0, float(np.dot(normal, l))) for l in lights))
+        relative = world - centre
+        screen = np.stack([width / 2 + relative @ right * scale, height / 2 - relative @ up * scale], axis=1)
+        far = relative @ forward
+        for corners in fan(4):
+            corners = list(corners)
+            hit = triangle(screen[corners], width, height)
+            if hit is None:
+                continue
+            ys, xs, weights = hit
+            z = weights @ far[corners]
+            uv = weights @ uvs[corners]
+            texel = texture[np.clip((uv[:, 1] * th).astype(int), 0, th - 1), np.clip((uv[:, 0] * tw).astype(int), 0, tw - 1)]
+            keep = (texel[:, 3] > 25) & (z < depth[ys, xs])
+            ys, xs = ys[keep], xs[keep]
+            depth[ys, xs] = z[keep]
+            seen = np.clip(texel[keep, :3] * shade * lit, 0, 255)
+            if translucent:
+                opaque = texel[keep, 3:] / 255
+                seen = seen * opaque + image[ys, xs] * (1 - opaque)
+            image[ys, xs] = seen
     return Image.fromarray(image)
 
 

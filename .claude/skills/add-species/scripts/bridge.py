@@ -104,10 +104,11 @@ class Bridge:
 
 
 def facts(species):
-    """Latin name, model, smallest and largest length in cm, shoal size and mouth height, as biology/Species states them."""
+    """Latin name, model, smallest and largest length in cm, shoal size, mouth height and how far tentacles hang below, as biology/Species states them."""
     text = (ROOT / 'common/src/main/java/com/wolffsmod/waterwildlife/biology/Species.java').read_text(encoding='utf-8')
     found = re.search(species.upper() + r'\s*=\s*new FishBiology\((.*?)\);', text, re.S)
     if not found:
         raise SystemExit(f'{species} is not in biology/Species')
     values = [value.strip() for value in found[1].split(',')]
-    return values[0].strip('"'), float(values[1]), float(values[3]), float(values[4]), int(values[10]), float(values[15])
+    hanging = re.search(r'withTentacles\(([\d.]+)', found[0])
+    return values[0].strip('"'), float(values[1]), float(values[3]), float(values[4]), int(values[10]), float(values[15]), float(hanging[1]) if hanging else 0.0

@@ -16,7 +16,11 @@ public enum SwimStyle
     /** Stands in a hole in soft ground with its front part out, and withdraws into it from danger and to rest. */
     BURROWING,
     /** Walks over the bottom on legs, with long stops, and now and then a little way ashore. */
-    WALKING;
+    WALKING,
+    /** Goes where the current goes, and pulses just enough to choose its depth. */
+    DRIFTING,
+    /** Lies on the surface, and the wind takes it along. */
+    FLOATING;
 
     /** Whether it keeps still and lets its food come close. */
     public boolean liesInWait()

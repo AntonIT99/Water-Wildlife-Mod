@@ -62,12 +62,7 @@ final class SpeciesPages
         Component large = Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())));
         // As low as it goes, so that a long name and text have room above. The size of a giant can take two lines.
         page.toFoot((entry.isCaught() ? 3 : 1) + page.lines(common) + page.lines(large));
-        page.heading(Component.translatable(KEY + switch (biology.body())
-        {
-            case CRAB -> "size.shell_width";
-            case TURTLE -> "size.shell_length";
-            default -> "size";
-        }));
+        page.heading(Component.translatable(KEY + size(biology)));
         page.fact(common);
         page.fact(large);
         if (!entry.isCaught())
@@ -95,6 +90,8 @@ final class SpeciesPages
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
         page.fact(Component.translatable(KEY + "level." + level(biology)));
+        if (biology.tentacles() != null)
+            page.fact(Component.translatable(KEY + "sting." + name(biology.tentacles().sting())));
         // Where fish are but a part of the food, their name among the rest tells enough.
         if (biology.hunting() != null && biology.body() != BodyPlan.TURTLE && notes.food().indexOf(Food.FISH) <= 0)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
@@ -128,6 +125,18 @@ final class SpeciesPages
         return fact.name().toLowerCase(Locale.ROOT);
     }
 
+    /** What is measured. */
+    private static String size(FishBiology biology)
+    {
+        return switch (biology.body())
+        {
+            case CRAB -> "size.shell_width";
+            case TURTLE -> "size.shell_length";
+            case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";
+            default -> "size";
+        };
+    }
+
     private static String level(FishBiology biology)
     {
         return switch (biology.swimStyle())
@@ -136,6 +145,7 @@ final class SpeciesPages
             case CRAWLING -> "crawling";
             case BURROWING -> "burrowing";
             case WALKING -> "walking";
+            case FLOATING -> "floating";
             default -> name(biology.swimLevel());
         };
     }
@@ -148,6 +158,8 @@ final class SpeciesPages
             return "shoal_when_young";
         if (biology.swimStyle() == SwimStyle.BURROWING)
             return "colony";
+        if (biology.isJellyfish())
+            return "swarm";
         // A pair of angelfish or the few clownfish of one anemone are no shoal.
         if (biology.maxShoal() <= 2)
             return "pair";

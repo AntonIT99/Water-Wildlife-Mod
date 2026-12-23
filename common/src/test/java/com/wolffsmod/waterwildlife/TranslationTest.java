@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SpawningPlace;
+import com.wolffsmod.waterwildlife.biology.Sting;
 import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Climate;
@@ -58,6 +59,9 @@ class TranslationTest
         addKeys(needed, "level", SwimLevel.values());
         needed.addAll(List.of("guide.waterwildlife.level.on_bottom", "guide.waterwildlife.level.crawling", "guide.waterwildlife.level.burrowing", "guide.waterwildlife.level.walking",
             "guide.waterwildlife.size.shell_width", "guide.waterwildlife.size.shell_length", "guide.waterwildlife.company.colony"));
+        needed.addAll(List.of("guide.waterwildlife.level.floating", "guide.waterwildlife.company.swarm", "guide.waterwildlife.size.bell", "guide.waterwildlife.size.float"));
+        for (Sting sting : Sting.values())
+            needed.add("guide.waterwildlife.sting." + sting.name().toLowerCase(Locale.ROOT));
         addKeys(needed, "climate", Climate.values());
         addKeys(needed, "water", WaterKind.values());
         addKeys(needed, "food", Food.values());
