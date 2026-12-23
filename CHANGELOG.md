@@ -127,6 +127,19 @@ New animals of the cold rivers of Siberia and western North America, and of the 
 - Venustus cichlid: lies in wait for small fish. Females are blotched like a giraffe, large males blue and golden.
 - Frontosa cichlid: calm groups in deeper water, with broad dark bars and a hump on the forehead.
 
+New animals from the most numerous fish of the world.
+
+- Veiled anglemouth: a black bristlemouth of the deep sea. No other vertebrates are as numerous as bristlemouths.
+- Peruvian anchoveta: great schools in temperate seas, with a snout that juts out over a huge mouth.
+- Alaska pollock: a slim, big-eyed cod in schools in cold and frozen seas.
+- Skipjack tuna: hunts in schools on the open sea and never stops. Dark stripes run along its belly.
+- Flathead grey mullet: grazes the bottom of temperate and warm coasts all over the world, and enters rivers.
+- Largehead hairtail: a silver ribbon with fangs that hovers with its head up and ends in a thread.
+- Three-spined stickleback: small males have a red breast and blue eyes.
+- Western mosquitofish: tiny shoals in weedy ponds and swamps. Females are larger, with a dark spot at the belly.
+- Grass carp and silver carp: large fish of the rivers and lakes of East Asia.
+- Common bleak: glittering shoals under the surface of Europe's lakes and rivers.
+
 New animals in fresh water: six fish of Japan, China and India.
 
 - Ayu: shoals that graze the stones of temperate rivers, with a yellow patch on the shoulder.

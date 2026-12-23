@@ -196,6 +196,17 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.VENUSTUS_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("venustus_cichlid")));
         sink.register(WildlifeEntities.FRONTOSA_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("frontosa_cichlid")));
         sink.register(WildlifeEntities.SHORE_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("shore_crab")));
+        sink.register(WildlifeEntities.VEILED_ANGLEMOUTH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("veiled_anglemouth")));
+        sink.register(WildlifeEntities.PERUVIAN_ANCHOVETA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("peruvian_anchoveta")));
+        sink.register(WildlifeEntities.ALASKA_POLLOCK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alaska_pollock")));
+        sink.register(WildlifeEntities.SKIPJACK_TUNA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("skipjack_tuna")));
+        sink.register(WildlifeEntities.FLATHEAD_GREY_MULLET.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("flathead_grey_mullet")));
+        sink.register(WildlifeEntities.LARGEHEAD_HAIRTAIL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("largehead_hairtail")));
+        sink.register(WildlifeEntities.THREE_SPINED_STICKLEBACK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("three_spined_stickleback")));
+        sink.register(WildlifeEntities.WESTERN_MOSQUITOFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("western_mosquitofish")));
+        sink.register(WildlifeEntities.GRASS_CARP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("grass_carp")));
+        sink.register(WildlifeEntities.SILVER_CARP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("silver_carp")));
+        sink.register(WildlifeEntities.COMMON_BLEAK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_bleak")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

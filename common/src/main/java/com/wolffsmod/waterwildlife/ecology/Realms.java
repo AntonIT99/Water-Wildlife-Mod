@@ -66,8 +66,9 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         Set<Realm> realms = new LinkedHashSet<>();
         Waters waters = Waters.of(kind);
         // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
+        // Nor does it make a region of rivers alone: the mullet of all continents would open some where nothing else lives.
         List<Realm> settled = order(cellX, cellZ, waters).stream()
-            .filter(realm -> waters.canBelongTo(realm) && realm.has(temperature) && suited.stream().anyMatch(habitat -> habitat.realms().contains(realm))).toList();
+            .filter(realm -> waters.canBelongTo(realm) && realm.has(temperature) && suited.stream().anyMatch(habitat -> habitat.realms().contains(realm) && !visits(habitat, waters))).toList();
         for (Realm realm : nearestFirst(settled))
         {
             realms.add(realm);
@@ -100,6 +101,12 @@ public record Realms(long seed, int areaSize, Chosen chosen)
             for (int z = cellZ - reach; z <= cellZ + reach; z++)
                 if (area(x, z).equals(area))
                     consumer.accept(x, z);
+    }
+
+    /** Whether a species of the sea only comes into these inland waters. One that lives in lakes too is at home there. */
+    private static boolean visits(Habitat habitat, Waters waters)
+    {
+        return waters != Waters.SEA && habitat.realms().stream().anyMatch(Realm::isSea) && !habitat.abundance().containsKey(WaterKind.STILL);
     }
 
     private static boolean isShoalOfSmallFish(Habitat habitat)

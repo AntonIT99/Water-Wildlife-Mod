@@ -441,6 +441,37 @@ public final class WildlifeItems
 
     public static final Supplier<Item> SHORE_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("shore_crab_spawn_egg", WildlifeEntities.SHORE_CRAB, Species.SHORE_CRAB.scientificName(), 0x4A5A2A, 0xC9B45A);
 
+    public static final Supplier<Item> VEILED_ANGLEMOUTH_SPAWN_EGG = ItemRegistry.spawnEgg("veiled_anglemouth_spawn_egg", WildlifeEntities.VEILED_ANGLEMOUTH,
+        Species.VEILED_ANGLEMOUTH.scientificName(), 0x2A211C, 0x8A7868);
+
+    public static final Supplier<Item> PERUVIAN_ANCHOVETA_SPAWN_EGG = ItemRegistry.spawnEgg("peruvian_anchoveta_spawn_egg", WildlifeEntities.PERUVIAN_ANCHOVETA,
+        Species.PERUVIAN_ANCHOVETA.scientificName(), 0x24507A, 0xD5DFE6);
+
+    public static final Supplier<Item> ALASKA_POLLOCK_SPAWN_EGG = ItemRegistry.spawnEgg("alaska_pollock_spawn_egg", WildlifeEntities.ALASKA_POLLOCK, Species.ALASKA_POLLOCK.scientificName(), 0x5D5B45,
+        0xC9CCC6);
+
+    public static final Supplier<Item> SKIPJACK_TUNA_SPAWN_EGG = ItemRegistry.spawnEgg("skipjack_tuna_spawn_egg", WildlifeEntities.SKIPJACK_TUNA, Species.SKIPJACK_TUNA.scientificName(), 0x1F2F55,
+        0xC4CED6);
+
+    public static final Supplier<Item> FLATHEAD_GREY_MULLET_SPAWN_EGG = ItemRegistry.spawnEgg("flathead_grey_mullet_spawn_egg", WildlifeEntities.FLATHEAD_GREY_MULLET,
+        Species.FLATHEAD_GREY_MULLET.scientificName(), 0x68727A, 0xD6D8CF);
+
+    public static final Supplier<Item> LARGEHEAD_HAIRTAIL_SPAWN_EGG = ItemRegistry.spawnEgg("largehead_hairtail_spawn_egg", WildlifeEntities.LARGEHEAD_HAIRTAIL,
+        Species.LARGEHEAD_HAIRTAIL.scientificName(), 0xB9C7D3, 0x4B5A6B);
+
+    public static final Supplier<Item> THREE_SPINED_STICKLEBACK_SPAWN_EGG = ItemRegistry.spawnEgg("three_spined_stickleback_spawn_egg", WildlifeEntities.THREE_SPINED_STICKLEBACK,
+        Species.THREE_SPINED_STICKLEBACK.scientificName(), 0x6F7B58, 0xD8452A);
+
+    public static final Supplier<Item> WESTERN_MOSQUITOFISH_SPAWN_EGG = ItemRegistry.spawnEgg("western_mosquitofish_spawn_egg", WildlifeEntities.WESTERN_MOSQUITOFISH,
+        Species.WESTERN_MOSQUITOFISH.scientificName(), 0x8B8763, 0x2E2C24);
+
+    public static final Supplier<Item> GRASS_CARP_SPAWN_EGG = ItemRegistry.spawnEgg("grass_carp_spawn_egg", WildlifeEntities.GRASS_CARP, Species.GRASS_CARP.scientificName(), 0x7C7650, 0xD8D2AE);
+
+    public static final Supplier<Item> SILVER_CARP_SPAWN_EGG = ItemRegistry.spawnEgg("silver_carp_spawn_egg", WildlifeEntities.SILVER_CARP, Species.SILVER_CARP.scientificName(), 0x8D9A93, 0xE4E8E4);
+
+    public static final Supplier<Item> COMMON_BLEAK_SPAWN_EGG = ItemRegistry.spawnEgg("common_bleak_spawn_egg", WildlifeEntities.COMMON_BLEAK, Species.COMMON_BLEAK.scientificName(), 0x4E7468,
+        0xE2E9EA);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -580,6 +611,8 @@ public final class WildlifeItems
             PACIFIC_SARDINE_SPAWN_EGG, OLD_WIFE_SPAWN_EGG, EASTERN_BLUE_GROPER_SPAWN_EGG, PORT_JACKSON_SHARK_SPAWN_EGG, AUSTRALIAN_SALMON_SPAWN_EGG, SPOTTED_LANTERNFISH_SPAWN_EGG,
             SLOANES_VIPERFISH_SPAWN_EGG, HUMPBACK_ANGLERFISH_SPAWN_EGG, GULPER_EEL_SPAWN_EGG, TRIPODFISH_SPAWN_EGG, ABYSSAL_GRENADIER_SPAWN_EGG, SOCKEYE_SALMON_SPAWN_EGG, BULL_TROUT_SPAWN_EGG,
             WHITE_STURGEON_SPAWN_EGG, SIBERIAN_TAIMEN_SPAWN_EGG, ARCTIC_GRAYLING_SPAWN_EGG, SIBERIAN_STURGEON_SPAWN_EGG, REDSIDE_SHINER_SPAWN_EGG, ELECTRIC_YELLOW_CICHLID_SPAWN_EGG,
-            ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG, SHORE_CRAB_SPAWN_EGG);
+            ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG, SHORE_CRAB_SPAWN_EGG, VEILED_ANGLEMOUTH_SPAWN_EGG, PERUVIAN_ANCHOVETA_SPAWN_EGG, ALASKA_POLLOCK_SPAWN_EGG,
+            SKIPJACK_TUNA_SPAWN_EGG, FLATHEAD_GREY_MULLET_SPAWN_EGG, LARGEHEAD_HAIRTAIL_SPAWN_EGG, THREE_SPINED_STICKLEBACK_SPAWN_EGG, WESTERN_MOSQUITOFISH_SPAWN_EGG, GRASS_CARP_SPAWN_EGG,
+            SILVER_CARP_SPAWN_EGG, COMMON_BLEAK_SPAWN_EGG);
     }
 }

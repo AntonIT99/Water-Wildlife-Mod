@@ -162,6 +162,17 @@ machines: just vanilla waters that feel alive.
 | Venustus or giraffe cichlid, *Nimbochromis venustus* | Warm lakes of East Africa, near the bottom | 9–25 cm |
 | Frontosa cichlid, *Cyphotilapia frontosa* | Warm lakes of East Africa, near the bottom | 10–33 cm |
 | Shore crab, *Carcinus maenas* | Cold and temperate coasts, on the bottom and on the beach | 2–8 cm wide |
+| Veiled anglemouth, *Cyclothone microdon* | Deep oceans, far below the surface | 3–7.6 cm |
+| Peruvian anchoveta, *Engraulis ringens* | Temperate seas, near the surface | 6–20 cm |
+| Alaska pollock, *Gadus chalcogrammus* | Frozen and cold seas | 18–91 cm |
+| Skipjack tuna, *Katsuwonus pelamis* | Lukewarm and warm open seas, near the surface | 32–110 cm |
+| Flathead grey mullet, *Mugil cephalus* | Temperate to warm coasts, also rivers and swamps | 15–100 cm |
+| Largehead hairtail, *Trichiurus lepturus* | Temperate to warm seas | 35–234 cm |
+| Three-spined stickleback, *Gasterosteus aculeatus* | Cold and temperate streams, ponds and coasts | 3–11 cm |
+| Western mosquitofish, *Gambusia affinis* | Temperate ponds and swamps, near the surface | 2–7 cm |
+| Grass carp, *Ctenopharyngodon idella* | Temperate lakes and large rivers | 20–150 cm |
+| Silver carp, *Hypophthalmichthys molitrix* | Temperate lakes and large rivers, near the surface | 18–120 cm |
+| Common bleak, *Alburnus alburnus* | Cold and temperate lakes and rivers, near the surface | 5–25 cm |
 
 More are on the way.
 

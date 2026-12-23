@@ -390,6 +390,32 @@ class FishBiologyTest
     }
 
     @Test
+    void mostNumerousFishWeighWhatIsPublished()
+    {
+        assertEquals(0.00049, Species.VEILED_ANGLEMOUTH.massKilograms(5.0), 0.00001);
+        assertEquals(0.0176, Species.PERUVIAN_ANCHOVETA.massKilograms(14.0), 0.0003);
+        assertEquals(0.644, Species.ALASKA_POLLOCK.massKilograms(45.0), 0.01);
+        assertEquals(3.63, Species.SKIPJACK_TUNA.massKilograms(60.0), 0.05);
+        assertEquals(1.19, Species.FLATHEAD_GREY_MULLET.massKilograms(50.0), 0.02);
+        assertEquals(0.70, Species.LARGEHEAD_HAIRTAIL.massKilograms(100.0), 0.01);
+        assertEquals(0.00148, Species.THREE_SPINED_STICKLEBACK.massKilograms(5.1), 0.00003);
+        assertEquals(0.00065, Species.WESTERN_MOSQUITOFISH.massKilograms(4.0), 0.00001);
+        assertEquals(4.69, Species.GRASS_CARP.massKilograms(70.0), 0.06);
+        assertEquals(2.9, Species.SILVER_CARP.massKilograms(60.0), 0.04);
+        assertEquals(0.0262, Species.COMMON_BLEAK.massKilograms(15.0), 0.0004);
+    }
+
+    @Test
+    void smallSticklebacksAndMosquitofishAreMales()
+    {
+        for (FishBiology fish : List.of(Species.THREE_SPINED_STICKLEBACK, Species.WESTERN_MOSQUITOFISH))
+        {
+            assertTrue(fish.isMale(3.0) && !fish.isMale(6.0), fish.scientificName());
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+        }
+    }
+
+    @Test
     void smallSculpinsAreMales()
     {
         FishBiology sculpin = Species.SHORTHORN_SCULPIN;

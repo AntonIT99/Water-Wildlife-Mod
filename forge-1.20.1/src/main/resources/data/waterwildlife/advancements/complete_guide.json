@@ -25,6 +25,9 @@
     "african_tigerfish": {
       "trigger": "minecraft:impossible"
     },
+    "alaska_pollock": {
+      "trigger": "minecraft:impossible"
+    },
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
@@ -103,6 +106,9 @@
     "clown_loach": {
       "trigger": "minecraft:impossible"
     },
+    "common_bleak": {
+      "trigger": "minecraft:impossible"
+    },
     "common_bluestripe_snapper": {
       "trigger": "minecraft:impossible"
     },
@@ -169,6 +175,9 @@
     "european_seabass": {
       "trigger": "minecraft:impossible"
     },
+    "flathead_grey_mullet": {
+      "trigger": "minecraft:impossible"
+    },
     "freshwater_angelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -194,6 +203,9 @@
       "trigger": "minecraft:impossible"
     },
     "goldfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "grass_carp": {
       "trigger": "minecraft:impossible"
     },
     "greenland_shark": {
@@ -236,6 +248,9 @@
       "trigger": "minecraft:impossible"
     },
     "lake_constance_whitefish": {
+      "trigger": "minecraft:impossible"
+    },
+    "largehead_hairtail": {
       "trigger": "minecraft:impossible"
     },
     "largemouth_bass": {
@@ -305,6 +320,9 @@
       "trigger": "minecraft:impossible"
     },
     "painted_comber": {
+      "trigger": "minecraft:impossible"
+    },
+    "peruvian_anchoveta": {
       "trigger": "minecraft:impossible"
     },
     "polar_cod": {
@@ -385,6 +403,12 @@
     "siberian_taimen": {
       "trigger": "minecraft:impossible"
     },
+    "silver_carp": {
+      "trigger": "minecraft:impossible"
+    },
+    "skipjack_tuna": {
+      "trigger": "minecraft:impossible"
+    },
     "sloanes_viperfish": {
       "trigger": "minecraft:impossible"
     },
@@ -415,6 +439,9 @@
     "tench": {
       "trigger": "minecraft:impossible"
     },
+    "three_spined_stickleback": {
+      "trigger": "minecraft:impossible"
+    },
     "tiger_barb": {
       "trigger": "minecraft:impossible"
     },
@@ -430,10 +457,16 @@
     "two_banded_seabream": {
       "trigger": "minecraft:impossible"
     },
+    "veiled_anglemouth": {
+      "trigger": "minecraft:impossible"
+    },
     "venustus_cichlid": {
       "trigger": "minecraft:impossible"
     },
     "wels_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "western_mosquitofish": {
       "trigger": "minecraft:impossible"
     },
     "white_sturgeon": {

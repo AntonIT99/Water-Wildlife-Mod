@@ -346,6 +346,28 @@ public final class Broods
         estimated(broods, "frontosa_cichlid", SpawningPlace.BOTTOM, 5.00);
         // MarLIN: 1-2 years. The female carries her eggs under her body, so that she needs no place of her own for them.
         guessed(broods, "shore_crab", SpawningPlace.BOTTOM, 1.50);
+        // FishBase: breeds all year round, without cohorts that tell its age.
+        guessed(broods, "veiled_anglemouth", SpawningPlace.OPEN_WATER, 2.00);
+        // Matures at about 12 cm, which it reaches at one year; the eggs float.
+        published(broods, "peruvian_anchoveta", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: matures at 37 cm; the eggs float. The age is an estimate.
+        estimated(broods, "alaska_pollock", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: matures at 41 cm; the eggs float. The age is an estimate.
+        estimated(broods, "skipjack_tuna", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase: mature at 3 to 4 years; spawns at sea, the eggs drift.
+        published(broods, "flathead_grey_mullet", SpawningPlace.OPEN_WATER, 3.50);
+        // FishBase: matures at 51 cm; the eggs float. The age is an estimate.
+        estimated(broods, "largehead_hairtail", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: the male builds a nest of plants on the bottom and guards it. The age is an estimate.
+        estimated(broods, "three_spined_stickleback", SpawningPlace.BOTTOM, 1.00);
+        // Bears live young, so there is no place of eggs to tell. Females born early in the year mature within 21 to 28 days, late ones the next season.
+        guessed(broods, "western_mosquitofish", SpawningPlace.PLANTS, 0.20);
+        // FishBase: spawns in the strong current of large rivers, where the eggs drift. The age is an estimate.
+        estimated(broods, "grass_carp", SpawningPlace.OPEN_WATER, 5.00);
+        // U.S. Fish and Wildlife Service: mature at 3 to 8 years; FishBase: spawns in the upper water of fast rivers.
+        published(broods, "silver_carp", SpawningPlace.OPEN_WATER, 5.00);
+        // FishBase: spawns in shallow riffles or along stony shores. The age is an estimate.
+        estimated(broods, "common_bleak", SpawningPlace.BOTTOM, 2.00);
         return Map.copyOf(broods);
     }
 }

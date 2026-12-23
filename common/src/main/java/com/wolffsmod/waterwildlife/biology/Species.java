@@ -1974,6 +1974,179 @@ public final class Species
 
     public static final FieldNotes SHORE_CRAB_NOTES = new FieldNotes(0, 60, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS, Food.PLANTS);
 
+    /**
+     * FishBase gives 7.6 cm as the longest, maturity at 3.3 and the length-weight relationship, which it derives from relatives.
+     * It stays in the deep by day and by night. It is male first and turns female at 22 to 24 mm, without looking different.
+     * The usual length, speeds and the size of its groups are estimates.
+     */
+    public static final FishBiology VEILED_ANGLEMOUTH = new FishBiology("Cyclothone microdon", 5.0, 4.5, 2.5, 7.6, 0.00389, 3.0, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.DEEP, SwimStyle.CRUISING, 0.06, 0.1, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Open water of all oceans from 67 degrees north to 45 south, mostly 500 to 2700 m deep. As for all fish of the deep, the
+     * lower half of Minecraft's deep seas has to do. Bristlemouths are the most numerous vertebrates there are, so it is
+     * never missing; how plentiful it is beside the lanternfish is an estimate.
+     */
+    public static final Habitat VEILED_ANGLEMOUTH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 1.5, 400, 20, 15.0, 120.0, 8, 20).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes VEILED_ANGLEMOUTH_NOTES = new FieldNotes(200, 5301, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 14 cm common, 20 without the tail fin the longest. It lives in huge
+     * schools chiefly at the surface. That it is active by day and by night, both speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology PERUVIAN_ANCHOVETA = new FishBiology("Engraulis ringens", 14.0, 14.0, 6.0, 18.0, 0.00457, 3.13, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.1, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
+
+    /** The cool current along Peru and Chile, at 13 to 23 °C, mostly within 80 km of the coast and 3 to 80 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat PERUVIAN_ANCHOVETA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 1.0, 0.35, 0.65, 200, 3, 0.5,
+        15.0, 10, 24).nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes PERUVIAN_ANCHOVETA_NOTES = new FieldNotes(3, 80, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 91 cm as the longest and maturity at 37. It eats mainly krill and
+     * only some fish, so it does not hunt here. The usual length, speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology ALASKA_POLLOCK = new FishBiology("Gadus chalcogrammus", 50.0, 45.0, 18.0, 75.0, 0.00631, 3.03, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.13, FishBiology.ONE_COLOUR, null).withGiants(91.0);
+
+    /**
+     * Cold and icy seas from Japan over the Bering Sea to California, mostly 30 to 590 m deep. Its schools are many, so it is one
+     * of the large fish. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ALASKA_POLLOCK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.1, 0.4, 300, 5, 3.0, 60.0, 4,
+        8).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes ALASKA_POLLOCK_NOTES = new FieldNotes(0, 1280, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 80 cm to the fork of the tail as common and 110 as the longest; schools
+     * near the surface are mostly younger fish. It never stops, and swam 1.4 lengths per second in a tank and 2 to 5 at sea (Gooding
+     * et al. 1981). Fleeing speed, the size of schools and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology SKIPJACK_TUNA = new FishBiology("Katsuwonus pelamis", 70.0, 60.0, 32.0, 95.0, 0.01072, 3.11, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.19, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.05, 1.0, 0.5)).withGiants(110.0);
+
+    /**
+     * Open water of all warm oceans at 15 to 30 °C, mostly near the surface. Like the yellowfin it hunts, but its schools would take
+     * the few places of the lone predators. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SKIPJACK_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.9, 0.7, 1.5, 600, 10, 1.0, 40.0, 4, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes SKIPJACK_TUNA_NOTES = new FieldNotes(0, 260, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 50 cm common and 100 the longest, both without the tail fin. It is
+     * active mainly by day, in schools. Speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology FLATHEAD_GREY_MULLET = new FishBiology("Mugil cephalus", 50.0, 45.0, 15.0, 80.0, 0.01202, 2.94, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.12, FishBiology.ONE_COLOUR, null).withGiants(100.0);
+
+    /**
+     * Coasts of all temperate and warm seas, mostly 0 to 10 m deep, mangroves and the lower parts of rivers. How plentiful it is, is
+     * an estimate; few go far up a river.
+     */
+    public static final Habitat FLATHEAD_GREY_MULLET_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2, WaterKind.RIVER, 0.2, WaterKind.SWAMP, 0.2), 0.8, 0.45,
+        1.5, 200, 2, 0.5, 12.0, 4, 8).nativeTo(Realm.EUROPE, Realm.EAST_ASIA, Realm.SOUTH_ASIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA, Realm.SOUTH_AMERICA, Realm.AFRICA,
+            Realm.OCEANIA, Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC,
+            Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes FLATHEAD_GREY_MULLET_NOTES = new FieldNotes(0, 120, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 100 cm common, 234 the longest, most 50 to 100. Adults eat mainly
+     * fish; young and old rise and sink at opposite hours, so some are active at any time. Speeds, the size of its groups and all numbers
+     * of the hunt are estimates.
+     */
+    public static final FishBiology LARGEHEAD_HAIRTAIL = new FishBiology("Trichiurus lepturus", 100.0, 85.0, 35.0, 180.0, 0.00032, 3.17, 0.5, 5.0, FishBiology.NEVER_SOLITARY, 4,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.02, 0.03, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.02, 0.4, 0.6)).withGiants(234.0);
+
+    /**
+     * Temperate to warm seas all over the world, 0 to 589 m deep, over muddy ground, also near the shore. FishBase counts those of
+     * Japan in; others hold them for a species of their own. It hunts, but its groups would take the few places of the lone
+     * predators. How plentiful it is, is an estimate.
+     */
+    public static final Habitat LARGEHEAD_HAIRTAIL_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.7, 0.45, 1.5, 400, 6, 3.0, 60.0,
+        2, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes LARGEHEAD_HAIRTAIL_NOTES = new FieldNotes(0, 589, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 5 cm common, 8 the longest in fresh water and 11 in the sea.
+     * Females are the larger sex in most waters, so here length tells the two apart; in truth many overlap, and males are red only
+     * while they breed. The length that divides them, speeds and shoal size are estimates.
+     */
+    public static final FishBiology THREE_SPINED_STICKLEBACK = new FishBiology("Gasterosteus aculeatus", 6.0, 5.2, 3.0, 8.0, 0.00977, 3.08, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 14, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.11, 5.2, null).withSmallMales().withGiants(11.0);
+
+    /**
+     * Streams, ponds, lakes and sheltered coasts of the whole north, at 4 to 20 °C, among plants. How plentiful it is, is an estimate.
+     */
+    public static final Habitat THREE_SPINED_STICKLEBACK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4, WaterKind.COAST, 0.4), 0.8,
+        0.1, 0.85, 20, 1, 0.2, 5.0, 5, 14).nativeTo(Realm.EUROPE, Realm.EAST_ASIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC,
+            Realm.ARCTIC, Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes THREE_SPINED_STICKLEBACK_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS, Food.WORMS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 5.1 cm as the longest male and 7 as the longest female.
+     * Males are the smaller sex, so here length tells them apart; in truth small ones are young females too. Usual length, the length
+     * that divides them, speeds and shoal size are estimates.
+     */
+    public static final FishBiology WESTERN_MOSQUITOFISH = new FishBiology("Gambusia affinis", 4.0, 3.4, 1.8, 7.0, 0.00851, 3.13, 2.0, 11.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.13, 0.21, 3.4, null).withSmallMales();
+
+    /**
+     * Weedy ponds, lakes, swamps and quiet stretches of streams from Illinois to Mexico, at 12 to 29 °C. Where people released it on the
+     * other continents does not count. How plentiful it is, is an estimate.
+     */
+    public static final Habitat WESTERN_MOSQUITOFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.8, 0.6, 0.9, 20, 1, 0.2, 2.0,
+        5, 14).nativeTo(Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes WESTERN_MOSQUITOFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 150 cm as the longest and maturity at 58 to 79. The usual length,
+     * that it is active by day and by night, speeds and the size of its groups are estimates.
+     */
+    public static final FishBiology GRASS_CARP = new FishBiology("Ctenopharyngodon idella", 80.0, 65.0, 20.0, 115.0, 0.00933, 3.09, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.12, FishBiology.ONE_COLOUR, null).withGiants(150.0);
+
+    /** Large rivers, lakes and ponds with plants from the Amur to the south of China, down to 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat GRASS_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.4), 0.7, 0.3, 1.0, 250, 2, 0.5, 10.0, 2, 5)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes GRASS_CARP_NOTES = new FieldNotes(0, 30, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 120 cm as the longest and maturity at 52. It swims just below the
+     * surface. The usual length, that it is active by day and by night, speeds and the size of its schools are estimates.
+     */
+    public static final FishBiology SILVER_CARP = new FishBiology("Hypophthalmichthys molitrix", 70.0, 58.0, 18.0, 100.0, 0.00891, 3.10, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 6,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.14, 0.15, FishBiology.ONE_COLOUR, null).withGiants(120.0);
+
+    /** Large rivers and the lakes beside them from the Amur to the south of China, down to 20 m. How plentiful it is, is an estimate. */
+    public static final Habitat SILVER_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 1.0), 0.7, 0.3, 1.0, 250, 2, 0.5, 5.0, 3, 6)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes SILVER_CARP_NOTES = new FieldNotes(0, 20, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 15 cm as common. The 30 cm without the tail fin that it reports are left
+     * out, for others give 25 as the longest. It shoals near the surface. Its rest at night, speeds and shoal size are estimates.
+     */
+    public static final FishBiology COMMON_BLEAK = new FishBiology("Alburnus alburnus", 14.0, 13.0, 5.0, 20.0, 0.00562, 3.12, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.09, 0.25, FishBiology.ONE_COLOUR, null).withGiants(25.0);
+
+    /** Open water of lakes and medium to large rivers north of the Alps and Pyrenees, to the Urals. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_BLEAK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 1.0), 0.8, 0.2, 0.9, 120, 1, 0.2, 3.0, 8, 20).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes COMMON_BLEAK_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
+
     private Species()
     {}
 

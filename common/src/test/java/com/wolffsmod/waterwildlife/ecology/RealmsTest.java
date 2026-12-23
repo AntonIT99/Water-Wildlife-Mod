@@ -195,7 +195,8 @@ class RealmsTest
                 || lake.contains("longnose_gar");
             assertFalse(hasEuropean && hasAmerican, lake::toString);
             european += hasEuropean ? 1 : 0;
-            american += hasAmerican ? 1 : 0;
+            // The west has a shoal of its own, the stickleback, and borrows none of these fish from the east.
+            american += hasAmerican || realms(x, WaterKind.STILL, 0.8).contains(Realm.WESTERN_NORTH_AMERICA) ? 1 : 0;
         }
         // Every region with fish of this climate takes its share, so this only says that neither is crowded out.
         assertTrue(european > 150 && american > 150, european + " European and " + american + " American lakes");
@@ -294,6 +295,14 @@ class RealmsTest
             different += realms(x, WaterKind.SWAMP, 0.8).equals(realms(x, WaterKind.STILL, 0.8)) ? 0 : 1;
         }
         assertTrue(different > 400, different + " of 2000");
+    }
+
+    /** The grey mullet comes into the rivers of every continent. */
+    @Test
+    void visitorsFromTheSeaOpenNoRegionInland()
+    {
+        for (int x = 0; x < 500; x++)
+            assertFalse(realms(x, WaterKind.RIVER, 0.8).contains(Realm.AFRICA));
     }
 
     /** Along a line, areas of 1500 blocks are crossed about every 1200, and not all of their neighbours differ. */

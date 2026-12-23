@@ -485,6 +485,48 @@ class EcologyTest
     }
 
     @Test
+    void mostNumerousFishLiveWhereTheyBelong()
+    {
+        Habitat anglemouth = Species.VEILED_ANGLEMOUTH_HABITAT;
+        assertTrue(anglemouth.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && anglemouth.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        assertFalse(anglemouth.accepts(WaterKind.DEEP_SEA, 0.0, 1000) || anglemouth.accepts(WaterKind.SEA, 0.5, 1000));
+
+        Habitat anchoveta = Species.PERUVIAN_ANCHOVETA_HABITAT;
+        assertTrue(anchoveta.accepts(WaterKind.COAST, 0.5, 1000) && anchoveta.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(anchoveta.accepts(WaterKind.SEA, 0.25, 1000) || anchoveta.accepts(WaterKind.SEA, 0.75, 1000));
+
+        Habitat pollock = Species.ALASKA_POLLOCK_HABITAT;
+        assertTrue(pollock.accepts(WaterKind.SEA, 0.0, 1000) && pollock.accepts(WaterKind.DEEP_SEA, 0.25, 1000));
+        assertFalse(pollock.accepts(WaterKind.SEA, 0.5, 1000));
+
+        Habitat skipjack = Species.SKIPJACK_TUNA_HABITAT;
+        assertTrue(skipjack.accepts(WaterKind.DEEP_SEA, 0.75, 1000) && skipjack.accepts(WaterKind.SEA, 1.0, 1000));
+        assertFalse(skipjack.accepts(WaterKind.DEEP_SEA, 0.5, 1000) || skipjack.accepts(WaterKind.COAST, 1.0, 1000));
+
+        for (Habitat habitat : List.of(Species.FLATHEAD_GREY_MULLET_HABITAT, Species.LARGEHEAD_HAIRTAIL_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.25, 1000) || habitat.accepts(WaterKind.STILL, 0.8, 1000));
+        }
+        assertTrue(Species.FLATHEAD_GREY_MULLET_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertFalse(Species.LARGEHEAD_HAIRTAIL_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+
+        Habitat stickleback = Species.THREE_SPINED_STICKLEBACK_HABITAT;
+        assertTrue(stickleback.accepts(WaterKind.RIVER, 0.8, 1000) && stickleback.accepts(WaterKind.COAST, 0.25, 1000));
+        assertFalse(stickleback.accepts(WaterKind.RIVER, 0.95, 1000) || stickleback.accepts(WaterKind.SEA, 0.25, 1000));
+
+        Habitat mosquitofish = Species.WESTERN_MOSQUITOFISH_HABITAT;
+        assertTrue(mosquitofish.accepts(WaterKind.STILL, 0.8, 1000) && mosquitofish.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertFalse(mosquitofish.accepts(WaterKind.STILL, 0.25, 1000) || mosquitofish.accepts(WaterKind.COAST, 0.75, 1000));
+
+        for (Habitat habitat : List.of(Species.GRASS_CARP_HABITAT, Species.SILVER_CARP_HABITAT, Species.COMMON_BLEAK_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.8, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.RIVER, 1.25, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000));
+        }
+    }
+
+    @Test
     void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))

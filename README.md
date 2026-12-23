@@ -274,6 +274,17 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Venustus or giraffe cichlid, *Nimbochromis venustus* | Still waters of warm to hot land, from 2 m of depth | 9–25 cm, mostly around 18 | Alone near the bottom by day, lies in wait; from 19 cm blue and golden males; rests at night. Hunts fish up to 35 % of its own length |
 | Frontosa cichlid, *Cyphotilapia frontosa* | Still waters of warm to hot land, from 3 m of depth | 10–33 cm, mostly around 24 | Groups of 3–7 near the bottom by day; rests at night |
 | Shore crab, *Carcinus maenas* | Coasts and, more rarely, seas of cold and temperate oceans | Shell 2–7.7 cm wide, mostly around 5 | Alone; walks sideways over the bottom, and ashore for some minutes at night or in the rain. Runs from danger and raises its claws if it cannot get away. Food for octopuses and many fish |
+| Veiled anglemouth, *Cyclothone microdon* | The depths of deep oceans of all climates but the frozen | 3–7.6 cm, mostly around 4.5 | Groups of 8–20 that stay in the dark, day and night |
+| Peruvian anchoveta, *Engraulis ringens* | Coasts and seas of temperate oceans | 6–18 cm, rarely to 20, mostly around 14 | Schools of 10–24 near the surface, day and night |
+| Alaska pollock, *Gadus chalcogrammus* | Coasts and seas of frozen and cold oceans | 18–75 cm, rarely to 91, mostly around 45 | Schools of 4–8 in open water, day and night |
+| Skipjack tuna, *Katsuwonus pelamis* | Seas and deep seas of lukewarm and warm oceans | 32–95 cm, rarely to 110, mostly around 60 | Schools of 4–8 near the surface that never stop swimming. Hunts fish up to 25 % of its own length |
+| Flathead grey mullet, *Mugil cephalus* | Coasts of temperate to warm oceans, fewer in rivers and swamps | 15–80 cm, rarely to 100, mostly around 45 | Schools of 4–8 near the bottom by day; rests at night |
+| Largehead hairtail, *Trichiurus lepturus* | Seas of temperate to warm oceans, fewer at the coast | 35–180 cm, rarely to 234, mostly around 85 | Groups of 2–4 in open water, day and night; hovers with its head up. Hunts fish up to 30 % of its own length |
+| Three-spined stickleback, *Gasterosteus aculeatus* | Rivers, lakes, ponds and swamps of cold and temperate climates, and coasts there | 3–8 cm, rarely to 11, mostly around 5 | Shoals of 5–14 by day; below 5.2 cm males with a red breast and blue eyes; rests at night |
+| Western mosquitofish, *Gambusia affinis* | Lakes, ponds, swamps and slow rivers of temperate climates | 2–7 cm, mostly around 3.4 | Shoals of 5–14 near the surface by day; below 3.4 cm slender males; rests at night |
+| Grass carp, *Ctenopharyngodon idella* | Lakes, ponds, large rivers and swamps of temperate climates | 20–115 cm, rarely to 150, mostly around 65 | Groups of 2–5, day and night |
+| Silver carp, *Hypophthalmichthys molitrix* | Large rivers, lakes and ponds of temperate climates | 18–100 cm, rarely to 120, mostly around 58 | Schools of 3–6 near the surface, day and night |
+| Common bleak, *Alburnus alburnus* | Lakes, ponds and rivers of cold and temperate climates | 5–20 cm, rarely to 25, mostly around 13 | Shoals of 8–20 near the surface by day; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
