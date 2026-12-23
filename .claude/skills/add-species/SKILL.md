@@ -49,7 +49,7 @@ Search the web for what is still missing. The code needs:
 
 | Fact | Used for |
 | --- | --- |
-| Common, smallest and largest length (the spread of sizes follows from them); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
+| Common, smallest and largest length (the spread of sizes follows from them; for the largest take the highest published estimate, as total length, rare giants included); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
