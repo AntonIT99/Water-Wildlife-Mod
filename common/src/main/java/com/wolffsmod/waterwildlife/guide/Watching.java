@@ -1,6 +1,6 @@
 package com.wolffsmod.waterwildlife.guide;
 
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +40,7 @@ public final class Watching
 
     public static void look(ServerPlayer player)
     {
-        Map<WildSpecies, WildFish> inView = player.isSpectator() ? Map.of() : inView(player);
+        Map<WildSpecies, WildAnimal> inView = player.isSpectator() ? Map.of() : inView(player);
         if (inView.isEmpty())
         {
             LOOKS_AT.remove(player);
@@ -58,27 +58,27 @@ public final class Watching
     }
 
     /** Whether something is in this player's view now, and close enough to make out. */
-    static boolean sees(ServerPlayer player, WildFish fish)
+    static boolean sees(ServerPlayer player, WildAnimal fish)
     {
         return !player.isSpectator() && !fish.isHidden() && isInCone(player, fish) && player.hasLineOfSight(fish);
     }
 
     /** One fish of each species in view. */
-    private static Map<WildSpecies, WildFish> inView(ServerPlayer player)
+    private static Map<WildSpecies, WildAnimal> inView(ServerPlayer player)
     {
         Vec3 eye = player.getEyePosition();
         double range = range(player);
         double width = range * Math.sin(angle(player) * Mth.DEG_TO_RAD);
         AABB view = new AABB(eye, eye.add(player.getLookAngle().scale(range))).inflate(width);
-        Map<WildSpecies, WildFish> seen = new HashMap<>();
-        for (WildFish fish : player.level().getEntitiesOfClass(WildFish.class, view, fish -> fish.isAlive() && fish.isWild() && !fish.isHidden() && isInCone(player, fish)))
+        Map<WildSpecies, WildAnimal> seen = new HashMap<>();
+        for (WildAnimal fish : player.level().getEntitiesOfClass(WildAnimal.class, view, fish -> fish.isAlive() && fish.isWild() && !fish.isHidden() && isInCone(player, fish)))
             // The line of sight costs most, and one fish of a shoal is enough.
             if (!seen.containsKey(fish.species()) && player.hasLineOfSight(fish))
                 seen.put(fish.species(), fish);
         return seen;
     }
 
-    private static boolean isInCone(ServerPlayer player, WildFish fish)
+    private static boolean isInCone(ServerPlayer player, WildAnimal fish)
     {
         Vec3 way = fish.getBoundingBox().getCenter().subtract(player.getEyePosition());
         double distance = way.length();

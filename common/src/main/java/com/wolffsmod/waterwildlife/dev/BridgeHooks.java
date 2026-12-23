@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.aquarium.Aquariums;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -292,16 +293,16 @@ public final class BridgeHooks
         waters.object("counts", counts -> report.counts().forEach((species, amount) -> counts.put(species, (long) amount)));
     }
 
-    private static List<WildFish> nearestFish()
+    private static List<WildAnimal> nearestFish()
     {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null)
             return List.of();
-        return StreamSupport.stream(minecraft.level.entitiesForRendering().spliterator(), false).filter(WildFish.class::isInstance).map(WildFish.class::cast)
+        return StreamSupport.stream(minecraft.level.entitiesForRendering().spliterator(), false).filter(WildAnimal.class::isInstance).map(WildAnimal.class::cast)
             .sorted(Comparator.comparingDouble(minecraft.player::distanceToSqr)).limit(MAX_FISH).toList();
     }
 
-    private static void describe(WildFish fish, StateBuilder entry)
+    private static void describe(WildAnimal fish, StateBuilder entry)
     {
         entry.put("id", fish.getId()).put("species", EntityType.getKey(fish.getType()).toString()).put("lengthCm", fish.length()).put("health", fish.getHealth()).put("hitboxWidth", fish.getBbWidth());
         entry.putVector("position", fish.getX(), fish.getY(), fish.getZ());
@@ -310,11 +311,11 @@ public final class BridgeHooks
     }
 
     /** What the fish is up to, which only the server knows. In a single player world it is in reach. */
-    private static void describeBehaviour(WildFish fish, StateBuilder entry)
+    private static void describeBehaviour(WildAnimal fish, StateBuilder entry)
     {
         MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
         ServerLevel level = server == null ? null : server.getLevel(fish.level().dimension());
-        if (level == null || !(level.getEntity(fish.getId()) instanceof WildFish thinking))
+        if (level == null || !(level.getEntity(fish.getId()) instanceof WildAnimal thinking))
             return;
         DamageSource damage = thinking.getLastDamageSource();
         entry.put("lastDamage", damage == null ? "" : damage.getMsgId());
@@ -322,7 +323,7 @@ public final class BridgeHooks
         entry.put("mouthOpen", fish.isMouthOpen());
         MoveControl control = thinking.getMoveControl();
         entry.put("goal", thinking.goalSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).map(goal -> goal.getGoal().getClass().getSimpleName()).collect(Collectors.joining(", ")));
-        entry.put("leads", thinking.hasFollowers()).put("hasPath", !thinking.getNavigation().isDone()).put("hasTarget", control.hasWanted());
+        entry.put("leads", thinking instanceof WildFish leader && leader.hasFollowers()).put("hasPath", !thinking.getNavigation().isDone()).put("hasTarget", control.hasWanted());
         entry.putVector("target", control.getWantedX(), control.getWantedY(), control.getWantedZ()).put("thrust", thinking.getSpeed());
     }
 

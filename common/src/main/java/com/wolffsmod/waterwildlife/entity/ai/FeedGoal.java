@@ -1,6 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,13 +21,13 @@ public class FeedGoal extends Goal
     private static final int PAUSE_AFTER_FAILURE = 200;
     private static final double HASTE = 2.5;
 
-    private final WildFish fish;
+    private final WildAnimal fish;
     @Nullable
     private ItemEntity food;
     private int untilLook;
     private int ticksLeft;
 
-    public FeedGoal(WildFish fish)
+    public FeedGoal(WildAnimal fish)
     {
         this.fish = fish;
         setFlags(EnumSet.of(Flag.MOVE));
@@ -77,8 +77,7 @@ public class FeedGoal extends Goal
         if (this.ticksLeft <= 0)
             this.untilLook = reducedTickDelay(PAUSE_AFTER_FAILURE);
         this.food = null;
-        this.fish.getNavigation().stop();
-        ((FishMoveControl) this.fish.getMoveControl()).stop();
+        this.fish.halt();
     }
 
     @Override
@@ -94,7 +93,7 @@ public class FeedGoal extends Goal
             return;
         }
         if (this.fish.horizontalCollision && bite.distanceTo(this.fish.position()) > 1.0 + this.fish.lengthInBlocks())
-            this.fish.getNavigation().moveTo(bite.x, bite.y, bite.z, HASTE);
+            this.fish.goTo(bite, HASTE);
         if (!this.fish.getNavigation().isDone())
             return;
         // Beyond the food, because a fish has arrived when its middle is near, not its mouth.

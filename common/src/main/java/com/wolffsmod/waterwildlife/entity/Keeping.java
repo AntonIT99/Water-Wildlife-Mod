@@ -59,7 +59,7 @@ public final class Keeping
     private static final int LARGEST_FAMILY = 5;
     private static final int SPAWNING_BUBBLES = 12;
 
-    private final WildFish fish;
+    private final WildAnimal fish;
     @Nullable
     private Tank tank;
     @Nullable
@@ -80,11 +80,11 @@ public final class Keeping
     private double finalLength;
 
     @Nullable
-    private WildFish partner;
+    private WildAnimal partner;
     private boolean leadsCourtship;
     private int courtship;
 
-    Keeping(WildFish fish)
+    Keeping(WildAnimal fish)
     {
         this.fish = fish;
     }
@@ -173,7 +173,7 @@ public final class Keeping
     }
 
     /** Those of its kind that can breed, itself included. */
-    public List<WildFish> grownUps(List<WildFish> all)
+    public List<WildAnimal> grownUps(List<WildAnimal> all)
     {
         return all.stream().filter(other -> other.getType() == this.fish.getType() && other.keeping().isGrownUp()).toList();
     }
@@ -191,7 +191,7 @@ public final class Keeping
     }
 
     /** The room that the fish of a tank take up, in blocks. One that still grows counts as grown up. */
-    public static double taken(List<WildFish> all)
+    public static double taken(List<WildAnimal> all)
     {
         TankRules rules = rules();
         return all.stream().mapToDouble(other -> rules.space(Math.max(other.length(), TankRules.matureLength(other.biology().typicalLength())))).sum();
@@ -234,10 +234,10 @@ public final class Keeping
         Set<BreedingNeed> missing = EnumSet.noneOf(BreedingNeed.class);
         if (this.tank == null)
             return missing;
-        List<WildFish> all = this.tank.fish(level);
+        List<WildAnimal> all = this.tank.fish(level);
         if (roomForYoung(all) < 1)
             missing.add(BreedingNeed.ROOM);
-        List<WildFish> grownUps = grownUps(all);
+        List<WildAnimal> grownUps = grownUps(all);
         if (grownUps.size() < company() || this.fish.biology().hasMaleColours() && grownUps.stream().allMatch(other -> other.isMale() == this.fish.isMale()))
             missing.add(BreedingNeed.COMPANY);
         if (WildlifeConfig.breedingNeedsPlace() && !this.tank.offers(breeding().place()))
@@ -249,7 +249,7 @@ public final class Keeping
         return missing;
     }
 
-    private int roomForYoung(List<WildFish> all)
+    private int roomForYoung(List<WildAnimal> all)
     {
         if (this.tank == null)
             return 0;
@@ -291,7 +291,7 @@ public final class Keeping
     // ---- courtship
 
     @Nullable
-    public WildFish partner()
+    public WildAnimal partner()
     {
         if (this.partner != null && (!this.partner.isAlive() || this.partner.isRemoved() || this.partner.keeping().partner != this.fish || this.fish.threat() != null || !this.fish.isInWater()))
             endCourtship();
@@ -310,7 +310,7 @@ public final class Keeping
         return this.nest == null ? null : Vec3.atCenterOf(this.nest);
     }
 
-    private void court(WildFish other, BlockPos place)
+    private void court(WildAnimal other, BlockPos place)
     {
         this.partner = other;
         this.leadsCourtship = true;
@@ -323,14 +323,14 @@ public final class Keeping
 
     private void endCourtship()
     {
-        WildFish other = this.partner;
+        WildAnimal other = this.partner;
         this.partner = null;
         this.courtship = 0;
         if (other != null && other.keeping().partner == this.fish)
             other.keeping().endCourtship();
     }
 
-    private void spawn(ServerLevel level, WildFish other)
+    private void spawn(ServerLevel level, WildAnimal other)
     {
         long pause = (long) (WildlifeConfig.breedingInterval() * Level.TICKS_PER_DAY);
         this.rest = pause;
@@ -414,7 +414,7 @@ public final class Keeping
         // Where the config does not ask for the right place, any will do.
         if (place == null)
             place = this.fish.blockPosition();
-        for (WildFish other : this.tank.fish(level))
+        for (WildAnimal other : this.tank.fish(level))
         {
             Keeping theirs = other.keeping();
             if (other != this.fish && other.getType() == this.fish.getType() && theirs.isGrownUp() && theirs.rest <= 0L && theirs.brood <= 0L && theirs.partner() == null
@@ -436,7 +436,7 @@ public final class Keeping
         BlockPos place = this.nest != null && this.tank.contains(this.nest) ? this.nest : this.fish.blockPosition();
         for (int i = 0; i < young; i++)
         {
-            if (!(this.fish.getType().create(level) instanceof WildFish child))
+            if (!(this.fish.getType().create(level) instanceof WildAnimal child))
                 return;
             child.setLength(TankRules.youngLength(typicalLength()) * (0.9 + 0.2 * random.nextDouble()));
             child.setVariant(random.nextBoolean() ? this.fish.variant() : this.father);

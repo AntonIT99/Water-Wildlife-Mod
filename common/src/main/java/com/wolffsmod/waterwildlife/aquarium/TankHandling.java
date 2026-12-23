@@ -1,6 +1,6 @@
 package com.wolffsmod.waterwildlife.aquarium;
 
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.guide.TankReport;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import org.jetbrains.annotations.Nullable;
@@ -111,7 +111,7 @@ final class TankHandling extends Handling
     {
         if (isFilled())
         {
-            WildFish fish = this.player instanceof ServerPlayer catcher ? TankReport.lookedAt(catcher) : null;
+            WildAnimal fish = this.player instanceof ServerPlayer catcher ? TankReport.lookedAt(catcher) : null;
             if (fish != null)
                 fish.interact(this.player, this.hand);
             // Never passed on, or the water would be poured over the floor of the room.
@@ -152,7 +152,7 @@ final class TankHandling extends Handling
             if (!isFilled())
                 Aquariums.set(this.level, this.pos, AquariumBlock.FILLED, true);
             bucket.checkExtraContent(this.player, this.level, this.stack, this.pos);
-            this.level.getEntitiesOfClass(WildFish.class, new AABB(this.pos).inflate(1.0), fish -> fish.tickCount == 0).stream()
+            this.level.getEntitiesOfClass(WildAnimal.class, new AABB(this.pos).inflate(1.0), fish -> fish.tickCount == 0).stream()
                 .min(Comparator.comparingDouble(fish -> fish.distanceToSqr(Vec3.atCenterOf(this.pos)))).map(TankReport::whatItLacks).ifPresent(lack -> this.player.displayClientMessage(lack, true));
         }
         this.player.setItemInHand(this.hand, BucketItem.getEmptySuccessItem(this.stack, this.player));

@@ -2,7 +2,7 @@ package com.wolffsmod.waterwildlife.item;
 
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
@@ -84,7 +84,7 @@ public final class FishStacks
     @Nullable
     public static ColourVariant variant(WildSpecies species, ItemStack stack)
     {
-        return species.biology().variant(stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getString(WildFish.VARIANT_TAG) : StackData.variant(stack));
+        return species.biology().variant(stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getString(WildAnimal.VARIANT_TAG) : StackData.variant(stack));
     }
 
     private static Component scientificName(FishBiology biology)

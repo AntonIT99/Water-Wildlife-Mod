@@ -4,7 +4,7 @@ import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.biology.SpawningPlace;
 import com.wolffsmod.waterwildlife.ecology.TankRules;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -137,9 +137,9 @@ public final class Tank
     }
 
     /** Everyone in it that somebody put there, or that was born here. */
-    public List<WildFish> fish(ServerLevel level)
+    public List<WildAnimal> fish(ServerLevel level)
     {
-        return level.getEntitiesOfClass(WildFish.class, this.bounds, fish -> fish.isAlive() && !fish.isSettled() && contains(fish.blockPosition()));
+        return level.getEntitiesOfClass(WildAnimal.class, this.bounds, fish -> fish.isAlive() && !fish.isSettled() && contains(fish.blockPosition()));
     }
 
     public boolean offers(SpawningPlace place)
@@ -160,7 +160,7 @@ public final class Tank
     // ---- food
 
     /** Lets a morsel that this fish likes fall into the water from the food kept in an aquarium, unless there is one already. */
-    public void feed(ServerLevel level, WildFish fish)
+    public void feed(ServerLevel level, WildAnimal fish)
     {
         if (this.feeders.isEmpty() || !level.getEntitiesOfClass(ItemEntity.class, this.bounds, item -> fish.keeping().likes(item.getItem()) && contains(item.blockPosition())).isEmpty())
             return;
@@ -184,7 +184,7 @@ public final class Tank
      * The cells where a fish has room to turn round, or the widest there are if it has that nowhere. So a pike keeps out of a
      * tunnel that small fish swim through.
      */
-    private long[] cellsFor(WildFish fish)
+    private long[] cellsFor(WildAnimal fish)
     {
         double width = 2.0 * (BODY * fish.bodyLength() + GAP + side());
         if (width <= 1.0 || this.open)
@@ -229,7 +229,7 @@ public final class Tank
     }
 
     /** Anywhere in it where this fish does not touch the glass. */
-    public Vec3 somewhere(WildFish fish)
+    public Vec3 somewhere(WildAnimal fish)
     {
         RandomSource random = fish.getRandom();
         long[] room = cellsFor(fish);
@@ -239,7 +239,7 @@ public final class Tank
     }
 
     /** Anywhere on its floor. */
-    public Vec3 somewhereOnFloor(WildFish fish)
+    public Vec3 somewhereOnFloor(WildAnimal fish)
     {
         long[] room = cellsFor(fish);
         BlockPos.MutableBlockPos cell = BlockPos.of(room[fish.getRandom().nextInt(room.length)]).mutable();
@@ -255,7 +255,7 @@ public final class Tank
      * The place nearest to that one where the fish has room to stop and turn, reached along the three axes from a place in the
      * water. In a tank narrower than the fish that is the middle.
      */
-    public Vec3 fit(WildFish fish, Vec3 from, Vec3 to)
+    public Vec3 fit(WildAnimal fish, Vec3 from, Vec3 to)
     {
         if (!contains(BlockPos.containing(from)))
             return from;

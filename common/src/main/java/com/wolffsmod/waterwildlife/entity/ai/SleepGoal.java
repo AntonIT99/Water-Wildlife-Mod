@@ -34,8 +34,8 @@ public class SleepGoal extends Goal
             return false;
         // Spread out, so a shoal settles one by one and not on the same tick.
         this.untilSearch = reducedTickDelay(SEARCH_INTERVAL / 2 + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
-        // What is out at night spends the day in a hole, or as near to one as the ground allows.
-        this.bed = this.fish.biology().activity() == Activity.NIGHT ? Seabed.shelterNear(this.fish) : Seabed.near(this.fish, 0);
+        // What rests by day spends that time in a hole, or as near to one as the ground allows.
+        this.bed = this.fish.biology().activity() != Activity.DAY ? Seabed.shelterNear(this.fish) : Seabed.near(this.fish, 0);
         return this.bed != null;
     }
 

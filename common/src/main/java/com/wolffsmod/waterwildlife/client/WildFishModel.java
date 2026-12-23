@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.animation.Clip;
 import com.wolffsmod.waterwildlife.animation.ClipSet;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.platform.PosedModel;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -25,7 +25,7 @@ import java.util.Map;
  * The game builds a new renderer, and with it a new model, whenever it loads its resources again. So
  * nothing here has to be told about that.
  */
-class WildFishModel<T extends WildFish> extends PosedModel<T>
+class WildFishModel<T extends WildAnimal> extends PosedModel<T>
 {
     private static final Logger LOGGER = LogUtils.getLogger();
 

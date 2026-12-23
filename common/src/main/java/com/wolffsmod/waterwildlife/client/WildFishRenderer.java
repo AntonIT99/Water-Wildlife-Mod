@@ -3,7 +3,7 @@ package com.wolffsmod.waterwildlife.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.platform.PosedRenderer;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -23,7 +23,7 @@ import net.minecraft.util.Mth;
  * "body_male" replaces it on a male, from near and afar, in a species whose males are built differently. A bone
  * "lure_glow" gives light of its own.
  */
-public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
+public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
 {
     private static final float SHADOW_RADIUS = 0.08F;
     private static final String FAR = "_far";

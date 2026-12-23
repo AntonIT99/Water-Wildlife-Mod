@@ -365,13 +365,13 @@ public final class Species
 
     /**
      * Length-weight relationship follows FishBase, which gives 45.7 cm as the longest. It lives alone, hovers in cover
-     * and hunts mostly at dusk and dawn, but at night and by day too. Fish are 78 % of what it eats by volume (Morris
+     * and hunts mostly at dusk and dawn, though now and then at night and by day too. Fish are 78 % of what it eats by volume (Morris
      * and Akins 2009), and wild ones eat far more than the amounts long assumed from captive ones (Green, Akins and
      * Côté 2011). About 18 spines on its back, belly and anal fin are venomous. Of 101 people pricked in the USA most had
      * severe pain, one in eight felt ill all over and none died, which the game's poison fits: it never kills. Common
      * length, speeds, the prey sizes, the daily ration, the share of strikes that hit and how long the poison lasts are estimates.
      */
-    public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+    public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.TWILIGHT, SwimLevel.NEAR_BOTTOM,
         SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10, FishBiology.BREATHES_WATER).withGiants(45.7);
 
     /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
@@ -459,10 +459,10 @@ public final class Species
 
     /**
      * FishBase gives 32 cm as the longest, 14.4 cm as common and the length-weight relationship; most grown ones are 7 to
-     * 20 cm long. Large shoals roam widely and feed on plankton, most of all at dusk and dawn. Its rest at night, speeds
-     * and shoal size are estimates.
+     * 20 cm long. Large shoals roam widely and feed on plankton, most of all at dusk and dawn. Speeds and shoal size are
+     * estimates.
      */
-    public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.TWILIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.20, FishBiology.ONE_COLOUR, null).withGiants(32.0);
 
     /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
@@ -997,7 +997,7 @@ public final class Species
      * Spawning males only grow darker. Speeds, the other prey sizes, daily ration and the share of strikes that hit are
      * estimates.
      */
-    public static final FishBiology ZANDER = new FishBiology("Sander lucioperca", 60.0, 50.0, 20.0, 110.0, 0.00589, 3.12, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+    public static final FishBiology ZANDER = new FishBiology("Sander lucioperca", 60.0, 50.0, 20.0, 110.0, 0.00589, 3.12, 0.6, 7.0, 0.0, 1, Activity.TWILIGHT, SwimLevel.NEAR_BOTTOM,
         SwimStyle.CRUISING, 0.12, 0.1, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.0, 0.6));
 
     /** Large, murky rivers and lakes rich in food, usually below 2 m. How plentiful it is, is an estimate. */

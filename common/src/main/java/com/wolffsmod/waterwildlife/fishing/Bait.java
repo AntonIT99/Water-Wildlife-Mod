@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.fishing;
 
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.BaitDraw;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
@@ -85,7 +86,7 @@ public final class Bait
         return this.hook.position().add(0.0, -DEPTH, 0.0);
     }
 
-    public boolean isBiter(WildFish fish)
+    public boolean isBiter(WildAnimal fish)
     {
         return fish == this.biter;
     }

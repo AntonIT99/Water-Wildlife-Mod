@@ -4,7 +4,7 @@ import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.TankRules;
 import com.wolffsmod.waterwildlife.entity.Keeping;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.world.Tank;
@@ -39,17 +39,17 @@ public final class TankReport
 
     /** The kept fish in the middle of this player's view, also behind glass, or null. */
     @Nullable
-    public static WildFish lookedAt(ServerPlayer player)
+    public static WildAnimal lookedAt(ServerPlayer player)
     {
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(REACH));
         end = player.level().clip(new ClipContext(eye, end, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getLocation();
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player.level(), player, eye, end, new AABB(eye, end).inflate(1.0),
-            entity -> entity instanceof WildFish fish && fish.isAlive() && !fish.isSettled(), AIM);
-        return hit != null && hit.getEntity() instanceof WildFish fish ? fish : null;
+            entity -> entity instanceof WildAnimal fish && fish.isAlive() && !fish.isSettled(), AIM);
+        return hit != null && hit.getEntity() instanceof WildAnimal fish ? fish : null;
     }
 
-    public static List<Component> of(WildFish fish)
+    public static List<Component> of(WildAnimal fish)
     {
         List<Component> lines = new ArrayList<>();
         if (!(fish.level() instanceof ServerLevel level))
@@ -91,7 +91,7 @@ public final class TankReport
 
     /** Why a tank is no place for an animal of this length, or null if it is one. */
     @Nullable
-    public static Component whatItLacks(WildFish fish)
+    public static Component whatItLacks(WildAnimal fish)
     {
         if (!(fish.level() instanceof ServerLevel level))
             return null;
@@ -114,7 +114,7 @@ public final class TankReport
         return tank.isOpen() ? Component.translatable(KEY + "water.open") : Component.translatable(KEY + "water", number(tank.volume()), number(Keeping.taken(tank.fish(level))));
     }
 
-    private static MutableComponent age(WildFish fish)
+    private static MutableComponent age(WildAnimal fish)
     {
         Keeping keeping = fish.keeping();
         Component name = fish.getDisplayName();
@@ -136,7 +136,7 @@ public final class TankReport
         };
     }
 
-    private static Component hint(BreedingNeed need, WildFish fish, Tank tank, ServerLevel level)
+    private static Component hint(BreedingNeed need, WildAnimal fish, Tank tank, ServerLevel level)
     {
         Keeping keeping = fish.keeping();
         FishBiology biology = fish.biology();

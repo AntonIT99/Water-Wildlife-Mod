@@ -1,6 +1,6 @@
 package com.wolffsmod.waterwildlife.aquarium;
 
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.guide.TankReport;
 import com.wolffsmod.waterwildlife.platform.Network;
 import com.wolffsmod.waterwildlife.registry.WildlifeBlocks;
@@ -186,8 +186,8 @@ public class AquariumMenu extends AbstractContainerMenu
     private static AquariumNews.Resident resident(List<Mob> kind)
     {
         // The largest one is the most likely to be able to breed, and who could but does not is what one wants to know about.
-        Mob example = kind.stream().max(Comparator.comparingDouble(mob -> mob instanceof WildFish fish ? fish.length() : 0.0)).orElseThrow();
-        if (example instanceof WildFish fish)
+        Mob example = kind.stream().max(Comparator.comparingDouble(mob -> mob instanceof WildAnimal fish ? fish.length() : 0.0)).orElseThrow();
+        if (example instanceof WildAnimal fish)
             return new AquariumNews.Resident(id(WildlifeItems.fish(fish.species())), kind.size(), TankReport.of(fish));
         Item egg = SpawnEggItem.byId(example.getType());
         return new AquariumNews.Resident(id(egg == null ? Items.WATER_BUCKET : egg), kind.size(), List.of(example.getType().getDescription()));

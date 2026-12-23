@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.world.Tank;
 
@@ -51,7 +52,7 @@ public class CourtGoal extends Goal
     @Override
     public void tick()
     {
-        WildFish partner = this.fish.keeping().partner();
+        WildAnimal partner = this.fish.keeping().partner();
         Tank tank = this.fish.keeping().tank();
         if (partner == null || tank == null || !this.fish.getNavigation().isDone())
             return;

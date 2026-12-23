@@ -12,6 +12,7 @@ import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.entity.Posture;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -123,7 +124,7 @@ public final class WildlifeGameTests
         fill(helper);
         for (WildSpecies species : WildlifeEntities.species())
         {
-            WildFish fish = add(helper.getLevel(), species, helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), largeOne(species));
+            WildAnimal fish = add(helper.getLevel(), species, helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), largeOne(species));
             fish.hurt(helper.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
         }
         helper.succeedWhen(() ->
@@ -171,13 +172,13 @@ public final class WildlifeGameTests
         for (WildSpecies species : WildlifeEntities.species())
         {
             double length = largeOne(species);
-            WildFish fish = create(helper.getLevel(), species, length);
+            WildAnimal fish = create(helper.getLevel(), species, length);
             fish.setHealth(0.5F);
             fish.setFromBucket(true);
             List<ColourVariant> variants = species.biology().variants();
             ColourVariant variant = variants.isEmpty() ? null : variants.get(0);
             fish.setVariant(variant);
-            WildFish loaded = create(helper.getLevel(), species, species.biology().typicalLength());
+            WildAnimal loaded = create(helper.getLevel(), species, species.biology().typicalLength());
             loaded.load(fish.saveWithoutId(new CompoundTag()));
             helper.assertTrue(Math.abs(loaded.length() - length) < 0.01 && loaded.getHealth() == 0.5F && loaded.fromBucket() && loaded.variant() == variant, species.id() + " changed on loading");
         }
@@ -192,7 +193,7 @@ public final class WildlifeGameTests
         ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
         // In creative mode, vanilla leaves the water bucket in the hand and puts the full one into the inventory.
         player.getAbilities().instabuild = false;
-        WildFish fish = add(level, species("european_perch"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), LENGTH);
+        WildAnimal fish = add(level, species("european_perch"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), LENGTH);
         fish.setHealth(0.5F);
         fish.setCustomName(Component.literal("Paul"));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
@@ -202,10 +203,10 @@ public final class WildlifeGameTests
         helper.assertTrue(fish.isRemoved(), "The fish is still in the water");
         helper.assertTrue(bucket.is(WildlifeItems.bucket(fish.species())), "In the hand is " + bucket);
         ((MobBucketItem) bucket.getItem()).checkExtraContent(null, level, bucket, helper.absolutePos(MIDDLE));
-        List<WildFish> released = fish(helper);
+        List<WildAnimal> released = fish(helper);
         player.discard();
         helper.assertTrue(released.size() == 1, released.size() + " fish came out");
-        WildFish again = released.get(0);
+        WildAnimal again = released.get(0);
         helper.assertTrue(Math.abs(again.length() - LENGTH) < 0.01, "It is now " + again.length() + " cm long");
         helper.assertTrue(again.getHealth() == 0.5F, "Its health is now " + again.getHealth());
         helper.assertTrue(again.hasCustomName() && "Paul".equals(again.getCustomName().getString()), "It has lost its name");
@@ -229,7 +230,7 @@ public final class WildlifeGameTests
                 Item egg = WildlifeItems.spawnEgg(species, variant);
                 helper.assertTrue(egg != Items.AIR && egg != WildlifeItems.spawnEgg(species, null), species.id() + " has no egg for " + variant);
                 helper.assertTrue(hatch(helper, player, WildlifeItems.spawnEgg(species, null)).variant() == null, "The usual egg gives a rare colour");
-                WildFish fish = hatch(helper, player, egg);
+                WildAnimal fish = hatch(helper, player, egg);
                 helper.assertTrue(fish.variant() == variant && fish.getPickResult().is(egg), "The egg gives " + fish.variant());
 
                 fish.setLength(species.biology().typicalLength());
@@ -238,7 +239,7 @@ public final class WildlifeGameTests
                 ItemStack bucket = player.getMainHandItem();
                 helper.assertTrue(FishStacks.variant(species, bucket) == variant, "The bucket does not show the colour");
                 ((MobBucketItem) bucket.getItem()).checkExtraContent(null, level, bucket, place);
-                WildFish again = fish(helper).stream().filter(one -> one.variant() == variant).findFirst().orElse(null);
+                WildAnimal again = fish(helper).stream().filter(one -> one.variant() == variant).findFirst().orElse(null);
                 helper.assertTrue(again != null, "It has lost its colour in the bucket");
                 again.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
                 helper.assertTrue(items(helper).stream().anyMatch(stack -> FishStacks.variant(species, stack) == variant), "The dead one has lost its colour");
@@ -250,14 +251,14 @@ public final class WildlifeGameTests
     }
 
     /** Uses a new egg on the ground of the basin, as a player does. */
-    private static WildFish hatch(GameTestHelper helper, ServerPlayer player, Item egg)
+    private static WildAnimal hatch(GameTestHelper helper, ServerPlayer player, Item egg)
     {
         fish(helper).forEach(Entity::discard);
         ItemStack stack = new ItemStack(egg);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         BlockPos ground = helper.absolutePos(new BlockPos(MIDDLE.getX(), 1, MIDDLE.getZ()));
         stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(ground).add(0.0, 0.5, 0.0), Direction.UP, ground, false)));
-        List<WildFish> hatched = fish(helper);
+        List<WildAnimal> hatched = fish(helper);
         helper.assertTrue(hatched.size() == 1, hatched.size() + " came out of " + egg);
         return hatched.get(0);
     }
@@ -270,7 +271,7 @@ public final class WildlifeGameTests
         carve(helper, new BlockPos(5, 2, 5), new BlockPos(11, 5, 10));
         WildSpecies species = species("goldfish");
         ColourVariant gold = species.biology().variant("gold");
-        WildFish mother = add(helper.getLevel(), species, helper.absoluteVec(new Vec3(8.0, 3.5, 7.0)), species.biology().typicalLength());
+        WildAnimal mother = add(helper.getLevel(), species, helper.absoluteVec(new Vec3(8.0, 3.5, 7.0)), species.biology().typicalLength());
         mother.setVariant(gold);
         CompoundTag saved = mother.saveWithoutId(new CompoundTag());
         CompoundTag keeping = new CompoundTag();
@@ -280,7 +281,7 @@ public final class WildlifeGameTests
         mother.load(saved);
         helper.succeedWhen(() ->
         {
-            List<WildFish> all = fish(helper);
+            List<WildAnimal> all = fish(helper);
             helper.assertTrue(all.size() > 1, "There are no young yet");
             helper.assertTrue(all.stream().allMatch(fish -> fish.variant() == gold), "Not all young are golden");
         });
@@ -291,7 +292,7 @@ public final class WildlifeGameTests
     {
         fill(helper);
         ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
-        WildFish pike = add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 80.0);
+        WildAnimal pike = add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 80.0);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
         boolean handled = pike.interact(player, InteractionHand.MAIN_HAND).consumesAction();
         ItemStack held = player.getMainHandItem().copy();
@@ -311,7 +312,7 @@ public final class WildlifeGameTests
         helper.setBlock(coral, Blocks.TUBE_CORAL_BLOCK);
         helper.setBlock(coral.above(), Blocks.TUBE_CORAL);
         Vec3 home = helper.absoluteVec(Vec3.atCenterOf(coral.above()));
-        List<WildFish> group = new ArrayList<>();
+        List<WildAnimal> group = new ArrayList<>();
         for (int i = 0; i < 3; i++)
             group.add(add(helper.getLevel(), species("ocellaris_clownfish"), helper.absoluteVec(new Vec3(10.5 + i * 0.5, 4.5, 10.5)), 8.0));
         // Time to find the coral and to swim there.
@@ -322,7 +323,7 @@ public final class WildlifeGameTests
         {
             if (helper.getTick() < settled)
                 return;
-            for (WildFish fish : group)
+            for (WildAnimal fish : group)
                 helper.assertTrue(fish.position().distanceTo(home) < 5.0, "A clownfish is " + fish.position().distanceTo(home) + " blocks from its coral");
             Vec3 now = group.get(0).position();
             way[0] += last[0] == null ? 0.0 : now.distanceTo(last[0]);
@@ -359,7 +360,7 @@ public final class WildlifeGameTests
     private static void comesUpForAir(GameTestHelper helper, String species, double length)
     {
         fill(helper);
-        WildFish fish = add(helper.getLevel(), species(species), helper.absoluteVec(new Vec3(10.5, 2.2, 10.5)), length);
+        WildAnimal fish = add(helper.getLevel(), species(species), helper.absoluteVec(new Vec3(10.5, 2.2, 10.5)), length);
         fish.runOutOfAir();
         double surface = helper.absoluteVec(new Vec3(0.0, 5.8, 0.0)).y;
         double[] highest = {Double.NEGATIVE_INFINITY};
@@ -407,7 +408,7 @@ public final class WildlifeGameTests
     /** Whether one moment at this place poisons the player, who strikes the fish if there is something to do it with. */
     private static boolean isPoisoned(GameTestHelper helper, ServerPlayer player, String species, Vec3 place, Vec3 where, @Nullable ItemStack weapon)
     {
-        WildFish fish = add(helper.getLevel(), species(species), place, 25.0);
+        WildAnimal fish = add(helper.getLevel(), species(species), place, 25.0);
         fish.setNoAi(true);
         player.setPos(where);
         // Or the push of the last prick would carry the player away from this fish.
@@ -440,7 +441,7 @@ public final class WildlifeGameTests
     {
         fill(helper);
         ServerLevel level = helper.getLevel();
-        List<WildFish> fish = new ArrayList<>();
+        List<WildAnimal> fish = new ArrayList<>();
         for (int i = 0; i < amount; i++)
             fish.add(add(level, species(id), helper.absoluteVec(new Vec3(5.5 + i, 2.5, 5.5)), length));
         ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(1.5, 7.0, 1.5)));
@@ -462,7 +463,7 @@ public final class WildlifeGameTests
         helper.succeedWhen(() ->
         {
             helper.assertTrue(hook.isRemoved(), "Nothing has bitten");
-            helper.assertTrue(fish.stream().filter(WildFish::isAlive).count() == amount - 1, "The wrong number of fish is left");
+            helper.assertTrue(fish.stream().filter(WildAnimal::isAlive).count() == amount - 1, "The wrong number of fish is left");
             List<ItemStack> caught = level.getEntitiesOfClass(ItemEntity.class, bounds(helper).inflate(8.0)).stream().map(ItemEntity::getItem).toList();
             helper.assertTrue(caught.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species(id) && StackData.length(stack) == (int) length), "The rod brought " + caught);
             Journal.Entry entry = FieldGuide.journalOf(player).entry(id);
@@ -477,7 +478,7 @@ public final class WildlifeGameTests
     public static void aScorpionfishLiesOnTheBottom(GameTestHelper helper)
     {
         fill(helper);
-        WildFish fish = add(helper.getLevel(), species("red_scorpionfish"), helper.absoluteVec(new Vec3(10.5, 4.5, 10.5)), 30.0);
+        WildAnimal fish = add(helper.getLevel(), species("red_scorpionfish"), helper.absoluteVec(new Vec3(10.5, 4.5, 10.5)), 30.0);
         double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
         List<Vec3> places = new ArrayList<>();
         helper.onEachTick(() -> places.add(fish.position()));
@@ -506,14 +507,14 @@ public final class WildlifeGameTests
             }
         }
         double ground = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
-        List<WildFish> colony = new ArrayList<>();
+        List<WildAnimal> colony = new ArrayList<>();
         for (int i = 0; i < 5; i++)
             colony.add(add(level, species("spotted_garden_eel"), helper.absoluteVec(new Vec3(3.5 + i, 3.5, 10.5)), 35.0));
-        WildFish ribbon = add(level, species("ribbon_eel"), helper.absoluteVec(new Vec3(15.5, 3.5, 10.5)), 90.0);
+        WildAnimal ribbon = add(level, species("ribbon_eel"), helper.absoluteVec(new Vec3(15.5, 3.5, 10.5)), 90.0);
         ServerPlayer[] player = new ServerPlayer[1];
         helper.startSequence().thenWaitUntil(() ->
         {
-            for (WildFish eel : colony)
+            for (WildAnimal eel : colony)
                 helper.assertTrue(eel.posture() == Posture.PEERING && Math.abs(eel.getY() - ground) < 0.01,
                     "A garden eel is " + eel.posture() + ", " + (eel.getY() - ground) + " blocks above the clay");
             helper.assertTrue(ribbon.posture() == Posture.PEERING, "The ribbon eel is " + ribbon.posture());
@@ -523,12 +524,12 @@ public final class WildlifeGameTests
             player[0] = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(5.5, 2.5, 10.5)));
         }).thenWaitUntil(() ->
         {
-            for (WildFish eel : colony)
+            for (WildAnimal eel : colony)
                 helper.assertTrue(eel.isHidden() && !eel.isPickable(), "A garden eel does not mind the player " + eel.distanceTo(player[0]) + " blocks away");
             helper.assertTrue(ribbon.posture() == Posture.PEERING, "The ribbon eel fears a player far away");
         }).thenExecute(() -> player[0].discard()).thenWaitUntil(() ->
         {
-            for (WildFish eel : colony)
+            for (WildAnimal eel : colony)
                 helper.assertTrue(eel.posture() == Posture.PEERING, "A garden eel does not come out again");
         }).thenExecute(() -> ribbon.hurt(level.damageSources().generic(), 0.5F)).thenWaitUntil(() -> helper.assertTrue(ribbon.isHidden(), "The ribbon eel does not withdraw when hurt")).thenSucceed();
     }
@@ -537,7 +538,7 @@ public final class WildlifeGameTests
     public static void aPorcupinefishSwellsUpAndCalmsDown(GameTestHelper helper)
     {
         fill(helper);
-        WildFish fish = add(helper.getLevel(), species("longspine_porcupinefish"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 25.0);
+        WildAnimal fish = add(helper.getLevel(), species("longspine_porcupinefish"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 25.0);
         helper.runAfterDelay(20, () ->
         {
             double calm = fish.getBoundingBox().getYsize();
@@ -560,7 +561,7 @@ public final class WildlifeGameTests
         ServerLevel level = helper.getLevel();
         level.setDayTime(18000);
         level.updateSkyBrightness();
-        WildFish octopus = add(level, species("common_octopus"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 70.0);
+        WildFish octopus = (WildFish) add(level, species("common_octopus"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 70.0);
         double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
         int[] ticks = new int[2];
         double[] way = new double[1];
@@ -593,7 +594,7 @@ public final class WildlifeGameTests
         fill(helper);
         // A large one, for small ones take minutes to swim a few legs. It starts as far above the block's floor as it stops
         // short of a goal, where it once waited for ever.
-        WildFish fish = add(helper.getLevel(), species("garfish"), helper.absoluteVec(new Vec3(10.5, 2.35, 10.5)), 90.0);
+        WildAnimal fish = add(helper.getLevel(), species("garfish"), helper.absoluteVec(new Vec3(10.5, 2.35, 10.5)), 90.0);
         double middle = helper.absoluteVec(new Vec3(0.0, 4.0, 0.0)).y;
         int[] ticksAbove = {0};
         helper.onEachTick(() ->
@@ -616,7 +617,7 @@ public final class WildlifeGameTests
         ServerLevel level = helper.getLevel();
         List<WildFish> shoal = new ArrayList<>();
         for (int i = 0; i < 4; i++)
-            shoal.add(add(level, species("yellowmouth_barracuda"), helper.absoluteVec(new Vec3(8.5 + i, 3.5, 5.5)), 50.0));
+            shoal.add((WildFish) add(level, species("yellowmouth_barracuda"), helper.absoluteVec(new Vec3(8.5 + i, 3.5, 5.5)), 50.0));
         // As those that appear together do. Strangers might become two pairs.
         shoal.stream().skip(1).forEach(fish -> fish.follow(shoal.get(0)));
         for (int i = 0; i < 6; i++)
@@ -626,10 +627,10 @@ public final class WildlifeGameTests
             helper.setBlock(cell.relative(side), Blocks.GLASS);
         add(level, species("mediterranean_damselfish"), helper.absoluteVec(Vec3.atCenterOf(cell)), 12.0).setNoAi(true);
         // Without a player near them animals stop swimming about, and hunters and prey would not meet.
-        helper.onEachTick(() -> level.getEntitiesOfClass(WildFish.class, bounds(helper)).forEach(fish -> fish.setNoActionTime(0)));
+        helper.onEachTick(() -> level.getEntitiesOfClass(WildAnimal.class, bounds(helper)).forEach(fish -> fish.setNoActionTime(0)));
         helper.succeedWhen(() ->
         {
-            helper.assertTrue(shoal.stream().mapToInt(WildFish::catches).sum() > 0, "They have caught nothing after " + shoal.stream().mapToInt(WildFish::strikes).sum() + " strikes");
+            helper.assertTrue(shoal.stream().mapToInt(WildAnimal::catches).sum() > 0, "They have caught nothing after " + shoal.stream().mapToInt(WildAnimal::strikes).sum() + " strikes");
             helper.assertTrue(shoal.stream().anyMatch(fish -> fish.shoalSize() == shoal.size()), "They are no longer one shoal");
         });
     }
@@ -641,8 +642,8 @@ public final class WildlifeGameTests
         fill(helper);
         ServerLevel level = helper.getLevel();
         // Near the bottom, for in a tank they take minutes to sink.
-        WildFish perch = add(level, species("european_perch"), helper.absoluteVec(new Vec3(6.5, 2.5, 10.5)), 22.0);
-        WildFish tench = add(level, species("tench"), helper.absoluteVec(new Vec3(14.5, 2.5, 10.5)), 32.0);
+        WildAnimal perch = add(level, species("european_perch"), helper.absoluteVec(new Vec3(6.5, 2.5, 10.5)), 22.0);
+        WildAnimal tench = add(level, species("tench"), helper.absoluteVec(new Vec3(14.5, 2.5, 10.5)), 32.0);
         double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
         long before = level.getDayTime();
         boolean[] night = {false};
@@ -658,7 +659,7 @@ public final class WildlifeGameTests
         });
         helper.succeedWhen(() ->
         {
-            WildFish resting = night[0] ? perch : tench;
+            WildAnimal resting = night[0] ? perch : tench;
             double rested = distanceOverFiveSeconds(night[0] ? perchWas : tenchWas);
             double swum = distanceOverFiveSeconds(night[0] ? tenchWas : perchWas);
             String who = resting.species().id() + (night[0] ? " at night" : " by day");
@@ -691,7 +692,7 @@ public final class WildlifeGameTests
         ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(10.5, 6.2, 10.5)));
         add(helper.getLevel(), species("european_perch"), helper.absoluteVec(new Vec3(10.5, 4.0, 15.5)), 25.0).setNoAi(true);
         add(helper.getLevel(), species("common_roach"), helper.absoluteVec(new Vec3(10.5, 4.0, 5.5)), 25.0).setNoAi(true);
-        WildFish kept = add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(new Vec3(11.5, 4.0, 15.5)), 30.0);
+        WildAnimal kept = add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(new Vec3(11.5, 4.0, 15.5)), 30.0);
         kept.setNoAi(true);
         kept.setFromBucket(true);
         player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absoluteVec(new Vec3(10.5, 4.0, 15.5)));
@@ -743,7 +744,7 @@ public final class WildlifeGameTests
         ItemStack bucket = first.getMainHandItem();
         ((MobBucketItem) bucket.getItem()).checkExtraContent(null, level, bucket, helper.absolutePos(MIDDLE));
         second.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        WildFish released = fish(helper).get(0);
+        WildAnimal released = fish(helper).get(0);
         released.interact(second, InteractionHand.MAIN_HAND);
         Journal.Entry caught = FieldGuide.journalOf(first).entry(perch.id());
         Journal.Entry taken = FieldGuide.journalOf(second).entry(perch.id());
@@ -823,7 +824,7 @@ public final class WildlifeGameTests
             add(helper.getLevel(), species, place, 25.0).hurt(helper.getLevel().damageSources().playerAttack(player), Float.MAX_VALUE);
         }
         helper.assertTrue(TestPlayers.hasAdvancement(player, "complete_guide"), "Every species was seen, but the guide is not complete");
-        WildFish pike = add(helper.getLevel(), species("northern_pike"), place, 60.0);
+        WildAnimal pike = add(helper.getLevel(), species("northern_pike"), place, 60.0);
         player.lookAt(EntityAnchorArgument.Anchor.EYES, place.subtract(0.0, 0.0, 9.0));
         FieldGuide.struck(pike);
         helper.assertTrue(!TestPlayers.hasAdvancement(player, "the_strike"), "The player looked away");
@@ -847,17 +848,17 @@ public final class WildlifeGameTests
         ServerPlayer player = player(helper, Vec3.atCenterOf(middle.above(4)));
         int before = settledAround(level, player, perch);
 
-        List<WildFish> placed = new ArrayList<>();
+        List<WildAnimal> placed = new ArrayList<>();
         placed.add(add(level, perch, Vec3.atCenterOf(middle), LENGTH));
         for (MobSpawnType reason : List.of(MobSpawnType.SPAWN_EGG, MobSpawnType.COMMAND, MobSpawnType.SPAWNER, MobSpawnType.DISPENSER))
-            placed.add((WildFish) perch.type().get().spawn(level, middle, reason));
-        List<WildFish> settled = new ArrayList<>();
+            placed.add(perch.type().get().spawn(level, middle, reason));
+        List<WildAnimal> settled = new ArrayList<>();
         for (MobSpawnType reason : List.of(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION))
-            settled.add((WildFish) perch.type().get().spawn(level, middle, reason));
-        WildFish loaded = create(level, perch, LENGTH);
+            settled.add(perch.type().get().spawn(level, middle, reason));
+        WildAnimal loaded = create(level, perch, LENGTH);
         loaded.load(settled.get(0).saveWithoutId(new CompoundTag()));
         helper.assertTrue(loaded.isSettled(), "It has forgotten that it came by itself");
-        WildFish named = (WildFish) perch.type().get().spawn(level, middle, MobSpawnType.NATURAL);
+        WildAnimal named = perch.type().get().spawn(level, middle, MobSpawnType.NATURAL);
         named.setCustomName(Component.literal("Paul"));
         placed.add(named);
 
@@ -942,11 +943,11 @@ public final class WildlifeGameTests
         level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
         helper.succeedWhen(() ->
         {
-            List<WildFish> settled = level.getEntitiesOfClass(WildFish.class, new AABB(lake).inflate(60.0));
+            List<WildAnimal> settled = level.getEntitiesOfClass(WildAnimal.class, new AABB(lake).inflate(60.0));
             helper.assertTrue(settled.size() >= 3, settled.size() + " fish live in the lake: " + WildlifeSpawner.of(level).report(level, player));
             // Not only in the lake: a sea may lie right beside it, with animals of its own.
             var belongs = WildlifeSpawner.of(level).report(level, player).belongs();
-            for (WildFish fish : settled)
+            for (WildAnimal fish : settled)
             {
                 helper.assertTrue(belongs.containsKey(fish.species().id()), fish.species().id() + " does not belong here, but " + belongs.keySet());
                 // The fish itself does not know as long as it has not lived for a tick.
@@ -1112,14 +1113,14 @@ public final class WildlifeGameTests
         helper.succeed();
     }
 
-    private static WildFish settled(ServerLevel level, WildSpecies species, BlockPos place)
+    private static WildAnimal settled(ServerLevel level, WildSpecies species, BlockPos place)
     {
-        WildFish fish = add(level, species, Vec3.atCenterOf(place), 15.0);
+        WildAnimal fish = add(level, species, Vec3.atCenterOf(place), 15.0);
         fish.setSettled();
         return fish;
     }
 
-    private static void kill(ServerLevel level, WildFish fish, @Nullable ServerPlayer killer)
+    private static void kill(ServerLevel level, WildAnimal fish, @Nullable ServerPlayer killer)
     {
         fish.hurt(killer == null ? level.damageSources().genericKill() : level.damageSources().playerAttack(killer), Float.MAX_VALUE);
     }
@@ -1134,8 +1135,8 @@ public final class WildlifeGameTests
         glass(helper);
         carve(helper, new BlockPos(2, 2, 2), new BlockPos(8, 5, 5));
         carve(helper, new BlockPos(2, 2, 7), new BlockPos(8, 5, 10));
-        List<WildFish> shoal = new ArrayList<>();
-        List<WildFish> neighbours = new ArrayList<>();
+        List<WildAnimal> shoal = new ArrayList<>();
+        List<WildAnimal> neighbours = new ArrayList<>();
         for (int i = 0; i < 10; i++)
         {
             shoal.add(add(level, species("common_roach"), helper.absoluteVec(new Vec3(3.0 + 0.5 * i, 3.5, 4.0)), 20.0));
@@ -1151,7 +1152,7 @@ public final class WildlifeGameTests
         {
             if (helper.getTick() < 150 || helper.getTick() > watched)
                 return;
-            for (WildFish fish : shoal)
+            for (WildAnimal fish : shoal)
             {
                 helper.assertTrue(fish.isInWater(), "A fish left the tank");
                 helper.assertTrue(fish.threat() == null, "A fish took fright at someone outside");
@@ -1185,8 +1186,8 @@ public final class WildlifeGameTests
         carve(helper, new BlockPos(5, 2, 5), new BlockPos(11, 5, 10));
         WildSpecies species = species("freshwater_angelfish");
         double length = species.biology().typicalLength();
-        WildFish first = add(level, species, helper.absoluteVec(new Vec3(7.0, 3.5, 7.0)), length);
-        WildFish second = add(level, species, helper.absoluteVec(new Vec3(9.0, 3.5, 7.0)), length);
+        WildAnimal first = add(level, species, helper.absoluteVec(new Vec3(7.0, 3.5, 7.0)), length);
+        WildAnimal second = add(level, species, helper.absoluteVec(new Vec3(9.0, 3.5, 7.0)), length);
         ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(8.0, 3.0, 2.0)));
         Tank bare = first.keeping().look(level);
         helper.assertTrue(bare != null && !bare.isOpen() && bare.volume() == 168.0 && bare.longest() == 7.0, "The tank was measured wrongly");
@@ -1212,7 +1213,7 @@ public final class WildlifeGameTests
         {
             if (helper.getTick() % 120 != 0 || day[0] > 10 || first.keeping().partner() != null)
                 return;
-            List<WildFish> young = fish(helper).stream().filter(fish -> fish != first && fish != second).toList();
+            List<WildAnimal> young = fish(helper).stream().filter(fish -> fish != first && fish != second).toList();
             if (young.isEmpty() && first.keeping().daysUntilYoung() == 0.0 && second.keeping().daysUntilYoung() == 0.0)
                 return;
             if (day[0] == 1)
@@ -1223,7 +1224,7 @@ public final class WildlifeGameTests
         helper.succeedWhen(() ->
         {
             helper.assertTrue(day[0] > 10 && helper.getTick() % 120 == 110, "Nothing after " + day[0] + " days. Missing are " + first.keeping().missing(level));
-            List<WildFish> all = fish(helper);
+            List<WildAnimal> all = fish(helper);
             helper.assertTrue(all.size() > 3 && all.stream().allMatch(fish -> fish.keeping().isGrownUp() || fish.length() < length), "There are " + all.size() + " fish");
             helper.assertTrue(all.stream().filter(fish -> fish.keeping().isGrownUp()).count() > 3, "The young did not grow up");
             helper.assertTrue(TestPlayers.hasAdvancement(player, "the_nursery"), "The keeper got no advancement");
@@ -1242,8 +1243,8 @@ public final class WildlifeGameTests
         carve(helper, new BlockPos(2, 2, 2), new BlockPos(2, 2, 2));
         carve(helper, new BlockPos(5, 2, 5), new BlockPos(15, 5, 15));
         WildSpecies species = species("northern_pike");
-        WildFish cramped = add(level, species, helper.absoluteVec(new Vec3(2.5, 2.3, 2.5)), 12.0);
-        WildFish free = add(level, species, helper.absoluteVec(new Vec3(10.0, 3.5, 10.0)), 12.0);
+        WildAnimal cramped = add(level, species, helper.absoluteVec(new Vec3(2.5, 2.3, 2.5)), 12.0);
+        WildAnimal free = add(level, species, helper.absoluteVec(new Vec3(10.0, 3.5, 10.0)), 12.0);
         helper.runAfterDelay(110, () -> level.setDayTime(time + 40L * Level.TICKS_PER_DAY));
         helper.runAfterDelay(320, () ->
         {
@@ -1251,7 +1252,7 @@ public final class WildlifeGameTests
             helper.assertTrue(Math.abs(cramped.length() - 20.0) < 0.1, "In one block of water it grew to " + cramped.length() + " cm");
             ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(2.5, 1.0, 1.1)));
             player.lookAt(EntityAnchorArgument.Anchor.EYES, cramped.getBoundingBox().getCenter());
-            WildFish seen = TankReport.lookedAt(player);
+            WildAnimal seen = TankReport.lookedAt(player);
             player.discard();
             List<String> report = TankReport.of(cramped).stream().map(line -> line.getContents().toString()).toList();
             helper.assertTrue(seen == cramped && report.size() == 6, "The guide sees " + seen + " and says " + report);
@@ -1260,7 +1261,7 @@ public final class WildlifeGameTests
             helper.assertTrue(free.length() > 0.9 * species.biology().typicalLength() && free.length() <= free.keeping().finalLength() + 1.0E-3, "With room it grew to " + free.length() + " cm");
             ItemStack bucket = new ItemStack(WildlifeItems.bucket(species));
             cramped.saveToBucketTag(bucket);
-            WildFish again = create(level, species, 30.0);
+            WildAnimal again = create(level, species, 30.0);
             again.loadFromBucketTag(StackData.bucketData(bucket));
             helper.assertTrue(Math.abs(again.length() - cramped.length()) < 0.1 && again.keeping().finalLength() == cramped.keeping().finalLength(), "The bucket changed the fish");
             helper.succeed();
@@ -1281,7 +1282,7 @@ public final class WildlifeGameTests
         use(helper, player, new ItemStack(Items.WATER_BUCKET), first);
         BlockPos.betweenClosed(first, last).forEach(pos -> helper.assertBlockProperty(pos, AquariumBlock.FILLED, true));
         use(helper, player, new ItemStack(WildlifeItems.bucket(species("neon_tetra"))), last);
-        List<WildFish> fish = fish(helper);
+        List<WildAnimal> fish = fish(helper);
         helper.assertTrue(fish.size() == 1 && helper.absolutePos(last).equals(fish.get(0).blockPosition()), "The bucket released " + fish);
         use(helper, player, new ItemStack(Items.BUCKET), first);
         helper.assertTrue(player.getMainHandItem().is(Items.BUCKET), "The water was taken from under a fish");
@@ -1307,8 +1308,8 @@ public final class WildlifeGameTests
         Tanks.of(level).forget();
         Tank tank = Tanks.of(level).at(level, start);
         // One of 60 cm could still turn round in the tunnel.
-        WildFish pike = create(level, species("northern_pike"), 90.0);
-        WildFish tetra = create(level, species("neon_tetra"), 3.0);
+        WildAnimal pike = create(level, species("northern_pike"), 90.0);
+        WildAnimal tetra = create(level, species("neon_tetra"), 3.0);
         double tunnel = helper.absoluteVec(new Vec3(7.0, 0.0, 0.0)).x;
         int visits = 0;
         for (int i = 0; i < 300; i++)
@@ -1332,7 +1333,7 @@ public final class WildlifeGameTests
         use(helper, player, new ItemStack(Items.WHEAT_SEEDS, 8), new BlockPos(7, 3, 5));
         use(helper, player, new ItemStack(WildlifeItems.bucket(species("neon_tetra"))), first);
         player.discard();
-        WildFish fish = fish(helper).get(0);
+        WildAnimal fish = fish(helper).get(0);
         helper.succeedWhen(() ->
         {
             helper.assertTrue(food(helper, first, new BlockPos(7, 3, 6)) < 8, "Nothing fell into the water");
@@ -1460,17 +1461,17 @@ public final class WildlifeGameTests
         return WildlifeEntities.species().stream().filter(species -> species.id().equals(id)).findFirst().orElseThrow();
     }
 
-    private static WildFish create(ServerLevel level, WildSpecies species, double length)
+    private static WildAnimal create(ServerLevel level, WildSpecies species, double length)
     {
-        WildFish fish = (WildFish) species.type().get().create(level);
+        WildAnimal fish = species.type().get().create(level);
         fish.setLength(length);
         return fish;
     }
 
     /** Not through the helper, which makes its animals stay for good: then they are no wild ones. */
-    private static WildFish add(ServerLevel level, WildSpecies species, Vec3 place, double length)
+    private static WildAnimal add(ServerLevel level, WildSpecies species, Vec3 place, double length)
     {
-        WildFish fish = create(level, species, length);
+        WildAnimal fish = create(level, species, length);
         fish.setPos(place);
         level.addFreshEntity(fish);
         return fish;
@@ -1616,8 +1617,8 @@ public final class WildlifeGameTests
         return helper.getLevel().getEntitiesOfClass(ItemEntity.class, bounds(helper)).stream().map(ItemEntity::getItem).toList();
     }
 
-    private static List<WildFish> fish(GameTestHelper helper)
+    private static List<WildAnimal> fish(GameTestHelper helper)
     {
-        return helper.getLevel().getEntitiesOfClass(WildFish.class, bounds(helper), WildFish::isAlive);
+        return helper.getLevel().getEntitiesOfClass(WildAnimal.class, bounds(helper), WildAnimal::isAlive);
     }
 }

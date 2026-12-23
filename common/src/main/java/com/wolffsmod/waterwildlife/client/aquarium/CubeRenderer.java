@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.CubeBlock;
 import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import org.jetbrains.annotations.Nullable;
@@ -38,13 +38,13 @@ public final class CubeRenderer implements BlockEntityRenderer<CubeEntity>
         this.dispatcher = context.getEntityRenderer();
     }
 
-    private record Picture(ItemStack bucket, @Nullable WildFish fish)
+    private record Picture(ItemStack bucket, @Nullable WildAnimal fish)
     {}
 
     @Override
     public void render(CubeEntity cube, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay)
     {
-        WildFish fish = fish(cube);
+        WildAnimal fish = fish(cube);
         if (fish == null)
             return;
         // Every block at its own time, or a shelf full of them would swim in step.
@@ -74,7 +74,7 @@ public final class CubeRenderer implements BlockEntityRenderer<CubeEntity>
     }
 
     @Nullable
-    private WildFish fish(CubeEntity cube)
+    private WildAnimal fish(CubeEntity cube)
     {
         Level level = cube.getLevel();
         if (level == null)
@@ -89,10 +89,10 @@ public final class CubeRenderer implements BlockEntityRenderer<CubeEntity>
     }
 
     @Nullable
-    private static WildFish create(Level level, ItemStack bucket)
+    private static WildAnimal create(Level level, ItemStack bucket)
     {
         WildSpecies species = CubeEntity.species(bucket);
-        WildFish fish = species == null ? null : species.type().get().create(level);
+        WildAnimal fish = species == null ? null : species.type().get().create(level);
         if (fish == null)
             return null;
         fish.loadFromBucketTag(StackData.bucketData(bucket));
@@ -100,7 +100,7 @@ public final class CubeRenderer implements BlockEntityRenderer<CubeEntity>
         return fish;
     }
 
-    private static void face(WildFish fish, float yaw)
+    private static void face(WildAnimal fish, float yaw)
     {
         fish.setYRot(yaw);
         fish.yRotO = yaw;

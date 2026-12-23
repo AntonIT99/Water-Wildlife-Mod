@@ -9,7 +9,7 @@ import com.wolffsmod.waterwildlife.ecology.Stock;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.platform.NaturalSpawn;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -126,11 +126,11 @@ public final class WildlifeSpawner
     private static Census takeCensus(ServerLevel level)
     {
         Census census = new Census();
-        List<WildFish> left = new ArrayList<>();
+        List<WildAnimal> left = new ArrayList<>();
         for (Entity entity : level.getAllEntities())
         {
             // Those that someone keeps or put there stay, and take no room from the others.
-            if (!(entity instanceof WildFish fish) || !fish.isSettled())
+            if (!(entity instanceof WildAnimal fish) || !fish.isSettled())
                 continue;
             Entity nearest = level.getNearestPlayer(fish, -1.0);
             if (nearest != null && nearest.distanceToSqr(fish) > REMOVED_BEYOND * REMOVED_BEYOND)
@@ -211,9 +211,9 @@ public final class WildlifeSpawner
     void realmsChanged(ServerLevel level, Collection<Long> cells)
     {
         this.regions.clear();
-        List<WildFish> strangers = new ArrayList<>();
+        List<WildAnimal> strangers = new ArrayList<>();
         for (Entity entity : level.getAllEntities())
-            if (entity instanceof WildFish fish && fish.isSettled()
+            if (entity instanceof WildAnimal fish && fish.isSettled()
                 && cells.contains(ChunkPos.asLong(Math.floorDiv(fish.getBlockX(), Community.CELL_SIZE), Math.floorDiv(fish.getBlockZ(), Community.CELL_SIZE)))
                 && !region(level, regionOf(fish.getX()), regionOf(fish.getZ())).stock.containsKey(fish.species()))
                 strangers.add(fish);
@@ -354,7 +354,7 @@ public final class WildlifeSpawner
         {
             RandomSource random = level.random;
             Vec3 at = spawned == 0 ? place : place.add(random.nextGaussian() * spread, random.nextGaussian() * spread * 0.5, random.nextGaussian() * spread);
-            WildFish fish = species.type().get().create(level);
+            WildAnimal fish = species.type().get().create(level);
             if (fish == null)
                 return false;
             fish.setSettled();
@@ -380,7 +380,7 @@ public final class WildlifeSpawner
     // ---- what lives where
 
     /** Notes that this animal has left its water for good, unless someone put it there. */
-    public static void taken(WildFish fish)
+    public static void taken(WildAnimal fish)
     {
         if (fish.isSettled() && fish.level() instanceof ServerLevel level)
             of(level).taken(level, fish.blockPosition(), fish.species());

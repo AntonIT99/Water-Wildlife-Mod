@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import org.joml.Vector3f;
 
@@ -43,7 +43,7 @@ final class Portrait
 
     private final WildSpecies species;
     /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour. */
-    private final List<WildFish> fish = new ArrayList<>();
+    private final List<WildAnimal> fish = new ArrayList<>();
     private final boolean outline;
     /** 0 if the two are no pair, which then have no signs. */
     private final int signWidth;
@@ -59,16 +59,16 @@ final class Portrait
             this.fish.add(create(level, biology.maleExample()));
         else if (!outline && !biology.variants().isEmpty())
         {
-            WildFish rare = create(level, biology.typicalLength());
+            WildAnimal rare = create(level, biology.typicalLength());
             rare.setVariant(biology.variants().get(0));
             this.fish.add(rare);
         }
         this.signWidth = biology.hasMaleColours() ? SIGN_WIDTH : 0;
     }
 
-    private WildFish create(Level level, double length)
+    private WildAnimal create(Level level, double length)
     {
-        WildFish one = this.species.type().get().create(level);
+        WildAnimal one = this.species.type().get().create(level);
         one.setLength(length);
         one.showInBook();
         return one;
@@ -91,12 +91,12 @@ final class Portrait
     {
         if (this.fish.size() == 1)
         {
-            WildFish only = this.fish.get(0);
+            WildAnimal only = this.fish.get(0);
             draw(graphics, only, x + width / 2.0, y + height / 2.0, scale(only, width, height), partialTick);
             return;
         }
-        WildFish female = this.fish.get(0);
-        WildFish male = this.fish.get(1);
+        WildAnimal female = this.fish.get(0);
+        WildAnimal male = this.fish.get(1);
         // Long fish have more room one above the other, high ones side by side.
         double stacked = Math.min(scale(male, width - this.signWidth, height * share(male, female)), scale(female, width - this.signWidth, height * share(female, male)));
         double beside = Math.min(scale(male, width * share(male, female) - this.signWidth, height), scale(female, width * share(female, male) - this.signWidth, height));
@@ -125,24 +125,24 @@ final class Portrait
             graphics.drawString(Minecraft.getInstance().font, sign, x, y, Print.FADED_INK, false);
     }
 
-    private static double share(WildFish one, WildFish other)
+    private static double share(WildAnimal one, WildAnimal other)
     {
         return one.length() / (one.length() + other.length());
     }
 
     /** Pixels per block at which this fish just fits. */
-    private static double scale(WildFish fish, double width, double height)
+    private static double scale(WildAnimal fish, double width, double height)
     {
         double tall = isFlat(fish) ? fish.biology().bodyWidth() * fish.lengthInBlocks() : fish.getBbHeight();
         return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
     }
 
-    private static boolean isFlat(WildFish fish)
+    private static boolean isFlat(WildAnimal fish)
     {
         return fish.biology().body() == BodyPlan.FLATFISH;
     }
 
-    private void draw(GuiGraphics graphics, WildFish fish, double x, double y, double scale, float partialTick)
+    private void draw(GuiGraphics graphics, WildAnimal fish, double x, double y, double scale, float partialTick)
     {
         turn(fish, SIDE + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
 
@@ -171,7 +171,7 @@ final class Portrait
         pose.popPose();
     }
 
-    private static void turn(WildFish fish, float yaw)
+    private static void turn(WildAnimal fish, float yaw)
     {
         fish.setYRot(yaw);
         fish.yRotO = yaw;

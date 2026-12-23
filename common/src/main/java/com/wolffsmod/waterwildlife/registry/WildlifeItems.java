@@ -5,7 +5,7 @@ import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.Species;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
@@ -473,7 +473,7 @@ public final class WildlifeItems
     private static Supplier<Item> variantEgg(String usualEgg, String variant, Supplier<? extends EntityType<? extends Mob>> type, String scientificName, int background, int spots)
     {
         CompoundTag traits = new CompoundTag();
-        traits.putString(WildFish.VARIANT_TAG, variant);
+        traits.putString(WildAnimal.VARIANT_TAG, variant);
         return ItemRegistry.spawnEgg(usualEgg + "_" + variant, type, scientificName, background, spots, traits);
     }
 

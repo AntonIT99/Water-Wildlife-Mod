@@ -2,7 +2,7 @@ package com.wolffsmod.waterwildlife.guide;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.Advancements;
 import com.wolffsmod.waterwildlife.platform.Network;
@@ -79,7 +79,7 @@ public final class FieldGuide
     }
 
     /** Called again and again while the player keeps watching: the same species may be in another water by then. */
-    static void watched(ServerPlayer player, WildFish fish)
+    static void watched(ServerPlayer player, WildAnimal fish)
     {
         WildSpecies species = fish.species();
         Journal journal = journalOf(player);
@@ -96,21 +96,21 @@ public final class FieldGuide
     }
 
     /** Whoever kills a wild fish has seen it, but no more than that. */
-    public static void killed(ServerPlayer player, WildFish fish)
+    public static void killed(ServerPlayer player, WildAnimal fish)
     {
         if (fish.isWild())
             watched(player, fish);
     }
 
     /** A fish that swam in this water is landed or put into a bucket. */
-    public static void caught(ServerPlayer player, WildFish fish)
+    public static void caught(ServerPlayer player, WildAnimal fish)
     {
         landed(player, fish.species(), fish.length());
         watched(player, fish);
     }
 
     /** A living fish took the bait. */
-    public static void hooked(ServerPlayer player, WildFish fish)
+    public static void hooked(ServerPlayer player, WildAnimal fish)
     {
         caught(player, fish);
         Advancements.award(player, "at_the_bait", "caught");
@@ -136,7 +136,7 @@ public final class FieldGuide
     }
 
     /** A hunter has caught its prey. */
-    public static void struck(WildFish hunter)
+    public static void struck(WildAnimal hunter)
     {
         for (Player player : hunter.level().players())
             if (player instanceof ServerPlayer witness && Watching.sees(witness, hunter))
@@ -144,7 +144,7 @@ public final class FieldGuide
     }
 
     /** Its young have just appeared. */
-    public static void raised(WildFish parent)
+    public static void raised(WildAnimal parent)
     {
         for (Player player : parent.level().players())
             if (player instanceof ServerPlayer keeper && keeper.distanceToSqr(parent) < KEEPER_DISTANCE * KEEPER_DISTANCE)
@@ -154,7 +154,7 @@ public final class FieldGuide
     /** Opens the book, or tells about the kept fish that the player looks at. */
     public static void consult(ServerPlayer player)
     {
-        WildFish fish = player.isShiftKeyDown() ? null : TankReport.lookedAt(player);
+        WildAnimal fish = player.isShiftKeyDown() ? null : TankReport.lookedAt(player);
         if (fish == null)
             open(player);
         else

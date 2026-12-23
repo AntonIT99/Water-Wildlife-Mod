@@ -1,6 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
-import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,7 +26,7 @@ final class Seabed
      *            how many blocks above the fish to look from, which finds places that lie higher than it
      */
     @Nullable
-    static Vec3 near(WildFish fish, int above)
+    static Vec3 near(WildAnimal fish, int above)
     {
         Tank tank = fish.tank();
         if (tank != null)
@@ -43,7 +43,7 @@ final class Seabed
 
     /** The place among several on the bottom that has the most walls and the best roof, or null if there is no water beside the fish. */
     @Nullable
-    static Vec3 shelterNear(WildFish fish)
+    static Vec3 shelterNear(WildAnimal fish)
     {
         Vec3 best = null;
         int most = -1;
@@ -59,7 +59,7 @@ final class Seabed
         return best;
     }
 
-    private static int cover(WildFish fish, BlockPos place)
+    private static int cover(WildAnimal fish, BlockPos place)
     {
         int cover = 0;
         for (Direction side : Direction.values())
@@ -71,7 +71,7 @@ final class Seabed
         return cover;
     }
 
-    private static boolean isWater(WildFish fish, BlockPos pos)
+    private static boolean isWater(WildAnimal fish, BlockPos pos)
     {
         return fish.level().getFluidState(pos).is(FluidTags.WATER);
     }

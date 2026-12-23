@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
@@ -57,7 +58,7 @@ public class HuntGoal extends Goal
     private final double sight;
     private int untilLook;
     @Nullable
-    private WildFish prey;
+    private WildAnimal prey;
     private Phase phase = Phase.DONE;
     private int phaseTicks;
     /** Where a strike goes that the prey has noticed, or null if it follows the prey. */
@@ -78,12 +79,12 @@ public class HuntGoal extends Goal
         if (this.untilLook-- > 0 || !this.fish.isHungry() || !this.fish.isInWater())
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
-        this.prey = this.fish.level().getEntitiesOfClass(WildFish.class, this.fish.getBoundingBox().inflate(this.sight), this::isPrey).stream()
+        this.prey = this.fish.level().getEntitiesOfClass(WildAnimal.class, this.fish.getBoundingBox().inflate(this.sight), this::isPrey).stream()
             .sorted(Comparator.comparingDouble(this.fish::distanceToSqr)).limit(MOST_LOOKED_AT).filter(this.fish::hasLineOfSight).findFirst().orElse(null);
         return this.prey != null;
     }
 
-    private boolean isPrey(WildFish other)
+    private boolean isPrey(WildAnimal other)
     {
         // Kept fish are the player's own, and a hunter in the next pond must not take them unless the player wants it so.
         return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught() && !other.isHidden()
@@ -124,7 +125,7 @@ public class HuntGoal extends Goal
     @Override
     public void tick()
     {
-        WildFish target = this.prey;
+        WildAnimal target = this.prey;
         if (target == null)
             return;
         this.phaseTicks++;
@@ -152,7 +153,7 @@ public class HuntGoal extends Goal
 
     // ---- the hunt
 
-    private void stalk(WildFish target)
+    private void stalk(WildAnimal target)
     {
         if (this.phaseTicks > LONGEST_STALK || isLeftBehind() || target.distanceToSqr(this.fish) > Mth.square(LOST * this.sight) || !target.isInWater() || target.isCaught() || target.isHidden())
         {
@@ -185,7 +186,7 @@ public class HuntGoal extends Goal
         return leader != null && leader.distanceToSqr(this.fish) > Mth.square(FARTHEST_FROM_SHOAL);
     }
 
-    private void strike(WildFish target)
+    private void strike(WildAnimal target)
     {
         if (this.missed != null)
         {
@@ -217,19 +218,19 @@ public class HuntGoal extends Goal
     }
 
     /** Everything that has to fear this hunter takes fright, whatever its species. */
-    private void alarm(WildFish target)
+    private void alarm(WildAnimal target)
     {
-        for (WildFish witness : this.fish.level().getEntitiesOfClass(WildFish.class, target.getBoundingBox().inflate(WildFish.STARTLE_RADIUS), this::isPrey))
+        for (WildAnimal witness : this.fish.level().getEntitiesOfClass(WildAnimal.class, target.getBoundingBox().inflate(WildAnimal.STARTLE_RADIUS), this::isPrey))
             witness.frighten(this.fish.position());
     }
 
     /** With the mouth, not with the middle of the body. */
-    private void swimAt(WildFish target, double speed)
+    private void swimAt(WildAnimal target, double speed)
     {
         this.fish.getMoveControl().setWantedPosition(target.getX(), middle(target).y - this.fish.biology().mouthHeight() * this.fish.lengthInBlocks(), target.getZ(), speed);
     }
 
-    private void hold(WildFish target)
+    private void hold(WildAnimal target)
     {
         target.hold();
         ((FishMoveControl) this.fish.getMoveControl()).stop();
@@ -259,7 +260,7 @@ public class HuntGoal extends Goal
             level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 3, 0.1, 0.1, 0.1, 0.02);
     }
 
-    private static Vec3 middle(WildFish fish)
+    private static Vec3 middle(WildAnimal fish)
     {
         return fish.position().add(0.0, 0.5 * fish.getBbHeight(), 0.0);
     }
