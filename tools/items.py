@@ -39,6 +39,9 @@ LARGE = 512
 MALE = "_male"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["european_plaice"]
+# How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
+COVERED = 0.4
+THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
 OCTOPUSES = ["common_octopus"]
@@ -70,14 +73,14 @@ def save(path, content):
 # ---- pictures
 
 
-def shrink(image, size):
+def shrink(image, size, covered=COVERED):
     """Averages colour over the covered part of each pixel only, so that edges stay clean."""
     cell = image.width // size
     pixels = np.asarray(image).astype(float).reshape(size, cell, size, cell, 4)
     weight = pixels[..., 3] / 255
     colour = (pixels[..., :3] * weight[..., None]).sum((1, 3)) / np.maximum(weight.sum((1, 3)), 1e-6)[..., None]
     colour = np.clip((colour - 110) * 1.15 + 118, 0, 255)
-    return Image.fromarray(np.dstack([colour, (weight.mean((1, 3)) > 0.4) * 255]).astype(np.uint8), "RGBA")
+    return Image.fromarray(np.dstack([colour, (weight.mean((1, 3)) > covered) * 255]).astype(np.uint8), "RGBA")
 
 
 @cache
@@ -109,7 +112,7 @@ def fish(name, size, angle, look=""):
     left, top, right, bottom = image.getbbox()
     half = max(right - left, bottom - top) // 2 + 1
     x, y = (left + right) // 2, (top + bottom) // 2
-    return shrink(image.crop((x - half, y - half, x + half, y + half)).resize((size * 16, size * 16), Image.NEAREST), size)
+    return shrink(image.crop((x - half, y - half, x + half, y + half)).resize((size * 16, size * 16), Image.NEAREST), size, THIN.get(name, COVERED))
 
 
 def in_bucket(name, look=""):

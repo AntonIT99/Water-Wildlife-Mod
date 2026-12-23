@@ -256,6 +256,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Eastern blue groper, *Achoerodus viridis* | Coasts and shallow seas of temperate oceans | 15–83 cm, mostly around 45 | Alone or in groups of up to 4 near the bottom by day; from 52.6 cm blue males, alone; rests at night |
 | Port Jackson shark, *Heterodontus portusjacksoni* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 25–140 cm, rarely to 165, mostly around 105 | Alone near the bottom at night; rests by day |
 | Australian salmon or kahawai, *Arripis trutta* | Coasts and seas of temperate oceans, also deep ones | 18–75 cm, rarely to 89, mostly around 47 | Schools of 3–8 in open water by day; rests at night. Hunts fish up to 35 % of its own length |
+| Spotted lanternfish, *Myctophum punctatum* | Deep seas of the North Atlantic and the Mediterranean, from 20 m of depth | 3–10 cm, rarely to 11, mostly around 7 | Shoals of 8–20, deep by day, near the surface at night; its light organs glow |
+| Sloane's viperfish, *Chauliodus sloani* | Deep temperate and warm seas and the Mediterranean, from 20 m of depth | 8–32 cm, rarely to 35, mostly around 21 | Alone, hangs still in the dark, day and night; hunts lanternfish; its light organs glow |
+| Humpback anglerfish, *Melanocetus johnsonii* | Deep temperate and warm seas, from 20 m of depth | Females 3–18 cm, mostly around 9; males 2–3 | Alone, hangs still in the dark, day and night; hunts fish; the lure of the female glows |
+| Gulper eel or pelican eel, *Eurypharynx pelecanoides* | Deep temperate and warm seas, from 20 m of depth | 20–80 cm, rarely to 100, mostly around 55 | Alone, day and night; opens its huge mouth for small fish; the tip of its tail glows |
+| Tripodfish, *Bathypterois grallator* | Floor of deep temperate and warm seas, from 20 m of depth | 12–40 cm, rarely to 43, mostly around 30 | Alone, stands on three long fin rays, day and night |
+| Abyssal grenadier, *Coryphaenoides armatus* | Floor of deep seas except polar ones, from 20 m of depth | 20–85 cm, rarely to 102, mostly around 50 | Alone or in twos near the bottom, day and night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -276,6 +282,15 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 
 `venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
+
+### The deep
+
+`swimLevel` says where between surface and bottom a species swims. `DEEP` ones stay as far below the surface as `highest` in their
+`Habitat` says, `DEEP_BY_DAY` ones too, but at night they rise into the upper nine blocks (`entity/ai/CruiseGoal`). Minecraft's deep
+oceans have some 30 blocks of water where nature has thousands of metres, so the lower half of that is their deep sea.
+
+Where `withSmallMales()` meets a `maleLength` below the size at which others are grown up, the males are dwarfs, as in the anglerfish:
+every other animal is one, and nothing is of a length in between.
 
 ### Lying, crawling and shelter
 

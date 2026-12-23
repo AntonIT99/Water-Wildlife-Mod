@@ -178,6 +178,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.EASTERN_BLUE_GROPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("eastern_blue_groper")));
         sink.register(WildlifeEntities.PORT_JACKSON_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("port_jackson_shark")));
         sink.register(WildlifeEntities.AUSTRALIAN_SALMON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("australian_salmon")));
+        sink.register(WildlifeEntities.SPOTTED_LANTERNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spotted_lanternfish")));
+        sink.register(WildlifeEntities.SLOANES_VIPERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sloanes_viperfish")));
+        sink.register(WildlifeEntities.HUMPBACK_ANGLERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("humpback_anglerfish")));
+        sink.register(WildlifeEntities.GULPER_EEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("gulper_eel")));
+        sink.register(WildlifeEntities.TRIPODFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tripodfish")));
+        sink.register(WildlifeEntities.ABYSSAL_GRENADIER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("abyssal_grenadier")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

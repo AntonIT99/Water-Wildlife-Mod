@@ -144,6 +144,12 @@ machines: just vanilla waters that feel alive.
 | Eastern blue groper, *Achoerodus viridis* | Temperate seas of southern Australia, near the bottom | 15–83 cm |
 | Port Jackson shark, *Heterodontus portusjacksoni* | Temperate seas of southern Australia, on the bottom, at night | 25–140 cm |
 | Australian salmon or kahawai, *Arripis trutta* | Temperate seas of southern Australia, in open water | 18–75 cm |
+| Spotted lanternfish, *Myctophum punctatum* | Deep Atlantic and Mediterranean seas, rises at night | 3–11 cm |
+| Sloane's viperfish, *Chauliodus sloani* | Deep temperate and warm seas, hangs still in the dark | 8–35 cm |
+| Humpback anglerfish, *Melanocetus johnsonii* | Deep temperate and warm seas, hangs still in the dark | females 3–18 cm, males 2–3 cm |
+| Gulper eel or pelican eel, *Eurypharynx pelecanoides* | Deep temperate and warm seas | 20–100 cm |
+| Tripodfish, *Bathypterois grallator* | Floor of deep temperate and warm seas, stands on its fins | 12–43 cm |
+| Abyssal grenadier, *Coryphaenoides armatus* | Deep seas except polar ones, near the bottom | 20–102 cm |
 
 More are on the way.
 

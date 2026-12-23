@@ -40,7 +40,7 @@ breeding = ["published", "PLANTS", 3.8, "FishBase: males 2-3, females 3-7."]
 readme = "Lakes, ponds, swamps and slow rivers of temperate climates | 15–65 cm, rarely to 70, mostly around 32 | Alone or in twos and threes"
 modpage = "Temperate lakes, swamps and rivers, near the bottom, at night | 15–65 cm"
 en = { name = "Tench", guide = "Olive gold, with tiny scales." }
-de = { name = "Schleie", stem = "Schleien", guide = "Olivgold, mit winzigen Schuppen." }  # Schleien-Eimer, Schleien-Spawn-Ei
+de = { name = "Schleie", stem = "Schleien", guide = "Olivgold, mit winzigen Schuppen." }  # Schleien-Eimer, Schleien-Spawn-Ei; without a stem it is the name with hyphens
 fr = { name = "Tanche", of = "de tanche", guide = "Olive dorée, petites écailles." }      # Seau de tanche
 '''
 
@@ -103,6 +103,7 @@ def after_table(path, heading, rows):
 def names(one, language):
     text = one[language]
     name = text['name']
+    text.setdefault('stem', name.replace(' ', '-'))
     bucket, egg = {'en': lambda: (f'Bucket of {name}', f'{name} Spawn Egg'), 'de': lambda: (f"{text['stem']}-Eimer", f"{text['stem']}-Spawn-Ei"),
                    'fr': lambda: (f"Seau {text['of']}", f"Oeuf d'apparition {text['of']}")}[language]()
     of = 'waterwildlife.' + one['id']

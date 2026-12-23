@@ -310,6 +310,18 @@ public final class Broods
         estimated(broods, "port_jackson_shark", SpawningPlace.ROCK, 10.00);
         // Spawns first at about 4 years and 39 cm; the eggs float.
         published(broods, "australian_salmon", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: eggs and larvae drift in the open sea, mature at 5 cm. Its age is an estimate from that.
+        estimated(broods, "spotted_lanternfish", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: it lays eggs, and its larvae drift in the open sea. Its age is an estimate from its size.
+        estimated(broods, "sloanes_viperfish", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: presumably floating rafts of jelly, the larvae drift near the surface. Its age is an estimate.
+        estimated(broods, "humpback_anglerfish", SpawningPlace.OPEN_WATER, 4.00);
+        // Its larvae drift in the upper water, as those of all eels. Its age is an estimate.
+        estimated(broods, "gulper_eel", SpawningPlace.OPEN_WATER, 5.00);
+        // It releases eggs and sperm into the water, being both sexes at once. Its age is an estimate.
+        estimated(broods, "tripodfish", SpawningPlace.OPEN_WATER, 5.00);
+        // Hardly a ripe female was ever caught; grenadiers like it release floating eggs. Its age is an estimate.
+        guessed(broods, "abyssal_grenadier", SpawningPlace.OPEN_WATER, 10.00);
         return Map.copyOf(broods);
     }
 }

@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.AbyssalGrenadier;
 import com.wolffsmod.waterwildlife.entity.AfricanJewelfish;
 import com.wolffsmod.waterwildlife.entity.AfricanSharptoothCatfish;
 import com.wolffsmod.waterwildlife.entity.AfricanTigerfish;
@@ -59,9 +60,11 @@ import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Goldfish;
 import com.wolffsmod.waterwildlife.entity.GreenlandShark;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
+import com.wolffsmod.waterwildlife.entity.GulperEel;
 import com.wolffsmod.waterwildlife.entity.Guppy;
 import com.wolffsmod.waterwildlife.entity.Haddock;
 import com.wolffsmod.waterwildlife.entity.HarlequinRasbora;
+import com.wolffsmod.waterwildlife.entity.HumpbackAnglerfish;
 import com.wolffsmod.waterwildlife.entity.HumpheadWrasse;
 import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
 import com.wolffsmod.waterwildlife.entity.JapaneseAmberjack;
@@ -114,9 +117,11 @@ import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
 import com.wolffsmod.waterwildlife.entity.ShorthornSculpin;
 import com.wolffsmod.waterwildlife.entity.SiameseFightingFish;
+import com.wolffsmod.waterwildlife.entity.SloanesViperfish;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
+import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
@@ -124,6 +129,7 @@ import com.wolffsmod.waterwildlife.entity.Tench;
 import com.wolffsmod.waterwildlife.entity.TigerBarb;
 import com.wolffsmod.waterwildlife.entity.TigerPufferfish;
 import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
+import com.wolffsmod.waterwildlife.entity.Tripodfish;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -296,6 +302,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<EasternBlueGroper>> EASTERN_BLUE_GROPER = fish("eastern_blue_groper", EasternBlueGroper::new, 0.3575F, 0.223F);
     public static final Supplier<EntityType<PortJacksonShark>> PORT_JACKSON_SHARK = fish("port_jackson_shark", PortJacksonShark::new, 0.715F, 0.2F);
     public static final Supplier<EntityType<AustralianSalmon>> AUSTRALIAN_SALMON = fish("australian_salmon", AustralianSalmon::new, 0.3055F, 0.135F);
+    public static final Supplier<EntityType<SpottedLanternfish>> SPOTTED_LANTERNFISH = fish("spotted_lanternfish", SpottedLanternfish::new, 0.05F, 0.02F);
+    public static final Supplier<EntityType<SloanesViperfish>> SLOANES_VIPERFISH = fish("sloanes_viperfish", SloanesViperfish::new, 0.16F, 0.04F);
+    public static final Supplier<EntityType<HumpbackAnglerfish>> HUMPBACK_ANGLERFISH = fish("humpback_anglerfish", HumpbackAnglerfish::new, 0.07F, 0.07F);
+    public static final Supplier<EntityType<GulperEel>> GULPER_EEL = fish("gulper_eel", GulperEel::new, 0.30F, 0.05F);
+    public static final Supplier<EntityType<Tripodfish>> TRIPODFISH = fish("tripodfish", Tripodfish::new, 0.18F, 0.28F);
+    public static final Supplier<EntityType<AbyssalGrenadier>> ABYSSAL_GRENADIER = fish("abyssal_grenadier", AbyssalGrenadier::new, 0.32F, 0.11F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -430,7 +442,13 @@ public final class WildlifeEntities
         new WildSpecies("old_wife", OLD_WIFE, Species.OLD_WIFE, Species.OLD_WIFE_HABITAT, Species.OLD_WIFE_NOTES),
         new WildSpecies("eastern_blue_groper", EASTERN_BLUE_GROPER, Species.EASTERN_BLUE_GROPER, Species.EASTERN_BLUE_GROPER_HABITAT, Species.EASTERN_BLUE_GROPER_NOTES),
         new WildSpecies("port_jackson_shark", PORT_JACKSON_SHARK, Species.PORT_JACKSON_SHARK, Species.PORT_JACKSON_SHARK_HABITAT, Species.PORT_JACKSON_SHARK_NOTES),
-        new WildSpecies("australian_salmon", AUSTRALIAN_SALMON, Species.AUSTRALIAN_SALMON, Species.AUSTRALIAN_SALMON_HABITAT, Species.AUSTRALIAN_SALMON_NOTES));
+        new WildSpecies("australian_salmon", AUSTRALIAN_SALMON, Species.AUSTRALIAN_SALMON, Species.AUSTRALIAN_SALMON_HABITAT, Species.AUSTRALIAN_SALMON_NOTES),
+        new WildSpecies("spotted_lanternfish", SPOTTED_LANTERNFISH, Species.SPOTTED_LANTERNFISH, Species.SPOTTED_LANTERNFISH_HABITAT, Species.SPOTTED_LANTERNFISH_NOTES),
+        new WildSpecies("sloanes_viperfish", SLOANES_VIPERFISH, Species.SLOANES_VIPERFISH, Species.SLOANES_VIPERFISH_HABITAT, Species.SLOANES_VIPERFISH_NOTES),
+        new WildSpecies("humpback_anglerfish", HUMPBACK_ANGLERFISH, Species.HUMPBACK_ANGLERFISH, Species.HUMPBACK_ANGLERFISH_HABITAT, Species.HUMPBACK_ANGLERFISH_NOTES),
+        new WildSpecies("gulper_eel", GULPER_EEL, Species.GULPER_EEL, Species.GULPER_EEL_HABITAT, Species.GULPER_EEL_NOTES),
+        new WildSpecies("tripodfish", TRIPODFISH, Species.TRIPODFISH, Species.TRIPODFISH_HABITAT, Species.TRIPODFISH_NOTES),
+        new WildSpecies("abyssal_grenadier", ABYSSAL_GRENADIER, Species.ABYSSAL_GRENADIER, Species.ABYSSAL_GRENADIER_HABITAT, Species.ABYSSAL_GRENADIER_NOTES));
 
     private WildlifeEntities()
     {}
@@ -589,6 +607,12 @@ public final class WildlifeEntities
         sink.accept(EASTERN_BLUE_GROPER.get(), WildFish.createAttributes().build());
         sink.accept(PORT_JACKSON_SHARK.get(), WildFish.createAttributes().build());
         sink.accept(AUSTRALIAN_SALMON.get(), WildFish.createAttributes().build());
+        sink.accept(SPOTTED_LANTERNFISH.get(), WildFish.createAttributes().build());
+        sink.accept(SLOANES_VIPERFISH.get(), WildFish.createAttributes().build());
+        sink.accept(HUMPBACK_ANGLERFISH.get(), WildFish.createAttributes().build());
+        sink.accept(GULPER_EEL.get(), WildFish.createAttributes().build());
+        sink.accept(TRIPODFISH.get(), WildFish.createAttributes().build());
+        sink.accept(ABYSSAL_GRENADIER.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -722,6 +746,12 @@ public final class WildlifeEntities
         sink.register(EASTERN_BLUE_GROPER.get(), OpenWater::canSpawn);
         sink.register(PORT_JACKSON_SHARK.get(), OpenWater::canSpawn);
         sink.register(AUSTRALIAN_SALMON.get(), OpenWater::canSpawn);
+        sink.register(SPOTTED_LANTERNFISH.get(), OpenWater::canSpawn);
+        sink.register(SLOANES_VIPERFISH.get(), OpenWater::canSpawn);
+        sink.register(HUMPBACK_ANGLERFISH.get(), OpenWater::canSpawn);
+        sink.register(GULPER_EEL.get(), OpenWater::canSpawn);
+        sink.register(TRIPODFISH.get(), OpenWater::canSpawn);
+        sink.register(ABYSSAL_GRENADIER.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

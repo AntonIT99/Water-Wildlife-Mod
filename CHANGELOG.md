@@ -71,6 +71,15 @@ Waters that remember.
   The field guide names that length.
 - Fins no longer turn black on a fish that lies on land, nor in the field guide.
 
+New animals of the deep sea: six fish that live in the dark water of deep oceans, far below the surface. Light organs glow.
+
+- Spotted lanternfish: shoals with rows of lights on the belly. They keep to the depths by day and rise towards the surface at night.
+- Sloane's viperfish: hangs still in the dark with fangs too long for its mouth and hunts lanternfish.
+- Humpback anglerfish: the female fishes with a light on her forehead. Males are dwarfs of 2 to 3 cm that look quite different.
+- Gulper eel: a black eel that opens an enormous mouth, with a light at the tip of its tail.
+- Tripodfish: stands on the bottom on three fin rays as long as its body.
+- Abyssal grenadier: a large rattail that roams slowly above the bottom, up to 1 m long.
+
 New animals of the polar seas. Frozen oceans are no longer empty, and the north and the south have fish of their own.
 
 - Antarctic silverfish: shoals that hang in the icy water around Antarctica. Everything larger there lives on them.

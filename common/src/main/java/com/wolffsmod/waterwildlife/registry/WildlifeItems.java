@@ -392,6 +392,22 @@ public final class WildlifeItems
     public static final Supplier<Item> AUSTRALIAN_SALMON_SPAWN_EGG = ItemRegistry.spawnEgg("australian_salmon_spawn_egg", WildlifeEntities.AUSTRALIAN_SALMON,
         Species.AUSTRALIAN_SALMON.scientificName(), 0x4C6B73, 0xD8D6C2);
 
+    public static final Supplier<Item> SPOTTED_LANTERNFISH_SPAWN_EGG = ItemRegistry.spawnEgg("spotted_lanternfish_spawn_egg", WildlifeEntities.SPOTTED_LANTERNFISH,
+        Species.SPOTTED_LANTERNFISH.scientificName(), 0x2B3F5C, 0x9FE0EE);
+
+    public static final Supplier<Item> SLOANES_VIPERFISH_SPAWN_EGG = ItemRegistry.spawnEgg("sloanes_viperfish_spawn_egg", WildlifeEntities.SLOANES_VIPERFISH,
+        Species.SLOANES_VIPERFISH.scientificName(), 0x1B2430, 0x6F8FB0);
+
+    public static final Supplier<Item> HUMPBACK_ANGLERFISH_SPAWN_EGG = ItemRegistry.spawnEgg("humpback_anglerfish_spawn_egg", WildlifeEntities.HUMPBACK_ANGLERFISH,
+        Species.HUMPBACK_ANGLERFISH.scientificName(), 0x1E1519, 0xBFEBE6);
+
+    public static final Supplier<Item> GULPER_EEL_SPAWN_EGG = ItemRegistry.spawnEgg("gulper_eel_spawn_egg", WildlifeEntities.GULPER_EEL, Species.GULPER_EEL.scientificName(), 0x15131C, 0x4B3F6B);
+
+    public static final Supplier<Item> TRIPODFISH_SPAWN_EGG = ItemRegistry.spawnEgg("tripodfish_spawn_egg", WildlifeEntities.TRIPODFISH, Species.TRIPODFISH.scientificName(), 0x9AA3A8, 0x3C4650);
+
+    public static final Supplier<Item> ABYSSAL_GRENADIER_SPAWN_EGG = ItemRegistry.spawnEgg("abyssal_grenadier_spawn_egg", WildlifeEntities.ABYSSAL_GRENADIER,
+        Species.ABYSSAL_GRENADIER.scientificName(), 0x5E5754, 0x2A2A33);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -528,6 +544,7 @@ public final class WildlifeItems
             SIAMESE_FIGHTING_FISH_SPAWN_EGG, TIGER_BARB_SPAWN_EGG, HARLEQUIN_RASBORA_SPAWN_EGG, CLOWN_LOACH_SPAWN_EGG, DWARF_GOURAMI_SPAWN_EGG, GOLDFISH_SPAWN_EGG, ANTARCTIC_SILVERFISH_SPAWN_EGG,
             ANTARCTIC_TOOTHFISH_SPAWN_EGG, BLACKFIN_ICEFISH_SPAWN_EGG, EMERALD_ROCKCOD_SPAWN_EGG, POLAR_COD_SPAWN_EGG, GREENLAND_SHARK_SPAWN_EGG, SHORTHORN_SCULPIN_SPAWN_EGG, ATLANTIC_COD_SPAWN_EGG,
             GOLDEN_GOLDFISH_SPAWN_EGG, JAPANESE_HORSE_MACKEREL_SPAWN_EGG, RED_SEABREAM_SPAWN_EGG, JAPANESE_AMBERJACK_SPAWN_EGG, ASIAN_SHEEPSHEAD_WRASSE_SPAWN_EGG, TIGER_PUFFERFISH_SPAWN_EGG,
-            PACIFIC_SARDINE_SPAWN_EGG, OLD_WIFE_SPAWN_EGG, EASTERN_BLUE_GROPER_SPAWN_EGG, PORT_JACKSON_SHARK_SPAWN_EGG, AUSTRALIAN_SALMON_SPAWN_EGG);
+            PACIFIC_SARDINE_SPAWN_EGG, OLD_WIFE_SPAWN_EGG, EASTERN_BLUE_GROPER_SPAWN_EGG, PORT_JACKSON_SHARK_SPAWN_EGG, AUSTRALIAN_SALMON_SPAWN_EGG, SPOTTED_LANTERNFISH_SPAWN_EGG,
+            SLOANES_VIPERFISH_SPAWN_EGG, HUMPBACK_ANGLERFISH_SPAWN_EGG, GULPER_EEL_SPAWN_EGG, TRIPODFISH_SPAWN_EGG, ABYSSAL_GRENADIER_SPAWN_EGG);
     }
 }

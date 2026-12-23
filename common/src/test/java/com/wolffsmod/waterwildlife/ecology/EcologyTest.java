@@ -342,6 +342,18 @@ class EcologyTest
     }
 
     @Test
+    void fishOfTheDeepLeaveShallowSeasAlone()
+    {
+        for (Habitat habitat : List.of(Species.SPOTTED_LANTERNFISH_HABITAT, Species.SLOANES_VIPERFISH_HABITAT, Species.HUMPBACK_ANGLERFISH_HABITAT, Species.GULPER_EEL_HABITAT,
+            Species.TRIPODFISH_HABITAT, Species.ABYSSAL_GRENADIER_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.0, 1000));
+        }
+        assertFalse(Species.TRIPODFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.25, 1000) || Species.SPOTTED_LANTERNFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+    }
+
+    @Test
     void northSeaFishKeepToColdAndTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.ATLANTIC_MACKEREL_HABITAT, Species.ATLANTIC_HERRING_HABITAT, Species.HADDOCK_HABITAT, Species.POLLACK_HABITAT))

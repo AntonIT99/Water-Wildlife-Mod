@@ -120,6 +120,8 @@ each movement goes.
 
 Some animals need movements beyond the usual ones, which `WildFish` plays by the `Posture`. Ask for them in the brief:
 
+- Males that are built differently (`body_male`) and light organs (`lure_glow`): "Models and textures" in the README says how the
+  bones are named. Ask for a preview of the male and one in the dark (`--male`, `--light dark`).
 - `SwimStyle.BURROWING`: `burrow` (front part out, y = 0 is the ground, the body crosses it at the origin) and `hide` (all of it
   below y = 0). Ask how high it stands out as a share of its length; the box that can be hit takes 0.3.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,

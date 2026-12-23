@@ -188,6 +188,34 @@ class FishBiologyTest
     }
 
     @Test
+    void deepSeaFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.00495, Species.SPOTTED_LANTERNFISH.massKilograms(8.0), 0.00005);
+        assertEquals(0.0269, Species.SLOANES_VIPERFISH.massKilograms(25.0), 0.0003);
+        assertEquals(0.0204, Species.HUMPBACK_ANGLERFISH.massKilograms(10.0), 0.0002);
+        assertEquals(0.216, Species.GULPER_EEL.massKilograms(55.0), 0.002);
+        assertEquals(0.1465, Species.TRIPODFISH.massKilograms(30.0), 0.0015);
+        assertEquals(1.073, Species.ABYSSAL_GRENADIER.massKilograms(60.0), 0.011);
+    }
+
+    /** Length tells the sexes apart, so nothing may lie between a dwarf male and the smallest female. */
+    @Test
+    void halfOfTheAnglerfishAreDwarfMales()
+    {
+        FishBiology fish = Species.HUMPBACK_ANGLERFISH;
+        RandomSource random = RandomSource.create(1L);
+        int males = 0;
+        for (int i = 0; i < 1000; i++)
+        {
+            double length = fish.randomLength(random);
+            assertTrue(length >= fish.minLength() && length <= fish.maxLength());
+            males += fish.isMale(length) ? 1 : 0;
+        }
+        assertTrue(fish.hasDwarfMales() && !Species.LUMPFISH.hasDwarfMales());
+        assertEquals(500, males, 60);
+    }
+
+    @Test
     void indianOceanFishWeighWhatFishBaseSays()
     {
         assertEquals(0.017, Species.SEA_GOLDIE.massKilograms(10.0), 0.001);

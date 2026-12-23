@@ -13,6 +13,9 @@
     "frame": "challenge"
   },
   "criteria": {
+    "abyssal_grenadier": {
+      "trigger": "minecraft:impossible"
+    },
     "african_jewelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -187,6 +190,9 @@
     "gudgeon": {
       "trigger": "minecraft:impossible"
     },
+    "gulper_eel": {
+      "trigger": "minecraft:impossible"
+    },
     "guppy": {
       "trigger": "minecraft:impossible"
     },
@@ -194,6 +200,9 @@
       "trigger": "minecraft:impossible"
     },
     "harlequin_rasbora": {
+      "trigger": "minecraft:impossible"
+    },
+    "humpback_anglerfish": {
       "trigger": "minecraft:impossible"
     },
     "humphead_wrasse": {
@@ -352,6 +361,9 @@
     "siamese_fighting_fish": {
       "trigger": "minecraft:impossible"
     },
+    "sloanes_viperfish": {
+      "trigger": "minecraft:impossible"
+    },
     "small_spotted_catshark": {
       "trigger": "minecraft:impossible"
     },
@@ -359,6 +371,9 @@
       "trigger": "minecraft:impossible"
     },
     "spotted_garden_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "spotted_lanternfish": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {
@@ -380,6 +395,9 @@
       "trigger": "minecraft:impossible"
     },
     "topmouth_gudgeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "tripodfish": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {

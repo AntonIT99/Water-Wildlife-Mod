@@ -1720,6 +1720,96 @@ public final class Species
 
     public static final FieldNotes AUSTRALIAN_SALMON_NOTES = new FieldNotes(0, 39, Food.FISH, Food.CRUSTACEANS);
 
+    /**
+     * Length-weight relationship follows FishBase, which gives 11 cm without the tail fin as the longest and maturity at
+     * 5. By day it keeps to 225 to 750 m, at night it comes up to the surface to eat. Males and females differ only in
+     * tiny glands on the tail stalk. The usual length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology SPOTTED_LANTERNFISH = new FishBiology("Myctophum punctatum", 8.0, 7.0, 3.0, 10.0, 0.00708, 3.15, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+        SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.11, 0.1, FishBiology.ONE_COLOUR, null).withGiants(11.0);
+
+    /**
+     * The open North Atlantic and the Mediterranean, far from the shore. The deep seas of Minecraft have some 30 blocks
+     * of water where nature has thousands of metres, so for all fish of the deep the lower half has to do. How plentiful
+     * it is, is an estimate.
+     */
+    public static final Habitat SPOTTED_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.9, 0.1, 0.9, 400, 20, 12.0, 120.0, 8, 20)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes SPOTTED_LANTERNFISH_NOTES = new FieldNotes(0, 1000, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 35 cm without the tail fin as the longest. It hangs still
+     * in the water and lives mainly on lanternfish, up to 63 % of its own length. The usual length, speeds, daily ration
+     * and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology SLOANES_VIPERFISH = new FishBiology("Chauliodus sloani", 25.0, 21.0, 8.0, 32.0, 0.00117, 3.12, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.LURKING, 0.07, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.63, 0.01, 0.6, 0.6)).withGiants(35.0);
+
+    /** Open water of all temperate and warm oceans and of the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat SLOANES_VIPERFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.8), 0.75, 0.2, 1.5, 400, 20, 15.0, 120.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes SLOANES_VIPERFISH_NOTES = new FieldNotes(200, 4700, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship follows FishBase. Females reach 18 cm, males not even 3 (Pietsch); unlike those of other
+     * anglerfish they do not grow onto a female. She swallows prey longer than herself: a viperfish of 24 cm was found in
+     * one of 6.6. Ours is content with less. The usual length, speeds, daily ration and the share of strikes that hit are
+     * estimates.
+     */
+    public static final FishBiology HUMPBACK_ANGLERFISH = new FishBiology("Melanocetus johnsonii", 10.0, 9.0, 1.8, 18.0, 0.01995, 3.01, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.LURKING, 0.45, 0.45, 2.9, new Hunting(0.2, 1.2, 0.01, 0.6, 0.6)).withSmallMales();
+
+    /** Open water of all temperate and warm oceans, but not of the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat HUMPBACK_ANGLERFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.6), 0.7, 0.3, 1.5, 400, 20, 15.0, 120.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes HUMPBACK_ANGLERFISH_NOTES = new FieldNotes(100, 3603, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 100 cm at most, 55 as common. It lives mainly on small
+     * crustaceans, which it scoops up with its huge mouth, and also takes fish and squid; the share of fish here is small.
+     * Speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology GULPER_EEL = new FishBiology("Eurypharynx pelecanoides", 60.0, 55.0, 20.0, 80.0, 0.00102, 3.06, 0.35, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.CRUISING, 0.05, 0.06, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.004, 0.3, 0.5)).withGiants(100.0);
+
+    /** Open water of all temperate and warm oceans, but not of the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat GULPER_EEL_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.DEEP_SEA, 0.5), 0.7, 0.3, 1.5, 400, 20, 15.0, 120.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes GULPER_EEL_NOTES = new FieldNotes(500, 7625, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase and Wikipedia: 43.4 cm at most, more than 30 is common. It
+     * stands on the long rays of its pelvic fins and tail, facing the current, and takes small crustaceans that drift by;
+     * large ones also take fish, but ours does not hunt. Every one is male and female at once. Speeds are estimates; it is
+     * a poor swimmer.
+     */
+    public static final FishBiology TRIPODFISH = new FishBiology("Bathypterois grallator", 30.0, 30.0, 12.0, 40.0, 0.0049, 3.03, 0.5, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.1, 0.75, FishBiology.ONE_COLOUR, null).withGiants(43.4);
+
+    /** The floor of warm and temperate oceans between 40 degrees north and south. How plentiful it is, is an estimate. */
+    public static final Habitat TRIPODFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.DEEP_SEA, 0.8), 0.75, 0.4, 1.5, 400, 20, 15.0, 120.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC);
+
+    public static final FieldNotes TRIPODFISH_NOTES = new FieldNotes(878, 4720, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and the greatest length of 102 cm follow FishBase. In the wild it swam at 0.17 lengths
+     * per second. It eats fish, squid and sea urchins and gathers at carcasses;
+     * ours does not hunt. The usual length and its fleeing speed are estimates.
+     */
+    public static final FishBiology ABYSSAL_GRENADIER = new FishBiology("Coryphaenoides armatus", 60.0, 50.0, 20.0, 85.0, 0.00219, 3.2, 0.17, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.13, 0.075, FishBiology.ONE_COLOUR, null).withGiants(102.0);
+
+    /** Near the floor of all oceans but the polar ones, where it is one of the most common fish; not in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat ABYSSAL_GRENADIER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.9, 0.1, 1.5, 400, 20, 15.0, 120.0, 1, 2).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes ABYSSAL_GRENADIER_NOTES = new FieldNotes(282, 5180, Food.FISH, Food.CEPHALOPODS, Food.SEA_URCHINS);
+
     private Species()
     {}
 
