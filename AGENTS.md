@@ -34,6 +34,9 @@ AI per animal.
 - Every spawn egg shows the Latin name in its tooltip, untranslated, so that the creative search finds it.
 - A species states facts in its `FishBiology`: lengths, length-weight relationship, speeds, shoaling. Size,
   health and speed follow from them. Name the source of the numbers.
+- Where male and female look clearly different, both appearances are part of the species, in the water, in the field
+  guide and as an item. Research this for every species, and say so if there is no visible difference.
+- Depth and food in the field guide are `FieldNotes`: published values only, never estimates.
 - Where it lives is its `Habitat`, never a vanilla spawn list or biome modifier. `README.md` explains the
   spawner. Keep `ecology` free of Minecraft and test its rules there.
 - Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.

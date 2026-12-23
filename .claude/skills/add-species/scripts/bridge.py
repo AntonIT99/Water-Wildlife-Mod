@@ -34,9 +34,10 @@ class Bridge:
             return data.decode(errors='replace')
 
     def is_ours(self):
-        """Whether this project's client answers. Another project's may hold the port."""
+        """Whether the client of this checkout answers. That of another project, or of another worktree, may hold the port."""
         try:
-            return 'waterwildlife' in str(self.call('sources', post=False, timeout=3))
+            log = self.log()
+            return f'listening on {self.base[:-1]}' in log and 'Test Bridge stopped' not in log and 'waterwildlife' in str(self.call('sources', post=False, timeout=3))
         except OSError:
             return False
 
@@ -45,7 +46,7 @@ class Bridge:
             try:
                 if self.call('health', post=False, timeout=2).get('clientReady'):
                     if not self.is_ours():
-                        raise SystemExit(f'{self.base} belongs to another project')
+                        raise SystemExit(f'{self.base} belongs to another project or worktree')
                     return
             except (OSError, AttributeError):
                 pass

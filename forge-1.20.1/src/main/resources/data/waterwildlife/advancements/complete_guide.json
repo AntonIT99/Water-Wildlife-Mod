@@ -76,6 +76,9 @@
     "red_lionfish": {
       "trigger": "minecraft:impossible"
     },
+    "red_scorpionfish": {
+      "trigger": "minecraft:impossible"
+    },
     "redtail_catfish": {
       "trigger": "minecraft:impossible"
     },
@@ -92,6 +95,9 @@
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "yellowmouth_barracuda": {
       "trigger": "minecraft:impossible"
     }
   }

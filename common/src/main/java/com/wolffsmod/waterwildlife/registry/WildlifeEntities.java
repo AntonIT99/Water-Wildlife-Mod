@@ -22,6 +22,7 @@ import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
 import com.wolffsmod.waterwildlife.entity.RainbowTrout;
 import com.wolffsmod.waterwildlife.entity.RedBelliedPiranha;
 import com.wolffsmod.waterwildlife.entity.RedLionfish;
+import com.wolffsmod.waterwildlife.entity.RedScorpionfish;
 import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
@@ -29,6 +30,7 @@ import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.YellowmouthBarracuda;
 import com.wolffsmod.waterwildlife.platform.EntityRegistry;
 import com.wolffsmod.waterwildlife.world.OpenWater;
 
@@ -56,6 +58,8 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<MediterraneanRainbowWrasse>> MEDITERRANEAN_RAINBOW_WRASSE = fish("mediterranean_rainbow_wrasse", MediterraneanRainbowWrasse::new, 0.10F, 0.05F);
     public static final Supplier<EntityType<Salema>> SALEMA = fish("salema", Salema::new, 0.20F, 0.115F);
     public static final Supplier<EntityType<DuskyGrouper>> DUSKY_GROUPER = fish("dusky_grouper", DuskyGrouper::new, 0.52F, 0.275F);
+    public static final Supplier<EntityType<YellowmouthBarracuda>> YELLOWMOUTH_BARRACUDA = fish("yellowmouth_barracuda", YellowmouthBarracuda::new, 0.39F, 0.09F);
+    public static final Supplier<EntityType<RedScorpionfish>> RED_SCORPIONFISH = fish("red_scorpionfish", RedScorpionfish::new, 0.20F, 0.09F);
     public static final Supplier<EntityType<OcellarisClownfish>> OCELLARIS_CLOWNFISH = fish("ocellaris_clownfish", OcellarisClownfish::new, 0.05F, 0.05F);
     public static final Supplier<EntityType<RegalBlueTang>> REGAL_BLUE_TANG = fish("regal_blue_tang", RegalBlueTang::new, 0.13F, 0.10F);
     public static final Supplier<EntityType<MoorishIdol>> MOORISH_IDOL = fish("moorish_idol", MoorishIdol::new, 0.13F, 0.19F);
@@ -76,32 +80,36 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<Arapaima>> ARAPAIMA = fish("arapaima", Arapaima::new, 1.30F, 0.42F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
-    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT),
-        new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT),
-        new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT),
-        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT),
-        new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT),
-        new WildSpecies("mediterranean_damselfish", MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH_HABITAT),
-        new WildSpecies("mediterranean_rainbow_wrasse", MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT),
-        new WildSpecies("salema", SALEMA, Species.SALEMA, Species.SALEMA_HABITAT), new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT),
-        new WildSpecies("ocellaris_clownfish", OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH_HABITAT),
-        new WildSpecies("regal_blue_tang", REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG_HABITAT),
-        new WildSpecies("moorish_idol", MOORISH_IDOL, Species.MOORISH_IDOL, Species.MOORISH_IDOL_HABITAT),
-        new WildSpecies("emperor_angelfish", EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH_HABITAT),
-        new WildSpecies("bullethead_parrotfish", BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH_HABITAT),
-        new WildSpecies("red_lionfish", RED_LIONFISH, Species.RED_LIONFISH, Species.RED_LIONFISH_HABITAT),
-        new WildSpecies("largemouth_bass", LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS_HABITAT),
-        new WildSpecies("pumpkinseed", PUMPKINSEED, Species.PUMPKINSEED, Species.PUMPKINSEED_HABITAT),
-        new WildSpecies("channel_catfish", CHANNEL_CATFISH, Species.CHANNEL_CATFISH, Species.CHANNEL_CATFISH_HABITAT),
-        new WildSpecies("rainbow_trout", RAINBOW_TROUT, Species.RAINBOW_TROUT, Species.RAINBOW_TROUT_HABITAT),
-        new WildSpecies("longnose_gar", LONGNOSE_GAR, Species.LONGNOSE_GAR, Species.LONGNOSE_GAR_HABITAT),
-        new WildSpecies("golden_shiner", GOLDEN_SHINER, Species.GOLDEN_SHINER, Species.GOLDEN_SHINER_HABITAT),
-        new WildSpecies("neon_tetra", NEON_TETRA, Species.NEON_TETRA, Species.NEON_TETRA_HABITAT),
-        new WildSpecies("freshwater_angelfish", FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH_HABITAT),
-        new WildSpecies("red_bellied_piranha", RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA_HABITAT),
-        new WildSpecies("tambaqui", TAMBAQUI, Species.TAMBAQUI, Species.TAMBAQUI_HABITAT),
-        new WildSpecies("redtail_catfish", REDTAIL_CATFISH, Species.REDTAIL_CATFISH, Species.REDTAIL_CATFISH_HABITAT),
-        new WildSpecies("arapaima", ARAPAIMA, Species.ARAPAIMA, Species.ARAPAIMA_HABITAT));
+    private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
+        new WildSpecies("saddled_seabream", SADDLED_SEABREAM, Species.SADDLED_SEABREAM, Species.SADDLED_SEABREAM_HABITAT, Species.SADDLED_SEABREAM_NOTES),
+        new WildSpecies("two_banded_seabream", TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM, Species.TWO_BANDED_SEABREAM_HABITAT, Species.TWO_BANDED_SEABREAM_NOTES),
+        new WildSpecies("northern_pike", NORTHERN_PIKE, Species.NORTHERN_PIKE, Species.NORTHERN_PIKE_HABITAT, Species.NORTHERN_PIKE_NOTES),
+        new WildSpecies("common_roach", COMMON_ROACH, Species.COMMON_ROACH, Species.COMMON_ROACH_HABITAT, Species.COMMON_ROACH_NOTES),
+        new WildSpecies("mediterranean_damselfish", MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.MEDITERRANEAN_DAMSELFISH_HABITAT, Species.MEDITERRANEAN_DAMSELFISH_NOTES),
+        new WildSpecies("mediterranean_rainbow_wrasse", MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT,
+            Species.MEDITERRANEAN_RAINBOW_WRASSE_NOTES),
+        new WildSpecies("salema", SALEMA, Species.SALEMA, Species.SALEMA_HABITAT, Species.SALEMA_NOTES),
+        new WildSpecies("dusky_grouper", DUSKY_GROUPER, Species.DUSKY_GROUPER, Species.DUSKY_GROUPER_HABITAT, Species.DUSKY_GROUPER_NOTES),
+        new WildSpecies("yellowmouth_barracuda", YELLOWMOUTH_BARRACUDA, Species.YELLOWMOUTH_BARRACUDA, Species.YELLOWMOUTH_BARRACUDA_HABITAT, Species.YELLOWMOUTH_BARRACUDA_NOTES),
+        new WildSpecies("red_scorpionfish", RED_SCORPIONFISH, Species.RED_SCORPIONFISH, Species.RED_SCORPIONFISH_HABITAT, Species.RED_SCORPIONFISH_NOTES),
+        new WildSpecies("ocellaris_clownfish", OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH, Species.OCELLARIS_CLOWNFISH_HABITAT, Species.OCELLARIS_CLOWNFISH_NOTES),
+        new WildSpecies("regal_blue_tang", REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG, Species.REGAL_BLUE_TANG_HABITAT, Species.REGAL_BLUE_TANG_NOTES),
+        new WildSpecies("moorish_idol", MOORISH_IDOL, Species.MOORISH_IDOL, Species.MOORISH_IDOL_HABITAT, Species.MOORISH_IDOL_NOTES),
+        new WildSpecies("emperor_angelfish", EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH, Species.EMPEROR_ANGELFISH_HABITAT, Species.EMPEROR_ANGELFISH_NOTES),
+        new WildSpecies("bullethead_parrotfish", BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH, Species.BULLETHEAD_PARROTFISH_HABITAT, Species.BULLETHEAD_PARROTFISH_NOTES),
+        new WildSpecies("red_lionfish", RED_LIONFISH, Species.RED_LIONFISH, Species.RED_LIONFISH_HABITAT, Species.RED_LIONFISH_NOTES),
+        new WildSpecies("largemouth_bass", LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS, Species.LARGEMOUTH_BASS_HABITAT, Species.LARGEMOUTH_BASS_NOTES),
+        new WildSpecies("pumpkinseed", PUMPKINSEED, Species.PUMPKINSEED, Species.PUMPKINSEED_HABITAT, Species.PUMPKINSEED_NOTES),
+        new WildSpecies("channel_catfish", CHANNEL_CATFISH, Species.CHANNEL_CATFISH, Species.CHANNEL_CATFISH_HABITAT, Species.CHANNEL_CATFISH_NOTES),
+        new WildSpecies("rainbow_trout", RAINBOW_TROUT, Species.RAINBOW_TROUT, Species.RAINBOW_TROUT_HABITAT, Species.RAINBOW_TROUT_NOTES),
+        new WildSpecies("longnose_gar", LONGNOSE_GAR, Species.LONGNOSE_GAR, Species.LONGNOSE_GAR_HABITAT, Species.LONGNOSE_GAR_NOTES),
+        new WildSpecies("golden_shiner", GOLDEN_SHINER, Species.GOLDEN_SHINER, Species.GOLDEN_SHINER_HABITAT, Species.GOLDEN_SHINER_NOTES),
+        new WildSpecies("neon_tetra", NEON_TETRA, Species.NEON_TETRA, Species.NEON_TETRA_HABITAT, Species.NEON_TETRA_NOTES),
+        new WildSpecies("freshwater_angelfish", FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH, Species.FRESHWATER_ANGELFISH_HABITAT, Species.FRESHWATER_ANGELFISH_NOTES),
+        new WildSpecies("red_bellied_piranha", RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA, Species.RED_BELLIED_PIRANHA_HABITAT, Species.RED_BELLIED_PIRANHA_NOTES),
+        new WildSpecies("tambaqui", TAMBAQUI, Species.TAMBAQUI, Species.TAMBAQUI_HABITAT, Species.TAMBAQUI_NOTES),
+        new WildSpecies("redtail_catfish", REDTAIL_CATFISH, Species.REDTAIL_CATFISH, Species.REDTAIL_CATFISH_HABITAT, Species.REDTAIL_CATFISH_NOTES),
+        new WildSpecies("arapaima", ARAPAIMA, Species.ARAPAIMA, Species.ARAPAIMA_HABITAT, Species.ARAPAIMA_NOTES));
 
     private WildlifeEntities()
     {}
@@ -140,6 +148,8 @@ public final class WildlifeEntities
         sink.accept(MEDITERRANEAN_RAINBOW_WRASSE.get(), WildFish.createAttributes().build());
         sink.accept(SALEMA.get(), WildFish.createAttributes().build());
         sink.accept(DUSKY_GROUPER.get(), WildFish.createAttributes().build());
+        sink.accept(YELLOWMOUTH_BARRACUDA.get(), WildFish.createAttributes().build());
+        sink.accept(RED_SCORPIONFISH.get(), WildFish.createAttributes().build());
         sink.accept(OCELLARIS_CLOWNFISH.get(), WildFish.createAttributes().build());
         sink.accept(REGAL_BLUE_TANG.get(), WildFish.createAttributes().build());
         sink.accept(MOORISH_IDOL.get(), WildFish.createAttributes().build());
@@ -171,6 +181,8 @@ public final class WildlifeEntities
         sink.register(MEDITERRANEAN_RAINBOW_WRASSE.get(), OpenWater::canSpawn);
         sink.register(SALEMA.get(), OpenWater::canSpawn);
         sink.register(DUSKY_GROUPER.get(), OpenWater::canSpawn);
+        sink.register(YELLOWMOUTH_BARRACUDA.get(), OpenWater::canSpawn);
+        sink.register(RED_SCORPIONFISH.get(), OpenWater::canSpawn);
         sink.register(OCELLARIS_CLOWNFISH.get(), OpenWater::canSpawn);
         sink.register(REGAL_BLUE_TANG.get(), OpenWater::canSpawn);
         sink.register(MOORISH_IDOL.get(), OpenWater::canSpawn);

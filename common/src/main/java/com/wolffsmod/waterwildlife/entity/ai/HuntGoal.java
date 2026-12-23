@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.Hunting;
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import org.jetbrains.annotations.Nullable;
@@ -23,9 +24,16 @@ import java.util.EnumSet;
 public class HuntGoal extends Goal
 {
     private static final int LOOK_INTERVAL = 20;
+    /** The nearest may be behind a rock, but whether a fish is in sight costs time to find out. */
+    private static final int MOST_LOOKED_AT = 5;
     private static final double SIGHT = 10.0;
-    private static final double LOST = 14.0;
+    /** One that lies on the bottom lets its prey come and does not go after it. */
+    private static final double SIGHT_OF_RESTING = 2.5;
+    /** At this multiple of its sight a prey is lost. */
+    private static final double LOST = 1.4;
     private static final int LONGEST_STALK = 600;
+    /** Farther from its leader, one of a shoal lets the prey go, well before {@link ShoalGoal} would lose the shoal. */
+    private static final double FARTHEST_FROM_SHOAL = 11.0;
     /** It swims up at this multiple of its cruising speed, and creeps once it is this many strikes away. */
     private static final double APPROACH = 2.5;
     private static final double CREEPING_DISTANCE = 2.5;
@@ -45,6 +53,7 @@ public class HuntGoal extends Goal
 
     private final WildFish fish;
     private final Hunting hunting;
+    private final double sight;
     private int untilLook;
     @Nullable
     private WildFish prey;
@@ -58,6 +67,7 @@ public class HuntGoal extends Goal
     {
         this.fish = fish;
         this.hunting = hunting;
+        this.sight = fish.biology().swimStyle() == SwimStyle.RESTING ? SIGHT_OF_RESTING : SIGHT;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -67,8 +77,8 @@ public class HuntGoal extends Goal
         if (this.untilLook-- > 0 || !this.fish.isHungry() || !this.fish.isInWater())
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
-        this.prey = this.fish.level().getEntitiesOfClass(WildFish.class, this.fish.getBoundingBox().inflate(SIGHT), this::isPrey).stream().min(Comparator.comparingDouble(this.fish::distanceToSqr))
-            .filter(this.fish::hasLineOfSight).orElse(null);
+        this.prey = this.fish.level().getEntitiesOfClass(WildFish.class, this.fish.getBoundingBox().inflate(this.sight), this::isPrey).stream()
+            .sorted(Comparator.comparingDouble(this.fish::distanceToSqr)).limit(MOST_LOOKED_AT).filter(this.fish::hasLineOfSight).findFirst().orElse(null);
         return this.prey != null;
     }
 
@@ -142,7 +152,7 @@ public class HuntGoal extends Goal
 
     private void stalk(WildFish target)
     {
-        if (this.phaseTicks > LONGEST_STALK || target.distanceToSqr(this.fish) > LOST * LOST || !target.isInWater() || target.isCaught())
+        if (this.phaseTicks > LONGEST_STALK || isLeftBehind() || target.distanceToSqr(this.fish) > Mth.square(LOST * this.sight) || !target.isInWater() || target.isCaught())
         {
             giveUp(PAUSE_AFTER_LOSS);
             return;
@@ -165,6 +175,12 @@ public class HuntGoal extends Goal
             return;
         }
         swimAt(target, way.length() > CREEPING_DISTANCE * this.hunting.strikeDistance() * this.fish.lengthInBlocks() ? APPROACH : 1.0);
+    }
+
+    private boolean isLeftBehind()
+    {
+        WildFish leader = this.fish.leader();
+        return leader != null && leader.distanceToSqr(this.fish) > Mth.square(FARTHEST_FROM_SHOAL);
     }
 
     private void strike(WildFish target)

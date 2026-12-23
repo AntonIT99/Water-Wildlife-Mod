@@ -37,13 +37,14 @@ Search the web for what is still missing. The code needs:
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
-| Males or old fish in other colours, and from what length | `maleLength`, with a texture `<name>_male.png`; all others get `ONE_COLOUR` |
-| Swims about, lies in wait, or stays at one home such as an anemone | `SwimStyle` |
+| Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR` |
+| Swims about, hangs in wait, lies on the bottom, or stays at one home such as an anemone | `SwimStyle` |
+| Published depth range and main food | `FieldNotes`, told by the field guide |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
-| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm, else `SMALL_FISH` |
+| What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
 | What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
 
 Sources contradict each other. For looks, trust photos over text: Wikipedia gives the saddled seabream
@@ -83,7 +84,7 @@ species a larger piece of work.
 
 With `<name>` such as `saddled_seabream`, following the species that are there:
 
-1. `biology/Species`: the `FishBiology` and the `Habitat`, each with a comment on sources and estimates.
+1. `biology/Species`: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
 3. `registry/WildlifeEntities`: entity type with its box at model length, `SPECIES` entry, attributes,
    spawn placement. This square box is the one the fish moves with: about 0.65 × the length in blocks, and

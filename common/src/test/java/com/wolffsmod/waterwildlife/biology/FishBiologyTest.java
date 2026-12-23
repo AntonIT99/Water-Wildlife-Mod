@@ -58,6 +58,10 @@ class FishBiologyTest
         // The heaviest grouper on record weighed 60 kg; the longest was 150 cm.
         assertTrue(Species.DUSKY_GROUPER.massKilograms(150.0) > 45.0 && Species.DUSKY_GROUPER.massKilograms(150.0) < 60.0);
         assertEquals(11.0, Species.DUSKY_GROUPER.health(120.0), 1.0);
+        assertEquals(0.364, Species.RED_SCORPIONFISH.massKilograms(30.0), 0.005);
+        // The ends of the range that was measured off Algeria.
+        assertEquals(0.025, Species.YELLOWMOUTH_BARRACUDA.massKilograms(18.4), 0.001);
+        assertEquals(7.1, Species.YELLOWMOUTH_BARRACUDA.massKilograms(121.0), 0.1);
     }
 
     @Test

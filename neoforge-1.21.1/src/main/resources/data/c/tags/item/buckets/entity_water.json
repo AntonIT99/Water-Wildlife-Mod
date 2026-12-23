@@ -22,11 +22,13 @@
     "waterwildlife:rainbow_trout_bucket",
     "waterwildlife:red_bellied_piranha_bucket",
     "waterwildlife:red_lionfish_bucket",
+    "waterwildlife:red_scorpionfish_bucket",
     "waterwildlife:redtail_catfish_bucket",
     "waterwildlife:regal_blue_tang_bucket",
     "waterwildlife:saddled_seabream_bucket",
     "waterwildlife:salema_bucket",
     "waterwildlife:tambaqui_bucket",
-    "waterwildlife:two_banded_seabream_bucket"
+    "waterwildlife:two_banded_seabream_bucket",
+    "waterwildlife:yellowmouth_barracuda_bucket"
   ]
 }

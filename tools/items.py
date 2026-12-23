@@ -27,6 +27,7 @@ ASSETS = ROOT / "common/src/main/resources/assets" / MOD
 SIZE = 32
 KEY = (255, 0, 255)
 LARGE = 512
+MALE = "_male"
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 
 
@@ -66,9 +67,15 @@ def shrink(image, size):
     return Image.fromarray(np.dstack([colour, (weight.mean((1, 3)) > 0.4) * 255]).astype(np.uint8), "RGBA")
 
 
-def fish(name, size, angle):
+def sexes(name):
+    """The endings of a species' textures: males of some have one of their own."""
+    return ["", MALE] if (ASSETS / f"textures/entity/{name}{MALE}.png").exists() else [""]
+
+
+def fish(name, size, angle, sex=""):
     """The model from the side, turned by an angle and fitted into a square."""
     model = preview.Model(name)
+    model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{sex}.png").convert("RGBA"))
     low, high = preview.bounds(model)
     image = preview.render(model, 0, 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)
     pixels = np.asarray(image)
@@ -80,10 +87,10 @@ def fish(name, size, angle):
     return shrink(image.crop((x - half, y - half, x + half, y + half)).resize((size * 16, size * 16), Image.NEAREST), size)
 
 
-def in_bucket(name):
+def in_bucket(name, sex=""):
     """The head of a fish that looks out of vanilla's water bucket, over which the item model lays it."""
     icon = Image.new("RGBA", (SIZE, SIZE))
-    whole = fish(name, 26, -55)
+    whole = fish(name, 26, -55, sex)
     if whole.crop((0, 0, 13, 13)).getbbox() is None:
         whole = whole.transpose(Image.FLIP_LEFT_RIGHT)
     left, top, _, _ = whole.getbbox()
@@ -174,8 +181,9 @@ def pictures(species):
     folder = ASSETS / "textures/item"
     folder.mkdir(parents=True, exist_ok=True)
     for name in species:
-        fish(name, SIZE, -35).save(folder / f"{name}.png")
-        in_bucket(name).save(folder / f"{name}_bucket.png")
+        for sex in sexes(name):
+            fish(name, SIZE, -35, sex).save(folder / f"{name}{sex}.png")
+            in_bucket(name, sex).save(folder / f"{name}_bucket{sex}.png")
     guide_icon().save(folder / "field_guide.png")
     (ASSETS / "textures/gui").mkdir(exist_ok=True)
     guide_pages().save(ASSETS / "textures/gui/field_guide.png")
@@ -184,12 +192,16 @@ def pictures(species):
 
 
 def models(species):
-    def model(name, *layers):
-        save(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {f"layer{i}": layer for i, layer in enumerate(layers)}})
+    def model(name, *layers, male=False):
+        """The mod tells by the length of a fish whether it is a male."""
+        overrides = {"overrides": [{"predicate": {f"{MOD}:male": 1}, "model": f"{MOD}:item/{name}{MALE}"}]} if male else {}
+        save(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {f"layer{i}": layer for i, layer in enumerate(layers)}, **overrides})
 
     for name in species:
-        model(name, f"{MOD}:item/{name}")
-        model(f"{name}_bucket", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket")
+        for sex in sexes(name):
+            male = not sex and len(sexes(name)) > 1
+            model(f"{name}{sex}", f"{MOD}:item/{name}{sex}", male=male)
+            model(f"{name}_bucket{sex}", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket{sex}", male=male)
     model("field_guide", f"{MOD}:item/field_guide")
     model("raw_fish_fillet", f"{MOD}:item/raw_fish_fillet")
     model("cooked_fish_fillet", f"{MOD}:item/cooked_fish_fillet")

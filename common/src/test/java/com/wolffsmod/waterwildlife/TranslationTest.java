@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.wolffsmod.waterwildlife.biology.Activity;
+import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
@@ -53,6 +54,7 @@ class TranslationTest
         addKeys(needed, "level", SwimLevel.values());
         addKeys(needed, "climate", Climate.values());
         addKeys(needed, "water", WaterKind.values());
+        addKeys(needed, "food", Food.values());
         assertEquals(List.of(), needed.stream().filter(key -> !keys.contains(key)).toList());
     }
 

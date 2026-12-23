@@ -3,5 +3,13 @@
   "textures": {
     "layer0": "minecraft:item/water_bucket",
     "layer1": "waterwildlife:item/mediterranean_rainbow_wrasse_bucket"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/mediterranean_rainbow_wrasse_bucket_male"
+    }
+  ]
 }

@@ -24,12 +24,14 @@ import org.slf4j.Logger;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -233,7 +235,7 @@ public final class WildlifeGameTests
     // ---- venom
 
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
-    public static void lionfishPrickWhoTouchesThem(GameTestHelper helper)
+    public static void venomousFishPrickWhoTouchesThem(GameTestHelper helper)
     {
         fill(helper);
         Vec3 place = helper.absoluteVec(new Vec3(10.5, 2.5, 10.5));
@@ -244,6 +246,7 @@ public final class WildlifeGameTests
         {
             boolean beside = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 0.8), null);
             boolean touched = isPoisoned(helper, player, "red_lionfish", place, place, null);
+            boolean steppedOn = isPoisoned(helper, player, "red_scorpionfish", place, place, null);
             boolean harmless = isPoisoned(helper, player, "european_perch", place, place, null);
             boolean slain = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 2.0), new ItemStack(Items.IRON_SWORD));
             boolean punched = isPoisoned(helper, player, "red_lionfish", place, place.add(0.0, 0.0, 2.0), ItemStack.EMPTY);
@@ -251,10 +254,11 @@ public final class WildlifeGameTests
             player.discard();
             helper.assertTrue(!beside, "Its spines reach too far");
             helper.assertTrue(touched, "It can be touched");
+            helper.assertTrue(steppedOn, "A scorpionfish can be stepped on");
             helper.assertTrue(!harmless, "A perch is venomous");
             helper.assertTrue(!slain, "The spines reach along a sword");
             helper.assertTrue(punched, "It can be punched with a bare hand");
-            helper.assertTrue(health == player.getMaxHealth() - 2.0F, "Two pricks left a health of " + health);
+            helper.assertTrue(health == player.getMaxHealth() - 3.0F, "Three pricks left a health of " + health);
             helper.succeed();
         });
     }
@@ -265,6 +269,8 @@ public final class WildlifeGameTests
         WildFish fish = add(helper.getLevel(), species(species), place, 25.0);
         fish.setNoAi(true);
         player.setPos(where);
+        // Or the push of the last prick would carry the player away from this fish.
+        player.setDeltaMovement(Vec3.ZERO);
         player.invulnerableTime = 0;
         player.setItemInHand(InteractionHand.MAIN_HAND, weapon == null ? ItemStack.EMPTY : weapon);
         // The server itself calls this only for players with a real connection.
@@ -320,6 +326,50 @@ public final class WildlifeGameTests
             helper.assertTrue(caught.stream().anyMatch(stack -> WildlifeItems.speciesOf(stack) == species(id) && StackData.length(stack) == (int) length), "The rod brought " + caught);
             Journal.Entry entry = FieldGuide.journalOf(player).entry(id);
             helper.assertTrue(entry != null && entry.longest() == (int) length && TestPlayers.hasAdvancement(player, "at_the_bait"), "The guide knows of " + entry);
+        });
+    }
+
+    // ---- ways of life
+
+    /** It appears somewhere in the water, and nothing but its own behaviour brings it down. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1000)
+    public static void aScorpionfishLiesOnTheBottom(GameTestHelper helper)
+    {
+        fill(helper);
+        WildFish fish = add(helper.getLevel(), species("red_scorpionfish"), helper.absoluteVec(new Vec3(10.5, 4.5, 10.5)), 30.0);
+        double bottom = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
+        List<Vec3> places = new ArrayList<>();
+        helper.onEachTick(() -> places.add(fish.position()));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(fish.getY() - bottom < 0.02, "It is " + (fish.getY() - bottom) + " blocks above the bottom");
+            helper.assertTrue(places.size() > 60 && places.get(places.size() - 60).distanceTo(fish.position()) < 0.01, "It does not lie still");
+        });
+    }
+
+    /** They hunt, each for itself, and yet have to stay together. The fish that is nearest to them is behind glass. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
+    public static void barracudasHuntAndStayAShoal(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        List<WildFish> shoal = new ArrayList<>();
+        for (int i = 0; i < 4; i++)
+            shoal.add(add(level, species("yellowmouth_barracuda"), helper.absoluteVec(new Vec3(8.5 + i, 3.5, 5.5)), 50.0));
+        // As those that appear together do. Strangers might become two pairs.
+        shoal.stream().skip(1).forEach(fish -> fish.follow(shoal.get(0)));
+        for (int i = 0; i < 6; i++)
+            add(level, species("mediterranean_damselfish"), helper.absoluteVec(new Vec3(5.5 + i, 3.5, 15.5)), 12.0);
+        BlockPos cell = new BlockPos(9, 3, 8);
+        for (Direction side : Direction.values())
+            helper.setBlock(cell.relative(side), Blocks.GLASS);
+        add(level, species("mediterranean_damselfish"), helper.absoluteVec(Vec3.atCenterOf(cell)), 12.0).setNoAi(true);
+        // Without a player near them animals stop swimming about, and hunters and prey would not meet.
+        helper.onEachTick(() -> level.getEntitiesOfClass(WildFish.class, bounds(helper)).forEach(fish -> fish.setNoActionTime(0)));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(shoal.stream().mapToInt(WildFish::catches).sum() > 0, "They have caught nothing after " + shoal.stream().mapToInt(WildFish::strikes).sum() + " strikes");
+            helper.assertTrue(shoal.stream().anyMatch(fish -> fish.shoalSize() == shoal.size()), "They are no longer one shoal");
         });
     }
 
@@ -530,9 +580,14 @@ public final class WildlifeGameTests
         {
             List<WildFish> settled = level.getEntitiesOfClass(WildFish.class, new AABB(lake).inflate(60.0));
             helper.assertTrue(settled.size() >= 3, settled.size() + " fish live in the lake: " + WildlifeSpawner.of(level).report(level, player));
-            var community = WildlifeSpawner.of(level).communityAt(level, lake);
+            // Not only in the lake: a sea may lie right beside it, with animals of its own.
+            var belongs = WildlifeSpawner.of(level).report(level, player).belongs();
             for (WildFish fish : settled)
-                helper.assertTrue(community.containsKey(fish.species()) && fish.isInWater(), fish.species().id() + " does not belong here");
+            {
+                helper.assertTrue(belongs.containsKey(fish.species().id()), fish.species().id() + " does not belong here, but " + belongs.keySet());
+                // The fish itself does not know as long as it has not lived for a tick.
+                helper.assertTrue(level.getFluidState(fish.blockPosition()).is(FluidTags.WATER), fish.species().id() + " is not in the water");
+            }
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
             player.discard();
         });
@@ -549,6 +604,10 @@ public final class WildlifeGameTests
         ServerPlayer player = player(helper, Vec3.atCenterOf(lake.above(3)));
         player.getAbilities().instabuild = false;
         long time = level.getDayTime();
+        // The tests of fishing may have caught something here already.
+        level.setDayTime(time + 60L * Level.TICKS_PER_DAY);
+        spawner.levelAt(level, water, species("european_perch"));
+        level.setDayTime(time);
         // The one there is most of, so that a quarter of it is still some.
         WildSpecies species = spawner.report(level, player).limits().entrySet().stream().max(Map.Entry.comparingByValue()).map(entry -> species(entry.getKey())).orElseThrow();
         int usual = spawner.report(level, player).limits().get(species.id());
@@ -730,6 +789,8 @@ public final class WildlifeGameTests
     /** Water with a rim of glass around it. */
     private static void fill(GameTestHelper helper)
     {
+        // The world is kept from run to run, and on Forge the tanks always stand in the same place.
+        fish(helper).forEach(Entity::discard);
         for (int x = 0; x < WIDTH; x++)
             for (int z = 0; z < WIDTH; z++)
                 for (int y = 1; y <= WATER; y++)

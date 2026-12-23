@@ -1,6 +1,5 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
-import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 
@@ -72,7 +71,7 @@ public class BaitGoal extends Goal
             return;
         if (!bait.isBiter(this.fish))
             hover(bait.position());
-        else if (this.fish.biology().swimStyle() == SwimStyle.LURKING)
+        else if (this.fish.biology().swimStyle().liesInWait())
             strike(bait);
         else
             nibble(bait);

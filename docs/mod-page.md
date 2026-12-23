@@ -24,6 +24,8 @@ machines: just vanilla waters that feel alive.
 | Mediterranean rainbow wrasse, *Coris julis* | Lukewarm coasts, near the bottom | 7–24 cm |
 | Salema, *Sarpa salpa* | Lukewarm coasts, near the bottom | 12–45 cm |
 | Dusky grouper, *Epinephelus marginatus* | Lukewarm coasts, near the bottom | 20–120 cm |
+| Yellowmouth barracuda, *Sphyraena viridensis* | Lukewarm coasts, in open water | 20–120 cm |
+| Red scorpionfish, *Scorpaena scrofa* | Lukewarm seas, on the bottom | 12–50 cm |
 | Ocellaris clownfish, *Amphiprion ocellaris* | Warm coasts, at a coral | 4–11 cm |
 | Regal blue tang, *Paracanthurus hepatus* | Warm coasts, near the bottom | 8–31 cm |
 | Moorish idol, *Zanclus cornutus* | Warm coasts, near the bottom | 10–23 cm |
@@ -48,8 +50,9 @@ More are on the way.
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take. The
   numbers come from published measurements.
 - **They behave like the real ones.** Perch shoal by day and rest on the bottom at night. Pike hang still among the
-  plants, then strike at smaller fish. Clownfish never leave their coral. An arapaima, longer
-  than you are tall, comes up for air with a loud gulp. Touch a lionfish, and its spines poison you.
+  plants, then strike at smaller fish. Scorpionfish lie on the rocks and hope you overlook them. Clownfish
+  never leave their coral. An arapaima, longer than you are tall, comes up for air with a loud gulp. Touch a scorpionfish
+  or a lionfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 
 ## Fishing
@@ -61,7 +64,7 @@ water. Junk and treasure stay as you know them.
 ## Write them down
 
 Make a **field guide** from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a
-spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, how big it gets. Catch one, and your
+spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, how big it gets, what it eats. Catch one, and your
 longest is noted too. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
 
 ## Take them home

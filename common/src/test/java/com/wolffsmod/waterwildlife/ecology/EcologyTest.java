@@ -224,7 +224,8 @@ class EcologyTest
     @Test
     void mediterraneanFishKeepToLukewarmCoastsAndSeas()
     {
-        for (Habitat habitat : List.of(Species.MEDITERRANEAN_DAMSELFISH_HABITAT, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT, Species.SALEMA_HABITAT, Species.DUSKY_GROUPER_HABITAT))
+        for (Habitat habitat : List.of(Species.MEDITERRANEAN_DAMSELFISH_HABITAT, Species.MEDITERRANEAN_RAINBOW_WRASSE_HABITAT, Species.SALEMA_HABITAT, Species.DUSKY_GROUPER_HABITAT,
+            Species.YELLOWMOUTH_BARRACUDA_HABITAT, Species.RED_SCORPIONFISH_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.75, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));

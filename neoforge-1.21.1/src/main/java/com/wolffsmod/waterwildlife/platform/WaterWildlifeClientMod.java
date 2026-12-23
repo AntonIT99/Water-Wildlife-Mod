@@ -21,6 +21,7 @@ public final class WaterWildlifeClientMod
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> WildlifeClient.registerRenderers(event::registerEntityRenderer));
         modBus.addListener((FMLClientSetupEvent event) ->
         {
+            event.enqueueWork(WildlifeClient::registerItemProperties);
             // The literal, not a constant of the bridge's: naming one would load a class that may be absent.
             if (ModList.get().isLoaded("testbridge"))
                 BridgeHooks.register();

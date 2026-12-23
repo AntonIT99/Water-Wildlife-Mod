@@ -4,18 +4,24 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import org.joml.Vector3f;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
-/** A living picture of a species: its real model, swimming on the spot, or no more than its outline. */
+import java.util.ArrayList;
+import java.util.List;
+
+/** A living picture of a species, both sexes if they look different: the real model, swimming on the spot, or no more than its outline. */
 final class Portrait
 {
     /** Side on, so that the whole fish shows, but turning a little to either side, so that its body does. */
@@ -27,17 +33,33 @@ final class Portrait
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, -1.0F).normalize();
     private static final Vector3f SECOND_LIGHT = new Vector3f(-0.2F, -1.0F, 0.0F).normalize();
 
+    /** What each of two animals leaves of its share of the picture for its sign. */
+    private static final int SIGN_WIDTH = 8;
+    private static final Component FEMALE = Component.literal("\u2640");
+    private static final Component MALE = Component.literal("\u2642");
+
     private final WildSpecies species;
-    private final WildFish fish;
+    /** One, or a female and a male of a species whose sexes look different. */
+    private final List<WildFish> fish = new ArrayList<>();
     private final boolean outline;
+    private int ticks;
 
     Portrait(WildSpecies species, Level level, boolean outline)
     {
         this.species = species;
-        this.fish = species.type().get().create(level);
-        this.fish.setLength(species.biology().typicalLength());
-        this.fish.showInBook();
         this.outline = outline;
+        FishBiology biology = species.biology();
+        this.fish.add(create(level, biology.typicalLength()));
+        if (biology.maleLength() != FishBiology.ONE_COLOUR)
+            this.fish.add(create(level, (biology.maleLength() + biology.maxLength()) / 2.0));
+    }
+
+    private WildFish create(Level level, double length)
+    {
+        WildFish one = this.species.type().get().create(level);
+        one.setLength(length);
+        one.showInBook();
+        return one;
     }
 
     WildSpecies species()
@@ -45,25 +67,68 @@ final class Portrait
         return this.species;
     }
 
-    /** The animation follows the age of the fish, and this one is in no world that would let it grow older. */
+    /** The animation follows the age of the fish, and these are in no world that would let them grow older. */
     void tick()
     {
-        this.fish.tickCount++;
+        this.ticks++;
+        this.fish.forEach(one -> one.tickCount++);
     }
 
-    /** Fills a box, as far as the shape of the fish allows. */
+    /** Fills a box, as far as the shape of the fish allows. Two of them share it, at their true sizes. */
     void draw(GuiGraphics graphics, int x, int y, int width, int height, float partialTick)
     {
-        double scale = Math.min(width / (1.05 * this.fish.lengthInBlocks()), height / (1.3 * this.fish.getBbHeight()));
-        turn(SIDE + TURN * Mth.sin((this.fish.tickCount + partialTick) * Mth.TWO_PI / TURN_TICKS));
+        if (this.fish.size() == 1)
+        {
+            WildFish only = this.fish.get(0);
+            draw(graphics, only, x + width / 2.0, y + height / 2.0, scale(only, width, height), partialTick);
+            return;
+        }
+        WildFish female = this.fish.get(0);
+        WildFish male = this.fish.get(1);
+        // Long fish have more room one above the other, high ones side by side.
+        double stacked = Math.min(scale(male, width - SIGN_WIDTH, height * share(male, female)), scale(female, width - SIGN_WIDTH, height * share(female, male)));
+        double beside = Math.min(scale(male, width * share(male, female) - SIGN_WIDTH, height), scale(female, width * share(female, male) - SIGN_WIDTH, height));
+        Font font = Minecraft.getInstance().font;
+        if (stacked >= beside)
+        {
+            double middle = height * share(female, male);
+            draw(graphics, female, x + (width + SIGN_WIDTH) / 2.0, y + middle / 2.0, stacked, partialTick);
+            draw(graphics, male, x + (width + SIGN_WIDTH) / 2.0, y + (middle + height) / 2.0, stacked, partialTick);
+            graphics.drawString(font, FEMALE, x, y + (int) middle / 2 - font.lineHeight / 2, Print.FADED_INK, false);
+            graphics.drawString(font, MALE, x, y + (int) (middle + height) / 2 - font.lineHeight / 2, Print.FADED_INK, false);
+        }
+        else
+        {
+            double middle = width * share(female, male);
+            draw(graphics, female, x + (middle + SIGN_WIDTH) / 2.0, y + height / 2.0, beside, partialTick);
+            draw(graphics, male, x + (middle + width + SIGN_WIDTH) / 2.0, y + height / 2.0, beside, partialTick);
+            graphics.drawString(font, FEMALE, x, y, Print.FADED_INK, false);
+            graphics.drawString(font, MALE, x + (int) middle, y, Print.FADED_INK, false);
+        }
+    }
+
+    private static double share(WildFish one, WildFish other)
+    {
+        return one.length() / (one.length() + other.length());
+    }
+
+    /** Pixels per block at which this fish just fits. */
+    private static double scale(WildFish fish, double width, double height)
+    {
+        return Math.min(width / (1.05 * fish.lengthInBlocks()), height / (1.3 * fish.getBbHeight()));
+    }
+
+    private void draw(GuiGraphics graphics, WildFish fish, double x, double y, double scale, float partialTick)
+    {
+        turn(fish, SIDE + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
 
         PoseStack pose = graphics.pose();
         pose.pushPose();
-        pose.translate(x + width / 2.0, y + height / 2.0, IN_FRONT_OF_PAGE);
+        pose.translate(x, y, IN_FRONT_OF_PAGE);
         // On a screen, down is up. Only the matrix of places: mirrored normals would light the fish from inside.
         pose.last().pose().scale((float) scale, (float) scale, (float) -scale);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-        pose.translate(0.0, -this.fish.getBbHeight() / 2.0, 0.0);
+        pose.translate(0.0, -fish.getBbHeight() / 2.0, 0.0);
 
         graphics.flush();
         RenderSystem.setShaderLights(LIGHT, SECOND_LIGHT);
@@ -71,7 +136,7 @@ final class Portrait
             RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
-        RenderSystem.runAsFancy(() -> dispatcher.render(this.fish, 0.0, 0.0, 0.0, 0.0F, partialTick, pose, graphics.bufferSource(), LightTexture.FULL_BRIGHT));
+        RenderSystem.runAsFancy(() -> dispatcher.render(fish, 0.0, 0.0, 0.0, 0.0F, partialTick, pose, graphics.bufferSource(), LightTexture.FULL_BRIGHT));
         graphics.flush();
         dispatcher.setRenderShadow(true);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -79,13 +144,13 @@ final class Portrait
         pose.popPose();
     }
 
-    private void turn(float yaw)
+    private static void turn(WildFish fish, float yaw)
     {
-        this.fish.setYRot(yaw);
-        this.fish.yRotO = yaw;
-        this.fish.yBodyRot = yaw;
-        this.fish.yBodyRotO = yaw;
-        this.fish.yHeadRot = yaw;
-        this.fish.yHeadRotO = yaw;
+        fish.setYRot(yaw);
+        fish.yRotO = yaw;
+        fish.yBodyRot = yaw;
+        fish.yBodyRotO = yaw;
+        fish.yHeadRot = yaw;
+        fish.yHeadRotO = yaw;
     }
 }

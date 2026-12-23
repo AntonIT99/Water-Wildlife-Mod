@@ -1,17 +1,25 @@
 package com.wolffsmod.waterwildlife.client;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.client.mesh.MeshModelFactory;
 import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.item.FishStacks;
+import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
+import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import software.bernie.geckolib.loading.object.BakedModelFactory;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+
+import java.util.List;
 
 /** Client setup that both versions share. */
 public final class WildlifeClient
@@ -36,6 +44,8 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.MEDITERRANEAN_RAINBOW_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_rainbow_wrasse")));
         sink.register(WildlifeEntities.SALEMA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("salema")));
         sink.register(WildlifeEntities.DUSKY_GROUPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dusky_grouper")));
+        sink.register(WildlifeEntities.YELLOWMOUTH_BARRACUDA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellowmouth_barracuda")));
+        sink.register(WildlifeEntities.RED_SCORPIONFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_scorpionfish")));
         sink.register(WildlifeEntities.OCELLARIS_CLOWNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ocellaris_clownfish")));
         sink.register(WildlifeEntities.REGAL_BLUE_TANG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("regal_blue_tang")));
         sink.register(WildlifeEntities.MOORISH_IDOL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("moorish_idol")));
@@ -54,6 +64,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.TAMBAQUI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tambaqui")));
         sink.register(WildlifeEntities.REDTAIL_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("redtail_catfish")));
         sink.register(WildlifeEntities.ARAPAIMA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arapaima")));
+    }
+
+    /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */
+    public static void registerItemProperties()
+    {
+        for (WildSpecies species : WildlifeEntities.species())
+        {
+            if (species.biology().maleLength() == FishBiology.ONE_COLOUR)
+                continue;
+            for (Item item : List.of(WildlifeItems.fish(species), WildlifeItems.bucket(species)))
+                ItemProperties.register(item, WaterWildlife.id("male"), (stack, level, holder, seed) -> FishStacks.isMale(species, stack) ? 1.0F : 0.0F);
+        }
     }
 
     /** Called when the server sends what this player knows. */

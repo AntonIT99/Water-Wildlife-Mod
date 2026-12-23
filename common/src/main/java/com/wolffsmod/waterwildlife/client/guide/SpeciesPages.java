@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.client.guide;
 
+import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
@@ -10,14 +11,15 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 
 import java.util.List;
 import java.util.Locale;
 
 /**
  * The two pages of a species: on the left the animal and what the player has had to do with it, on the
- * right the facts. They follow from its {@link FishBiology} and habitat, all but one short text. What is
- * only an estimate there, such as speeds and the size of shoals, is not told as a fact here.
+ * right the facts. They follow from its {@link FishBiology}, habitat and {@link FieldNotes}, all but one short
+ * text. What is only an estimate there, such as speeds and the size of shoals, is not told as a fact here.
  */
 final class SpeciesPages
 {
@@ -60,15 +62,16 @@ final class SpeciesPages
     {
         page.heading(Component.translatable(KEY + "lives_in"));
         page.fact(GuideScreen.waters(species));
-        page.space(4);
     }
 
     private static void printFacts(Print page, WildSpecies species)
     {
         FishBiology biology = species.biology();
+        FieldNotes notes = species.notes();
         printWaters(page, species);
-        page.heading(Component.translatable(KEY + "climate"));
-        page.fact(climate(Climate.of(species.habitat())));
+        if (notes.isDepthKnown())
+            page.fact(notes.shallowest() == 0 ? Component.translatable(KEY + "depth.down_to", notes.deepest()) : Component.translatable(KEY + "depth.range", notes.shallowest(), notes.deepest()));
+        page.fact(Component.translatable(KEY + "climate", climate(Climate.of(species.habitat()))));
         page.space(4);
         page.heading(Component.translatable(KEY + "size"));
         page.fact(Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength()))));
@@ -77,9 +80,15 @@ final class SpeciesPages
         page.heading(Component.translatable(KEY + "way_of_life"));
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
-        page.fact(Component.translatable(KEY + "level." + name(biology.swimLevel())));
+        page.fact(Component.translatable(KEY + (biology.swimStyle() == SwimStyle.RESTING ? "level.on_bottom" : "level." + name(biology.swimLevel()))));
         if (biology.hunting() != null)
-            page.fact(Component.translatable(KEY + (biology.swimStyle() == SwimStyle.LURKING ? "hunts.lurking" : "hunts")));
+            page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
+        page.fact(Component.translatable(KEY + "eats", food(notes)));
+    }
+
+    private static Component food(FieldNotes notes)
+    {
+        return ComponentUtils.formatList(notes.food(), Component.literal(", "), food -> Component.translatable(KEY + "food." + name(food)));
     }
 
     private static Component climate(List<Climate> climates)

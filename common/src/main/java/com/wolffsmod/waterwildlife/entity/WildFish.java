@@ -4,7 +4,6 @@ import com.wolffsmod.waterwildlife.animation.Playback;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
-import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
@@ -15,6 +14,7 @@ import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.NightRestGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
@@ -167,6 +167,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         {
             case CRUISING -> new CruiseGoal(this);
             case LURKING -> new LurkGoal(this);
+            case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
         });
     }
@@ -774,7 +775,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         String movement;
         if (this.inBook)
-            movement = biology().swimStyle() == SwimStyle.LURKING ? "idle" : "swim";
+            movement = biology().swimStyle().liesInWait() ? "idle" : "swim";
         else if (!isInWater())
             movement = "flop";
         else if (this.visibleSpeed > biology().cruiseSpeed() * 3.0)

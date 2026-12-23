@@ -17,11 +17,19 @@ Waters that remember.
 
 The field guide.
 
-- A book, made from a book and an ink sac, that fills in as you watch and catch animals: names, waters, climate, size, way
-  of life, and your own longest catch of each species. Species you have not seen yet are dark outlines.
+- A book, made from a book and an ink sac, that fills in as you watch and catch animals: names, waters, depth, climate, size,
+  way of life, food, and your own longest catch of each species. Where male and female look different, it shows both.
+  Species you have not seen yet are dark outlines.
 - Keep a wild fish in view for a moment to note it down; a spyglass helps from afar. What you know stays with you, even
   if you die or lose the book.
 - Six advancements in a tab of their own.
+
+New animals along lukewarm coasts.
+
+- Yellowmouth barracuda: long silver hunters that roam open water in schools.
+- Red scorpionfish: lies still on the bottom, hard to see, and snaps at small fish that come too near. Its spines are venomous,
+  so mind where you put your feet.
+- Male rainbow wrasses and parrotfish have icons of their own, as items and in the bucket.
 
 ## 0.2.0 – not published yet
 

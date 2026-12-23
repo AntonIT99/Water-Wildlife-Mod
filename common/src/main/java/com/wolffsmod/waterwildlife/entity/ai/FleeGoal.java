@@ -1,7 +1,9 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
@@ -18,14 +20,18 @@ public class FleeGoal extends Goal
     private static final int SEARCH_INTERVAL = 10;
     private static final double PLAYER_DISTANCE = 1.8;
     private static final double SNEAKING_PLAYER_DISTANCE = 0.8;
+    /** One that lies on the bottom trusts its camouflage until it is nearly touched. */
+    private static final double TRUST = 0.4;
 
     private final WildFish fish;
+    private final double fear;
     private int untilLook;
     private int untilSearch;
 
     public FleeGoal(WildFish fish)
     {
         this.fish = fish;
+        this.fear = fish.biology().swimStyle() == SwimStyle.RESTING ? TRUST : 1.0;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -37,8 +43,8 @@ public class FleeGoal extends Goal
         if (this.untilLook-- > 0)
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
-        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), PLAYER_DISTANCE, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
-        if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.fish) > SNEAKING_PLAYER_DISTANCE * SNEAKING_PLAYER_DISTANCE)
+        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+        if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.fish) > Mth.square(SNEAKING_PLAYER_DISTANCE * this.fear))
             return false;
         this.fish.startle(player.position());
         return true;
