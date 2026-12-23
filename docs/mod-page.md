@@ -111,6 +111,12 @@ machines: just vanilla waters that feel alive.
 | Ruffe, *Gymnocephalus cernua* | Cold and temperate lakes and rivers, near the bottom | 5–25 cm |
 | Common rudd, *Scardinius erythrophthalmus* | Cold and temperate lakes and swamps, sometimes rivers | 8–45 cm |
 | Lake char, *Salvelinus umbla* | Deep, cold lakes, near the bottom | 12–70 cm |
+| Humphead wrasse, *Cheilinus undulatus* | Warm coasts and seas, near the bottom | 40–200 cm |
+| Giant trevally, *Caranx ignobilis* | Warm coasts and seas, in open water | 40–140 cm |
+| Long-spine porcupinefish, *Diodon holocanthus* | Warm coasts, near the bottom, at night | 9–35 cm |
+| Ribbon eel, *Rhinomuraena quaesita* | Warm coasts, in a burrow in the sand | 65–120 cm |
+| Mahi-mahi, *Coryphaena hippurus* | Lukewarm and warm open seas, near the surface | 45–160 cm |
+| Spotted garden eel, *Heteroconger hassi* | Warm coasts, in burrows in the sand | 18–40 cm |
 
 More are on the way.
 
@@ -120,7 +126,7 @@ More are on the way.
   plants, then strike at smaller fish. Scorpionfish and lingcod lie on the rocks and hope you overlook them. Clownfish
   never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
   and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
-  gulp. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
+  gulp. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
   and gar. Where a region has few species yet, others fill in.

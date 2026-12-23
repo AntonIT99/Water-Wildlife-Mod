@@ -290,6 +290,22 @@ public final class WildlifeItems
     public static final TagKey<Item> PLANT_FISH_FOOD = TagKey.create(Registries.ITEM, WaterWildlife.id("fish_food/plant"));
     public static final TagKey<Item> ANIMAL_FISH_FOOD = TagKey.create(Registries.ITEM, WaterWildlife.id("fish_food/animal"));
 
+    public static final Supplier<Item> HUMPHEAD_WRASSE_SPAWN_EGG = ItemRegistry.spawnEgg("humphead_wrasse_spawn_egg", WildlifeEntities.HUMPHEAD_WRASSE, Species.HUMPHEAD_WRASSE.scientificName(),
+        0x5E8F86, 0x2F4F6A);
+
+    public static final Supplier<Item> GIANT_TREVALLY_SPAWN_EGG = ItemRegistry.spawnEgg("giant_trevally_spawn_egg", WildlifeEntities.GIANT_TREVALLY, Species.GIANT_TREVALLY.scientificName(), 0xAEB9BE,
+        0x23282E);
+
+    public static final Supplier<Item> LONGSPINE_PORCUPINEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("longspine_porcupinefish_spawn_egg", WildlifeEntities.LONGSPINE_PORCUPINEFISH,
+        Species.LONGSPINE_PORCUPINEFISH.scientificName(), 0xD8C79A, 0x4A3426);
+
+    public static final Supplier<Item> RIBBON_EEL_SPAWN_EGG = ItemRegistry.spawnEgg("ribbon_eel_spawn_egg", WildlifeEntities.RIBBON_EEL, Species.RIBBON_EEL.scientificName(), 0x2257D6, 0xF5D21F);
+
+    public static final Supplier<Item> MAHI_MAHI_SPAWN_EGG = ItemRegistry.spawnEgg("mahi_mahi_spawn_egg", WildlifeEntities.MAHI_MAHI, Species.MAHI_MAHI.scientificName(), 0xE3C62B, 0x1F7FA8);
+
+    public static final Supplier<Item> SPOTTED_GARDEN_EEL_SPAWN_EGG = ItemRegistry.spawnEgg("spotted_garden_eel_spawn_egg", WildlifeEntities.SPOTTED_GARDEN_EEL,
+        Species.SPOTTED_GARDEN_EEL.scientificName(), 0xF1EDE0, 0x1E1A18);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -381,6 +397,7 @@ public final class WildlifeItems
             RED_SEA_PICASSO_TRIGGERFISH_SPAWN_EGG, KLUNZINGERS_WRASSE_SPAWN_EGG, INDIAN_OCEAN_CROCODILEFISH_SPAWN_EGG, EUROPEAN_PLAICE_SPAWN_EGG, SMALL_SPOTTED_CATSHARK_SPAWN_EGG,
             ATLANTIC_WOLFFISH_SPAWN_EGG, GARFISH_SPAWN_EGG, LUMPFISH_SPAWN_EGG, LESSER_SAND_EEL_SPAWN_EGG, MURRAY_COD_SPAWN_EGG, GOLDEN_PERCH_SPAWN_EGG, MURRAY_RIVER_RAINBOWFISH_SPAWN_EGG,
             AUSTRALIAN_LUNGFISH_SPAWN_EGG, EEL_TAILED_CATFISH_SPAWN_EGG, BARRAMUNDI_SPAWN_EGG, BROOK_TROUT_SPAWN_EGG, TOPMOUTH_GUDGEON_SPAWN_EGG, LAKE_CONSTANCE_WHITEFISH_SPAWN_EGG,
-            EUROPEAN_CHUB_SPAWN_EGG, COMMON_DACE_SPAWN_EGG, RUFFE_SPAWN_EGG, COMMON_RUDD_SPAWN_EGG, LAKE_CHAR_SPAWN_EGG);
+            EUROPEAN_CHUB_SPAWN_EGG, COMMON_DACE_SPAWN_EGG, RUFFE_SPAWN_EGG, COMMON_RUDD_SPAWN_EGG, LAKE_CHAR_SPAWN_EGG, HUMPHEAD_WRASSE_SPAWN_EGG, GIANT_TREVALLY_SPAWN_EGG,
+            LONGSPINE_PORCUPINEFISH_SPAWN_EGG, RIBBON_EEL_SPAWN_EGG, MAHI_MAHI_SPAWN_EGG, SPOTTED_GARDEN_EEL_SPAWN_EGG);
     }
 }

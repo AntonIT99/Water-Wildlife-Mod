@@ -4,6 +4,7 @@ import com.wolffsmod.waterwildlife.biology.Breeding;
 import com.wolffsmod.waterwildlife.biology.Broods;
 import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -123,6 +124,7 @@ final class SpeciesPages
         {
             case RESTING -> "on_bottom";
             case CRAWLING -> "crawling";
+            case BURROWING -> "burrowing";
             default -> name(biology.swimLevel());
         };
     }
@@ -133,6 +135,8 @@ final class SpeciesPages
             return "alone";
         if (biology.solitaryLength() != FishBiology.NEVER_SOLITARY)
             return "shoal_when_young";
+        if (biology.swimStyle() == SwimStyle.BURROWING)
+            return "colony";
         // A pair of angelfish or the few clownfish of one anemone are no shoal.
         if (biology.maxShoal() <= 2)
             return "pair";

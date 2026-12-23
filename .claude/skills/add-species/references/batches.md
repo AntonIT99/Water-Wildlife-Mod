@@ -33,6 +33,8 @@ session edits them, or the agents overwrite each other.
   its own way, and that had to be merged by hand. Ask that session to commit it on its own first, and base your branch on that
   commit. State what you change yourself with `--shared`; `join` again when that changes.
 - Put shared code into a commit of its own, before the species. It is easier to rebase, and others can use it early.
+- Create the worktree **before** the agents start, and give them its path. Whoever switches branches or stashes in a shared
+  checkout takes their files away while they write. If it happened, compare each generator's output with the files it left.
 
 Look whether the user has pictures of the species, and give them to the agent as `user.jpg`: that is the fish they expect.
 

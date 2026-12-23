@@ -130,6 +130,9 @@
     "garibaldi": {
       "trigger": "minecraft:impossible"
     },
+    "giant_trevally": {
+      "trigger": "minecraft:impossible"
+    },
     "golden_mahseer": {
       "trigger": "minecraft:impossible"
     },
@@ -143,6 +146,9 @@
       "trigger": "minecraft:impossible"
     },
     "haddock": {
+      "trigger": "minecraft:impossible"
+    },
+    "humphead_wrasse": {
       "trigger": "minecraft:impossible"
     },
     "indian_ocean_crocodilefish": {
@@ -169,7 +175,13 @@
     "longnose_gar": {
       "trigger": "minecraft:impossible"
     },
+    "longspine_porcupinefish": {
+      "trigger": "minecraft:impossible"
+    },
     "lumpfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "mahi_mahi": {
       "trigger": "minecraft:impossible"
     },
     "mediterranean_damselfish": {
@@ -250,6 +262,9 @@
     "regal_blue_tang": {
       "trigger": "minecraft:impossible"
     },
+    "ribbon_eel": {
+      "trigger": "minecraft:impossible"
+    },
     "ruffe": {
       "trigger": "minecraft:impossible"
     },
@@ -266,6 +281,9 @@
       "trigger": "minecraft:impossible"
     },
     "sohal_surgeonfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "spotted_garden_eel": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {

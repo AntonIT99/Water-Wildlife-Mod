@@ -221,8 +221,8 @@ public final class Bait
     private boolean couldCome(WildFish fish)
     {
         return fish.isAlive() && fish.isWild() && fish.isInWater() && fish.threat() == null && !fish.isCaught() && fish.bait() == null && !fish.isHunting() && !this.asked.contains(fish)
-        // It does not leave the ground for a bait under the surface.
-            && fish.biology().swimStyle() != SwimStyle.CRAWLING;
+        // These do not leave the ground for a bait under the surface.
+            && fish.biology().swimStyle() != SwimStyle.CRAWLING && fish.biology().swimStyle() != SwimStyle.BURROWING;
     }
 
     /** Vanilla has waited long enough. Who bites? */

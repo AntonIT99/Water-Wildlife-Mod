@@ -1,0 +1,19 @@
+package com.wolffsmod.waterwildlife.entity;
+
+/** What an animal does with its body, apart from swimming. The clients are told, for they cannot see it from its movements. */
+public enum Posture
+{
+    /** Swims, lies or creeps, as anything does most of the time. */
+    FREE,
+    /** Stands in its burrow with its front part out. */
+    PEERING,
+    /** Is in its burrow, all of it. */
+    HIDDEN,
+    /** Has blown itself up. */
+    INFLATED;
+
+    public boolean isInBurrow()
+    {
+        return this == PEERING || this == HIDDEN;
+    }
+}

@@ -43,6 +43,8 @@ public class WildFishRenderer<T extends WildFish> extends PosedRenderer<T>
     public void render(T fish, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light)
     {
         this.far = lengthOnScreen(fish) < FAR_BELOW;
+        // Read right after this. One that has gone into the ground would leave its shadow behind.
+        this.shadowRadius = fish.isHidden() ? 0.0F : SHADOW_RADIUS;
         super.render(fish, yaw, partialTick, poseStack, buffers, light);
     }
 

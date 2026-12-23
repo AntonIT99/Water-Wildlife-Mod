@@ -12,7 +12,9 @@ public enum SwimStyle
     /** Lies on the bottom, trusting its camouflage, and seldom moves to another place. */
     RESTING,
     /** Creeps over the bottom, with many stops, and only swims to escape. */
-    CRAWLING;
+    CRAWLING,
+    /** Stands in a hole in soft ground with its front part out, and withdraws into it from danger and to rest. */
+    BURROWING;
 
     /** Whether it keeps still and lets its food come close. */
     public boolean liesInWait()

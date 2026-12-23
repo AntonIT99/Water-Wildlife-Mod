@@ -60,7 +60,7 @@ public final class Watching
     /** Whether something is in this player's view now, and close enough to make out. */
     static boolean sees(ServerPlayer player, WildFish fish)
     {
-        return !player.isSpectator() && isInCone(player, fish) && player.hasLineOfSight(fish);
+        return !player.isSpectator() && !fish.isHidden() && isInCone(player, fish) && player.hasLineOfSight(fish);
     }
 
     /** One fish of each species in view. */
@@ -71,7 +71,7 @@ public final class Watching
         double width = range * Math.sin(angle(player) * Mth.DEG_TO_RAD);
         AABB view = new AABB(eye, eye.add(player.getLookAngle().scale(range))).inflate(width);
         Map<WildSpecies, WildFish> seen = new HashMap<>();
-        for (WildFish fish : player.level().getEntitiesOfClass(WildFish.class, view, fish -> fish.isAlive() && fish.isWild() && isInCone(player, fish)))
+        for (WildFish fish : player.level().getEntitiesOfClass(WildFish.class, view, fish -> fish.isAlive() && fish.isWild() && !fish.isHidden() && isInCone(player, fish)))
             // The line of sight costs most, and one fish of a shoal is enough.
             if (!seen.containsKey(fish.species()) && player.hasLineOfSight(fish))
                 seen.put(fish.species(), fish);

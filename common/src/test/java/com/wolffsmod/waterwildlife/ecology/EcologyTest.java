@@ -292,7 +292,8 @@ class EcologyTest
         for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,
             Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT, Species.SEA_GOLDIE_HABITAT, Species.POWDER_BLUE_TANG_HABITAT, Species.COMMON_BLUESTRIPE_SNAPPER_HABITAT,
             Species.ORIENTAL_SWEETLIPS_HABITAT, Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT, Species.RED_SEA_CLOWNFISH_HABITAT, Species.BLUECHEEK_BUTTERFLYFISH_HABITAT,
-            Species.SOHAL_SURGEONFISH_HABITAT, Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT, Species.KLUNZINGERS_WRASSE_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT))
+            Species.SOHAL_SURGEONFISH_HABITAT, Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT, Species.KLUNZINGERS_WRASSE_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT,
+            Species.HUMPHEAD_WRASSE_HABITAT, Species.GIANT_TREVALLY_HABITAT, Species.LONGSPINE_PORCUPINEFISH_HABITAT, Species.RIBBON_EEL_HABITAT, Species.SPOTTED_GARDEN_EEL_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
@@ -340,11 +341,23 @@ class EcologyTest
     }
 
     @Test
-    void tunaRoamsOpenWarmWater()
+    void tunaAndMahiMahiRoamOpenWarmWater()
     {
-        Habitat tuna = Species.YELLOWFIN_TUNA_HABITAT;
-        assertTrue(tuna.accepts(WaterKind.SEA, 1.0, 1000) && tuna.accepts(WaterKind.SEA, 0.75, 1000) && tuna.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
-        assertFalse(tuna.accepts(WaterKind.COAST, 1.0, 1000) || tuna.accepts(WaterKind.SEA, 0.5, 1000) || tuna.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        for (Habitat habitat : List.of(Species.YELLOWFIN_TUNA_HABITAT, Species.MAHI_MAHI_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 1.0, 1000) || habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        }
+    }
+
+    /** A dozen of these giants around one player would be the opposite of rare. */
+    @Test
+    void humpheadWrassesNeverFillAReef()
+    {
+        List<Fish> reef = List.of(new Fish("oriental_sweetlips", Species.ORIENTAL_SWEETLIPS_HABITAT), new Fish("humphead_wrasse", Species.HUMPHEAD_WRASSE_HABITAT));
+        for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
+            for (int x = 0; x < 500; x++)
+                Community.of(1L, x, 3, kind, 1.0, 300, Realms.MIXED, reef).forEach((fish, share) -> assertTrue(share < 0.4 || fish.id().equals("oriental_sweetlips")));
     }
 
     @Test

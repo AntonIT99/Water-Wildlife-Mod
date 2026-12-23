@@ -69,7 +69,7 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
-| Swims about, hangs in wait, lies on the bottom, creeps over it, or stays at one home such as an anemone | `SwimStyle` |
+| Swims about, hangs in wait, lies on the bottom, creeps over it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
@@ -115,6 +115,13 @@ bones and movements, and `WildFish` needs a look too. Settle that first, and tel
 species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
 takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how
 each movement goes.
+
+Some animals need movements beyond the usual ones, which `WildFish` plays by the `Posture`. Ask for them in the brief:
+
+- `SwimStyle.BURROWING`: `burrow` (front part out, y = 0 is the ground, the body crosses it at the origin) and `hide` (all of it
+  below y = 0). Ask how high it stands out as a share of its length; the box that can be hit takes 0.3.
+- `BodyPlan.PORCUPINEFISH`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
+  because icons draw the model without any movement.
 
 ## 3. Write the species
 

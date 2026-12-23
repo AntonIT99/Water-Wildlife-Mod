@@ -8,6 +8,7 @@ import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
@@ -106,6 +107,15 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private static final int INK_PARTICLES = 24;
     /** The least part of an item that a fish eats. */
     private static final double SMALLEST_BITE = 0.1;
+    /** How high an animal stands out of its burrow and how far it leans forward, as shares of its length: between ribbon and garden eel. */
+    private static final double STANDS_OUT = 0.3;
+    private static final double LEANS_OUT = 0.2;
+    /** Across a porcupinefish that has blown itself up, with its spines, as a share of its length. */
+    private static final double BALL = 0.82;
+    /** How long it takes to calm down once the danger is over. */
+    private static final int LONGEST_INFLATED = 100;
+    private static final double INFLATED_SPEED = 0.35;
+    private static final Posture[] POSTURES = Posture.values();
 
     @Nullable
     private WildFish leader;
@@ -131,6 +141,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     private int untilPrick;
     private int breathTicks;
     private int untilInk;
+    private int inflatedTicks;
     private int strikes;
     private int catches;
     private boolean fromBucket;
@@ -175,18 +186,23 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
             this.goalSelector.addGoal(1, new AirGoal(this));
-        if (biology().activity() != Activity.DAY_AND_NIGHT)
+        boolean burrows = biology().swimStyle() == SwimStyle.BURROWING;
+        if (biology().activity() != Activity.DAY_AND_NIGHT && !burrows)
             this.goalSelector.addGoal(2, new SleepGoal(this));
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
         this.goalSelector.addGoal(3, new FeedGoal(this));
-        this.goalSelector.addGoal(3, new CourtGoal(this));
-        this.goalSelector.addGoal(4, new ShoalGoal(this));
-        if (biology().swimStyle() == SwimStyle.CRUISING)
+        // Garden eels court from burrow to burrow, without leaving them.
+        if (!burrows)
+            this.goalSelector.addGoal(3, new CourtGoal(this));
+        // A colony is no shoal: each keeps to its own burrow.
+        this.goalSelector.addGoal(4, burrows ? new BurrowGoal(this) : new ShoalGoal(this));
+        if (burrows || biology().swimStyle() == SwimStyle.CRUISING)
             this.goalSelector.addGoal(5, new PaceGoal(this));
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
         {
-            case CRUISING -> new CruiseGoal(this);
+            // One that finds no ground to dig in has to swim on.
+            case CRUISING, BURROWING -> new CruiseGoal(this);
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
@@ -564,6 +580,11 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         this.threat = from;
         this.fleeTicks = 40 + this.random.nextInt(30);
+        if (biology().body() == BodyPlan.PORCUPINEFISH && isInWater() && !isCaught())
+        {
+            this.inflatedTicks = this.fleeTicks + LONGEST_INFLATED;
+            setPosture(Posture.INFLATED);
+        }
         if (hasInk() && level() instanceof ServerLevel level)
         {
             this.untilInk = INK_INTERVAL;
@@ -571,6 +592,30 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             level.sendParticles(ParticleTypes.SQUID_INK, getX(), getY(0.5), getZ(), INK_PARTICLES, spread, spread, spread, 0.02);
             playSound(SoundEvents.SQUID_SQUIRT, getSoundVolume(), getVoicePitch());
         }
+    }
+
+    // ---- posture
+
+    public Posture posture()
+    {
+        return POSTURES[syncedPosture()];
+    }
+
+    public void setPosture(Posture posture)
+    {
+        setSyncedPosture(posture.ordinal());
+    }
+
+    /** Whether nothing of it is to be seen, so that nobody can hit, hunt or watch it. */
+    public boolean isHidden()
+    {
+        return posture() == Posture.HIDDEN;
+    }
+
+    @Override
+    public boolean isPickable()
+    {
+        return !isHidden() && super.isPickable();
     }
 
     /** Whether it would leave a cloud of ink behind if something frightened it now. */
@@ -655,6 +700,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         {
             leaveShoal();
             getNavigation().stop();
+            setPosture(Posture.FREE);
         }
         this.momentum = Vec3.ZERO;
         this.heldTicks = LONGEST_UNHELD;
@@ -674,7 +720,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     @Override
     public boolean isPushable()
     {
-        return !isCaught() && super.isPushable();
+        return !isCaught() && !posture().isInBurrow() && super.isPushable();
     }
 
     /** Else prey and hunter would push each other away as long as the one is in the other's mouth. */
@@ -759,7 +805,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public float thrust(double speed)
     {
         double blocksPerTick = biology().cruiseSpeed() * lengthInBlocks() / TICKS_PER_SECOND;
-        return (float) (blocksPerTick * speed * getAttributeValue(Attributes.MOVEMENT_SPEED) * (1.0 - GLIDE));
+        double hindrance = posture() == Posture.INFLATED ? INFLATED_SPEED : 1.0;
+        return (float) (blocksPerTick * speed * hindrance * getAttributeValue(Attributes.MOVEMENT_SPEED) * (1.0 - GLIDE));
     }
 
     /** Fleeing speed as a multiple of cruising speed. */
@@ -771,7 +818,13 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     @Override
     public void travel(Vec3 input)
     {
-        if (isEffectiveAi() && isInWater())
+        if (posture().isInBurrow())
+        {
+            // Neither a current nor a blow moves it from there.
+            this.momentum = Vec3.ZERO;
+            setDeltaMovement(Vec3.ZERO);
+        }
+        else if (isEffectiveAi() && isInWater())
         {
             float yaw = getYRot() * Mth.DEG_TO_RAD;
             Vec3 push = new Vec3(-Mth.sin(yaw) * input.z, input.y, Mth.cos(yaw) * input.z).scale(getSpeed());
@@ -803,6 +856,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.untilInk--;
         if (level() instanceof ServerLevel level)
             this.keeping.tick(level);
+        if (this.inflatedTicks > 0 && --this.inflatedTicks == 0)
+            setPosture(Posture.FREE);
         if (biology().body() != BodyPlan.OCTOPUS && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -823,6 +878,15 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     {
         if (this.moving)
             return getDimensions(getPose()).makeBoundingBox(position());
+        Posture posture = posture();
+        if (posture == Posture.INFLATED)
+            return AABB.ofSize(position().add(0.0, 0.5 * BALL * lengthInBlocks(), 0.0), BALL * lengthInBlocks(), BALL * lengthInBlocks(), BALL * lengthInBlocks());
+        if (posture.isInBurrow())
+        {
+            Vec3 middle = position().add(Vec3.directionFromRotation(0.0F, getYRot()).scale(0.5 * LEANS_OUT * lengthInBlocks()));
+            double across = 1.2 * LEANS_OUT * lengthInBlocks();
+            return AABB.ofSize(middle.add(0.0, 0.5 * STANDS_OUT * lengthInBlocks(), 0.0), across, STANDS_OUT * lengthInBlocks(), across);
+        }
         double length = bodyLength();
         double width = lengthInBlocks() * biology().bodyWidth();
         double yaw = getYRot() * Mth.DEG_TO_RAD;
@@ -878,6 +942,13 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             movement = biology().swimStyle().liesInWait() ? "idle" : "swim";
         else if (!isInWater())
             movement = "flop";
+        else if (posture() != Posture.FREE)
+            movement = switch (posture())
+            {
+                case PEERING -> "burrow";
+                case HIDDEN -> "hide";
+                default -> "puffed";
+            };
         else if (this.visibleSpeed > biology().cruiseSpeed() * 3.0)
             movement = "dart";
         else

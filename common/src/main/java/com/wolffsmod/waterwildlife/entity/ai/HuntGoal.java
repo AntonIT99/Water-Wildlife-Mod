@@ -86,7 +86,7 @@ public class HuntGoal extends Goal
     private boolean isPrey(WildFish other)
     {
         // Kept fish are the player's own, and a hunter in the next pond must not take them unless the player wants it so.
-        return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught()
+        return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught() && !other.isHidden()
             && this.hunting.suits(this.fish.length(), other.length());
     }
 
@@ -154,7 +154,7 @@ public class HuntGoal extends Goal
 
     private void stalk(WildFish target)
     {
-        if (this.phaseTicks > LONGEST_STALK || isLeftBehind() || target.distanceToSqr(this.fish) > Mth.square(LOST * this.sight) || !target.isInWater() || target.isCaught())
+        if (this.phaseTicks > LONGEST_STALK || isLeftBehind() || target.distanceToSqr(this.fish) > Mth.square(LOST * this.sight) || !target.isInWater() || target.isCaught() || target.isHidden())
         {
             giveUp(PAUSE_AFTER_LOSS);
             return;
@@ -196,8 +196,8 @@ public class HuntGoal extends Goal
             return;
         }
         double reach = 0.1 * this.fish.lengthInBlocks() + 0.35 * target.lengthInBlocks();
-        // Another hunter may have been faster.
-        if (!target.isCaught() && this.fish.mouth().distanceTo(middle(target)) < reach)
+        // Another hunter may have been faster, or the prey is in its burrow by now.
+        if (!target.isCaught() && !target.isHidden() && this.fish.mouth().distanceTo(middle(target)) < reach)
         {
             alarm(target);
             target.hold();

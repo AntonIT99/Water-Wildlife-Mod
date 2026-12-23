@@ -213,6 +213,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Ruffe, *Gymnocephalus cernua* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 5–25 cm, rarely to 29, mostly around 12 | Groups of 3–6 near the bottom, day and night |
 | Common rudd, *Scardinius erythrophthalmus* | Lakes, ponds, swamps and slow rivers of cold and temperate climates | 8–45 cm, rarely to 61.7, mostly around 20 | Shoals of 5–12 in open water by day; rests at night |
 | Lake char, *Salvelinus umbla* | Lakes of cold climates, from 4 m of depth | 12–70 cm, mostly around 30 | Groups of 2–5 near the bottom, alone from 45 cm; day and night |
+| Humphead wrasse, *Cheilinus undulatus* | Coasts and shallow seas of warm oceans, from 5 m of depth | 40–200 cm, rarely to 229, mostly around 90 | Alone near the bottom by day; rests at night |
+| Giant trevally, *Caranx ignobilis* | Coasts and shallow seas of warm oceans, from 5 m of depth | 40–140 cm, rarely to 170, mostly around 90 | In open water by day and by night, small ones in schools, alone from 60 cm; from 100 cm nearly black males. Hunts fish up to 35 % of its own length |
+| Long-spine porcupinefish, *Diodon holocanthus* | Coasts and shallow seas of warm oceans | 9–35 cm, rarely to 50, mostly around 19 | Alone near the bottom at night; rests by day. Swells into a ball of spines when frightened |
+| Ribbon eel, *Rhinomuraena quaesita* | Coasts and shallow seas of warm oceans | 65–120 cm, rarely to 130, mostly around 93 | Alone; looks out of its burrow in the sand by day; below 94 cm blue males, above it yellow females |
+| Mahi-mahi, *Coryphaena hippurus* | Open and deep seas of lukewarm and warm oceans, from 8 m of depth | 45–160 cm, rarely to 210, mostly around 95 | Schools of 3–6 near the surface, day and night; from 105 cm males with a high forehead. Hunts fish up to 30 % of its own length |
+| Spotted garden eel, *Heteroconger hassi* | Coasts and shallow seas of warm oceans, from 3 m of depth | 18–40 cm, mostly around 33 | Colonies of 7–14 that stand in their burrows in the sand by day and withdraw from anyone who comes near |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -241,9 +247,16 @@ as all do for their rest. `CRAWLING` moves over the ground from place to place, 
 swims only to flee. Species that are active at night compare twelve places before they rest and take the one with the most walls and roof
 around it.
 
+`BURROWING` animals live in a hole in sand, gravel, clay or dirt (`entity/ai/BurrowGoal`). The hole is no block; the model has the
+movements `burrow` and `hide`, in which y = 0 is the ground. The front part stands out and faces the current, which turns once
+around in 40 minutes. They withdraw when hurt, at their time of rest, and from players: at 3.5 blocks if they live in a colony, else at
+1.8, and less than half of that if the player sneaks. Hidden ones cannot be hit, hunted or noted in the field guide. Without such
+ground they swim about. They do not come to a bait. The `Posture` of an animal tells the clients about all this.
+
 `body` in `FishBiology` says what kind of animal it is. An `OCTOPUS` counts its length to the tip of a stretched arm but takes up only
 three fifths of that, leaves ink when frightened, at most every 30 seconds, does not leap on land, does not come up to a bait and is
-cut into arms instead of fillets.
+cut into arms instead of fillets. A `PORCUPINEFISH` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
+is itself again five seconds after the danger is over. That keeps no hunter off yet.
 
 ### Breathing air
 

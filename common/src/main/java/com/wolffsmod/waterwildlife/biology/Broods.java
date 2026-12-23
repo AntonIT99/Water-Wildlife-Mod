@@ -244,6 +244,18 @@ public final class Broods
         published(broods, "zander", SpawningPlace.BOTTOM, 4.0);
         // Lab staging study, about 3 months; scatters over gravel, often near plants.
         published(broods, "zebrafish", SpawningPlace.BOTTOM, 0.25);
+        // Pardee et al. 2021, Hawaii: males 2.8, females 4.4; FishBase: on seaward reefs and offshore banks.
+        published(broods, "giant_trevally", SpawningPlace.OPEN_WATER, 3.6);
+        // FishBase tm 5-7, Great Barrier Reef; spawns in groups of tens to more than a hundred.
+        published(broods, "humphead_wrasse", SpawningPlace.OPEN_WATER, 6.0);
+        // Estimate from its size; Florida Museum: males push the female to the surface, the eggs float.
+        estimated(broods, "longspine_porcupinefish", SpawningPlace.OPEN_WATER, 1.5);
+        // FishBase: 4-5 months, eggs and larvae drift in the open sea.
+        published(broods, "mahi_mahi", SpawningPlace.OPEN_WATER, 0.4);
+        // Estimate from its size; Reef Builders, spawning in an aquarium: floating eggs.
+        estimated(broods, "ribbon_eel", SpawningPlace.OPEN_WATER, 3.0);
+        // Estimate from its size; California Academy of Sciences: from burrow to burrow, the eggs drift away.
+        estimated(broods, "spotted_garden_eel", SpawningPlace.OPEN_WATER, 2.0);
         return Map.copyOf(broods);
     }
 }

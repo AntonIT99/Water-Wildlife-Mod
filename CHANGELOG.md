@@ -90,6 +90,15 @@ New animals in fresh water: six fish of Australia, the first of Oceania.
 - Eel-tailed catfish: searches the bottom at night. Its spines sting whoever touches it.
 - Barramundi: a silver hunter of hot rivers and swamps that also lives along warm coasts.
 
+New animals of warm reefs and the open ocean.
+
+- Humphead wrasse: the largest of all wrasses, up to 2 m long, with thick lips and a hump on its forehead.
+- Giant trevally: a powerful silver hunter. Large males are nearly black.
+- Long-spine porcupinefish: out at night, and swells into a ball of spines when something frightens it.
+- Ribbon eel: looks out of its burrow in the sand. Small ones are blue males, large ones yellow females.
+- Mahi-mahi: golden schools right below the surface of the open sea. Bulls have a high, steep forehead.
+- Spotted garden eel: whole colonies stand in the sand like grass and sink away when you come near. Sneak up on them.
+
 ## 0.3.0 – not published yet
 
 The field guide.

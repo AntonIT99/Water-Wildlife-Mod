@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.world;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.Realm;
@@ -272,7 +273,7 @@ public final class WildlifeSpawner
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
-                Vec3 place = findPlace(level, region.survey, species.habitat(), arriving);
+                Vec3 place = findPlace(level, region.survey, species, arriving);
                 if (place != null && spawnGroup(level, species, place, Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
                     return;
             }
@@ -298,8 +299,9 @@ public final class WildlifeSpawner
     }
 
     @Nullable
-    private static Vec3 findPlace(ServerLevel level, WaterSurvey survey, Habitat habitat, boolean arriving)
+    private static Vec3 findPlace(ServerLevel level, WaterSurvey survey, WildSpecies species, boolean arriving)
     {
+        Habitat habitat = species.habitat();
         List<WaterSurvey.Column> columns = survey.columns();
         if (columns.isEmpty())
             return null;
@@ -309,6 +311,13 @@ public final class WildlifeSpawner
             return null;
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
         double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
+        if (species.biology().swimStyle() == SwimStyle.BURROWING)
+        {
+            // Right above the ground, where its burrow is. The way down would take such a small animal minutes.
+            if (column.depth() > habitat.deepest())
+                return null;
+            below = column.depth() - 0.3;
+        }
         Vec3 place = new Vec3(column.x() + random.nextDouble(), column.surface() - below, column.z() + random.nextDouble());
         BlockPos pos = BlockPos.containing(place);
         // The chunk first: asking about a block in one that is not loaded would load it.

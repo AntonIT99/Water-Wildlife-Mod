@@ -7,6 +7,7 @@ import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
+import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -398,6 +399,70 @@ public final class WildlifeGameTests
         {
             helper.assertTrue(fish.getY() - bottom < 0.02, "It is " + (fish.getY() - bottom) + " blocks above the bottom");
             helper.assertTrue(places.size() > 60 && places.get(places.size() - 60).distanceTo(fish.position()) < 0.01, "It does not lie still");
+        });
+    }
+
+    /** On two patches of clay, the only ground here that they can dig in. Sand would fall out of the tank. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.burrows", timeoutTicks = 2400)
+    public static void gardenEelsWithdrawFromPlayers(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        level.setDayTime(NOON);
+        level.updateSkyBrightness();
+        // So small that a player in the middle is near all of the colony, and so far apart that each keeps to its own.
+        for (int x = 0; x < 5; x++)
+        {
+            for (int z = 8; z <= 12; z++)
+            {
+                helper.setBlock(new BlockPos(3 + x, 1, z), Blocks.CLAY);
+                helper.setBlock(new BlockPos(13 + x, 1, z), Blocks.CLAY);
+            }
+        }
+        double ground = helper.absoluteVec(new Vec3(0.0, 2.0, 0.0)).y;
+        List<WildFish> colony = new ArrayList<>();
+        for (int i = 0; i < 5; i++)
+            colony.add(add(level, species("spotted_garden_eel"), helper.absoluteVec(new Vec3(3.5 + i, 3.5, 10.5)), 35.0));
+        WildFish ribbon = add(level, species("ribbon_eel"), helper.absoluteVec(new Vec3(15.5, 3.5, 10.5)), 90.0);
+        ServerPlayer[] player = new ServerPlayer[1];
+        helper.startSequence().thenWaitUntil(() ->
+        {
+            for (WildFish eel : colony)
+                helper.assertTrue(eel.posture() == Posture.PEERING && Math.abs(eel.getY() - ground) < 0.01,
+                    "A garden eel is " + eel.posture() + ", " + (eel.getY() - ground) + " blocks above the clay");
+            helper.assertTrue(ribbon.posture() == Posture.PEERING, "The ribbon eel is " + ribbon.posture());
+        }).thenExecute(() ->
+        {
+            // Nothing is afraid of a player in creative mode, as the others are.
+            player[0] = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(5.5, 2.5, 10.5)));
+        }).thenWaitUntil(() ->
+        {
+            for (WildFish eel : colony)
+                helper.assertTrue(eel.isHidden() && !eel.isPickable(), "A garden eel does not mind the player " + eel.distanceTo(player[0]) + " blocks away");
+            helper.assertTrue(ribbon.posture() == Posture.PEERING, "The ribbon eel fears a player far away");
+        }).thenExecute(() -> player[0].discard()).thenWaitUntil(() ->
+        {
+            for (WildFish eel : colony)
+                helper.assertTrue(eel.posture() == Posture.PEERING, "A garden eel does not come out again");
+        }).thenExecute(() -> ribbon.hurt(level.damageSources().generic(), 0.5F)).thenWaitUntil(() -> helper.assertTrue(ribbon.isHidden(), "The ribbon eel does not withdraw when hurt")).thenSucceed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 600)
+    public static void aPorcupinefishSwellsUpAndCalmsDown(GameTestHelper helper)
+    {
+        fill(helper);
+        WildFish fish = add(helper.getLevel(), species("longspine_porcupinefish"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 25.0);
+        helper.runAfterDelay(20, () ->
+        {
+            double calm = fish.getBoundingBox().getYsize();
+            fish.hurt(helper.getLevel().damageSources().generic(), 0.5F);
+            helper.assertTrue(fish.posture() == Posture.INFLATED, "It is not afraid");
+            helper.runAfterDelay(2, () -> helper.assertTrue(fish.getBoundingBox().getYsize() > 1.3 * calm, "It is no larger than before"));
+            helper.runAfterDelay(200, () ->
+            {
+                helper.assertTrue(fish.posture() == Posture.FREE, "It has not calmed down");
+                helper.succeed();
+            });
         });
     }
 
@@ -1227,7 +1292,11 @@ public final class WildlifeGameTests
 
     private static ServerPlayer player(GameTestHelper helper, Vec3 place)
     {
-        ServerPlayer player = TestPlayers.join(helper);
+        return place(helper, TestPlayers.join(helper), place);
+    }
+
+    private static ServerPlayer place(GameTestHelper helper, ServerPlayer player, Vec3 place)
+    {
         player.setNoGravity(true);
         player.teleportTo(place.x, place.y, place.z);
         // Usually the client's answer does this.

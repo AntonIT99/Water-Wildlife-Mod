@@ -352,4 +352,26 @@ class FishBiologyTest
         assertEquals(0.227, Species.RAINBOW_TROUT.massKilograms(28.0), 0.01);
         assertEquals(0.021, Species.GOLDEN_SHINER.massKilograms(12.0), 0.001);
     }
+
+    @Test
+    void warmOceanFishWeighWhatFishBaseSays()
+    {
+        assertEquals(2.8758, Species.HUMPHEAD_WRASSE.massKilograms(60.0), 0.02876);
+        assertEquals(14.1233, Species.GIANT_TREVALLY.massKilograms(100.0), 0.14123);
+        assertEquals(0.1156, Species.LONGSPINE_PORCUPINEFISH.massKilograms(15.0), 0.00116);
+        assertEquals(1.3262, Species.RIBBON_EEL.massKilograms(94.0), 0.01326);
+        assertEquals(6.7614, Species.MAHI_MAHI.massKilograms(100.0), 0.06761);
+        assertEquals(0.0815, Species.SPOTTED_GARDEN_EEL.massKilograms(40.0), 0.00081);
+        // The heaviest on record: 191 kg, 80 kg and 40 kg. The published length of 210 cm would make a mahi-mahi heavier than that.
+        assertTrue(Species.HUMPHEAD_WRASSE.massKilograms(229.0) < 191.0 && Species.GIANT_TREVALLY.massKilograms(170.0) < 80.0 && Species.MAHI_MAHI.massKilograms(160.0) < 40.0);
+    }
+
+    /** In the ribbon eel the small ones are the males, in the other two the large ones. */
+    @Test
+    void lengthTellsTheSexesOfWarmOceanFish()
+    {
+        assertTrue(Species.RIBBON_EEL.isMale(80.0) && !Species.RIBBON_EEL.isMale(110.0));
+        assertTrue(!Species.GIANT_TREVALLY.isMale(80.0) && Species.GIANT_TREVALLY.isMale(130.0));
+        assertTrue(!Species.MAHI_MAHI.isMale(80.0) && Species.MAHI_MAHI.isMale(130.0));
+    }
 }

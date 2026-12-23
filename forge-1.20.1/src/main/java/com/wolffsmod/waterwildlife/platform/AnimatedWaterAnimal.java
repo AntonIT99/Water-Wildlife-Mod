@@ -28,6 +28,7 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
 {
     private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> MOUTH_OPEN = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Byte> POSTURE = SynchedEntityData.defineId(AnimatedWaterAnimal.class, EntityDataSerializers.BYTE);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -70,12 +71,23 @@ public abstract class AnimatedWaterAnimal extends WaterAnimal implements GeoEnti
         this.entityData.set(MOUTH_OPEN, open);
     }
 
+    protected int syncedPosture()
+    {
+        return this.entityData.get(POSTURE);
+    }
+
+    protected void setSyncedPosture(int posture)
+    {
+        this.entityData.set(POSTURE, (byte) posture);
+    }
+
     @Override
     protected void defineSynchedData()
     {
         super.defineSynchedData();
         this.entityData.define(LENGTH, 0.0F);
         this.entityData.define(MOUTH_OPEN, false);
+        this.entityData.define(POSTURE, (byte) 0);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.animation;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
@@ -133,6 +134,18 @@ class PlaybackTest
                 clip.apply(clip.length() - 1.0E-5, 1.0F, last);
                 assertArrayEquals(first, last, 0.01F, movement);
             }
+        }
+    }
+
+    /** What an animal does with its body besides swimming. */
+    @ParameterizedTest
+    @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed"})
+    void posturesHaveTheirMovements(String species, String movement) throws IOException
+    {
+        String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";
+        try (Reader reader = new InputStreamReader(Objects.requireNonNull(PlaybackTest.class.getResourceAsStream(file), file), StandardCharsets.UTF_8))
+        {
+            assertNotSame(Clip.NONE, ClipSet.read(reader).get("animation." + species + "." + movement));
         }
     }
 }

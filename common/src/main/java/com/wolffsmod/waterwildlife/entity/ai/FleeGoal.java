@@ -41,6 +41,9 @@ public class FleeGoal extends Goal
     @Override
     public boolean canUse()
     {
+        // In its burrow it is safer than anywhere it could swim to.
+        if (this.fish.posture().isInBurrow())
+            return false;
         if (this.fish.threat() != null)
             return true;
         if (this.untilLook-- > 0)

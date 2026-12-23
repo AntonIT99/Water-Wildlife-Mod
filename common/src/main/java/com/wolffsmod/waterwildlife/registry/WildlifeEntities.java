@@ -40,11 +40,13 @@ import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
 import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.Garfish;
 import com.wolffsmod.waterwildlife.entity.Garibaldi;
+import com.wolffsmod.waterwildlife.entity.GiantTrevally;
 import com.wolffsmod.waterwildlife.entity.GoldenMahseer;
 import com.wolffsmod.waterwildlife.entity.GoldenPerch;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
 import com.wolffsmod.waterwildlife.entity.Haddock;
+import com.wolffsmod.waterwildlife.entity.HumpheadWrasse;
 import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
 import com.wolffsmod.waterwildlife.entity.KlunzingersWrasse;
 import com.wolffsmod.waterwildlife.entity.LakeChar;
@@ -53,7 +55,9 @@ import com.wolffsmod.waterwildlife.entity.LargemouthBass;
 import com.wolffsmod.waterwildlife.entity.LesserSandEel;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
+import com.wolffsmod.waterwildlife.entity.LongspinePorcupinefish;
 import com.wolffsmod.waterwildlife.entity.Lumpfish;
+import com.wolffsmod.waterwildlife.entity.MahiMahi;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanMoray;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
@@ -80,12 +84,14 @@ import com.wolffsmod.waterwildlife.entity.RedSeaClownfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaPicassoTriggerfish;
 import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
+import com.wolffsmod.waterwildlife.entity.RibbonEel;
 import com.wolffsmod.waterwildlife.entity.Ruffe;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
+import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
@@ -192,6 +198,18 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<Garfish>> GARFISH = fish("garfish", Garfish::new, 0.39F, 0.06F);
     public static final Supplier<EntityType<Lumpfish>> LUMPFISH = fish("lumpfish", Lumpfish::new, 0.26F, 0.20F);
     public static final Supplier<EntityType<LesserSandEel>> LESSER_SAND_EEL = fish("lesser_sand_eel", LesserSandEel::new, 0.10F, 0.015F);
+
+    public static final Supplier<EntityType<HumpheadWrasse>> HUMPHEAD_WRASSE = fish("humphead_wrasse", HumpheadWrasse::new, 0.78F, 0.55F);
+
+    public static final Supplier<EntityType<GiantTrevally>> GIANT_TREVALLY = fish("giant_trevally", GiantTrevally::new, 0.65F, 0.41F);
+
+    public static final Supplier<EntityType<LongspinePorcupinefish>> LONGSPINE_PORCUPINEFISH = fish("longspine_porcupinefish", LongspinePorcupinefish::new, 0.16F, 0.107F);
+
+    public static final Supplier<EntityType<RibbonEel>> RIBBON_EEL = fish("ribbon_eel", RibbonEel::new, 0.58F, 0.04F);
+
+    public static final Supplier<EntityType<MahiMahi>> MAHI_MAHI = fish("mahi_mahi", MahiMahi::new, 0.65F, 0.28F);
+
+    public static final Supplier<EntityType<SpottedGardenEel>> SPOTTED_GARDEN_EEL = fish("spotted_garden_eel", SpottedGardenEel::new, 0.23F, 0.025F);
 
     public static final Supplier<EntityType<RedSeaClownfish>> RED_SEA_CLOWNFISH = fish("red_sea_clownfish", RedSeaClownfish::new, 0.065F, 0.05F);
 
@@ -325,7 +343,13 @@ public final class WildlifeEntities
         new WildSpecies("common_dace", COMMON_DACE, Species.COMMON_DACE, Species.COMMON_DACE_HABITAT, Species.COMMON_DACE_NOTES),
         new WildSpecies("ruffe", RUFFE, Species.RUFFE, Species.RUFFE_HABITAT, Species.RUFFE_NOTES),
         new WildSpecies("common_rudd", COMMON_RUDD, Species.COMMON_RUDD, Species.COMMON_RUDD_HABITAT, Species.COMMON_RUDD_NOTES),
-        new WildSpecies("lake_char", LAKE_CHAR, Species.LAKE_CHAR, Species.LAKE_CHAR_HABITAT, Species.LAKE_CHAR_NOTES));
+        new WildSpecies("lake_char", LAKE_CHAR, Species.LAKE_CHAR, Species.LAKE_CHAR_HABITAT, Species.LAKE_CHAR_NOTES),
+        new WildSpecies("humphead_wrasse", HUMPHEAD_WRASSE, Species.HUMPHEAD_WRASSE, Species.HUMPHEAD_WRASSE_HABITAT, Species.HUMPHEAD_WRASSE_NOTES),
+        new WildSpecies("giant_trevally", GIANT_TREVALLY, Species.GIANT_TREVALLY, Species.GIANT_TREVALLY_HABITAT, Species.GIANT_TREVALLY_NOTES),
+        new WildSpecies("longspine_porcupinefish", LONGSPINE_PORCUPINEFISH, Species.LONGSPINE_PORCUPINEFISH, Species.LONGSPINE_PORCUPINEFISH_HABITAT, Species.LONGSPINE_PORCUPINEFISH_NOTES),
+        new WildSpecies("ribbon_eel", RIBBON_EEL, Species.RIBBON_EEL, Species.RIBBON_EEL_HABITAT, Species.RIBBON_EEL_NOTES),
+        new WildSpecies("mahi_mahi", MAHI_MAHI, Species.MAHI_MAHI, Species.MAHI_MAHI_HABITAT, Species.MAHI_MAHI_NOTES),
+        new WildSpecies("spotted_garden_eel", SPOTTED_GARDEN_EEL, Species.SPOTTED_GARDEN_EEL, Species.SPOTTED_GARDEN_EEL_HABITAT, Species.SPOTTED_GARDEN_EEL_NOTES));
 
     private WildlifeEntities()
     {}
@@ -451,6 +475,12 @@ public final class WildlifeEntities
         sink.accept(RUFFE.get(), WildFish.createAttributes().build());
         sink.accept(COMMON_RUDD.get(), WildFish.createAttributes().build());
         sink.accept(LAKE_CHAR.get(), WildFish.createAttributes().build());
+        sink.accept(HUMPHEAD_WRASSE.get(), WildFish.createAttributes().build());
+        sink.accept(GIANT_TREVALLY.get(), WildFish.createAttributes().build());
+        sink.accept(LONGSPINE_PORCUPINEFISH.get(), WildFish.createAttributes().build());
+        sink.accept(RIBBON_EEL.get(), WildFish.createAttributes().build());
+        sink.accept(MAHI_MAHI.get(), WildFish.createAttributes().build());
+        sink.accept(SPOTTED_GARDEN_EEL.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -551,6 +581,12 @@ public final class WildlifeEntities
         sink.register(RUFFE.get(), OpenWater::canSpawn);
         sink.register(COMMON_RUDD.get(), OpenWater::canSpawn);
         sink.register(LAKE_CHAR.get(), OpenWater::canSpawn);
+        sink.register(HUMPHEAD_WRASSE.get(), OpenWater::canSpawn);
+        sink.register(GIANT_TREVALLY.get(), OpenWater::canSpawn);
+        sink.register(LONGSPINE_PORCUPINEFISH.get(), OpenWater::canSpawn);
+        sink.register(RIBBON_EEL.get(), OpenWater::canSpawn);
+        sink.register(MAHI_MAHI.get(), OpenWater::canSpawn);
+        sink.register(SPOTTED_GARDEN_EEL.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

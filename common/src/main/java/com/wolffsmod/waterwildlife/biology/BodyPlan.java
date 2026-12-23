@@ -7,7 +7,9 @@ public enum BodyPlan
     /** Lies and swims on one side, so that only a look from above shows what it is. */
     FLATFISH(1.0),
     /** Its length counts to the tip of a stretched arm, but it sits on curled ones. Out of water it cannot leap, and in fright it leaves a cloud of ink. */
-    OCTOPUS(0.66);
+    OCTOPUS(0.66),
+    /** In fright it swells up into a ball of spines, and can hardly swim until it is itself again. */
+    PORCUPINEFISH(1.0);
 
     private final double extent;
 

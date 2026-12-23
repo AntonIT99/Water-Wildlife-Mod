@@ -723,8 +723,8 @@ public final class Species
     public static final FishBiology ORIENTAL_SWEETLIPS = new FishBiology("Plectorhinchus vittatus", 45.0, 40.0, 25.0, 72.0, 0.01349, 3.0, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 6,
         Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.15, 0.1, FishBiology.ONE_COLOUR, null);
 
-    /** Reefs from East Africa to New Caledonia, 2 to 25 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat ORIENTAL_SWEETLIPS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 3, 2.0, 25.0, 1, 5)
+    /** Reefs from East Africa to New Caledonia, 2 to 25 m deep. How plentiful it is, is an estimate. It is on every reef, so that the rare humphead wrasse never fills one. */
+    public static final Habitat ORIENTAL_SWEETLIPS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 1.0, 0.9, 1.5, 250, 3, 2.0, 25.0, 1, 5)
         .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes ORIENTAL_SWEETLIPS_NOTES = new FieldNotes(2, 25, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
@@ -1501,4 +1501,100 @@ public final class Species
         3, 0.8, 20.0, 1, 1).nativeTo(Realm.ASIA, Realm.OCEANIA, Realm.INDO_PACIFIC);
 
     public static final FieldNotes BARRAMUNDI_NOTES = new FieldNotes(10, 40, Food.FISH, Food.CRUSTACEANS);
+
+    // Six animals of the open ocean and of warm reefs.
+    /**
+     * Length-weight relationship follows FishBase, which gives 60 cm as common and 229 without the tail fin as the longest, with
+     * 191 kg. It lives alone or in pairs, searches the reef by day and sleeps in caves at night. Males grow larger than
+     * females; no difference in their colours is published. It takes small fish too; ours does not hunt. In 2025 it was moved
+     * to the genus Crassilabrus; FishBase and nearly all books still have the old name. The usual length, speeds and
+     * the 200 cm at which giants begin are estimates.
+     */
+    public static final FishBiology HUMPHEAD_WRASSE = new FishBiology("Cheilinus undulatus", 120.0, 90.0, 40.0, 200.0, 0.01445, 2.98, 0.4, 3.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.17, 0.185, FishBiology.ONE_COLOUR, null).withGiants(229.0);
+
+    /** Outer reef slopes, channels and lagoons, 0 to 100 m deep and mostly 2 to 60. It is rare everywhere; how rare it is here is an estimate. */
+    public static final Habitat HUMPHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.15), 0.7, 0.9, 1.5, 300, 5, 3.0, 50.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes HUMPHEAD_WRASSE_NOTES = new FieldNotes(0, 100, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 100 cm is common, 170 the longest. It schools when young and lives
+     * alone once it is mature, at 60 cm. From 50 cm on males turn dusky to black, while females stay silver; here length
+     * tells them apart, though in truth females grow as long. Sources see it most active by day, at dusk or at night, so
+     * ours is in all of them. The usual length, speeds, prey sizes, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology GIANT_TREVALLY = new FishBiology("Caranx ignobilis", 100.0, 90.0, 40.0, 140.0, 0.01698, 2.96, 0.8, 7.0, 60.0, 5, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.15, 0.178, 100.0, new Hunting(0.08, 0.35, 0.03, 1.0, 0.5)).withGiants(170.0);
+
+    /** Reefs, lagoons and coasts, 10 to 188 m deep, larger ones on seaward reefs. The young also enter rivers, ours do not. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_TREVALLY_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.2), 0.75, 0.9, 1.5, 400, 5, 2.0, 50.0, 1, 3)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes GIANT_TREVALLY_NOTES = new FieldNotes(10, 188, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 15 cm is common, 50 the longest. It lives alone, swims poorly and
+     * feeds at night. In fright it fills itself with water until its spines stand up. The usual length and speeds are estimates.
+     */
+    public static final FishBiology LONGSPINE_PORCUPINEFISH = new FishBiology("Diodon holocanthus", 25.0, 19.0, 9.0, 35.0, 0.05888, 2.80, 0.6, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.33, 0.16, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PORCUPINEFISH).withGiants(50.0);
+
+    /** Reefs and open soft bottoms of all warm seas, 2 to 200 m deep and mostly less than 35. How plentiful it is, is an estimate. */
+    public static final Habitat LONGSPINE_PORCUPINEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.3), 0.7, 0.9, 1.5, 200, 2, 1.5, 35.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes LONGSPINE_PORCUPINEFISH_NOTES = new FieldNotes(2, 200, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and the 130 cm of the longest follow FishBase. Blue males measure 65 to 94 cm and yellow females
+     * more; that the ones become the others is concluded from the colours and not proven. The black young are left
+     * out. By day it looks out of a hole in sand or rubble and snaps at small fish; ours does not hunt. The usual length, speeds
+     * and its rest at night are estimates.
+     */
+    public static final FishBiology RIBBON_EEL = new FishBiology("Rhinomuraena quaesita", 90.0, 93.0, 65.0, 120.0, 0.00049, 3.26, 0.5, 2.5, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.BURROWING, 0.03, 0.026, 94.0, null).withSmallMales().withGiants(130.0);
+
+    /** Sand and rubble of lagoons and reefs, 1 to 67 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat RIBBON_EEL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.7), 0.7, 0.9, 1.5, 200, 2, 1.0, 50.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes RIBBON_EEL_NOTES = new FieldNotes(1, 67, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 100 cm is common, 210 the longest. It schools near the surface
+     * and under drifting things. Bulls grow larger than females and have a high, bony forehead; here length tells them apart, though
+     * in truth it shows on smaller ones too. The usual length, speeds, size of the schools, all numbers of the hunt and that it is
+     * active by day and by night are estimates.
+     */
+    public static final FishBiology MAHI_MAHI = new FishBiology("Coryphaena hippurus", 100.0, 95.0, 45.0, 160.0, 0.01175, 2.88, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.09, 0.13, 105.0, new Hunting(0.05, 0.3, 0.05, 1.0, 0.5)).withGiants(210.0);
+
+    /**
+     * Open water of all warm oceans at 21 to 30 degrees, down to 85 m and mostly at 5 to 10. Like the tuna it hunts, but its schools
+     * would take the few places of the lone predators. How plentiful it is, is an estimate.
+     */
+    public static final Habitat MAHI_MAHI_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.75, 0.7, 1.5, 600, 8, 0.5, 10.0, 3, 6)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes MAHI_MAHI_NOTES = new FieldNotes(0, 85, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and the 40 cm of the longest follow FishBase. About a third of it stands out of its burrow, from which
+     * it picks plankton. Colonies count up to several hundred; ours are as large as the game can bear. The usual length, speeds
+     * and its rest at night are estimates.
+     */
+    public static final FishBiology SPOTTED_GARDEN_EEL = new FishBiology("Heteroconger hassi", 35.0, 33.0, 18.0, 40.0, 0.00102, 3.06, 0.6, 3.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.BURROWING, 0.03, 0.046, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Sand with a current beside reefs, 1 to 50 m deep and mostly from 15 on; Minecraft's seas are shallower. It lives in the ground,
+     * but a colony would take the few places of the bottom dwellers, so it counts among the small fish. How plentiful it is, is
+     * an estimate; with less, its colonies would be of two or three.
+     */
+    public static final Habitat SPOTTED_GARDEN_EEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 2.0), 0.7, 0.9, 1.5, 200, 3, 2.0, 50.0, 7, 14)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes SPOTTED_GARDEN_EEL_NOTES = new FieldNotes(1, 50, Food.PLANKTON);
 }

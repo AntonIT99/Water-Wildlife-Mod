@@ -9,6 +9,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
 
 import java.util.UUID;
 
@@ -41,6 +42,20 @@ public final class TestPlayers
                 return true;
             }
         };
+        return join(level, player);
+    }
+
+    /** One that animals are afraid of: those of vanilla say that they are in creative mode, whatever their game mode. */
+    public static ServerPlayer joinInSurvival(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = join(level, new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "test-survival-player")));
+        player.setGameMode(GameType.SURVIVAL);
+        return player;
+    }
+
+    private static ServerPlayer join(ServerLevel level, ServerPlayer player)
+    {
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
         level.getServer().getPlayerList().placeNewPlayer(connection, player);
