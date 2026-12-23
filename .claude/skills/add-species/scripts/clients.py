@@ -1,4 +1,4 @@
-"""Builds and starts both bridge clients, or ends the ones it started."""
+"""Builds both versions and starts NeoForge's bridge client, with --both also Forge's, or ends the ones it started."""
 import argparse
 import json
 import re
@@ -21,15 +21,16 @@ def answers(port):
         return False
 
 
-def start(stand_in):
-    busy = [port for port in MODULES if answers(port)]
+def start(stand_in, ports):
+    busy = [port for port in ports if answers(port)]
     if busy:
         raise SystemExit(f'ports {busy} are in use; run "stop" first, or see whose client it is')
     build = subprocess.run([GRADLE, 'spotlessApply', 'build', '--parallel', '--continue'], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if build.returncode:
         raise SystemExit('\n'.join(line for line in (build.stdout + build.stderr).splitlines() if re.search(r'error|FAILED|expected|went wrong|>', line))[-4000:])
     started = {}
-    for port, module in MODULES.items():
+    for port in ports:
+        module = MODULES[port]
         if stand_in:
             lend_perch(module)
         hide_tutorial(ROOT / module / 'run/bridge/options.txt')
@@ -38,7 +39,7 @@ def start(stand_in):
         process = subprocess.Popen([GRADLE, f':{module}:runClientBridge', '-x', 'processResources'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         started[str(port)] = process.pid
     STATE.write_text(json.dumps(started))
-    for port in MODULES:
+    for port in ports:
         Bridge(port).ready()
         print(MODULES[port], 'is ready on', port)
 
@@ -95,5 +96,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('start', 'stop'))
     parser.add_argument('--stand-in', action='store_true', help="lend the perch's model to species that have none yet")
+    parser.add_argument('--both', action='store_true', help='start Forge too, for what differs between the versions')
     options = parser.parse_args()
-    start(options.stand_in) if options.action == 'start' else stop()
+    start(options.stand_in, list(MODULES) if options.both else list(MODULES)[:1]) if options.action == 'start' else stop()

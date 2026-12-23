@@ -38,12 +38,18 @@ AI per animal.
 
 ## Testing in the game
 
+- The build, the unit tests and the game tests always run on both versions. Checks by hand in a running game need only
+  NeoForge, unless the change touches what differs: `platform`, access transformers, data or metadata of one module,
+  or drawing and screens. Then look at just that part on Forge too. Behaviour, habitats, balance and pictures are shared
+  code and need one version.
 - Use `runClientBridge` and the ports in `README.md`. Check that `/health` answers for *this* project's
   client, for example by its `waterwildlife` source: another project's client may hold a port.
 - Do not rebuild while a driven client is running; quit it through `/quit` first.
 - `runGameTestServer` starts a dedicated server without a player. NeoForge's refuses to start until the
   mod has at least one game test, and Gradle still reports success: read
   `run/gametest/logs/latest.log`, not only the build result.
+- One of our animals may cost at most as much as 1.5 vanilla cod. The game test for the server cost measures it; do
+  not raise the limit to make it pass.
 - `/world` needs `/leave` first when a world is open.
 - When a script edits the config of a running game, write into the existing file in one go. Replacing
   or first emptying it can make Forge miss the change.
