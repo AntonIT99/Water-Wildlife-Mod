@@ -593,7 +593,8 @@ public final class Species
      * Reefs from East Africa and the Red Sea to Fiji, down to 55 m, above corals and drop-offs. That no other fish there is
      * as numerous, so that it is never missing, is an estimate.
      */
-    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 24);
+    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 24)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes SEA_GOLDIE_NOTES = new FieldNotes(0, 55, Food.PLANKTON);
 
@@ -606,7 +607,8 @@ public final class Species
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.19, FishBiology.ONE_COLOUR, null);
 
     /** Shallow reef flats and slopes of the Indian Ocean, down to 25 m. How plentiful it is, is an estimate. */
-    public static final Habitat POWDER_BLUE_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.3), 0.75, 0.9, 1.5, 200, 2, 0.5, 25.0, 1, 8);
+    public static final Habitat POWDER_BLUE_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.3), 0.75, 0.9, 1.5, 200, 2, 0.5, 25.0, 1, 8)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes POWDER_BLUE_TANG_NOTES = new FieldNotes(0, 25, Food.PLANTS);
 
@@ -619,7 +621,8 @@ public final class Species
         Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.16, FishBiology.ONE_COLOUR, null);
 
     /** Reefs from the Red Sea and East Africa to Polynesia, in lagoons and on outer slopes. How plentiful it is, is an estimate. */
-    public static final Habitat COMMON_BLUESTRIPE_SNAPPER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.75, 0.9, 1.5, 250, 3, 1.5, 45.0, 6, 16);
+    public static final Habitat COMMON_BLUESTRIPE_SNAPPER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.75, 0.9, 1.5, 250, 3, 1.5, 45.0, 6, 16)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes COMMON_BLUESTRIPE_SNAPPER_NOTES = new FieldNotes(3, 265, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS);
 
@@ -633,7 +636,8 @@ public final class Species
         Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.15, 0.1, FishBiology.ONE_COLOUR, null);
 
     /** Reefs from East Africa to New Caledonia, 2 to 25 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat ORIENTAL_SWEETLIPS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 3, 2.0, 25.0, 1, 5);
+    public static final Habitat ORIENTAL_SWEETLIPS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 3, 2.0, 25.0, 1, 5)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes ORIENTAL_SWEETLIPS_NOTES = new FieldNotes(2, 25, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
 
@@ -647,7 +651,8 @@ public final class Species
         SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6));
 
     /** Clear, exposed reefs from the Red Sea and East Africa to the Line Islands, 2 to 150 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1);
+    public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes CORAL_HIND_NOTES = new FieldNotes(2, 150, Food.FISH, Food.CRUSTACEANS);
 
@@ -660,7 +665,8 @@ public final class Species
         SwimStyle.CRUISING, 0.14, 0.12, FishBiology.ONE_COLOUR, null);
 
     /** Sand and rubble beside reefs from East Africa to Polynesia, down to 100 m. How plentiful it is, is an estimate. */
-    public static final Habitat DASH_AND_DOT_GOATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.9, 1.5, 200, 2, 1.0, 50.0, 1, 4);
+    public static final Habitat DASH_AND_DOT_GOATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.9, 1.5, 200, 2, 1.0, 50.0, 1, 4)
+        .nativeTo(Realm.INDO_PACIFIC);
 
     public static final FieldNotes DASH_AND_DOT_GOATFISH_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
 
@@ -677,7 +683,8 @@ public final class Species
      * Rocks and kelp of California and Mexico, down to 30 m. It needs the warmer part of temperate seas. How plentiful it
      * is, is an estimate.
      */
-    public static final Habitat GARIBALDI_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.15), 0.7, 0.35, 0.65, 200, 2, 1.0, 30.0, 1, 1);
+    public static final Habitat GARIBALDI_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.15), 0.7, 0.35, 0.65, 200, 2, 1.0, 30.0, 1, 1)
+        .nativeTo(Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes GARIBALDI_NOTES = new FieldNotes(0, 30, Food.INVERTEBRATES, Food.PLANTS, Food.WORMS);
 
@@ -691,7 +698,8 @@ public final class Species
         SwimStyle.CRUISING, 0.16, 0.15, 45.0, null);
 
     /** Rocks and kelp forests of California and Mexico, mostly 3 to 30 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat CALIFORNIA_SHEEPHEAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 3, 2.0, 40.0, 1, 3);
+    public static final Habitat CALIFORNIA_SHEEPHEAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 3, 2.0, 40.0, 1, 3)
+        .nativeTo(Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes CALIFORNIA_SHEEPHEAD_NOTES = new FieldNotes(3, 30, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.MOLLUSCS);
 
@@ -709,7 +717,7 @@ public final class Species
      * plentiful it is, is an estimate.
      */
     public static final Habitat COPPER_ROCKFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.65, 300, 5, 4.0,
-        60.0, 1, 1);
+        60.0, 1, 1).nativeTo(Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes COPPER_ROCKFISH_NOTES = new FieldNotes(10, 183, Food.CRUSTACEANS, Food.FISH);
 
@@ -722,7 +730,8 @@ public final class Species
         SwimStyle.RESTING, 0.16, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.01, 0.7, 0.6));
 
     /** Rocky ground from Alaska to Mexico, from the shore to 475 m. How plentiful it is, is an estimate. */
-    public static final Habitat LINGCOD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.65, 300, 5, 4.0, 60.0, 1, 1);
+    public static final Habitat LINGCOD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.65, 300, 5, 4.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes LINGCOD_NOTES = new FieldNotes(0, 475, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
@@ -740,7 +749,8 @@ public final class Species
      * share the lukewarm seas of the game. It hunts, but its schools would take the few places of the lone predators, so
      * it counts among the large fish. How plentiful it is, is an estimate.
      */
-    public static final Habitat YELLOWFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.8, 0.7, 1.5, 600, 10, 2.0, 60.0, 4, 7);
+    public static final Habitat YELLOWFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.8, 0.7, 1.5, 600, 10, 2.0, 60.0, 4, 7)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes YELLOWFIN_TUNA_NOTES = new FieldNotes(1, 250, Food.FISH, Food.CEPHALOPODS);
 
