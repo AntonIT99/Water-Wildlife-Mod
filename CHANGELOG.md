@@ -10,8 +10,13 @@ Waters that remember.
   less often they bite. A normal fishing trip hardly shows; to empty a pond takes dozens of catches.
 - Waters recover by themselves within a few days, small species faster than large ones. Some of each always remain.
 - Predators and their prey depend on each other: where roach stay scarce, pike slowly become fewer too.
+- Fish of different continents no longer share a lake. Every area has the fish of one part of the world, and the next one of
+  another; swamps and seas have regions of their own. As long as a region has few species, neighbours fill in.
+- Server admins see and change the region of a place with `/waterwildlife region`. In the config, `nativeRegions` turns
+  regions off and `nativeRegionSize` sets their size.
+- The field guide shows on a small world map where each species is native, and its book is a little taller.
 - A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.
-- Existing worlds start with full waters.
+- Existing worlds start with full waters. Their lakes may hold other species than before.
 
 New animals in fresh water: six fish of Japan, China and India.
 

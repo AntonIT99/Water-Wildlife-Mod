@@ -6,7 +6,9 @@ import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.ecology.Climate;
+import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.ecology.Waters;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -55,6 +57,9 @@ class TranslationTest
         addKeys(needed, "climate", Climate.values());
         addKeys(needed, "water", WaterKind.values());
         addKeys(needed, "food", Food.values());
+        addKeys(needed, "realm", Realm.values());
+        for (Waters waters : Waters.values())
+            needed.add("commands.waterwildlife.region.waters." + waters.name().toLowerCase(Locale.ROOT));
         assertEquals(List.of(), needed.stream().filter(key -> !keys.contains(key)).toList());
     }
 

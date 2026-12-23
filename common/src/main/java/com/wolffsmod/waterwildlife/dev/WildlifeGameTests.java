@@ -2,7 +2,10 @@ package com.wolffsmod.waterwildlife.dev;
 
 import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.Community;
+import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
+import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -17,6 +20,7 @@ import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import com.wolffsmod.waterwildlife.world.ChosenRealms;
 import com.wolffsmod.waterwildlife.world.Populations;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
@@ -591,6 +595,43 @@ public final class WildlifeGameTests
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
             player.discard();
         });
+    }
+
+    /** An administrator can give a water another part of the world, and take that back. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.regions")
+    public static void aCommandChoosesTheRegion(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = player(helper, Vec3.atCenterOf(lakeWithFish(level).above(3)));
+        int x = Math.floorDiv(player.getBlockX(), Community.CELL_SIZE);
+        int z = Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE);
+        ChosenRealms chosen = ChosenRealms.of(level);
+        region(player, "set asia", 0);
+        helper.assertTrue(chosen.at(x, z, Waters.INLAND) == null, "A player without permission chose a region");
+        region(player, "set asia", 2);
+        region(player, "set europe swamp", 2);
+        region(player, "set indo_pacific ~ ~ ~600 ~", 2);
+        helper.assertTrue(chosen.at(x, z, Waters.INLAND) == Realm.ASIA && chosen.at(x, z, Waters.SWAMP) == Realm.EUROPE && chosen.at(x, z, Waters.SEA) == Realm.INDO_PACIFIC, "Not chosen");
+        helper.assertTrue(chosen.at(x + 2, z, Waters.SEA) == Realm.INDO_PACIFIC && chosen.at(x, z + 1, Waters.SEA) == null, "The rectangle is wrong");
+        helper.assertTrue(chosen.at(x + 40, z, Waters.INLAND) == null, "It reaches too far");
+
+        CompoundTag saved = new CompoundTag();
+        chosen.write(saved);
+        ChosenRealms loaded = ChosenRealms.load(saved);
+        helper.assertTrue(loaded.at(x, z, Waters.INLAND) == Realm.ASIA && loaded.at(x + 2, z, Waters.SEA) == Realm.INDO_PACIFIC, "Loaded was " + saved);
+
+        region(player, "reset inland", 2);
+        helper.assertTrue(chosen.at(x, z, Waters.INLAND) == null && chosen.at(x, z, Waters.SWAMP) == Realm.EUROPE, "The wrong waters were reset");
+        region(player, "reset ~ ~ ~600 ~", 2);
+        region(player, "reset", 2);
+        helper.assertTrue(chosen.at(x, z, Waters.SWAMP) == null && chosen.at(x + 2, z, Waters.SEA) == null, "Not reset");
+        player.discard();
+        helper.succeed();
+    }
+
+    private static void region(ServerPlayer player, String command, int permission)
+    {
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(permission), "waterwildlife region " + command);
     }
 
     /** Only what a player takes from the fish that live here counts, it outlasts a restart, and some days heal it. */

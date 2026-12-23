@@ -32,16 +32,17 @@ public final class GuideScreen extends Screen
     private static final int TEXTURE_WIDTH = 512;
     private static final int TEXTURE_HEIGHT = 256;
     private static final int BOOK_WIDTH = 304;
-    private static final int BOOK_HEIGHT = 184;
+    /** With the buttons below it just fits the smallest window of 240. */
+    private static final int BOOK_HEIGHT = 212;
     /** Where the print begins on either page, and how much room it has. */
     private static final int LEFT = 17;
     private static final int RIGHT = 165;
     private static final int TOP = 14;
     static final int PRINT_WIDTH = 122;
-    private static final int FOOT = 163;
+    private static final int FOOT = 191;
 
     private static final int LIST_TOP = 38;
-    private static final int ROWS = 7;
+    private static final int ROWS = 9;
 
     private final Journal journal;
     private final List<WildSpecies> fresh;
@@ -193,6 +194,10 @@ public final class GuideScreen extends Screen
         }
         for (Renderable widget : this.renderables)
             widget.render(graphics, mouseX, mouseY, partialTick);
+        int fromLeft = mouseX - right.x;
+        int fromFoot = right.foot() - mouseY;
+        if (shown != null && this.journal.entry(shown.id()) != null && fromLeft >= 0 && fromLeft < RangeMap.WIDTH && fromFoot > 0 && fromFoot <= RangeMap.HEIGHT)
+            graphics.renderTooltip(this.font, RangeMap.names(shown), mouseX, mouseY);
     }
 
     private void printListHead(Print page, String title, List<WildSpecies> list)

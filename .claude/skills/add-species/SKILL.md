@@ -60,6 +60,7 @@ Search the web for what is still missing. The code needs:
 | Active by day or night; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
+| Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
 | What tells it from similar species, and one thing worth knowing about it | its text in the field guide |
 
@@ -124,6 +125,9 @@ With `<name>` such as `saddled_seabream`, following the species that are there:
 
 Choosing the habitat:
 
+- **Realms:** `nativeTo` with every `Realm` it is native to: continents for fresh water, seas for the sea, both for a
+  wanderer. The guide colours them on its map. Introduced populations do not count, so rainbow trout is not European.
+  `RealmsTest` fails for a species without one.
 - **Temperature** follows the land for fresh water (taiga 0.25, plains 0.8, desert 2) and is a scale of its
   own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the
   surroundings, so leave a margin at both ends. A desert river averages about 1.6 and the regions beside it less
@@ -160,7 +164,7 @@ If another session works in the project, set `WILDLIFE_PORT=9894` or the like an
 
 ```
 python .claude/skills/add-species/scripts/clients.py start --stand-in
-python .claude/skills/add-species/scripts/habitat.py 9896 <name> --biomes ocean,lukewarm_ocean --at 3000,3032
+python .claude/skills/add-species/scripts/habitat.py 9896 <name> --region eastern_atlantic --biomes ocean,lukewarm_ocean --at 3000,3032
 python .claude/skills/add-species/scripts/look.py 9896 <name> <scratch>/shots
 python .claude/skills/add-species/scripts/clients.py stop
 ```
@@ -180,6 +184,8 @@ running shows the old build, and that has cost hours.
   search blocked the server until the client hung.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
+- **Region:** `--region` gives the waters visited one of the species' own realms; without it, most places belong to others and
+  show 0. Look at one place without it, to see that the seed still brings the species somewhere.
 - **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as
   `commonness` says; only small fish are always present. See whether `community` lists it, and try another
   place. "0 of 12" with a small `area` means the chunks were still loading. At a border between two
@@ -189,7 +195,7 @@ running shows the old build, and that has cost hours.
 - **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
   little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
 - **Field guide:** the `guide` picture shows its pages as caught, in English. The animal has to fit its frame. The
-  climate and waters have to be right, for they come from the `Habitat`. A body plan far from a fish may need another
+  climate, waters and coloured parts of the map have to be right, for they come from the `Habitat`. A body plan far from a fish may need another
   angle in `client/guide/Portrait`.
 - **Names:** `look.py` searches the creative inventory for the Latin and the English name; both must be found.
 - **Not here:** German and French. `TranslationTest` finds missing texts and `pages.py` those that are too long. Switch

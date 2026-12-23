@@ -9,6 +9,8 @@ public final class WildlifeConfig
 
     private static final ForgeConfigSpec.BooleanValue DISABLE_VANILLA_FISH;
     private static final ForgeConfigSpec.IntValue MAX_ANIMALS_PER_PLAYER;
+    private static final ForgeConfigSpec.BooleanValue NATIVE_REGIONS;
+    private static final ForgeConfigSpec.IntValue NATIVE_REGION_SIZE;
 
     private static final ForgeConfigSpec.BooleanValue POPULATIONS_ENABLED;
     private static final ForgeConfigSpec.IntValue FISH_PER_VISIBLE_FISH;
@@ -28,6 +30,12 @@ public final class WildlifeConfig
             "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.").define("disableVanillaFish", false);
         MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
             "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 100, 0, 400);
+        NATIVE_REGIONS = builder.comment("Let each water have fish of one part of the real world only, such as Europe or North America, so that another lake far away has others.",
+            "If false, species from all over the world live together wherever water and climate suit them.").define("nativeRegions", true);
+        NATIVE_REGION_SIZE = builder
+            .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
+                "Changing it changes which fish live where, in existing worlds too.")
+            .defineInRange("nativeRegionSize", 1500, 512, 100000);
         builder.pop();
         builder.comment("Waters remember how many animals players take, and recover over the following days.").push("populations");
         POPULATIONS_ENABLED = builder.comment("If false, whatever is caught is simply replaced.").define("enabled", true);
@@ -58,6 +66,16 @@ public final class WildlifeConfig
     public static int maxAnimalsPerPlayer()
     {
         return MAX_ANIMALS_PER_PLAYER.get();
+    }
+
+    public static boolean nativeRegions()
+    {
+        return NATIVE_REGIONS.get();
+    }
+
+    public static int nativeRegionSize()
+    {
+        return NATIVE_REGION_SIZE.get();
     }
 
     public static boolean populationsEnabled()

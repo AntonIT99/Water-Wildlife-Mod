@@ -73,6 +73,8 @@ public final class BridgeHooks
         // The bridge itself clicks only in containers. These two lead to the mod list.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".hover_screen",
+            (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
@@ -108,6 +110,28 @@ public final class BridgeHooks
         if (length > 0.0)
             journal.land(id, length, 12L);
         Minecraft.getInstance().setScreen(new GuideScreen(journal, species));
+    }
+
+    /** Shows the open screen as if the pointer were at a place, without moving the real one. */
+    private static final class HoveredScreen extends Screen
+    {
+        private final Screen shown;
+        private final int x;
+        private final int y;
+
+        private HoveredScreen(Screen shown, int x, int y)
+        {
+            super(shown.getTitle());
+            this.shown = shown;
+            this.x = x;
+            this.y = y;
+        }
+
+        @Override
+        public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+        {
+            this.shown.render(graphics, this.x, this.y, partialTick);
+        }
     }
 
     /** Shows what the player holds together with its tooltip, for which a mouse would have to hover over it. */
@@ -201,6 +225,7 @@ public final class BridgeHooks
         if (report == null)
             return;
         waters.object("area", areas -> report.areas().forEach((kind, area) -> areas.put(kind.name(), area)));
+        waters.object("realms", realms -> report.realms().forEach((kind, from) -> realms.put(kind.name(), from.toString())));
         waters.put("landTemperature", report.landTemperature()).put("seaTemperature", report.seaTemperature()).put("spawnerMicros", report.averageMicros());
         waters.object("community", community -> report.community().forEach(community::put));
         waters.object("belongs", belongs -> report.belongs().forEach((species, amount) -> belongs.put(species, (long) amount)));

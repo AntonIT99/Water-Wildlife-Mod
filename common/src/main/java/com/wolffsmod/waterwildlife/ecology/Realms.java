@@ -1,0 +1,130 @@
+package com.wolffsmod.waterwildlife.ecology;
+
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Which part of the real world a water takes its species from, so that fish that never meet do not share a lake.
+ *
+ * <p>
+ * The world is divided into areas with irregular borders. In each of them the seed puts the realms in an order,
+ * separately for each of the {@link Waters}.
+ *
+ * @param areaSize
+ *            how large the areas are on average, in blocks. With 0, every species lives wherever its habitat is
+ * @param chosen
+ *            what goes before the seed
+ */
+public record Realms(long seed, int areaSize, Chosen chosen)
+{
+    public static final Realms MIXED = new Realms(0L, 0, Chosen.NOTHING);
+    /** A small fish of which fewer keep together would be too lonely as the only one in a water. */
+    private static final int SMALLEST_SHOAL = 4;
+    /** How far the middle of an area may lie from that of its square, as a part of the square's side. */
+    private static final double JITTER = 0.35;
+
+    /** Realms that someone has decided on for single cells of {@link Community#CELL_SIZE}. */
+    @FunctionalInterface
+    public interface Chosen
+    {
+        Chosen NOTHING = (cellX, cellZ, waters) -> null;
+
+        /** Null if it is left to the seed. */
+        @Nullable
+        Realm at(int cellX, int cellZ, Waters waters);
+    }
+
+    @FunctionalInterface
+    public interface CellConsumer
+    {
+        void accept(int cellX, int cellZ);
+    }
+
+    public boolean isMixed()
+    {
+        return this.areaSize <= 0;
+    }
+
+    /**
+     * The realms a water takes its species from. The first in the order is its own; the next ones help out only as
+     * long as the water lacks a shoal of small fish or a predator. So no water is empty because nothing is known of its
+     * realm yet, and every species lives somewhere.
+     */
+    public Set<Realm> at(int cellX, int cellZ, WaterKind kind, double temperature, Collection<? extends Inhabitant> all)
+    {
+        if (isMixed())
+            return EnumSet.allOf(Realm.class);
+        List<Habitat> suited = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(kind, temperature)).toList();
+        Set<Realm> realms = EnumSet.noneOf(Realm.class);
+        for (Realm realm : order(cellX, cellZ, Waters.of(kind)))
+        {
+            if (suited.stream().noneMatch(habitat -> habitat.realms().contains(realm)))
+                continue;
+            realms.add(realm);
+            List<Habitat> present = suited.stream().filter(habitat -> habitat.isNativeTo(realms)).toList();
+            if (present.stream().anyMatch(Realms::isShoalOfSmallFish) && present.stream().anyMatch(habitat -> habitat.guild() == Guild.PREDATOR))
+                break;
+        }
+        return realms;
+    }
+
+    private List<Realm> order(int cellX, int cellZ, Waters waters)
+    {
+        Area area = area(cellX, cellZ);
+        Realm first = this.chosen.at(cellX, cellZ, waters);
+        return Arrays.stream(Realm.values()).sorted(Comparator.comparingDouble(realm -> realm == first ? -1.0 : SeedHash.of(this.seed, "realm/" + waters.name() + "/" + realm.name(), area.x, area.z)))
+            .toList();
+    }
+
+    /** Goes through all cells that belong to the same area as this one. */
+    public void forEachCellOfArea(int cellX, int cellZ, CellConsumer consumer)
+    {
+        Area area = area(cellX, cellZ);
+        int reach = 2 * this.areaSize / Community.CELL_SIZE + 1;
+        for (int x = cellX - reach; x <= cellX + reach; x++)
+            for (int z = cellZ - reach; z <= cellZ + reach; z++)
+                if (area(x, z).equals(area))
+                    consumer.accept(x, z);
+    }
+
+    private static boolean isShoalOfSmallFish(Habitat habitat)
+    {
+        return habitat.guild() == Guild.SMALL_FISH && habitat.maxGroup() >= SMALLEST_SHOAL;
+    }
+
+    private record Area(int x, int z)
+    {}
+
+    /** The area whose middle is nearest. Whole cells belong to one, so that no lake is cut in two more often than already. */
+    private Area area(int cellX, int cellZ)
+    {
+        double x = (cellX + 0.5) * Community.CELL_SIZE / this.areaSize;
+        double z = (cellZ + 0.5) * Community.CELL_SIZE / this.areaSize;
+        Area nearest = null;
+        double least = Double.MAX_VALUE;
+        for (int areaX = (int) Math.floor(x) - 1; areaX <= (int) Math.floor(x) + 1; areaX++)
+        {
+            for (int areaZ = (int) Math.floor(z) - 1; areaZ <= (int) Math.floor(z) + 1; areaZ++)
+            {
+                double distance = Math.hypot(middle("realm/x", areaX, areaX, areaZ) - x, middle("realm/z", areaZ, areaX, areaZ) - z);
+                if (distance < least)
+                {
+                    nearest = new Area(areaX, areaZ);
+                    least = distance;
+                }
+            }
+        }
+        return nearest;
+    }
+
+    private double middle(String axis, int square, int areaX, int areaZ)
+    {
+        return square + 0.5 + JITTER * (2.0 * SeedHash.of(this.seed, axis, areaX, areaZ) - 1.0);
+    }
+}

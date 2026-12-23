@@ -48,6 +48,8 @@ code against one version; `./gradlew build` checks both.
 | --- | --- | --- |
 | `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. The rod then catches them only where no fish of this mod lives. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
 | `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
+| `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
+| `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
 | `populations.enabled` | `true` | Waters remember what players take. If `false`, whatever is caught is simply replaced. |
 | `populations.fishPerVisibleFish` | `10` | How many animals live in a water for each one that swims there. The higher, the less a single catch matters. |
 | `populations.lowestLevel` | `0.25` | Part of the usual number of a species that always remains. |
@@ -228,7 +230,7 @@ the player). A species has three stages:
 | Stage | How | What the guide shows |
 | --- | --- | --- |
 | Unseen | | A dark outline and the kinds of water it lives in |
-| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life |
+| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life, and a map of where it is native |
 | Caught | By rod or bucket | Also the longest catch, with weight and day |
 
 The guide need not be carried for this. A fish that was set free from a bucket counts for neither.
@@ -244,7 +246,8 @@ player discovers meanwhile is kept, and no advancement is awarded for the rest. 
 journal; a selector at the end, such as `@a`, turns it for others.
 
 The facts come from `FishBiology` and `Habitat`, so the guide cannot contradict the animals; a species adds only the
-short text `guide.waterwildlife.<name>`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.
+short text `guide.waterwildlife.<name>`. The map colours the realms of its `Habitat`, not its exact range; the pointer on
+it shows their names. `tools/world_map.py` draws it, with a picture for each `Realm`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.
 
 `guide/Watching` looks through the eyes of each player twice a second. The server owns the journals and sends one
 when its player opens the book. Six advancements have a tab of their own; `tools/items.py` writes them, and the
@@ -261,15 +264,16 @@ that know nothing of Minecraft and are tested without it:
    has the same temperature in a desert as in a taiga. The sea has a temperature of its own, by the biome
    tags `waterwildlife:sea/frozen`, `cold`, `lukewarm` and `warm`; an ocean in none of them counts as
    temperate, or as its own temperature says.
-2. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
+2. **Region.** The seed decides which part of the real world a water takes its species from; see below.
+3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
-3. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
+4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
    and bottom dwellers have a share each, so no group crowds out another. A pond too small for a whole
    shoal has either one or none.
-4. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike.
-5. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
+5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike.
+6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
    what the budget leaves; see below.
-6. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
+7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
    and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
@@ -278,6 +282,33 @@ that know nothing of Minecraft and are tested without it:
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those
 from a bucket and those with `PersistenceRequired`. The game rule `doMobSpawning` and the server option `spawn-animals` apply.
+
+### Regions
+
+Every species names in its `Habitat` the realms it is native to (`ecology/Realm`): a continent for fresh water, a side of
+an ocean for the sea, because the two coasts of one continent share few fish. Only native ranges count, not where people
+have introduced it.
+
+`ecology/Realms` divides the world into areas of about `nativeRegionSize` blocks with irregular borders. In each, the
+seed puts the realms in an order, once for rivers and lakes together, once for swamps and once for the sea. So a river
+keeps its fish whatever land it crosses, while two swamps may differ. The first realm that has a species for the water is
+its own. The next ones help out only as long as it lacks a shoal of small fish or a predator, so no water is empty and
+no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
+
+Operators can look at a region and change it, wherever they stand or for a rectangle:
+
+```
+/waterwildlife region
+/waterwildlife region set africa
+/waterwildlife region set europe swamp
+/waterwildlife region set indo_pacific -2000 -2000 2000 2000
+/waterwildlife region reset
+```
+
+Without corners, the command changes the whole area around. `inland`, `swamp` or `sea` limits it to these waters; without
+one, it covers all that suit the region. Fish that no longer belong there go at once, but not those that a player put there.
+The choice is by cells of 256×256 blocks, goes before the seed, and is saved in `data/waterwildlife_regions.dat` of each
+dimension (`world/ChosenRealms`).
 
 ### Populations
 
@@ -347,7 +378,8 @@ finds, `waterwildlife.language?code=` switches the language, `waterwildlife.use_
 an animal if one is aimed at, `waterwildlife.tooltip` shows the
 held item with its tooltip, `waterwildlife.guide?species=&length=` opens the
 field guide at a species as if one of that length had been caught, or none seen for 0, `waterwildlife.pause_menu` opens the menu that leads to
-the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI coordinates. The endpoints are described in the Test Bridge README.
+the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI
+coordinates, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
 
 ## License
 

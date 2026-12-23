@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.dev.WildlifeGameTests;
 import com.wolffsmod.waterwildlife.guide.GuideCommand;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import com.wolffsmod.waterwildlife.world.RegionCommand;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -38,6 +39,7 @@ public final class WaterWildlifeMod
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> RegionCommand.register(event.getDispatcher()));
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event)

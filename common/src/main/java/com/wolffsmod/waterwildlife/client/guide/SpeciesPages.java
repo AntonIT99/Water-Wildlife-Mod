@@ -17,8 +17,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The two pages of a species: on the left the animal and what the player has had to do with it, on the
- * right the facts. They follow from its {@link FishBiology}, habitat and {@link FieldNotes}, all but one short
+ * The two pages of a species: on the left the animal, its size and what the player has had to do with it, on
+ * the right the facts, above a map of where it is native. They follow from its {@link FishBiology}, habitat and {@link FieldNotes}, all but one short
  * text. What is only an estimate there, such as speeds and the size of shoals, is not told as a fact here.
  */
 final class SpeciesPages
@@ -43,6 +43,7 @@ final class SpeciesPages
         }
         printAnimal(left, species, entry);
         printFacts(right, species);
+        RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, species);
     }
 
     private static void printAnimal(Print page, WildSpecies species, Journal.Entry entry)
@@ -51,11 +52,16 @@ final class SpeciesPages
         page.faded(Component.literal(species.biology().scientificName()).withStyle(ChatFormatting.ITALIC));
         page.space(3);
         page.text(Component.translatable(KEY + species.id()));
+        // As low as it goes, so that a long name and text have room above.
+        page.toFoot(entry.isCaught() ? 5 : 3);
+        FishBiology biology = species.biology();
+        page.heading(Component.translatable(KEY + "size"));
+        page.fact(Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength()))));
+        page.fact(Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength()))));
         if (!entry.isCaught())
             return;
-        page.toFoot(2);
         page.heading(Component.translatable(KEY + "longest_catch", entry.day()));
-        page.fact(FishStacks.size(species.biology(), entry.longest()));
+        page.fact(FishStacks.size(biology, entry.longest()));
     }
 
     private static void printWaters(Print page, WildSpecies species)
@@ -72,10 +78,6 @@ final class SpeciesPages
         if (notes.isDepthKnown())
             page.fact(notes.shallowest() == 0 ? Component.translatable(KEY + "depth.down_to", notes.deepest()) : Component.translatable(KEY + "depth.range", notes.shallowest(), notes.deepest()));
         page.fact(Component.translatable(KEY + "climate", climate(Climate.of(species.habitat()))));
-        page.space(4);
-        page.heading(Component.translatable(KEY + "size"));
-        page.fact(Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength()))));
-        page.fact(Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength()))));
         page.space(4);
         page.heading(Component.translatable(KEY + "way_of_life"));
         page.fact(Component.translatable(KEY + "company." + company(biology)));

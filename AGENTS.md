@@ -37,6 +37,8 @@ AI per animal.
 - Where male and female look clearly different, both appearances are part of the species, in the water, in the field
   guide and as an item. Research this for every species, and say so if there is no visible difference.
 - Depth and food in the field guide are `FieldNotes`: published values only, never estimates.
+- Every species names the realms it is native to (`Habitat.nativeTo`), without introduced populations. Spawning keeps to
+  them, and the field guide shows them on its world map.
 - Where it lives is its `Habitat`, never a vanilla spawn list or biome modifier. `README.md` explains the
   spawner. Keep `ecology` free of Minecraft and test its rules there.
 - Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.

@@ -1,6 +1,8 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Where and in what company a species lives.
@@ -28,15 +30,37 @@ import java.util.Map;
  *            fewest that appear together
  * @param maxGroup
  *            most that appear together
+ * @param realms
+ *            the parts of the real world it is native to, not those where people have released it. Empty for one that is
+ *            at home everywhere
  */
 public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
-    int minGroup, int maxGroup)
+    int minGroup, int maxGroup, Set<Realm> realms)
 {
     public Habitat
     {
         abundance = Map.copyOf(abundance);
+        realms = Set.copyOf(realms);
         if (minGroup < 1 || maxGroup < minGroup || deepest < highest || maxTemperature < minTemperature)
             throw new IllegalArgumentException("Contradictory habitat");
+    }
+
+    public Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
+        int minGroup, int maxGroup)
+    {
+        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of());
+    }
+
+    public Habitat nativeTo(Realm... realms)
+    {
+        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
+            this.maxGroup, Set.of(realms));
+    }
+
+    /** Whether it comes from any of these. */
+    public boolean isNativeTo(Set<Realm> any)
+    {
+        return this.realms.isEmpty() || !Collections.disjoint(this.realms, any);
     }
 
     public double abundanceIn(WaterKind kind)
@@ -44,8 +68,14 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
         return this.abundance.getOrDefault(kind, 0.0);
     }
 
+    /** Whether it can live in such water, if there is enough of it. */
+    public boolean suits(WaterKind kind, double temperature)
+    {
+        return abundanceIn(kind) > 0.0 && temperature >= this.minTemperature && temperature <= this.maxTemperature;
+    }
+
     public boolean accepts(WaterKind kind, double temperature, double area)
     {
-        return abundanceIn(kind) > 0.0 && temperature >= this.minTemperature && temperature <= this.maxTemperature && area >= this.minArea;
+        return suits(kind, temperature) && area >= this.minArea;
     }
 }

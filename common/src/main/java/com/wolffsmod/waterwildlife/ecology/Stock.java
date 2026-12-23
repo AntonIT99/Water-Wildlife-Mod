@@ -16,7 +16,7 @@ public final class Stock
     {}
 
     /** The whole numbers a region is stocked with. Species that are absent are left out. */
-    public static <S extends Inhabitant> Map<S, Integer> of(long seed, int regionX, int regionZ, WaterSurvey survey, Collection<S> all)
+    public static <S extends Inhabitant> Map<S, Integer> of(long seed, int regionX, int regionZ, WaterSurvey survey, Realms realms, Collection<S> all)
     {
         int cellX = Math.floorDiv(regionX * WaterSurvey.REGION_SIZE, Community.CELL_SIZE);
         int cellZ = Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE);
@@ -30,7 +30,7 @@ public final class Stock
         {
             double animals = survey.volume(kind) / BLOCKS_PER_ANIMAL * crowding;
             if (animals > 0.0)
-                Community.of(seed, cellX, cellZ, kind, survey.temperature(kind), survey.area(kind), all)
+                Community.of(seed, cellX, cellZ, kind, survey.temperature(kind), survey.area(kind), realms, all)
                     .forEach((species, share) -> expected.merge(species, animals * species.habitat().guild().share() * share, Double::sum));
         }
 

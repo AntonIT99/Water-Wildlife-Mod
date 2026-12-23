@@ -16,7 +16,7 @@ final class Print
     private static final int HEADING_INK = 0x2F5D62;
     private static final int LINE = 9;
     /** Below it are the arrows that turn the page. */
-    private static final int PRINT_HEIGHT = 147;
+    private static final int PRINT_HEIGHT = 175;
     private static final int INDENT = 4;
 
     final GuiGraphics graphics;
@@ -44,10 +44,16 @@ final class Print
         this.y += pixels;
     }
 
+    /** Where the page ends. */
+    int foot()
+    {
+        return this.top + PRINT_HEIGHT;
+    }
+
     /** Leaves room for this many lines at the end of the page. */
     void toFoot(int lines)
     {
-        this.y = this.top + PRINT_HEIGHT - lines * LINE;
+        this.y = foot() - lines * LINE;
     }
 
     void heading(Component text)

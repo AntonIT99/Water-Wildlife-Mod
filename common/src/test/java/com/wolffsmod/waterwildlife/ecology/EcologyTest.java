@@ -58,14 +58,14 @@ class EcologyTest
         Set<Set<Fish>> seen = new HashSet<>();
         for (int x = 0; x < 200; x++)
         {
-            Map<Fish, Double> community = Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, ALL);
-            assertEquals(community, Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, ALL));
+            Map<Fish, Double> community = Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, Realms.MIXED, ALL);
+            assertEquals(community, Community.of(42L, x, 7, WaterKind.STILL, 0.8, 1000, Realms.MIXED, ALL));
             assertFalse(community.containsKey(TROPICAL));
             assertTrue(community.containsKey(PERCH) || community.containsKey(ROACH), "a lake without small fish");
             seen.add(community.keySet());
         }
         assertTrue(seen.size() >= 5, () -> "always the same: " + seen);
-        assertNotEquals(Community.of(1L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL), Community.of(2L, 0, 0, WaterKind.STILL, 0.8, 1000, ALL));
+        assertNotEquals(Community.of(1L, 0, 0, WaterKind.STILL, 0.8, 1000, Realms.MIXED, ALL), Community.of(2L, 0, 0, WaterKind.STILL, 0.8, 1000, Realms.MIXED, ALL));
     }
 
     /** The field guide names the climates. One that falls between two of them would leave a gap there. */
@@ -82,7 +82,7 @@ class EcologyTest
     @Test
     void sharesOfAGuildAddUpToOne()
     {
-        Map<Fish, Double> community = Community.of(3L, 1, 1, WaterKind.RIVER, 0.8, 1000, ALL);
+        Map<Fish, Double> community = Community.of(3L, 1, 1, WaterKind.RIVER, 0.8, 1000, Realms.MIXED, ALL);
         assertEquals(1.0, community.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToDouble(Map.Entry::getValue).sum(), 1.0E-9);
     }
 
@@ -118,7 +118,7 @@ class EcologyTest
     {
         int present = 0;
         for (int x = 0; x < 2000; x++)
-            if (Community.of(5L, x, -x, WaterKind.STILL, 0.8, 1000, ALL).containsKey(PIKE))
+            if (Community.of(5L, x, -x, WaterKind.STILL, 0.8, 1000, Realms.MIXED, ALL).containsKey(PIKE))
                 present++;
         assertEquals(0.5, present / 2000.0, 0.05);
     }
@@ -127,17 +127,17 @@ class EcologyTest
     void smallWatersHaveNoSpeciesThatNeedsRoom()
     {
         for (int x = 0; x < 100; x++)
-            assertFalse(Community.of(9L, x, 0, WaterKind.STILL, 0.8, 150, ALL).containsKey(PIKE));
-        assertTrue(Community.of(9L, 0, 0, WaterKind.STILL, 0.8, 50, ALL).isEmpty());
+            assertFalse(Community.of(9L, x, 0, WaterKind.STILL, 0.8, 150, Realms.MIXED, ALL).containsKey(PIKE));
+        assertTrue(Community.of(9L, 0, 0, WaterKind.STILL, 0.8, 50, Realms.MIXED, ALL).isEmpty());
     }
 
     @Test
     void moreWaterHoldsMoreFishUpToALimit()
     {
         List<Fish> perch = List.of(PERCH);
-        int river = Stock.of(1L, 0, 0, water(WaterKind.RIVER, 40, 3), perch).get(PERCH);
-        int lake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 100, 5), perch).get(PERCH);
-        int bigLake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 256, 40), perch).get(PERCH);
+        int river = Stock.of(1L, 0, 0, water(WaterKind.RIVER, 40, 3), Realms.MIXED, perch).get(PERCH);
+        int lake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 100, 5), Realms.MIXED, perch).get(PERCH);
+        int bigLake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 256, 40), Realms.MIXED, perch).get(PERCH);
         assertEquals(14, river);
         assertTrue(lake > river);
         assertEquals(31, bigLake);
@@ -149,7 +149,7 @@ class EcologyTest
         int shoals = 0;
         for (int x = 0; x < 1000; x++)
         {
-            int amount = Stock.of(1L, x * 4, 0, water(WaterKind.STILL, 8, 2), List.of(PERCH)).getOrDefault(PERCH, 0);
+            int amount = Stock.of(1L, x * 4, 0, water(WaterKind.STILL, 8, 2), Realms.MIXED, List.of(PERCH)).getOrDefault(PERCH, 0);
             assertTrue(amount == 0 || amount == PERCH.habitat().minGroup());
             shoals += amount > 0 ? 1 : 0;
         }
@@ -344,7 +344,7 @@ class EcologyTest
             new Fish("cuckoo_wrasse", Species.CUCKOO_WRASSE_HABITAT), new Fish("garibaldi", Species.GARIBALDI_HABITAT));
         for (WaterKind kind : List.of(WaterKind.COAST, WaterKind.SEA))
             for (int x = 0; x < 500; x++)
-                Community.of(1L, x, 3, kind, 0.5, 200, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || fish.id().startsWith("atlantic_")));
+                Community.of(1L, x, 3, kind, 0.5, 200, Realms.MIXED, northSea).forEach((fish, share) -> assertTrue(share < 0.4 || fish.id().startsWith("atlantic_")));
     }
 
     @Test

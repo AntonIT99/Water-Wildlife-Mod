@@ -83,7 +83,7 @@ One client, NeoForge, one check after the other, because they all use the same w
 
 ```
 python .claude/skills/add-species/scripts/clients.py start
-python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --biomes lukewarm_ocean --at 3000,3032 --at 291,10798
+python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region indo_pacific --biomes lukewarm_ocean --at 3000,3032 --at 291,10798
 for name in <name> <name> <name>; do python .claude/skills/add-species/scripts/look.py 9896 $name <scratch>/shots; done
 python .claude/skills/add-species/scripts/clients.py stop
 ```

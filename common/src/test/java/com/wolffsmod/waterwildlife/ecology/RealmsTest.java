@@ -1,0 +1,238 @@
+package com.wolffsmod.waterwildlife.ecology;
+
+import com.wolffsmod.waterwildlife.biology.Species;
+import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class RealmsTest
+{
+    private static final int SIZE = 1500;
+    private static final Realms REALMS = new Realms(7L, SIZE, Realms.Chosen.NOTHING);
+    private static final Realms SEEDED = new Realms(1L, SIZE, Realms.Chosen.NOTHING);
+    private static final List<Fish> ALL = everySpecies();
+
+    private record Fish(String id, Habitat habitat) implements Inhabitant
+    {
+        @Override
+        public double kilograms()
+        {
+            return 0.1;
+        }
+
+        @Override
+        public boolean hunts(Inhabitant other)
+        {
+            return false;
+        }
+    }
+
+    private static List<Fish> everySpecies()
+    {
+        List<Fish> all = new ArrayList<>();
+        for (Field field : Species.class.getFields())
+        {
+            if (field.getType() != Habitat.class)
+                continue;
+            try
+            {
+                all.add(new Fish(field.getName().replace("_HABITAT", "").toLowerCase(Locale.ROOT), (Habitat) field.get(null)));
+            }
+            catch (IllegalAccessException e)
+            {
+                throw new IllegalStateException(e);
+            }
+        }
+        return all;
+    }
+
+    private static Fish fish(String id, Guild guild, int group, Realm... realms)
+    {
+        return new Fish(id, new Habitat(guild, Map.of(WaterKind.STILL, 1.0), 1.0, 0.0, 1.0, 0, 1, 0.5, 8.0, group, group).nativeTo(realms));
+    }
+
+    private static Set<Realm> realms(int cellX, WaterKind kind, double temperature)
+    {
+        return REALMS.at(cellX, 3, kind, temperature, ALL);
+    }
+
+    private static Set<String> community(int cellX, WaterKind kind, double temperature)
+    {
+        Set<String> ids = new HashSet<>();
+        Community.of(7L, cellX, 3, kind, temperature, 2000, REALMS, ALL).keySet().forEach(fish -> ids.add(fish.id()));
+        return ids;
+    }
+
+    /** Without any, a species lives in the waters of the whole world: say where it comes from with nativeTo. */
+    @Test
+    void everySpeciesComesFromSomewhere()
+    {
+        for (Fish fish : ALL)
+        {
+            Set<Realm> realms = fish.habitat().realms();
+            boolean salt = fish.habitat().abundance().keySet().stream().anyMatch(WaterKind::isSalt);
+            boolean fresh = fish.habitat().abundance().keySet().stream().anyMatch(kind -> !kind.isSalt());
+            assertFalse(realms.isEmpty(), () -> fish.id() + " needs nativeTo");
+            assertEquals(salt, realms.stream().anyMatch(Realm::isSea), () -> fish.id() + " and the seas");
+            assertEquals(fresh, !realms.stream().allMatch(Realm::isSea), () -> fish.id() + " and the continents");
+        }
+    }
+
+    @Test
+    void europeanAndNorthAmericanFishDoNotShareALake()
+    {
+        int european = 0;
+        int american = 0;
+        for (int x = 0; x < 2000; x++)
+        {
+            Set<String> lake = community(x, WaterKind.STILL, 0.8);
+            boolean hasEuropean = lake.contains("european_perch") || lake.contains("common_roach");
+            boolean hasAmerican = lake.contains("largemouth_bass") || lake.contains("pumpkinseed") || lake.contains("golden_shiner") || lake.contains("channel_catfish")
+                || lake.contains("longnose_gar");
+            assertFalse(hasEuropean && hasAmerican, lake::toString);
+            european += hasEuropean ? 1 : 0;
+            american += hasAmerican ? 1 : 0;
+        }
+        assertTrue(european > 400 && american > 400, european + " European and " + american + " American lakes");
+    }
+
+    /** Whatever the seed puts first, the fish of the realms that are not known well must live somewhere. */
+    @Test
+    void everySpeciesLivesSomewhere()
+    {
+        for (Fish fish : ALL)
+        {
+            Habitat habitat = fish.habitat();
+            double temperature = (habitat.minTemperature() + habitat.maxTemperature()) / 2.0;
+            WaterKind kind = habitat.abundance().entrySet().stream().max(Map.Entry.comparingByValue()).orElseThrow().getKey();
+            boolean found = false;
+            for (int x = 0; x < 1000 && !found; x++)
+                found = community(x, kind, temperature).contains(fish.id());
+            assertTrue(found, fish.id());
+        }
+    }
+
+    @Test
+    void noWaterLacksAShoalOrAPredatorThatAMixedOneHas()
+    {
+        for (WaterKind kind : WaterKind.values())
+        {
+            for (double temperature : new double[]{0.0, 0.25, 0.5, 0.75, 0.8, 0.95, 1.0, 1.2})
+            {
+                for (int x = 0; x < 300; x++)
+                {
+                    Set<Realm> realms = realms(x, kind, temperature);
+                    for (Guild guild : new Guild[]{Guild.SMALL_FISH, Guild.PREDATOR})
+                        assertEquals(ALL.stream().anyMatch(fish -> suits(fish, guild, kind, temperature)),
+                            ALL.stream().anyMatch(fish -> suits(fish, guild, kind, temperature) && fish.habitat().isNativeTo(realms)), kind + " at " + temperature + " in " + realms);
+                }
+            }
+        }
+    }
+
+    private static boolean suits(Fish fish, Guild guild, WaterKind kind, double temperature)
+    {
+        return fish.habitat().guild() == guild && fish.habitat().suits(kind, temperature);
+    }
+
+    @Test
+    void aRealmThatLacksAPredatorBorrowsFromTheNext()
+    {
+        Fish shoal = fish("shoal", Guild.SMALL_FISH, 8, Realm.AFRICA);
+        Fish loner = fish("loner", Guild.SMALL_FISH, 1, Realm.ASIA);
+        Fish otherShoal = fish("other_shoal", Guild.SMALL_FISH, 8, Realm.EUROPE);
+        Fish predator = fish("predator", Guild.PREDATOR, 1, Realm.EUROPE);
+        Set<Set<Realm>> seen = new HashSet<>();
+        for (int x = 0; x < 2000; x++)
+            seen.add(SEEDED.at(x, 0, WaterKind.STILL, 0.5, List.of(shoal, loner, otherShoal, predator)));
+        assertEquals(Set.of(Set.of(Realm.EUROPE), Set.of(Realm.AFRICA, Realm.EUROPE), Set.of(Realm.ASIA, Realm.EUROPE), Set.of(Realm.AFRICA, Realm.ASIA, Realm.EUROPE)), seen);
+    }
+
+    /** Else an update with fish of another continent would replace those of every water in a world. */
+    @Test
+    void aNewRealmOnlyTakesOverSomeAreas()
+    {
+        List<Fish> before = List.of(fish("a", Guild.SMALL_FISH, 8, Realm.EUROPE), fish("b", Guild.PREDATOR, 1, Realm.EUROPE), fish("c", Guild.SMALL_FISH, 8, Realm.ASIA),
+            fish("d", Guild.PREDATOR, 1, Realm.ASIA));
+        List<Fish> after = new ArrayList<>(before);
+        after.add(fish("e", Guild.SMALL_FISH, 8, Realm.AFRICA));
+        after.add(fish("f", Guild.PREDATOR, 1, Realm.AFRICA));
+        int changed = 0;
+        for (int x = 0; x < 6000; x++)
+        {
+            Set<Realm> now = SEEDED.at(x, 0, WaterKind.STILL, 0.5, after);
+            if (now.equals(SEEDED.at(x, 0, WaterKind.STILL, 0.5, before)))
+                continue;
+            assertEquals(Set.of(Realm.AFRICA), now);
+            changed++;
+        }
+        assertEquals(1.0 / 3.0, changed / 6000.0, 0.06);
+    }
+
+    @Test
+    void riversAndLakesBelongTogetherWhileSwampsAreTheirOwn()
+    {
+        int different = 0;
+        for (int x = 0; x < 2000; x++)
+        {
+            assertEquals(realms(x, WaterKind.STILL, 0.8), realms(x, WaterKind.RIVER, 0.8));
+            different += realms(x, WaterKind.SWAMP, 0.8).equals(realms(x, WaterKind.STILL, 0.8)) ? 0 : 1;
+        }
+        assertTrue(different > 400, different + " of 2000");
+    }
+
+    /** Along a line, areas of 1500 blocks are crossed about every 1200, and not all of their neighbours differ. */
+    @Test
+    void areasAreAsLargeAsTheyShouldBe()
+    {
+        int borders = 0;
+        for (int x = 0; x < 4000; x++)
+            borders += realms(x, WaterKind.STILL, 0.8).equals(realms(x + 1, WaterKind.STILL, 0.8)) ? 0 : 1;
+        double between = 4000.0 * Community.CELL_SIZE / borders;
+        assertTrue(between > SIZE * 0.8 && between < SIZE * 3.0, between + " blocks between borders");
+    }
+
+    @Test
+    void theConfigCanMixAllRealms()
+    {
+        assertEquals(EnumSet.allOf(Realm.class), Realms.MIXED.at(0, 0, WaterKind.STILL, 0.8, ALL));
+    }
+
+    @Test
+    void aChosenRealmGoesBeforeTheSeedInItsCellsOnly()
+    {
+        Realms chosen = new Realms(7L, SIZE, (cellX, cellZ, waters) -> cellX < 50 && waters == Waters.INLAND ? Realm.NORTH_AMERICA : null);
+        for (int x = 0; x < 100; x++)
+        {
+            assertEquals(x < 50 ? Set.of(Realm.NORTH_AMERICA) : realms(x, WaterKind.RIVER, 0.8), chosen.at(x, 3, WaterKind.RIVER, 0.8, ALL));
+            assertEquals(realms(x, WaterKind.SWAMP, 0.8), chosen.at(x, 3, WaterKind.SWAMP, 0.8, ALL));
+            // No South American fish suits a taiga, so its water has the fish it would have anyway.
+            assertEquals(realms(x, WaterKind.STILL, 0.0), new Realms(7L, SIZE, (cellX, cellZ, waters) -> Realm.SOUTH_AMERICA).at(x, 3, WaterKind.STILL, 0.0, ALL));
+        }
+    }
+
+    @Test
+    void anAreaIsWholeAndAboutAsLargeAsItShouldBe()
+    {
+        Set<List<Integer>> area = new HashSet<>();
+        REALMS.forEachCellOfArea(5, 3, (x, z) -> area.add(List.of(x, z)));
+        assertTrue(area.contains(List.of(5, 3)));
+        double blocks = Math.sqrt(area.size()) * Community.CELL_SIZE;
+        assertTrue(blocks > SIZE * 0.6 && blocks < SIZE * 1.5, area.size() + " cells");
+        List<Integer> other = area.stream().filter(cell -> !cell.equals(List.of(5, 3))).findFirst().orElseThrow();
+        Set<List<Integer>> again = new HashSet<>();
+        REALMS.forEachCellOfArea(other.get(0), other.get(1), (x, z) -> again.add(List.of(x, z)));
+        assertEquals(area, again);
+    }
+}

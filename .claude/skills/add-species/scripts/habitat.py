@@ -31,6 +31,7 @@ def report(bridge, label, species):
     counts = ', '.join(f"{name} {water.get('counts', {}).get(name, 0)} of {water.get('limits', {}).get(name, 0)}" for name in species)
     print(f"{bridge.name} | {label} | {counts}"
           f" | belongs {water.get('belongs')} | community {({key: round(share, 2) for key, share in water.get('community', {}).items()})}"
+          f" | regions {water.get('realms')}"
           f" | nearby {({name.split(':')[1]: number for name, number in state['creatures'].items()})}"
           f" | area {water.get('area')} | land {water.get('landTemperature', 0):.2f}, sea {water.get('seaTemperature', 0):.2f}"
           f" | {water.get('spawnerMicros', 0):.0f} µs", flush=True)
@@ -42,6 +43,7 @@ def main():
     parser.add_argument('species', type=lambda names: names.split(','), help='for example saddled_seabream; several with commas are checked in the same visit')
     parser.add_argument('--biomes', default='', help='comma-separated, visited first')
     parser.add_argument('--at', action='append', default=[], metavar='X,Z', help='a place to visit, may be repeated; write --at=-32,10976 for negative numbers')
+    parser.add_argument('--region', help='gives the visited waters this realm, for example europe or indo_pacific')
     parser.add_argument('--seed', default='1')
     options = parser.parse_args()
     bridge = Bridge(options.port)
@@ -58,6 +60,9 @@ def main():
         there = True
         biome = target if isinstance(target, str) else 'place'
         bridge.command('effect give @s minecraft:slow_falling 60 0 true', f'tp @s {place[0]} 75 {place[1]}')
+        if options.region:
+            # What settled on arrival under the old one goes again.
+            bridge.command(f'waterwildlife region set {options.region}')
         bridge.wait(200)
         report(bridge, f'{biome} at {place[0]} {place[1]}', options.species)
     if there:

@@ -2,9 +2,12 @@ package com.wolffsmod.waterwildlife.world;
 
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
+import com.wolffsmod.waterwildlife.ecology.Realm;
+import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.Stock;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
+import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.NaturalSpawn;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
@@ -30,10 +33,13 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
@@ -146,22 +152,53 @@ public final class WildlifeSpawner
     private record Surroundings(List<Region> regions, Map<WildSpecies, Double> levels, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
     {}
 
-    private record Region(int x, int z, WaterSurvey survey, Map<WildSpecies, Integer> stock)
+    private record Region(int x, int z, WaterSurvey survey, int realmSize, Map<WildSpecies, Integer> stock)
     {}
 
-    /** A region's stock, worked out again only when its water has been surveyed again. */
+    /** A region's stock, worked out again only when its water has been surveyed again or the config has changed. */
     private Region region(ServerLevel level, int x, int z)
     {
         WaterSurvey survey = this.surveyor.survey(level, x, z);
+        Realms realms = realms(level);
         long key = ChunkPos.asLong(x, z);
         Region known = this.regions.get(key);
-        if (known != null && known.survey == survey)
+        if (known != null && known.survey == survey && known.realmSize == realms.areaSize())
             return known;
         if (this.regions.size() >= WaterSurveyor.MAX_REMEMBERED)
             this.regions.clear();
-        Region region = new Region(x, z, survey, Stock.of(level.getSeed(), x, z, survey, WildlifeEntities.species()));
+        Region region = new Region(x, z, survey, realms.areaSize(), Stock.of(level.getSeed(), x, z, survey, realms, WildlifeEntities.species()));
         this.regions.put(key, region);
         return region;
+    }
+
+    static Realms realms(ServerLevel level)
+    {
+        return WildlifeConfig.nativeRegions() ? new Realms(level.getSeed(), WildlifeConfig.nativeRegionSize(), ChosenRealms.of(level)) : Realms.MIXED;
+    }
+
+    /** Which realms the waters around this place take their animals from. Empty if there is no water. */
+    Map<Waters, Set<Realm>> realmsAt(ServerLevel level, BlockPos pos)
+    {
+        WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
+        Map<Waters, Set<Realm>> found = new EnumMap<>(Waters.class);
+        for (WaterKind kind : WaterKind.values())
+            if (survey.area(kind) > 0.0)
+                found.computeIfAbsent(Waters.of(kind), key -> EnumSet.noneOf(Realm.class)).addAll(
+                    realms(level).at(Math.floorDiv(pos.getX(), Community.CELL_SIZE), Math.floorDiv(pos.getZ(), Community.CELL_SIZE), kind, survey.temperature(kind), WildlifeEntities.species()));
+        return found;
+    }
+
+    /** Animals that no longer belong in these cells go at once, or both kinds would share the water for as long as a player stays. */
+    void realmsChanged(ServerLevel level, Collection<Long> cells)
+    {
+        this.regions.clear();
+        List<WildFish> strangers = new ArrayList<>();
+        for (Entity entity : level.getAllEntities())
+            if (entity instanceof WildFish fish && fish.isSettled()
+                && cells.contains(ChunkPos.asLong(Math.floorDiv(fish.getBlockX(), Community.CELL_SIZE), Math.floorDiv(fish.getBlockZ(), Community.CELL_SIZE)))
+                && !region(level, regionOf(fish.getX()), regionOf(fish.getZ())).stock.containsKey(fish.species()))
+                strangers.add(fish);
+        strangers.forEach(Entity::discard);
     }
 
     /** How many of a species there is room for in a region, as full as it is now. */
@@ -370,7 +407,7 @@ public final class WildlifeSpawner
         if (here == null)
             return Map.of();
         Map<WildSpecies, Double> community = new LinkedHashMap<>(Community.of(level.getSeed(), Math.floorDiv(regionX * WaterSurvey.REGION_SIZE, Community.CELL_SIZE),
-            Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE), here.kind(), survey.temperature(here.kind()), survey.area(here.kind()), WildlifeEntities.species()));
+            Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE), here.kind(), survey.temperature(here.kind()), survey.area(here.kind()), realms(level), WildlifeEntities.species()));
         community.keySet().removeIf(species -> here.depth() < species.habitat().minWaterDepth());
         return community;
     }
@@ -392,8 +429,8 @@ public final class WildlifeSpawner
     }
 
     /** What the spawner knows about a player's surroundings, for tests and tuning. */
-    public record Report(Map<WaterKind, Double> areas, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs, Map<String, Double> levels,
-        Map<String, Integer> limits, Map<String, Integer> counts, double averageMicros)
+    public record Report(Map<WaterKind, Double> areas, Map<WaterKind, Set<Realm>> realms, double landTemperature, double seaTemperature, Map<String, Double> community, Map<String, Integer> belongs,
+        Map<String, Double> levels, Map<String, Integer> limits, Map<String, Integer> counts, double averageMicros)
     {}
 
     public Report report(ServerLevel level, ServerPlayer player)
@@ -402,18 +439,21 @@ public final class WildlifeSpawner
         Surroundings around = lookAround(level, player, census);
         WaterSurvey here = this.surveyor.survey(level, regionOf(player.getX()), regionOf(player.getZ()));
         Map<WaterKind, Double> areas = new LinkedHashMap<>();
+        Map<WaterKind, Set<Realm>> realms = new LinkedHashMap<>();
         Map<String, Double> community = new LinkedHashMap<>();
         for (WaterKind kind : WaterKind.values())
         {
             if (here.area(kind) <= 0.0)
                 continue;
             areas.put(kind, here.area(kind));
+            realms.put(kind, realms(level).at(Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(kind),
+                WildlifeEntities.species()));
             Community.of(level.getSeed(), Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(kind), here.area(kind),
-                WildlifeEntities.species()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
+                realms(level), WildlifeEntities.species()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
         }
         Map<String, Integer> belongs = new LinkedHashMap<>();
         around.regions.forEach(region -> region.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
-        return new Report(areas, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.levels), byId(around.limits), byId(around.counts), this.averageMicros);
+        return new Report(areas, realms, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.levels), byId(around.limits), byId(around.counts), this.averageMicros);
     }
 
     private static <T> Map<String, T> byId(Map<WildSpecies, T> amounts)

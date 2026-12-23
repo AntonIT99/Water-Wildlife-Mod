@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "species"))
 
 import preview  # noqa: E402
+import world_map  # noqa: E402
 
 MOD = "waterwildlife"
 ASSETS = ROOT / "common/src/main/resources/assets" / MOD
@@ -150,7 +151,7 @@ def guide_icon():
 
 def guide_pages():
     """The open guide: two pages of old paper between covers. GuideScreen knows its size and margins."""
-    width, height, page = 304, 184, 146
+    width, height, page = 304, 212, 146
     grain = np.random.default_rng(1758)
     canvas = np.zeros((256, 512, 4), np.uint8)
 
@@ -187,6 +188,7 @@ def pictures(species):
     guide_icon().save(folder / "field_guide.png")
     (ASSETS / "textures/gui").mkdir(exist_ok=True)
     guide_pages().save(ASSETS / "textures/gui/field_guide.png")
+    world_map.sheet().save(ASSETS / "textures/gui/world_map.png")
     fillet((232, 190, 178), (246, 220, 210), (196, 140, 128)).save(folder / "raw_fish_fillet.png")
     fillet((226, 188, 132), (246, 226, 184), (158, 104, 54)).save(folder / "cooked_fish_fillet.png")
 

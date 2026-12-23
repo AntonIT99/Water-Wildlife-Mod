@@ -77,6 +77,8 @@ More are on the way.
   never leave their coral. An arapaima, longer than you are tall, comes up for air with a loud gulp. Touch a scorpionfish,
   a lionfish or a rockfish, and its spines poison you.
 - **Every water has its own community.** One lake may hold pike, the next one none.
+- **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
+  and gar. Where a region has few species yet, others fill in.
 
 ## Fishing
 
@@ -87,7 +89,7 @@ water. Junk and treasure stay as you know them.
 ## Write them down
 
 Make a **field guide** from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a
-spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, how big it gets, what it eats. Catch one, and your
+spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, on a map where in the world it is native, how big it gets, what it eats. Catch one, and your
 longest is noted too. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
 
 ## Take them home
@@ -99,7 +101,10 @@ longest is noted too. What you know is yours, even if the book is lost. A few ad
 ## Settings
 
 `config/waterwildlife-common.toml`: how many animals settle around each player, and whether vanilla's cod, salmon,
-tropical fish and pufferfish still spawn. Changes apply without a restart.
+tropical fish and pufferfish still spawn, and how large the regions of the world are. Changes apply without a restart.
+
+`/waterwildlife region` lets admins see which part of the world the waters around them belong to, and
+`/waterwildlife region set africa` changes it.
 
 ## Requirements
 
