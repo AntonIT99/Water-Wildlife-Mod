@@ -24,7 +24,7 @@ public final class FieldGuide
 {
     private static final String JOURNAL = WaterWildlife.MOD_ID + ":journal";
     private static final String REVEALED = WaterWildlife.MOD_ID + ":guide_revealed";
-    /** Part of the greatest length of a species from which a catch counts as a big one. */
+    /** Part of the greatest usual length of a species, giants aside, from which a catch counts as a big one. */
     private static final double BIG = 0.8;
 
     private FieldGuide()
@@ -122,7 +122,7 @@ public final class FieldGuide
                 : Component.translatable("message.waterwildlife.longest_catch", name, FishStacks.size(species.biology(), (int) Math.round(length))));
         Advancements.award(player, "first_sight", "watched");
         Advancements.award(player, "complete_guide", species.id());
-        if (length >= BIG * species.biology().maxLength())
+        if (length >= BIG * species.biology().usualMaxLength())
             Advancements.award(player, "a_big_one", "caught");
     }
 

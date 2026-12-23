@@ -93,6 +93,12 @@ def constants():
     return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\([^)]*\))*;', text, re.S)}
 
 
+def giants():
+    """How long the rare giants of a species grow, in cm."""
+    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    return {name: float(longest) for name, longest in re.findall(r'FishBiology (\w+) = [^;]*?\.withGiants\(([\d.]+)\)', text)}
+
+
 def climates(low, high, salt):
     text = (CODE / 'ecology/Climate.java').read_text(encoding='utf-8')
     values = re.findall(r'([A-Z]+)\((Double\.NaN|[\d.]+), (Double\.NaN|[\d.]+)\)', text)
@@ -122,7 +128,7 @@ def pages(species, facts, texts, widths, width):
     # At the foot, with the longest catch in two lines.
     left.write(say('size'))
     left.write(say('size.common', size(round(float(fish[2])))), 4)
-    left.write(say('size.large', size(round(float(fish[4])))), 4)
+    left.write(say('size.large', size(round(giants().get(species.upper(), float(fish[4]))))), 4)
     left.used += 2 * 9
 
     right.write(say('lives_in'))

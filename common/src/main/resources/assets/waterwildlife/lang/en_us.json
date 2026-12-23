@@ -1,5 +1,5 @@
 {
-  "advancements.waterwildlife.a_big_one.description": "Catch a fish of at least 80 percent of the greatest length of its species",
+  "advancements.waterwildlife.a_big_one.description": "Catch a fish of at least 80 percent of the usual greatest length of its species",
   "advancements.waterwildlife.a_big_one.title": "A Big One",
   "advancements.waterwildlife.at_the_bait.description": "Catch a fish that came to your bait",
   "advancements.waterwildlife.at_the_bait.title": "At the Bait",
@@ -233,7 +233,7 @@
   "guide.waterwildlife.seen": "%1$s of %2$s seen",
   "guide.waterwildlife.size": "Size",
   "guide.waterwildlife.size.common": "common: %s",
-  "guide.waterwildlife.size.large": "large: %s",
+  "guide.waterwildlife.size.large": "at most: %s",
   "guide.waterwildlife.small_spotted_catshark": "A small shark, harmless to people. Each of its egg cases hangs by tendrils on seaweed and holds one pup.",
   "guide.waterwildlife.sohal_surgeonfish": "Fine black stripes and an orange blade at the tail. It chases others from its patch of algae.",
   "guide.waterwildlife.striped_red_mullet": "Two barbels under the chin feel for worms and crabs in the sand. Its first dorsal fin is striped.",

@@ -267,7 +267,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         this.satedTicks = this.random.nextInt(LONGEST_FIRST_WAIT);
         if (group instanceof Shoal shoal)
         {
-            setLength(shoal.first.length() * (1.0 + this.random.nextGaussian() * 0.08));
+            // A giant has ordinary company.
+            setLength(biology().usualLength(biology().usualLength(shoal.first.length()) * (1.0 + this.random.nextGaussian() * 0.08)));
             if (shoal.first.canLead(this))
                 follow(shoal.first);
             return group;

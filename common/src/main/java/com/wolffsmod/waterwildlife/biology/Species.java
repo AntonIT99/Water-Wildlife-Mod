@@ -11,12 +11,11 @@ import java.util.Map;
 public final class Species
 {
     /**
-     * Length-weight relationship and lengths follow FishBase, species 358: commonly 25 cm, at most 60.
-     * Most fish in a water are younger than that, and giants are left out. Speeds and shoal
-     * size are estimates.
+     * Length-weight relationship and lengths follow FishBase, species 358: commonly 25 cm, at most 60. Most fish in a
+     * water are younger than that. Speeds and shoal size are estimates.
      */
     public static final FishBiology EUROPEAN_PERCH = new FishBiology("Perca fluviatilis", 25.0, 22.0, 12.0, 45.0, 0.00912, 3.11, 1.0, 8.0, 35.0, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.16, 0.14, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.16, 0.14, FishBiology.ONE_COLOUR, null).withGiants(60.0);
 
     /**
      * Still and slow waters of the temperate and cold north, mostly near the shore. The climate follows
@@ -33,7 +32,7 @@ public final class Species
      * and by night, and anglers catch it around the clock. Speeds and shoal size are estimates.
      */
     public static final FishBiology SADDLED_SEABREAM = new FishBiology("Oblada melanura", 20.0, 20.0, 10.0, 34.0, 0.01148, 3.02, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.19, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.19, FishBiology.ONE_COLOUR, null).withGiants(36.6);
 
     /**
      * Mediterranean and the warm eastern Atlantic, over rocks and seagrass near the coast, down to 30 m
@@ -50,7 +49,7 @@ public final class Species
      * alone, the speeds and shoal size are estimates.
      */
     public static final FishBiology TWO_BANDED_SEABREAM = new FishBiology("Diplodus vulgaris", 22.0, 22.0, 10.0, 40.0, 0.0123, 3.05, 1.0, 8.0, 33.0, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.15, 0.17, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.15, 0.17, FishBiology.ONE_COLOUR, null).withGiants(45.0);
 
     /**
      * Rocky and sandy coasts of the Mediterranean and the warmer eastern Atlantic, mostly down to 30 m;
@@ -62,16 +61,15 @@ public final class Species
     public static final FieldNotes TWO_BANDED_SEABREAM_NOTES = new FieldNotes(0, 160, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
 
     /**
-     * Length-weight relationship and lengths follow FishBase, species 258: commonly 40 cm in males and
-     * 55 in females, at most 150. It lives alone and is more active by day (telemetry in a small lake,
-     * DTU). Harper and Blake (1990) measured escapes of 4 m/s on average in fish of about 40 cm, which
-     * the burst speed gives at 57 cm. The cruising speed is an estimate, and the few giants are left out.
-     * Fish-eaters of lakes mostly take prey of 10 to 20 % of their own length, at most 32 to 46 %
-     * (PLOS ONE 2018), and pike of 38 cm struck from 9 to 44 cm away (Harper and Blake 1991). The daily
-     * ration and the share of strikes that hit are estimates.
+     * Length-weight relationship and lengths follow FishBase, species 258: commonly 40 cm in males and 55 in females,
+     * at most 150. It lives alone and is more active by day (telemetry in a small lake, DTU). Harper and Blake (1990)
+     * measured escapes of 4 m/s on average in fish of about 40 cm, which the burst speed gives at 57 cm. The cruising
+     * speed is an estimate. Fish-eaters of lakes mostly take prey of 10 to 20 % of their own length, at most 32 to 46 %
+     * (PLOS ONE 2018), and pike of 38 cm struck from 9 to 44 cm away (Harper and Blake 1991). The daily ration and the
+     * share of strikes that hit are estimates.
      */
     public static final FishBiology NORTHERN_PIKE = new FishBiology("Esox lucius", 60.0, 50.0, 20.0, 110.0, 0.00447, 3.08, 0.5, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING,
-        0.12, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.02, 1.0, 0.7));
+        0.12, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.02, 1.0, 0.7)).withGiants(150.0);
 
     /**
      * Weedy lakes, backwaters and slow rivers of the whole cold and temperate north, usually 1 to 5 m
@@ -83,13 +81,12 @@ public final class Species
     public static final FieldNotes NORTHERN_PIKE_NOTES = new FieldNotes(0, 30, Food.FISH, Food.FROGS, Food.CRUSTACEANS);
 
     /**
-     * The length-weight relationship follows FishBase, which gives 25 cm as common and 50 as the record;
-     * most fish in a water are younger, and the few giants are left out. It shoals and is active at night
-     * too, when it leaves the shore for open water (studies of Bavarian lakes). Speeds and shoal size are
-     * estimates.
+     * The length-weight relationship follows FishBase, which gives 25 cm as common and 50 as the record; most fish in a
+     * water are younger. It shoals and is active at night too, when it leaves the shore for open water (studies of
+     * Bavarian lakes). Speeds and shoal size are estimates.
      */
     public static final FishBiology COMMON_ROACH = new FishBiology("Rutilus rutilus", 20.0, 20.0, 8.0, 40.0, 0.00741, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.16, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.16, FishBiology.ONE_COLOUR, null).withGiants(50.0);
 
     /**
      * Almost every fresh water of Europe and western Asia from ponds to large rivers, and the most
@@ -101,13 +98,12 @@ public final class Species
     public static final FieldNotes COMMON_ROACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
     /**
-     * Length-weight relationship and lengths follow FishBase, which gives 13 cm as common and 25 as the longest;
-     * giants and the blue young are left out. By day it feeds on plankton above the rocks, by night it shelters
-     * among them (Pinnegar and others, Marine Biology 2007). It sculls more than it swims. Speeds and shoal size
-     * are estimates.
+     * Length-weight relationship and lengths follow FishBase, which gives 13 cm as common and 25 as the longest; the
+     * blue young are left out. By day it feeds on plankton above the rocks, by night it shelters among them (Pinnegar
+     * and others, Marine Biology 2007). It sculls more than it swims. Speeds and shoal size are estimates.
      */
     public static final FishBiology MEDITERRANEAN_DAMSELFISH = new FishBiology("Chromis chromis", 12.0, 12.0, 6.0, 18.0, 0.0123, 2.95, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null).withGiants(25.0);
 
     /** Above rocks and seagrass, 2 to 40 m deep, and one of the most numerous fish of the Mediterranean coasts. */
     public static final Habitat MEDITERRANEAN_DAMSELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.9), 0.9, 0.6, 0.9, 200, 3, 1.5, 25.0, 8, 24)
@@ -116,13 +112,13 @@ public final class Species
     public static final FieldNotes MEDITERRANEAN_DAMSELFISH_NOTES = new FieldNotes(2, 40, Food.PLANKTON);
 
     /**
-     * Length-weight relationship follows FishBase, species 58. The lengths are estimates. All fish above 18 cm
-     * are males, most of which were females before; they wear the orange band and defend a territory. It feeds by
-     * day and spends the night buried in sand; ours lies on the bottom instead. Speeds and group size are
-     * estimates.
+     * Length-weight relationship follows FishBase, species 58. The lengths are estimates. All fish above 18 cm are
+     * males, most of which were females before; they wear the orange band and defend a territory. It feeds by day and
+     * spends the night buried in sand; ours lies on the bottom instead. Speeds and group size are estimates. The
+     * longest is given with 30 cm.
      */
     public static final FishBiology MEDITERRANEAN_RAINBOW_WRASSE = new FishBiology("Coris julis", 16.0, 14.0, 7.0, 24.0, 0.00851, 3.06, 1.2, 9.0, 18.0, 8, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.12, 0.2, 18.0, null);
+        SwimStyle.CRUISING, 0.12, 0.2, 18.0, null).withGiants(30.0);
 
     /** Rocks and seagrass close to the shore, usually 1 to 60 m deep. */
     public static final Habitat MEDITERRANEAN_RAINBOW_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.3), 0.9, 0.6, 0.9, 150, 2, 1.0, 30.0, 2, 6)
@@ -132,12 +128,12 @@ public final class Species
 
     /**
      * Length-weight relationship and largest size follow FishBase, which gives 30 cm without the tail fin as common;
-     * FAO gives 12 to 30. Adults graze on seagrass and algae. Tagged fish off Corsica moved most around twilight
-     * (Jadot and others 2002, 2006). That it rests at night, the speeds and the shoal size are estimates; real
-     * shoals can hold hundreds.
+     * FAO gives 12 to 30. Adults graze on seagrass and algae. Tagged fish off Corsica moved most around twilight (Jadot
+     * and others 2002, 2006). That it rests at night, the speeds and the shoal size are estimates; real shoals can hold
+     * hundreds. The longest is given with 51 cm.
      */
     public static final FishBiology SALEMA = new FishBiology("Sarpa salpa", 30.0, 25.0, 12.0, 45.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.14, 0.17, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.14, 0.17, FishBiology.ONE_COLOUR, null).withGiants(51.0);
 
     /** Seagrass meadows and overgrown rocks, mostly in the upper 20 m, where plants have light. */
     public static final Habitat SALEMA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.3), 0.7, 0.6, 0.9, 250, 2, 0.5, 20.0, 6, 18)
@@ -152,7 +148,7 @@ public final class Species
      * ration, the share of strikes that hit and the speeds are estimates.
      */
     public static final FishBiology DUSKY_GROUPER = new FishBiology("Epinephelus marginatus", 80.0, 60.0, 20.0, 120.0, 0.01023, 3.07, 0.5, 5.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.17, 0.11, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 0.8, 0.6));
+        SwimStyle.LURKING, 0.17, 0.11, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 0.8, 0.6)).withGiants(150.0);
 
     /**
      * Rocky bottoms down to 50 m, the young near the shore. Rare where it is fished; how plentiful it is here
@@ -166,13 +162,13 @@ public final class Species
 
     /**
      * Length and weight follow 698 fish from Algeria of 18 to 121 cm and 25 g to 7.1 kg (Journal of the Marine
-     * Biological Association); DORIS gives 120 cm as the largest and a top speed of 44 km/h. Divers meet it in
-     * schools of tens to hundreds. It eats squid and crustaceans too; ours can only eat fish. Sources say nothing of
-     * how it spends the night. That, cruising speed, shoal size, prey sizes, daily ration and the share of strikes that
-     * hit are estimates.
+     * Biological Association); DORIS gives 120 cm as the largest and a top speed of 44 km/h. Divers meet it in schools
+     * of tens to hundreds. It eats squid and crustaceans too; ours can only eat fish. Sources say nothing of how it
+     * spends the night. That, cruising speed, shoal size, prey sizes, daily ration and the share of strikes that hit
+     * are estimates. FishBase gives 128 cm as the longest.
      */
     public static final FishBiology YELLOWMOUTH_BARRACUDA = new FishBiology("Sphyraena viridensis", 60.0, 50.0, 20.0, 120.0, 0.0040, 3.0, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 7,
-        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.08, 0.06, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.35, 0.03, 1.5, 0.5));
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.08, 0.06, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.35, 0.03, 1.5, 0.5)).withGiants(128.0);
 
     /**
      * Open water off rocky coasts, down to 100 m. It hunts, but its shoals would take the few places of the lone
@@ -224,7 +220,7 @@ public final class Species
      * fish; ours only looks as if it did.
      */
     public static final FishBiology COMMON_OCTOPUS = new FishBiology("Octopus vulgaris", 80.0, 70.0, 25.0, 130.0, 0.00503, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.OCTOPUS);
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.OCTOPUS).withGiants(180.0);
 
     /** Rocks, seagrass and sand from the shore down, wherever it finds a hole. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 2.0, 60.0, 1, 1)
@@ -233,8 +229,8 @@ public final class Species
     public static final FieldNotes COMMON_OCTOPUS_NOTES = new FieldNotes(0, 347, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
 
     /**
-     * Length-weight relationship follows FishBase, which gives 25 cm without the tail fin as the longest; most measure 10
-     * to 20. Large ones are males, most of which were females before. It feeds by day and spends the night buried in
+     * Length-weight relationship follows FishBase, which gives 25 cm without the tail fin as the longest; most measure
+     * 10 to 20. Large ones are males, most of which were females before. It feeds by day and spends the night buried in
      * sand; ours lies on the bottom instead. From what length all are males, speeds and group size are estimates.
      */
     public static final FishBiology ORNATE_WRASSE = new FishBiology("Thalassoma pavo", 16.0, 14.0, 6.0, 26.0, 0.01, 3.05, 1.3, 9.0, 18.0, 8, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
@@ -247,13 +243,13 @@ public final class Species
     public static final FieldNotes ORNATE_WRASSE_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship follows FishBase, which gives 36 cm without the tail fin as the longest; most measure 10
-     * to 25. Every one is male and female at once, so there is only one appearance. It lives alone, holds a territory and
-     * eats decapods before fish, for which ours does not hunt. That it hovers in one place for minutes, its rest at
-     * night and the speeds are estimates.
+     * Length-weight relationship follows FishBase, which gives 36 cm without the tail fin as the longest; most measure
+     * 10 to 25. Every one is male and female at once, so there is only one appearance. It lives alone, holds a
+     * territory and eats decapods before fish, for which ours does not hunt. That it hovers in one place for minutes,
+     * its rest at night and the speeds are estimates.
      */
     public static final FishBiology PAINTED_COMBER = new FishBiology("Serranus scriba", 20.0, 18.0, 8.0, 34.0, 0.00977, 3.04, 0.7, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING,
-        0.148, 0.208, FishBiology.ONE_COLOUR, null);
+        0.148, 0.208, FishBiology.ONE_COLOUR, null).withGiants(36.0);
 
     /** Rocks and the edges of seagrass, mostly in the upper 30 m. How plentiful it is, is an estimate. */
     public static final Habitat PAINTED_COMBER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.9, 0.6, 0.9, 150, 2, 1.0, 30.0, 1, 1)
@@ -262,9 +258,9 @@ public final class Species
     public static final FieldNotes PAINTED_COMBER_NOTES = new FieldNotes(5, 150, Food.CRUSTACEANS, Food.FISH);
 
     /**
-     * Length-weight relationship and lengths follow FishBase, which gives 25 cm without the tail fin as common and 40 as
-     * the longest. It feels for small animals in the sand by day, in small groups. Its rest at night, speeds and group
-     * size are estimates.
+     * Length-weight relationship and lengths follow FishBase, which gives 25 cm without the tail fin as common and 40
+     * as the longest. It feels for small animals in the sand by day, in small groups. Its rest at night, speeds and
+     * group size are estimates.
      */
     public static final FishBiology STRIPED_RED_MULLET = new FishBiology("Mullus surmuletus", 24.0, 24.0, 9.0, 40.0, 0.00912, 3.11, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.13, FishBiology.ONE_COLOUR, null);
@@ -276,13 +272,13 @@ public final class Species
     public static final FieldNotes STRIPED_RED_MULLET_NOTES = new FieldNotes(5, 409, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.FISH);
 
     /**
-     * Length-weight relationship follows FishBase, which gives 27 cm without the tail fin as the longest; most measure 12
-     * to 18. Large ones are males, with the longest fins, and most of them were females before. Shoals stand in front
-     * of drop-offs. Sources disagree on whether it feeds by day or by night; ours is active by day, as divers see it. That,
-     * from what length all are males, speeds and shoal size are estimates.
+     * Length-weight relationship follows FishBase, which gives 27 cm without the tail fin as the longest; most measure
+     * 12 to 18. Large ones are males, with the longest fins, and most of them were females before. Shoals stand in
+     * front of drop-offs. Sources disagree on whether it feeds by day or by night; ours is active by day, as divers see
+     * it. That, from what length all are males, speeds and shoal size are estimates.
      */
     public static final FishBiology SWALLOWTAIL_SEAPERCH = new FishBiology("Anthias anthias", 16.0, 14.0, 6.0, 26.0, 0.01549, 2.98, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 18, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.129, 0.231, 18.0, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.129, 0.231, 18.0, null).withGiants(27.0);
 
     /**
      * Drop-offs and caves, from 20 m down. Minecraft's lukewarm seas are seldom that deep, so ours begins at 10 and also
@@ -341,8 +337,8 @@ public final class Species
 
     /**
      * FishBase, species 6504, gives 40 cm as the longest and the length-weight relationship. The young are dark blue
-     * with white rings and change colour at 8 to 12 cm (Australian Museum); only the coloured adults are here. It
-     * lives alone or in pairs, by day. Common length and speeds are estimates.
+     * with white rings and change colour at 8 to 12 cm (Australian Museum); only the coloured adults are here. It lives
+     * alone or in pairs, by day. Common length and speeds are estimates.
      */
     public static final FishBiology EMPEROR_ANGELFISH = new FishBiology("Pomacanthus imperator", 30.0, 28.0, 12.0, 40.0, 0.01738, 2.88, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.30, FishBiology.ONE_COLOUR, null);
@@ -354,12 +350,12 @@ public final class Species
     public static final FieldNotes EMPEROR_ANGELFISH_NOTES = new FieldNotes(1, 100, Food.INVERTEBRATES);
 
     /**
-     * The length-weight relationship follows FishBase, which gives 48.6 cm to the fork of the tail as the longest;
-     * such giants are left out. Females and small males wear reddish brown and graze in groups by day; large fish are
-     * males in blue and green. The length at which they change, common length, speeds and group size are estimates.
+     * The length-weight relationship follows FishBase, which gives 48.6 cm to the fork of the tail as the longest.
+     * Females and small males wear reddish brown and graze in groups by day; large fish are males in blue and green.
+     * The length at which they change, common length, speeds and group size are estimates.
      */
     public static final FishBiology BULLETHEAD_PARROTFISH = new FishBiology("Chlorurus spilurus", 25.0, 24.0, 10.0, 40.0, 0.01202, 3.04, 1.0, 8.0, 27.0, 12, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.17, 0.19, 27.0, null);
+        SwimStyle.CRUISING, 0.17, 0.19, 27.0, null).withGiants(48.6);
 
     /** Reefs and lagoons of the western and central Pacific, where it is one of the most common grazers. */
     public static final Habitat BULLETHEAD_PARROTFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.9, 0.9, 1.5, 200, 2, 1.0, 30.0, 4, 10)
@@ -376,7 +372,7 @@ public final class Species
      * length, speeds, the prey sizes, the daily ration, the share of strikes that hit and how long the poison lasts are estimates.
      */
     public static final FishBiology RED_LIONFISH = new FishBiology("Pterois volitans", 30.0, 26.0, 12.0, 45.0, 0.00692, 3.1, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10, FishBiology.BREATHES_WATER);
+        SwimStyle.LURKING, 0.20, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.03, 0.3, 0.8), 10, FishBiology.BREATHES_WATER).withGiants(45.7);
 
     /** Reefs and lagoons of the Pacific, 2 to 55 m deep, on the ground among corals. How plentiful it is, is an estimate. */
     public static final Habitat RED_LIONFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.7, 0.9, 1.5, 200, 2, 2.0, 50.0, 1, 1)
@@ -392,7 +388,7 @@ public final class Species
      * Speeds, daily ration, strike distance and the share of strikes that hit are estimates.
      */
     public static final FishBiology LARGEMOUTH_BASS = new FishBiology("Micropterus nigricans", 40.0, 35.0, 15.0, 65.0, 0.01047, 3.08, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6));
+        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6)).withGiants(97.0);
 
     /** Weedy, quiet and warm water, seldom below 6 m. How plentiful it is, is an estimate. */
     public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 0.9, 200, 1, 0.5, 6.0, 1, 1)
@@ -405,7 +401,7 @@ public final class Species
      * fours and the young in shoals; by night it rests near the bottom (Animal Diversity Web). Speeds are estimates.
      */
     public static final FishBiology PUMPKINSEED = new FishBiology("Lepomis gibbosus", 15.0, 12.0, 5.0, 25.0, 0.01148, 3.11, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.17, 0.25, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.17, 0.25, FishBiology.ONE_COLOUR, null).withGiants(40.0);
 
     /** Weedy shores of lakes, ponds and slow rivers. How plentiful it is, is an estimate. */
     public static final Habitat PUMPKINSEED_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.3), 0.6, 0.3, 0.9, 80, 1, 0.5, 8.0, 3, 6)
@@ -419,7 +415,7 @@ public final class Species
      * at night but moves by day too. Common length here and speeds are estimates.
      */
     public static final FishBiology CHANNEL_CATFISH = new FishBiology("Ictalurus punctatus", 50.0, 45.0, 20.0, 100.0, 0.00525, 3.13, 0.6, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.17, 0.07, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.17, 0.07, FishBiology.ONE_COLOUR, null).withGiants(132.0);
 
     /**
      * Rivers with sand and gravel, lakes and ponds down to 15 m. It counts as a predator, because the many places of the
@@ -436,7 +432,7 @@ public final class Species
      * size. It lives mostly on drifting insects by day in summer; adults defend a place of their own.
      */
     public static final FishBiology RAINBOW_TROUT = new FishBiology("Oncorhynchus mykiss", 35.0, 28.0, 12.0, 65.0, 0.00933, 3.03, 1.0, 10.0, 35.0, 5, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0);
 
     /**
      * Cold, clear rivers and lakes; it does best below 18 °C, so it stops short of the plains. Native to the Pacific side
@@ -453,7 +449,7 @@ public final class Species
      * Speeds, the prey sizes, daily ration, strike distance and the share of strikes that hit are estimates.
      */
     public static final FishBiology LONGNOSE_GAR = new FishBiology("Lepisosteus osseus", 90.0, 80.0, 40.0, 150.0, 0.00126, 3.19, 0.4, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.LURKING, 0.11, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.3, 0.6));
+        SwimStyle.LURKING, 0.11, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.3, 0.6)).withGiants(200.0);
 
     /** Sluggish pools, backwaters and oxbows of larger rivers, and lakes, near plants. How plentiful it is, is an estimate. */
     public static final Habitat LONGNOSE_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.7), 0.4, 0.6, 0.9, 300, 2, 0.3, 4.0, 1, 1)
@@ -467,7 +463,7 @@ public final class Species
      * and shoal size are estimates.
      */
     public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.20, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.20, FishBiology.ONE_COLOUR, null).withGiants(32.0);
 
     /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 20)
@@ -507,13 +503,13 @@ public final class Species
     public static final FieldNotes FRESHWATER_ANGELFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
 
     /**
-     * The length-weight relationship follows FishBase, species 4501, which gives 50 cm without the tail fin as the longest;
-     * fish above 35 cm are rare and left out. The large feed at dusk, dawn and night, the small by day, on fish, insects and
-     * worms. They shoal for safety and not to hunt (Queiroz and Magurran 2005). Real ones mostly bite pieces out of fish;
-     * ours swallow small ones whole. Common length, speeds, shoal size and all numbers of the hunt are estimates.
+     * The length-weight relationship follows FishBase, species 4501, which gives 50 cm without the tail fin as the
+     * longest; fish above 35 cm are rare. The large feed at dusk, dawn and night, the small by day, on fish, insects
+     * and worms. They shoal for safety and not to hunt (Queiroz and Magurran 2005). Real ones mostly bite pieces out of
+     * fish; ours swallow small ones whole. Common length, speeds, shoal size and all numbers of the hunt are estimates.
      */
     public static final FishBiology RED_BELLIED_PIRANHA = new FishBiology("Pygocentrus nattereri", 24.0, 20.0, 10.0, 35.0, 0.02138, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 20,
-        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6));
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6)).withGiants(50.0);
 
     /**
      * Rivers, creeks and ponds. It hunts, but its shoals would take the few places of the lone predators, so it counts
@@ -530,7 +526,7 @@ public final class Species
      * day and night, are estimates.
      */
     public static final FishBiology TAMBAQUI = new FishBiology("Colossoma macropomum", 70.0, 60.0, 25.0, 100.0, 0.02239, 2.99, 0.6, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.17, 0.22, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.17, 0.22, FishBiology.ONE_COLOUR, null).withGiants(108.0);
 
     /** Flooded forests, their lakes and the large rivers. How plentiful it is, is an estimate. */
     public static final Habitat TAMBAQUI_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.9, WaterKind.RIVER, 0.7), 0.7, 0.91, 1.25, 250, 2, 0.8, 10.0, 1, 1)
@@ -544,7 +540,7 @@ public final class Species
      * evening and at night. Speeds and all numbers of the hunt are estimates.
      */
     public static final FishBiology REDTAIL_CATFISH = new FishBiology("Phractocephalus hemioliopterus", 80.0, 60.0, 25.0, 130.0, 0.00912, 3.07, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.22, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.01, 0.5, 0.7));
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.22, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.01, 0.5, 0.7)).withGiants(135.0);
 
     /**
      * The bottom of rivers and lakes. It counts as a predator, because the many places of the bottom dwellers are for
@@ -556,13 +552,14 @@ public final class Species
     public static final FieldNotes REDTAIL_CATFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.PLANTS);
 
     /**
-     * Length-weight relationship and common length follow FishBase, species 2076: commonly 200 cm. 450 are reported, but
-     * fish above 250 have become rare and are left out, and because of fishing most are smaller. It has to breathe air:
-     * tagged ones came up after 4 to 46 minutes, on average 16. Ours take a breath every 5 minutes, near the short end,
-     * so that a player gets to see it. Speeds and all numbers of the hunt are estimates.
+     * Length-weight relationship and common length follow FishBase, species 2076: commonly 200 cm. The longest verified
+     * had 307; the 450 often reported were never confirmed. Fish above 250 have become rare, and because of fishing
+     * most are smaller. It has to breathe air: tagged ones came up after 4 to 46 minutes, on average 16. Ours take a
+     * breath every 5 minutes, near the short end, so that a player gets to see it. Speeds and all numbers of the hunt
+     * are estimates.
      */
     public static final FishBiology ARAPAIMA = new FishBiology("Arapaima gigas", 200.0, 160.0, 80.0, 250.0, 0.01096, 2.94, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 300);
+        SwimStyle.CRUISING, 0.13, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 300).withGiants(307.0);
 
     /** Lakes of the floodplain, flooded forest and slow rivers. How plentiful it is, is an estimate. */
     public static final Habitat ARAPAIMA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.5), 0.7, 0.91, 1.25, 400, 3, 1.0, 10.0, 1, 1)
@@ -572,13 +569,12 @@ public final class Species
 
     /**
      * Length-weight relationship follows FishBase, which gives 30 cm to the fork of the tail as common and 60 as the
-     * longest; the few giants are left out. Without a swim bladder it swims by day and by night. In a ring tank it chose
-     * 0.9 to 1.2 lengths per second, and fish of 31 cm reached 18 in a burst (He and Wardle); ours flees more slowly,
-     * at a speed it could keep up for longer. It lives on plankton and small fish; ours does not hunt. Shoal size is
-     * an estimate.
+     * longest. Without a swim bladder it swims by day and by night. In a ring tank it chose 0.9 to 1.2 lengths per
+     * second, and fish of 31 cm reached 18 in a burst (He and Wardle); ours flees more slowly, at a speed it could keep
+     * up for longer. It lives on plankton and small fish; ours does not hunt. Shoal size is an estimate.
      */
     public static final FishBiology ATLANTIC_MACKEREL = new FishBiology("Scomber scombrus", 30.0, 30.0, 15.0, 50.0, 0.00631, 3.07, 1.1, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(60.0);
 
     /** Open water of cold and temperate shelf seas, mostly in the upper 200 m, near the coast in summer. How plentiful it is, is an estimate. */
     public static final Habitat ATLANTIC_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 0.8, 0.15, 0.65, 400, 4, 1.0, 20.0,
@@ -592,7 +588,7 @@ public final class Species
      * in both. Speeds and shoal size are estimates; real shoals hold thousands to millions.
      */
     public static final FishBiology ATLANTIC_HERRING = new FishBiology("Clupea harengus", 25.0, 24.0, 10.0, 38.0, 0.0055, 3.1, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.17, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.17, FishBiology.ONE_COLOUR, null).withGiants(45.0);
 
     /**
      * Cold and temperate seas from the coast, where the young live, to open water down to 200 m. That no other fish there is
@@ -604,13 +600,13 @@ public final class Species
     public static final FieldNotes ATLANTIC_HERRING_NOTES = new FieldNotes(0, 364, Food.PLANKTON);
 
     /**
-     * Length-weight relationship and lengths follow FishBase, which gives 35 cm as common and 112 as the longest;
-     * giants are left out. Large wild ones could keep up 1.25 lengths per second at most in a swim tunnel, so it cruises
-     * below that. It digs small animals out of the bottom and takes fish too; ours does not hunt. That it is active at
-     * night, its fleeing speed and the shoal size are estimates.
+     * Length-weight relationship and lengths follow FishBase, which gives 35 cm as common and 112 as the longest. Large
+     * wild ones could keep up 1.25 lengths per second at most in a swim tunnel, so it cruises below that. It digs small
+     * animals out of the bottom and takes fish too; ours does not hunt. That it is active at night, its fleeing speed
+     * and the shoal size are estimates.
      */
     public static final FishBiology HADDOCK = new FishBiology("Melanogrammus aeglefinus", 40.0, 37.0, 18.0, 75.0, 0.00661, 3.08, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.11, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.11, FishBiology.ONE_COLOUR, null).withGiants(112.0);
 
     /**
      * Near the bottom of cold and temperate shelf seas, 10 to 200 m deep and mostly below 40, so not along the shore.
@@ -622,13 +618,13 @@ public final class Species
     public static final FieldNotes HADDOCK_NOTES = new FieldNotes(10, 450, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
 
     /**
-     * Length-weight relationship follows FishBase, which gives 30 cm for the largest females and 40 without the tail fin
-     * for the largest males. In the Adriatic females turned into males at about 26 cm. A few small males that look like
-     * females are left out, and so is that it takes some small fish. It lives alone or in
-     * pairs. That it rests at night as other wrasses do, the usual length and speeds are estimates.
+     * Length-weight relationship follows FishBase, which gives 30 cm for the largest females and 40 without the tail
+     * fin for the largest males. In the Adriatic females turned into males at about 26 cm. A few small males that look
+     * like females are left out, and so is that it takes some small fish. It lives alone or in pairs. That it rests at
+     * night as other wrasses do, the usual length and speeds are estimates.
      */
     public static final FishBiology CUCKOO_WRASSE = new FishBiology("Labrus mixtus", 25.0, 22.0, 10.0, 38.0, 0.00871, 3.09, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, 26.0, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, 26.0, null).withGiants(40.0);
 
     /**
      * Rocky, overgrown ground from Norway to Senegal, 2 to 200 m deep. It lives in the Mediterranean too, but deep, and
@@ -646,7 +642,7 @@ public final class Species
      * share of strikes that hit are estimates.
      */
     public static final FishBiology EUROPEAN_SEABASS = new FishBiology("Dicentrarchus labrax", 50.0, 45.0, 18.0, 90.0, 0.00933, 3.02, 0.8, 8.0, 50.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.15, 0.13, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 1.0, 0.5));
+        SwimStyle.CRUISING, 0.15, 0.13, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 1.0, 0.5)).withGiants(103.0);
 
     /**
      * Coasts from southern Norway to Morocco and the whole Mediterranean, down to 100 m but mostly shallow. It also
@@ -664,7 +660,7 @@ public final class Species
      * strikes that hit are estimates.
      */
     public static final FishBiology POLLACK = new FishBiology("Pollachius pollachius", 60.0, 55.0, 20.0, 110.0, 0.00692, 3.08, 0.6, 7.0, 60.0, 5, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.CRUISING,
-        0.13, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 1.0, 0.5));
+        0.13, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 1.0, 0.5)).withGiants(130.0);
 
     /** Kelp, rocks and wrecks from Norway and Iceland to the Bay of Biscay, the young near the shore. How plentiful it is, is an estimate. */
     public static final Habitat POLLACK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 0.75, 0.15, 0.65, 300, 5, 2.0, 40.0, 1, 3)
@@ -692,8 +688,8 @@ public final class Species
 
     /**
      * Length-weight relationship and common length follow FishBase, species 1257. Its longest, 54 cm, is far above what
-     * others give, 23, and is left out. It lives alone or gathers in large groups to graze, by day. Speeds and group size
-     * are estimates.
+     * others give, 23, and is left out. It lives alone or gathers in large groups to graze, by day. Speeds and group
+     * size are estimates.
      */
     public static final FishBiology POWDER_BLUE_TANG = new FishBiology("Acanthurus leucosternon", 20.0, 19.0, 8.0, 23.0, 0.02042, 2.94, 1.2, 10.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.19, FishBiology.ONE_COLOUR, null);
@@ -719,10 +715,10 @@ public final class Species
     public static final FieldNotes COMMON_BLUESTRIPE_SNAPPER_NOTES = new FieldNotes(3, 265, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS);
 
     /**
-     * Length-weight relationship follows FishBase, species 25706, which has it only from related species. Its longest is
-     * 72 cm, others give 55 to 60. By day it hangs under ledges, alone or in groups, and at night it searches the sand for
-     * food; ours keeps still in both. The young, spotted instead of striped, are left out. The usual length, speeds and
-     * group size are estimates.
+     * Length-weight relationship follows FishBase, species 25706, which has it only from related species. Its longest
+     * is 72 cm, others give 55 to 60. By day it hangs under ledges, alone or in groups, and at night it searches the
+     * sand for food; ours keeps still in both. The young, spotted instead of striped, are left out. The usual length,
+     * speeds and group size are estimates.
      */
     public static final FishBiology ORIENTAL_SWEETLIPS = new FishBiology("Plectorhinchus vittatus", 45.0, 40.0, 25.0, 72.0, 0.01349, 3.0, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 6,
         Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.15, 0.1, FishBiology.ONE_COLOUR, null);
@@ -740,7 +736,7 @@ public final class Species
      * are estimates.
      */
     public static final FishBiology CORAL_HIND = new FishBiology("Cephalopholis miniata", 30.0, 27.0, 12.0, 45.0, 0.01148, 3.04, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6));
+        SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6)).withGiants(50.0);
 
     /** Clear, exposed reefs from the Red Sea and East Africa to the Line Islands, 2 to 150 m deep. How plentiful it is, is an estimate. */
     public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1)
@@ -769,7 +765,7 @@ public final class Species
      * estimates.
      */
     public static final FishBiology GARIBALDI = new FishBiology("Hypsypops rubicundus", 25.0, 24.0, 15.0, 36.0, 0.01995, 2.99, 0.8, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.HOMEBOUND, 0.17, 0.21, FishBiology.ONE_COLOUR, null);
+        SwimStyle.HOMEBOUND, 0.17, 0.21, FishBiology.ONE_COLOUR, null).withGiants(38.0);
 
     /**
      * Rocks and kelp of California and Mexico, down to 30 m. It needs the warmer part of temperate seas. How plentiful it
@@ -787,7 +783,7 @@ public final class Species
      * size are estimates.
      */
     public static final FishBiology CALIFORNIA_SHEEPHEAD = new FishBiology("Bodianus pulcher", 45.0, 36.0, 18.0, 85.0, 0.01047, 3.09, 0.7, 7.0, 45.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.16, 0.15, 45.0, null);
+        SwimStyle.CRUISING, 0.16, 0.15, 45.0, null).withGiants(91.0);
 
     /** Rocks and kelp forests of California and Mexico, mostly 3 to 30 m deep. How plentiful it is, is an estimate. */
     public static final Habitat CALIFORNIA_SHEEPHEAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 3, 2.0, 40.0, 1, 3)
@@ -819,7 +815,7 @@ public final class Species
      * strikes at almost anything it can swallow. The usual length, speeds and all numbers of the hunt are estimates.
      */
     public static final FishBiology LINGCOD = new FishBiology("Ophiodon elongatus", 80.0, 70.0, 30.0, 140.0, 0.002802, 3.2766, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.16, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.01, 0.7, 0.6));
+        SwimStyle.RESTING, 0.16, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.01, 0.7, 0.6)).withGiants(152.0);
 
     /** Rocky ground from Alaska to Mexico, from the shore to 475 m. How plentiful it is, is an estimate. */
     public static final Habitat LINGCOD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.65, 300, 5, 4.0, 60.0, 1, 1)
@@ -828,13 +824,13 @@ public final class Species
     public static final FieldNotes LINGCOD_NOTES = new FieldNotes(0, 475, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship follows FishBase, species 143, which gives 150 cm to the fork of the tail as common and 239
-     * as the longest; giants are left out, and schools near the surface are mostly younger fish. It breathes by swimming
-     * and never stops, at more than one length per second (Magnuson 1973). It schools with others of its size. Fleeing speed,
-     * the size of schools and all numbers of the hunt are estimates.
+     * Length-weight relationship follows FishBase, species 143, which gives 150 cm to the fork of the tail as common
+     * and 239 as the longest; schools near the surface are mostly younger fish. It breathes by swimming and never
+     * stops, at more than one length per second (Magnuson 1973). It schools with others of its size. Fleeing speed, the
+     * size of schools and all numbers of the hunt are estimates.
      */
     public static final FishBiology YELLOWFIN_TUNA = new FishBiology("Thunnus albacares", 120.0, 110.0, 45.0, 190.0, 0.01413, 3.03, 1.1, 8.0, FishBiology.NEVER_SOLITARY, 7, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.04, 1.0, 0.5));
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.04, 1.0, 0.5)).withGiants(239.0);
 
     /**
      * Open water of all warm oceans, seldom near reefs, mostly in the upper 250 m; not in the Mediterranean, whose fish
@@ -850,10 +846,10 @@ public final class Species
     // India that of the South American ones.
 
     /**
-     * FishBase, species 251, gives the length-weight relationship, which it derives from related species, and 15 cm without
-     * the tail fin as common; in rivers they reach 15 to 30, and the 70 it also lists are left out. By day it grazes the riffles, at
-     * night it rests in the pools (Kawanabe 1957). Adults defend a patch of stones or go in shoals; ours do so by their
-     * length. From what length, speeds and shoal size are estimates.
+     * FishBase, species 251, gives the length-weight relationship, which it derives from related species, and 15 cm
+     * without the tail fin as common; in rivers they reach 15 to 30, and the 70 it also lists, a figure of 1846, are
+     * left out. By day it grazes the riffles, at night it rests in the pools (Kawanabe 1957). Adults defend a patch of
+     * stones or go in shoals; ours do so by their length. From what length, speeds and shoal size are estimates.
      */
     public static final FishBiology AYU = new FishBiology("Plecoglossus altivelis", 20.0, 18.0, 8.0, 30.0, 0.00427, 3.07, 1.5, 10.0, 21.0, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
         0.11, 0.14, FishBiology.ONE_COLOUR, null);
@@ -864,8 +860,8 @@ public final class Species
     public static final FieldNotes AYU_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship follows FishBase, species 3016; 10 to 20 cm are usual and 28 the longest. It lies on or in
-     * the mud. Aquarium keepers see it active day and night, most after sunset. It can breathe air with its gut
+     * Length-weight relationship follows FishBase, species 3016; 10 to 20 cm are usual and 28 the longest. It lies on
+     * or in the mud. Aquarium keepers see it active day and night, most after sunset. It can breathe air with its gut
      * and does so more the less oxygen the water has; that ours takes a breath every 4 minutes is an estimate, and so
      * are its speeds.
      */
@@ -922,12 +918,13 @@ public final class Species
     public static final FieldNotes ZEBRAFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship follows FishBase, species 9194. The 54 kg of the heaviest fit about 180 cm, not the 275 also
-     * reported, and today even such fish are gone: ours grow to 150. Adults gather in deep pools. Usual length, from what
-     * length alone, that it is active day and night, speeds and shoal size are estimates.
+     * Length-weight relationship follows FishBase, species 9194. 275 cm are on record since 1822, though the 54 kg of
+     * the heaviest fit about 180, and today even such fish are hardly found: ours seldom exceed 150. Adults gather in
+     * deep pools. Usual length, from what length alone, that it is active day and night, speeds and shoal size are
+     * estimates.
      */
     public static final FishBiology GOLDEN_MAHSEER = new FishBiology("Tor putitora", 80.0, 65.0, 25.0, 150.0, 0.00933, 3.0, 1.0, 8.0, 100.0, 5, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.125, 0.09, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.125, 0.09, FishBiology.ONE_COLOUR, null).withGiants(275.0);
 
     /** Rivers and their pools at the foot of the Himalaya, and lakes on them, at 13 to 30 degrees. How plentiful it is, is an estimate. */
     public static final Habitat GOLDEN_MAHSEER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 250, 2, 0.5, 8.0, 2, 4)
@@ -940,12 +937,12 @@ public final class Species
     /**
      * FishBase gives the length-weight relationship and 140 cm as the longest. Its common 72 cm include those that grow
      * up at sea; ours stay in fresh water, so lengths are estimates, as are speeds. Adults hold and defend a place in
-     * the current. It takes drifting insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and at
-     * night (Ovidio and others). Males only differ by a hooked jaw when they spawn. Large ones eat fish too, which is
-     * left out.
+     * the current. It takes drifting insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and
+     * at night (Ovidio and others). Males only differ by a hooked jaw when they spawn. Large ones eat fish too, which
+     * is left out.
      */
     public static final FishBiology BROWN_TROUT = new FishBiology("Salmo trutta", 35.0, 25.0, 12.0, 70.0, 0.00871, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null);
+        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(140.0);
 
     /** Cool, clear streams first of all, lakes too, from the far north to the mountains of the south. How plentiful it is, is an estimate. */
     public static final Habitat BROWN_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.3, WaterKind.STILL, 0.15), 0.8, -0.5, 0.75, 80, 1, 0.5, 6.0, 1, 1).nativeTo(Realm.EUROPE);
@@ -957,7 +954,7 @@ public final class Species
      * shoals on the ground and is normally active by day. Speeds and shoal size are estimates.
      */
     public static final FishBiology GUDGEON = new FishBiology("Gobio gobio", 12.0, 12.0, 6.0, 19.0, 0.00708, 3.12, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.13, 0.13, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.13, 0.13, FishBiology.ONE_COLOUR, null).withGiants(21.0);
 
     /** Sand and gravel in rivers of every size, from mountain streams on, and in lakes. How plentiful it is, is an estimate. */
     public static final Habitat GUDGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, 0.0, 0.9, 60, 1, 0.5, 8.0, 4, 8).nativeTo(Realm.EUROPE);
@@ -965,12 +962,12 @@ public final class Species
     public static final FieldNotes GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.CRUSTACEANS);
 
     /**
-     * FishBase gives the length-weight relationship, 84 cm as the longest and 20 as common, which are mostly young ones;
-     * the usual length here is an estimate. It is strictly active at night (Herrero and others 2005). The sexes only
-     * differ in the size of the pelvic fins. Speeds and group size are estimates.
+     * FishBase gives the length-weight relationship, 70 cm as the longest and 20 as common, which are mostly young
+     * ones; the usual length here is an estimate. It is strictly active at night (Herrero and others 2005). The sexes
+     * only differ in the size of the pelvic fins. Speeds and group size are estimates.
      */
     public static final FishBiology TENCH = new FishBiology("Tinca tinca", 40.0, 32.0, 15.0, 65.0, 0.01122, 3.02, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.16, 0.13, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.16, 0.13, FishBiology.ONE_COLOUR, null).withGiants(70.0);
 
     /** Warm, shallow, weedy lakes and backwaters with a muddy ground, rarely in the current. How plentiful it is, is an estimate. */
     public static final Habitat TENCH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.75, 0.3, 0.9, 100, 1, 0.5, 6.0, 1, 3)
@@ -985,7 +982,7 @@ public final class Species
      * real shoals are larger.
      */
     public static final FishBiology COMMON_BREAM = new FishBiology("Abramis brama", 40.0, 38.0, 15.0, 75.0, 0.00759, 3.14, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.17, FishBiology.ONE_COLOUR, null).withGiants(82.0);
 
     /** Lakes and slow rivers with a soft ground. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_BREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.3), 0.85, 0.0, 0.9, 250, 2, 1.0, 12.0, 4, 7)
@@ -995,9 +992,10 @@ public final class Species
 
     /**
      * Length-weight relationship and lengths follow FishBase, which gives 50 cm as common and 100 without the tail fin
-     * as the longest. It moves most at dusk (Poulet and others 2005), but at other hours too. The largest prey found was
-     * 0.63 of its own length; most of what it takes is much smaller (Bautzen Reservoir), so ours stops earlier. Spawning
-     * males only grow darker. Speeds, the other prey sizes, daily ration and the share of strikes that hit are estimates.
+     * as the longest. It moves most at dusk (Poulet and others 2005), but at other hours too. The largest prey found
+     * was 0.63 of its own length; most of what it takes is much smaller (Bautzen Reservoir), so ours stops earlier.
+     * Spawning males only grow darker. Speeds, the other prey sizes, daily ration and the share of strikes that hit are
+     * estimates.
      */
     public static final FishBiology ZANDER = new FishBiology("Sander lucioperca", 60.0, 50.0, 20.0, 110.0, 0.00589, 3.12, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
         SwimStyle.CRUISING, 0.12, 0.1, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.0, 0.6));
@@ -1009,12 +1007,13 @@ public final class Species
     public static final FieldNotes ZANDER_NOTES = new FieldNotes(2, 30, Food.FISH);
 
     /**
-     * FishBase gives the length-weight relationship and 273 cm as the longest; the usual length is an estimate, and the
-     * giants are left out. It hunts at night and spends the day in holes and under roots. It also takes frogs, birds and
-     * other animals; ours can only eat fish. Speeds and all numbers of the hunt are estimates.
+     * FishBase gives the length-weight relationship and 273 cm as the longest; the usual length is an estimate. One of
+     * 292 cm was caught in Poland in 2025; the 5 m of old reports were probably a sturgeon. It hunts at night and
+     * spends the day in holes and under roots. It also takes frogs, birds and other animals; ours can only eat fish.
+     * Speeds and all numbers of the hunt are estimates.
      */
     public static final FishBiology WELS_CATFISH = new FishBiology("Silurus glanis", 150.0, 110.0, 40.0, 250.0, 0.00631, 2.99, 0.4, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.17, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6));
+        SwimStyle.LURKING, 0.17, 0.07, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6)).withGiants(292.0);
 
     /** Large lowland rivers, their backwaters and deep lakes; it needs warm summers. How plentiful it is, is an estimate. */
     public static final Habitat WELS_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.2), 0.4, 0.5, 0.9, 400, 3, 2.0, 30.0, 1, 1)
@@ -1041,10 +1040,11 @@ public final class Species
     public static final FieldNotes NILE_TILAPIA_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship from FishBase, species 4479, which gives 105 cm to the fork as the longest and maturity
-     * at 39.8 cm. All but the largest roam in schools of equal size. Prey measured 10 to 46 % of its length, mostly up to
-     * 40 %, on average 20 (Lake Kariba, Malilangwe reservoir). Hunting by sight in the day follows a close relative. From
-     * what length alone, size of schools, speeds, daily ration and the share of strikes that hit are estimates.
+     * Length-weight relationship from FishBase, species 4479, which gives 105 cm to the fork as the longest and
+     * maturity at 39.8 cm. All but the largest roam in schools of equal size. Prey measured 10 to 46 % of its length,
+     * mostly up to 40 %, on average 20 (Lake Kariba, Malilangwe reservoir). Hunting by sight in the day follows a close
+     * relative. From what length alone, size of schools, speeds, daily ration and the share of strikes that hit are
+     * estimates.
      */
     public static final FishBiology AFRICAN_TIGERFISH = new FishBiology("Hydrocynus vittatus", 50.0, 42.0, 15.0, 105.0, 0.01047, 3.03, 1.1, 10.0, 70.0, 7, Activity.DAY, SwimLevel.MIDWATER,
         SwimStyle.CRUISING, 0.138, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.025, 1.0, 0.5));
@@ -1105,9 +1105,9 @@ public final class Species
     public static final FieldNotes AFRICAN_JEWELFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship from FishBase, species 2085, which gives 35 cm without the tail fin as the longest. Feeds
-     * mostly at night, near the bottom. The anal fin of males has an indented edge, too small a difference for a dress of
-     * its own. Typical length, speeds and size of groups are estimates.
+     * Length-weight relationship from FishBase, species 2085, which gives 35 cm without the tail fin as the longest.
+     * Feeds mostly at night, near the bottom. The anal fin of males has an indented edge, too small a difference for a
+     * dress of its own. Typical length, speeds and size of groups are estimates.
      */
     public static final FishBiology ELEPHANTNOSE_FISH = new FishBiology("Gnathonemus petersii", 22.0, 20.0, 8.0, 36.0, 0.01259, 2.86, 0.5, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.NIGHT,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.096, 0.10, FishBiology.ONE_COLOUR, null);
@@ -1211,12 +1211,12 @@ public final class Species
     {}
 
     /**
-     * Length-weight relationship and lengths follow FishBase, which gives 40 cm as common and 100 without the tail fin as
-     * the longest; because of fishing most are smaller. Sources disagree on whether it is active by day or by night, so
-     * ours moves about now and then in both. Speeds and the usual length are estimates.
+     * Length-weight relationship and lengths follow FishBase, which gives 40 cm as common and 100 without the tail fin
+     * as the longest; because of fishing most are smaller. Sources disagree on whether it is active by day or by night,
+     * so ours moves about now and then in both. Speeds and the usual length are estimates.
      */
     public static final FishBiology EUROPEAN_PLAICE = new FishBiology("Pleuronectes platessa", 40.0, 35.0, 12.0, 70.0, 0.00776, 3.07, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.55, 0.03, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.FLATFISH);
+        SwimStyle.RESTING, 0.55, 0.03, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.FLATFISH).withGiants(100.0);
 
     /** Sandy bottoms of cold and temperate seas, 0 to 200 m deep and mostly between 10 and 50; 2 to 15 degrees. How plentiful it is, is an estimate. */
     public static final Habitat EUROPEAN_PLAICE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.85, 0.15, 0.65, 200, 3, 2.0,
@@ -1230,7 +1230,7 @@ public final class Species
      * by day. It takes small fish too; ours does not hunt. Its fleeing speed is an estimate.
      */
     public static final FishBiology SMALL_SPOTTED_CATSHARK = new FishBiology("Scyliorhinus canicula", 60.0, 55.0, 20.0, 90.0, 0.00145, 3.21, 0.38, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.12, 0.01, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.12, 0.01, FishBiology.ONE_COLOUR, null).withGiants(100.0);
 
     /** Sand, gravel, mud and seaweed from Norway to West Africa and in the whole Mediterranean, mostly 10 to 100 m deep. How plentiful it is, is an estimate. */
     public static final Habitat SMALL_SPOTTED_CATSHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.75, 0.35, 0.9, 300, 5,
@@ -1244,7 +1244,7 @@ public final class Species
      * active by day and by night.
      */
     public static final FishBiology ATLANTIC_WOLFFISH = new FishBiology("Anarhichas lupus", 80.0, 70.0, 25.0, 125.0, 0.00417, 3.19, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null);
+        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null).withGiants(150.0);
 
     /**
      * Rocky bottoms from Spitsbergen to the Bay of Biscay, 1 to 600 m deep and mostly 18 to 110. Minecraft's seas are
@@ -1261,7 +1261,7 @@ public final class Species
      * schools, prey sizes, daily ration, the share of strikes that hit and its rest at night are estimates.
      */
     public static final FishBiology GARFISH = new FishBiology("Belone belone", 60.0, 50.0, 25.0, 90.0, 0.001, 3.09, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY, SwimLevel.NEAR_SURFACE,
-        SwimStyle.CRUISING, 0.055, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.6, 0.5));
+        SwimStyle.CRUISING, 0.055, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.6, 0.5)).withGiants(104.0);
 
     /** Open water and coasts from Norway to Morocco, the Baltic, and the whole Mediterranean, near the surface. How plentiful it is, is an estimate. */
     public static final Habitat GARFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.35, 0.9, 400, 3, 0.3, 3.0, 2, 4)
@@ -1270,14 +1270,14 @@ public final class Species
     public static final FieldNotes GARFISH_NOTES = new FieldNotes(2, 22, Food.FISH, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship as measured on wild ones of up to 25 cm, which gives a little more than the 5 kg reported at 50 cm.
-     * Off Iceland males are mature from 25 to 35 cm and females from 35 to 45, so here length tells them apart; in truth
-     * a few overlap, and males are red only while they breed. In a swim tunnel fish of 300 g could keep up 1.3 to 1.7
-     * lengths per second at most. The young drift with seaweed and are left out. That it is active by day and by night
-     * and its usual length are estimates.
+     * Length-weight relationship as measured on wild ones of up to 25 cm, which gives a little more than the 5 kg
+     * reported at 50 cm. Off Iceland males are mature from 25 to 35 cm and females from 35 to 45, so here length tells
+     * them apart; in truth a few overlap, and males are red only while they breed. In a swim tunnel fish of 300 g could
+     * keep up 1.3 to 1.7 lengths per second at most. The young drift with seaweed and are left out. That it is active
+     * by day and by night and its usual length are estimates. FishBase gives 61 cm as the longest.
      */
     public static final FishBiology LUMPFISH = new FishBiology("Cyclopterus lumpus", 40.0, 34.0, 22.0, 50.0, 0.0333, 3.094, 0.4, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales();
+        SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales().withGiants(61.0);
 
     /** Rocky bottoms of cold and temperate seas, 0 to 868 m deep, near the coast in spring and summer. How plentiful it is, is an estimate. */
     public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
@@ -1286,9 +1286,9 @@ public final class Species
     public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS, Food.FISH);
 
     /**
-     * Length-weight relationship and lengths follow FishBase: up to 20 cm without the tail fin, mature from 11 to 15. In a
-     * tank it swam at 0.9 lengths per second by day, and all were buried at night; ours only lies down on the bottom. Its
-     * fleeing speed, usual length and shoal size are estimates.
+     * Length-weight relationship and lengths follow FishBase: up to 20 cm without the tail fin, mature from 11 to 15.
+     * In a tank it swam at 0.9 lengths per second by day, and all were buried at night; ours only lies down on the
+     * bottom. Its fleeing speed, usual length and shoal size are estimates.
      */
     public static final FishBiology LESSER_SAND_EEL = new FishBiology("Ammodytes tobianus", 15.0, 14.0, 8.0, 20.0, 0.00234, 3.02, 0.9, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.07, 0.04, FishBiology.ONE_COLOUR, null);

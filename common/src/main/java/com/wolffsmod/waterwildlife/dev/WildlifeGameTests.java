@@ -93,7 +93,7 @@ public final class WildlifeGameTests
     /** A length in cm that this species reaches, but not its usual one, and no whole number. */
     private static double largeOne(WildSpecies species)
     {
-        return Math.floor(0.5 * (species.biology().typicalLength() + species.biology().maxLength())) + 0.4;
+        return Math.floor(0.5 * (species.biology().typicalLength() + species.biology().usualMaxLength())) + 0.4;
     }
 
     // ---- items

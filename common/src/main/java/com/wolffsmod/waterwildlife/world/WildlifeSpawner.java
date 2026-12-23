@@ -337,6 +337,9 @@ public final class WildlifeSpawner
             if (!level.isPositionEntityTicking(pos) || !level.getFluidState(pos).is(FluidTags.WATER) || !level.noCollision(fish))
                 continue;
             group = NaturalSpawn.prepare(fish, level, group);
+            // The place was measured for a fish of the length the model has. A giant may not fit into it.
+            if (species.biology().isGiant(fish.length()) && !level.noCollision(fish))
+                fish.setLength(species.biology().typicalLength());
             if (!level.addFreshEntity(fish))
                 continue;
             census.add(fish);

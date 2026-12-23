@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * @param minLength
  *            smallest individual that spawns, in cm
  * @param maxLength
- *            largest individual that spawns, in cm
+ *            largest individual that spawns, in cm: the longest on record if the species has giants
  * @param weightFactor
  *            a of the length-weight relationship W = a * L^b, with W in grams and L in cm
  * @param weightExponent
@@ -55,10 +55,12 @@ import net.minecraft.util.RandomSource;
  *            whether males are the smaller sex
  * @param body
  *            what kind of body it has
+ * @param usualMaxLength
+ *            largest individual that is no giant, in cm; the same as maxLength for a species without giants
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body)
+    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, double usualMaxLength)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -67,6 +69,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
 
     /** How many standard deviations lie between the typical length and either end of the range: about one fish in 400 reaches one. */
     private static final double DEVIATIONS_TO_LIMIT = 3.0;
+    /** One in how many is a giant, in a species that has them. */
+    private static final int GIANT_ODDS = 200;
     private static final double PLAYER_HEALTH = 20.0;
     private static final double PLAYER_MASS = 75.0;
     /** A fish of this weight, in kg, is one portion. */
@@ -87,26 +91,35 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, maxLength);
     }
 
     /** The same animal, but with males that are the smaller sex. */
     public FishBiology withSmallMales()
     {
-        return with(true, this.body);
+        return with(this.maxLength, true, this.body, this.usualMaxLength);
     }
 
     /** The same animal, but with another kind of body. */
     public FishBiology withBody(BodyPlan body)
     {
-        return with(this.smallMales, body);
+        return with(this.maxLength, this.smallMales, body, this.usualMaxLength);
     }
 
-    private FishBiology with(boolean smallMales, BodyPlan body)
+    /**
+     * The same animal, but now and then one grows beyond its largest length so far, up to this one in cm. The
+     * others keep their sizes: a longer range alone would make every large fish larger.
+     */
+    public FishBiology withGiants(double longest)
     {
-        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
+        return with(longest, this.smallMales, this.body, this.maxLength);
+    }
+
+    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, double usualMaxLength)
+    {
+        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body);
+            smallMales, body, usualMaxLength);
     }
 
     /** Whether the colours of males differ, which is then told by the length. */
@@ -124,13 +137,13 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /** A length that shows a male, for a picture of both sexes. */
     public double maleExample()
     {
-        return (this.maleLength + (this.smallMales ? this.minLength : this.maxLength)) / 2.0;
+        return (this.maleLength + (this.smallMales ? this.minLength : this.usualMaxLength)) / 2.0;
     }
 
     /** A length that shows a female, or any animal if both look the same. */
     public double femaleExample()
     {
-        return this.smallMales ? (this.maleLength + this.maxLength) / 2.0 : this.typicalLength;
+        return this.smallMales ? (this.maleLength + this.usualMaxLength) / 2.0 : this.typicalLength;
     }
 
     public double massKilograms(double length)
@@ -159,13 +172,29 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /**
      * A length for a new individual: half of them are shorter than the typical one and half are longer.
      * Each side has a spread of its own, because most species grow much further beyond their usual
-     * length than they stay below it.
+     * length than they stay below it. A few are giants beyond that, most of them by little.
      */
     public double randomLength(RandomSource random)
     {
+        if (this.maxLength > this.usualMaxLength && random.nextInt(GIANT_ODDS) == 0)
+        {
+            double share = random.nextDouble();
+            return this.usualMaxLength + share * share * (this.maxLength - this.usualMaxLength);
+        }
         double deviations = random.nextGaussian();
-        double limit = deviations < 0.0 ? this.minLength : this.maxLength;
-        return clampLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT);
+        double limit = deviations < 0.0 ? this.minLength : this.usualMaxLength;
+        return usualLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT);
+    }
+
+    public boolean isGiant(double length)
+    {
+        return length > this.usualMaxLength;
+    }
+
+    /** The nearest length that is not a giant's. */
+    public double usualLength(double length)
+    {
+        return Mth.clamp(length, this.minLength, this.usualMaxLength);
     }
 
     public double clampLength(double length)

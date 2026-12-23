@@ -1,5 +1,5 @@
 {
-  "advancements.waterwildlife.a_big_one.description": "Attrapez un poisson d'au moins 80 pour cent de la longueur maximale de son espèce",
+  "advancements.waterwildlife.a_big_one.description": "Attrapez un poisson d'au moins 80 pour cent de la longueur maximale habituelle de son espèce",
   "advancements.waterwildlife.a_big_one.title": "Une belle prise",
   "advancements.waterwildlife.at_the_bait.description": "Attrapez un poisson venu à votre appât",
   "advancements.waterwildlife.at_the_bait.title": "À l'appât",
@@ -233,7 +233,7 @@
   "guide.waterwildlife.seen": "%1$s sur %2$s observés",
   "guide.waterwildlife.size": "Taille",
   "guide.waterwildlife.size.common": "courant : %s",
-  "guide.waterwildlife.size.large": "grand : %s",
+  "guide.waterwildlife.size.large": "max. : %s",
   "guide.waterwildlife.small_spotted_catshark": "Petit requin sans danger pour l'homme. Chaque oeuf, accroché aux algues par des vrilles, abrite un petit.",
   "guide.waterwildlife.sohal_surgeonfish": "Fines rayures noires, lame orange à la queue. Il chasse les autres de son carré d'algues.",
   "guide.waterwildlife.striped_red_mullet": "Deux barbillons au menton cherchent vers et crabes dans le sable. Sa première dorsale est rayée.",

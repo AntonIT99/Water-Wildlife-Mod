@@ -280,7 +280,7 @@ class FishBiologyTest
             assertTrue(length >= PERCH.minLength() && length <= PERCH.maxLength());
             longer += length > PERCH.typicalLength() ? 1 : 0;
             solitary += length >= PERCH.solitaryLength() ? 1 : 0;
-            nearlyLongest += length > 0.9 * PERCH.maxLength() ? 1 : 0;
+            nearlyLongest += length > 0.9 * PERCH.usualMaxLength() ? 1 : 0;
         }
         assertEquals(5_000, longer, 200);
         assertTrue(solitary > 200 && solitary < 1_000, "solitary: " + solitary);
@@ -288,9 +288,30 @@ class FishBiologyTest
     }
 
     @Test
+    void giantsAreRareAndLeaveTheOthersAsTheyWere()
+    {
+        RandomSource random = RandomSource.create(4);
+        int giants = 0;
+        int nearlyLongest = 0;
+        for (int i = 0; i < 100_000; i++)
+        {
+            double length = PERCH.randomLength(random);
+            assertTrue(length <= PERCH.maxLength());
+            giants += PERCH.isGiant(length) ? 1 : 0;
+            nearlyLongest += length > 0.9 * PERCH.maxLength() ? 1 : 0;
+        }
+        assertEquals(500, giants, 100);
+        assertTrue(nearlyLongest > 0 && nearlyLongest < giants / 2, "nearly longest: " + nearlyLongest);
+        assertEquals(45.0, PERCH.usualLength(60.0));
+        // A species without giants has none, and other changes to a species keep its giants.
+        assertEquals(Species.OCELLARIS_CLOWNFISH.maxLength(), Species.OCELLARIS_CLOWNFISH.usualMaxLength());
+        assertTrue(Species.COMMON_OCTOPUS.isGiant(150.0) && Species.LUMPFISH.isGiant(55.0) && Species.LUMPFISH.withSmallMales().isGiant(55.0));
+    }
+
+    @Test
     void northAmericanFishWeighWhatIsPublished()
     {
-        // The heaviest on record: 26.3 kg for the catfish and 22.8 kg for the gar, both longer than ours grow.
+        // The heaviest on record: 26.3 kg for the catfish and 22.8 kg for the gar, about as long as our giants grow.
         assertEquals(9.6, Species.CHANNEL_CATFISH.massKilograms(100.0), 0.3);
         assertTrue(Species.CHANNEL_CATFISH.massKilograms(132.0) < 26.3);
         assertEquals(11.0, Species.LONGNOSE_GAR.massKilograms(150.0), 0.3);

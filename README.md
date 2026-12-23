@@ -106,70 +106,70 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 
 | Species | Lives in | Lengths | Behaviour |
 | --- | --- | --- | --- |
-| European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
-| Saddled seabream, *Oblada melanura* | Coasts and shallow seas of lukewarm oceans | 10–34 cm, mostly around 20 | Shoals of 8–24 in open water, day and night |
-| Two-banded seabream, *Diplodus vulgaris* | Coasts and shallow seas of lukewarm oceans | 10–40 cm, mostly around 22 | Groups of 4–14 near the bottom by day, alone from 33 cm; rests at night |
-| Northern pike, *Esox lucius* | Lakes, ponds, swamps and rivers of cold and temperate climates | 20–110 cm, mostly around 50 | Alone; hangs still among water plants for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
-| Common roach, *Rutilus rutilus* | Lakes, ponds, rivers and swamps of cold and temperate climates | 8–40 cm, mostly around 20 | Shoals of up to 24 at all depths, day and night; the pike's natural prey |
-| Mediterranean damselfish, *Chromis chromis* | Coasts and shallow seas of lukewarm oceans | 6–18 cm, mostly around 12 | Shoals of 8–24 in open water by day; rests at the bottom at night |
-| Mediterranean rainbow wrasse, *Coris julis* | Coasts and shallow seas of lukewarm oceans | 7–24 cm, mostly around 14 | Small groups near the bottom by day; from 18 cm males in bright colours of their own, alone; rests at night |
-| Salema, *Sarpa salpa* | Coasts and shallow seas of lukewarm oceans | 12–45 cm, mostly around 25 | Shoals of 6–18 near the bottom by day; rests at night |
-| Dusky grouper, *Epinephelus marginatus* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 20–120 cm, mostly around 60 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 35 % of its own length |
-| Yellowmouth barracuda, *Sphyraena viridensis* | Coasts and shallow seas of lukewarm oceans, from 5 m of depth | 20–120 cm, mostly around 50 | Schools of 4–7 in open water, day and night. Hunts fish up to 35 % of its own length, and stays with its school |
+| European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, rarely to 60, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
+| Saddled seabream, *Oblada melanura* | Coasts and shallow seas of lukewarm oceans | 10–34 cm, rarely to 36.6, mostly around 20 | Shoals of 8–24 in open water, day and night |
+| Two-banded seabream, *Diplodus vulgaris* | Coasts and shallow seas of lukewarm oceans | 10–40 cm, rarely to 45, mostly around 22 | Groups of 4–14 near the bottom by day, alone from 33 cm; rests at night |
+| Northern pike, *Esox lucius* | Lakes, ponds, swamps and rivers of cold and temperate climates | 20–110 cm, rarely to 150, mostly around 50 | Alone; hangs still among water plants for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
+| Common roach, *Rutilus rutilus* | Lakes, ponds, rivers and swamps of cold and temperate climates | 8–40 cm, rarely to 50, mostly around 20 | Shoals of up to 24 at all depths, day and night; the pike's natural prey |
+| Mediterranean damselfish, *Chromis chromis* | Coasts and shallow seas of lukewarm oceans | 6–18 cm, rarely to 25, mostly around 12 | Shoals of 8–24 in open water by day; rests at the bottom at night |
+| Mediterranean rainbow wrasse, *Coris julis* | Coasts and shallow seas of lukewarm oceans | 7–24 cm, rarely to 30, mostly around 14 | Small groups near the bottom by day; from 18 cm males in bright colours of their own, alone; rests at night |
+| Salema, *Sarpa salpa* | Coasts and shallow seas of lukewarm oceans | 12–45 cm, rarely to 51, mostly around 25 | Shoals of 6–18 near the bottom by day; rests at night |
+| Dusky grouper, *Epinephelus marginatus* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 20–120 cm, rarely to 150, mostly around 60 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 35 % of its own length |
+| Yellowmouth barracuda, *Sphyraena viridensis* | Coasts and shallow seas of lukewarm oceans, from 5 m of depth | 20–120 cm, rarely to 128, mostly around 50 | Schools of 4–7 in open water, day and night. Hunts fish up to 35 % of its own length, and stays with its school |
 | Red scorpionfish, *Scorpaena scrofa* | Coasts and shallow seas of lukewarm oceans, from 8 m of depth | 12–50 cm, mostly around 30 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 40 % of its own length that come within 2.5 blocks. Its spines are venomous |
 | Mediterranean moray, *Muraena helena* | Coasts and shallow seas of lukewarm oceans, from 4 m of depth | 30–150 cm, mostly around 80 | Alone; roams the bottom at night and lies in a sheltered place by day. Hunts fish and octopuses up to 30 % of its own length |
-| Common octopus, *Octopus vulgaris* | Coasts and shallow seas of lukewarm oceans | 25–130 cm with its arms, mostly around 70 | Alone; creeps over the bottom at night, with many stops, and lies in a sheltered place by day. Jets away backwards behind a cloud of ink |
+| Common octopus, *Octopus vulgaris* | Coasts and shallow seas of lukewarm oceans | 25–130 cm with its arms, rarely to 180, mostly around 70 | Alone; creeps over the bottom at night, with many stops, and lies in a sheltered place by day. Jets away backwards behind a cloud of ink |
 | Ornate wrasse, *Thalassoma pavo* | Coasts and shallow seas of lukewarm oceans | 6–26 cm, mostly around 14 | Groups of 3–8 near the bottom by day, alone from 18 cm; rests at night. Males from 18 cm |
-| Painted comber, *Serranus scriba* | Coasts and shallow seas of lukewarm oceans | 8–34 cm, mostly around 18 | Alone near the bottom; stays in one place for minutes at a time; rests at night |
+| Painted comber, *Serranus scriba* | Coasts and shallow seas of lukewarm oceans | 8–34 cm, rarely to 36, mostly around 18 | Alone near the bottom; stays in one place for minutes at a time; rests at night |
 | Striped red mullet, *Mullus surmuletus* | Coasts and shallow seas of lukewarm oceans | 9–40 cm, mostly around 24 | Groups of 2–5 near the bottom by day; rests at night |
-| Swallowtail seaperch, *Anthias anthias* | Shallow and deep seas of lukewarm oceans, from 11 m of depth | 6–26 cm, mostly around 14 | Shoals of 6–18 near the bottom by day; rests at night. Males from 18 cm |
+| Swallowtail seaperch, *Anthias anthias* | Shallow and deep seas of lukewarm oceans, from 11 m of depth | 6–26 cm, rarely to 27, mostly around 14 | Shoals of 6–18 near the bottom by day; rests at night. Males from 18 cm |
 | Ocellaris clownfish, *Amphiprion ocellaris* | Coasts and shallow seas of warm oceans | 4–11 cm, mostly around 8 | Groups of 2–5 that never leave their home, a coral if there is one within 8 blocks; rests at night |
 | Regal blue tang, *Paracanthurus hepatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 8–31 cm, mostly around 20 | Groups of 3–10 near the bottom by day; rests at night |
 | Moorish idol, *Zanclus cornutus* | Coasts and shallow seas of warm oceans | 10–23 cm, mostly around 19 | Alone or in twos and threes near the bottom by day; rests at night |
 | Emperor angelfish, *Pomacanthus imperator* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–40 cm, mostly around 28 | Alone or in pairs near the bottom by day; rests at night |
-| Bullethead parrotfish, *Chlorurus spilurus* | Coasts and shallow seas of warm oceans | 10–40 cm, mostly around 24 | Groups of 4–10 near the bottom by day; from 27 cm males in blue and green, alone; rests at night |
-| Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length. Its spines are venomous |
-| Largemouth bass, *Micropterus nigricans* | Lakes, ponds, swamps and rivers of temperate climates | 15–65 cm, mostly around 35 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
-| Pumpkinseed, *Lepomis gibbosus* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, mostly around 12 | Groups of 3–6 near the bottom by day; rests at night |
-| Channel catfish, *Ictalurus punctatus* | Rivers, lakes, ponds and swamps of temperate climates, from 2 m of depth | 20–100 cm, mostly around 45 | Alone near the bottom, day and night |
-| Rainbow trout, *Oncorhynchus mykiss* | Rivers, lakes and ponds of cold climates | 12–65 cm, mostly around 28 | Alone or in loose groups of up to 4 by day, alone from 35 cm; rests at night |
-| Longnose gar, *Lepisosteus osseus* | Swamps, rivers and lakes of temperate climates, from 2 m of depth | 40–150 cm, mostly around 80 | Alone; hangs still in open water for minutes at a time, day and night. Hunts fish up to 25 % of its own length |
-| Golden shiner, *Notemigonus crysoleucas* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, mostly around 12 | Shoals of 8–20 in open water by day; rests at night |
+| Bullethead parrotfish, *Chlorurus spilurus* | Coasts and shallow seas of warm oceans | 10–40 cm, rarely to 48.6, mostly around 24 | Groups of 4–10 near the bottom by day; from 27 cm males in blue and green, alone; rests at night |
+| Red lionfish, *Pterois volitans* | Coasts and shallow seas of warm oceans | 12–45 cm, rarely to 45.7, mostly around 26 | Alone; hovers in one place for minutes at a time, day and night. Hunts fish up to 40 % of its own length. Its spines are venomous |
+| Largemouth bass, *Micropterus nigricans* | Lakes, ponds, swamps and rivers of temperate climates | 15–65 cm, rarely to 97, mostly around 35 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
+| Pumpkinseed, *Lepomis gibbosus* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, rarely to 40, mostly around 12 | Groups of 3–6 near the bottom by day; rests at night |
+| Channel catfish, *Ictalurus punctatus* | Rivers, lakes, ponds and swamps of temperate climates, from 2 m of depth | 20–100 cm, rarely to 132, mostly around 45 | Alone near the bottom, day and night |
+| Rainbow trout, *Oncorhynchus mykiss* | Rivers, lakes and ponds of cold climates | 12–65 cm, rarely to 123, mostly around 28 | Alone or in loose groups of up to 4 by day, alone from 35 cm; rests at night |
+| Longnose gar, *Lepisosteus osseus* | Swamps, rivers and lakes of temperate climates, from 2 m of depth | 40–150 cm, rarely to 200, mostly around 80 | Alone; hangs still in open water for minutes at a time, day and night. Hunts fish up to 25 % of its own length |
+| Golden shiner, *Notemigonus crysoleucas* | Lakes, ponds, swamps and rivers of temperate climates | 5–25 cm, rarely to 32, mostly around 12 | Shoals of 8–20 in open water by day; rests at night |
 | Neon tetra, *Paracheirodon innesi* | Rivers, swamps, lakes and ponds of warm climates, such as jungles | 2–4 cm, mostly around 3 | Shoals of 8–24 in open water by day; rests at night |
 | Freshwater angelfish, *Pterophyllum scalare* | Swamps, lakes, ponds and rivers of warm climates | 5–15 cm, mostly around 10 | Groups of 2–5 in open water by day; rests at night |
-| Red-bellied piranha, *Pygocentrus nattereri* | Rivers, lakes, ponds and swamps of warm climates | 10–35 cm, mostly around 20 | Shoals of 6–12 in open water, day and night. Each hunts for itself, fish of 20 to 30 % of its own length. Harmless to players |
-| Tambaqui, *Colossoma macropomum* | Swamps, lakes and rivers of warm climates | 25–100 cm, mostly around 60 | Alone in open water, day and night |
-| Redtail catfish, *Phractocephalus hemioliopterus* | Rivers, lakes and swamps of warm climates | 25–130 cm, mostly around 60 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
-| Arapaima, *Arapaima gigas* | Lakes, swamps and rivers of warm climates, from 3 m of depth | 80–250 cm, mostly around 160 | Alone in open water, day and night. Comes up for air about every five minutes. Hunts fish up to 30 % of its own length |
-| Atlantic mackerel, *Scomber scombrus* | Coasts and seas of cold and temperate oceans, also deep ones | 15–50 cm, mostly around 30 | Shoals of 8–24 in open water, never at rest |
-| Atlantic herring, *Clupea harengus* | Coasts and seas of cold and temperate oceans, also deep ones | 10–38 cm, mostly around 24 | Shoals of 10–24 in open water, day and night |
-| Haddock, *Melanogrammus aeglefinus* | Seas of cold and temperate oceans, from 12 m of depth | 18–75 cm, mostly around 37 | Groups of 3–8 near the bottom, day and night |
-| Cuckoo wrasse, *Labrus mixtus* | Coasts and shallow seas of temperate oceans | 10–38 cm, mostly around 22 | Alone or in pairs near the bottom by day; from 26 cm males in blue and orange; rests at night |
-| European seabass, *Dicentrarchus labrax* | Coasts and shallow seas of temperate and lukewarm oceans | 18–90 cm, mostly around 45 | Small groups, alone from 50 cm; day and night. Hunts fish up to 40 % of its own length |
-| Pollack, *Pollachius pollachius* | Coasts and seas of cold and temperate oceans, from 5 m of depth | 20–110 cm, mostly around 55 | Small groups, alone from 60 cm; rests at night. Hunts fish up to 40 % of its own length |
+| Red-bellied piranha, *Pygocentrus nattereri* | Rivers, lakes, ponds and swamps of warm climates | 10–35 cm, rarely to 50, mostly around 20 | Shoals of 6–12 in open water, day and night. Each hunts for itself, fish of 20 to 30 % of its own length. Harmless to players |
+| Tambaqui, *Colossoma macropomum* | Swamps, lakes and rivers of warm climates | 25–100 cm, rarely to 108, mostly around 60 | Alone in open water, day and night |
+| Redtail catfish, *Phractocephalus hemioliopterus* | Rivers, lakes and swamps of warm climates | 25–130 cm, rarely to 135, mostly around 60 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
+| Arapaima, *Arapaima gigas* | Lakes, swamps and rivers of warm climates, from 3 m of depth | 80–250 cm, rarely to 307, mostly around 160 | Alone in open water, day and night. Comes up for air about every five minutes. Hunts fish up to 30 % of its own length |
+| Atlantic mackerel, *Scomber scombrus* | Coasts and seas of cold and temperate oceans, also deep ones | 15–50 cm, rarely to 60, mostly around 30 | Shoals of 8–24 in open water, never at rest |
+| Atlantic herring, *Clupea harengus* | Coasts and seas of cold and temperate oceans, also deep ones | 10–38 cm, rarely to 45, mostly around 24 | Shoals of 10–24 in open water, day and night |
+| Haddock, *Melanogrammus aeglefinus* | Seas of cold and temperate oceans, from 12 m of depth | 18–75 cm, rarely to 112, mostly around 37 | Groups of 3–8 near the bottom, day and night |
+| Cuckoo wrasse, *Labrus mixtus* | Coasts and shallow seas of temperate oceans | 10–38 cm, rarely to 40, mostly around 22 | Alone or in pairs near the bottom by day; from 26 cm males in blue and orange; rests at night |
+| European seabass, *Dicentrarchus labrax* | Coasts and shallow seas of temperate and lukewarm oceans | 18–90 cm, rarely to 103, mostly around 45 | Small groups, alone from 50 cm; day and night. Hunts fish up to 40 % of its own length |
+| Pollack, *Pollachius pollachius* | Coasts and seas of cold and temperate oceans, from 5 m of depth | 20–110 cm, rarely to 130, mostly around 55 | Small groups, alone from 60 cm; rests at night. Hunts fish up to 40 % of its own length |
 | Sea goldie, *Pseudanthias squamipinnis* | Coasts and shallow seas of warm oceans, from 3 m of depth | 4–15 cm, mostly around 7 | Shoals of 10–24 in open water by day; from 9.5 cm males in violet pink; rests at night. The coral hind's natural prey |
 | Powder blue tang, *Acanthurus leucosternon* | Coasts and shallow seas of warm oceans | 8–23 cm, mostly around 19 | Alone or in groups of up to 8 near the bottom by day; rests at night |
 | Common bluestripe snapper, *Lutjanus kasmira* | Coasts and shallow seas of warm oceans, from 3 m of depth | 10–40 cm, mostly around 25 | Shoals of 6–16 near the bottom, day and night |
 | Oriental sweetlips, *Plectorhinchus vittatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 25–72 cm, mostly around 40 | Alone or in groups of up to 5; stays in one place near the bottom for minutes at a time, day and night |
-| Coral hind, *Cephalopholis miniata* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–45 cm, mostly around 27 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 40 % of its own length |
+| Coral hind, *Cephalopholis miniata* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–45 cm, rarely to 50, mostly around 27 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 40 % of its own length |
 | Dash-and-dot goatfish, *Parupeneus barberinus* | Coasts and shallow seas of warm oceans | 12–60 cm, mostly around 30 | Groups of up to 4 near the bottom by day, alone from 45 cm; rests at night |
-| Garibaldi, *Hypsypops rubicundus* | Coasts and shallow seas of temperate oceans | 15–36 cm, mostly around 24 | Alone; never leaves its home on the bottom, a coral if there is one within 8 blocks; rests at night |
-| California sheephead, *Bodianus pulcher* | Coasts and shallow seas of temperate oceans, from 3 m of depth | 18–85 cm, mostly around 36 | Alone or in twos and threes near the bottom by day; from 45 cm males in black and red, alone; rests at night |
+| Garibaldi, *Hypsypops rubicundus* | Coasts and shallow seas of temperate oceans | 15–36 cm, rarely to 38, mostly around 24 | Alone; never leaves its home on the bottom, a coral if there is one within 8 blocks; rests at night |
+| California sheephead, *Bodianus pulcher* | Coasts and shallow seas of temperate oceans, from 3 m of depth | 18–85 cm, rarely to 91, mostly around 36 | Alone or in twos and threes near the bottom by day; from 45 cm males in black and red, alone; rests at night |
 | Copper rockfish, *Sebastes caurinus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 15–58 cm, mostly around 33 | Alone; stays in one place near the bottom for minutes at a time, day and night. Its spines are mildly venomous |
-| Lingcod, *Ophiodon elongatus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 30–140 cm, mostly around 70 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 45 % of its own length that come within 2.5 blocks |
-| Yellowfin tuna, *Thunnus albacares* | Seas of lukewarm and warm oceans, also deep ones, from 10 m of depth | 45–190 cm, mostly around 110 | Schools of 4–7 in open water, never at rest. Hunts fish up to 25 % of its own length, and stays with its school |
+| Lingcod, *Ophiodon elongatus* | Coasts and seas of cold and temperate oceans, also deep ones, from 5 m of depth | 30–140 cm, rarely to 152, mostly around 70 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 45 % of its own length that come within 2.5 blocks |
+| Yellowfin tuna, *Thunnus albacares* | Seas of lukewarm and warm oceans, also deep ones, from 10 m of depth | 45–190 cm, rarely to 239, mostly around 110 | Schools of 4–7 in open water, never at rest. Hunts fish up to 25 % of its own length, and stays with its school |
 | Ayu, *Plecoglossus altivelis* | Rivers, sometimes lakes and ponds, of temperate climates | 8–30 cm, mostly around 18 | Shoals of 4–10 near the bottom by day, alone from 21 cm; rests at night |
 | Pond loach, *Misgurnus anguillicaudatus* | Lakes, ponds, swamps and rivers of cold and temperate climates | 8–28 cm, mostly around 14 | Alone; lies on the bottom day and night. Comes up for air about every four minutes |
 | Amur carp, *Cyprinus rubrofuscus* | Lakes, ponds, swamps and rivers of cold and temperate climates, from 2 m of depth | 15–80 cm, mostly around 42 | Groups of 2–5 near the bottom, day and night |
 | Chinese perch, *Siniperca chuatsi* | Rivers, lakes, ponds and swamps of cold and temperate climates, from 2 m of depth | 15–70 cm, mostly around 35 | Alone; stays in one place near the bottom for minutes at a time, day and night. Hunts fish up to 40 % of its own length |
 | Zebrafish, *Danio rerio* | Lakes, ponds, swamps and rivers of warm climates, such as jungles | 2–5 cm, mostly around 3 | Shoals of 8–20 in open water by day; rests at night |
-| Golden mahseer, *Tor putitora* | Rivers, sometimes lakes, of warm climates, from 2 m of depth | 25–150 cm, mostly around 65 | Groups of 2–4 in open water, alone from 100 cm; day and night |
-| Brown trout, *Salmo trutta* | Rivers, lakes and ponds of cold and mild climates | 12–70 cm, mostly around 25 | Alone; stays in one place for minutes at a time, by day and by night |
-| Gudgeon, *Gobio gobio* | Rivers, lakes and ponds of cold and temperate climates | 6–19 cm, mostly around 12 | Groups of 4–8 near the bottom by day; rests at night |
-| Tench, *Tinca tinca* | Lakes, ponds, swamps and slow rivers of temperate climates | 15–65 cm, mostly around 32 | Alone or in twos and threes near the bottom at night; rests by day |
-| Common bream, *Abramis brama* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 15–75 cm, mostly around 38 | Groups of 4–7 near the bottom, by day and by night |
+| Golden mahseer, *Tor putitora* | Rivers, sometimes lakes, of warm climates, from 2 m of depth | 25–150 cm, rarely to 275, mostly around 65 | Groups of 2–4 in open water, alone from 100 cm; day and night |
+| Brown trout, *Salmo trutta* | Rivers, lakes and ponds of cold and mild climates | 12–70 cm, rarely to 140, mostly around 25 | Alone; stays in one place for minutes at a time, by day and by night |
+| Gudgeon, *Gobio gobio* | Rivers, lakes and ponds of cold and temperate climates | 6–19 cm, rarely to 21, mostly around 12 | Groups of 4–8 near the bottom by day; rests at night |
+| Tench, *Tinca tinca* | Lakes, ponds, swamps and slow rivers of temperate climates | 15–65 cm, rarely to 70, mostly around 32 | Alone or in twos and threes near the bottom at night; rests by day |
+| Common bream, *Abramis brama* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 15–75 cm, rarely to 82, mostly around 38 | Groups of 4–7 near the bottom, by day and by night |
 | Zander, *Sander lucioperca* | Lakes and rivers of cold and temperate climates, from 3 m of depth | 20–110 cm, mostly around 50 | Alone near the bottom, by day and by night. Hunts fish up to 40 % of its own length |
-| Wels catfish, *Silurus glanis* | Rivers, lakes and swamps of temperate climates, from 3 m of depth | 40–250 cm, mostly around 110 | Alone; lies in wait near the bottom at night, rests by day. Hunts fish up to 30 % of its own length |
+| Wels catfish, *Silurus glanis* | Rivers, lakes and swamps of temperate climates, from 3 m of depth | 40–250 cm, rarely to 292, mostly around 110 | Alone; lies in wait near the bottom at night, rests by day. Hunts fish up to 30 % of its own length |
 | Nile tilapia, *Oreochromis niloticus* | Lakes, ponds, rivers and swamps of hot climates, such as savannas and deserts | 8–60 cm, mostly around 24 | Shoals of 5–14 in open water by day; from 32 cm males flushed with red; rests at night |
 | African tigerfish, *Hydrocynus vittatus* | Rivers and lakes of hot climates, from 2 m of depth | 15–105 cm, mostly around 42 | Schools of 3–7 in open water by day, alone from 70 cm; rests at night. Hunts fish up to 40 % of its own length |
 | Nile perch, *Lates niloticus* | Large rivers and lakes of hot climates, from 3 m of depth | 25–200 cm, mostly around 80 | Alone near the bottom, day and night. Hunts fish up to 30 % of its own length |
@@ -182,18 +182,20 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Red Sea Picasso triggerfish, *Rhinecanthus assasi* | Coasts and shallow seas of warm oceans | 10–30 cm, mostly around 20 | Alone near the bottom by day; rests at night |
 | Klunzinger's wrasse, *Thalassoma rueppellii* | Coasts and shallow seas of warm oceans | 5–20 cm, mostly around 12 | Groups of 2–5 near the bottom by day; rests at night |
 | Indian Ocean crocodilefish, *Papilloculiceps longiceps* | Coasts and shallow seas of warm oceans | 20–70 cm, mostly around 50 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 30 % of its own length that come within 2.5 blocks |
-| European plaice, *Pleuronectes platessa* | Coasts and seas of cold and temperate oceans | 12–70 cm, mostly around 35 | Alone; a flatfish that lies on the bottom, day and night |
-| Small-spotted catshark, *Scyliorhinus canicula* | Coasts and seas of temperate and lukewarm oceans, from 5 m of depth | 20–90 cm, mostly around 55 | Alone near the bottom at night; rests by day |
-| Atlantic wolffish, *Anarhichas lupus* | Seas of cold and temperate oceans, from 8 m of depth | 25–125 cm, mostly around 70 | Alone; lies on the bottom, day and night |
-| Garfish, *Belone belone* | Coasts and seas of temperate and lukewarm oceans | 25–90 cm, mostly around 50 | Groups of 2–4 near the surface by day; rests at night. Hunts fish up to 30 % of its own length |
-| Lumpfish, *Cyclopterus lumpus* | Coasts and seas of cold and temperate oceans | 22–50 cm, mostly around 34 | Alone; sits on the bottom, day and night; below 33 cm males in orange-red |
+| European plaice, *Pleuronectes platessa* | Coasts and seas of cold and temperate oceans | 12–70 cm, rarely to 100, mostly around 35 | Alone; a flatfish that lies on the bottom, day and night |
+| Small-spotted catshark, *Scyliorhinus canicula* | Coasts and seas of temperate and lukewarm oceans, from 5 m of depth | 20–90 cm, rarely to 100, mostly around 55 | Alone near the bottom at night; rests by day |
+| Atlantic wolffish, *Anarhichas lupus* | Seas of cold and temperate oceans, from 8 m of depth | 25–125 cm, rarely to 150, mostly around 70 | Alone; lies on the bottom, day and night |
+| Garfish, *Belone belone* | Coasts and seas of temperate and lukewarm oceans | 25–90 cm, rarely to 104, mostly around 50 | Groups of 2–4 near the surface by day; rests at night. Hunts fish up to 30 % of its own length |
+| Lumpfish, *Cyclopterus lumpus* | Coasts and seas of cold and temperate oceans | 22–50 cm, rarely to 61, mostly around 34 | Alone; sits on the bottom, day and night; below 33 cm males in orange-red |
 | Lesser sand eel, *Ammodytes tobianus* | Coasts and shallow seas of cold and temperate oceans | 8–20 cm, mostly around 14 | Shoals of 10–24 by day; lies on the bottom at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
 
 Every fish has a length of its own, and its drawn size, hitbox, health and speed follow from it. Half of
-them are shorter than the typical length and half longer; about one in 400 reaches either end of the range.
+them are shorter than the typical length and half longer; about one in 400 reaches either end of the range. One in 200
+is a giant beyond that range, up to the longest on record (`withGiants`); most giants are only a little larger, and its
+shoalmates are ordinary fish.
 Shoalmates are of similar size.
 
 What can be hit is a box as long and as narrow as the fish that turns with it. It moves with the square box of

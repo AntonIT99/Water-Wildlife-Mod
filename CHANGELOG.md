@@ -25,6 +25,8 @@ Waters that remember.
 - `disableAllOtherAquaticSpawns` in the config leaves the Overworld's waters to this mod's animals alone, those of other mods
   included.
 - Existing worlds start with full waters. Their lakes may hold other species than before.
+- Rare giants: about one fish in 200 grows beyond the usual largest size of its species, up to the longest on record.
+  The field guide names that length.
 
 New animals in fresh water: six fish of Japan, China and India.
 

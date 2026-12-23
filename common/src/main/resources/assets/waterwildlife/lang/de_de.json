@@ -1,5 +1,5 @@
 {
-  "advancements.waterwildlife.a_big_one.description": "Fange einen Fisch mit mindestens 80 Prozent der größten Länge seiner Art",
+  "advancements.waterwildlife.a_big_one.description": "Fange einen Fisch mit mindestens 80 Prozent der üblichen Höchstlänge seiner Art",
   "advancements.waterwildlife.a_big_one.title": "Ein großer Fang",
   "advancements.waterwildlife.at_the_bait.description": "Fange einen Fisch, der zu deinem Köder kam",
   "advancements.waterwildlife.at_the_bait.title": "Am Köder",
@@ -233,7 +233,7 @@
   "guide.waterwildlife.seen": "%1$s von %2$s gesehen",
   "guide.waterwildlife.size": "Größe",
   "guide.waterwildlife.size.common": "üblich: %s",
-  "guide.waterwildlife.size.large": "groß: %s",
+  "guide.waterwildlife.size.large": "max.: %s",
   "guide.waterwildlife.small_spotted_catshark": "Ein kleiner Hai, für Menschen harmlos. Jede Eikapsel hängt mit Ranken am Tang und birgt ein Junges.",
   "guide.waterwildlife.sohal_surgeonfish": "Feine schwarze Streifen, orange Klinge am Schwanz. Er vertreibt andere von seinem Algenrasen.",
   "guide.waterwildlife.striped_red_mullet": "Zwei Barteln am Kinn ertasten Würmer und Krebse im Sand. Ihre erste Rückenflosse ist gestreift.",
