@@ -19,6 +19,17 @@ Aquariums and breeding.
 - Rare species no longer stay away for good from places where they belong, because their number was rounded down to none.
 - A section `aquariums` in the config with an option for all of this.
 
+New animals in fresh water: nine fish that people know from their aquariums, in the colours they have in the wild.
+
+- Guppy: small males, each in a pattern of orange, black and blue, and larger plain females, in the waters of the jungle.
+- Bronze corydoras: armoured catfish that search the bottom in schools at night and dart up for a gulp of air.
+- Blue discus: a round disc with dark bars, in small groups in the lakes and swamps of the jungle.
+- Siamese fighting fish: alone near the surface of swamps and ponds. Males are red and blue-green.
+- Tiger barb and harlequin rasbora: lively shoals of the jungle's rivers and swamps.
+- Clown loach: orange with three black bands, in groups on the bottom of jungle rivers.
+- Dwarf gourami: striped red and light blue males and silvery females, among the plants of jungle swamps.
+- Goldfish: the wild form, bronze and without barbels, in temperate lakes and ponds.
+
 ## 0.4.0 – not published yet
 
 Waters that remember.

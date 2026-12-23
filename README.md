@@ -219,6 +219,15 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Ribbon eel, *Rhinomuraena quaesita* | Coasts and shallow seas of warm oceans | 65–120 cm, rarely to 130, mostly around 93 | Alone; looks out of its burrow in the sand by day; below 94 cm blue males, above it yellow females |
 | Mahi-mahi, *Coryphaena hippurus* | Open and deep seas of lukewarm and warm oceans, from 8 m of depth | 45–160 cm, rarely to 210, mostly around 95 | Schools of 3–6 near the surface, day and night; from 105 cm males with a high forehead. Hunts fish up to 30 % of its own length |
 | Spotted garden eel, *Heteroconger hassi* | Coasts and shallow seas of warm oceans, from 3 m of depth | 18–40 cm, mostly around 33 | Colonies of 7–14 that stand in their burrows in the sand by day and withdraw from anyone who comes near |
+| Guppy, *Poecilia reticulata* | Lakes, ponds, rivers and swamps of warm climates, such as jungles | 2–6 cm, mostly around 3 | Shoals of 6–16 near the surface by day; below 3.2 cm males in bright colours; rests at night |
+| Bronze corydoras, *Corydoras aeneus* | Lakes, ponds, swamps and rivers of warm climates | 3–7.5 cm, mostly around 6 | Schools of 5–12 near the bottom at night; rests by day. Comes up for air about every four minutes |
+| Blue discus, *Symphysodon aequifasciatus* | Lakes, swamps and rivers of warm climates, from 2 m of depth | 5–13.7 cm, mostly around 12 | Groups of 3–7 in open water by day; rests at night |
+| Siamese fighting fish, *Betta splendens* | Swamps, lakes, ponds and rivers of warm climates | 2.5–7 cm, mostly around 5 | Alone; hovers near the surface for minutes at a time by day; from 5.1 cm males in red and blue-green; rests at night. Comes up for air about every two minutes |
+| Tiger barb, *Puntigrus tetrazona* | Rivers, lakes, ponds and swamps of warm climates, such as jungles | 2.5–7 cm, mostly around 5 | Shoals of 8–18 in open water by day; rests at night |
+| Harlequin rasbora, *Trigonostigma heteromorpha* | Swamps, rivers, lakes and ponds of warm climates, such as jungles | 2–5 cm, mostly around 3.5 | Shoals of 8–20 in open water by day; rests at night |
+| Clown loach, *Chromobotia macracanthus* | Rivers, swamps and lakes of warm climates, from 2 m of depth | 6–30.5 cm, mostly around 18 | Groups of 3–8 near the bottom, day and night |
+| Dwarf gourami, *Trichogaster lalius* | Swamps, lakes, ponds and rivers of warm climates | 3–9.5 cm, mostly around 6 | Alone or in twos and threes by day; from 6.3 cm males in red and blue stripes; rests at night. Comes up for air about every three minutes |
+| Goldfish, *Carassius auratus* | Lakes, ponds, swamps and slow rivers of cold and temperate climates | 6–35 cm, rarely to 48, mostly around 14 | Groups of 3–8 in open water by day; rests at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

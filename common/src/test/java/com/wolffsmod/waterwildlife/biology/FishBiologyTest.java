@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import net.minecraft.util.RandomSource;
 
+import java.lang.reflect.Field;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -218,6 +220,40 @@ class FishBiologyTest
         assertEquals(0.00044, Species.ZEBRAFISH.massKilograms(3.5), 0.00005);
         // The heaviest mahseer on record weighed 54 kg, and the common length FishBase gives is 183 cm.
         assertEquals(54.0, Species.GOLDEN_MAHSEER.massKilograms(180.0), 1.0);
+    }
+
+    @Test
+    void aquariumFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.00033, Species.GUPPY.massKilograms(2.8), 0.00002);
+        assertEquals(0.0056, Species.BRONZE_CORYDORAS.massKilograms(6.0), 0.0002);
+        assertEquals(0.0502, Species.BLUE_DISCUS.massKilograms(12.0), 0.002);
+        assertEquals(0.0012, Species.SIAMESE_FIGHTING_FISH.massKilograms(5.0), 0.0001);
+        assertEquals(0.0018, Species.TIGER_BARB.massKilograms(5.0), 0.0001);
+        assertEquals(0.0013, Species.HARLEQUIN_RASBORA.massKilograms(4.0), 0.0001);
+        assertEquals(0.0121, Species.DWARF_GOURAMI.massKilograms(9.5), 0.0005);
+        assertEquals(0.1036, Species.GOLDFISH.massKilograms(20.0), 0.002);
+        // The longest clown loach that FishBase lists has 30.5 cm, and the heaviest 469 g: that one was a stout fish.
+        assertEquals(0.27, Species.CLOWN_LOACH.massKilograms(30.5), 0.02);
+    }
+
+    @Test
+    void smallGuppiesAndLargeBettasAreMales()
+    {
+        assertTrue(Species.GUPPY.isMale(2.8) && !Species.GUPPY.isMale(4.5));
+        assertTrue(Species.SIAMESE_FIGHTING_FISH.isMale(6.0) && !Species.SIAMESE_FIGHTING_FISH.isMale(4.0));
+        assertTrue(Species.DWARF_GOURAMI.isMale(8.0) && !Species.DWARF_GOURAMI.isMale(5.0));
+    }
+
+    /** The field guide draws these two beside each other. */
+    @Test
+    void theExamplesOfBothSexesDiffer() throws IllegalAccessException
+    {
+        for (Field field : Species.class.getDeclaredFields())
+        {
+            if (field.getType() == FishBiology.class && field.get(null) instanceof FishBiology biology && biology.hasMaleColours())
+                assertTrue(biology.isMale(biology.maleExample()) && !biology.isMale(biology.femaleExample()), biology.scientificName());
+        }
     }
 
     @Test

@@ -46,7 +46,13 @@
     "barramundi": {
       "trigger": "minecraft:impossible"
     },
+    "blue_discus": {
+      "trigger": "minecraft:impossible"
+    },
     "bluecheek_butterflyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "bronze_corydoras": {
       "trigger": "minecraft:impossible"
     },
     "brook_trout": {
@@ -65,6 +71,9 @@
       "trigger": "minecraft:impossible"
     },
     "chinese_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "clown_loach": {
       "trigger": "minecraft:impossible"
     },
     "common_bluestripe_snapper": {
@@ -98,6 +107,9 @@
       "trigger": "minecraft:impossible"
     },
     "dusky_grouper": {
+      "trigger": "minecraft:impossible"
+    },
+    "dwarf_gourami": {
       "trigger": "minecraft:impossible"
     },
     "eel_tailed_catfish": {
@@ -142,10 +154,19 @@
     "golden_shiner": {
       "trigger": "minecraft:impossible"
     },
+    "goldfish": {
+      "trigger": "minecraft:impossible"
+    },
     "gudgeon": {
       "trigger": "minecraft:impossible"
     },
+    "guppy": {
+      "trigger": "minecraft:impossible"
+    },
     "haddock": {
+      "trigger": "minecraft:impossible"
+    },
+    "harlequin_rasbora": {
       "trigger": "minecraft:impossible"
     },
     "humphead_wrasse": {
@@ -277,6 +298,9 @@
     "sea_goldie": {
       "trigger": "minecraft:impossible"
     },
+    "siamese_fighting_fish": {
+      "trigger": "minecraft:impossible"
+    },
     "small_spotted_catshark": {
       "trigger": "minecraft:impossible"
     },
@@ -296,6 +320,9 @@
       "trigger": "minecraft:impossible"
     },
     "tench": {
+      "trigger": "minecraft:impossible"
+    },
+    "tiger_barb": {
       "trigger": "minecraft:impossible"
     },
     "topmouth_gudgeon": {

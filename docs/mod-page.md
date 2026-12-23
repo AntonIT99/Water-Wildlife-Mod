@@ -117,6 +117,15 @@ machines: just vanilla waters that feel alive.
 | Ribbon eel, *Rhinomuraena quaesita* | Warm coasts, in a burrow in the sand | 65–120 cm |
 | Mahi-mahi, *Coryphaena hippurus* | Lukewarm and warm open seas, near the surface | 45–160 cm |
 | Spotted garden eel, *Heteroconger hassi* | Warm coasts, in burrows in the sand | 18–40 cm |
+| Guppy, *Poecilia reticulata* | Jungle ponds, streams and swamps, near the surface | 2–6 cm |
+| Bronze corydoras, *Corydoras aeneus* | Jungle lakes, swamps and rivers, on the bottom, at night | 3–8 cm |
+| Blue discus, *Symphysodon aequifasciatus* | Jungle lakes and swamps, in small groups | 5–14 cm |
+| Siamese fighting fish, *Betta splendens* | Jungle swamps and ponds, near the surface, alone | 3–7 cm |
+| Tiger barb, *Puntigrus tetrazona* | Jungle rivers, lakes and swamps | 3–7 cm |
+| Harlequin rasbora, *Trigonostigma heteromorpha* | Jungle swamps and rivers | 2–5 cm |
+| Clown loach, *Chromobotia macracanthus* | Jungle rivers and swamps, near the bottom | 6–31 cm |
+| Dwarf gourami, *Trichogaster lalius* | Jungle swamps and ponds, among plants | 3–10 cm |
+| Goldfish, *Carassius auratus* | Cold and temperate lakes, ponds and swamps | 6–35 cm, rarely to 48 |
 
 More are on the way.
 

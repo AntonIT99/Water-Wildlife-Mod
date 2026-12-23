@@ -256,6 +256,24 @@ public final class Broods
         estimated(broods, "ribbon_eel", SpawningPlace.OPEN_WATER, 3.0);
         // Estimate from its size; California Academy of Sciences: from burrow to burrow, the eggs drift away.
         estimated(broods, "spotted_garden_eel", SpawningPlace.OPEN_WATER, 2.0);
+        // Bears live young, so there is no place of eggs to tell: they hide among plants. FishBase: males mature at 2 months, females at 3.
+        guessed(broods, "guppy", SpawningPlace.PLANTS, 0.21);
+        // FishBase: the female fixes her eggs to plants or rocks. Its age is an estimate from a population that doubles in 1.4 to 4.4 years.
+        estimated(broods, "bronze_corydoras", SpawningPlace.PLANTS, 1.00);
+        // FishBase names no place; cichlids like it lay on wood, stones and leaves. Crampton 2008: its western relative is mature within a year.
+        guessed(broods, "blue_discus", SpawningPlace.ROCK, 1.00);
+        // FishBase: under a nest of bubbles that the male guards, for which there is no word here; it floats among plants. Mature in less than a year.
+        guessed(broods, "siamese_fighting_fish", SpawningPlace.PLANTS, 0.50);
+        // Seriously Fish: scatters its eggs freely and does not guard them; barbs like it do so over plants. FishBase: mature in less than a year.
+        guessed(broods, "tiger_barb", SpawningPlace.PLANTS, 0.50);
+        // FishBase: on the underside of broad leaves. Its age is an estimate from a population that doubles in less than 15 months.
+        estimated(broods, "harlequin_rasbora", SpawningPlace.PLANTS, 0.75);
+        // Seriously Fish: migrates upriver, the eggs drift into flooded banks; mature at 12 to 15 cm. Its age is an estimate from that.
+        estimated(broods, "clown_loach", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: in a floating nest of bubbles, for which there is no word here; it is woven with plants. Its age is an estimate.
+        guessed(broods, "dwarf_gourami", SpawningPlace.PLANTS, 1.00);
+        // FishBase: sticky eggs on submerged plants; tm=1.
+        published(broods, "goldfish", SpawningPlace.PLANTS, 1.00);
         return Map.copyOf(broods);
     }
 }

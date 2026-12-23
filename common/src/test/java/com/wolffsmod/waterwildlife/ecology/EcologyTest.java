@@ -282,7 +282,7 @@ class EcologyTest
     void southAmericanFishKeepToWarmFreshWater()
     {
         for (Habitat habitat : List.of(Species.NEON_TETRA_HABITAT, Species.FRESHWATER_ANGELFISH_HABITAT, Species.RED_BELLIED_PIRANHA_HABITAT, Species.TAMBAQUI_HABITAT, Species.REDTAIL_CATFISH_HABITAT,
-            Species.ARAPAIMA_HABITAT))
+            Species.ARAPAIMA_HABITAT, Species.GUPPY_HABITAT, Species.BRONZE_CORYDORAS_HABITAT, Species.BLUE_DISCUS_HABITAT))
         {
             for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
             {
@@ -308,9 +308,17 @@ class EcologyTest
     }
 
     @Test
-    void indianFishKeepToWarmFreshWater()
+    void goldfishKeepToTemperateFreshWater()
     {
-        for (Habitat habitat : List.of(Species.ZEBRAFISH_HABITAT, Species.GOLDEN_MAHSEER_HABITAT))
+        assertTrue(Species.GOLDFISH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && Species.GOLDFISH_HABITAT.accepts(WaterKind.SWAMP, 0.25, 1000));
+        assertFalse(Species.GOLDFISH_HABITAT.accepts(WaterKind.STILL, 0.95, 1000) || Species.GOLDFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+    }
+
+    @Test
+    void tropicalAsianFishKeepToWarmFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.ZEBRAFISH_HABITAT, Species.GOLDEN_MAHSEER_HABITAT, Species.SIAMESE_FIGHTING_FISH_HABITAT, Species.TIGER_BARB_HABITAT, Species.HARLEQUIN_RASBORA_HABITAT,
+            Species.CLOWN_LOACH_HABITAT, Species.DWARF_GOURAMI_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && habitat.accepts(WaterKind.STILL, 1.2, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000) || habitat.accepts(WaterKind.RIVER, 1.4, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000));

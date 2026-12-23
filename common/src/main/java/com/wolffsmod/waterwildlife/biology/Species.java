@@ -1320,6 +1320,147 @@ public final class Species
 
     public static final FieldNotes LAKE_CHAR_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
+    // Fish that people know from their aquariums, as they live in the wild.
+
+    /**
+     * FishBase, species 3228, gives the length-weight relationship as measured on this species, 2.8 cm as the common length
+     * of males and 5 and 6 cm without the tail fin as the longest male and female. Males are about half as large as
+     * females, so here length tells them apart; in truth small ones are young females too. Usual length, the length that
+     * divides them, speeds and shoal size are estimates.
+     */
+    public static final FishBiology GUPPY = new FishBiology("Poecilia reticulata", 4.0, 3.2, 1.8, 6.0, 0.01288, 3.14, 2.5, 12.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.125, 0.17, 3.2, null).withSmallMales();
+
+    /** Weedy ditches, ponds and small streams from Venezuela to northern Brazil. How plentiful it is, is an estimate. */
+    public static final Habitat GUPPY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.6, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4), 0.7, 0.91, 1.25, 20, 1, 0.2, 2.0, 6, 16)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes GUPPY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 7777, gives 7.5 cm without the tail fin as the longest and the length-weight relationship. Adults
+     * keep to schools of 20 to 30, are active at night and take air 1 to 45 times an hour, which they breathe with the
+     * gut: every four minutes is an estimate between those, and so are usual length and speeds.
+     */
+    public static final FishBiology BRONZE_CORYDORAS = new FishBiology("Corydoras aeneus", 6.0, 6.0, 3.0, 7.5, 0.02291, 3.07, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.195, 0.137, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240);
+
+    /**
+     * Quiet, shallow waters with soft ground, running ones too, from Colombia and Trinidad to the La Plata. It is the plentiful
+     * one on the bottom there. How plentiful it is, is an estimate.
+     */
+    public static final Habitat BRONZE_CORYDORAS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8), 1.0, 0.91, 1.25, 40, 1, 0.5, 8.0,
+        5, 12).nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes BRONZE_CORYDORAS_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 13.7 cm without the tail fin as the longest and the length-weight relationship, which it derives from
+     * related species. It normally lives in schools. Its western relative, which was long taken for the same species,
+     * gathers in fallen trees at low water and lives alone or in small groups at high water (Crampton 2008). Usual
+     * length, speeds, group size and that it is active by day are estimates.
+     */
+    public static final FishBiology BLUE_DISCUS = new FishBiology("Symphysodon aequifasciatus", 12.0, 12.0, 5.0, 13.7, 0.02692, 3.03, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.136, 0.39, FishBiology.ONE_COLOUR, null);
+
+    /** Lakes of the floodplain and slow waters of the eastern Amazon, among roots and crevices. How plentiful it is, is an estimate. */
+    public static final Habitat BLUE_DISCUS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.4, WaterKind.RIVER, 0.15), 0.6, 0.91, 1.25, 150, 2, 1.0, 8.0, 3, 7)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes BLUE_DISCUS_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON);
+
+    /**
+     * FishBase, species 4768, gives 6.5 cm as the longest and a length-weight relationship derived from related species;
+     * Seriously Fish gives 7 cm without the tail fin, which we follow. Males are more colourful, with longer fins, and fight
+     * each other. They are said to be the larger sex, but from what length all are males is an estimate, as are usual
+     * length, speeds, that it is active by day, and a breath of air every two minutes.
+     */
+    public static final FishBiology SIAMESE_FIGHTING_FISH = new FishBiology("Betta splendens", 6.0, 5.0, 2.5, 7.0, 0.00977, 2.97, 0.7, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.LURKING, 0.134, 0.353, 5.1, null, FishBiology.NOT_VENOMOUS, 120);
+
+    /** Rice fields, swamps, ditches and rivers of the Mekong basin and central Thailand. How plentiful it is, is an estimate. */
+    public static final Habitat SIAMESE_FIGHTING_FISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.2, WaterKind.SWAMP, 0.2, WaterKind.RIVER, 0.1), 0.8, 0.91, 1.25, 20, 1, 0.2,
+        2.0, 1, 1).nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes SIAMESE_FIGHTING_FISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 7 cm as the longest and the length-weight relationship, which it derives from related species. It is
+     * gregarious, with a loose order of rank. Males are slimmer and brighter, too small a difference for a dress of their
+     * own. Usual length, speeds, shoal size and that it is active by day are estimates.
+     */
+    public static final FishBiology TIGER_BARB = new FishBiology("Puntigrus tetrazona", 6.0, 5.0, 2.5, 7.0, 0.01585, 2.94, 2.0, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.148, 0.264, FishBiology.ONE_COLOUR, null);
+
+    /** Clear forest streams of Sumatra; those of Borneo are now held to be other species. How plentiful it is, is an estimate. */
+    public static final Habitat TIGER_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.3), 0.75, 0.91, 1.25, 60, 1, 0.4, 5.0, 8, 18)
+        .nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes TIGER_BARB_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase gives 5 cm as the longest and the length-weight relationship, which it derives from fish of its shape;
+     * wild ones seem to stay below 3.2 without the tail fin (Seriously Fish). Usual length, speeds, shoal size and that it
+     * is active by day are estimates. The dark wedge of males has a sharper corner, too small a difference for a dress
+     * of their own.
+     */
+    public static final FishBiology HARLEQUIN_RASBORA = new FishBiology("Trigonostigma heteromorpha", 4.0, 3.5, 2.0, 5.0, 0.01995, 3.01, 2.0, 12.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.113, 0.209, FishBiology.ONE_COLOUR, null);
+
+    /** Peat swamps and gentle forest streams from southern Thailand to Sumatra. How plentiful it is, is an estimate. */
+    public static final Habitat HARLEQUIN_RASBORA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.4), 0.8, 0.91, 1.25, 40, 1, 0.3, 4.0, 8,
+        20).nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes HARLEQUIN_RASBORA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 10897, gives 30.5 cm as the longest and the length-weight relationship, which it derives from
+     * related species. Seriously Fish speaks of 40 cm without the tail fin, which nothing else confirms. It is gregarious and
+     * hides under rocks and wood. Usual length, speeds, group size and that it is active by day and by night are
+     * estimates. A spine below each eye can be folded out; it has no venom.
+     */
+    public static final FishBiology CLOWN_LOACH = new FishBiology("Chromobotia macracanthus", 20.0, 18.0, 6.0, 30.5, 0.01047, 2.97, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.156, 0.155, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * The bottom of the main rivers of Sumatra and Borneo, the young also in flooded forests. It is the plentiful one on the
+     * bottom there. How plentiful it is, is an estimate.
+     */
+    public static final Habitat CLOWN_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6, WaterKind.STILL, 0.3), 0.9, 0.91, 1.25, 100, 2, 1.0, 15.0, 3,
+        8).nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes CLOWN_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * FishBase, species 4774, gives 9.5 cm as the longest and the length-weight relationship as measured on this species,
+     * which some now count as Trichogaster fasciata. Males are a little larger and far more colourful, females silvery
+     * (Seriously Fish); from what length all are males is an estimate, as are usual length, speeds, that it is active by
+     * day, and a breath of air every three minutes.
+     */
+    public static final FishBiology DWARF_GOURAMI = new FishBiology("Trichogaster lalius", 7.0, 6.0, 3.0, 9.5, 0.01445, 2.99, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.146, 0.42, 6.3, null, FishBiology.NOT_VENOMOUS, 180);
+
+    /** Weedy streams, ponds, swamps and ditches of Pakistan, India and Bangladesh. How plentiful it is, is an estimate. */
+    public static final Habitat DWARF_GOURAMI_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 0.3, WaterKind.STILL, 0.3, WaterKind.RIVER, 0.1), 0.75, 0.91, 1.25, 30, 1, 0.3, 3.0, 1, 3)
+        .nativeTo(Realm.SOUTH_ASIA);
+
+    public static final FieldNotes DWARF_GOURAMI_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase, species 271, gives 10 cm as common, 48 as the longest and the length-weight relationship as measured on this
+     * species. Wild ones usually grow to 12 to 22 cm, so our usual length lies between; speeds, shoal size and that it is
+     * active by day are estimates. The wild fish is bronze: gold is a colour that people in China have bred for more than a
+     * thousand years. The sexes look alike but for the fine tubercles of males at spawning time.
+     */
+    public static final FishBiology GOLDFISH = new FishBiology("Carassius auratus", 20.0, 14.0, 6.0, 35.0, 0.01148, 3.04, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.166, 0.195, FishBiology.ONE_COLOUR, null).withGiants(48.0);
+
+    /** Weedy ponds, lakes, ditches and slow rivers of China and Japan. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.3), 0.7, 0.15, 0.9, 50, 1, 0.4, 6.0, 3, 8)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes GOLDFISH_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
+
     private Species()
     {}
 
