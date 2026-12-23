@@ -12,11 +12,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.List;
@@ -52,6 +54,12 @@ public final class ItemRegistry
         return ITEMS.register(name, () -> new DescribedItem(properties.get(), tooltip));
     }
 
+    /** The item that places a block, with lines of its own below its name. */
+    public static Supplier<Item> block(String name, Supplier<? extends Block> block, BiConsumer<ItemStack, List<Component>> tooltip)
+    {
+        return ITEMS.register(name, () -> new DescribedBlock(block.get(), tooltip));
+    }
+
     public static Supplier<Item> fishBucket(String name, Supplier<? extends EntityType<? extends Mob>> type, BiConsumer<ItemStack, List<Component>> tooltip)
     {
         return ITEMS.register(name, () -> new FishBucket(type, tooltip));
@@ -69,6 +77,24 @@ public final class ItemRegistry
         private DescribedItem(Properties properties, BiConsumer<ItemStack, List<Component>> tooltip)
         {
             super(properties);
+            this.tooltip = tooltip;
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag)
+        {
+            this.tooltip.accept(stack, lines);
+            super.appendHoverText(stack, level, lines, flag);
+        }
+    }
+
+    private static final class DescribedBlock extends BlockItem
+    {
+        private final BiConsumer<ItemStack, List<Component>> tooltip;
+
+        private DescribedBlock(Block block, BiConsumer<ItemStack, List<Component>> tooltip)
+        {
+            super(block, new Properties());
             this.tooltip = tooltip;
         }
 

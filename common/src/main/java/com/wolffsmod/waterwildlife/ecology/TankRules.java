@@ -65,6 +65,30 @@ public record TankRules(double spacePerFish, double growthSpeed)
         return CENTIMETRES * Math.min(width, longest / STRETCH_LENGTHS);
     }
 
+    /** What a tank would have to have more of for an animal to thrive. */
+    public enum Lack
+    {
+        NOTHING, STRETCH, WATER, FREE_WATER
+    }
+
+    /** What is missing for one of this length, the hardest to mend first. */
+    public Lack lack(double length, double volume, double others, double longest)
+    {
+        if (this.spacePerFish == 0.0)
+            return Lack.NOTHING;
+        if (longest < stretch(length) - 1.0E-6)
+            return Lack.STRETCH;
+        if (volume < space(length) - 1.0E-6)
+            return Lack.WATER;
+        return volume - others < space(length) - 1.0E-6 ? Lack.FREE_WATER : Lack.NOTHING;
+    }
+
+    /** How far one of this length needs to be able to swim straight on, in blocks. */
+    public static double stretch(double length)
+    {
+        return STRETCH_LENGTHS * length / CENTIMETRES;
+    }
+
     /** How many young there is room for, which count as grown up already: else the tank would be too full a few days later. */
     public int roomForYoung(double free, double longest, double typicalLength)
     {

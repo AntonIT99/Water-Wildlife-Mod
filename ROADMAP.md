@@ -52,6 +52,7 @@ what was taken from them and recover over some days. Kept fish live calmly in ta
 - Breeding by real conditions, such as water, space and group, instead of only feeding two animals. The young
   start small and grow. No water quality, filters or diseases: a tank is for watching, not for work.
 - Kept fish never count towards the wild numbers, as already today.
+- Aquarium blocks that join into any shape, with clear water, a small window and a hatch to swim inside.
 
 *Done when* a shoal in a glass tank looks natural for a whole day and can raise young.
 

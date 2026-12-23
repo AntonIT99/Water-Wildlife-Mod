@@ -2,6 +2,9 @@ package com.wolffsmod.waterwildlife.dev;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
+import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
+import com.wolffsmod.waterwildlife.aquarium.Aquariums;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
@@ -23,7 +26,10 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +41,8 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.EntityHitResult;
 
 import java.util.Arrays;
@@ -80,8 +88,46 @@ public final class BridgeHooks
             (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".aquarium", (request, result) -> buildAquarium(request.require("block"), request.require("from"), request.require("to"),
+            Boolean.parseBoolean(request.require("filled")), request.require("ground"), request.require("decoration")));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
+    }
+
+    /** Places a box of blocks one after another as a player would, joined with each other and with what is there. */
+    private static void buildAquarium(String block, String from, String to, boolean filled, String ground, String decoration)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        MinecraftServer server = minecraft.getSingleplayerServer();
+        if (server == null || minecraft.player == null)
+            throw new IllegalStateException("No player; load a world first");
+        ServerLevel level = server.getLevel(minecraft.player.level().dimension());
+        server.submit(() ->
+        {
+            AquariumBlock kind = (AquariumBlock) BuiltInRegistries.BLOCK.get(WaterWildlife.id(block));
+            for (BlockPos pos : BlockPos.betweenClosed(pos(from), pos(to)))
+            {
+                level.setBlockAndUpdate(pos, kind.joinedTo(level, pos));
+                if (level.getBlockEntity(pos) instanceof AquariumEntity content)
+                {
+                    boolean isBottom = !AquariumBlock.isJoined(level.getBlockState(pos), Direction.DOWN);
+                    content.setGround(isBottom ? stateOf(ground) : Blocks.AIR.defaultBlockState());
+                    content.setDecoration(isBottom ? stateOf(decoration) : Blocks.AIR.defaultBlockState());
+                }
+            }
+            Aquariums.set(level, pos(from), AquariumBlock.FILLED, filled);
+        }).join();
+    }
+
+    private static BlockPos pos(String text)
+    {
+        int[] parts = Arrays.stream(text.split(",")).mapToInt(Integer::parseInt).toArray();
+        return new BlockPos(parts[0], parts[1], parts[2]);
+    }
+
+    private static BlockState stateOf(String block)
+    {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.tryParse(block)).defaultBlockState();
     }
 
     /** For a picture: without screen, chat and notes on new recipes. The log keeps what the chat said. */

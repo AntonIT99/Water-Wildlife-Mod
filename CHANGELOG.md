@@ -15,6 +15,13 @@ Aquariums and breeding.
 - Feed them by throwing food into the water: seeds and water plants, or raw meat and fish. They never starve.
 - Use the field guide on a kept fish to see how it fares and what is missing for young. Sneak to open the book instead.
 - The field guide tells where a species spawns, if that is known.
+- Aquariums: blocks of glass in a dark or wooden frame that join into a tank of any shape and size, with clear water. One bucket fills
+  it all. Put sand, gravel, plants, corals or stones into each block.
+- Click an aquarium to see who lives there and how it fares, to store food that hungry animals help themselves to, and to switch
+  its light on.
+- With a hatch you swim in and out of a large aquarium without losing a drop.
+- A small aquarium, half a block wide, for one little fish. It keeps everything in it when you pick it up.
+- Large fish stay in the parts of a tank where they can turn round, and you are told when a fish is too large for it.
 - A new advancement for the first young you raise.
 - Rare species no longer stay away for good from places where they belong, because their number was rounded down to none.
 - A section `aquariums` in the config with an option for all of this.

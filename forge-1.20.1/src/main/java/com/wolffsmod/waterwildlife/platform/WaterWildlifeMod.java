@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife.platform;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.dev.GameTestSelection;
 import com.wolffsmod.waterwildlife.guide.GuideCommand;
+import com.wolffsmod.waterwildlife.registry.WildlifeBlocks;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.registry.WildlifeTabs;
@@ -26,9 +27,11 @@ public final class WaterWildlifeMod
     {
         IEventBus modBus = context.getModEventBus();
         context.registerConfig(ModConfig.Type.COMMON, WildlifeConfig.SPEC);
+        WildlifeBlocks.initialize();
         WildlifeEntities.initialize();
         WildlifeItems.initialize();
         WildlifeTabs.initialize();
+        BlockRegistry.attach(modBus);
         EntityRegistry.attach(modBus);
         ItemRegistry.attach(modBus);
         TabRegistry.attach(modBus);

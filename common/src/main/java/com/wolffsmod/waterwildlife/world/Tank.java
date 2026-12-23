@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.world;
 
+import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
+import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.biology.SpawningPlace;
 import com.wolffsmod.waterwildlife.ecology.TankRules;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -10,12 +12,18 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import it.unimi.dsi.fastutil.longs.Long2IntMap;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongArrays;
 import it.unimi.dsi.fastutil.longs.LongSet;
 
 /**
@@ -31,6 +39,9 @@ public final class Tank
     /** How far below the top of its block still water stands. */
     private static final double SURFACE = 0.12;
 
+    /** Whoever needs more room to turn does not live in tanks. */
+    private static final int WIDEST = 6;
+
     private final LongSet water;
     private final long[] cells;
     private final Map<SpawningPlace, List<BlockPos>> places;
@@ -42,9 +53,16 @@ public final class Tank
     private final int warm;
     private final int cold;
     private final long measured;
+    /** Whether it is an aquarium, whose glass and ground take a little of the blocks themselves. */
+    private final boolean glass;
+    private final List<BlockPos> feeders;
+    /** The cells in which a square of water this many blocks wide lies, by that width. Worked out when a large fish asks. */
+    private final Map<Integer, long[]> wide = new HashMap<>();
 
-    Tank(LongSet water, long[] cells, boolean open, Map<SpawningPlace, List<BlockPos>> places, WaterSurveyor.Climate climate, int warm, int cold, long measured)
+    Tank(LongSet water, long[] cells, boolean open, Map<SpawningPlace, List<BlockPos>> places, WaterSurveyor.Climate climate, int warm, int cold, long measured, boolean glass, List<BlockPos> feeders)
     {
+        this.glass = glass;
+        this.feeders = feeders;
         this.water = water;
         this.cells = cells;
         this.open = open;
@@ -139,13 +157,83 @@ public final class Tank
         return place == SpawningPlace.OPEN_WATER ? BlockPos.of(this.cells[random.nextInt(this.cells.length)]) : null;
     }
 
+    // ---- food
+
+    /** Lets a morsel that this fish likes fall into the water from the food kept in an aquarium, unless there is one already. */
+    public void feed(ServerLevel level, WildFish fish)
+    {
+        if (this.feeders.isEmpty() || !level.getEntitiesOfClass(ItemEntity.class, this.bounds, item -> fish.keeping().likes(item.getItem()) && contains(item.blockPosition())).isEmpty())
+            return;
+        for (BlockPos pos : this.feeders)
+        {
+            if (!(level.getBlockEntity(pos) instanceof AquariumEntity feeder) || !fish.keeping().likes(feeder.food()))
+                continue;
+            BlockPos.MutableBlockPos top = fish.blockPosition().mutable();
+            while (contains(top.above()))
+                top.move(Direction.UP);
+            Vec3 place = Vec3.atBottomCenterOf(top).add(0.0, 0.7, 0.0);
+            level.addFreshEntity(new ItemEntity(level, place.x, place.y, place.z, feeder.food().split(1), 0.0, 0.0, 0.0));
+            feeder.setChanged();
+            return;
+        }
+    }
+
     // ---- ways through it
+
+    /**
+     * The cells where a fish has room to turn round, or the widest there are if it has that nowhere. So a pike keeps out of a
+     * tunnel that small fish swim through.
+     */
+    private long[] cellsFor(WildFish fish)
+    {
+        double width = 2.0 * (BODY * fish.bodyLength() + GAP + side());
+        if (width <= 1.0 || this.open)
+            return this.cells;
+        return this.wide.computeIfAbsent(Math.min(Mth.ceil(width), WIDEST), needed ->
+        {
+            Long2IntMap widths = widths(needed);
+            int most = widths.values().intStream().max().orElse(1);
+            return Arrays.stream(this.cells).filter(cell -> widths.get(cell) == most).toArray();
+        });
+    }
+
+    /** For each cell the side of the largest level square of water that it is part of, up to a limit. */
+    private Long2IntMap widths(int limit)
+    {
+        long[] sorted = this.cells.clone();
+        // From the far corner on, so that the three neighbours of a cell are known before itself.
+        LongArrays.quickSort(sorted,
+            (one, other) -> BlockPos.getX(one) != BlockPos.getX(other) ? Integer.compare(BlockPos.getX(other), BlockPos.getX(one)) : Integer.compare(BlockPos.getZ(other), BlockPos.getZ(one)));
+        Long2IntMap from = new Long2IntOpenHashMap();
+        Long2IntMap widths = new Long2IntOpenHashMap();
+        for (long cell : sorted)
+        {
+            long east = BlockPos.offset(cell, Direction.EAST);
+            int side = Math.min(limit, 1 + Math.min(from.get(east), Math.min(from.get(BlockPos.offset(cell, Direction.SOUTH)), from.get(BlockPos.offset(east, Direction.SOUTH)))));
+            from.put(cell, side);
+            for (int x = 0; x < side; x++)
+                for (int z = 0; z < side; z++)
+                    widths.mergeInt(BlockPos.offset(cell, x, 0, z), side, Math::max);
+        }
+        return widths;
+    }
+
+    private double side()
+    {
+        return this.glass ? AquariumBlock.GLASS / 16.0 : 0.0;
+    }
+
+    private double ground()
+    {
+        return this.glass ? AquariumBlock.GROUND / 16.0 : 0.0;
+    }
 
     /** Anywhere in it where this fish does not touch the glass. */
     public Vec3 somewhere(WildFish fish)
     {
         RandomSource random = fish.getRandom();
-        BlockPos cell = BlockPos.of(this.cells[random.nextInt(this.cells.length)]);
+        long[] room = cellsFor(fish);
+        BlockPos cell = BlockPos.of(room[random.nextInt(room.length)]);
         Vec3 place = new Vec3(cell.getX() + random.nextDouble(), cell.getY() + random.nextDouble(), cell.getZ() + random.nextDouble());
         return fit(fish, Vec3.atCenterOf(cell), place);
     }
@@ -153,13 +241,14 @@ public final class Tank
     /** Anywhere on its floor. */
     public Vec3 somewhereOnFloor(WildFish fish)
     {
-        BlockPos.MutableBlockPos cell = BlockPos.of(this.cells[fish.getRandom().nextInt(this.cells.length)]).mutable();
+        long[] room = cellsFor(fish);
+        BlockPos.MutableBlockPos cell = BlockPos.of(room[fish.getRandom().nextInt(room.length)]).mutable();
         while (contains(cell.below()))
             cell.move(0, -1, 0);
         double x = cell.getX() + fish.getRandom().nextDouble();
         double z = cell.getZ() + fish.getRandom().nextDouble();
         Vec3 place = fit(fish, Vec3.atCenterOf(cell), new Vec3(x, cell.getY(), z));
-        return new Vec3(place.x, cell.getY() + 0.05, place.z);
+        return new Vec3(place.x, cell.getY() + ground() + 0.05, place.z);
     }
 
     /**
@@ -170,10 +259,10 @@ public final class Tank
     {
         if (!contains(BlockPos.containing(from)))
             return from;
-        double body = BODY * fish.bodyLength() + GAP;
+        double body = BODY * fish.bodyLength() + GAP + side();
         double x = along(from, Direction.Axis.X, to.x, body, body);
         double z = along(new Vec3(x, from.y, from.z), Direction.Axis.Z, to.z, body, body);
-        double y = along(new Vec3(x, from.y, z), Direction.Axis.Y, to.y, GAP, fish.getBbHeight() + SURFACE + GAP);
+        double y = along(new Vec3(x, from.y, z), Direction.Axis.Y, to.y, GAP + ground(), fish.getBbHeight() + SURFACE + GAP);
         return new Vec3(x, y, z);
     }
 

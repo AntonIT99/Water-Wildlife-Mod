@@ -1,6 +1,9 @@
 package com.wolffsmod.waterwildlife.client;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.aquarium.AquariumNews;
+import com.wolffsmod.waterwildlife.client.aquarium.AquariumScreen;
+import com.wolffsmod.waterwildlife.client.aquarium.CubeRenderer;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.client.mesh.MeshModelFactory;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
@@ -8,17 +11,26 @@ import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeBlocks;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import software.bernie.geckolib.loading.object.BakedModelFactory;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.List;
 
@@ -161,10 +173,41 @@ public final class WildlifeClient
         }
     }
 
+    public static void registerBlockRenderers(BlockRendererSink sink)
+    {
+        sink.register(WildlifeBlocks.SMALL_AQUARIUM.get(), CubeRenderer::new);
+    }
+
+    public static void registerScreens(ScreenSink sink)
+    {
+        sink.register(WildlifeBlocks.AQUARIUM_MENU.get(), AquariumScreen::new);
+    }
+
+    /** Called about every second while a player looks into the window of an aquarium. */
+    public static void showAquarium(AquariumNews news)
+    {
+        if (Minecraft.getInstance().screen instanceof AquariumScreen screen)
+            screen.show(news);
+    }
+
     /** Called when the server sends what this player knows, and which waters are around. */
     public static void openGuide(CompoundTag contents)
     {
         Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(contents.getCompound(FieldGuide.PAGES)), LocalWaters.load(contents.getCompound(FieldGuide.WATERS))));
+    }
+
+    /** The shape of both loaders' registration of windows. */
+    @FunctionalInterface
+    public interface ScreenSink
+    {
+        <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void register(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, S> screen);
+    }
+
+    /** The shape of both loaders' registration of what draws the content of a block. */
+    @FunctionalInterface
+    public interface BlockRendererSink
+    {
+        <T extends BlockEntity> void register(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> renderer);
     }
 
     /** The shape of both loaders' renderer registration. */

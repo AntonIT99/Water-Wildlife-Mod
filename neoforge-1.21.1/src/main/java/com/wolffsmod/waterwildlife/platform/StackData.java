@@ -37,6 +37,12 @@ public final class StackData
         stack.set(LENGTH.get(), length);
     }
 
+    /** What the item of a block knows about what is in it. Changing the result changes nothing. */
+    public static CompoundTag blockData(ItemStack stack)
+    {
+        return stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY).copyTag();
+    }
+
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */
     public static CompoundTag bucketData(ItemStack stack)
     {

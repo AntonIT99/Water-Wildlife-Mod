@@ -1,6 +1,8 @@
 package com.wolffsmod.waterwildlife.world;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
+import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.biology.SpawningPlace;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
@@ -85,6 +87,12 @@ public final class Tanks
         this.climates.clear();
     }
 
+    /** Measures the water at this place anew when next asked, because somebody has changed it. */
+    public void forget(BlockPos pos)
+    {
+        this.tanks.removeIf(tank -> tank.contains(pos));
+    }
+
     @Nullable
     private Tank measure(ServerLevel level, BlockPos start, long now)
     {
@@ -92,6 +100,8 @@ public final class Tanks
         LongOpenHashSet water = new LongOpenHashSet();
         LongArrayList cells = new LongArrayList();
         Map<SpawningPlace, List<BlockPos>> places = new EnumMap<>(SpawningPlace.class);
+        boolean glass = level.getBlockState(start).getBlock() instanceof AquariumBlock;
+        List<BlockPos> feeders = new ArrayList<>();
         int warm = 0;
         int cold = 0;
         LongOpenHashSet felt = new LongOpenHashSet();
@@ -104,6 +114,17 @@ public final class Tanks
             BlockState content = level.getBlockState(cell);
             note(places, SpawningPlace.PLANTS, content, cell);
             note(places, SpawningPlace.ROCK, content, cell);
+            boolean isAquarium = content.getBlock() instanceof AquariumBlock;
+            if (isAquarium && level.getBlockEntity(cell) instanceof AquariumEntity furnished)
+            {
+                for (SpawningPlace place : PLACES.keySet())
+                {
+                    note(places, place, furnished.ground(), cell);
+                    note(places, place, furnished.decoration(), cell);
+                }
+                if (!furnished.isEmpty())
+                    feeders.add(cell);
+            }
             for (Direction side : Direction.values())
             {
                 beside.setWithOffset(cell, side);
@@ -111,19 +132,23 @@ public final class Tanks
                     continue;
                 if (!level.isLoaded(beside))
                     return null;
-                if (isWater(level, beside))
+                if (isWater(level, beside) && isOpenTowards(content, side, level.getBlockState(beside)))
                 {
                     if (cells.size() >= largest)
-                        return new Tank(water, cells.toLongArray(), true, Map.of(), climate(level, start, now), 0, 0, now);
+                        return new Tank(water, cells.toLongArray(), true, Map.of(), climate(level, start, now), 0, 0, now, glass, feeders);
                     water.add(beside.asLong());
                     cells.add(beside.asLong());
                     continue;
                 }
                 BlockState wall = level.getBlockState(beside);
-                note(places, SpawningPlace.PLANTS, wall, cell);
-                note(places, SpawningPlace.ROCK, wall, cell);
-                if (side == Direction.DOWN)
-                    note(places, SpawningPlace.BOTTOM, wall, cell);
+                // What lies outside an aquarium is behind its glass.
+                if (!isAquarium)
+                {
+                    note(places, SpawningPlace.PLANTS, wall, cell);
+                    note(places, SpawningPlace.ROCK, wall, cell);
+                    if (side == Direction.DOWN)
+                        note(places, SpawningPlace.BOTTOM, wall, cell);
+                }
                 for (int distance = 1; distance <= HEAT_REACH; distance++)
                 {
                     // Several blocks of water can touch the same one, which counts once.
@@ -137,7 +162,7 @@ public final class Tanks
                 }
             }
         }
-        return new Tank(water, cells.toLongArray(), false, places, climate(level, start, now), warm, cold, now);
+        return new Tank(water, cells.toLongArray(), false, places, climate(level, start, now), warm, cold, now, glass, feeders);
     }
 
     private static void note(Map<SpawningPlace, List<BlockPos>> places, SpawningPlace place, BlockState state, BlockPos cell)
@@ -149,10 +174,20 @@ public final class Tanks
             known.add(cell);
     }
 
+    /** Whether no glass of an aquarium stands between two blocks of water. */
+    private static boolean isOpenTowards(BlockState from, Direction side, BlockState to)
+    {
+        if (from.getBlock() instanceof AquariumBlock)
+            return AquariumBlock.isJoined(from, side);
+        return !(to.getBlock() instanceof AquariumBlock);
+    }
+
     /** Water that a fish can swim through. A waterlogged fence is part of the wall. */
     private static boolean isWater(ServerLevel level, BlockPos pos)
     {
         BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof AquariumBlock)
+            return state.getValue(AquariumBlock.FILLED);
         return state.getFluidState().is(FluidTags.WATER) && state.getCollisionShape(level, pos).isEmpty();
     }
 

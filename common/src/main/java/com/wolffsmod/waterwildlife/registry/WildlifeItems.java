@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
@@ -8,7 +9,9 @@ import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
@@ -341,6 +344,16 @@ public final class WildlifeItems
 
     public static final Supplier<Item> FIELD_GUIDE = ItemRegistry.custom("field_guide", FieldGuideItem::new);
 
+    public static final Supplier<Item> DARK_AQUARIUM = ItemRegistry.block("dark_aquarium", WildlifeBlocks.DARK_AQUARIUM, (stack, lines) ->
+    {
+    });
+    public static final Supplier<Item> WOODEN_AQUARIUM = ItemRegistry.block("wooden_aquarium", WildlifeBlocks.WOODEN_AQUARIUM, (stack, lines) ->
+    {
+    });
+    public static final Supplier<Item> SMALL_DARK_AQUARIUM = ItemRegistry.block("small_dark_aquarium", WildlifeBlocks.SMALL_DARK_AQUARIUM, WildlifeItems::describeSmall);
+    public static final Supplier<Item> SMALL_WOODEN_AQUARIUM = ItemRegistry.block("small_wooden_aquarium", WildlifeBlocks.SMALL_WOODEN_AQUARIUM, WildlifeItems::describeSmall);
+    public static final Supplier<Item> AQUARIUM_HATCH = ItemRegistry.item("aquarium_hatch", Item.Properties::new, (stack, lines) -> lines.add(hint("aquarium_hatch")));
+
     private WildlifeItems()
     {}
 
@@ -395,6 +408,22 @@ public final class WildlifeItems
             .collect(Collectors.toCollection(ArrayList::new));
         FISH.keySet().forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
         return stacks;
+    }
+
+    private static void describeSmall(ItemStack stack, List<Component> lines)
+    {
+        lines.add(hint("small_aquarium"));
+        CubeEntity.describe(stack, lines);
+    }
+
+    private static Component hint(String name)
+    {
+        return Component.translatable("tooltip.waterwildlife." + name).withStyle(ChatFormatting.DARK_GRAY);
+    }
+
+    static List<ItemStack> aquariumStacks()
+    {
+        return Stream.of(DARK_AQUARIUM, WOODEN_AQUARIUM, AQUARIUM_HATCH, SMALL_DARK_AQUARIUM, SMALL_WOODEN_AQUARIUM).map(item -> new ItemStack(item.get())).toList();
     }
 
     /** Dispensers empty our buckets as they empty vanilla's. Runs once all items exist. */

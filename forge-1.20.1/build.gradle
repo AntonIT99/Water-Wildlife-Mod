@@ -68,10 +68,23 @@ tasks.named('runGameTestServer') {
     }
 }
 
+// Vanilla's names differ between development and a player's game. The table lets the mixins find them in both.
+mixin {
+    add sourceSets.main, "${mainModId}.refmap.json"
+    config "${mainModId}.mixins.json"
+    config "${mainModId}.compat.mixins.json"
+}
+
+// Development runs get them as arguments, but a player's game finds them only here.
+tasks.named('jar', Jar) {
+    manifest.attributes('MixinConfigs': "${mainModId}.mixins.json,${mainModId}.compat.mixins.json")
+}
+
 // Unit tests touch Minecraft types, so they need the modding classpath.
 legacyForge.addModdingDependenciesTo(sourceSets.test)
 
 dependencies {
+    annotationProcessor "org.spongepowered:mixin:$version_mixin:processor"
     // Remapped from the names a Forge production jar carries to the ones development runs use.
     modImplementation "maven.modrinth:geckolib:$version_geckolib"
 }

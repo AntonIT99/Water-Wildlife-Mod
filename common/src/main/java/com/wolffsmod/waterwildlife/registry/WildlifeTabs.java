@@ -18,12 +18,14 @@ public final class WildlifeTabs
     private static final String SPAWN_EGGS = "spawn_eggs";
     private static final String BUCKETS = "buckets";
     private static final String CATCH = "catch";
+    private static final String AQUARIUMS = "aquariums";
 
     static
     {
         add(SPAWN_EGGS, CreativeModeTabs.SPAWN_EGGS.location(), () -> new ItemStack(WildlifeItems.EUROPEAN_PERCH_SPAWN_EGG.get()), WildlifeItems::spawnEggStacks);
         add(BUCKETS, WaterWildlife.id(SPAWN_EGGS), () -> WildlifeItems.bucketStacks().get(0), WildlifeItems::bucketStacks);
         add(CATCH, WaterWildlife.id(BUCKETS), () -> new ItemStack(WildlifeItems.FIELD_GUIDE.get()), WildlifeItems::catchStacks);
+        add(AQUARIUMS, WaterWildlife.id(CATCH), () -> new ItemStack(WildlifeItems.DARK_AQUARIUM.get()), WildlifeItems::aquariumStacks);
     }
 
     private WildlifeTabs()

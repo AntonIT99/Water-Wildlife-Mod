@@ -186,7 +186,7 @@ public final class Keeping
     }
 
     /** The room that the fish of a tank take up, in blocks. One that still grows counts as grown up. */
-    private static double taken(List<WildFish> all)
+    public static double taken(List<WildFish> all)
     {
         TankRules rules = rules();
         return all.stream().mapToDouble(other -> rules.space(Math.max(other.length(), TankRules.matureLength(other.biology().typicalLength())))).sum();
@@ -195,6 +195,26 @@ public final class Keeping
     public double taken(ServerLevel level)
     {
         return this.tank == null ? 0.0 : taken(this.tank.fish(level));
+    }
+
+    /** What this tank would have to have more of for it to grow. */
+    public TankRules.Lack lack(ServerLevel level)
+    {
+        if (this.tank == null || this.tank.isOpen())
+            return TankRules.Lack.NOTHING;
+        return rules().lack(this.fish.length(), this.tank.volume(), takenByOthers(level, this.tank), this.tank.longest());
+    }
+
+    /** The room it needs at its present length, in blocks. */
+    public double space()
+    {
+        return rules().space(this.fish.length());
+    }
+
+    public double takenByOthers(ServerLevel level, Tank water)
+    {
+        TankRules rules = rules();
+        return water.fish(level).stream().filter(other -> other != this.fish).mapToDouble(other -> rules.space(other.length())).sum();
     }
 
     /** What one more of its kind needs, once it is grown up. */
@@ -340,6 +360,8 @@ public final class Keeping
         long passed = this.since == null ? 0L : this.since.ticksUntil(level);
         this.since = Moment.now(level);
         pass(level, passed);
+        if (wantsFood())
+            this.tank.feed(level, this.fish);
         if (WildlifeConfig.breeding() && !this.tank.isOpen())
             tryToCourt(level);
     }
@@ -372,10 +394,7 @@ public final class Keeping
         TankRules rules = rules();
         double limit = Double.POSITIVE_INFINITY;
         if (!this.tank.isOpen())
-        {
-            double others = this.tank.fish(level).stream().filter(other -> other != this.fish).mapToDouble(other -> rules.space(other.length())).sum();
-            limit = rules.longestFor(this.tank.volume() - others, this.tank.longest());
-        }
+            limit = rules.longestFor(this.tank.volume() - takenByOthers(level, this.tank), this.tank.longest());
         this.fish.growTo(rules.grow(this.fish.length(), typicalLength(), finalLength(), breeding().maturity(), days, limit));
     }
 

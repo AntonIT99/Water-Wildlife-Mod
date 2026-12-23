@@ -342,6 +342,26 @@ years the species takes in nature. Fish keep growing slowly afterwards, as long 
 for them also while nobody is near. `biology/Broods` lists place and maturity of each species with their sources; the field
 guide names the place only where it is published. The rules are in `ecology/TankRules`.
 
+**Aquariums** (`aquarium/`) are blocks of thin glass in a dark or a wooden frame. They join on all six sides into one tank of any
+shape; sneaking while placing keeps a block apart. `AquariumBlock` keeps in its state to which sides it is joined, whether
+there is water in it and whether it is lit, so `Tanks` reads the shape from there. The water is a fluid state like that of a waterlogged block,
+but drawn by our own model (`client/aquarium/AquariumMesh`) and clear. Mixins keep vanilla, Sodium and Embeddium from
+drawing theirs.
+
+| Click with | Effect |
+| --- | --- |
+| Empty hand | Opens the window: who lives there and how it fares, the food, the light |
+| Water bucket, bucket | Fills or empties the whole tank, the latter only if nobody lives in it |
+| Fish in a bucket | Sets it free, and says so if the tank does not suit its size |
+| Blocks of the tags `aquarium/ground` and `aquarium/decoration` | Cover the floor of one block and stand on it. They count as places to spawn. Sneaking with an empty hand takes them back |
+| Food | Goes into the store. Whenever a hungry animal likes it, a morsel falls into the water |
+| Hatch | Goes into a side or the floor where the tank is 2×2×2 blocks. A click takes you through it, sneaking takes it off |
+
+If a block is taken away, its neighbours close with glass, and the animals in it move over. A fish keeps to the parts where it can turn
+round (`Tank.cellsFor`), so a pike of more than about 67 cm stays out of a tunnel one block wide. The small aquarium, half a block wide, is for one fish of up to 8 cm. That is
+no entity but its bucket, drawn by `CubeRenderer`, and everything in it stays when it is picked up.
+`python tools/aquariums.py` writes textures, models, recipes and loot tables.
+
 ## Field guide
 
 A book and an ink sac make the field guide. What it tells belongs to the player and not to the book: it survives
@@ -579,7 +599,7 @@ an animal if one is aimed at, `waterwildlife.tooltip` shows the
 held item with its tooltip, `waterwildlife.guide?species=&length=` opens the
 field guide at a species as if one of that length had been caught, or none seen for 0, `waterwildlife.pause_menu` opens the menu that leads to
 the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI
-coordinates, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
+coordinates, `waterwildlife.close_screen` closes it, `waterwildlife.aquarium?block=&from=&to=&filled=&ground=&decoration=` builds an aquarium between two corners `x,y,z`, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
 
 ## License
 

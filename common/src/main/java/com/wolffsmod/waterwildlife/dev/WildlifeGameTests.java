@@ -2,6 +2,9 @@ package com.wolffsmod.waterwildlife.dev;
 
 import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
+import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
+import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
@@ -23,6 +26,7 @@ import com.wolffsmod.waterwildlife.platform.TestPlayers;
 import com.wolffsmod.waterwildlife.platform.TestSpawns;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.registry.WildlifeBlocks;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.world.ChosenRealms;
@@ -60,11 +64,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -1181,6 +1188,104 @@ public final class WildlifeGameTests
         });
     }
 
+    /** With the hands of a player, because the two versions tell differently what lives in water. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.aquarium")
+    public static void anAquariumIsOneTank(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        glass(helper);
+        BlockPos first = new BlockPos(5, 3, 5);
+        BlockPos last = new BlockPos(7, 3, 5);
+        aquarium(helper, first, last);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(6.5, 3.0, 3.5)));
+        player.setGameMode(GameType.SURVIVAL);
+        use(helper, player, new ItemStack(Items.WATER_BUCKET), first);
+        BlockPos.betweenClosed(first, last).forEach(pos -> helper.assertBlockProperty(pos, AquariumBlock.FILLED, true));
+        use(helper, player, new ItemStack(WildlifeItems.bucket(species("neon_tetra"))), last);
+        List<WildFish> fish = fish(helper);
+        helper.assertTrue(fish.size() == 1 && helper.absolutePos(last).equals(fish.get(0).blockPosition()), "The bucket released " + fish);
+        use(helper, player, new ItemStack(Items.BUCKET), first);
+        helper.assertTrue(player.getMainHandItem().is(Items.BUCKET), "The water was taken from under a fish");
+        helper.setBlock(last, Blocks.AIR);
+        Tank rest = Tanks.of(level).at(level, helper.absolutePos(first));
+        player.discard();
+        helper.assertTrue(rest != null && rest.volume() == 2.0 && rest.contains(fish.get(0).blockPosition()), "The fish did not move over");
+        helper.assertBlockProperty(new BlockPos(6, 3, 5), AquariumBlock.JOINED.get(Direction.EAST), false);
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.aquarium_ways")
+    public static void aLargeFishKeepsOutOfATunnel(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        glass(helper);
+        aquarium(helper, new BlockPos(3, 2, 3), new BlockPos(6, 4, 6));
+        aquarium(helper, new BlockPos(7, 2, 4), new BlockPos(14, 2, 4));
+        BlockPos start = helper.absolutePos(new BlockPos(4, 3, 4));
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(3, 2, 3), new BlockPos(14, 4, 6)))
+            if (helper.getBlockState(pos).getBlock() instanceof AquariumBlock)
+                level.setBlockAndUpdate(helper.absolutePos(pos), helper.getBlockState(pos).setValue(AquariumBlock.FILLED, true));
+        Tanks.of(level).forget();
+        Tank tank = Tanks.of(level).at(level, start);
+        // One of 60 cm could still turn round in the tunnel.
+        WildFish pike = create(level, species("northern_pike"), 90.0);
+        WildFish tetra = create(level, species("neon_tetra"), 3.0);
+        double tunnel = helper.absoluteVec(new Vec3(7.0, 0.0, 0.0)).x;
+        int visits = 0;
+        for (int i = 0; i < 300; i++)
+        {
+            helper.assertTrue(tank.somewhere(pike).x < tunnel, "A pike wants into the tunnel");
+            visits += tank.somewhere(tetra).x > tunnel ? 1 : 0;
+        }
+        helper.assertTrue(visits > 5, "The tetra knows no tunnel");
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.aquarium_food", timeoutTicks = 400)
+    public static void aHungryFishTakesFoodFromTheStore(GameTestHelper helper)
+    {
+        glass(helper);
+        BlockPos first = new BlockPos(5, 3, 5);
+        aquarium(helper, first, new BlockPos(7, 3, 6));
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(6.5, 3.0, 3.5)));
+        player.setGameMode(GameType.SURVIVAL);
+        use(helper, player, new ItemStack(Items.WATER_BUCKET), first);
+        use(helper, player, new ItemStack(Items.WHEAT_SEEDS, 8), new BlockPos(7, 3, 5));
+        use(helper, player, new ItemStack(WildlifeItems.bucket(species("neon_tetra"))), first);
+        player.discard();
+        WildFish fish = fish(helper).get(0);
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(food(helper, first, new BlockPos(7, 3, 6)) < 8, "Nothing fell into the water");
+            helper.assertTrue(!fish.keeping().wantsFood(), "It has not eaten");
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.aquarium_small")
+    public static void aSmallAquariumKeepsItsFishWhenPickedUp(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        glass(helper);
+        BlockPos place = new BlockPos(5, 3, 5);
+        helper.setBlock(place, WildlifeBlocks.SMALL_DARK_AQUARIUM.get());
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(5.5, 3.0, 3.5)));
+        player.setGameMode(GameType.SURVIVAL);
+        ItemStack tooLong = new ItemStack(WildlifeItems.bucket(species("european_perch")));
+        create(level, species("european_perch"), 20.0).saveToBucketTag(tooLong);
+        use(helper, player, tooLong, place);
+        helper.assertTrue(cube(helper, place).fish().isEmpty(), "A perch of 20 cm was let in");
+        use(helper, player, new ItemStack(WildlifeItems.bucket(species("neon_tetra"))), place);
+        BlockPos pos = helper.absolutePos(place);
+        List<ItemStack> drops = Block.getDrops(level.getBlockState(pos), level, pos, level.getBlockEntity(pos));
+        helper.assertTrue(drops.size() == 1, "It drops " + drops);
+        helper.setBlock(place, Blocks.AIR);
+        use(helper, player, drops.get(0), place.below());
+        player.discard();
+        CubeEntity again = cube(helper, place);
+        helper.assertTrue(again.isFilled() && CubeEntity.species(again.fish()) == species("neon_tetra"), "The fish is gone, there is " + again.fish());
+        helper.succeed();
+    }
+
     /**
      * Four players in four full waters. The figures are in the log, whether the test passes or not. Vanilla's
      * cod beside them tell how much of it any fish would cost, and how fast this computer is.
@@ -1290,6 +1395,37 @@ public final class WildlifeGameTests
         fish.setPos(place);
         level.addFreshEntity(fish);
         return fish;
+    }
+
+    /** Block by block, as a player places them. */
+    private static void aquarium(GameTestHelper helper, BlockPos from, BlockPos to)
+    {
+        for (BlockPos pos : BlockPos.betweenClosed(helper.absolutePos(from), helper.absolutePos(to)))
+        {
+            BlockState joined = WildlifeBlocks.DARK_AQUARIUM.get().joinedTo(helper.getLevel(), pos);
+            helper.getLevel().setBlockAndUpdate(pos, joined);
+        }
+    }
+
+    /** Clicks on the top of a block. */
+    private static void use(GameTestHelper helper, ServerPlayer player, ItemStack stack, BlockPos place)
+    {
+        BlockPos pos = helper.absolutePos(place);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        player.gameMode.useItemOn(player, helper.getLevel(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false));
+    }
+
+    private static CubeEntity cube(GameTestHelper helper, BlockPos place)
+    {
+        return (CubeEntity) helper.getLevel().getBlockEntity(helper.absolutePos(place));
+    }
+
+    private static int food(GameTestHelper helper, BlockPos from, BlockPos to)
+    {
+        int stored = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(helper.absolutePos(from), helper.absolutePos(to)))
+            stored += helper.getLevel().getBlockEntity(pos) instanceof AquariumEntity entity ? entity.food().getCount() : 0;
+        return stored;
     }
 
     private static ServerPlayer player(GameTestHelper helper, Vec3 place)

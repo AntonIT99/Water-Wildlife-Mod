@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.wolffsmod.waterwildlife.compat",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "SodiumWaterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

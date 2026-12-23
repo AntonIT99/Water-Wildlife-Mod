@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.guide;
 
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
+import com.wolffsmod.waterwildlife.ecology.TankRules;
 import com.wolffsmod.waterwildlife.entity.Keeping;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -61,6 +62,9 @@ public final class TankReport
             lines.add(Component.translatable(KEY + (tank == null ? "dry" : "open")).withStyle(ChatFormatting.GRAY));
             return lines;
         }
+        Component lack = whatItLacks(fish);
+        if (lack != null)
+            lines.add(Component.literal("\u2718 ").append(lack).withStyle(ChatFormatting.RED));
         if (!WildlifeConfig.breeding())
             return lines;
         Set<BreedingNeed> missing = keeping.missing(level);
@@ -83,6 +87,31 @@ public final class TankReport
         else if (keeping.daysOfRest() > 0.0)
             lines.add(Component.translatable(KEY + "rest", number(keeping.daysOfRest())).withStyle(ChatFormatting.GRAY));
         return lines;
+    }
+
+    /** Why a tank is no place for an animal of this length, or null if it is one. */
+    @Nullable
+    public static Component whatItLacks(WildFish fish)
+    {
+        if (!(fish.level() instanceof ServerLevel level))
+            return null;
+        Tank tank = fish.keeping().look(level);
+        if (tank == null)
+            return null;
+        String needed = number(fish.keeping().space());
+        return switch (fish.keeping().lack(level))
+        {
+            case NOTHING -> null;
+            case STRETCH -> Component.translatable(KEY + "too_narrow", number(Math.ceil(TankRules.stretch(fish.length()) - 1.0E-6)));
+            case WATER -> Component.translatable(KEY + "too_small", needed, number(tank.volume()));
+            case FREE_WATER -> Component.translatable(KEY + "too_full", needed, number(Math.max(0.0, tank.volume() - fish.keeping().takenByOthers(level, tank))));
+        };
+    }
+
+    /** How much water there is, and how much of it the animals take up. */
+    public static Component water(ServerLevel level, Tank tank)
+    {
+        return tank.isOpen() ? Component.translatable(KEY + "water.open") : Component.translatable(KEY + "water", number(tank.volume()), number(Keeping.taken(tank.fish(level))));
     }
 
     private static MutableComponent age(WildFish fish)

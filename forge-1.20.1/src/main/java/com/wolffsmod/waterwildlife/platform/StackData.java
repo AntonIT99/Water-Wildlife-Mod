@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Consumer;
@@ -23,6 +24,13 @@ public final class StackData
     public static void setLength(ItemStack stack, int length)
     {
         stack.getOrCreateTag().putInt(LENGTH, length);
+    }
+
+    /** What the item of a block knows about what is in it. Changing the result changes nothing. */
+    public static CompoundTag blockData(ItemStack stack)
+    {
+        CompoundTag tag = BlockItem.getBlockEntityData(stack);
+        return tag == null ? new CompoundTag() : tag.copy();
     }
 
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */

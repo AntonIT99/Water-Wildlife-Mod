@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.wolffsmod.waterwildlife.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "waterwildlife.refmap.json",
+  "client": [
+    "ClearWaterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "waterwildlife:wooden_aquarium"
+    }
+  ],
+  "result": {
+    "id": "waterwildlife:small_wooden_aquarium",
+    "count": 2
+  }
+}

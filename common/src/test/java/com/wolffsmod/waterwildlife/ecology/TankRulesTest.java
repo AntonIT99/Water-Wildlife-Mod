@@ -38,6 +38,18 @@ class TankRulesTest
         assertEquals(Double.POSITIVE_INFINITY, new TankRules(0.0, 1.0).longestFor(0.0, 1.0));
     }
 
+    /** The figures that a player is told who releases a pike. */
+    @Test
+    void aFishTooLargeForItsTankIsToldWhy()
+    {
+        assertEquals(1.8, TankRules.stretch(60.0), 1.0E-9);
+        assertEquals(TankRules.Lack.STRETCH, RULES.lack(60.0, 50.0, 0.0, 1.0));
+        assertEquals(TankRules.Lack.WATER, RULES.lack(60.0, 26.0, 0.0, 5.0));
+        assertEquals(TankRules.Lack.FREE_WATER, RULES.lack(60.0, 27.0, 1.0, 5.0));
+        assertEquals(TankRules.Lack.NOTHING, RULES.lack(60.0, 27.0, 0.0, 2.0));
+        assertEquals(TankRules.Lack.NOTHING, new TankRules(0.0, 1.0).lack(60.0, 1.0, 5.0, 1.0));
+    }
+
     @Test
     void youngNeedTheRoomOfGrownUps()
     {
