@@ -28,7 +28,9 @@ git status && git fetch && git worktree list
 
 **Alone: work on `master` directly, in the main checkout.** No branch and no worktree are needed if nobody is listed,
 `git status` is clean or the changes are yours, there is no worktree of another session, and `git pull --ff-only` brings
-`master` up to date. Join all the same (below), so that a session that starts later sees you.
+`master` up to date. Join all the same (below), so that a session that starts later sees you. If one lands while you
+work, the main checkout may be on a branch `unfinished-…` afterwards: your files are as they were, and `land.py` brings
+them to `master` once you have committed.
 
 **Not alone: take a worktree with its own branch**, so that nobody's unfinished files get in the way of another. Changes there that you did not make belong to somebody, so leave them alone.
 If you were given another branch, by the user or by the session's own instructions as cloud sessions often are, stay on it.

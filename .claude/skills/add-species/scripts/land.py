@@ -1,8 +1,10 @@
 """Brings the branch of this worktree to master: rebase, check, fast-forward. Run it in the background.
 
-There is no queue. If another session lands while this one is checking, it starts over, and that is short: tools/check.py
-repeats only what the other's change concerns. It stops where a person has to decide; settle that and run it again.
-Not for the main checkout on master, where a commit is on master already.
+Whoever is finished lands, and never waits for one who is not. If another session lands while this one is checking, it starts
+over, and that is short: tools/check.py repeats only what the other's change concerns. If the main checkout has unfinished
+changes in the same files, they get a branch of their own there. No file changes by that, and whoever works there runs this
+script when they are finished, like everybody else. It stops only where you have to decide yourself; settle that and run it again.
+Not for a checkout on master, where a commit is on master already.
 """
 import subprocess
 import sys
@@ -11,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 SCRIPTS = Path(__file__).resolve().parent
 MOST_ROUNDS = 6
+# Whoever commits there reads this name in git's answer.
+SET_ASIDE = 'unfinished-land-with-land.py'
 
 
 def git(*arguments, at=ROOT, check=True):
@@ -40,6 +44,32 @@ def checkout_of_master():
     return None
 
 
+def move_master(branch):
+    checkout = checkout_of_master()
+    if checkout is None:
+        git('push', '-q', '.', f'{branch}:master')
+        return
+    merge = ['git', 'merge', '--ff-only', branch]
+    done = subprocess.run(merge, cwd=checkout, capture_output=True, text=True, encoding='utf-8')
+    if done.returncode and 'would be overwritten' in done.stderr:
+        # A new branch at the same commit leaves the files and the index there as they are.
+        name = next(name for name in (SET_ASIDE, *(f'{SET_ASIDE}-{i}' for i in range(2, 100))) if not git('branch', '--list', name))
+        git('switch', '-q', '-c', name, at=checkout)
+        git('push', '-q', '.', f'{branch}:master')
+        print(f'{checkout} has unfinished changes in the same files. They are untouched, and now on the branch {name}.\n'
+              'Whoever works there commits as usual and then runs land.py. Say so in your report, and to that session if you know it.')
+    elif done.returncode:
+        raise SystemExit(f'not landed:\n{done.stderr}')
+
+
+def back_to_master(branch):
+    """The main checkout stays, so it goes back to master, which now has all of the branch."""
+    main_checkout = Path(git('worktree', 'list', '--porcelain').splitlines()[0].removeprefix('worktree '))
+    if main_checkout == ROOT and checkout_of_master() is None:
+        git('switch', '-q', 'master')
+        git('branch', '-d', branch)
+
+
 def main():
     branch = git('branch', '--show-current')
     if branch == 'master':
@@ -61,14 +91,8 @@ def main():
         if git('merge-base', 'HEAD', 'master') != git('rev-parse', 'master'):
             print('another session has landed meanwhile, once more', flush=True)
             continue
-        main_checkout = checkout_of_master()
-        if main_checkout is None:
-            git('push', '.', f'{branch}:master')
-        else:
-            # Unfinished work of others there does no harm, as long as it is in other files: git refuses if not.
-            done = subprocess.run(['git', 'merge', '--ff-only', branch], cwd=main_checkout, capture_output=True, text=True, encoding='utf-8')
-            if done.returncode:
-                raise SystemExit(f'not landed, because {main_checkout} has unfinished changes in the same files. Do not wait: keep the branch {branch} and tell the user.\n{done.stderr}')
+        move_master(branch)
+        back_to_master(branch)
         print('landed on master:\n' + git('log', '--oneline', '-5', 'master'))
         subprocess.run([sys.executable, str(SCRIPTS / 'sessions.py'), 'leave'], cwd=ROOT)
         return

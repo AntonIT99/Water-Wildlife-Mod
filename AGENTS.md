@@ -25,6 +25,22 @@ AI per animal.
   Generate such data per module; do not put it in `common/`. Biome tags are the exception: they
   are the same in both, and loaders' own tags go in as entries with `"required": false`.
 
+## Several sessions at once
+
+Often several sessions work here. **Nobody waits for another session**, neither for its commit nor for a clean checkout.
+Whoever is finished lands; whoever is not adapts when they are.
+
+- Before you change anything, whatever the task, look with `git status` and `git worktree list` whether you are alone. If
+  not, take a worktree with a branch of your own: "Where to work" in `.claude/skills/add-species/SKILL.md`.
+- From a branch, `python .claude/skills/add-species/scripts/land.py` brings your commits to `master`. If it stops, it is
+  because of a decision in your own branch, never because of somebody's unfinished work.
+- If the main checkout is on a branch `unfinished-…`, somebody landed while you worked there. Your files are untouched:
+  finish, commit and run `land.py`, which also puts that checkout back on `master`.
+- If you need what another session is still building, do not wait. Take it from their branch if it is committed, else work
+  on something else first or write the little you need. Whoever lands second joins the two.
+- Never change, stash, commit or discard what is not yours, and stop no program of another session.
+- Finished means: landed, reported, ended. Keep no session open to watch what others do.
+
 ## Species and texts
 
 - To add or rework a species, follow `.claude/skills/add-species/SKILL.md`. Its scripts collect references,

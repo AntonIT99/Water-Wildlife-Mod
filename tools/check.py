@@ -9,6 +9,7 @@ What has passed is remembered for each game test by the content it depends on, i
 So a commit of another session, a rebase or a new text does not repeat a test whose code is the same, no matter who ran it.
 
     what differs from everything tested so far        game tests
+    rules, documents, scripts                         none, and no build either
     texts, models, textures, drawing, comments        none
     species: facts, registries, loot, recipes, tags   "species" on both versions, and those that name a changed species
     a game test or its helpers                        only the tests concerned
@@ -29,6 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = '.claude/skills/add-species/scripts/pages.py'
+# PAGES reads the game's font from here, which a new worktree does not have before it has compiled.
+FONT = 'neoforge-1.21.1/build/moddev/artifacts/*minecraft-resources.jar'
 GRADLE = str(ROOT / ('gradlew.bat' if sys.platform == 'win32' else 'gradlew'))
 NEOFORGE, FORGE = MODULES = ('neoforge-1.21.1', 'forge-1.20.1')
 SPECIES, BEHAVIOUR, COST = GROUPS = ('species', 'behaviour', 'cost')
@@ -43,6 +46,8 @@ UNTESTED = re.compile(re.escape(JAVA) + r'(client/|dev/BridgeHooks\.java)')
 BUILD = re.compile(r'(gradle\.properties|gradle/shared\.gradle|gradle/wrapper/.*\.properties)$')
 FAILED = re.compile(r'wildlifegametests\.(\w+) failed(?: at [^!]*)?! ?(.*)', re.I)
 LOG = 'build/check.log'
+# Not the documents, scripts and generators: what those write is in here.
+BUILT = ('common', 'gradle', '*.gradle', 'gradle.properties', PAGES, *MODULES)
 DAYS_TO_REMEMBER = 30
 
 
@@ -56,8 +61,13 @@ def remembered():
 
 def contents():
     """Every file that matters with the hash of what it holds now, committed or not."""
-    names = [name for name in git('ls-files', '-co', '--exclude-standard', '--', 'common/src/main', 'gradle', 'gradle.properties', *MODULES).splitlines() if (ROOT / name).is_file()]
+    names = [name for name in git('ls-files', '-co', '--exclude-standard', '--', *BUILT).splitlines() if (ROOT / name).is_file()]
     return dict(zip(names, git('hash-object', '--stdin-paths', text='\n'.join(names) + '\n').split()))
+
+
+def build_key():
+    """For the build, the unit tests and the pages of the guide, which depend on every one of these files as it is."""
+    return 'build-' + hashlib.sha256('\n'.join(f'{name} {content}' for name, content in sorted(contents().items())).encode()).hexdigest()[:24]
 
 
 @functools.lru_cache(maxsize=None)
@@ -188,23 +198,30 @@ def describe(needed, before):
 
 
 def check(everything, plan):
-    if not plan and not gradle('spotlessApply'):
-        raise SystemExit(1)
     folder = remembered()
+    is_built = not everything and (folder / build_key()).exists()
+    if not plan and not is_built and not gradle('spotlessApply', *([] if any(ROOT.glob(FONT)) else [f':{NEOFORGE}:classes'])):
+        raise SystemExit(1)
     before = keys()
     needed = {module: {test for one, test in before if one == module and (everything or not (folder / before[one, test]).exists())} for module in MODULES}
     needed = {module: names for module, names in needed.items() if names}
     describe(needed, before)
+    if is_built and not needed:
+        print('and no build: only what no build reads has changed')
+        return
     if plan:
         return
+    build = build_key()
     # Some seconds for the field guide in all languages.
     pages = subprocess.run([sys.executable, PAGES], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
     if pages.returncode or ' 0 pages too long' not in pages.stdout:
         raise SystemExit(pages.stdout + pages.stderr)
     built, failed = run(needed, 'build') if needed else (gradle('build'), {})
-    if keys() != before:
+    if keys() != before or build_key() != build:
         raise SystemExit('files were changed meanwhile: run this again')
     folder.mkdir(exist_ok=True)
+    if built:
+        (folder / build).touch()
     for module, names in needed.items():
         for test in names:
             if test.lower() not in failed.get(module, {}):
@@ -227,7 +244,7 @@ def check(everything, plan):
                 if test.lower() in found:
                     (folder / before[module, test]).touch()
         print('UNSTABLE, passed alone at the second try. Report it, and mend the test if your change concerns it:', ', '.join(sorted({name for found in failed.values() for name in found})))
-    print('build, unit tests' + (' and the needed game tests' if needed else '') + ' of both versions passed')
+    print(('build, unit tests and the needed game tests' if needed else 'build and unit tests') + ' of both versions passed')
 
 
 if __name__ == '__main__':

@@ -30,8 +30,8 @@ session edits them, or the agents overwrite each other.
   first agent starts. It is no use to find out at the end that two sessions made the same fish.
 - If a species needs something shared, such as a new `SwimStyle`, the main session adds it once for all. First see in
   `sessions.py list` whether another session builds it already: two once taught fish to rest on the bottom, each in
-  its own way, and that had to be merged by hand. Ask that session to commit it on its own first, and base your branch on that
-  commit. State what you change yourself with `--shared`; `join` again when that changes.
+  its own way, and that had to be merged by hand. If it is committed there, base your branch on that commit. If not, do
+  not wait for it: begin with the species that do not need it, or agree by message which of you builds it. State what you change yourself with `--shared`; `join` again when that changes.
 - Put shared code into a commit of its own, before the species. It is easier to rebase, and others can use it early.
 - Create the worktree **before** the agents start, and give them its path. Whoever switches branches or stashes in a shared
   checkout takes their files away while they write. If it happened, compare each generator's output with the files it left.
@@ -130,8 +130,8 @@ another session lands meanwhile, it starts over by itself, and what has passed i
 - **Do not start the game again**, and do not take pictures again, because others have landed. The only reason is a
   conflict in code for spawning, behaviour or the guide that you settled by hand: then look at just that.
 - A test that fails here and passed before: look for what the other batch brought.
-- If the main checkout has unfinished changes in the same files, it says so and leaves your branch as it is. Do not wait
-  for that: tell the user the branch and whose changes are in the way, and finish.
+- Unfinished changes in the main checkout do not hold you up. If they are in the same files, they stay as they are on a
+  branch of their own, and whoever works there lands later. Name that branch in your report.
 
 Then remove your worktree and branch.
 
