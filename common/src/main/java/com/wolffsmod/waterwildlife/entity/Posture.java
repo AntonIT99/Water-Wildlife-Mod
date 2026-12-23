@@ -10,7 +10,11 @@ public enum Posture
     /** Is in its burrow, all of it. */
     HIDDEN,
     /** Has blown itself up. */
-    INFLATED;
+    INFLATED,
+    /** Shows what it has to defend itself with. */
+    THREATENING,
+    /** Is held by a hunter or cannot get away for another reason. */
+    STRUGGLING;
 
     public boolean isInBurrow()
     {

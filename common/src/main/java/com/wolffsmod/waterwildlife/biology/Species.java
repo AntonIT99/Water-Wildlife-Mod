@@ -143,8 +143,7 @@ public final class Species
 
     /**
      * Length-weight relationship follows FishBase, which gives 150 cm and 60 kg as the largest. Divers counted fish of
-     * 12 to 120 cm at Port-Cros in 2005. It eats crabs, octopus and fish, and the larger it is, the more fish;
-     * ours can only eat fish. Sources disagree on when it feeds, so its rest at night, the prey sizes, the daily
+     * 12 to 120 cm at Port-Cros in 2005. It eats crabs, octopus and fish, and the larger it is, the more fish. Sources disagree on when it feeds, so its rest at night, the prey sizes, the daily
      * ration, the share of strikes that hit and the speeds are estimates.
      */
     public static final FishBiology DUSKY_GROUPER = new FishBiology("Epinephelus marginatus", 80.0, 60.0, 20.0, 120.0, 0.01023, 3.07, 0.5, 5.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
@@ -163,7 +162,7 @@ public final class Species
     /**
      * Length and weight follow 698 fish from Algeria of 18 to 121 cm and 25 g to 7.1 kg (Journal of the Marine
      * Biological Association); DORIS gives 120 cm as the largest and a top speed of 44 km/h. Divers meet it in schools
-     * of tens to hundreds. It eats squid and crustaceans too; ours can only eat fish. Sources say nothing of how it
+     * of tens to hundreds. It eats squid and crustaceans too. Sources say nothing of how it
      * spends the night. That, cruising speed, shoal size, prey sizes, daily ration and the share of strikes that hit
      * are estimates. FishBase gives 128 cm as the longest.
      */
@@ -182,9 +181,9 @@ public final class Species
     /**
      * Length-weight relationship and lengths follow FishBase, which gives 30 cm as common and 50 as the longest.
      * It lies still between rocks, even when a diver comes close (DORIS), and tagged fish kept to about a hectare by day
-     * and by night (Özgül and others 2019). It eats crustaceans and molluscs too; ours can only eat fish. The
-     * spines of its fins are venomous, and reviews call the stings of its genus worse than those of a lionfish. Speeds, prey sizes, daily ration, the share of strikes that hit and how long the
-     * poison lasts are estimates.
+     * and by night (Özgül and others 2019). It eats crustaceans and molluscs too. The spines of its fins are venomous,
+     * and reviews call the stings of its genus worse than those of a lionfish. Speeds, prey sizes, daily ration, the
+     * share of strikes that hit and how long the poison lasts are estimates.
      */
     public static final FishBiology RED_SCORPIONFISH = new FishBiology("Scorpaena scrofa", 30.0, 30.0, 12.0, 50.0, 0.01349, 3.0, 0.5, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
         SwimStyle.RESTING, 0.25, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.01, 0.6, 0.7), 12, FishBiology.BREATHES_WATER);
@@ -200,7 +199,7 @@ public final class Species
 
     /**
      * Length-weight relationship and lengths follow FishBase: 80 cm is common, 150 the longest. It lives alone, spends
-     * the day in holes and hunts at night for fish, crabs and octopus; ours can only eat animals of this mod. Speeds, prey
+     * the day in holes and hunts at night for fish, crabs and octopus. Speeds, prey
      * sizes, daily ration and the share of strikes that hit are estimates.
      */
     public static final FishBiology MEDITERRANEAN_MORAY = new FishBiology("Muraena helena", 80.0, 80.0, 30.0, 150.0, 0.00055, 3.27, 0.5, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
@@ -217,10 +216,10 @@ public final class Species
      * weight follows octopuses from the Gulf of Alicante, W = 0.51 * mantle^2.87. That a whole one is five times
      * as long as its mantle is an estimate, and so are typical length and speeds. In the Mediterranean it is out
      * mostly at night, spends the day in a den and lives alone. The sexes look alike. It eats crabs, shellfish and
-     * fish; ours only looks as if it did.
+     * fish. Prey sizes, daily ration and the share of strikes that hit are estimates.
      */
     public static final FishBiology COMMON_OCTOPUS = new FishBiology("Octopus vulgaris", 80.0, 70.0, 25.0, 130.0, 0.00503, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.OCTOPUS).withGiants(180.0);
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.03, 0.6, 0.5)).withBody(BodyPlan.OCTOPUS).withGiants(180.0);
 
     /** Rocks, seagrass and sand from the shore down, wherever it finds a hole. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 2.0, 60.0, 1, 1)
@@ -536,7 +535,7 @@ public final class Species
 
     /**
      * Length-weight relationship and lengths follow FishBase, species 6421: commonly 60 cm, at most 135. It lies still for
-     * long and eats fish, crabs and fallen fruit; ours can only eat fish. Aquarium keepers see it hunt mostly in the
+     * long and eats fish, crabs and fallen fruit; ours can only eat animals of this mod. Aquarium keepers see it hunt mostly in the
      * evening and at night. Speeds and all numbers of the hunt are estimates.
      */
     public static final FishBiology REDTAIL_CATFISH = new FishBiology("Phractocephalus hemioliopterus", 80.0, 60.0, 25.0, 130.0, 0.00912, 3.07, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT,
@@ -1956,6 +1955,24 @@ public final class Species
     public static final Habitat FRONTOSA_CICHLID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0), 0.75, 0.9, 2.5, 150, 3, 1.5, 50.0, 3, 7).nativeTo(Realm.EAST_AFRICA);
 
     public static final FieldNotes FRONTOSA_CICHLID_NOTES = new FieldNotes(5, 50, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * All lengths are the width of the shell. SeaLifeBase gives 5 cm as common and 7.7 as the largest. The weight follows
+     * the one of the largest females and males in the Add-my-Pet collection, 7.5 cm at 149 g. It is out by day and by night,
+     * mostly around high tide (MarLIN). Both speeds and the smallest one are estimates. The sexes differ in the flap under
+     * the body only.
+     */
+    public static final FishBiology SHORE_CRAB = new FishBiology("Carcinus maenas", 6.0, 5.0, 2.0, 7.7, 0.353, 3.0, 1.0, 4.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING,
+        1.65, 0.31, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAB);
+
+    /**
+     * Shores of all kinds and estuaries from Norway and Iceland to Mauritania, between the tides and down to 60 m. The
+     * Mediterranean has a species of its own, C. aestuarii. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SHORE_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 0.9, 0.15, 0.65, 100, 1, 0.5, 60.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes SHORE_CRAB_NOTES = new FieldNotes(0, 60, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS, Food.PLANTS);
 
     private Species()
     {}

@@ -52,6 +52,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -585,6 +586,49 @@ public final class WildlifeGameTests
             level.setDayTime(6000);
             level.updateSkyBrightness();
         });
+    }
+
+    /** Up a wall of three blocks, out of the water and onto dry ground, with its side ahead. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void aCrabWalksAshoreSideways(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int x = 11; x <= 15; x++)
+            for (int z = 8; z <= 12; z++)
+                for (int y = 2; y <= WATER; y++)
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+        WildAnimal crab = add(helper.getLevel(), species("shore_crab"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 7.7);
+        Vec3 land = helper.absoluteVec(new Vec3(12.5, WATER + 1.0, 10.5));
+        // One that somebody keeps stays in its pond. One that came by itself is taken away if nobody is near.
+        crab.setSettled();
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(4.5, WATER + 1.0, 4.5)));
+        // Its own goals would send it elsewhere.
+        crab.goalSelector.removeAllGoals(goal -> true);
+        crab.goTo(land, crab.burst());
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(crab.isAlive() && crab.onGround() && !crab.isInWater() && crab.position().distanceTo(land) < 0.3, "It is at " + crab.position() + " and not at " + land);
+            // The way led to the east.
+            helper.assertTrue(Math.abs(Mth.cos(crab.getYRot() * Mth.DEG_TO_RAD)) > 0.95F, "It walked with its front ahead, turned to " + crab.getYRot());
+            player.discard();
+        });
+    }
+
+    /** Only a hunter that eats crabs at all takes one, and it is not too large for a hunter that swallows fish of its weight. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aSeabassCatchesACrab(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildAnimal crab = add(level, species("shore_crab"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 5.0);
+        WildAnimal seabass = add(level, species("european_seabass"), helper.absoluteVec(new Vec3(7.5, 3.0, 10.5)), 70.0);
+        helper.assertTrue(!species("salema").eats(45.0, species("shore_crab"), 5.0), "A salema hunts crabs");
+        helper.onEachTick(() ->
+        {
+            crab.setNoActionTime(0);
+            seabass.setNoActionTime(0);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(!crab.isAlive() && seabass.catches() == 1, "It struck " + seabass.strikes() + " times"));
     }
 
     /** It starts at the bottom, comes up, and stays in the upper two of four blocks of water. */

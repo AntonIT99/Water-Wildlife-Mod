@@ -31,6 +31,10 @@ final class Portrait
     private static final float TURN_TICKS = 160.0F;
     /** How far a flatfish is tipped towards the reader, who would see no more than its edge otherwise. */
     private static final float TIP = 60.0F;
+    /** A crab shows its back as well as its claws. */
+    private static final float TIP_OF_CRAB = 35.0F;
+    /** That then takes up so much of the page, as a multiple of the width of its shell. */
+    private static final double CRAB_HEIGHT = 1.3;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -133,18 +137,29 @@ final class Portrait
     /** Pixels per block at which this fish just fits. */
     private static double scale(WildAnimal fish, double width, double height)
     {
-        double tall = isFlat(fish) ? fish.biology().bodyWidth() * fish.lengthInBlocks() : fish.getBbHeight();
+        double tall = switch (fish.biology().body())
+        {
+            case FLATFISH -> fish.biology().bodyWidth() * fish.lengthInBlocks();
+            case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
+            default -> fish.getBbHeight();
+        };
         return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
     }
 
-    private static boolean isFlat(WildAnimal fish)
+    private static float tip(WildAnimal fish)
     {
-        return fish.biology().body() == BodyPlan.FLATFISH;
+        return switch (fish.biology().body())
+        {
+            case FLATFISH -> TIP;
+            case CRAB -> TIP_OF_CRAB;
+            default -> 0.0F;
+        };
     }
 
     private void draw(GuiGraphics graphics, WildAnimal fish, double x, double y, double scale, float partialTick)
     {
-        turn(fish, SIDE + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
+        // A crab looks at the reader.
+        turn(fish, (fish.biology().body() == BodyPlan.CRAB ? 0.0F : SIDE) + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
 
         PoseStack pose = graphics.pose();
         pose.pushPose();
@@ -153,8 +168,7 @@ final class Portrait
         pose.last().pose().scale((float) scale, (float) scale, (float) -scale);
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-        if (isFlat(fish))
-            pose.mulPose(Axis.XP.rotationDegrees(-TIP));
+        pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
         pose.translate(0.0, -fish.getBbHeight() / 2.0, 0.0);
 
         graphics.flush();

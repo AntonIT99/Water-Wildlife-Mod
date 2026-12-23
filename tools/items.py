@@ -45,6 +45,8 @@ THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
 OCTOPUSES = ["common_octopus"]
+# Nor these, which show their back and their claws and are cut into nothing.
+CRABS = ["shore_crab"]
 
 
 class Version:
@@ -101,11 +103,13 @@ def looks(name):
 
 
 def fish(name, size, angle, look=""):
-    """The model from the side, or a flatfish from above, turned by an angle and fitted into a square."""
+    """The model from the side, a flatfish from above or a crab from the front and above, turned by an angle and fitted into a square."""
     model = preview.Model(name, male=look == MALE)
     model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{look}.png").convert("RGBA"))
     low, high = preview.bounds(model)
-    image = preview.render(model, 0, 90 if name in FLATFISH else 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)
+    crab = name in CRABS
+    longest = max(high[0] - low[0], high[2] - low[2]) if crab else high[2] - low[2]
+    image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH else 40 if crab else 0, scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
     image = image.rotate(angle, resample=Image.NEAREST)
@@ -310,6 +314,15 @@ def animal_pictures(name):
         octopus().save(folder / f"{name}.png")
         octopus_in_bucket().save(folder / f"{name}_bucket.png")
         return
+    if name in CRABS:
+        fish(name, SIZE, 0).save(folder / f"{name}.png")
+        icon = Image.new("RGBA", (SIZE, SIZE))
+        # It looks over the rim.
+        whole = fish(name, 22, 0)
+        whole = whole.crop(whole.getbbox())
+        icon.alpha_composite(whole, ((SIZE - whole.width) // 2, 12 - whole.height))
+        icon.save(folder / f"{name}_bucket.png")
+        return
     for look in looks(name):
         fish(name, SIZE, -35, look).save(folder / f"{name}{look}.png")
         in_bucket(name, look).save(folder / f"{name}_bucket{look}.png")
@@ -376,7 +389,7 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
@@ -386,6 +399,7 @@ def data(version, species):
 
     tag(MOD, "fish", fishes)
     tag(MOD, "octopuses", [f"{MOD}:{name}" for name in OCTOPUSES])
+    tag(MOD, "crabs", [f"{MOD}:{name}" for name in CRABS])
     tag("minecraft", "fishes", [f"#{MOD}:fish", RAW, COOKED])
     for namespace, tags in version.common_tags.items():
         for name, values in tags.items():

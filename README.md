@@ -273,6 +273,7 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Zebra mbuna, *Maylandia zebra* | Still waters of warm to hot land, from 2 m of depth | 4–11 cm, mostly around 9 | Groups of 5–12 near the bottom by day; from 9.3 cm blue males with black bars; rests at night |
 | Venustus or giraffe cichlid, *Nimbochromis venustus* | Still waters of warm to hot land, from 2 m of depth | 9–25 cm, mostly around 18 | Alone near the bottom by day, lies in wait; from 19 cm blue and golden males; rests at night. Hunts fish up to 35 % of its own length |
 | Frontosa cichlid, *Cyphotilapia frontosa* | Still waters of warm to hot land, from 3 m of depth | 10–33 cm, mostly around 24 | Groups of 3–7 near the bottom by day; rests at night |
+| Shore crab, *Carcinus maenas* | Coasts and, more rarely, seas of cold and temperate oceans | Shell 2–7.7 cm wide, mostly around 5 | Alone; walks sideways over the bottom, and ashore for some minutes at night or in the rain. Runs from danger and raises its claws if it cannot get away. Food for octopuses and many fish |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -318,8 +319,17 @@ ground they swim about. They do not come to a bait. The `Posture` of an animal t
 
 `body` in `FishBiology` says what kind of animal it is. An `OCTOPUS` counts its length to the tip of a stretched arm but takes up only
 three fifths of that, leaves ink when frightened, at most every 30 seconds, does not leap on land, does not come up to a bait and is
-cut into arms instead of fillets. A `PORCUPINEFISH` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
+cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
 is itself again five seconds after the danger is over. That keeps no hunter off yet.
+
+### Walking
+
+Every animal extends `entity/WildAnimal`: what it is, how it fares, what a player can do with it. Those that swim add `WildFish`, those that
+walk `WildWalker`. The length of a `CRAB` is the width of its shell. `WALKING` animals go straight to a place with the nearer side ahead and
+climb what is in between (`entity/ai/WalkControl`), without looking for a path. At night or in the rain wild ones walk up to four blocks
+ashore for one to three minutes (`StrollGoal`), never out of a tank. They run from players, back into the water if they are on land, and
+raise their claws at one who stays close (`ScuttleGoal`). They need no air and do not come to a bait. A hunter takes a crab only if its
+`FieldNotes` name crustaceans, and by weight: 5 cm of shell count as a fish of 16 cm.
 
 ### Breathing air
 

@@ -10,7 +10,9 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlaybackTest
 {
+    private static final Set<String> WALKERS = Set.of("shore_crab");
+
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
     private static final String FILE = """
@@ -122,7 +126,7 @@ class PlaybackTest
         try (Reader reader = new InputStreamReader(Objects.requireNonNull(PlaybackTest.class.getResourceAsStream(file), file), StandardCharsets.UTF_8))
         {
             ClipSet all = ClipSet.read(reader);
-            for (String movement : new String[]{"idle", "swim", "dart", "flop"})
+            for (String movement : WALKERS.contains(species) ? List.of("idle", "walk_left", "walk_right", "threat", "flop") : List.of("idle", "swim", "dart", "flop"))
             {
                 Clip clip = all.get("animation." + species + "." + movement);
                 assertNotSame(Clip.NONE, clip, movement);

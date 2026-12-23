@@ -439,6 +439,8 @@ public final class WildlifeItems
     public static final Supplier<Item> FRONTOSA_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("frontosa_cichlid_spawn_egg", WildlifeEntities.FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID.scientificName(),
         0xDCE4EE, 0x23222B);
 
+    public static final Supplier<Item> SHORE_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("shore_crab_spawn_egg", WildlifeEntities.SHORE_CRAB, Species.SHORE_CRAB.scientificName(), 0x4A5A2A, 0xC9B45A);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -578,6 +580,6 @@ public final class WildlifeItems
             PACIFIC_SARDINE_SPAWN_EGG, OLD_WIFE_SPAWN_EGG, EASTERN_BLUE_GROPER_SPAWN_EGG, PORT_JACKSON_SHARK_SPAWN_EGG, AUSTRALIAN_SALMON_SPAWN_EGG, SPOTTED_LANTERNFISH_SPAWN_EGG,
             SLOANES_VIPERFISH_SPAWN_EGG, HUMPBACK_ANGLERFISH_SPAWN_EGG, GULPER_EEL_SPAWN_EGG, TRIPODFISH_SPAWN_EGG, ABYSSAL_GRENADIER_SPAWN_EGG, SOCKEYE_SALMON_SPAWN_EGG, BULL_TROUT_SPAWN_EGG,
             WHITE_STURGEON_SPAWN_EGG, SIBERIAN_TAIMEN_SPAWN_EGG, ARCTIC_GRAYLING_SPAWN_EGG, SIBERIAN_STURGEON_SPAWN_EGG, REDSIDE_SHINER_SPAWN_EGG, ELECTRIC_YELLOW_CICHLID_SPAWN_EGG,
-            ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG);
+            ZEBRA_MBUNA_SPAWN_EGG, VENUSTUS_CICHLID_SPAWN_EGG, FRONTOSA_CICHLID_SPAWN_EGG, SHORE_CRAB_SPAWN_EGG);
     }
 }

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.item;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 
@@ -24,6 +25,9 @@ public final class Fillets
             fish = stack;
         }
         WildSpecies species = WildlifeItems.speciesOf(fish);
-        return species == null ? ItemStack.EMPTY : new ItemStack(WildlifeItems.rawMeat(species), species.biology().fillets(FishStacks.length(species, fish)));
+        // There is not enough meat in a crab to cut it out.
+        return species == null || species.biology().body() == BodyPlan.CRAB
+            ? ItemStack.EMPTY
+            : new ItemStack(WildlifeItems.rawMeat(species), species.biology().fillets(FishStacks.length(species, fish)));
     }
 }

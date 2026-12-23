@@ -3,12 +3,8 @@ package com.wolffsmod.waterwildlife.entity.ai;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.world.Tank;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -19,22 +15,19 @@ public class FleeGoal extends Goal
     private static final int LOOK_INTERVAL = 10;
     /** A fish with no way out would otherwise look for one all the time, and its whole shoal with it. */
     private static final int SEARCH_INTERVAL = 10;
-    private static final double PLAYER_DISTANCE = 1.8;
-    private static final double SNEAKING_PLAYER_DISTANCE = 0.8;
     /** One that lies on the bottom trusts its camouflage until it is nearly touched. */
     private static final double TRUST = 0.4;
-    private static final double TOUCH = 0.3;
     private static final int PLACES_TO_COMPARE = 8;
 
     private final WildFish fish;
-    private final double fear;
+    private final Wariness wariness;
     private int untilLook;
     private int untilSearch;
 
     public FleeGoal(WildFish fish)
     {
         this.fish = fish;
-        this.fear = fish.biology().swimStyle().staysOnBottom() ? TRUST : 1.0;
+        this.wariness = new Wariness(fish, fish.biology().swimStyle().staysOnBottom() ? TRUST : 1.0);
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -49,25 +42,7 @@ public class FleeGoal extends Goal
         if (this.untilLook-- > 0)
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
-        Tank tank = this.fish.tank();
-        if (tank != null)
-            return isTouchedIn(tank);
-        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
-        if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.fish) > Mth.square(SNEAKING_PLAYER_DISTANCE * this.fear))
-            return false;
-        this.fish.startle(player.position());
-        return true;
-    }
-
-    /** It has got used to people. Only one who swims right up to it in its own water is too much. */
-    private boolean isTouchedIn(Tank tank)
-    {
-        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), PLAYER_DISTANCE + 1.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
-        if (player == null || !tank.contains(player.blockPosition()) && !tank.contains(BlockPos.containing(player.getEyePosition()))
-            || !player.getBoundingBox().inflate(this.fear * TOUCH).intersects(this.fish.getBoundingBox()))
-            return false;
-        this.fish.startle(player.position());
-        return true;
+        return this.wariness.takesFright();
     }
 
     @Override

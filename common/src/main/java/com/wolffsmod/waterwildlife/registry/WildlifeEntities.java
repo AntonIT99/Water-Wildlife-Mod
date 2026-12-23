@@ -120,6 +120,7 @@ import com.wolffsmod.waterwildlife.entity.Ruffe;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
+import com.wolffsmod.waterwildlife.entity.ShoreCrab;
 import com.wolffsmod.waterwildlife.entity.ShorthornSculpin;
 import com.wolffsmod.waterwildlife.entity.SiameseFightingFish;
 import com.wolffsmod.waterwildlife.entity.SiberianSturgeon;
@@ -330,6 +331,7 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<ZebraMbuna>> ZEBRA_MBUNA = fish("zebra_mbuna", ZebraMbuna::new, 0.078F, 0.048F);
     public static final Supplier<EntityType<VenustusCichlid>> VENUSTUS_CICHLID = fish("venustus_cichlid", VenustusCichlid::new, 0.13F, 0.087F);
     public static final Supplier<EntityType<FrontosaCichlid>> FRONTOSA_CICHLID = fish("frontosa_cichlid", FrontosaCichlid::new, 0.182F, 0.138F);
+    public static final Supplier<EntityType<ShoreCrab>> SHORE_CRAB = fish("shore_crab", ShoreCrab::new, 0.12F, 0.04F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -481,7 +483,8 @@ public final class WildlifeEntities
         new WildSpecies("electric_yellow_cichlid", ELECTRIC_YELLOW_CICHLID, Species.ELECTRIC_YELLOW_CICHLID, Species.ELECTRIC_YELLOW_CICHLID_HABITAT, Species.ELECTRIC_YELLOW_CICHLID_NOTES),
         new WildSpecies("zebra_mbuna", ZEBRA_MBUNA, Species.ZEBRA_MBUNA, Species.ZEBRA_MBUNA_HABITAT, Species.ZEBRA_MBUNA_NOTES),
         new WildSpecies("venustus_cichlid", VENUSTUS_CICHLID, Species.VENUSTUS_CICHLID, Species.VENUSTUS_CICHLID_HABITAT, Species.VENUSTUS_CICHLID_NOTES),
-        new WildSpecies("frontosa_cichlid", FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID_HABITAT, Species.FRONTOSA_CICHLID_NOTES));
+        new WildSpecies("frontosa_cichlid", FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID, Species.FRONTOSA_CICHLID_HABITAT, Species.FRONTOSA_CICHLID_NOTES),
+        new WildSpecies("shore_crab", SHORE_CRAB, Species.SHORE_CRAB, Species.SHORE_CRAB_HABITAT, Species.SHORE_CRAB_NOTES));
 
     private WildlifeEntities()
     {}
@@ -657,6 +660,7 @@ public final class WildlifeEntities
         sink.accept(ZEBRA_MBUNA.get(), WildAnimal.createAttributes().build());
         sink.accept(VENUSTUS_CICHLID.get(), WildAnimal.createAttributes().build());
         sink.accept(FRONTOSA_CICHLID.get(), WildAnimal.createAttributes().build());
+        sink.accept(SHORE_CRAB.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -807,6 +811,7 @@ public final class WildlifeEntities
         sink.register(ZEBRA_MBUNA.get(), OpenWater::canSpawn);
         sink.register(VENUSTUS_CICHLID.get(), OpenWater::canSpawn);
         sink.register(FRONTOSA_CICHLID.get(), OpenWater::canSpawn);
+        sink.register(SHORE_CRAB.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

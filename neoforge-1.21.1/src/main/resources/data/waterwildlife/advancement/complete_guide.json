@@ -370,6 +370,9 @@
     "sea_goldie": {
       "trigger": "minecraft:impossible"
     },
+    "shore_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "shorthorn_sculpin": {
       "trigger": "minecraft:impossible"
     },

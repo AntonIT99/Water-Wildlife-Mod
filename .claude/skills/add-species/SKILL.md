@@ -71,11 +71,11 @@ Search the web for what is still missing. The code needs:
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
 | Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
-| Swims about, hangs in wait, lies on the bottom, creeps over it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
+| Swims about, hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
-| Active by day, by night or both: a species rests on the bottom in the other half and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
+| Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
 | River, still water, swamp, coast, open or deep sea; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
@@ -124,6 +124,9 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
   bones are named. Ask for a preview of the male and one in the dark (`--male`, `--light dark`).
 - `SwimStyle.BURROWING`: `burrow` (front part out, y = 0 is the ground, the body crosses it at the origin) and `hide` (all of it
   below y = 0). Ask how high it stands out as a share of its length; the box that can be hit takes 0.3.
+- `SwimStyle.WALKING`, with `base = "WildWalker"` in the file for `entries.py`: `idle`, `walk_left`, `walk_right` (sideways, for exactly
+  1.0 lengths per second), `threat` and `flop` (held by a hunter), feet at y = 0. No `swim`, `dart` or `gape`. Add the name to `WALKERS` in
+  `PlaybackTest` and, for a crab, to `CRABS` in `tools/items.py`.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,
   because icons draw the model without any movement.
 

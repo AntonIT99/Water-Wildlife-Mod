@@ -344,6 +344,8 @@ public final class Broods
         guessed(broods, "venustus_cichlid", SpawningPlace.BOTTOM, 1.50);
         // A mouthbrooder; keepers report up to 6 years until it matures.
         estimated(broods, "frontosa_cichlid", SpawningPlace.BOTTOM, 5.00);
+        // MarLIN: 1-2 years. The female carries her eggs under her body, so that she needs no place of her own for them.
+        guessed(broods, "shore_crab", SpawningPlace.BOTTOM, 1.50);
         return Map.copyOf(broods);
     }
 }

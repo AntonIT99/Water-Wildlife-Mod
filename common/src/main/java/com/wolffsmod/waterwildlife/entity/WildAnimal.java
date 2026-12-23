@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.animation.Playback;
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
@@ -766,7 +767,14 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     public String openMouthAnimation()
     {
-        return biology().hunting() != null || breathesAir() ? animationPrefix() + "gape" : null;
+        // The beak of an octopus is out of sight below its arms.
+        return (biology().hunting() != null || breathesAir()) && biology().body() != BodyPlan.OCTOPUS ? animationPrefix() + "gape" : null;
+    }
+
+    /** How far it is in its movements, in ticks. Only the differences count. */
+    public double animationTicks(float partialTick)
+    {
+        return this.tickCount + (double) partialTick;
     }
 
     /** Made when first drawn, because only by then a client knows it by the id the server gave it. */

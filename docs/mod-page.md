@@ -161,6 +161,7 @@ machines: just vanilla waters that feel alive.
 | Zebra mbuna, *Maylandia zebra* | Warm lakes of East Africa, near the bottom | 4–11 cm |
 | Venustus or giraffe cichlid, *Nimbochromis venustus* | Warm lakes of East Africa, near the bottom | 9–25 cm |
 | Frontosa cichlid, *Cyphotilapia frontosa* | Warm lakes of East Africa, near the bottom | 10–33 cm |
+| Shore crab, *Carcinus maenas* | Cold and temperate coasts, on the bottom and on the beach | 2–8 cm wide |
 
 More are on the way.
 

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +21,7 @@ public class FeedGoal extends Goal
     private static final int LONGEST_WAY = 300;
     private static final int PAUSE_AFTER_FAILURE = 200;
     private static final double HASTE = 2.5;
+    private static final double SINKING = 0.04;
 
     private final WildAnimal fish;
     @Nullable
@@ -86,6 +88,9 @@ public class FeedGoal extends Goal
         if (this.food == null)
             return;
         this.ticksLeft--;
+        // It floats up, out of reach of an animal that cannot leave the ground.
+        if (this.fish.biology().swimStyle() == SwimStyle.WALKING)
+            this.food.setDeltaMovement(this.food.getDeltaMovement().multiply(1.0, 0.0, 1.0).add(0.0, -SINKING, 0.0));
         Vec3 bite = this.food.getBoundingBox().getCenter();
         if (this.fish.mouth().distanceTo(bite) < 0.2 + 0.2 * this.fish.lengthInBlocks())
         {

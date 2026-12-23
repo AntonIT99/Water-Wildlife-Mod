@@ -1,0 +1,51 @@
+package com.wolffsmod.waterwildlife.entity.ai;
+
+import com.wolffsmod.waterwildlife.entity.WildAnimal;
+import com.wolffsmod.waterwildlife.world.Tank;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.player.Player;
+
+/** Watches for people who come too close, in open water and, with more patience, in a tank. */
+final class Wariness
+{
+    private static final double PLAYER_DISTANCE = 1.8;
+    private static final double SNEAKING_PLAYER_DISTANCE = 0.8;
+    private static final double TOUCH = 0.3;
+
+    private final WildAnimal animal;
+    /** How shy it is: a multiple of the distances at which most take fright. */
+    private final double fear;
+
+    Wariness(WildAnimal animal, double fear)
+    {
+        this.animal = animal;
+        this.fear = fear;
+    }
+
+    /** Whether someone is too close now. Then it takes fright, and those around it too. */
+    boolean takesFright()
+    {
+        Tank tank = this.animal.tank();
+        if (tank != null)
+            return isTouchedIn(tank);
+        Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE * this.fear, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+        if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.animal) > Mth.square(SNEAKING_PLAYER_DISTANCE * this.fear))
+            return false;
+        this.animal.startle(player.position());
+        return true;
+    }
+
+    /** It has got used to people. Only one who swims right up to it in its own water is too much. */
+    private boolean isTouchedIn(Tank tank)
+    {
+        Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE + 1.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+        if (player == null || !tank.contains(player.blockPosition()) && !tank.contains(BlockPos.containing(player.getEyePosition()))
+            || !player.getBoundingBox().inflate(this.fear * TOUCH).intersects(this.animal.getBoundingBox()))
+            return false;
+        this.animal.startle(player.position());
+        return true;
+    }
+}

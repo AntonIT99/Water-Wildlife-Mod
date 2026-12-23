@@ -12,6 +12,7 @@
     "minecraft:spider_eye",
     "waterwildlife:raw_fish_fillet",
     "waterwildlife:raw_octopus_arm",
-    "#waterwildlife:fish"
+    "#waterwildlife:fish",
+    "#waterwildlife:crabs"
   ]
 }

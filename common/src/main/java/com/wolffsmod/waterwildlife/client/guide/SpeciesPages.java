@@ -1,9 +1,11 @@
 package com.wolffsmod.waterwildlife.client.guide;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Breeding;
 import com.wolffsmod.waterwildlife.biology.Broods;
 import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.guide.Journal;
@@ -60,7 +62,7 @@ final class SpeciesPages
         Component large = Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())));
         // As low as it goes, so that a long name and text have room above. The size of a giant can take two lines.
         page.toFoot((entry.isCaught() ? 3 : 1) + page.lines(common) + page.lines(large));
-        page.heading(Component.translatable(KEY + "size"));
+        page.heading(Component.translatable(KEY + (biology.body() == BodyPlan.CRAB ? "size.shell_width" : "size")));
         page.fact(common);
         page.fact(large);
         if (!entry.isCaught())
@@ -88,7 +90,8 @@ final class SpeciesPages
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
         page.fact(Component.translatable(KEY + "level." + level(biology)));
-        if (biology.hunting() != null)
+        // Where fish are but a part of the food, their name among the rest tells enough.
+        if (biology.hunting() != null && notes.food().indexOf(Food.FISH) <= 0)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         page.fact(Component.translatable(KEY + "eats", food(notes)));
         Breeding breeding = Broods.of(species.id());
@@ -127,6 +130,7 @@ final class SpeciesPages
             case RESTING -> "on_bottom";
             case CRAWLING -> "crawling";
             case BURROWING -> "burrowing";
+            case WALKING -> "walking";
             default -> name(biology.swimLevel());
         };
     }

@@ -311,9 +311,9 @@ public final class WildlifeSpawner
             return null;
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
         double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
-        if (species.biology().swimStyle() == SwimStyle.BURROWING)
+        if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING)
         {
-            // Right above the ground, where its burrow is. The way down would take such a small animal minutes.
+            // Right above the ground, where it lives. The way down would take such a small animal minutes.
             if (column.depth() > habitat.deepest())
                 return null;
             below = column.depth() - 0.3;

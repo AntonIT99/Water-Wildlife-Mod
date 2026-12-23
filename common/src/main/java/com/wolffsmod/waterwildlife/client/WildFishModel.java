@@ -74,7 +74,7 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
     {
         if (this.bones == null)
             this.bones = this.clips.bones().stream().map(name -> getBone(name).orElse(null)).toArray(GeoBone[]::new);
-        fish.playback().pose(this.clips, fish.currentAnimation(), fish.openMouthAnimation(), fish.isMouthOpen(), fish.tickCount + (double) partialTick, this.pose);
+        fish.playback().pose(this.clips, fish.currentAnimation(), fish.openMouthAnimation(), fish.isMouthOpen(), fish.animationTicks(partialTick), this.pose);
         for (int i = 0; i < this.bones.length; i++)
         {
             if (this.bones[i] != null)

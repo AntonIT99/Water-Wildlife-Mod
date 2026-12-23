@@ -24,6 +24,7 @@ id = "tench"
 about = "Tench, Schleie, tanche. Roots in the mud of weedy waters after dark."  # comment of the entity class; the first name also goes into the tables
 box = [0.26, 0.14]                  # estimates, until the model is there
 egg = [0x6B6A2C, 0xB8792E]
+# base = "WildWalker"               # only for one that walks; all others swim
 # With its comments, as in Species.java. The names have to be TENCH, TENCH_HABITAT and TENCH_NOTES.
 java = """
     /** Sources and estimates. */
@@ -53,7 +54,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /** %(about)s */
-public class %(type)s extends WildFish
+public class %(type)s extends %(base)s
 {
     public %(type)s(EntityType<? extends %(type)s> type, Level level)
     {
@@ -112,6 +113,7 @@ def names(one, language):
 
 def check(species):
     for one in species:
+        one.setdefault('base', 'WildFish')
         one['constant'] = one['id'].upper()
         one['type'] = ''.join(word.capitalize() for word in one['id'].split('_'))
         if (JAVA / f"entity/{one['type']}.java").exists():
@@ -156,7 +158,7 @@ def main():
     after_last(entities, r'^    public static final Supplier<EntityType<.*\n',
                ''.join(f"    public static final Supplier<EntityType<{one['type']}>> {one['constant']} = fish(\"{one['id']}\", {one['type']}::new, {one['box'][0]:.2f}F, {one['box'][1]:.2f}F);\n" for one in species))
     after_last(entities, r'new WildSpecies\("[^)]*\)', lines(',\n        new WildSpecies("%(id)s", %(constant)s, Species.%(constant)s, Species.%(constant)s_HABITAT, Species.%(constant)s_NOTES)'))
-    after_last(entities, r'^        sink\.accept\(.*createAttributes.*\n', lines('        sink.accept(%(constant)s.get(), WildFish.createAttributes().build());\n'))
+    after_last(entities, r'^        sink\.accept\(.*createAttributes.*\n', lines('        sink.accept(%(constant)s.get(), WildAnimal.createAttributes().build());\n'))
     after_last(entities, r'^        sink\.register\(.*canSpawn\);\n', lines('        sink.register(%(constant)s.get(), OpenWater::canSpawn);\n'))
 
     items = JAVA / 'registry/WildlifeItems.java'

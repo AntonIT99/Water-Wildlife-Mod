@@ -2,6 +2,15 @@
 
 What players and server owners notice, newest first. Both versions of a release have the same content.
 
+## 0.6.0 – not published yet
+
+More than fish.
+
+- Shore crab: walks sideways over the bottom of cold and temperate coasts, and at night or in the rain a little way up the beach. It runs
+  from you, back into the water, and raises its claws if you stay close. It fits into a bucket and a small aquarium.
+- Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
+- Zander, golden shiner and red lionfish are out at dusk and dawn and rest at noon and in the middle of the night.
+
 ## 0.5.0 – not published yet
 
 Aquariums and breeding.

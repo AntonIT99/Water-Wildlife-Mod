@@ -1,7 +1,9 @@
 package com.wolffsmod.waterwildlife.registry;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.Inhabitant;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
@@ -24,6 +26,14 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
     public boolean hunts(Inhabitant other)
     {
         return this.biology.hunting() != null && other instanceof WildSpecies prey && !Collections.disjoint(this.habitat.abundance().keySet(), prey.habitat.abundance().keySet())
-            && this.biology.hunting().suits(this.biology.typicalLength(), prey.biology.typicalLength());
+            && eats(this.biology.typicalLength(), prey, prey.biology.typicalLength());
+    }
+
+    /** Whether one of this length, in cm, takes one of the other species and that length as food. */
+    public boolean eats(double length, WildSpecies prey, double preyLength)
+    {
+        // Not every hunter can crack a shell.
+        return this.biology.hunting() != null && (prey.biology.body() != BodyPlan.CRAB || this.notes.food().contains(Food.CRUSTACEANS))
+            && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

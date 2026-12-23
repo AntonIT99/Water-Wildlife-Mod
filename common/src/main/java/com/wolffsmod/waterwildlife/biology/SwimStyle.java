@@ -14,7 +14,9 @@ public enum SwimStyle
     /** Creeps over the bottom, with many stops, and only swims to escape. */
     CRAWLING,
     /** Stands in a hole in soft ground with its front part out, and withdraws into it from danger and to rest. */
-    BURROWING;
+    BURROWING,
+    /** Walks over the bottom on legs, with long stops, and now and then a little way ashore. */
+    WALKING;
 
     /** Whether it keeps still and lets its food come close. */
     public boolean liesInWait()
@@ -25,6 +27,6 @@ public enum SwimStyle
     /** Whether it lies on the ground itself and does not swim above it. */
     public boolean staysOnBottom()
     {
-        return this == RESTING || this == CRAWLING;
+        return this == RESTING || this == CRAWLING || this == WALKING;
     }
 }

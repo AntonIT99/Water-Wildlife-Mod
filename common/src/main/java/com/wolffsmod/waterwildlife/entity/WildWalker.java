@@ -1,0 +1,275 @@
+package com.wolffsmod.waterwildlife.entity;
+
+import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
+import com.wolffsmod.waterwildlife.entity.ai.MateGoal;
+import com.wolffsmod.waterwildlife.entity.ai.ScuttleGoal;
+import com.wolffsmod.waterwildlife.entity.ai.StrollGoal;
+import com.wolffsmod.waterwildlife.entity.ai.WalkControl;
+import com.wolffsmod.waterwildlife.world.Tank;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * An animal that walks over the ground on legs, sideways like a crab, in the water as well as a short way out of it. It
+ * goes straight to where it wants and climbs what is in between, so it needs no paths. Its length is the width of its shell.
+ */
+public abstract class WildWalker extends WildAnimal
+{
+    /** Share of the wanted speed that it gains or loses each tick. */
+    private static final double GRIP = 0.4;
+    /** In water it weighs little and sinks at no more than about 40 cm per second. */
+    private static final double SINKING = 0.005;
+    private static final double WATER_DRAG = 0.8;
+    private static final double FALLING = 0.08;
+    private static final double AIR_DRAG = 0.98;
+    /** How far a blow still carries it, from one tick to the next. */
+    private static final double FRICTION = 0.5;
+    /** Up what it climbs if its goal does not lie higher. */
+    private static final double HIGHEST_STEP = 1.3;
+    /** The speed the animations are drawn for, in shell widths per second, and the fastest they are played. */
+    private static final float DRAWN_SPEED = 1.0F;
+    private static final float FASTEST_STEPS = 4.0F;
+    /** Slower than this it is seen as standing. */
+    private static final float STANDING = 0.15F;
+
+    /** Where it wants to go, in blocks per tick. */
+    private Vec3 walk = Vec3.ZERO;
+    /** Apart from vanilla's movement for the same reason as in {@link WildFish}. */
+    private Vec3 momentum = Vec3.ZERO;
+    private double lastGround;
+    /** Client only: above 0 if its right side leads. */
+    private float rightLeads;
+    /** Client only: how far it is in its movements, which run faster the faster it walks. */
+    private float steps;
+    private float stepsBefore;
+
+    protected WildWalker(EntityType<? extends WildWalker> type, Level level)
+    {
+        super(type, level);
+        this.moveControl = new WalkControl(this);
+    }
+
+    @Override
+    protected void registerGoals()
+    {
+        this.goalSelector.addGoal(0, new ScuttleGoal(this));
+        this.goalSelector.addGoal(1, new FeedGoal(this));
+        this.goalSelector.addGoal(2, new MateGoal(this));
+        this.goalSelector.addGoal(3, new StrollGoal(this));
+    }
+
+    /** Vanilla would turn the body after the head, and into the direction it walks. */
+    @Override
+    protected BodyRotationControl createBodyControl()
+    {
+        return new BodyRotationControl(this)
+        {
+            @Override
+            public void clientTick()
+            {
+                WildWalker.this.yBodyRot = getYRot();
+                WildWalker.this.yHeadRot = getYRot();
+            }
+        };
+    }
+
+    // ---- breath
+
+    /** Its gills work as long as they are moist, which is for days. */
+    @Override
+    protected void handleAirSupply(int air)
+    {
+        setAirSupply(getMaxAirSupply());
+    }
+
+    @Override
+    public boolean isInItsElement()
+    {
+        return isInWater() || onGround();
+    }
+
+    // ---- posture
+
+    @Override
+    public void hold()
+    {
+        super.hold();
+        this.walk = Vec3.ZERO;
+        this.momentum = Vec3.ZERO;
+        setPosture(Posture.STRUGGLING);
+    }
+
+    /** Turns towards something without leaving its place. */
+    public void face(Vec3 place)
+    {
+        float direction = (float) (Mth.atan2(place.z - getZ(), place.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(Mth.approachDegrees(getYRot(), direction, WalkControl.MAX_TURN));
+    }
+
+    // ---- movement
+
+    @Override
+    public void goTo(Vec3 place, double speed)
+    {
+        getMoveControl().setWantedPosition(place.x, place.y, place.z, speed);
+    }
+
+    @Override
+    public void halt()
+    {
+        ((WalkControl) getMoveControl()).stop();
+        this.walk = Vec3.ZERO;
+    }
+
+    @Override
+    public void dash(Vec3 way)
+    {
+        Vec3 level = new Vec3(way.x, 0.0, way.z).normalize();
+        this.momentum = level.scale(blocksPerTick(burst()));
+    }
+
+    /** Lets it walk this way, given as a direction, at a multiple of its unhurried speed. */
+    public void walk(Vec3 direction, double speed)
+    {
+        this.walk = direction.scale(blocksPerTick(speed));
+    }
+
+    private double blocksPerTick(double speed)
+    {
+        return speed * biology().cruiseSpeed() * lengthInBlocks() * getAttributeValue(Attributes.MOVEMENT_SPEED) / TICKS_PER_SECOND;
+    }
+
+    @Override
+    public void travel(Vec3 input)
+    {
+        if (!isEffectiveAi())
+        {
+            super.travel(input);
+            return;
+        }
+        if (isCaught())
+        {
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        if (onGround())
+            this.lastGround = getY();
+        this.momentum = this.momentum.lerp(this.walk, GRIP);
+        Vec3 drift = getDeltaMovement();
+        boolean climbs = this.horizontalCollision && this.walk.lengthSqr() > 0.0 && canClimb();
+        double fall = climbs ? this.walk.length() : isInWater() ? (drift.y - SINKING) * WATER_DRAG : (drift.y - FALLING) * AIR_DRAG;
+        move(MoverType.SELF, new Vec3(drift.x + this.momentum.x, fall, drift.z + this.momentum.z));
+        setDeltaMovement(drift.x * FRICTION, climbs || this.verticalCollision ? 0.0 : fall, drift.z * FRICTION);
+    }
+
+    private boolean canClimb()
+    {
+        Tank tank = tank();
+        // Else it would leave through the open top.
+        if (tank != null && !tank.contains(blockPosition().above()))
+            return false;
+        return getMoveControl().getWantedY() > getY() || getY() - this.lastGround < HIGHEST_STEP;
+    }
+
+    /** It climbs a step and is not lifted onto it, as larger animals are. */
+    @Override
+    public float maxUpStep()
+    {
+        return 0.0F;
+    }
+
+    /** Too light to come to harm. */
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source)
+    {
+        return false;
+    }
+
+    @Override
+    public void aiStep()
+    {
+        super.aiStep();
+        if (!level().isClientSide() && posture() == Posture.STRUGGLING && !isCaught())
+            setPosture(Posture.FREE);
+    }
+
+    @Override
+    public void tick()
+    {
+        super.tick();
+        if (!level().isClientSide())
+            return;
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        double right = -(getX() - this.xo) * Mth.cos(yaw) - (getZ() - this.zo) * Mth.sin(yaw);
+        this.rightLeads = Mth.lerp(0.25F, this.rightLeads, (float) (right / lengthInBlocks()));
+        this.stepsBefore = this.steps;
+        this.steps += isWalking() ? Mth.clamp(visibleSpeed() / DRAWN_SPEED, 0.5F, FASTEST_STEPS) : 1.0F;
+    }
+
+    /** As wide in all directions, because its legs reach as far to the sides as it is long with its claws. */
+    @Override
+    protected AABB outline()
+    {
+        return getDimensions(getPose()).makeBoundingBox(position());
+    }
+
+    // ---- animation
+
+    private boolean isWalking()
+    {
+        return visibleSpeed() > STANDING;
+    }
+
+    @Override
+    public double animationTicks(float partialTick)
+    {
+        return isInBook() ? super.animationTicks(partialTick) : Mth.lerp(partialTick, this.stepsBefore, this.steps);
+    }
+
+    @Override
+    public String currentAnimation()
+    {
+        String movement;
+        if (isInBook())
+            movement = "idle";
+        else if (posture() == Posture.THREATENING)
+            movement = "threat";
+        else if (posture() == Posture.STRUGGLING)
+            movement = "flop";
+        else if (isWalking())
+            movement = this.rightLeads > 0.0F ? "walk_right" : "walk_left";
+        else
+            movement = "idle";
+        return animationPrefix() + movement;
+    }
+
+    // ---- sound: a shell that cracks
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source)
+    {
+        return SoundEvents.TURTLE_EGG_CRACK;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound()
+    {
+        return SoundEvents.TURTLE_EGG_BREAK;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state)
+    {}
+}

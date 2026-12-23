@@ -29,6 +29,14 @@ class HuntingTest
     }
 
     @Test
+    void aCrabIsWorthItsWeightAndNotItsWidth()
+    {
+        // 44 g, as a roach of that length.
+        assertEquals(16.4, Species.SHORE_CRAB.lengthAsPrey(5.0), 0.1);
+        assertEquals(16.4, Species.EUROPEAN_PERCH.lengthAsPrey(16.4));
+    }
+
+    @Test
     void onlyFishEatersHunt()
     {
         assertTrue(Species.EUROPEAN_PERCH.hunting() == null && Species.COMMON_ROACH.hunting() == null);

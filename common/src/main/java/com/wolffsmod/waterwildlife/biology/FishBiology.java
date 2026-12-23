@@ -191,6 +191,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     }
 
     /**
+     * How large it is for a hunter: the length of a fish of the same weight. A crab is measured across its shell, which says
+     * little about what is to be swallowed. The fish is one of ordinary build, W = 0.01 * L^3.
+     */
+    public double lengthAsPrey(double length)
+    {
+        return this.body == BodyPlan.CRAB ? Math.cbrt(massKilograms(length) * 1000.0 / 0.01) : length;
+    }
+
+    /**
      * How many fillets a fish gives. They follow the square root of its mass, as health does: else a large
      * pike would feed a village for weeks.
      */
