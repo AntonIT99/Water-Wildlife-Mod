@@ -3,11 +3,13 @@ package com.wolffsmod.waterwildlife.platform;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.guide.Watching;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
-import com.wolffsmod.waterwildlife.world.VanillaFish;
+import com.wolffsmod.waterwildlife.world.OtherAquatics;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.eventbus.api.Event;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -22,11 +24,20 @@ final class SpawnEvents
     private SpawnEvents()
     {}
 
-    /** Takes disabled fish out of the draw, so their share of attempts goes to the other species. */
+    /** Takes disabled mobs out of the draw, so their share of attempts goes to the other species. */
     static void onPotentialSpawns(LevelEvent.PotentialSpawns event)
     {
+        if (!(event.getLevel() instanceof ServerLevel level))
+            return;
         // Copied, because the list is a live view of what is being removed from.
-        List.copyOf(event.getSpawnerDataList()).stream().filter(data -> VanillaFish.isSpawnDisabled(data.type)).forEach(event::removeSpawnerData);
+        List.copyOf(event.getSpawnerDataList()).stream().filter(data -> OtherAquatics.isSpawnDisabled(data.type, level)).forEach(event::removeSpawnerData);
+    }
+
+    /** New land gets its first animals without the draw above, turtles among them. */
+    static void onPositionCheck(MobSpawnEvent.PositionCheck event)
+    {
+        if (OtherAquatics.isSpawnDisabled(event.getEntity().getType(), event.getLevel().getLevel(), event.getSpawnType()))
+            event.setResult(Event.Result.DENY);
     }
 
     static void onLevelTick(TickEvent.LevelTickEvent event)

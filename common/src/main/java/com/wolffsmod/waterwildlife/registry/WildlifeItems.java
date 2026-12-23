@@ -7,10 +7,7 @@ import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.Foods;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -301,19 +298,23 @@ public final class WildlifeItems
         return (species.biology().body() == BodyPlan.OCTOPUS ? RAW_OCTOPUS_ARM : RAW_FISH_FILLET).get();
     }
 
-    /** What this mod adds to one of vanilla's creative tabs. */
-    public static List<ItemStack> inTab(ResourceKey<CreativeModeTab> tab)
+    static List<ItemStack> spawnEggStacks()
     {
-        if (tab == CreativeModeTabs.SPAWN_EGGS)
-            return spawnEggs().stream().map(egg -> new ItemStack(egg.get())).toList();
-        if (tab == CreativeModeTabs.TOOLS_AND_UTILITIES)
-            return Stream.concat(Stream.of(FIELD_GUIDE), BUCKETS.values().stream()).map(item -> new ItemStack(item.get())).toList();
-        if (tab != CreativeModeTabs.FOOD_AND_DRINKS)
-            return List.of();
-        List<ItemStack> food = Stream.of(RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
+        return spawnEggs().stream().map(egg -> new ItemStack(egg.get())).toList();
+    }
+
+    static List<ItemStack> bucketStacks()
+    {
+        return BUCKETS.values().stream().map(bucket -> new ItemStack(bucket.get())).toList();
+    }
+
+    /** The field guide, what fish are cut into, and one dead animal of each species in its usual length. */
+    static List<ItemStack> catchStacks()
+    {
+        List<ItemStack> stacks = Stream.of(FIELD_GUIDE, RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
             .collect(Collectors.toCollection(ArrayList::new));
-        FISH.keySet().forEach(species -> food.add(FishStacks.of(species, species.biology().typicalLength())));
-        return food;
+        FISH.keySet().forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
+        return stacks;
     }
 
     /** Dispensers empty our buckets as they empty vanilla's. Runs once all items exist. */

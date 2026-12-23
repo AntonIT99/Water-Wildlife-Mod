@@ -46,7 +46,8 @@ code against one version; `./gradlew build` checks both.
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `spawning.disableVanillaFish` | `false` | Stops cod, salmon, tropical fish and pufferfish from spawning naturally. The rod then catches them only where no fish of this mod lives. Existing fish, spawn eggs, buckets, spawners and commands are unaffected. |
+| `spawning.disableAllOtherAquaticSpawns` | `false` | Stops every aquatic mob but ours from spawning naturally in the Overworld, those of other mods included: all that spawns in water, so drowned and guardians too, and turtles. The rod then catches other fish only where no fish of this mod lives. Existing mobs, spawn eggs, buckets, spawners and commands are unaffected. |
+| `spawning.disableVanilla.<mob>` | `false` | The same for one vanilla mob, in every dimension: `cod`, `salmon`, `tropical_fish`, `pufferfish`, `squid`, `glow_squid`, `dolphin`, `axolotl`, `turtle`, `drowned` or `guardian`. |
 | `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
 | `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
@@ -258,7 +259,7 @@ and startles the others. 15 of 100 bites are no fish but vanilla's junk and trea
 
 Where no fish is near, vanilla's trail comes as usual. What was a fish in vanilla's table is then drawn from the
 species of that water, by the same community the spawner uses; those at rest at that hour bite five times less.
-Half of these fish stay vanilla's, or none with `disableVanillaFish`. Where none of our species live, the catch is
+Half of these fish stay vanilla's, or none of a kind whose spawning the config turns off. Where none of our species live, the catch is
 vanilla's.
 
 **Buckets.** A water bucket picks up a fish of up to 40 cm, with its length, health, hunger and name. Set free, it

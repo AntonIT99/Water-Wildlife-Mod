@@ -19,6 +19,11 @@ Waters that remember.
 - Animals settle only in the Overworld now. `additionalDimensions` in the config adds dimensions of other mods; buckets and
   spawn eggs work everywhere.
 - A section `populations` in the config with an option for all of this, also to turn it off or to make it harsher.
+- Three creative tabs of our own: spawn eggs, buckets, and the catch with the field guide. The items have left vanilla's tabs.
+- The config turns off the natural spawning of each vanilla aquatic mob by itself, in the section `spawning.disableVanilla`.
+  This replaces `disableVanillaFish`, which has to be set anew: turn off `cod`, `salmon`, `tropical_fish` and `pufferfish`.
+- `disableAllOtherAquaticSpawns` in the config leaves the Overworld's waters to this mod's animals alone, those of other mods
+  included.
 - Existing worlds start with full waters. Their lakes may hold other species than before.
 
 New animals in fresh water: six fish of Japan, China and India.

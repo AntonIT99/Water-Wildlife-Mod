@@ -16,12 +16,15 @@ import com.wolffsmod.waterwildlife.item.Fillets;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.TestPlayers;
+import com.wolffsmod.waterwildlife.platform.TestSpawns;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.world.ChosenRealms;
+import com.wolffsmod.waterwildlife.world.OtherAquatics;
 import com.wolffsmod.waterwildlife.world.Populations;
+import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -41,6 +44,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -704,6 +708,61 @@ public final class WildlifeGameTests
     private static int settledAround(ServerLevel level, ServerPlayer player, WildSpecies species)
     {
         return WildlifeSpawner.of(level).report(level, player).counts().getOrDefault(species.id(), 0);
+    }
+
+    /** Other aquatic mobs stay away if the config says so, but not what someone puts there, and never ours. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void otherAquaticMobsCanBeTurnedOff(GameTestHelper helper)
+    {
+        TestSpawns.withConfig(() -> turnOffOtherAquaticMobs(helper));
+        helper.succeed();
+    }
+
+    private static void turnOffOtherAquaticMobs(GameTestHelper helper)
+    {
+        for (VanillaAquatic mob : VanillaAquatic.values())
+            assertSpawns(helper, mob.type(), true);
+        try
+        {
+            for (VanillaAquatic mob : VanillaAquatic.values())
+            {
+                TestSpawns.disable(mob, true);
+                for (VanillaAquatic other : VanillaAquatic.values())
+                    assertSpawns(helper, other.type(), other != mob);
+                TestSpawns.disable(mob, false);
+            }
+            TestSpawns.disable(VanillaAquatic.COD, true);
+            helper.assertTrue(OtherAquatics.isCatchDisabled(new ItemStack(Items.COD), helper.getLevel()), "The rod still catches cod");
+            helper.assertTrue(!OtherAquatics.isCatchDisabled(new ItemStack(Items.SALMON), helper.getLevel()), "The rod catches no salmon");
+            TestSpawns.disable(VanillaAquatic.COD, false);
+
+            TestSpawns.disableAllOthers(true);
+            for (VanillaAquatic mob : VanillaAquatic.values())
+                assertSpawns(helper, mob.type(), false);
+            assertSpawns(helper, species("european_perch").type().get(), true);
+            assertSpawns(helper, EntityType.COW, true);
+            assertSpawns(helper, EntityType.ZOMBIE, true);
+            helper.assertTrue(!OtherAquatics.isSpawnDisabled(EntityType.COD, helper.getLevel().getServer().getLevel(Level.NETHER)), "It reaches beyond the Overworld");
+        }
+        finally
+        {
+            TestSpawns.disableAllOthers(false);
+            for (VanillaAquatic mob : VanillaAquatic.values())
+                TestSpawns.disable(mob, false);
+        }
+    }
+
+    private static void assertSpawns(GameTestHelper helper, EntityType<? extends Mob> type, boolean expected)
+    {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(MIDDLE);
+        Mob mob = type.create(level);
+        mob.moveTo(Vec3.atCenterOf(pos));
+        helper.assertTrue(TestSpawns.isDrawn(type, level, pos) == expected, type + (expected ? " is not drawn" : " is still drawn"));
+        for (MobSpawnType reason : List.of(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION))
+            helper.assertTrue(TestSpawns.isRefused(mob, level, reason) != expected, type + (expected ? " is refused for " : " may still appear for ") + reason);
+        for (MobSpawnType reason : List.of(MobSpawnType.SPAWNER, MobSpawnType.SPAWN_EGG))
+            helper.assertTrue(!TestSpawns.isRefused(mob, level, reason), type + " is refused for " + reason);
     }
 
     /** On a server without a player nothing spawns, so this one gets a player and a lake. */

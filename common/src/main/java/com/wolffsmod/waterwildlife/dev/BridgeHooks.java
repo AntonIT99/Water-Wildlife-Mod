@@ -11,7 +11,7 @@ import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
-import com.wolffsmod.waterwildlife.world.VanillaFish;
+import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import dev.testbridge.api.ArrayBuilder;
 import dev.testbridge.api.StateBuilder;
@@ -37,6 +37,7 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -60,7 +61,8 @@ public final class BridgeHooks
     {
         TestBridge.registerStateSource(WaterWildlife.MOD_ID, state ->
         {
-            state.put("disableVanillaFish", WildlifeConfig.disableVanillaFish());
+            state.put("disableAllOtherAquaticSpawns", WildlifeConfig.disableAllOtherAquaticSpawns());
+            state.array("disabledVanilla", disabled -> Arrays.stream(VanillaAquatic.values()).filter(WildlifeConfig::disablesVanilla).forEach(one -> disabled.add(one.id())));
             state.array("carried", BridgeHooks::describeInventory);
             state.object("bobber", BridgeHooks::describeBobber);
             state.object("creatures", creatures -> count().forEach((type, amount) -> creatures.put(type, (long) amount)));
@@ -277,7 +279,7 @@ public final class BridgeHooks
         for (Entity entity : Minecraft.getInstance().level.entitiesForRendering())
         {
             var id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
-            if (id.getNamespace().equals(WaterWildlife.MOD_ID) || VanillaFish.types().contains(entity.getType()))
+            if (id.getNamespace().equals(WaterWildlife.MOD_ID) || VanillaAquatic.of(entity.getType()) != null)
                 counts.merge(id.toString(), 1, Integer::sum);
         }
         return counts;

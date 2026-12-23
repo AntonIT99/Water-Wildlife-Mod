@@ -7,6 +7,7 @@ import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.FishingLoot;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import com.wolffsmod.waterwildlife.world.OtherAquatics;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 
@@ -103,11 +104,12 @@ public final class Catches
         chances.values().removeIf(chance -> chance <= 0.0);
         if (chances.isEmpty())
             return loot;
-        double vanilla = WildlifeConfig.disableVanillaFish() ? 0.0 : VANILLA_FISH;
         List<ItemStack> caught = new ArrayList<>();
         for (ItemStack stack : loot)
         {
-            WildSpecies species = stack.is(ItemTags.FISHES) && random.nextDouble() >= vanilla ? BaitDraw.draw(chances, random.nextDouble()) : null;
+            WildSpecies species = stack.is(ItemTags.FISHES) && random.nextDouble() >= (OtherAquatics.isCatchDisabled(stack, level) ? 0.0 : VANILLA_FISH)
+                ? BaitDraw.draw(chances, random.nextDouble())
+                : null;
             if (species == null)
             {
                 caught.add(stack);

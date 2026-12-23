@@ -1,17 +1,21 @@
 package com.wolffsmod.waterwildlife.platform;
 
+import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /** The common config, waterwildlife-common.toml. Keep names, defaults and comments equal in both versions. */
 public final class WildlifeConfig
 {
     static final ModConfigSpec SPEC;
 
-    private static final ModConfigSpec.BooleanValue DISABLE_VANILLA_FISH;
+    static final ModConfigSpec.BooleanValue DISABLE_ALL_OTHER_AQUATIC_SPAWNS;
+    static final Map<VanillaAquatic, ModConfigSpec.BooleanValue> DISABLE_VANILLA = new EnumMap<>(VanillaAquatic.class);
     private static final ModConfigSpec.IntValue MAX_ANIMALS_PER_PLAYER;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ModConfigSpec.BooleanValue NATIVE_REGIONS;
@@ -31,8 +35,11 @@ public final class WildlifeConfig
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("spawning");
-        DISABLE_VANILLA_FISH = builder.comment("Stop vanilla cod, salmon, tropical fish and pufferfish from spawning naturally.", "The rod then catches them only where no fish of this mod lives.",
-            "Fish already in the world, spawn eggs, buckets, spawners and commands are not affected.").define("disableVanillaFish", false);
+        DISABLE_ALL_OTHER_AQUATIC_SPAWNS = builder
+            .comment("Stop every aquatic mob that is not of this mod from spawning naturally in the Overworld, those of other mods included.",
+                "That is all that spawns in water, so drowned and guardians too, and turtles. The options in disableVanilla then make no difference there.",
+                "The rod then catches other fish only where no fish of this mod lives.", "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.")
+            .define("disableAllOtherAquaticSpawns", false);
         MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
             "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 100, 0, 400);
         ADDITIONAL_DIMENSIONS = builder
@@ -45,6 +52,11 @@ public final class WildlifeConfig
             .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
                 "Changing it changes which fish live where, in existing worlds too.")
             .defineInRange("nativeRegionSize", 1500, 512, 100000);
+        builder.comment("Stop single vanilla mobs from spawning naturally, in every dimension. The rod then catches such a fish only where no fish of this mod lives.",
+            "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.").push("disableVanilla");
+        for (VanillaAquatic mob : VanillaAquatic.values())
+            DISABLE_VANILLA.put(mob, builder.define(mob.id(), false));
+        builder.pop();
         builder.pop();
         builder.comment("Waters remember how many animals players take, and recover over the following days.").push("populations");
         POPULATIONS_ENABLED = builder.comment("If false, whatever is caught is simply replaced.").define("enabled", true);
@@ -67,9 +79,14 @@ public final class WildlifeConfig
     private WildlifeConfig()
     {}
 
-    public static boolean disableVanillaFish()
+    public static boolean disableAllOtherAquaticSpawns()
     {
-        return DISABLE_VANILLA_FISH.get();
+        return DISABLE_ALL_OTHER_AQUATIC_SPAWNS.get();
+    }
+
+    public static boolean disablesVanilla(VanillaAquatic mob)
+    {
+        return DISABLE_VANILLA.get(mob).get();
     }
 
     public static int maxAnimalsPerPlayer()
