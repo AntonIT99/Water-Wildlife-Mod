@@ -1022,6 +1022,105 @@ public final class Species
 
     public static final FieldNotes WELS_CATFISH_NOTES = new FieldNotes(0, 30, Food.FISH, Food.FROGS);
 
+    /**
+     * Length-weight relationship from FishBase, species 2, which gives 60 cm without the tail fin as the longest and
+     * maturity at 18.6 cm. Active by day. Breeding males are flushed with red, and males grow larger than females, so
+     * large fish are males here; from what length is an estimate, and so are typical length, speeds and size of shoals.
+     */
+    public static final FishBiology NILE_TILAPIA = new FishBiology("Oreochromis niloticus", 28.0, 24.0, 8.0, 60.0, 0.01778, 2.99, 0.7, 8.0, FishBiology.NEVER_SOLITARY, 14, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.163, 0.184, 32.0, null);
+
+    /**
+     * The Nile, the lakes of East Africa and the rivers of the savannas to Senegal. Waters of savannas and deserts, whose
+     * fish all begin at 1.3, above those of the jungle. The plentiful fish there, so that hunters and loners do not fill
+     * a water by themselves.
+     */
+    public static final Habitat NILE_TILAPIA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.8), 1.0, 1.3, 2.5, 60, 1, 0.4, 12.0, 5, 12)
+        .nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes NILE_TILAPIA_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship from FishBase, species 4479, which gives 105 cm to the fork as the longest and maturity
+     * at 39.8 cm. All but the largest roam in schools of equal size. Prey measured 10 to 46 % of its length, mostly up to
+     * 40 %, on average 20 (Lake Kariba, Malilangwe reservoir). Hunting by sight in the day follows a close relative. From
+     * what length alone, size of schools, speeds, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology AFRICAN_TIGERFISH = new FishBiology("Hydrocynus vittatus", 50.0, 42.0, 15.0, 105.0, 0.01047, 3.03, 1.1, 10.0, 70.0, 7, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.138, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.025, 1.0, 0.5));
+
+    /**
+     * Large rivers and lakes from the Niger and the Nile to the Zambezi, in well oxygenated open water. A hunter in schools,
+     * so it takes the room of the large fish, as the barracuda does. How plentiful it is, is an estimate.
+     */
+    public static final Habitat AFRICAN_TIGERFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.8, 1.3, 2.5, 200, 2, 0.6, 8.0, 3, 6)
+        .nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes AFRICAN_TIGERFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and longest length from FishBase, species 347: commonly 100 cm without the tail fin, up to
+     * 200. Fished waters hold mostly smaller ones. Most stay near the bottom and feed by day and night (Goudswaard et al.
+     * 2004, Lake Victoria). Prey rarely exceeds 18 % of its length in Lake Chad, where much of it has spines; the 30 %
+     * here, speeds, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology NILE_PERCH = new FishBiology("Lates niloticus", 100.0, 80.0, 25.0, 200.0, 0.00977, 3.0, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.156, 0.128, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.8, 0.6));
+
+    /** Large rivers and lakes from Senegal to the Nile. Rarer than its prey, and only where it has room; an estimate. */
+    public static final Habitat NILE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 1.0), 0.65, 1.3, 2.5, 350, 3, 1.5, 30.0, 1, 1).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes NILE_PERCH_NOTES = new FieldNotes(10, 60, Food.FISH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship from FishBase, species 1934: commonly 90 cm, up to 170. Active at night. It takes most of
+     * its oxygen from the water and can live without a breath of air while that is good; young ones in tanks came up once in
+     * one or two minutes. Every four minutes, speeds and typical length are estimates. It eats whatever it finds, so fish
+     * are only one part of its food and it does not hunt here.
+     */
+    public static final FishBiology AFRICAN_SHARPTOOTH_CATFISH = new FishBiology("Clarias gariepinus", 80.0, 65.0, 20.0, 170.0, 0.00776, 2.97, 0.4, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.161, 0.062, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240);
+
+    /**
+     * Almost all fresh waters of Africa, and those from Jordan to southern Turkey. Best in calm and muddy ones, even in
+     * pools that nearly dry out. How plentiful it is, is an estimate.
+     */
+    public static final Habitat AFRICAN_SHARPTOOTH_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.5, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.35), 0.85, 1.3, 2.5, 80, 1,
+        0.8, 20.0, 1, 1).nativeTo(Realm.AFRICA, Realm.ASIA);
+
+    public static final FieldNotes AFRICAN_SHARPTOOTH_CATFISH_NOTES = new FieldNotes(0, 80, Food.INVERTEBRATES, Food.FISH, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * Length-weight relationship from FishBase, species 8603, which gives 11.9 cm without the tail fin as the longest and
+     * lists it under the genus Rubricatochromis, split from Hemichromis in 2022. Pairs live by themselves and both parents
+     * guard the young; both turn red then, so the sexes look alike. Speeds and size of groups are estimates.
+     */
+    public static final FishBiology AFRICAN_JEWELFISH = new FishBiology("Rubricatochromis letourneuxi", 8.0, 7.5, 3.0, 14.0, 0.01738, 3.03, 0.9, 10.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.144, 0.185, FishBiology.ONE_COLOUR, null);
+
+    /** Still and slow waters of the savannas from the Nile to Senegal, among plants near the shore. How plentiful it is, is an estimate. */
+    public static final Habitat AFRICAN_JEWELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.3), 0.85, 1.3, 2.5, 30, 1, 0.4, 5.0, 2,
+        4).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes AFRICAN_JEWELFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship from FishBase, species 2085, which gives 35 cm without the tail fin as the longest. Feeds
+     * mostly at night, near the bottom. The anal fin of males has an indented edge, too small a difference for a dress of
+     * its own. Typical length, speeds and size of groups are estimates.
+     */
+    public static final FishBiology ELEPHANTNOSE_FISH = new FishBiology("Gnathonemus petersii", 22.0, 20.0, 8.0, 36.0, 0.01259, 2.86, 0.5, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.096, 0.10, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Muddy, slow rivers and pools with cover from the Niger to the Congo. It is the plentiful one on the bottom, so that
+     * the large catfish do not have it to themselves. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ELEPHANTNOSE_FISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.8), 1.0, 1.3, 2.5, 100, 2, 1.0,
+        15.0, 2, 4).nativeTo(Realm.AFRICA);
+
+    public static final FieldNotes ELEPHANTNOSE_FISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES);
+
     private Species()
     {}
 }

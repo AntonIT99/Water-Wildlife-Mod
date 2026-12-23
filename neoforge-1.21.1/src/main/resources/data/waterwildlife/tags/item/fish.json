@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:african_jewelfish",
+    "waterwildlife:african_sharptooth_catfish",
+    "waterwildlife:african_tigerfish",
     "waterwildlife:amur_carp",
     "waterwildlife:arapaima",
     "waterwildlife:atlantic_herring",
@@ -19,6 +22,7 @@
     "waterwildlife:cuckoo_wrasse",
     "waterwildlife:dash_and_dot_goatfish",
     "waterwildlife:dusky_grouper",
+    "waterwildlife:elephantnose_fish",
     "waterwildlife:emperor_angelfish",
     "waterwildlife:european_perch",
     "waterwildlife:european_seabass",
@@ -36,6 +40,8 @@
     "waterwildlife:mediterranean_rainbow_wrasse",
     "waterwildlife:moorish_idol",
     "waterwildlife:neon_tetra",
+    "waterwildlife:nile_perch",
+    "waterwildlife:nile_tilapia",
     "waterwildlife:northern_pike",
     "waterwildlife:ocellaris_clownfish",
     "waterwildlife:oriental_sweetlips",

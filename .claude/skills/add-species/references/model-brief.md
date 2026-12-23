@@ -72,6 +72,8 @@ ANIMATIONS, seamless loops, named animation.`<name>`.idle / swim / dart / flop:
   second. `<How this species swims: stiff front, whole body like an eel, …>`
 - dart: fleeing, about 6 beats per second, larger amplitude, dorsal fin folded, pectorals pressed to the body.
 - flop: out of water, on its side (root rolled 90 degrees about Z), beating hard.
+- `<Only for hunters and fish that breathe air:>` gape: the pose with the mouth open, held with the bone `jaw`, as
+  `tools/species/arapaima.py` does. The game looks for it by that name.
 `<Slower beats for a large animal.>`
 
 HOW TO WORK: render the real exported files with preview.py: side, front, top, below, three-quarter views

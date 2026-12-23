@@ -200,6 +200,23 @@ public final class WildlifeItems
     public static final Supplier<Item> WELS_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("wels_catfish_spawn_egg", WildlifeEntities.WELS_CATFISH, Species.WELS_CATFISH.scientificName(), 0x3F4238,
         0xB9AE8A);
 
+    public static final Supplier<Item> NILE_TILAPIA_SPAWN_EGG = ItemRegistry.spawnEgg("nile_tilapia_spawn_egg", WildlifeEntities.NILE_TILAPIA, Species.NILE_TILAPIA.scientificName(), 0x8A8A6E,
+        0xB5655E);
+
+    public static final Supplier<Item> AFRICAN_TIGERFISH_SPAWN_EGG = ItemRegistry.spawnEgg("african_tigerfish_spawn_egg", WildlifeEntities.AFRICAN_TIGERFISH,
+        Species.AFRICAN_TIGERFISH.scientificName(), 0xC9D0CE, 0xE8641E);
+
+    public static final Supplier<Item> NILE_PERCH_SPAWN_EGG = ItemRegistry.spawnEgg("nile_perch_spawn_egg", WildlifeEntities.NILE_PERCH, Species.NILE_PERCH.scientificName(), 0x8E958F, 0x2F3431);
+
+    public static final Supplier<Item> AFRICAN_SHARPTOOTH_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("african_sharptooth_catfish_spawn_egg", WildlifeEntities.AFRICAN_SHARPTOOTH_CATFISH,
+        Species.AFRICAN_SHARPTOOTH_CATFISH.scientificName(), 0x4A4C44, 0xD8D0BC);
+
+    public static final Supplier<Item> AFRICAN_JEWELFISH_SPAWN_EGG = ItemRegistry.spawnEgg("african_jewelfish_spawn_egg", WildlifeEntities.AFRICAN_JEWELFISH,
+        Species.AFRICAN_JEWELFISH.scientificName(), 0xA52A1E, 0x3FD0C9);
+
+    public static final Supplier<Item> ELEPHANTNOSE_FISH_SPAWN_EGG = ItemRegistry.spawnEgg("elephantnose_fish_spawn_egg", WildlifeEntities.ELEPHANTNOSE_FISH,
+        Species.ELEPHANTNOSE_FISH.scientificName(), 0x33292B, 0xE9E2D2);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -282,6 +299,7 @@ public final class WildlifeItems
             EUROPEAN_SEABASS_SPAWN_EGG, POLLACK_SPAWN_EGG, SEA_GOLDIE_SPAWN_EGG, POWDER_BLUE_TANG_SPAWN_EGG, COMMON_BLUESTRIPE_SNAPPER_SPAWN_EGG, ORIENTAL_SWEETLIPS_SPAWN_EGG, CORAL_HIND_SPAWN_EGG,
             DASH_AND_DOT_GOATFISH_SPAWN_EGG, GARIBALDI_SPAWN_EGG, CALIFORNIA_SHEEPHEAD_SPAWN_EGG, COPPER_ROCKFISH_SPAWN_EGG, LINGCOD_SPAWN_EGG, YELLOWFIN_TUNA_SPAWN_EGG, AYU_SPAWN_EGG,
             POND_LOACH_SPAWN_EGG, AMUR_CARP_SPAWN_EGG, CHINESE_PERCH_SPAWN_EGG, ZEBRAFISH_SPAWN_EGG, GOLDEN_MAHSEER_SPAWN_EGG, BROWN_TROUT_SPAWN_EGG, GUDGEON_SPAWN_EGG, TENCH_SPAWN_EGG,
-            COMMON_BREAM_SPAWN_EGG, ZANDER_SPAWN_EGG, WELS_CATFISH_SPAWN_EGG);
+            COMMON_BREAM_SPAWN_EGG, ZANDER_SPAWN_EGG, WELS_CATFISH_SPAWN_EGG, NILE_TILAPIA_SPAWN_EGG, AFRICAN_TIGERFISH_SPAWN_EGG, NILE_PERCH_SPAWN_EGG, AFRICAN_SHARPTOOTH_CATFISH_SPAWN_EGG,
+            AFRICAN_JEWELFISH_SPAWN_EGG, ELEPHANTNOSE_FISH_SPAWN_EGG);
     }
 }

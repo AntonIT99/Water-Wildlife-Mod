@@ -234,12 +234,24 @@ public final class WildlifeGameTests
         });
     }
 
-    /** It starts at the bottom and is due for a breath. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
     public static void anArapaimaComesUpForAir(GameTestHelper helper)
     {
+        comesUpForAir(helper, "arapaima", 100.0);
+    }
+
+    /** It rests by day, and has to breathe all the same. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void aRestingCatfishComesUpForAir(GameTestHelper helper)
+    {
+        comesUpForAir(helper, "african_sharptooth_catfish", 60.0);
+    }
+
+    /** It starts at the bottom and is due for a breath. */
+    private static void comesUpForAir(GameTestHelper helper, String species, double length)
+    {
         fill(helper);
-        WildFish fish = add(helper.getLevel(), species("arapaima"), helper.absoluteVec(new Vec3(10.5, 2.2, 10.5)), 100.0);
+        WildFish fish = add(helper.getLevel(), species(species), helper.absoluteVec(new Vec3(10.5, 2.2, 10.5)), length);
         fish.runOutOfAir();
         double surface = helper.absoluteVec(new Vec3(0.0, 5.8, 0.0)).y;
         double[] highest = {Double.NEGATIVE_INFINITY};

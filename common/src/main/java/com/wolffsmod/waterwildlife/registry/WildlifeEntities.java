@@ -1,6 +1,9 @@
 package com.wolffsmod.waterwildlife.registry;
 
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.entity.AfricanJewelfish;
+import com.wolffsmod.waterwildlife.entity.AfricanSharptoothCatfish;
+import com.wolffsmod.waterwildlife.entity.AfricanTigerfish;
 import com.wolffsmod.waterwildlife.entity.AmurCarp;
 import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
@@ -20,6 +23,7 @@ import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
 import com.wolffsmod.waterwildlife.entity.DashAndDotGoatfish;
 import com.wolffsmod.waterwildlife.entity.DuskyGrouper;
+import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
@@ -37,6 +41,8 @@ import com.wolffsmod.waterwildlife.entity.MediterraneanMoray;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
+import com.wolffsmod.waterwildlife.entity.NilePerch;
+import com.wolffsmod.waterwildlife.entity.NileTilapia;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OrientalSweetlips;
@@ -148,6 +154,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<CommonBream>> COMMON_BREAM = fish("common_bream", CommonBream::new, 0.26F, 0.17F);
     public static final Supplier<EntityType<Zander>> ZANDER = fish("zander", Zander::new, 0.39F, 0.14F);
     public static final Supplier<EntityType<WelsCatfish>> WELS_CATFISH = fish("wels_catfish", WelsCatfish::new, 0.98F, 0.28F);
+    public static final Supplier<EntityType<NileTilapia>> NILE_TILAPIA = fish("nile_tilapia", NileTilapia::new, 0.18F, 0.12F);
+    public static final Supplier<EntityType<AfricanTigerfish>> AFRICAN_TIGERFISH = fish("african_tigerfish", AfricanTigerfish::new, 0.325F, 0.143F);
+    public static final Supplier<EntityType<NilePerch>> NILE_PERCH = fish("nile_perch", NilePerch::new, 0.65F, 0.35F);
+    public static final Supplier<EntityType<AfricanSharptoothCatfish>> AFRICAN_SHARPTOOTH_CATFISH = fish("african_sharptooth_catfish", AfricanSharptoothCatfish::new, 0.52F, 0.14F);
+    public static final Supplier<EntityType<AfricanJewelfish>> AFRICAN_JEWELFISH = fish("african_jewelfish", AfricanJewelfish::new, 0.052F, 0.031F);
+    public static final Supplier<EntityType<ElephantnoseFish>> ELEPHANTNOSE_FISH = fish("elephantnose_fish", ElephantnoseFish::new, 0.14F, 0.058F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -214,7 +226,14 @@ public final class WildlifeEntities
         new WildSpecies("tench", TENCH, Species.TENCH, Species.TENCH_HABITAT, Species.TENCH_NOTES),
         new WildSpecies("common_bream", COMMON_BREAM, Species.COMMON_BREAM, Species.COMMON_BREAM_HABITAT, Species.COMMON_BREAM_NOTES),
         new WildSpecies("zander", ZANDER, Species.ZANDER, Species.ZANDER_HABITAT, Species.ZANDER_NOTES),
-        new WildSpecies("wels_catfish", WELS_CATFISH, Species.WELS_CATFISH, Species.WELS_CATFISH_HABITAT, Species.WELS_CATFISH_NOTES));
+        new WildSpecies("wels_catfish", WELS_CATFISH, Species.WELS_CATFISH, Species.WELS_CATFISH_HABITAT, Species.WELS_CATFISH_NOTES),
+        new WildSpecies("nile_tilapia", NILE_TILAPIA, Species.NILE_TILAPIA, Species.NILE_TILAPIA_HABITAT, Species.NILE_TILAPIA_NOTES),
+        new WildSpecies("african_tigerfish", AFRICAN_TIGERFISH, Species.AFRICAN_TIGERFISH, Species.AFRICAN_TIGERFISH_HABITAT, Species.AFRICAN_TIGERFISH_NOTES),
+        new WildSpecies("nile_perch", NILE_PERCH, Species.NILE_PERCH, Species.NILE_PERCH_HABITAT, Species.NILE_PERCH_NOTES),
+        new WildSpecies("african_sharptooth_catfish", AFRICAN_SHARPTOOTH_CATFISH, Species.AFRICAN_SHARPTOOTH_CATFISH, Species.AFRICAN_SHARPTOOTH_CATFISH_HABITAT,
+            Species.AFRICAN_SHARPTOOTH_CATFISH_NOTES),
+        new WildSpecies("african_jewelfish", AFRICAN_JEWELFISH, Species.AFRICAN_JEWELFISH, Species.AFRICAN_JEWELFISH_HABITAT, Species.AFRICAN_JEWELFISH_NOTES),
+        new WildSpecies("elephantnose_fish", ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH, Species.ELEPHANTNOSE_FISH_HABITAT, Species.ELEPHANTNOSE_FISH_NOTES));
 
     private WildlifeEntities()
     {}
@@ -308,6 +327,12 @@ public final class WildlifeEntities
         sink.accept(COMMON_BREAM.get(), WildFish.createAttributes().build());
         sink.accept(ZANDER.get(), WildFish.createAttributes().build());
         sink.accept(WELS_CATFISH.get(), WildFish.createAttributes().build());
+        sink.accept(NILE_TILAPIA.get(), WildFish.createAttributes().build());
+        sink.accept(AFRICAN_TIGERFISH.get(), WildFish.createAttributes().build());
+        sink.accept(NILE_PERCH.get(), WildFish.createAttributes().build());
+        sink.accept(AFRICAN_SHARPTOOTH_CATFISH.get(), WildFish.createAttributes().build());
+        sink.accept(AFRICAN_JEWELFISH.get(), WildFish.createAttributes().build());
+        sink.accept(ELEPHANTNOSE_FISH.get(), WildFish.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -376,6 +401,12 @@ public final class WildlifeEntities
         sink.register(COMMON_BREAM.get(), OpenWater::canSpawn);
         sink.register(ZANDER.get(), OpenWater::canSpawn);
         sink.register(WELS_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(NILE_TILAPIA.get(), OpenWater::canSpawn);
+        sink.register(AFRICAN_TIGERFISH.get(), OpenWater::canSpawn);
+        sink.register(NILE_PERCH.get(), OpenWater::canSpawn);
+        sink.register(AFRICAN_SHARPTOOTH_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(AFRICAN_JEWELFISH.get(), OpenWater::canSpawn);
+        sink.register(ELEPHANTNOSE_FISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

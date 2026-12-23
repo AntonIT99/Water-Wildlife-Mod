@@ -417,4 +417,21 @@ class EcologyTest
                 crowded += entry.getKey().id().equals("brown_trout") && entry.getValue() > 0.5 ? 1 : 0;
         assertTrue(crowded < 20, crowded + " of 1000 streams");
     }
+
+    /** A desert river averages about 1.6, a wide savanna or desert 2. */
+    @Test
+    void africanFishKeepToHotFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.NILE_TILAPIA_HABITAT, Species.AFRICAN_TIGERFISH_HABITAT, Species.NILE_PERCH_HABITAT, Species.AFRICAN_SHARPTOOTH_CATFISH_HABITAT,
+            Species.AFRICAN_JEWELFISH_HABITAT, Species.ELEPHANTNOSE_FISH_HABITAT))
+        {
+            for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.RIVER})
+            {
+                assertTrue(habitat.accepts(kind, 1.6, 1000) && habitat.accepts(kind, 2.0, 1000));
+                // Plains, jungle and warm swamps
+                assertFalse(habitat.accepts(kind, 0.8, 1000) || habitat.accepts(kind, 0.95, 1000) || habitat.accepts(kind, 1.2, 1000));
+            }
+            assertFalse(habitat.accepts(WaterKind.COAST, 1.6, 1000) || habitat.accepts(WaterKind.SEA, 1.6, 1000));
+        }
+    }
 }

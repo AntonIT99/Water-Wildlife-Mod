@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:african_jewelfish_bucket",
+    "waterwildlife:african_sharptooth_catfish_bucket",
+    "waterwildlife:african_tigerfish_bucket",
     "waterwildlife:amur_carp_bucket",
     "waterwildlife:arapaima_bucket",
     "waterwildlife:atlantic_herring_bucket",
@@ -20,6 +23,7 @@
     "waterwildlife:cuckoo_wrasse_bucket",
     "waterwildlife:dash_and_dot_goatfish_bucket",
     "waterwildlife:dusky_grouper_bucket",
+    "waterwildlife:elephantnose_fish_bucket",
     "waterwildlife:emperor_angelfish_bucket",
     "waterwildlife:european_perch_bucket",
     "waterwildlife:european_seabass_bucket",
@@ -37,6 +41,8 @@
     "waterwildlife:mediterranean_rainbow_wrasse_bucket",
     "waterwildlife:moorish_idol_bucket",
     "waterwildlife:neon_tetra_bucket",
+    "waterwildlife:nile_perch_bucket",
+    "waterwildlife:nile_tilapia_bucket",
     "waterwildlife:northern_pike_bucket",
     "waterwildlife:ocellaris_clownfish_bucket",
     "waterwildlife:oriental_sweetlips_bucket",

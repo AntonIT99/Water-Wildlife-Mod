@@ -28,6 +28,15 @@ New animals in fresh water: six fish of Japan, China and India.
 - Zebrafish: tiny striped shoals in the waters of the jungle.
 - Golden mahseer: a mighty carp with golden scales, in jungle rivers.
 
+New animals in the fresh waters of savannas and deserts: six fish of Africa.
+
+- Nile tilapia: large shoals that graze on algae. From 32 cm they are males flushed with red.
+- African tigerfish: striped hunters with long teeth that roam open water in schools.
+- Nile perch: a lone hunter of large rivers and lakes, up to 2 m long.
+- African sharptooth catfish: searches the bottom at night and comes up for air.
+- African jewelfish: small and red, with rows of blue dots.
+- Elephantnose fish: feels its way over the bottom at night with weak electric pulses.
+
 ## 0.3.0 – not published yet
 
 The field guide.

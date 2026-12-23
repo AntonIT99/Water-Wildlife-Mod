@@ -13,6 +13,15 @@
     "frame": "challenge"
   },
   "criteria": {
+    "african_jewelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "african_sharptooth_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "african_tigerfish": {
+      "trigger": "minecraft:impossible"
+    },
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
@@ -70,6 +79,9 @@
     "dusky_grouper": {
       "trigger": "minecraft:impossible"
     },
+    "elephantnose_fish": {
+      "trigger": "minecraft:impossible"
+    },
     "emperor_angelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -119,6 +131,12 @@
       "trigger": "minecraft:impossible"
     },
     "neon_tetra": {
+      "trigger": "minecraft:impossible"
+    },
+    "nile_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "nile_tilapia": {
       "trigger": "minecraft:impossible"
     },
     "northern_pike": {

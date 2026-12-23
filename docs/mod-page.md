@@ -79,6 +79,12 @@ machines: just vanilla waters that feel alive.
 | Common bream, *Abramis brama* | Cold and temperate lakes, rivers and swamps, near the bottom | 15–75 cm |
 | Zander, *Sander lucioperca* | Cold and temperate lakes and rivers, near the bottom | 20–110 cm |
 | Wels catfish, *Silurus glanis* | Temperate rivers, lakes and swamps, near the bottom, at night | 40–250 cm |
+| Nile tilapia, *Oreochromis niloticus* | Savanna and desert rivers, lakes and swamps | 8–60 cm |
+| African tigerfish, *Hydrocynus vittatus* | Savanna and desert rivers and lakes, in open water | 15–105 cm |
+| Nile perch, *Lates niloticus* | Large savanna and desert rivers and lakes | 25–200 cm |
+| African sharptooth catfish, *Clarias gariepinus* | Savanna and desert rivers, lakes and swamps, near the bottom | 20–170 cm |
+| African jewelfish, *Rubricatochromis letourneuxi* | Savanna and desert lakes, swamps and rivers, near the bottom | 3–14 cm |
+| Elephantnose fish, *Gnathonemus petersii* | Savanna and desert rivers, swamps and lakes, near the bottom | 8–36 cm |
 
 More are on the way.
 

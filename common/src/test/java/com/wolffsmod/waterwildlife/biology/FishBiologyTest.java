@@ -92,6 +92,29 @@ class FishBiologyTest
         assertTrue(Species.ARAPAIMA.massKilograms(250.0) > 100.0 && Species.ARAPAIMA.massKilograms(250.0) < 200.0);
     }
 
+    @Test
+    void africanFishWeighWhatFishBaseSays()
+    {
+        assertEquals(0.465, Species.NILE_TILAPIA.massKilograms(30.0), 0.005);
+        assertEquals(1.47, Species.AFRICAN_TIGERFISH.massKilograms(50.0), 0.02);
+        assertEquals(9.77, Species.NILE_PERCH.massKilograms(100.0), 0.01);
+        assertEquals(0.0095, Species.AFRICAN_JEWELFISH.massKilograms(8.0), 0.0002);
+        assertEquals(0.066, Species.ELEPHANTNOSE_FISH.massKilograms(20.0), 0.001);
+        // The heaviest on record weighed 4.3, 28, 200 and 60 kg.
+        assertTrue(Species.NILE_TILAPIA.massKilograms(60.0) < 4.3);
+        assertTrue(Species.AFRICAN_TIGERFISH.massKilograms(105.0) < 28.0);
+        assertTrue(Species.NILE_PERCH.massKilograms(200.0) < 200.0);
+        assertTrue(Species.AFRICAN_SHARPTOOTH_CATFISH.massKilograms(170.0) < 60.0);
+    }
+
+    /** Else the tilapia, on which the large hunters live, would be safe from them. */
+    @Test
+    void africanHuntersFindPrey()
+    {
+        assertTrue(Species.NILE_PERCH.hunting().suits(Species.NILE_PERCH.typicalLength(), Species.NILE_TILAPIA.typicalLength()));
+        assertTrue(Species.AFRICAN_TIGERFISH.hunting().suits(Species.AFRICAN_TIGERFISH.typicalLength(), Species.AFRICAN_JEWELFISH.typicalLength()));
+    }
+
     /** Else a shoal of piranhas would empty a stream of its tetras within minutes. */
     @Test
     void tetrasAreTooSmallForMostHunters()

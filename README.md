@@ -167,6 +167,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Common bream, *Abramis brama* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 15–75 cm, mostly around 38 | Groups of 4–7 near the bottom, by day and by night |
 | Zander, *Sander lucioperca* | Lakes and rivers of cold and temperate climates, from 3 m of depth | 20–110 cm, mostly around 50 | Alone near the bottom, by day and by night. Hunts fish up to 40 % of its own length |
 | Wels catfish, *Silurus glanis* | Rivers, lakes and swamps of temperate climates, from 3 m of depth | 40–250 cm, mostly around 110 | Alone; lies in wait near the bottom at night, rests by day. Hunts fish up to 30 % of its own length |
+| Nile tilapia, *Oreochromis niloticus* | Lakes, ponds, rivers and swamps of hot climates, such as savannas and deserts | 8–60 cm, mostly around 24 | Shoals of 5–14 in open water by day; from 32 cm males flushed with red; rests at night |
+| African tigerfish, *Hydrocynus vittatus* | Rivers and lakes of hot climates, from 2 m of depth | 15–105 cm, mostly around 42 | Schools of 3–7 in open water by day, alone from 70 cm; rests at night. Hunts fish up to 40 % of its own length |
+| Nile perch, *Lates niloticus* | Large rivers and lakes of hot climates, from 3 m of depth | 25–200 cm, mostly around 80 | Alone near the bottom, day and night. Hunts fish up to 30 % of its own length |
+| African sharptooth catfish, *Clarias gariepinus* | Lakes, ponds, swamps and rivers of hot climates | 20–170 cm, mostly around 65 | Alone near the bottom at night; rests by day. Comes up for air about every four minutes |
+| African jewelfish, *Rubricatochromis letourneuxi* | Lakes, ponds, swamps and rivers of hot climates | 3–14 cm, mostly around 7.5 | Groups of 2–5 near the bottom by day; rests at night |
+| Elephantnose fish, *Gnathonemus petersii* | Rivers, swamps and lakes of hot climates, from 2 m of depth | 8–36 cm, mostly around 20 | Groups of 2–5 near the bottom at night; rests by day |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -210,8 +216,8 @@ Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom,
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
 lionfish, 3 of a pike, scorpionfish, redtail catfish or arapaima, 4 of a grouper, moray, coral hind, lingcod, bass, gar,
-piranha, Chinese perch, zander or wels and 5 of a barracuda, seabass, pollack or tuna the prey notices in time and darts
-aside; then the hunter waits for half a minute.
+piranha, Chinese perch, zander, wels or Nile perch and 5 of a barracuda, seabass, pollack, tuna or tigerfish the prey
+notices in time and darts aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 
