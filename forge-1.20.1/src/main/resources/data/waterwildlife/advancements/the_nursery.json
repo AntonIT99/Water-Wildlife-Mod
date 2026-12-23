@@ -1,0 +1,20 @@
+{
+  "parent": "waterwildlife:first_sight",
+  "display": {
+    "icon": {
+      "item": "waterwildlife:european_perch_bucket"
+    },
+    "title": {
+      "translate": "advancements.waterwildlife.the_nursery.title"
+    },
+    "description": {
+      "translate": "advancements.waterwildlife.the_nursery.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "raised": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

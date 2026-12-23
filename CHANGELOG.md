@@ -2,6 +2,22 @@
 
 What players and server owners notice, newest first. Both versions of a release have the same content.
 
+## 0.5.0 – not published yet
+
+Aquariums and breeding.
+
+- Fish in a tank or small pond mind its walls: they swim calmly, turn before the glass, pause, and spread through the water.
+  They are used to people outside and take fright only when one of them is hurt or someone swims right up to them.
+- Kept fish breed if they have room, company, the right place to spawn, a climate they like and food. Magma blocks
+  warm a tank, ice cools it. They court visibly, and half a day later a few tiny young appear.
+- Young grow up within 2 to 10 days, depending on the species, also while you are away. Caught fish keep growing too, as far as
+  their tank has room for them.
+- Feed them by throwing food into the water: seeds and water plants, or raw meat and fish. They never starve.
+- Use the field guide on a kept fish to see how it fares and what is missing for young. Sneak to open the book instead.
+- The field guide tells where a species spawns, if that is known.
+- A new advancement for the first young you raise.
+- A section `aquariums` in the config with an option for all of this.
+
 ## 0.4.0 – not published yet
 
 Waters that remember.

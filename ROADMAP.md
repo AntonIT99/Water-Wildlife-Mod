@@ -10,7 +10,7 @@ collecting, or it is left out.
 
 Fish settle waters by habitat, shoal, flee, hunt, rest at night and have a size of their own, which they keep on
 the hook, in the bucket and as an item. A field guide records what each player has watched and caught. Waters remember
-what was taken from them and recover over some days.
+what was taken from them and recover over some days. Kept fish live calmly in tanks and breed there.
 
 ## 0.2 – Catch and keep: the first release (built, not published yet)
 
@@ -46,11 +46,11 @@ what was taken from them and recover over some days.
 
 *Done when* an overfished pond is visibly emptier, and full again after some days left alone.
 
-## 0.5 – Aquariums and breeding
+## 0.5 – Aquariums and breeding (built, not published yet)
 
 - Kept fish live calmly in small, built waters: no fleeing from every passer-by, no endless circling.
 - Breeding by real conditions, such as water, space and group, instead of only feeding two animals. The young
-  start small and grow.
+  start small and grow. No water quality, filters or diseases: a tank is for watching, not for work.
 - Kept fish never count towards the wild numbers, as already today.
 
 *Done when* a shoal in a glass tank looks natural for a whole day and can raise young.

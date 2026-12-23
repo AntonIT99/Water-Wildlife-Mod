@@ -23,7 +23,7 @@ public class FieldGuideItem extends Item
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
     {
         if (player instanceof ServerPlayer reader)
-            FieldGuide.open(reader);
+            FieldGuide.consult(reader);
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }

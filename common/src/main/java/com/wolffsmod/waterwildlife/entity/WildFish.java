@@ -5,16 +5,20 @@ import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
+import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
+import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
 import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
+import com.wolffsmod.waterwildlife.entity.ai.PaceGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
@@ -27,10 +31,12 @@ import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
+import com.wolffsmod.waterwildlife.world.Tank;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -98,6 +104,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** It takes an octopus a while to have ink again. */
     private static final int INK_INTERVAL = 600;
     private static final int INK_PARTICLES = 24;
+    /** The least part of an item that a fish eats. */
+    private static final double SMALLEST_BITE = 0.1;
 
     @Nullable
     private WildFish leader;
@@ -130,6 +138,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     /** The bait it has come to look at. */
     @Nullable
     private Bait bait;
+
+    private final Keeping keeping = new Keeping(this);
 
     protected WildFish(EntityType<? extends WildFish> type, Level level)
     {
@@ -169,7 +179,11 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.goalSelector.addGoal(2, new SleepGoal(this));
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
+        this.goalSelector.addGoal(3, new FeedGoal(this));
+        this.goalSelector.addGoal(3, new CourtGoal(this));
         this.goalSelector.addGoal(4, new ShoalGoal(this));
+        if (biology().swimStyle() == SwimStyle.CRUISING)
+            this.goalSelector.addGoal(5, new PaceGoal(this));
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
         {
             case CRUISING -> new CruiseGoal(this);
@@ -217,6 +231,14 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         }
     }
 
+    /** Unlike {@link #setLength}, this neither heals nor hurts it. */
+    void growTo(double length)
+    {
+        float health = getHealth() / getMaxHealth();
+        setLength(length);
+        setHealth(health * getMaxHealth());
+    }
+
     @Override
     public float sizeScale()
     {
@@ -234,6 +256,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             tag.putBoolean(FROM_BUCKET_TAG, true);
         if (this.settled)
             tag.putBoolean(SETTLED_TAG, true);
+        this.keeping.write(tag);
     }
 
     @Override
@@ -245,6 +268,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         this.satedTicks = tag.getInt(SATED_TAG);
         this.fromBucket = tag.getBoolean(FROM_BUCKET_TAG);
         this.settled = tag.getBoolean(SETTLED_TAG);
+        this.keeping.read(tag);
         super.readAdditionalSaveData(tag);
     }
 
@@ -308,6 +332,45 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public boolean removeWhenFarAway(double distanceToClosestPlayer)
     {
         return false;
+    }
+
+    // ---- life in a tank
+
+    /** What it needs and how it fares where somebody keeps it. */
+    public Keeping keeping()
+    {
+        return this.keeping;
+    }
+
+    /** The tank it lives in and whose glass it minds, or null in open water and for a fish that came by itself. */
+    @Nullable
+    public Tank tank()
+    {
+        return this.keeping.walls();
+    }
+
+    /** It bites off a piece of something that lies in the water. */
+    public void eat(ItemEntity food)
+    {
+        ItemStack stack = food.getItem();
+        if (level() instanceof ServerLevel level)
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack.copy()), food.getX(), food.getY(0.5), food.getZ(), 4, 0.05, 0.05, 0.05, 0.02);
+        playSound(SoundEvents.GENERIC_EAT, 0.3F * getSoundVolume(), 1.5F);
+        // A small fish leaves most of it to the others.
+        if (this.random.nextDouble() < Mth.clamp(biology().massKilograms(length()), SMALLEST_BITE, 1.0))
+        {
+            stack = stack.copy();
+            stack.shrink(1);
+            if (stack.isEmpty())
+                food.discard();
+            else
+                food.setItem(stack);
+        }
+        this.keeping.feed();
+        // Whoever is fed belongs to someone, however it came here.
+        setPersistenceRequired();
+        if (biology().hunting() != null)
+            this.satedTicks = Math.max(this.satedTicks, Level.TICKS_PER_DAY);
     }
 
     // ---- what a player can take home
@@ -382,6 +445,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         {
             tag.putDouble(FishStacks.BUCKET_LENGTH, length());
             tag.putInt(SATED_TAG, this.satedTicks);
+            this.keeping.writeToBucket(tag);
         });
     }
 
@@ -393,6 +457,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         setLength(tag.contains(FishStacks.BUCKET_LENGTH) ? tag.getDouble(FishStacks.BUCKET_LENGTH) : Math.min(length(), BUCKET_LENGTH));
         if (tag.contains(SATED_TAG))
             this.satedTicks = tag.getInt(SATED_TAG);
+        this.keeping.read(tag);
         Bucketable.loadDefaultDataFromBucketTag(this, tag);
     }
 
@@ -489,7 +554,9 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public void startle(Vec3 from)
     {
         for (WildFish fish : level().getEntitiesOfClass(getClass(), getBoundingBox().inflate(STARTLE_RADIUS)))
-            fish.frighten(from);
+            // Those in the next tank have not noticed anything.
+            if (tank() == null || tank().contains(fish.blockPosition()))
+                fish.frighten(from);
     }
 
     /** Frightens this fish alone. */
@@ -572,6 +639,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
     public void eat(WildFish prey, Hunting hunting)
     {
         this.satedTicks = hunting.satedTicks(biology().massKilograms(length()), prey.biology().massKilograms(prey.length()));
+        this.keeping.feed();
     }
 
     /** Whether a hunter has it in its mouth. */
@@ -733,6 +801,8 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.breathTicks--;
         if (this.untilInk > 0)
             this.untilInk--;
+        if (level() instanceof ServerLevel level)
+            this.keeping.tick(level);
         if (biology().body() != BodyPlan.OCTOPUS && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));

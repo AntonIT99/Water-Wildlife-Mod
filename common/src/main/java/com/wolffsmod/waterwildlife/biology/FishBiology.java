@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.biology;
 
+import com.wolffsmod.waterwildlife.ecology.TankRules;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.util.Mth;
@@ -128,10 +129,10 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return this.maleLength != ONE_COLOUR;
     }
 
-    /** Whether one of this length is a male in colours of its own. */
+    /** Whether one of this length is a male in colours of its own. The young of small males do not have them yet. */
     public boolean isMale(double length)
     {
-        return hasMaleColours() && length < this.maleLength == this.smallMales;
+        return hasMaleColours() && length < this.maleLength == this.smallMales && (!this.smallMales || length >= this.minLength);
     }
 
     /** A length that shows a male, for a picture of both sexes. */
@@ -186,6 +187,23 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return usualLength(this.typicalLength + Math.abs(deviations) * (limit - this.typicalLength) / DEVIATIONS_TO_LIMIT);
     }
 
+    /**
+     * What an individual of this length may grow to in the end, where it is looked after: beyond the typical length, for
+     * that is what most of them die at in the wild, but not to that of a giant.
+     */
+    public double finalLength(RandomSource random, double length)
+    {
+        double grown = this.typicalLength + (0.4 + 0.6 * random.nextDouble()) * (this.usualMaxLength - this.typicalLength);
+        if (hasMaleColours() && length < this.maleLength)
+        {
+            // Length decides about the sex, so half of the young stay below the one where it changes. A grown-up small male
+            // does not turn into a female.
+            boolean staysShort = this.smallMales && length >= this.minLength || random.nextBoolean();
+            grown = staysShort ? Math.min(grown, 0.98 * this.maleLength) : Math.max(grown, Math.min(1.05 * this.maleLength, this.usualMaxLength));
+        }
+        return Math.max(length, grown);
+    }
+
     public boolean isGiant(double length)
     {
         return length > this.usualMaxLength;
@@ -197,8 +215,9 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return Mth.clamp(length, this.minLength, this.usualMaxLength);
     }
 
+    /** The nearest length that this species has at all, from its young to its giants. */
     public double clampLength(double length)
     {
-        return Mth.clamp(length, this.minLength, this.maxLength);
+        return Mth.clamp(length, 0.5 * TankRules.youngLength(this.typicalLength), this.maxLength);
     }
 }

@@ -28,8 +28,6 @@ public final class Populations extends LevelMemory
     private static final String REGIONS_TAG = "Regions";
     private static final String X_TAG = "X";
     private static final String Z_TAG = "Z";
-    private static final String GAME_TIME_TAG = "GameTime";
-    private static final String DAY_TIME_TAG = "DayTime";
     private static final String LEVELS_TAG = "Levels";
     /** Nothing changes visibly in less time. */
     private static final int UPDATE_TICKS = 600;
@@ -41,7 +39,7 @@ public final class Populations extends LevelMemory
      * @param levels
      *            by the id of the species; those at their usual number are missing
      */
-    private record Region(Map<String, Double> levels, long gameTime, long dayTime)
+    private record Region(Map<String, Double> levels, Moment since)
     {}
 
     private Populations(ServerLevel level)
@@ -73,7 +71,7 @@ public final class Populations extends LevelMemory
         Region region = this.regions.get(ChunkPos.asLong(x, z));
         if (region == null)
             return Map.of();
-        if (!stock.isEmpty() && ticksSince(region) >= UPDATE_TICKS)
+        if (!stock.isEmpty() && region.since.ticksUntil(this.level) >= UPDATE_TICKS)
             return update(x, z, region, stock);
         return region.levels;
     }
@@ -93,7 +91,7 @@ public final class Populations extends LevelMemory
 
     private Map<String, Double> update(int x, int z, Region region, Map<WildSpecies, Integer> stock)
     {
-        Map<String, Double> levels = rules().afterDays(region.levels, ticksSince(region) / (double) Level.TICKS_PER_DAY, stock, WildlifeEntities.species());
+        Map<String, Double> levels = rules().afterDays(region.levels, region.since.ticksUntil(this.level) / (double) Level.TICKS_PER_DAY, stock, WildlifeEntities.species());
         remember(x, z, levels);
         return levels;
     }
@@ -103,17 +101,8 @@ public final class Populations extends LevelMemory
         if (levels.isEmpty())
             this.regions.remove(ChunkPos.asLong(x, z));
         else
-            this.regions.put(ChunkPos.asLong(x, z), new Region(Map.copyOf(levels), this.level.getGameTime(), this.level.getDayTime()));
+            this.regions.put(ChunkPos.asLong(x, z), new Region(Map.copyOf(levels), Moment.now(this.level)));
         setDirty();
-    }
-
-    /**
-     * Sleeping moves only the time of day, and a stopped sun only the game's time, so whichever has moved
-     * farther counts. Neither has if someone turned the clock back.
-     */
-    private long ticksSince(Region region)
-    {
-        return Math.max(0L, Math.max(this.level.getGameTime() - region.gameTime, this.level.getDayTime() - region.dayTime));
     }
 
     // ---- saving
@@ -126,13 +115,12 @@ public final class Populations extends LevelMemory
         this.regions.forEach((key, region) ->
         {
             // Without this, places that nobody ever visits again would stay in the file for ever.
-            if (rules.isForgotten(region.levels, ticksSince(region) / (double) Level.TICKS_PER_DAY))
+            if (rules.isForgotten(region.levels, region.since.ticksUntil(this.level) / (double) Level.TICKS_PER_DAY))
                 return;
             CompoundTag entry = new CompoundTag();
             entry.putInt(X_TAG, ChunkPos.getX(key));
             entry.putInt(Z_TAG, ChunkPos.getZ(key));
-            entry.putLong(GAME_TIME_TAG, region.gameTime);
-            entry.putLong(DAY_TIME_TAG, region.dayTime);
+            region.since.write(entry);
             CompoundTag levels = new CompoundTag();
             region.levels.forEach(levels::putDouble);
             entry.put(LEVELS_TAG, levels);
@@ -151,7 +139,7 @@ public final class Populations extends LevelMemory
             CompoundTag saved = entry.getCompound(LEVELS_TAG);
             Map<String, Double> levels = new HashMap<>();
             saved.getAllKeys().forEach(id -> levels.put(id, saved.getDouble(id)));
-            populations.regions.put(ChunkPos.asLong(entry.getInt(X_TAG), entry.getInt(Z_TAG)), new Region(Map.copyOf(levels), entry.getLong(GAME_TIME_TAG), entry.getLong(DAY_TIME_TAG)));
+            populations.regions.put(ChunkPos.asLong(entry.getInt(X_TAG), entry.getInt(Z_TAG)), new Region(Map.copyOf(levels), Moment.read(entry)));
         }
         return populations;
     }

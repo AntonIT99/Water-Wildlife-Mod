@@ -4,6 +4,7 @@ import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -84,8 +85,9 @@ public class HuntGoal extends Goal
 
     private boolean isPrey(WildFish other)
     {
-        // Kept fish are the player's own, and a hunter in the next pond must not take them.
-        return other != this.fish && other.isAlive() && other.isWild() && other.isInWater() && !other.isCaught() && this.hunting.suits(this.fish.length(), other.length());
+        // Kept fish are the player's own, and a hunter in the next pond must not take them unless the player wants it so.
+        return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught()
+            && this.hunting.suits(this.fish.length(), other.length());
     }
 
     @Override

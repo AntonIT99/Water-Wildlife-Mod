@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.client.guide;
 
+import com.wolffsmod.waterwildlife.biology.Breeding;
+import com.wolffsmod.waterwildlife.biology.Broods;
 import com.wolffsmod.waterwildlife.biology.FieldNotes;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.ecology.Climate;
@@ -86,6 +88,9 @@ final class SpeciesPages
         if (biology.hunting() != null)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         page.fact(Component.translatable(KEY + "eats", food(notes)));
+        Breeding breeding = Broods.of(species.id());
+        if (breeding.isPlacePublished())
+            page.fact(Component.translatable(KEY + "spawns." + name(breeding.place())));
     }
 
     private static Component food(FieldNotes notes)

@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -27,6 +28,9 @@ final class Seabed
     @Nullable
     static Vec3 near(WildFish fish, int above)
     {
+        Tank tank = fish.tank();
+        if (tank != null)
+            return tank.somewhereOnFloor(fish);
         var random = fish.getRandom();
         BlockPos.MutableBlockPos pos = fish.blockPosition().offset(random.nextIntBetweenInclusive(-SEARCH_RADIUS, SEARCH_RADIUS), above, random.nextIntBetweenInclusive(-SEARCH_RADIUS, SEARCH_RADIUS))
             .mutable();

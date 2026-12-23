@@ -30,6 +30,9 @@ public final class FieldGuide
     /** Part of the greatest usual length of a species, giants aside, from which a catch counts as a big one. */
     private static final double BIG = 0.8;
 
+    /** Whoever is this near when young appear is taken for their keeper. */
+    private static final double KEEPER_DISTANCE = 24.0;
+
     private FieldGuide()
     {}
 
@@ -138,6 +141,24 @@ public final class FieldGuide
         for (Player player : hunter.level().players())
             if (player instanceof ServerPlayer witness && Watching.sees(witness, hunter))
                 Advancements.award(witness, "the_strike", "seen");
+    }
+
+    /** Its young have just appeared. */
+    public static void raised(WildFish parent)
+    {
+        for (Player player : parent.level().players())
+            if (player instanceof ServerPlayer keeper && keeper.distanceToSqr(parent) < KEEPER_DISTANCE * KEEPER_DISTANCE)
+                Advancements.award(keeper, "the_nursery", "raised");
+    }
+
+    /** Opens the book, or tells about the kept fish that the player looks at. */
+    public static void consult(ServerPlayer player)
+    {
+        WildFish fish = player.isShiftKeyDown() ? null : TankReport.lookedAt(player);
+        if (fish == null)
+            open(player);
+        else
+            TankReport.of(fish).forEach(line -> player.displayClientMessage(line, false));
     }
 
     /** The day that vanilla's debug screen shows. */

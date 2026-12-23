@@ -32,6 +32,18 @@ public final class WildlifeConfig
     private static final ModConfigSpec.BooleanValue SPECIES_CAN_DIE_OUT;
 
     private static final ModConfigSpec.BooleanValue SHOW_REGION;
+    private static final ModConfigSpec.BooleanValue CALM_TANKS;
+    private static final ModConfigSpec.IntValue LARGEST_TANK;
+    private static final ModConfigSpec.BooleanValue BREEDING;
+    private static final ModConfigSpec.DoubleValue BREEDING_INTERVAL;
+    private static final ModConfigSpec.IntValue BROOD_SIZE;
+    private static final ModConfigSpec.IntValue MAX_FISH_PER_TANK;
+    private static final ModConfigSpec.DoubleValue SPACE_PER_FISH;
+    private static final ModConfigSpec.BooleanValue BREEDING_NEEDS_WARMTH;
+    private static final ModConfigSpec.BooleanValue BREEDING_NEEDS_PLACE;
+    private static final ModConfigSpec.BooleanValue BREEDING_NEEDS_FOOD;
+    private static final ModConfigSpec.DoubleValue GROWTH_SPEED;
+    private static final ModConfigSpec.BooleanValue HUNTERS_EAT_KEPT_FISH;
 
     static
     {
@@ -78,6 +90,27 @@ public final class WildlifeConfig
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
             "The first page of the guide shows it in any case.").define("showRegion", true);
+        builder.pop();
+
+        builder.comment("Animals that someone keeps: in tanks, ponds and everywhere else a player put them.").push("aquariums");
+        CALM_TANKS = builder.comment("Let kept animals mind the walls of their tank, swim calmly and get used to people outside it.",
+            "Kept are those from buckets, spawn eggs, commands and tanks. If false, they behave as in open water.").define("calmBehaviour", true);
+        LARGEST_TANK = builder.comment("Waters of more blocks than this are no tanks: kept animals grow there but do not breed. A higher number costs more server time.").defineInRange("largestTank",
+            4096, 1, 65536);
+        BREEDING = builder.comment("Let kept animals breed in tanks.").define("breeding", true);
+        BREEDING_INTERVAL = builder.comment("Days until a pair can breed again.").defineInRange("breedingInterval", 3.0, 0.0, 1000.0);
+        BROOD_SIZE = builder.comment("Most young of one pair at a time.").defineInRange("broodSize", 6, 1, 64);
+        MAX_FISH_PER_TANK = builder.comment("With this many animals in a tank none breed any more, however much room is left.").defineInRange("maxAnimalsPerTank", 40, 1, 1000);
+        SPACE_PER_FISH = builder
+            .comment("How much room each animal needs to grow and breed: 2 is twice as much, 0 is none.",
+                "At 1 that is a cube five body lengths wide, such as 1 block for a roach or 16 blocks for a pike. In less room they stay healthy, but small.")
+            .defineInRange("spacePerAnimal", 1.0, 0.0, 100.0);
+        BREEDING_NEEDS_WARMTH = builder.comment("Let animals breed only where the climate suits them. Magma beside a tank warms it, ice cools it.").define("breedingNeedsWarmth", true);
+        BREEDING_NEEDS_PLACE = builder.comment("Let animals breed only where they find what they spawn on, such as plants, gravel or stone.").define("breedingNeedsPlace", true);
+        BREEDING_NEEDS_FOOD = builder.comment("Let animals breed only if they were fed lately. They never starve.").define("breedingNeedsFood", true);
+        GROWTH_SPEED = builder.comment("How fast kept animals grow: 2 is twice as fast, 0 is never. At 1 the young are grown up after 2 to 10 days, depending on the species.",
+            "Young then stay young, so leave breeding off with 0.").defineInRange("growthSpeed", 1.0, 0.0, 100.0);
+        HUNTERS_EAT_KEPT_FISH = builder.comment("Let hunters eat kept animals too, whether they are kept themselves or not.").define("huntersEatKeptAnimals", false);
         builder.pop();
         SPEC = builder.build();
     }
@@ -163,5 +196,65 @@ public final class WildlifeConfig
     public static boolean showRegion()
     {
         return SHOW_REGION.get();
+    }
+
+    public static boolean calmTanks()
+    {
+        return CALM_TANKS.get();
+    }
+
+    public static int largestTank()
+    {
+        return LARGEST_TANK.get();
+    }
+
+    public static boolean breeding()
+    {
+        return BREEDING.get();
+    }
+
+    public static double breedingInterval()
+    {
+        return BREEDING_INTERVAL.get();
+    }
+
+    public static int broodSize()
+    {
+        return BROOD_SIZE.get();
+    }
+
+    public static int maxFishPerTank()
+    {
+        return MAX_FISH_PER_TANK.get();
+    }
+
+    public static double spacePerFish()
+    {
+        return SPACE_PER_FISH.get();
+    }
+
+    public static boolean breedingNeedsWarmth()
+    {
+        return BREEDING_NEEDS_WARMTH.get();
+    }
+
+    public static boolean breedingNeedsPlace()
+    {
+        return BREEDING_NEEDS_PLACE.get();
+    }
+
+    public static boolean breedingNeedsFood()
+    {
+        return BREEDING_NEEDS_FOOD.get();
+    }
+
+    public static double growthSpeed()
+    {
+        return GROWTH_SPEED.get();
+    }
+
+    public static boolean huntersEatKeptFish()
+    {
+        return HUNTERS_EAT_KEPT_FISH.get();
     }
 }

@@ -71,6 +71,7 @@ Search the web for what is still missing. The code needs:
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
 | Swims about, hangs in wait, lies on the bottom, creeps over it, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
+| What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day, by night or both: a species rests on the bottom in the other half and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
@@ -121,6 +122,8 @@ each movement goes.
 prints one. What belongs where, with `<name>` such as `saddled_seabream`:
 
 1. `biology/Species`: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
+   `biology/Broods`: a line with a comment on the source. `published` if place and age are known, `estimated` if only the
+   place is, `guessed` if neither is. Without it the species fails `BroodsTest`.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
 3. `registry/WildlifeEntities`: entity type with its box at model length, `SPECIES` entry, attributes,
    spawn placement. This square box is the one the fish moves with: about 0.65 × the length in blocks, and
@@ -167,7 +170,7 @@ mechanic that changes other animals or the player's game is the user's decision:
 it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now (`venom`), as is
 the body of an octopus (`body`).
 
-The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind` or `Climate` needs its text
+The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind`, `Climate` or `SpawningPlace` needs its text
 there in three languages (`TranslationTest` checks this). A new kind of fact needs a line in
 `client/guide/SpeciesPages` if it is published and tells the player how the animal lives. Our own estimates, such as
 speeds and shoal sizes, stay out of the guide.

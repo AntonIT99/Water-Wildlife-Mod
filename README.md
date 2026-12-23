@@ -62,6 +62,16 @@ code against one version; `./gradlew build` checks both.
 | `populations.showHint` | `true` | Tells a player who fishes where less than half of the fish are left. |
 | `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
+| `aquariums.calmBehaviour` | `true` | Kept animals mind the walls of their tank, swim calmly and get used to people outside it. Kept are those from buckets, spawn eggs, commands and tanks. If `false`, they behave as in open water. |
+| `aquariums.largestTank` | `4096` | Waters of more blocks than this are no tanks: kept animals grow there but do not breed. A higher number costs more server time. |
+| `aquariums.breeding` | `true` | Kept animals breed in tanks. |
+| `aquariums.breedingInterval` | `3.0` | Days until a pair can breed again. |
+| `aquariums.broodSize` | `6` | Most young of one pair at a time. |
+| `aquariums.maxAnimalsPerTank` | `40` | With this many animals in a tank none breed any more. |
+| `aquariums.spacePerAnimal` | `1.0` | How much room each animal needs to grow and breed. `2` is twice as much, `0` is none. |
+| `aquariums.breedingNeedsWarmth`, `breedingNeedsPlace`, `breedingNeedsFood` | `true` | Each turns one of the needs for breeding off. |
+| `aquariums.growthSpeed` | `1.0` | `2` is twice as fast, `0` is never. |
+| `aquariums.huntersEatKeptAnimals` | `false` | Hunters eat kept animals too. |
 
 ## Models and textures
 
@@ -280,6 +290,36 @@ vanilla's.
 **Buckets.** A water bucket picks up a fish of up to 40 cm, with its length, health, hunger and name. Set free, it
 stays for good, does not count towards the wild ones and is not hunted.
 
+## Aquariums and breeding
+
+A kept fish is one that did not settle by itself: from a bucket, an egg, a command, or born in a tank. `entity/Keeping`
+holds what only they need; wild ones have none of its cost.
+
+**Tanks.** `world/Tank` is the connected water around a fish: its cells, volume, longest straight way, warmth and what
+there is to spawn on. `world/Tanks` measures it once for all fish in it and again after ten seconds. Water of more than
+`largestTank` blocks counts as open, and fish behave there as in the wild. In a tank `PaceGoal` takes the place of
+`CruiseGoal`: it picks places the fish can reach without touching the glass, glides in between and pauses. Shoals spread out,
+follow only leaders in the same water, and take fright only if one of them is hurt or someone swims right up to
+them. No fish starves or dies in a small tank; it only stops growing and does not breed.
+
+**Breeding** needs all of these at once (`ecology/BreedingNeed`):
+
+| Need | Rule |
+| --- | --- |
+| Room | A cube five body lengths wide for each fish and each young, grown up, and at least 0.1 blocks. The longest way through the water has to be three body lengths |
+| Company | Two grown-ups, or four of a species that lives in shoals; male and female where they look different |
+| Place | What the species spawns on: plants, soft bottom, rock and wood, or open water. The block tags `spawning/plants`, `spawning/bottom` and `spawning/rock` say what counts |
+| Warmth | The climate of its `Habitat`. Each magma block, lava or campfire within two blocks of the water warms it by 0.25, ice and snow cool it as much, up to 1.5 (tags `warms_tank`, `cools_tank`) |
+| Food | Something thrown into the water within the last two days: seeds, bread and water plants for those that eat plants, raw meat and fish for the others (item tags `fish_food/plant`, `fish_food/animal`) |
+
+A pair then swims circles around each other above the place, and half a day later two or more young appear there. Using the
+field guide on a kept fish tells which needs are met (`guide/TankReport`); sneaking opens the book instead.
+
+**Growing.** Young start at 15 % of the usual length and are grown up at 70 %, after 2 to 10 days: three times the root of the
+years the species takes in nature. Fish keep growing slowly afterwards, as long as the tank has room for it. Days pass
+for them also while nobody is near. `biology/Broods` lists place and maturity of each species with their sources; the field
+guide names the place only where it is published. The rules are in `ecology/TankRules`.
+
 ## Field guide
 
 A book and an ink sac make the field guide. What it tells belongs to the player and not to the book: it survives
@@ -317,7 +357,7 @@ short text `guide.waterwildlife.<name>`. The map colours the realms of its `Habi
 it shows their names. `tools/world_map.py` draws it, with a picture for each `Realm`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.
 
 `guide/Watching` looks through the eyes of each player twice a second. The server owns the journals and sends one
-when its player opens the book. Six advancements have a tab of their own; `tools/items.py` writes them, and the
+when its player opens the book. Seven advancements have a tab of their own; `tools/items.py` writes them, and the
 code awards their criteria by name.
 
 ## Spawning
@@ -417,7 +457,7 @@ room from cod, salmon or squid. Other mods that read vanilla's spawn lists do no
 
 Unit tests in `common/src/test` cover the rules that need no game. `dev/WildlifeGameTests` covers the rest in a
 running server: drops, recipes, saving, buckets, both ways of fishing, the field guide, that a lake fills with its community,
-and that it recovers from overfishing.
+that it recovers from overfishing, that shoals are calm in a tank, and that a pair raises young there.
 
 ```powershell
 ./gradlew runGameTestServer --continue

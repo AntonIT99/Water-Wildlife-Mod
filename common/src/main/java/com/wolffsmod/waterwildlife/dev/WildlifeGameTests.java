@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.dev;
 
 import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
@@ -12,6 +13,7 @@ import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.guide.LocalWaters;
+import com.wolffsmod.waterwildlife.guide.TankReport;
 import com.wolffsmod.waterwildlife.guide.Watching;
 import com.wolffsmod.waterwildlife.item.Fillets;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -25,6 +27,8 @@ import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.world.ChosenRealms;
 import com.wolffsmod.waterwildlife.world.OtherAquatics;
 import com.wolffsmod.waterwildlife.world.Populations;
+import com.wolffsmod.waterwildlife.world.Tank;
+import com.wolffsmod.waterwildlife.world.Tanks;
 import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
@@ -63,9 +67,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** What only a running server can tell. Both versions run these with {@code runGameTestServer}. */
 public final class WildlifeGameTests
@@ -966,6 +972,149 @@ public final class WildlifeGameTests
         fish.hurt(killer == null ? level.damageSources().genericKill() : level.damageSources().playerAttack(killer), Float.MAX_VALUE);
     }
 
+    /** Two shoals side by side, with someone at the glass. One of them is hurt. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.tanks", timeoutTicks = 3400)
+    public static void fishAreCalmInATank(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        long time = level.getDayTime();
+        level.setDayTime(6000L);
+        glass(helper);
+        carve(helper, new BlockPos(2, 2, 2), new BlockPos(8, 5, 5));
+        carve(helper, new BlockPos(2, 2, 7), new BlockPos(8, 5, 10));
+        List<WildFish> shoal = new ArrayList<>();
+        List<WildFish> neighbours = new ArrayList<>();
+        for (int i = 0; i < 10; i++)
+        {
+            shoal.add(add(level, species("common_roach"), helper.absoluteVec(new Vec3(3.0 + 0.5 * i, 3.5, 4.0)), 20.0));
+            neighbours.add(add(level, species("common_roach"), helper.absoluteVec(new Vec3(3.0 + 0.5 * i, 3.5, 9.0)), 20.0));
+        }
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(5.0, 2.5, 1.4)));
+        // Over which blocks of the floor they came. How high they swim is up to the species: roach keep to the lower half.
+        Set<BlockPos> visited = new HashSet<>();
+        List<Double> speeds = new ArrayList<>();
+        // At their pace the whole shoal needs a while to get round.
+        int watched = 3150;
+        helper.onEachTick(() ->
+        {
+            if (helper.getTick() < 150 || helper.getTick() > watched)
+                return;
+            for (WildFish fish : shoal)
+            {
+                helper.assertTrue(fish.isInWater(), "A fish left the tank");
+                helper.assertTrue(fish.threat() == null, "A fish took fright at someone outside");
+                visited.add(fish.blockPosition().atY(0));
+                speeds.add(fish.position().distanceTo(new Vec3(fish.xOld, fish.yOld, fish.zOld)) * 20.0 / fish.lengthInBlocks());
+            }
+        });
+        helper.runAfterDelay(watched + 10, () ->
+        {
+            player.discard();
+            level.setDayTime(time);
+            double speed = median(speeds);
+            LOGGER.info("Roach in a tank came over {} of 28 blocks of its floor at {} lengths per second", visited.size(), String.format("%.2f", speed));
+            helper.assertTrue(visited.size() > 18, "They came over only " + visited.size() + " of 28 blocks of the floor");
+            helper.assertTrue(speed < 1.4, "They rush about at " + speed + " lengths per second");
+            shoal.get(0).hurt(level.damageSources().generic(), 0.1F);
+            helper.assertTrue(shoal.stream().filter(fish -> fish.threat() != null).count() > 1, "The shoal did not notice");
+            helper.assertTrue(neighbours.stream().allMatch(fish -> fish.threat() == null), "The next tank took fright too");
+            helper.succeed();
+        });
+    }
+
+    /** From two fish in a new tank to grown-up young. The days are skipped, as when nobody is near. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.breeding", timeoutTicks = 6000)
+    public static void aPairRaisesYoungInATank(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        long time = level.getDayTime();
+        level.setDayTime(6000L);
+        glass(helper);
+        carve(helper, new BlockPos(5, 2, 5), new BlockPos(11, 5, 10));
+        WildSpecies species = species("freshwater_angelfish");
+        double length = species.biology().typicalLength();
+        WildFish first = add(level, species, helper.absoluteVec(new Vec3(7.0, 3.5, 7.0)), length);
+        WildFish second = add(level, species, helper.absoluteVec(new Vec3(9.0, 3.5, 7.0)), length);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(8.0, 3.0, 2.0)));
+        Tank bare = first.keeping().look(level);
+        helper.assertTrue(bare != null && !bare.isOpen() && bare.volume() == 168.0 && bare.longest() == 7.0, "The tank was measured wrongly");
+        helper.assertTrue(first.keeping().missing(level).containsAll(Set.of(BreedingNeed.PLACE, BreedingNeed.FOOD)) && !first.keeping().missing(level).contains(BreedingNeed.COMPANY),
+            "A bare tank lacks " + first.keeping().missing(level));
+        helper.setBlock(new BlockPos(6, 1, 6), Blocks.DIRT);
+        helper.setBlock(new BlockPos(6, 2, 6), Blocks.SEAGRASS);
+        helper.setBlock(new BlockPos(6, 1, 8), Blocks.STONE);
+        // Whatever the climate of the test world is.
+        double wanted = (species.habitat().minTemperature() + species.habitat().maxTemperature()) / 2.0;
+        int blocks = (int) Math.round((wanted - bare.temperature(false)) / 0.25);
+        for (int i = 0; i < Math.abs(blocks); i++)
+            helper.setBlock(new BlockPos(5 + i % 7, 2 + i / 7, 4), blocks > 0 ? Blocks.MAGMA_BLOCK : Blocks.PACKED_ICE);
+        Tanks.of(level).forget();
+        for (int i = 0; i < 2; i++)
+        {
+            ItemEntity food = new ItemEntity(level, first.getX() + i, first.getY(), first.getZ(), new ItemStack(Items.COD, 8));
+            food.setDeltaMovement(Vec3.ZERO);
+            level.addFreshEntity(food);
+        }
+        int[] day = {0};
+        helper.onEachTick(() ->
+        {
+            if (helper.getTick() % 120 != 0 || day[0] > 10 || first.keeping().partner() != null)
+                return;
+            List<WildFish> young = fish(helper).stream().filter(fish -> fish != first && fish != second).toList();
+            if (young.isEmpty() && first.keeping().daysUntilYoung() == 0.0 && second.keeping().daysUntilYoung() == 0.0)
+                return;
+            if (day[0] == 1)
+                young.forEach(fish -> helper.assertTrue(!fish.isWild() && !fish.keeping().isGrownUp() && fish.length() < 0.35 * length, "The young are " + fish.length() + " cm long"));
+            level.setDayTime(level.getDayTime() + Level.TICKS_PER_DAY);
+            day[0]++;
+        });
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(day[0] > 10 && helper.getTick() % 120 == 110, "Nothing after " + day[0] + " days. Missing are " + first.keeping().missing(level));
+            List<WildFish> all = fish(helper);
+            helper.assertTrue(all.size() > 3 && all.stream().allMatch(fish -> fish.keeping().isGrownUp() || fish.length() < length), "There are " + all.size() + " fish");
+            helper.assertTrue(all.stream().filter(fish -> fish.keeping().isGrownUp()).count() > 3, "The young did not grow up");
+            helper.assertTrue(TestPlayers.hasAdvancement(player, "the_nursery"), "The keeper got no advancement");
+            level.setDayTime(time);
+            player.discard();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.growth", timeoutTicks = 600)
+    public static void aFishGrowsOnlyAsFarAsItsTankAllows(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        long time = level.getDayTime();
+        glass(helper);
+        carve(helper, new BlockPos(2, 2, 2), new BlockPos(2, 2, 2));
+        carve(helper, new BlockPos(5, 2, 5), new BlockPos(15, 5, 15));
+        WildSpecies species = species("northern_pike");
+        WildFish cramped = add(level, species, helper.absoluteVec(new Vec3(2.5, 2.3, 2.5)), 12.0);
+        WildFish free = add(level, species, helper.absoluteVec(new Vec3(10.0, 3.5, 10.0)), 12.0);
+        helper.runAfterDelay(110, () -> level.setDayTime(time + 40L * Level.TICKS_PER_DAY));
+        helper.runAfterDelay(320, () ->
+        {
+            level.setDayTime(time);
+            helper.assertTrue(Math.abs(cramped.length() - 20.0) < 0.1, "In one block of water it grew to " + cramped.length() + " cm");
+            ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(2.5, 1.0, 1.1)));
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, cramped.getBoundingBox().getCenter());
+            WildFish seen = TankReport.lookedAt(player);
+            player.discard();
+            List<String> report = TankReport.of(cramped).stream().map(line -> line.getContents().toString()).toList();
+            helper.assertTrue(seen == cramped && report.size() == 6, "The guide sees " + seen + " and says " + report);
+            helper.assertTrue(cramped.isAlive() && cramped.getHealth() == cramped.getMaxHealth(), "It suffers");
+            helper.assertTrue(cramped.keeping().missing(level).contains(BreedingNeed.ROOM), "There is no room for young");
+            helper.assertTrue(free.length() > 0.9 * species.biology().typicalLength() && free.length() <= free.keeping().finalLength() + 1.0E-3, "With room it grew to " + free.length() + " cm");
+            ItemStack bucket = new ItemStack(WildlifeItems.bucket(species));
+            cramped.saveToBucketTag(bucket);
+            WildFish again = create(level, species, 30.0);
+            again.loadFromBucketTag(StackData.bucketData(bucket));
+            helper.assertTrue(Math.abs(again.length() - cramped.length()) < 0.1 && again.keeping().finalLength() == cramped.keeping().finalLength(), "The bucket changed the fish");
+            helper.succeed();
+        });
+    }
+
     /**
      * Four players in four full waters. The figures are in the log, whether the test passes or not. Vanilla's
      * cod beside them tell how much of it any fish would cost, and how fast this computer is.
@@ -1100,6 +1249,22 @@ public final class WildlifeGameTests
                 for (int y = 1; y <= WATER; y++)
                     helper.setBlock(new BlockPos(x, y, z), y == 1 || x == 0 || z == 0 || x == WIDTH - 1 || z == WIDTH - 1 ? Blocks.GLASS : Blocks.WATER);
         cover(helper);
+    }
+
+    /** Nothing but glass, to put small tanks into. */
+    private static void glass(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int x = 1; x < WIDTH - 1; x++)
+            for (int z = 1; z < WIDTH - 1; z++)
+                for (int y = 2; y <= WATER; y++)
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+        Tanks.of(helper.getLevel()).forget();
+    }
+
+    private static void carve(GameTestHelper helper, BlockPos from, BlockPos to)
+    {
+        BlockPos.betweenClosed(from, to).forEach(pos -> helper.setBlock(pos, Blocks.WATER));
     }
 
     /** On Forge the tanks stand deep in the ground of a usual world, where gravel fell from above and buried fish. */

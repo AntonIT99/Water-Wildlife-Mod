@@ -3,6 +3,7 @@
 It breaks the lines as client/guide/Print does, with the letters of the game's own font, which the build has unpacked."""
 import argparse
 import io
+import functools
 import json
 import re
 import zipfile
@@ -99,6 +100,13 @@ def giants():
     return {name: float(longest) for name, longest in re.findall(r'FishBiology (\w+) = [^;]*?\.withGiants\(([\d.]+)\)', text)}
 
 
+@functools.cache
+def broods():
+    """What each species spawns on, where that is published."""
+    text = (CODE / 'biology/Broods.java').read_text(encoding='utf-8')
+    return {name: place.lower() for name, place in re.findall(r'(?:published|estimated)\(broods, "(\w+)", SpawningPlace\.(\w+)', text)}
+
+
 def climates(low, high, salt):
     text = (CODE / 'ecology/Climate.java').read_text(encoding='utf-8')
     values = re.findall(r'([A-Z]+)\((Double\.NaN|[\d.]+), (Double\.NaN|[\d.]+)\)', text)
@@ -154,6 +162,8 @@ def pages(species, facts, texts, widths, width):
     if fish[17] != 'null':
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
+    if species in broods():
+        right.write(say('spawns.' + broods()[species]), 4)
     return left, right
 
 

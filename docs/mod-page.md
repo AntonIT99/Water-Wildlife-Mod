@@ -140,14 +140,17 @@ longest is noted too. The guide has a chapter for each part of the world, and it
 ## Take them home
 
 - Scoop up a fish of up to 40 cm with a water bucket. Set free in your pond, it stays there, at the length it had.
+- Build a tank, and they live calmly in it: they keep off the glass, pause, and do not mind you watching.
+- Give them room, company, a place to spawn, the right warmth and food, and they raise young. Tiny at first, these grow up
+  within days. The field guide, used on a fish in a tank, tells what is still missing.
 - Every fish item shows its length and weight, so you can compare your best catches.
 - Cut a fish into fillets on the crafting grid. A pike of 110 cm gives nine, a small roach one. An octopus gives
   its arms.
 
 ## Settings
 
-`config/waterwildlife-common.toml`: how many animals settle around each player, and whether vanilla's cod, salmon,
-tropical fish and pufferfish still spawn, and how large the regions of the world are. Changes apply without a restart.
+`config/waterwildlife-common.toml`: how many animals settle around each player, whether vanilla's cod, salmon,
+tropical fish and pufferfish still spawn, how large the regions of the world are, and what fish in tanks need. Changes apply without a restart.
 
 `/waterwildlife region` lets admins see which part of the world the waters around them belong to, and
 `/waterwildlife region set africa` changes it.

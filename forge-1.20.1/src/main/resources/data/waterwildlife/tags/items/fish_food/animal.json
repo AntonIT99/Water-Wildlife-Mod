@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beef",
+    "minecraft:porkchop",
+    "minecraft:chicken",
+    "minecraft:mutton",
+    "minecraft:rabbit",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:spider_eye",
+    "waterwildlife:raw_fish_fillet",
+    "waterwildlife:raw_octopus_arm",
+    "#waterwildlife:fish"
+  ]
+}

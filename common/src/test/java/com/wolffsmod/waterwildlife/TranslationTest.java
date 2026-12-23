@@ -4,7 +4,9 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.Food;
+import com.wolffsmod.waterwildlife.biology.SpawningPlace;
 import com.wolffsmod.waterwildlife.biology.SwimLevel;
+import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
@@ -58,6 +60,9 @@ class TranslationTest
         addKeys(needed, "water", WaterKind.values());
         addKeys(needed, "food", Food.values());
         addKeys(needed, "realm", Realm.values());
+        addKeys(needed, "spawns", SpawningPlace.values());
+        for (BreedingNeed need : BreedingNeed.values())
+            needed.add("message.waterwildlife.tank." + need.id() + ".met");
         for (Waters waters : Waters.values())
             needed.add("commands.waterwildlife.region.waters." + waters.name().toLowerCase(Locale.ROOT));
         assertEquals(List.of(), needed.stream().filter(key -> !keys.contains(key)).toList());

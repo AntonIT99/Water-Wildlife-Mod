@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -70,7 +71,8 @@ public class LurkGoal extends Goal
         Vec3 lowest = null;
         for (int i = 0; i < PLACES_TO_COMPARE; i++)
         {
-            Vec3 place = BehaviorUtils.getRandomSwimmablePos(this.fish, 10, 4);
+            Tank tank = this.fish.tank();
+            Vec3 place = tank != null ? tank.somewhere(this.fish) : BehaviorUtils.getRandomSwimmablePos(this.fish, 10, 4);
             if (place == null)
                 continue;
             if (hasCover(BlockPos.containing(place)))

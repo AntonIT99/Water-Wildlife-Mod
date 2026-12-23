@@ -25,6 +25,13 @@ public class CruiseGoal extends RandomSwimmingGoal
         this.level = fish.biology().swimLevel();
     }
 
+    /** Between glass walls the {@link PaceGoal} takes over. */
+    @Override
+    public boolean canUse()
+    {
+        return ((WildFish) this.mob).tank() == null && super.canUse();
+    }
+
     /** Of two places a fish of the bottom takes the lower one. One of the surface goes right below it. */
     @Nullable
     @Override

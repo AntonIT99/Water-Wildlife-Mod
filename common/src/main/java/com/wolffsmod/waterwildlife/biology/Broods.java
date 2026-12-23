@@ -1,0 +1,249 @@
+package com.wolffsmod.waterwildlife.biology;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Where each species spawns and how old it is by then. The places are from FishBase and the sources named here; "tm" is
+ * FishBase's age at first maturity.
+ */
+public final class Broods
+{
+    private static final Map<String, Breeding> BROODS = all();
+
+    private Broods()
+    {}
+
+    /**
+     * @param species
+     *            its id, such as "european_perch"
+     */
+    public static Breeding of(String species)
+    {
+        Breeding breeding = BROODS.get(species);
+        if (breeding == null)
+            throw new IllegalArgumentException("Nothing is written down about how " + species + " breeds");
+        return breeding;
+    }
+
+    static Set<String> species()
+    {
+        return BROODS.keySet();
+    }
+
+    private static void published(Map<String, Breeding> broods, String species, SpawningPlace place, double maturity)
+    {
+        broods.put(species, new Breeding(place, maturity, true, true));
+    }
+
+    /** Its place is known, its age only from related species or from its size. */
+    private static void estimated(Map<String, Breeding> broods, String species, SpawningPlace place, double maturity)
+    {
+        broods.put(species, new Breeding(place, maturity, true, false));
+    }
+
+    /** Nobody has published either. */
+    private static void guessed(Map<String, Breeding> broods, String species, SpawningPlace place, double maturity)
+    {
+        broods.put(species, new Breeding(place, maturity, false, false));
+    }
+
+    private static Map<String, Breeding> all()
+    {
+        Map<String, Breeding> broods = new HashMap<>();
+        // Estimate: FishBase resilience under 15 months; Substrate spawner; flat stones; both guard.
+        estimated(broods, "african_jewelfish", SpawningPlace.ROCK, 1.0);
+        // FishBase tm=2; Spawns on flooded vegetated plains.
+        published(broods, "african_sharptooth_catfish", SpawningPlace.PLANTS, 2.0);
+        // Gerber et al. 2009; Wikipedia; Okavango age; eggs among submerged vegetation.
+        published(broods, "african_tigerfish", SpawningPlace.PLANTS, 4.0);
+        // Estimate from Cyprinus carpio, Brown et al. 2005; No Amur carp age found; mid-Murray carp 1.1-2.7.
+        estimated(broods, "amur_carp", SpawningPlace.PLANTS, 2.0);
+        // FishBase tm 4-5; Male guards nest dug in sand.
+        published(broods, "arapaima", SpawningPlace.BOTTOM, 4.5);
+        // FishBase tm 2-5; Gravel and rock; Baltic stocks use seaweed.
+        published(broods, "atlantic_herring", SpawningPlace.BOTTOM, 3.5);
+        // FishBase maturity 2-3.
+        published(broods, "atlantic_mackerel", SpawningPlace.OPEN_WATER, 2.5);
+        // FishBase tm 6-7; Internal fertilisation; male guards egg clump.
+        published(broods, "atlantic_wolffish", SpawningPlace.ROCK, 6.5);
+        // Wikipedia: females first breed at about 22; Animal Diversity Web says 20; eggs among dense water plants.
+        published(broods, "australian_lungfish", SpawningPlace.PLANTS, 22.0);
+        // FishBase tm=1; Pebbles and sand; mostly dies after spawning.
+        published(broods, "ayu", SpawningPlace.BOTTOM, 1.0);
+        // FAO: males mature at 3-4, before they change sex; FishBase: spawns freely in river mouths.
+        published(broods, "barramundi", SpawningPlace.OPEN_WATER, 3.5);
+        // Estimate: related chaetodontids near full size at 2 years; Pairs.
+        estimated(broods, "bluecheek_butterflyfish", SpawningPlace.OPEN_WATER, 2.0);
+        // Animal Diversity Web: 2 on average, 1-3; redds in gravel.
+        published(broods, "brook_trout", SpawningPlace.BOTTOM, 2.0);
+        // FishBase maturity rows 1.5-3.5; Redd in gravel.
+        published(broods, "brown_trout", SpawningPlace.BOTTOM, 3.0);
+        // DeMartini et al. 2018, small species 1-2 years; Diandric protogynous.
+        published(broods, "bullethead_parrotfish", SpawningPlace.OPEN_WATER, 1.5);
+        // FishBase maturity 4-5; Becomes male around 8 years.
+        published(broods, "california_sheephead", SpawningPlace.OPEN_WATER, 4.0);
+        // FishBase maturity rows; Missouri, Iowa agencies; Cavity nester: logs, banks, ledges.
+        published(broods, "channel_catfish", SpawningPlace.ROCK, 4.0);
+        // FishBase tm 1-2; FAO mandarinfish sheet; Semi-buoyant eggs drift in current.
+        published(broods, "chinese_perch", SpawningPlace.OPEN_WATER, 1.5);
+        // Estimate from FishBase Lm and 6-year lifespan.
+        estimated(broods, "common_bluestripe_snapper", SpawningPlace.OPEN_WATER, 2.0);
+        // FishBase tm 3-5; Sticky eggs.
+        published(broods, "common_bream", SpawningPlace.PLANTS, 4.0);
+        // Environment Agency, review of the close season: after 4 years of growth; eggs on gravel.
+        published(broods, "common_dace", SpawningPlace.BOTTOM, 4.0);
+        // Japanese study, females 7-11 months; Den; female dies after brooding.
+        published(broods, "common_octopus", SpawningPlace.ROCK, 0.75);
+        // FishBase tm 2-3, maturity rows; Plants or gravel.
+        published(broods, "common_roach", SpawningPlace.PLANTS, 3.0);
+        // FishBase tm=3-4; on roots and submerged plants.
+        published(broods, "common_rudd", SpawningPlace.PLANTS, 3.0);
+        // FishBase maturity male 4, female 6; Live-bearer; releases larvae into water.
+        published(broods, "copper_rockfish", SpawningPlace.OPEN_WATER, 5.0);
+        // Estimate: FishBase resilience; Reunion groupers 1.7-6.7.
+        estimated(broods, "coral_hind", SpawningPlace.OPEN_WATER, 4.0);
+        // FishBase tm=2; Male digs dish nest and guards.
+        published(broods, "cuckoo_wrasse", SpawningPlace.BOTTOM, 2.0);
+        // Saipan otolith study (CSIRO MF20049); Matures within first year.
+        published(broods, "dash_and_dot_goatfish", SpawningPlace.OPEN_WATER, 1.0);
+        // FishBase females 5 years; Male after about 10-12 years.
+        published(broods, "dusky_grouper", SpawningPlace.OPEN_WATER, 5.0);
+        // Estimate, only a school's page gives an age, 3-5; nest of gravel and pebbles.
+        estimated(broods, "eel_tailed_catfish", SpawningPlace.BOTTOM, 4.0);
+        // Estimate: FishBase resilience 1.4-4.4 years; Spawning site unknown; placement is a guess.
+        guessed(broods, "elephantnose_fish", SpawningPlace.PLANTS, 2.0);
+        // Estimate: FishBase resilience 4.5-14 years; Protogyny not confirmed for this species.
+        estimated(broods, "emperor_angelfish", SpawningPlace.OPEN_WATER, 4.0);
+        // FishBase tm=3-7, very different between rivers; over gravel.
+        published(broods, "european_chub", SpawningPlace.BOTTOM, 4.0);
+        // FishBase tm 2-4, male rows 1-2; Egg ribbons over submerged objects.
+        published(broods, "european_perch", SpawningPlace.PLANTS, 2.0);
+        // FishBase maturity male 2.5, female 4.5.
+        published(broods, "european_plaice", SpawningPlace.OPEN_WATER, 3.5);
+        // FishBase Mediterranean 2-4, maturity rows.
+        published(broods, "european_seabass", SpawningPlace.OPEN_WATER, 3.5);
+        // Wikipedia, 6-12 months; Eggs on plant leaves; both guard.
+        published(broods, "freshwater_angelfish", SpawningPlace.PLANTS, 0.75);
+        // FishBase tm=2; Eggs cling to objects by threads.
+        published(broods, "garfish", SpawningPlace.PLANTS, 2.0);
+        // FishBase tm 5; the male tends a nest of algae on rock.
+        published(broods, "garibaldi", SpawningPlace.ROCK, 5.0);
+        // FishBase maturity male 1.75, female 2.75; Gravel and stones.
+        published(broods, "golden_mahseer", SpawningPlace.BOTTOM, 2.25);
+        // North Central CMA: females at about 4; FishBase: floating eggs.
+        published(broods, "golden_perch", SpawningPlace.OPEN_WATER, 4.0);
+        // FishBase tm=2.
+        published(broods, "golden_shiner", SpawningPlace.PLANTS, 2.0);
+        // FishBase maturity 2-3.
+        published(broods, "gudgeon", SpawningPlace.BOTTOM, 2.5);
+        // FishBase maturity rows.
+        published(broods, "haddock", SpawningPlace.OPEN_WATER, 3.0);
+        // Estimate: FishBase resilience; flathead relatives; No species data; pelagic eggs assumed.
+        guessed(broods, "indian_ocean_crocodilefish", SpawningPlace.OPEN_WATER, 2.0);
+        // Estimate: FishBase resilience; Thalassoma genus protogynous.
+        estimated(broods, "klunzingers_wrasse", SpawningPlace.OPEN_WATER, 1.0);
+        // Estimate, no age published for wild ones; FishBase: on pebbles and stones.
+        estimated(broods, "lake_char", SpawningPlace.BOTTOM, 4.0);
+        // FishBase: spawns at the surface over deep water; first at 2-3.
+        published(broods, "lake_constance_whitefish", SpawningPlace.OPEN_WATER, 2.5);
+        // Estimate across US agency range, 1-5 years; Male builds gravel nest; latitude matters.
+        estimated(broods, "largemouth_bass", SpawningPlace.BOTTOM, 2.0);
+        // FishBase tm 1-3; Eggs stick to sand.
+        published(broods, "lesser_sand_eel", SpawningPlace.BOTTOM, 2.0);
+        // FishBase maturity male 2, female 4; Crevices; male guards.
+        published(broods, "lingcod", SpawningPlace.ROCK, 3.0);
+        // FishBase tm 3-6.
+        published(broods, "longnose_gar", SpawningPlace.PLANTS, 4.5);
+        // FishBase tm 3-5; male guards eggs on stony bottom.
+        published(broods, "lumpfish", SpawningPlace.ROCK, 4.0);
+        // Dulcic & Kraljevic 1994 via DEB entry; male guards rock nest.
+        published(broods, "mediterranean_damselfish", SpawningPlace.ROCK, 2.0);
+        // FishBase tm 7.1.
+        published(broods, "mediterranean_moray", SpawningPlace.OPEN_WATER, 7.1);
+        // FishBase tm 1.
+        published(broods, "mediterranean_rainbow_wrasse", SpawningPlace.OPEN_WATER, 1.0);
+        // Estimate, no data; as similar-sized surgeonfish.
+        guessed(broods, "moorish_idol", SpawningPlace.OPEN_WATER, 2.0);
+        // Queensland WetlandInfo: about 4; eggs on snags, rocks and in hollow logs.
+        published(broods, "murray_cod", SpawningPlace.ROCK, 4.0);
+        // ANGFA: in the year after hatching; eggs stick to fine leaves and floating roots.
+        published(broods, "murray_river_rainbowfish", SpawningPlace.PLANTS, 1.0);
+        // Chapman 1998, 5-6 months.
+        published(broods, "neon_tetra", SpawningPlace.PLANTS, 0.5);
+        // FishBase tm 2-3.
+        published(broods, "nile_perch", SpawningPlace.OPEN_WATER, 2.5);
+        // FishBase tm 1-2; maternal mouthbrooder.
+        published(broods, "nile_tilapia", SpawningPlace.BOTTOM, 1.5);
+        // FishBase tm 2-3.
+        published(broods, "northern_pike", SpawningPlace.PLANTS, 2.5);
+        // SRAC fact sheet, 9-15 months.
+        published(broods, "ocellaris_clownfish", SpawningPlace.ROCK, 1.0);
+        // Estimate from Plectorhinchus gaterinus growth; no age published.
+        estimated(broods, "oriental_sweetlips", SpawningPlace.OPEN_WATER, 3.0);
+        // Estimate from Coris julis, FishBase tm 1.
+        estimated(broods, "ornate_wrasse", SpawningPlace.OPEN_WATER, 1.5);
+        // Alos et al., first or second year.
+        published(broods, "painted_comber", SpawningPlace.OPEN_WATER, 1.5);
+        // FishBase maturity rows, female 3, male 2.
+        published(broods, "pollack", SpawningPlace.OPEN_WATER, 2.5);
+        // Idaho population study, within one year.
+        published(broods, "pond_loach", SpawningPlace.PLANTS, 1.0);
+        // Estimate from Paracanthurus hepatus; larger species.
+        estimated(broods, "powder_blue_tang", SpawningPlace.OPEN_WATER, 1.5);
+        // FishBase tm 2; male guards pit nest.
+        published(broods, "pumpkinseed", SpawningPlace.BOTTOM, 2.0);
+        // FishBase: males 2, females 3.
+        published(broods, "rainbow_trout", SpawningPlace.BOTTOM, 2.5);
+        // FishBase tm 1; eggs on trailing tree roots.
+        published(broods, "red_bellied_piranha", SpawningPlace.PLANTS, 1.0);
+        // Morris 2009, about 1 year.
+        published(broods, "red_lionfish", SpawningPlace.OPEN_WATER, 1.0);
+        // Estimate from Scorpaena porcus 2-3 and length data.
+        guessed(broods, "red_scorpionfish", SpawningPlace.OPEN_WATER, 3.0);
+        // Estimate from Amphiprion ocellaris.
+        estimated(broods, "red_sea_clownfish", SpawningPlace.ROCK, 1.5);
+        // Estimate, no age published for Rhinecanthus; demersal nest.
+        estimated(broods, "red_sea_picasso_triggerfish", SpawningPlace.BOTTOM, 2.0);
+        // Estimate from large maturity size 78 cm (Freitas & Montag 2019); spawns in rising floods.
+        guessed(broods, "redtail_catfish", SpawningPlace.OPEN_WATER, 5.0);
+        // Published 9-12 months.
+        published(broods, "regal_blue_tang", SpawningPlace.OPEN_WATER, 1.0);
+        // Pennsylvania Sea Grant: females at 2; IUCN GISD: gravel, sand and clay, but also plants and wood.
+        published(broods, "ruffe", SpawningPlace.BOTTOM, 2.0);
+        // FishBase tm 2-4; mainly gonochoric, some protogynous.
+        published(broods, "saddled_seabream", SpawningPlace.OPEN_WATER, 3.0);
+        // FishBase tm 2; sex change about 3.75 years.
+        published(broods, "salema", SpawningPlace.OPEN_WATER, 2.0);
+        // Estimate from FishBase generation time 1.8 years.
+        estimated(broods, "sea_goldie", SpawningPlace.OPEN_WATER, 1.0);
+        // FishBase tm 9; egg cases on algae; other records 3-5 years.
+        published(broods, "small_spotted_catshark", SpawningPlace.PLANTS, 9.0);
+        // Estimate, no data; larger surgeonfish.
+        estimated(broods, "sohal_surgeonfish", SpawningPlace.OPEN_WATER, 3.0);
+        // FishBase tm 2.
+        published(broods, "striped_red_mullet", SpawningPlace.OPEN_WATER, 2.0);
+        // Estimate from related anthiines; no age published; protogyny unconfirmed per FishBase.
+        estimated(broods, "swallowtail_seaperch", SpawningPlace.OPEN_WATER, 2.0);
+        // Estimate between 2 years in captivity and up to 10 reported for wild ones.
+        estimated(broods, "tambaqui", SpawningPlace.OPEN_WATER, 5.0);
+        // FishBase: males 2-3, females 3-7.
+        published(broods, "tench", SpawningPlace.PLANTS, 3.8);
+        // FishBase: under stones, guarded by the male; first at 1 year.
+        published(broods, "topmouth_gudgeon", SpawningPlace.ROCK, 1.0);
+        // FishBase tm 2; potentially hermaphroditic.
+        published(broods, "two_banded_seabream", SpawningPlace.OPEN_WATER, 2.0);
+        // FishBase maturity: male 2.5, female 3.5; male guards plant/root nest.
+        published(broods, "wels_catfish", SpawningPlace.PLANTS, 3.0);
+        // FishBase tm 2-5, mostly 2-3.5.
+        published(broods, "yellowfin_tuna", SpawningPlace.OPEN_WATER, 2.5);
+        // Estimate from Sphyraena relatives; no age published.
+        estimated(broods, "yellowmouth_barracuda", SpawningPlace.OPEN_WATER, 3.0);
+        // FishBase, 3-10 usually 4; male guards pit nest.
+        published(broods, "zander", SpawningPlace.BOTTOM, 4.0);
+        // Lab staging study, about 3 months; scatters over gravel, often near plants.
+        published(broods, "zebrafish", SpawningPlace.BOTTOM, 0.25);
+        return Map.copyOf(broods);
+    }
+}

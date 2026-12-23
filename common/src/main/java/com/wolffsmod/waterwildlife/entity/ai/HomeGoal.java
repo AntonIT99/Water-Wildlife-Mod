@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -95,6 +96,9 @@ public class HomeGoal extends Goal
     {
         RandomSource random = this.fish.getRandom();
         Vec3 place = this.home.add((random.nextDouble() * 2.0 - 1.0) * RANGE, random.nextDouble() * RANGE - 0.3, (random.nextDouble() * 2.0 - 1.0) * RANGE);
+        Tank tank = this.fish.tank();
+        if (tank != null)
+            return tank.fit(this.fish, this.fish.position(), place);
         return isOpenWater(BlockPos.containing(place)) ? place : null;
     }
 

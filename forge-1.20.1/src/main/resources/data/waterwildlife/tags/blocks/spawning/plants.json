@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass",
+    "minecraft:kelp",
+    "minecraft:kelp_plant",
+    "minecraft:lily_pad",
+    "minecraft:hanging_roots",
+    "minecraft:mangrove_roots",
+    "#minecraft:leaves",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:small_dripleaf",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet"
+  ]
+}

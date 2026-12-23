@@ -71,7 +71,7 @@ final class WaterSurveyor
     }
 
     /** The upper bound catches a clock that was set back. */
-    private static boolean isValid(long expires, long now)
+    static boolean isValid(long expires, long now)
     {
         return now < expires && expires - now <= VALID_TICKS;
     }
@@ -109,7 +109,7 @@ final class WaterSurveyor
     }
 
     /** It never changes by itself, but reloading data packs can change the tags it follows from. */
-    private record Climate(double land, double sea, long expires)
+    record Climate(double land, double sea, long expires)
     {}
 
     /**
@@ -118,7 +118,7 @@ final class WaterSurveyor
      * world generator, which needs no chunks. It asks high up in the air, because at sea level under a
      * hill it would hear of a cave, whose temperature has nothing to do with the land above.
      */
-    private static Climate climate(ServerLevel level, int centreX, int centreZ, long now)
+    static Climate climate(ServerLevel level, int centreX, int centreZ, long now)
     {
         int inTheAir = QuartPos.fromBlock(level.getMaxBuildHeight() - 1);
         double land = 0.0;

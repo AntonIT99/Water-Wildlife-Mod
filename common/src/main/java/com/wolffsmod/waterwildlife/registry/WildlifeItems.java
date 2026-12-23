@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.registry;
 
+import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Species;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
@@ -7,6 +8,8 @@ import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.ItemRegistry;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -282,6 +285,10 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_RUDD_SPAWN_EGG = ItemRegistry.spawnEgg("common_rudd_spawn_egg", WildlifeEntities.COMMON_RUDD, Species.COMMON_RUDD.scientificName(), 0xA8935A, 0xC8321E);
 
     public static final Supplier<Item> LAKE_CHAR_SPAWN_EGG = ItemRegistry.spawnEgg("lake_char_spawn_egg", WildlifeEntities.LAKE_CHAR, Species.LAKE_CHAR.scientificName(), 0x4A5748, 0xE2602A);
+
+    /** What kept fish eat when it is thrown into their water. */
+    public static final TagKey<Item> PLANT_FISH_FOOD = TagKey.create(Registries.ITEM, WaterWildlife.id("fish_food/plant"));
+    public static final TagKey<Item> ANIMAL_FISH_FOOD = TagKey.create(Registries.ITEM, WaterWildlife.id("fish_food/animal"));
 
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));

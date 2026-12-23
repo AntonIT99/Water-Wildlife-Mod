@@ -1396,7 +1396,7 @@ public final class Species
     public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
 
-    public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS, Food.FISH);
+    public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
 
     /**
      * Length-weight relationship and lengths follow FishBase: up to 20 cm without the tail fin, mature from 11 to 15.
