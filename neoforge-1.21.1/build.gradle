@@ -47,6 +47,8 @@ neoForge {
             type = 'gameTestServer'
             gameDirectory = file('run/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            // all, species, behaviour, cost or the names of tests, separated by commas (dev/GameTestSelection).
+            systemProperty 'waterwildlife.gameTests', providers.gradleProperty('gameTests').getOrElse('all')
         }
     }
 

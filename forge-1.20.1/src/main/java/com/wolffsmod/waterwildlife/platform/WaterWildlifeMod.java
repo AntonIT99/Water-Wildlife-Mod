@@ -1,7 +1,7 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
-import com.wolffsmod.waterwildlife.dev.WildlifeGameTests;
+import com.wolffsmod.waterwildlife.dev.GameTestSelection;
 import com.wolffsmod.waterwildlife.guide.GuideCommand;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
@@ -38,7 +38,7 @@ public final class WaterWildlifeMod
         modBus.addListener((EntityAttributeCreationEvent event) -> WildlifeEntities.registerAttributes(event::put));
         modBus.addListener(SpawnEvents::onRegisterPlacements);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(WildlifeItems::registerDispenserBehaviour));
-        modBus.addListener((RegisterGameTestsEvent event) -> event.register(WildlifeGameTests.class));
+        modBus.addListener((RegisterGameTestsEvent event) -> GameTestSelection.register(event::register));
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPositionCheck);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);

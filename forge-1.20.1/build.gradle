@@ -47,6 +47,8 @@ legacyForge {
             type = 'gameTestServer'
             gameDirectory = file('run/gametest')
             systemProperty 'forge.enabledGameTestNamespaces', mainModId
+            // all, species, behaviour, cost or the names of tests, separated by commas (dev/GameTestSelection).
+            systemProperty 'waterwildlife.gameTests', providers.gradleProperty('gameTests').getOrElse('all')
         }
     }
 
@@ -56,8 +58,13 @@ legacyForge {
 // The world would outlast the run, and fish that an older build left in it have failed a test.
 tasks.named('runGameTestServer') {
     def world = file('run/gametest/world')
+    def properties = file('run/gametest/server.properties')
     doFirst {
         world.deleteDir()
+        // Forge takes the world of a usual server: hills, caves and another seed in every run. That made each tick many
+        // times slower and let tests fail by chance. NeoForge uses this flat world by itself.
+        properties.parentFile.mkdirs()
+        properties.text = 'level-type=minecraft\\:flat\nlevel-seed=0\ngenerate-structures=false\n'
     }
 }
 
