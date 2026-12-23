@@ -17,6 +17,9 @@ More than fish.
 - Octopuses, groupers, morays and other animals that eat crabs hunt them. Octopuses now hunt at all.
 - Silver carp leap out of the water when you or a boat startle them, the largest up to 3 blocks high. They hurt nobody.
 - Garfish leap too, less often and up to 1 block high, also when they get off your hook.
+- Sixteen more species leap as they do in nature: Atlantic tarpon up to 3 blocks high, and lower mahi-mahi, great barracuda, yellowfin and
+  skipjack tuna, barramundi, flathead grey mullet, Australian salmon, largemouth bass, African tigerfish, rainbow trout, sockeye salmon,
+  Arctic grayling, grass carp, arapaima and white sturgeon.
 - Life in caves: dark pools and lakes deep below the ground have fish of their own, pale and mostly blind, by the region and the climate
   of the land above. The waters above keep all their fish.
 - Blind cave tetra and northern cavefish of North America, Congo blind barb, European cave loach, the golden barbel with a horn

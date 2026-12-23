@@ -380,14 +380,14 @@ public final class Species
     public static final FieldNotes RED_LIONFISH_NOTES = new FieldNotes(2, 55, Food.FISH, Food.CRUSTACEANS);
 
     /**
-     * FishBase gives 97 cm as the longest, 40 cm as common and the length-weight relationship, which it still lists under
-     * Micropterus salmoides: since a genetic study of 2022 that name belongs to the bass of Florida and this one to all
-     * others. It hunts by sight, by day (Binder et al. 2012). Nine in ten of the fish it had eaten were shorter than a
-     * third of its own length, the longest reached 71 % (PLOS ONE 2018); crayfish and frogs, its other food, are not here.
-     * Speeds, daily ration, strike distance and the share of strikes that hit are estimates.
+     * FishBase gives 97 cm as the longest, 40 cm as common and the length-weight relationship, which it still lists under Micropterus
+     * salmoides: since a genetic study of 2022 that name belongs to the bass of Florida and this one to all others. It hunts by sight, by
+     * day (Binder et al. 2012). Nine in ten of the fish it had eaten were shorter than a third of its own length, the longest reached 71 %
+     * (PLOS ONE 2018); crayfish and frogs, its other food, are not here. Speeds, daily ration, strike distance and the share of strikes
+     * that hit are estimates. It leaps when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology LARGEMOUTH_BASS = new FishBiology("Micropterus nigricans", 40.0, 35.0, 15.0, 65.0, 0.01047, 3.08, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6)).withGiants(97.0);
+        SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6)).withGiants(97.0).withLeap(0.3, 0.6);
 
     /** Weedy, quiet and warm water, seldom below 6 m. How plentiful it is, is an estimate. */
     public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 0.9, 200, 1, 0.5, 6.0, 1, 1)
@@ -426,12 +426,13 @@ public final class Species
     public static final FieldNotes CHANNEL_CATFISH_NOTES = new FieldNotes(0, 15, Food.CRUSTACEANS, Food.MOLLUSCS, Food.INVERTEBRATES, Food.FISH);
 
     /**
-     * FishBase gives 123 cm as the longest and the length-weight relationship. Its common 60 cm include those that grow
-     * up at sea; ours are the smaller ones that stay in fresh water, so lengths are estimates, as are speeds and group
-     * size. It lives mostly on drifting insects by day in summer; adults defend a place of their own.
+     * FishBase gives 123 cm as the longest and the length-weight relationship. Its common 60 cm include those that grow up at sea; ours
+     * are the smaller ones that stay in fresh water, so lengths are estimates, as are speeds and group size. It lives mostly on drifting
+     * insects by day in summer; adults defend a place of their own. It leaps when hooked. That other frights make it leap too, how many do
+     * and how high are estimates.
      */
     public static final FishBiology RAINBOW_TROUT = new FishBiology("Oncorhynchus mykiss", 35.0, 28.0, 12.0, 65.0, 0.00933, 3.03, 1.0, 10.0, 35.0, 5, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0);
+        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0).withLeap(0.3, 1.0);
 
     /**
      * Cold, clear rivers and lakes; it does best below 18 °C, so it stops short of the plains. Native to the Pacific side
@@ -551,14 +552,14 @@ public final class Species
     public static final FieldNotes REDTAIL_CATFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.PLANTS);
 
     /**
-     * Length-weight relationship and common length follow FishBase, species 2076: commonly 200 cm. The longest verified
-     * had 307; the 450 often reported were never confirmed. Fish above 250 have become rare, and because of fishing
-     * most are smaller. It has to breathe air: tagged ones came up after 4 to 46 minutes, on average 16. Ours take a
-     * breath every 5 minutes, near the short end, so that a player gets to see it. Speeds and all numbers of the hunt
-     * are estimates.
+     * Length-weight relationship and common length follow FishBase, species 2076: commonly 200 cm. The longest verified had 307; the 450
+     * often reported were never confirmed. Fish above 250 have become rare, and because of fishing most are smaller. It has to breathe
+     * air: tagged ones came up after 4 to 46 minutes, on average 16. Ours take a breath every 5 minutes, near the short end, so that a
+     * player gets to see it. Speeds and all numbers of the hunt are estimates. It leaps when it feels cornered or harassed. How many leap
+     * and how high are estimates.
      */
     public static final FishBiology ARAPAIMA = new FishBiology("Arapaima gigas", 200.0, 160.0, 80.0, 250.0, 0.01096, 2.94, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 300).withGiants(307.0);
+        SwimStyle.CRUISING, 0.13, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 300).withGiants(307.0).withLeap(0.3, 1.0);
 
     /** Lakes of the floodplain, flooded forest and slow rivers. How plentiful it is, is an estimate. */
     public static final Habitat ARAPAIMA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.5), 0.7, 0.91, 1.25, 400, 3, 1.0, 10.0, 1, 1)
@@ -823,13 +824,13 @@ public final class Species
     public static final FieldNotes LINGCOD_NOTES = new FieldNotes(0, 475, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship follows FishBase, species 143, which gives 150 cm to the fork of the tail as common
-     * and 239 as the longest; schools near the surface are mostly younger fish. It breathes by swimming and never
-     * stops, at more than one length per second (Magnuson 1973). It schools with others of its size. Fleeing speed, the
-     * size of schools and all numbers of the hunt are estimates.
+     * Length-weight relationship follows FishBase, species 143, which gives 150 cm to the fork of the tail as common and 239 as the
+     * longest; schools near the surface are mostly younger fish. It breathes by swimming and never stops, at more than one length per
+     * second (Magnuson 1973). It schools with others of its size. Fleeing speed, the size of schools and all numbers of the hunt are
+     * estimates. It leaps when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology YELLOWFIN_TUNA = new FishBiology("Thunnus albacares", 120.0, 110.0, 45.0, 190.0, 0.01413, 3.03, 1.1, 8.0, FishBiology.NEVER_SOLITARY, 7, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.04, 1.0, 0.5)).withGiants(239.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.04, 1.0, 0.5)).withGiants(239.0).withLeap(0.15, 1.5);
 
     /**
      * Open water of all warm oceans, seldom near reefs, mostly in the upper 250 m; not in the Mediterranean, whose fish
@@ -1039,14 +1040,14 @@ public final class Species
     public static final FieldNotes NILE_TILAPIA_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship from FishBase, species 4479, which gives 105 cm to the fork as the longest and
-     * maturity at 39.8 cm. All but the largest roam in schools of equal size. Prey measured 10 to 46 % of its length,
-     * mostly up to 40 %, on average 20 (Lake Kariba, Malilangwe reservoir). Hunting by sight in the day follows a close
-     * relative. From what length alone, size of schools, speeds, daily ration and the share of strikes that hit are
-     * estimates.
+     * Length-weight relationship from FishBase, species 4479, which gives 105 cm to the fork as the longest and maturity at 39.8 cm. All
+     * but the largest roam in schools of equal size. Prey measured 10 to 46 % of its length, mostly up to 40 %, on average 20 (Lake
+     * Kariba, Malilangwe reservoir). Hunting by sight in the day follows a close relative. From what length alone, size of schools,
+     * speeds, daily ration and the share of strikes that hit are estimates. It leaps when hooked and after swallows; 1 m is often claimed
+     * but was never measured. That other frights make it leap too and how many do are estimates.
      */
     public static final FishBiology AFRICAN_TIGERFISH = new FishBiology("Hydrocynus vittatus", 50.0, 42.0, 15.0, 105.0, 0.01047, 3.03, 1.1, 10.0, 70.0, 7, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.138, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.025, 1.0, 0.5));
+        SwimStyle.CRUISING, 0.138, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.025, 1.0, 0.5)).withLeap(0.5, 1.0);
 
     /**
      * Large rivers and lakes from the Niger and the Nile to the Zambezi, in well oxygenated open water. A hunter in schools,
@@ -1707,11 +1708,12 @@ public final class Species
     public static final FieldNotes PORT_JACKSON_SHARK_NOTES = new FieldNotes(0, 275, Food.SEA_URCHINS, Food.MOLLUSCS, Food.CRUSTACEANS);
 
     /**
-     * Length-weight relationship and lengths follow FishBase: 47 cm common, 89 the longest, mature at 29 to 36. Speeds, prey
-     * sizes, daily ration, success of its strikes and the size of its schools are estimates.
+     * Length-weight relationship and lengths follow FishBase: 47 cm common, 89 the longest, mature at 29 to 36. Speeds, prey sizes, daily
+     * ration, success of its strikes and the size of its schools are estimates. It leaps when hooked. That other frights make it leap too,
+     * how many do and how high are estimates.
      */
     public static final FishBiology AUSTRALIAN_SALMON = new FishBiology("Arripis trutta", 47.0, 47.0, 18.0, 75.0, 0.00955, 3.01, 1.2, 8.5, FishBiology.NEVER_SOLITARY, 10, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.143, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 0.8, 0.5)).withGiants(89.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.143, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 0.8, 0.5)).withGiants(89.0).withLeap(0.3, 1.0);
 
     /** Beaches, bays and open coasts of south-eastern Australia and New Zealand. How plentiful it is, is an estimate. */
     public static final Habitat AUSTRALIAN_SALMON_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.9, 0.35, 0.65, 300, 3, 1.0, 30.0,
@@ -1811,11 +1813,12 @@ public final class Species
 
     /**
      * FishBase gives 84 cm as the longest male and 71 the longest female, about 58 as usual, and the length-weight relationship. Ours wear
-     * their spawning dress, as in every river they are seen in. Males grow larger, so large fish are males here; in truth many
-     * overlap. It spawns once and dies, which is left out. Speeds, group size and the length that tells the sexes apart are estimates.
+     * their spawning dress, as in every river they are seen in. Males grow larger, so large fish are males here; in truth many overlap. It
+     * spawns once and dies, which is left out. Speeds, group size and the length that tells the sexes apart are estimates. It leaps up
+     * waterfalls, and salmon leap when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology SOCKEYE_SALMON = new FishBiology("Oncorhynchus nerka", 60.0, 56.0, 35.0, 84.0, 0.01047, 3.04, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.108, 0.13, 58.0, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.108, 0.13, 58.0, null).withLeap(0.2, 1.0);
 
     /** Rivers and lakes around the North Pacific, from the Columbia over Alaska to Kamchatka. How plentiful it is, is an estimate. */
     public static final Habitat SOCKEYE_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.8, -0.3, 0.85, 120, 1, 0.5, 15.0, 4, 8)
@@ -1838,12 +1841,13 @@ public final class Species
     public static final FieldNotes BULL_TROUT_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship follows FishBase. Its 610 cm would weigh far more than any sturgeon ever weighed, so the longest here is the
-     * fish of 376 cm that was measured and released in the Fraser River in 2012. Males mature at 110 to 183 cm, females at 140 to 201.
-     * Large ones eat mostly fish, much of it dead, so ours does not hunt. The usual lengths, activity and both speeds are estimates.
+     * Length-weight relationship follows FishBase. Its 610 cm would weigh far more than any sturgeon ever weighed, so the longest here is
+     * the fish of 376 cm that was measured and released in the Fraser River in 2012. Males mature at 110 to 183 cm, females at 140 to 201.
+     * Large ones eat mostly fish, much of it dead, so ours does not hunt. The usual lengths, activity and both speeds are estimates. It
+     * leaps when hooked. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology WHITE_STURGEON = new FishBiology("Acipenser transmontanus", 180.0, 160.0, 60.0, 280.0, 0.00302, 3.18, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.055, FishBiology.ONE_COLOUR, null).withGiants(376.0);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.055, FishBiology.ONE_COLOUR, null).withGiants(376.0).withLeap(0.15, 1.0);
 
     /** The bottom of large rivers and their lakes, 1 to 122 m deep. How plentiful it is, is an estimate. */
     public static final Habitat WHITE_STURGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.5), 0.7, 0.1, 0.9, 300, 3, 1.5, 40.0, 1, 2)
@@ -1866,12 +1870,13 @@ public final class Species
     public static final FieldNotes SIBERIAN_TAIMEN_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship and lengths follow FishBase: commonly 34 cm, at most 76, mature from about 24.5. The rear of the dorsal fin
-     * is higher in males, which tells the sexes apart in nine of ten fish from 30 cm on (Samuel et al. 2024). Length does not; that
-     * large ones are males here is a simplification. The usual largest length, speeds and group size are estimates.
+     * Length-weight relationship and lengths follow FishBase: commonly 34 cm, at most 76, mature from about 24.5. The rear of the dorsal
+     * fin is higher in males, which tells the sexes apart in nine of ten fish from 30 cm on (Samuel et al. 2024). Length does not; that
+     * large ones are males here is a simplification. The usual largest length, speeds and group size are estimates. It leaps when hooked
+     * and after flying insects. That other frights make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology ARCTIC_GRAYLING = new FishBiology("Thymallus arcticus", 32.0, 33.0, 15.0, 55.0, 0.00813, 3.09, 1.0, 10.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.107, 36.0, null).withGiants(76.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.107, 36.0, null).withGiants(76.0).withLeap(0.3, 0.6);
 
     /** Cold, clear rivers and lakes of Siberia, Alaska and northern Canada. How plentiful it is, is an estimate. */
     public static final Habitat ARCTIC_GRAYLING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.85, -0.5, 0.45, 80, 1, 0.4, 8.0, 4, 10)
@@ -2023,11 +2028,12 @@ public final class Species
 
     /**
      * Length-weight relationship follows FishBase, which gives 80 cm to the fork of the tail as common and 110 as the longest; schools
-     * near the surface are mostly younger fish. It never stops, and swam 1.4 lengths per second in a tank and 2 to 5 at sea (Gooding
-     * et al. 1981). Fleeing speed, the size of schools and all numbers of the hunt are estimates.
+     * near the surface are mostly younger fish. It never stops, and swam 1.4 lengths per second in a tank and 2 to 5 at sea (Gooding et
+     * al. 1981). Fleeing speed, the size of schools and all numbers of the hunt are estimates. FishBase says that its schools leap at the
+     * surface. That frights make it leap, how many do and how high are estimates.
      */
     public static final FishBiology SKIPJACK_TUNA = new FishBiology("Katsuwonus pelamis", 70.0, 60.0, 32.0, 95.0, 0.01072, 3.11, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.19, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.05, 1.0, 0.5)).withGiants(110.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.19, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.05, 1.0, 0.5)).withGiants(110.0).withLeap(0.2, 1.0);
 
     /**
      * Open water of all warm oceans at 15 to 30 °C, mostly near the surface. Like the yellowfin it hunts, but its schools would take
@@ -2039,11 +2045,12 @@ public final class Species
     public static final FieldNotes SKIPJACK_TUNA_NOTES = new FieldNotes(0, 260, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
 
     /**
-     * Length-weight relationship and lengths follow FishBase: 50 cm common and 100 the longest, both without the tail fin. It is
-     * active mainly by day, in schools. Speeds and the size of its schools are estimates.
+     * Length-weight relationship and lengths follow FishBase: 50 cm common and 100 the longest, both without the tail fin. It is active
+     * mainly by day, in schools. Speeds and the size of its schools are estimates. It often leaps, among other reasons to escape (Florida
+     * Museum). How many leap and how high are estimates.
      */
     public static final FishBiology FLATHEAD_GREY_MULLET = new FishBiology("Mugil cephalus", 50.0, 45.0, 15.0, 80.0, 0.01202, 2.94, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.12, FishBiology.ONE_COLOUR, null).withGiants(100.0);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.12, FishBiology.ONE_COLOUR, null).withGiants(100.0).withLeap(0.4, 1.0);
 
     /**
      * Coasts of all temperate and warm seas, mostly 0 to 10 m deep, mangroves and the lower parts of rivers. How plentiful it is, is
@@ -2110,11 +2117,12 @@ public final class Species
     public static final FieldNotes WESTERN_MOSQUITOFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
 
     /**
-     * Length-weight relationship follows FishBase, which gives 150 cm as the longest and maturity at 58 to 79. The usual length,
-     * that it is active by day and by night, speeds and the size of its groups are estimates.
+     * Length-weight relationship follows FishBase, which gives 150 cm as the longest and maturity at 58 to 79. The usual length, that it
+     * is active by day and by night, speeds and the size of its groups are estimates. It leaps when netted or hooked. That other frights
+     * make it leap too, how many do and how high are estimates.
      */
     public static final FishBiology GRASS_CARP = new FishBiology("Ctenopharyngodon idella", 80.0, 65.0, 20.0, 115.0, 0.00933, 3.09, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.12, FishBiology.ONE_COLOUR, null).withGiants(150.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.16, 0.12, FishBiology.ONE_COLOUR, null).withGiants(150.0).withLeap(0.4, 1.0);
 
     /** Large rivers, lakes and ponds with plants from the Amur to the south of China, down to 30 m. How plentiful it is, is an estimate. */
     public static final Habitat GRASS_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.4), 0.7, 0.3, 1.0, 250, 2, 0.5, 10.0, 2, 5)
@@ -2426,12 +2434,13 @@ public final class Species
     public static final FieldNotes SERGEANT_MAJOR_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
 
     /**
-     * Lengths and length-weight relationship from FishBase, species 1235: commonly 140 cm, up to 200, mature at 66. Ours are smaller on average,
-     * as many never grow old. Young ones stand in small groups, old ones alone. The largest prey, daily ration, both speeds and the success
-     * of its strikes are estimates.
+     * Lengths and length-weight relationship from FishBase, species 1235: commonly 140 cm, up to 200, mature at 66. Ours are smaller on
+     * average, as many never grow old. Young ones stand in small groups, old ones alone. The largest prey, daily ration, both speeds and
+     * the success of its strikes are estimates. It leaps when hooked. That other frights make it leap too, how many do and how high are
+     * estimates.
      */
     public static final FishBiology GREAT_BARRACUDA = new FishBiology("Sphyraena barracuda", 120.0, 105.0, 40.0, 165.0, 0.00851, 2.93, 0.6, 9.0, 80.0, 3, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.11, 0.071, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.5, 0.5)).withGiants(200.0);
+        SwimStyle.CRUISING, 0.11, 0.071, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.5, 0.5)).withGiants(200.0).withLeap(0.2, 1.5);
 
     /** Warm seas all round the world except the eastern Pacific, 0 to 100 m deep, mostly 3 to 30. How plentiful it is, is an estimate. */
     public static final Habitat GREAT_BARRACUDA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.75, 0.85, 1.5, 400, 4, 0.5, 30.0, 1,
@@ -2440,11 +2449,12 @@ public final class Species
     public static final FieldNotes GREAT_BARRACUDA_NOTES = new FieldNotes(0, 100, Food.FISH, Food.CEPHALOPODS);
 
     /**
-     * Lengths and length-weight relationship from FishBase, species 1079: commonly 130 cm, up to 250. It fills its swim bladder with air at the
-     * surface. Females grow larger, but look the same. How often it breathes, the largest prey, daily ration and speeds are estimates.
+     * Lengths and length-weight relationship from FishBase, species 1079: commonly 130 cm, up to 250. It fills its swim bladder with air
+     * at the surface. Females grow larger, but look the same. How often it breathes, the largest prey, daily ration and speeds are
+     * estimates. It leaps when hooked, up to about 3 m high. That other frights make it leap too and how many do are estimates.
      */
     public static final FishBiology ATLANTIC_TARPON = new FishBiology("Megalops atlanticus", 150.0, 130.0, 50.0, 200.0, 0.01023, 3.02, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.085, 0.19, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.012, 1.0, 0.5), FishBiology.NOT_VENOMOUS, 300).withGiants(250.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.085, 0.19, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.012, 1.0, 0.5), FishBiology.NOT_VENOMOUS, 300).withGiants(250.0).withLeap(0.4, 3.0);
 
     /** Coasts, bays and lagoons of the warm Atlantic, down to 40 m, mostly 15. It also enters rivers, which is left out. How plentiful it is, is an estimate. */
     public static final Habitat ATLANTIC_TARPON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.7, 1.5, 400, 4, 0.5, 20.0, 2, 5)
@@ -2780,14 +2790,14 @@ public final class Species
     public static final FieldNotes EEL_TAILED_CATFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
 
     /**
-     * Length-weight relationship follows FishBase. The 200 cm it reports are left out: the 60 kg of the heaviest fit about
-     * 180 cm, which others give as the longest. It is male first and turns female at
-     * about 80 to 100 cm, without looking different. It waits in cover and sucks in prey; young ones took some of
-     * up to 60 % of their own length. Usual length, speeds, daily ration, the share of strikes that hit and that it is
-     * active day and night are estimates.
+     * Length-weight relationship follows FishBase. The 200 cm it reports are left out: the 60 kg of the heaviest fit about 180 cm, which
+     * others give as the longest. It is male first and turns female at about 80 to 100 cm, without looking different. It waits in cover
+     * and sucks in prey; young ones took some of up to 60 % of their own length. Usual length, speeds, daily ration, the share of strikes
+     * that hit and that it is active day and night are estimates. It leaps when hooked. That other frights make it leap too, how many do
+     * and how high are estimates.
      */
     public static final FishBiology BARRAMUNDI = new FishBiology("Lates calcarifer", 90.0, 80.0, 25.0, 140.0, 0.00977, 3.0, 0.5, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.14, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 0.8, 0.7)).withGiants(180.0);
+        SwimStyle.LURKING, 0.14, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 0.8, 0.7)).withGiants(180.0).withLeap(0.4, 1.0);
 
     /** Rivers, billabongs, swamps and coasts from the Persian Gulf to northern Australia; it spawns at river mouths. How plentiful it is, is an estimate. */
     public static final Habitat BARRAMUNDI_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.5, WaterKind.COAST, 0.3), 0.75, 0.91, 2.5, 300,
@@ -2856,13 +2866,13 @@ public final class Species
     public static final FieldNotes RIBBON_EEL_NOTES = new FieldNotes(1, 67, Food.FISH);
 
     /**
-     * Length-weight relationship and lengths follow FishBase: 100 cm is common, 210 the longest. It schools near the surface
-     * and under drifting things. Bulls grow larger than females and have a high, bony forehead; here length tells them apart, though
-     * in truth it shows on smaller ones too. The usual length, speeds, size of the schools, all numbers of the hunt and that it is
-     * active by day and by night are estimates.
+     * Length-weight relationship and lengths follow FishBase: 100 cm is common, 210 the longest. It schools near the surface and under
+     * drifting things. Bulls grow larger than females and have a high, bony forehead; here length tells them apart, though in truth it
+     * shows on smaller ones too. The usual length, speeds, size of the schools, all numbers of the hunt and that it is active by day and
+     * by night are estimates. It leaps when it hunts, flees or is hooked (Fishes of Australia). How many leap and how high are estimates.
      */
     public static final FishBiology MAHI_MAHI = new FishBiology("Coryphaena hippurus", 100.0, 95.0, 45.0, 160.0, 0.01175, 2.88, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.09, 0.13, 105.0, new Hunting(0.05, 0.3, 0.05, 1.0, 0.5)).withGiants(210.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.09, 0.13, 105.0, new Hunting(0.05, 0.3, 0.05, 1.0, 0.5)).withGiants(210.0).withLeap(0.4, 2.0);
 
     /**
      * Open water of all warm oceans at 21 to 30 degrees, down to 85 m and mostly at 5 to 10. Like the tuna it hunts, but its schools
