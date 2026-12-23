@@ -121,15 +121,15 @@ background:
 python .claude/skills/add-species/scripts/land.py
 ```
 
-It rebases, keeps the entries of both sides, runs `tools/check.py` and moves `master` forward. Nobody waits for anybody: if
-another session lands meanwhile, it starts over by itself, and what has passed is not run again.
+It runs `tools/check.py` on your work if that has not passed yet, rebases, keeps the entries of both sides and moves `master`
+forward. If others landed meanwhile, the result is only built, with its unit tests. Never repeat game tests because of that.
 
 - It stops at what needs a decision, such as a sentence both sides changed or code both built. Settle that, `git add` it
   and run it again.
 - Read the diff of `CHANGELOG.md` and `README.md` for sentences that count or list species.
 - **Do not start the game again**, and do not take pictures again, because others have landed. The only reason is a
   conflict in code for spawning, behaviour or the guide that you settled by hand: then look at just that.
-- A test that fails here and passed before: look for what the other batch brought.
+- A unit test that fails only after the rebase: look for what the other batch brought.
 - Unfinished changes in the main checkout do not hold you up. If they are in the same files, they stay as they are on a
   branch of their own, and whoever works there lands later. Name that branch in your report.
 

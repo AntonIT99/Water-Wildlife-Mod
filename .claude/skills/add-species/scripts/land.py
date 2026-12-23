@@ -1,7 +1,7 @@
-"""Brings the branch of this worktree to master: rebase, check, fast-forward. Run it in the background.
+"""Brings the branch of this worktree to master: check, rebase, fast-forward. Run it in the background.
 
-Whoever is finished lands, and never waits for one who is not. If another session lands while this one is checking, it starts
-over, and that is short: tools/check.py repeats only what the other's change concerns. If the main checkout has unfinished
+Whoever is finished lands, and never waits for one who is not. Your own work is tested once. If others landed meanwhile, the
+result is only built, with its unit tests; no game test is repeated for that, and their work is not tested here. If the main checkout has unfinished
 changes in the same files, they get a branch of their own there. No file changes by that, and whoever works there runs this
 script when they are finished, like everybody else. It stops only where you have to decide yourself; settle that and run it again.
 Not for a checkout on master, where a commit is on master already.
@@ -73,28 +73,33 @@ def back_to_master(branch):
         git('branch', '-d', branch)
 
 
+def changes_what_is_built():
+    return bool(git('diff', '--name-only', git('merge-base', 'HEAD', 'master'), 'HEAD', '--', *BUILT))
+
+
 def main():
     branch = git('branch', '--show-current')
     if branch == 'master':
         raise SystemExit('this is master already')
+    # Your own work is tested once, before anything of others is mixed in. An unfinished rebase has no branch, and in that case
+    # this was done before it began.
+    if branch:
+        if git('status', '--porcelain'):
+            raise SystemExit('commit your changes first')
+        if changes_what_is_built():
+            step(ROOT / 'tools/check.py')
+            include_changes()
     for _ in range(MOST_ROUNDS):
-        # An unfinished rebase has no branch, and rebase.py goes on with it.
         if not branch or git('merge-base', 'HEAD', 'master') != git('rev-parse', 'master'):
-            if branch and git('status', '--porcelain'):
-                raise SystemExit('commit your changes first')
             step(SCRIPTS / 'rebase.py')
             branch = git('branch', '--show-current')
             include_changes()
-        elif git('status', '--porcelain'):
-            raise SystemExit('commit your changes first')
+            # Together with what others landed it has to compile and pass the unit tests. The game tests are not run again.
+            if changes_what_is_built():
+                step(ROOT / 'tools/check.py', '--build')
+                include_changes()
         if not git('log', '--oneline', 'master..HEAD'):
             raise SystemExit('nothing to land')
-        # What is on master is the matter of those who brought it.
-        if git('diff', '--name-only', 'master', 'HEAD', '--', *BUILT):
-            step(ROOT / 'tools/check.py')
-        else:
-            print('no check: this branch changes nothing that is built')
-        include_changes()
         if git('merge-base', 'HEAD', 'master') != git('rev-parse', 'master'):
             print('another session has landed meanwhile, once more', flush=True)
             continue

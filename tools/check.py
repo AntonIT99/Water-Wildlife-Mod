@@ -3,10 +3,12 @@
     python tools/check.py --quick    while working: compiles NeoForge and runs its unit tests, some seconds
     python tools/check.py            before a commit: both versions build, and the game tests that the change can break
     python tools/check.py --plan     only says what that would be
+    python tools/check.py --build    both versions and their unit tests, no game tests; land.py uses it after a rebase
     python tools/check.py --all      everything on both versions, whatever has passed before
 
 What has passed is remembered for each game test by the content it depends on, in the .git folder that all worktrees share.
-So a commit of another session, a rebase or a new text does not repeat a test whose code is the same, no matter who ran it.
+So a test whose code is the same is not repeated, no matter who ran it. Only what you changed yourself, compared with master, is
+tested: what others brought to master is their matter, even if nobody seems to have tested it.
 
     what differs from everything tested so far        game tests
     rules, documents, scripts                         none, and no build either
@@ -22,10 +24,12 @@ unstable and does not stop you. A test that fails twice is a fault.
 import argparse
 import functools
 import hashlib
+import io
 import re
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,8 +63,19 @@ def remembered():
     return Path(git('rev-parse', '--path-format=absolute', '--git-common-dir').strip()) / 'passed-checks'
 
 
-def contents():
-    """Every file that matters with the hash of what it holds now, committed or not."""
+def base():
+    """Where your own work begins: on a branch at master, on master itself at what is pushed."""
+    ours = 'master' if git('branch', '--show-current').strip() != 'master' else 'origin/master'
+    found = subprocess.run(['git', 'merge-base', 'HEAD', ours], cwd=ROOT, capture_output=True, text=True)
+    return found.stdout.strip() or None
+
+
+def contents(commit=None):
+    """Every file that matters with the hash of what it holds: now, committed or not, or in that commit."""
+    if commit:
+        # The same patterns as below; ls-tree knows no "*".
+        lines = (line.split('\t') for line in git('-c', 'core.quotePath=false', 'ls-tree', '-r', commit).splitlines())
+        return {name: entry.split()[2] for entry, name in lines if name.startswith(tuple(f'{one}/' for one in BUILT if '*' not in one)) or name in BUILT or name.endswith('.gradle')}
     names = [name for name in git('ls-files', '-co', '--exclude-standard', '--', *BUILT).splitlines() if (ROOT / name).is_file()]
     return dict(zip(names, git('hash-object', '--stdin-paths', text='\n'.join(names) + '\n').split()))
 
@@ -70,10 +85,18 @@ def build_key():
     return 'build-' + hashlib.sha256('\n'.join(f'{name} {content}' for name, content in sorted(contents().items())).encode()).hexdigest()[:24]
 
 
+# While keys() looks at a commit, its files; otherwise those of this checkout are read.
+archive = None
+
+
+def read(name):
+    return archive.read(name).decode('utf-8').replace('\r\n', '\n') if archive else (ROOT / name).read_text(encoding='utf-8')
+
+
 @functools.lru_cache(maxsize=None)
 def code_of(name):
     """Without comments, which change no result."""
-    text = (ROOT / name).read_text(encoding='utf-8')
+    text = read(name)
     return re.sub(r'(?m)^\s*//.*$', '', re.sub(r'/\*.*?\*/', '', text, flags=re.S))
 
 
@@ -102,14 +125,28 @@ def tests():
 
 
 def groups():
-    selection = (ROOT / SELECTION).read_text(encoding='utf-8')
+    selection = read(SELECTION)
     return {group: set(re.findall(r'"(\w+)"', selection.split(f'{name} = ')[1].split(';')[0])) for group, name in ((SPECIES, 'OF_SPECIES'), (COST, 'OF_COST'))}
 
 
-def keys():
+def keys_at(commit):
+    """The same for a commit. Without one, or before these tests existed, nothing."""
+    global archive
+    if not commit or SELECTION not in contents(commit):
+        return {}
+    data = subprocess.run(['git', 'archive', '--format=zip', commit, 'common/src/main/java', *(f'{module}/src/main/java' for module in MODULES)], cwd=ROOT, capture_output=True, check=True).stdout
+    archive = zipfile.ZipFile(io.BytesIO(data))
+    try:
+        return keys(commit)
+    finally:
+        archive = None
+        code_of.cache_clear()
+
+
+def keys(commit=None):
     """For each game test of each module a name for the content it depends on."""
     code_of.cache_clear()
-    files = contents()
+    files = contents(commit)
     species = re.findall(r'public static final FishBiology ([A-Z_]+)\s*=', code_of(FACTS))
     of_species, of_cost = (groups()[group] for group in (SPECIES, COST))
 
@@ -193,17 +230,47 @@ def describe(needed, before):
         of[BEHAVIOUR] = names - of[SPECIES] - of[COST]
         print(f'{module}: {len(names)} of {sum(one == module for one, _ in before)} game tests needed', ', '.join(f'{len(of[group])} {group}' for group in GROUPS if of[group]))
     if not needed:
-        print('no game tests needed, this code has passed them before')
+        print('no game tests needed: you changed nothing they test, or it has passed them before')
     sys.stdout.flush()
+
+
+def pages():
+    """Some seconds for the field guide in all languages."""
+    done = subprocess.run([sys.executable, PAGES], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+    if done.returncode or ' 0 pages too long' not in done.stdout:
+        raise SystemExit(done.stdout + done.stderr)
+
+
+def build_only():
+    folder = remembered()
+    if (folder / build_key()).exists():
+        print('this was built and tested before')
+        return
+    if not gradle('spotlessApply', *without_font()):
+        raise SystemExit(1)
+    build = build_key()
+    pages()
+    if not gradle('build'):
+        raise SystemExit('the build or its unit tests failed')
+    folder.mkdir(exist_ok=True)
+    (folder / build).touch()
+    print('build and unit tests of both versions passed')
+
+
+def without_font():
+    return [] if any(ROOT.glob(FONT)) else [f':{NEOFORGE}:classes']
 
 
 def check(everything, plan):
     folder = remembered()
     is_built = not everything and (folder / build_key()).exists()
-    if not plan and not is_built and not gradle('spotlessApply', *([] if any(ROOT.glob(FONT)) else [f':{NEOFORGE}:classes'])):
+    if not plan and not is_built and not gradle('spotlessApply', *without_font()):
         raise SystemExit(1)
     before = keys()
-    needed = {module: {test for one, test in before if one == module and (everything or not (folder / before[one, test]).exists())} for module in MODULES}
+    others = {} if everything else keys_at(base())
+    needed = {
+        module: {test for one, test in before if one == module and (everything or before[one, test] != others.get((one, test)) and not (folder / before[one, test]).exists())}
+        for module in MODULES}
     needed = {module: names for module, names in needed.items() if names}
     describe(needed, before)
     if is_built and not needed:
@@ -212,10 +279,7 @@ def check(everything, plan):
     if plan:
         return
     build = build_key()
-    # Some seconds for the field guide in all languages.
-    pages = subprocess.run([sys.executable, PAGES], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-    if pages.returncode or ' 0 pages too long' not in pages.stdout:
-        raise SystemExit(pages.stdout + pages.stderr)
+    pages()
     built, failed = run(needed, 'build') if needed else (gradle('build'), {})
     if keys() != before or build_key() != build:
         raise SystemExit('files were changed meanwhile: run this again')
@@ -252,11 +316,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--quick', action='store_true', help='only NeoForge, without the game')
     parser.add_argument('--all', action='store_true', help='also what has passed before')
+    parser.add_argument('--build', action='store_true', help='both versions, without the game')
     parser.add_argument('--plan', action='store_true', help='run nothing')
     options = parser.parse_args()
     if options.quick:
         if not gradle(f':{NEOFORGE}:test'):
             raise SystemExit(1)
         print('NeoForge compiles and its unit tests passed; both versions are still to be checked before the commit')
+    elif options.build:
+        build_only()
     else:
         check(options.all, options.plan)

@@ -27,19 +27,25 @@ AI per animal.
 
 ## Several sessions at once
 
-Often several sessions work here. **Nobody waits for another session**, neither for its commit nor for a clean checkout.
-Whoever is finished lands; whoever is not adapts when they are.
+Often several sessions work here. Three rules come before everything else in this section:
+
+1. **Never wait for another session.** Not for its commit, not for a clean checkout, not for its tests. Whoever is finished
+   lands at once; whoever is not adapts later.
+2. **Test only your own work, and only once.** A commit of another session is never a reason to run anything again.
+3. **Finished means landed, reported, ended.** Do not stay to watch what others do.
+
+How:
 
 - Before you change anything, whatever the task, look with `git status` and `git worktree list` whether you are alone. If
   not, take a worktree with a branch of your own: "Where to work" in `.claude/skills/add-species/SKILL.md`.
-- From a branch, `python .claude/skills/add-species/scripts/land.py` brings your commits to `master`. If it stops, it is
-  because of a decision in your own branch, never because of somebody's unfinished work.
+- Land with `python .claude/skills/add-species/scripts/land.py`, and with nothing else before or after it: it tests your work if
+  that has not been done, and if others landed meanwhile it only rebases and builds. If it stops, it is because of a decision in
+  your own branch. Only if that was a conflict in Java code which you settled by hand, run `tools/check.py` once for it.
 - If the main checkout is on a branch `unfinished-…`, somebody landed while you worked there. Your files are untouched:
   finish, commit and run `land.py`, which also puts that checkout back on `master`.
-- If you need what another session is still building, do not wait. Take it from their branch if it is committed, else work
-  on something else first or write the little you need. Whoever lands second joins the two.
+- If you need what another session is still building, take it from their branch if it is committed. If not, work on
+  something else first or write the little you need. Whoever lands second joins the two.
 - Never change, stash, commit or discard what is not yours, and stop no program of another session.
-- Finished means: landed, reported, ended. Keep no session open to watch what others do.
 
 ## Species and texts
 
@@ -74,7 +80,9 @@ Testing is there to find faults, not to be repeated. It may not take longer than
 - A test that fails is read, not repeated: `check.py` itself gives a test of behaviour one second try. If that passes
   it says UNSTABLE: go on, and name the test in your report. If the test covers what you changed, mend it. Never run a
   test in a loop to see how often it fails, unless mending that test is the task.
-- Another session's commit is no reason to test by hand or to start the game again. `land.py` checks the combined result.
+- Another session's commit is no reason to test anything or to start the game again, and an untested commit of others on
+  `master` is not yours to test. `check.py` leaves it out by itself.
+- A change to rules, documents or scripts alone needs no build and no test: commit and land.
 - A new game test has a fixed outcome: put the animals where they need to be, look at one fact, and end as soon as it is
   seen. Prefer a unit test. Give it to a group in `dev/GameTestSelection` if the facts of any species can break it.
 - Checks by hand in a running game need only NeoForge, unless the change touches what differs: `platform`, access
