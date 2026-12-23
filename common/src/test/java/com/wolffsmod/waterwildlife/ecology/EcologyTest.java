@@ -166,6 +166,38 @@ class EcologyTest
         assertEquals(1.0, List.of(Guild.values()).stream().mapToDouble(Guild::share).sum(), 1.0E-9);
     }
 
+    /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
+    @Test
+    void aBudgetNeverTakesTheLastOfASpecies()
+    {
+        Fish catfish = fish("catfish", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
+        Fish zander = fish("zander", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
+        assertEquals(Map.of(PIKE, 7, catfish, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1), 100));
+        assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1, zander, 1), 100));
+        // Two places for three species.
+        assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1, zander, 2), 25));
+    }
+
+    /** Else the rarest would be missing wherever all of them occur. Too many need a larger share, or another guild. */
+    @Test
+    void theUsualBudgetHasAPlaceForEverySpecies() throws IllegalAccessException
+    {
+        List<Fish> all = new ArrayList<>();
+        for (Field field : Species.class.getFields())
+            if (field.get(null) instanceof Habitat habitat)
+                all.add(new Fish(field.getName(), habitat));
+        for (Realm realm : Realm.values())
+            for (double temperature = 0.0; temperature <= 2.0; temperature += 0.05)
+                for (Guild guild : Guild.values())
+                {
+                    double here = temperature;
+                    // A player at a river mouth has all kinds of water around.
+                    List<String> together = all.stream().filter(fish -> fish.habitat().guild() == guild && fish.habitat().isNativeTo(Set.of(realm)))
+                        .filter(fish -> List.of(WaterKind.values()).stream().anyMatch(kind -> fish.habitat().accepts(kind, here, 4096.0))).map(Fish::id).toList();
+                    assertTrue(together.size() <= Math.round(100 * guild.share()), guild + " of " + realm + " at " + here + ": " + together);
+                }
+    }
+
     @Test
     void waterAtTheEdgeOfASeaOrRiverBelongsToIt()
     {

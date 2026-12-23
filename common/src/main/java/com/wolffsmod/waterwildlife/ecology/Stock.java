@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.ecology;
 
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -60,20 +61,41 @@ public final class Stock
 
     /**
      * Cuts the stock around a player down to what the server may spend on it. Every species of a guild
-     * gives up the same part, so a tight budget makes waters emptier but not poorer in species.
+     * gives up the same part, but none its last animal: rounded away, it would be missing at this place for
+     * good. Only a guild with more species than places loses its rarest ones.
      */
     public static <S extends Inhabitant> Map<S, Integer> withinBudget(Map<S, Integer> stock, int budget)
     {
-        Map<Guild, Integer> totals = new EnumMap<>(Guild.class);
-        stock.forEach((species, amount) -> totals.merge(species.habitat().guild(), amount, Integer::sum));
-        Map<S, Integer> limited = new LinkedHashMap<>();
-        stock.forEach((species, amount) ->
-        {
-            Guild guild = species.habitat().guild();
-            double part = Math.min(1.0, budget * guild.share() / totals.get(guild));
-            limited.put(species, (int) Math.round(amount * part));
-        });
+        Map<Guild, Map<S, Integer>> guilds = new EnumMap<>(Guild.class);
+        stock.forEach((species, amount) -> guilds.computeIfAbsent(species.habitat().guild(), guild -> new LinkedHashMap<>()).put(species, amount));
+        Map<S, Integer> limited = new LinkedHashMap<>(stock);
+        guilds.forEach((guild, amounts) -> limited.putAll(shareOut(amounts, (int) Math.round(budget * guild.share()))));
         return limited;
+    }
+
+    private static <S extends Inhabitant> Map<S, Integer> shareOut(Map<S, Integer> amounts, int places)
+    {
+        int total = amounts.values().stream().mapToInt(Integer::intValue).sum();
+        if (total <= places)
+            return amounts;
+        double part = (double) places / total;
+        Map<S, Integer> shared = new LinkedHashMap<>();
+        amounts.forEach((species, amount) -> shared.put(species, amount > 0 ? Math.max(1, (int) (amount * part)) : 0));
+
+        // The whole numbers do not add up yet. By name where two are equal, so that it does not change from visit to visit.
+        Comparator<S> byDue = Comparator.<S>comparingDouble(species -> amounts.get(species) * part - shared.get(species)).thenComparing(Inhabitant::id);
+        int left = places - shared.values().stream().mapToInt(Integer::intValue).sum();
+        for (; left > 0; left--)
+            shared.merge(shared.keySet().stream().max(byDue).orElseThrow(), 1, Integer::sum);
+        for (; left < 0; left++)
+        {
+            boolean canSpare = shared.values().stream().anyMatch(amount -> amount > 1);
+            S giver = canSpare
+                ? shared.keySet().stream().filter(species -> shared.get(species) > 1).min(byDue).orElseThrow()
+                : shared.keySet().stream().filter(species -> shared.get(species) > 0).min(Comparator.<S>comparingInt(amounts::get).thenComparing(Inhabitant::id)).orElseThrow();
+            shared.merge(giver, -1, Integer::sum);
+        }
+        return shared;
     }
 
     /**

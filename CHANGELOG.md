@@ -16,6 +16,7 @@ Aquariums and breeding.
 - Use the field guide on a kept fish to see how it fares and what is missing for young. Sneak to open the book instead.
 - The field guide tells where a species spawns, if that is known.
 - A new advancement for the first young you raise.
+- Rare species no longer stay away for good from places where they belong, because their number was rounded down to none.
 - A section `aquariums` in the config with an option for all of this.
 
 ## 0.4.0 – not published yet

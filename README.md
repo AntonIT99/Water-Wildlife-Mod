@@ -390,7 +390,8 @@ that know nothing of Minecraft and are tested without it:
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
    and bottom dwellers have a share each, so no group crowds out another. A pond too small for a whole
    shoal has either one or none.
-5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike.
+5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike. The last
+   animal of a species always stays, unless a very low budget has fewer places than the group has species.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
    what the budget leaves; see below.
 7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
