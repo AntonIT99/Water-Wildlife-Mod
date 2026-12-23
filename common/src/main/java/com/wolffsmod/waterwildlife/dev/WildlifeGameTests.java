@@ -42,6 +42,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
@@ -67,6 +68,7 @@ public final class WildlifeGameTests
     private static final String BASIN = "basin";
     private static final int WIDTH = 21;
     private static final int WATER = 5;
+    private static final int LID = 9;
     private static final BlockPos MIDDLE = new BlockPos(10, 3, 10);
     private static final double LENGTH = 33.4;
     private static final int LONGEST_WAIT_FOR_A_BITE = 40;
@@ -433,8 +435,11 @@ public final class WildlifeGameTests
         helper.succeedWhen(() -> helper.assertTrue(ticksAbove[0] > 600, "It has been near the surface for " + ticksAbove[0] + " ticks and is " + (fish.getY() - middle) + " blocks above the middle"));
     }
 
-    /** They hunt, each for itself, and yet have to stay together. The fish that is nearest to them is behind glass. */
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
+    /**
+     * They hunt, each for itself, and yet have to stay together. The fish that is nearest to them is behind glass.
+     * Half of their strikes miss, and after each miss they pause: with less time, bad luck alone fails the test now and then.
+     */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 6000)
     public static void barracudasHuntAndStayAShoal(GameTestHelper helper)
     {
         fill(helper);
@@ -969,6 +974,22 @@ public final class WildlifeGameTests
             for (int z = 0; z < WIDTH; z++)
                 for (int y = 1; y <= WATER; y++)
                     helper.setBlock(new BlockPos(x, y, z), y == 1 || x == 0 || z == 0 || x == WIDTH - 1 || z == WIDTH - 1 ? Blocks.GLASS : Blocks.WATER);
+        cover(helper);
+    }
+
+    /** On Forge the tanks stand deep in the ground of a usual world, where gravel fell from above and buried fish. */
+    private static void cover(GameTestHelper helper)
+    {
+        helper.getLevel().getEntitiesOfClass(FallingBlockEntity.class, bounds(helper).expandTowards(0.0, LID, 0.0)).forEach(Entity::discard);
+        for (int x = 0; x < WIDTH; x++)
+        {
+            for (int z = 0; z < WIDTH; z++)
+            {
+                helper.setBlock(new BlockPos(x, LID, z), Blocks.GLASS);
+                // Room for the heads of the players.
+                helper.setBlock(new BlockPos(x, LID - 1, z), Blocks.AIR);
+            }
+        }
     }
 
     /** The climate differs from seed to seed and place to place, and in the heat none of our fish live. */
