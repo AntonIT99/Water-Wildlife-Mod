@@ -224,7 +224,7 @@ public final class Species
      * fish; ours only looks as if it did.
      */
     public static final FishBiology COMMON_OCTOPUS = new FishBiology("Octopus vulgaris", 80.0, 70.0, 25.0, 130.0, 0.00503, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, FishBiology.BREATHES_WATER, BodyPlan.OCTOPUS);
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.OCTOPUS);
 
     /** Rocks, seagrass and sand from the shore down, wherever it finds a hole. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.6, 0.9, 200, 2, 2.0, 60.0, 1, 1)
@@ -1209,4 +1209,93 @@ public final class Species
 
     private Species()
     {}
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 40 cm as common and 100 without the tail fin as
+     * the longest; because of fishing most are smaller. Sources disagree on whether it is active by day or by night, so
+     * ours moves about now and then in both. Speeds and the usual length are estimates.
+     */
+    public static final FishBiology EUROPEAN_PLAICE = new FishBiology("Pleuronectes platessa", 40.0, 35.0, 12.0, 70.0, 0.00776, 3.07, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.55, 0.03, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.FLATFISH);
+
+    /** Sandy bottoms of cold and temperate seas, 0 to 200 m deep and mostly between 10 and 50; 2 to 15 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_PLAICE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.85, 0.15, 0.65, 200, 3, 2.0,
+        60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes EUROPEAN_PLAICE_NOTES = new FieldNotes(0, 200, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 60 cm as common and 100 as the longest. Tagged
+     * ones swam at 0.18 to 0.53 lengths per second, on average 0.38, and were three to four times as active at night as
+     * by day. It takes small fish too; ours does not hunt. Its fleeing speed is an estimate.
+     */
+    public static final FishBiology SMALL_SPOTTED_CATSHARK = new FishBiology("Scyliorhinus canicula", 60.0, 55.0, 20.0, 90.0, 0.00145, 3.21, 0.38, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.12, 0.01, FishBiology.ONE_COLOUR, null);
+
+    /** Sand, gravel, mud and seaweed from Norway to West Africa and in the whole Mediterranean, mostly 10 to 100 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat SMALL_SPOTTED_CATSHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.75, 0.35, 0.9, 300, 5,
+        3.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes SMALL_SPOTTED_CATSHARK_NOTES = new FieldNotes(10, 780, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: up to 150 cm, mature from 50 to 60. In the North Sea it
+     * keeps to one place at 60 to 150 m and 3 to 12 degrees. The usual length and speeds are estimates, and so is that it is
+     * active by day and by night.
+     */
+    public static final FishBiology ATLANTIC_WOLFFISH = new FishBiology("Anarhichas lupus", 80.0, 70.0, 25.0, 125.0, 0.00417, 3.19, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Rocky bottoms from Spitsbergen to the Bay of Biscay, 1 to 600 m deep and mostly 18 to 110. Minecraft's seas are
+     * shallower, so ours begins at 8. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ATLANTIC_WOLFFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.65, 0.1, 0.65, 300, 8, 6.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes ATLANTIC_WOLFFISH_NOTES = new FieldNotes(1, 600, Food.MOLLUSCS, Food.CRUSTACEANS, Food.SEA_URCHINS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 45 cm without the tail fin as common and 104 as
+     * the longest. It lives in schools close to the surface and hunts herring, sprat and sand eels. Speeds, size of the
+     * schools, prey sizes, daily ration, the share of strikes that hit and its rest at night are estimates.
+     */
+    public static final FishBiology GARFISH = new FishBiology("Belone belone", 60.0, 50.0, 25.0, 90.0, 0.001, 3.09, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.055, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.6, 0.5));
+
+    /** Open water and coasts from Norway to Morocco, the Baltic, and the whole Mediterranean, near the surface. How plentiful it is, is an estimate. */
+    public static final Habitat GARFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.35, 0.9, 400, 3, 0.3, 3.0, 2, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes GARFISH_NOTES = new FieldNotes(2, 22, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship as measured on wild ones of up to 25 cm, which gives a little more than the 5 kg reported at 50 cm.
+     * Off Iceland males are mature from 25 to 35 cm and females from 35 to 45, so here length tells them apart; in truth
+     * a few overlap, and males are red only while they breed. In a swim tunnel fish of 300 g could keep up 1.3 to 1.7
+     * lengths per second at most. The young drift with seaweed and are left out. That it is active by day and by night
+     * and its usual length are estimates.
+     */
+    public static final FishBiology LUMPFISH = new FishBiology("Cyclopterus lumpus", 40.0, 34.0, 22.0, 50.0, 0.0333, 3.094, 0.4, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales();
+
+    /** Rocky bottoms of cold and temperate seas, 0 to 868 m deep, near the coast in spring and summer. How plentiful it is, is an estimate. */
+    public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: up to 20 cm without the tail fin, mature from 11 to 15. In a
+     * tank it swam at 0.9 lengths per second by day, and all were buried at night; ours only lies down on the bottom. Its
+     * fleeing speed, usual length and shoal size are estimates.
+     */
+    public static final FishBiology LESSER_SAND_EEL = new FishBiology("Ammodytes tobianus", 15.0, 14.0, 8.0, 20.0, 0.00234, 3.02, 0.9, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.07, 0.04, FishBiology.ONE_COLOUR, null);
+
+    /** Sandy bays and shores from Murmansk to Spain, the Baltic included, 1 to 96 m deep but seldom far out. How plentiful it is, is an estimate. */
+    public static final Habitat LESSER_SAND_EEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.15, 0.65, 200, 2, 1.0, 25.0, 10, 24)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes LESSER_SAND_EEL_NOTES = new FieldNotes(1, 96, Food.PLANKTON);
 }

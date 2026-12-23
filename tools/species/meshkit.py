@@ -75,6 +75,8 @@ class Mesh:
                 poly.append([positions.setdefault(position, len(positions)), 0, uvs.setdefault(uv, len(uvs))])
             while len(poly) < 4:
                 poly.append(poly[0])
+            if not 3 <= len(poly) <= 4:
+                raise ValueError(f"a face with {len(poly)} corners; GeckoLib reads 3 or 4 and rejects the whole model")
             polys.append(poly)
         return {"normalized_uvs": True, "positions": [list(p) for p in positions], "normals": [[0, 1, 0]],
                 "uvs": [list(uv) for uv in uvs], "polys": polys}

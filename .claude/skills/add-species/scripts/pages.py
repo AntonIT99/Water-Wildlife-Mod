@@ -90,7 +90,7 @@ def split(arguments):
 def constants():
     """The arguments of every constant in biology/Species."""
     text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.nativeTo\([^)]*\))?;', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\([^)]*\))*;', text, re.S)}
 
 
 def climates(low, high, salt):

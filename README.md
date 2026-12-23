@@ -78,7 +78,8 @@ build converts the mesh to the form GeckoLib reads, and `MeshModelFactory` turns
   a child of `body`, replaces from afar what hangs on `body` itself. A `_far` bone without faces hides its
   parent's, and a bone without a `_far` child looks the same from everywhere.
 
-A species whose large males have colours of their own states their `maleLength` in its `FishBiology` and has a
+A species whose large males have colours of their own states their `maleLength` in its `FishBiology`, or `withSmallMales()`
+if males are the smaller sex, and has a
 second texture, `<name>_male.png`, for the same model. The field guide then shows both sexes, and the item and the
 bucket of a male have icons of their own.
 
@@ -179,6 +180,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Red Sea Picasso triggerfish, *Rhinecanthus assasi* | Coasts and shallow seas of warm oceans | 10–30 cm, mostly around 20 | Alone near the bottom by day; rests at night |
 | Klunzinger's wrasse, *Thalassoma rueppellii* | Coasts and shallow seas of warm oceans | 5–20 cm, mostly around 12 | Groups of 2–5 near the bottom by day; rests at night |
 | Indian Ocean crocodilefish, *Papilloculiceps longiceps* | Coasts and shallow seas of warm oceans | 20–70 cm, mostly around 50 | Alone; lies on the bottom day and night, and lets divers come very near. Strikes at fish up to 30 % of its own length that come within 2.5 blocks |
+| European plaice, *Pleuronectes platessa* | Coasts and seas of cold and temperate oceans | 12–70 cm, mostly around 35 | Alone; a flatfish that lies on the bottom, day and night |
+| Small-spotted catshark, *Scyliorhinus canicula* | Coasts and seas of temperate and lukewarm oceans, from 5 m of depth | 20–90 cm, mostly around 55 | Alone near the bottom at night; rests by day |
+| Atlantic wolffish, *Anarhichas lupus* | Seas of cold and temperate oceans, from 8 m of depth | 25–125 cm, mostly around 70 | Alone; lies on the bottom, day and night |
+| Garfish, *Belone belone* | Coasts and seas of temperate and lukewarm oceans | 25–90 cm, mostly around 50 | Groups of 2–4 near the surface by day; rests at night. Hunts fish up to 30 % of its own length |
+| Lumpfish, *Cyclopterus lumpus* | Coasts and seas of cold and temperate oceans | 22–50 cm, mostly around 34 | Alone; sits on the bottom, day and night; below 33 cm males in orange-red |
+| Lesser sand eel, *Ammodytes tobianus* | Coasts and shallow seas of cold and temperate oceans | 8–20 cm, mostly around 14 | Shoals of 10–24 by day; lies on the bottom at night |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -222,7 +229,7 @@ Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom,
 often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
 from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 of 10 strikes of a
 lionfish, 3 of a pike, scorpionfish, crocodilefish, redtail catfish or arapaima, 4 of a grouper, moray, coral hind,
-lingcod, bass, gar, piranha, Chinese perch, zander, wels or Nile perch and 5 of a barracuda, seabass, pollack, tuna or
+lingcod, bass, gar, piranha, Chinese perch, zander, wels or Nile perch and 5 of a barracuda, seabass, pollack, garfish, tuna or
 tigerfish the prey notices in time and darts aside; then the hunter waits for half a minute.
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.

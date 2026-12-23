@@ -121,7 +121,8 @@ class PlaybackTest
         "cuckoo_wrasse", "european_seabass", "pollack", "sea_goldie", "powder_blue_tang", "common_bluestripe_snapper", "oriental_sweetlips", "coral_hind", "dash_and_dot_goatfish", "garibaldi",
         "california_sheephead", "copper_rockfish", "lingcod", "yellowfin_tuna", "ayu", "pond_loach", "amur_carp", "chinese_perch", "zebrafish", "golden_mahseer", "brown_trout", "gudgeon", "tench",
         "common_bream", "zander", "wels_catfish", "nile_tilapia", "african_tigerfish", "nile_perch", "african_sharptooth_catfish", "african_jewelfish", "elephantnose_fish", "red_sea_clownfish",
-        "bluecheek_butterflyfish", "sohal_surgeonfish", "red_sea_picasso_triggerfish", "klunzingers_wrasse", "indian_ocean_crocodilefish"})
+        "bluecheek_butterflyfish", "sohal_surgeonfish", "red_sea_picasso_triggerfish", "klunzingers_wrasse", "indian_ocean_crocodilefish", "european_plaice", "small_spotted_catshark",
+        "atlantic_wolffish", "garfish", "lumpfish", "lesser_sand_eel"})
     void everySpeciesHasItsMovementsAndTheyLoopWithoutAJump(String species) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

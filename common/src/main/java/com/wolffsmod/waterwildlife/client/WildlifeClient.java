@@ -1,7 +1,6 @@
 package com.wolffsmod.waterwildlife.client;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
-import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.client.mesh.MeshModelFactory;
 import com.wolffsmod.waterwildlife.guide.Journal;
@@ -111,6 +110,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.RED_SEA_PICASSO_TRIGGERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_sea_picasso_triggerfish")));
         sink.register(WildlifeEntities.KLUNZINGERS_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("klunzingers_wrasse")));
         sink.register(WildlifeEntities.INDIAN_OCEAN_CROCODILEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("indian_ocean_crocodilefish")));
+        sink.register(WildlifeEntities.EUROPEAN_PLAICE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_plaice")));
+        sink.register(WildlifeEntities.SMALL_SPOTTED_CATSHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("small_spotted_catshark")));
+        sink.register(WildlifeEntities.ATLANTIC_WOLFFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_wolffish")));
+        sink.register(WildlifeEntities.GARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("garfish")));
+        sink.register(WildlifeEntities.LUMPFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lumpfish")));
+        sink.register(WildlifeEntities.LESSER_SAND_EEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lesser_sand_eel")));
     }
 
     /** Lets the item models of tools/items.py show a male by its own icon. Must run once the items exist, on the main thread. */
@@ -118,7 +123,7 @@ public final class WildlifeClient
     {
         for (WildSpecies species : WildlifeEntities.species())
         {
-            if (species.biology().maleLength() == FishBiology.ONE_COLOUR)
+            if (!species.biology().hasMaleColours())
                 continue;
             for (Item item : List.of(WildlifeItems.fish(species), WildlifeItems.bucket(species)))
                 ItemProperties.register(item, WaterWildlife.id("male"), (stack, level, holder, seed) -> FishStacks.isMale(species, stack) ? 1.0F : 0.0F);

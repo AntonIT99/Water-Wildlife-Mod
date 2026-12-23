@@ -414,6 +414,25 @@ public final class WildlifeGameTests
         });
     }
 
+    /** It starts at the bottom, comes up, and stays in the upper two of four blocks of water. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aGarfishKeepsNearTheSurface(GameTestHelper helper)
+    {
+        fill(helper);
+        // A large one, for small ones take minutes to swim a few legs. It starts as far above the block's floor as it stops
+        // short of a goal, where it once waited for ever.
+        WildFish fish = add(helper.getLevel(), species("garfish"), helper.absoluteVec(new Vec3(10.5, 2.35, 10.5)), 90.0);
+        double middle = helper.absoluteVec(new Vec3(0.0, 4.0, 0.0)).y;
+        int[] ticksAbove = {0};
+        helper.onEachTick(() ->
+        {
+            // Without a player near them animals stop swimming about.
+            fish.setNoActionTime(0);
+            ticksAbove[0] = fish.getY() > middle - 0.4 ? ticksAbove[0] + 1 : 0;
+        });
+        helper.succeedWhen(() -> helper.assertTrue(ticksAbove[0] > 600, "It has been near the surface for " + ticksAbove[0] + " ticks and is " + (fish.getY() - middle) + " blocks above the middle"));
+    }
+
     /** They hunt, each for itself, and yet have to stay together. The fish that is nearest to them is behind glass. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
     public static void barracudasHuntAndStayAShoal(GameTestHelper helper)

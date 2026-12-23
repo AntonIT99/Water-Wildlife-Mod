@@ -91,6 +91,12 @@ machines: just vanilla waters that feel alive.
 | Red Sea Picasso triggerfish, *Rhinecanthus assasi* | Warm coasts, near the bottom | 10–30 cm |
 | Klunzinger's wrasse, *Thalassoma rueppellii* | Warm coasts, near the bottom | 5–20 cm |
 | Indian Ocean crocodilefish, *Papilloculiceps longiceps* | Warm coasts, on the bottom | 20–70 cm |
+| European plaice, *Pleuronectes platessa* | Cold and temperate seas, on the bottom | 12–70 cm |
+| Small-spotted catshark, *Scyliorhinus canicula* | Temperate and lukewarm seas, near the bottom | 20–90 cm |
+| Atlantic wolffish, *Anarhichas lupus* | Cold and temperate seas, on the bottom | 25–125 cm |
+| Garfish, *Belone belone* | Temperate and lukewarm seas, near the surface | 25–90 cm |
+| Lumpfish, *Cyclopterus lumpus* | Cold and temperate seas, on the bottom | 22–50 cm |
+| Lesser sand eel, *Ammodytes tobianus* | Cold and temperate coasts | 8–20 cm |
 
 More are on the way.
 

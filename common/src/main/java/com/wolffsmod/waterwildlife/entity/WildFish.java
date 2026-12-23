@@ -188,10 +188,10 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
         return syncedLength();
     }
 
-    /** Whether it is so large that it must be a male, in a species whose males then have colours of their own. */
+    /** Whether its length makes it a male, in a species whose males have colours of their own. */
     public boolean isMale()
     {
-        return length() >= biology().maleLength();
+        return biology().isMale(length());
     }
 
     public double lengthInBlocks()
@@ -732,7 +732,7 @@ public abstract class WildFish extends AnimatedWaterAnimal implements Bucketable
             this.breathTicks--;
         if (this.untilInk > 0)
             this.untilInk--;
-        if (biology().body() == BodyPlan.FISH && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
+        if (biology().body() != BodyPlan.OCTOPUS && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             setOnGround(false);

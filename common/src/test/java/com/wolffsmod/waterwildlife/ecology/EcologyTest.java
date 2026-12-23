@@ -369,6 +369,22 @@ class EcologyTest
     }
 
     @Test
+    void bottomFishOfTheNorthSeaKeepToColdAndTemperateSeas()
+    {
+        for (Habitat habitat : List.of(Species.EUROPEAN_PLAICE_HABITAT, Species.ATLANTIC_WOLFFISH_HABITAT, Species.LUMPFISH_HABITAT, Species.LESSER_SAND_EEL_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.25, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 0.0, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+        assertFalse(Species.ATLANTIC_WOLFFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) || Species.LESSER_SAND_EEL_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        for (Habitat habitat : List.of(Species.SMALL_SPOTTED_CATSHARK_HABITAT, Species.GARFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 0.5, 1000));
+        }
+    }
+
+    @Test
     void pikeLivesInColdAndTemperateFreshWater()
     {
         Habitat pike = Species.NORTHERN_PIKE_HABITAT;

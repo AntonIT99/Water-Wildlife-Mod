@@ -1,9 +1,11 @@
 package com.wolffsmod.waterwildlife.biology;
 
-/** What kind of body an animal has, as far as that decides how it moves, sounds and defends itself. */
+/** What kind of body an animal has, as far as that decides how it moves, sounds, defends itself and is shown. */
 public enum BodyPlan
 {
     FISH(1.0),
+    /** Lies and swims on one side, so that only a look from above shows what it is. */
+    FLATFISH(1.0),
     /** Its length counts to the tip of a stretched arm, but it sits on curled ones. Out of water it cannot leap, and in fright it leaves a cloud of ink. */
     OCTOPUS(0.66);
 

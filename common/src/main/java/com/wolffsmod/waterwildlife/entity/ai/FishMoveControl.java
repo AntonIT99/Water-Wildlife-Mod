@@ -23,6 +23,12 @@ public class FishMoveControl extends MoveControl
         this.fish = fish;
     }
 
+    /** So close to its goal a fish stops. */
+    static double arrivalDistance(WildFish fish)
+    {
+        return 0.4 * fish.lengthInBlocks();
+    }
+
     /** Lets the fish glide to a halt. */
     public void stop()
     {
@@ -35,7 +41,7 @@ public class FishMoveControl extends MoveControl
         double x = this.wantedX - this.fish.getX();
         double y = this.wantedY - this.fish.getY();
         double z = this.wantedZ - this.fish.getZ();
-        double arrived = 0.4 * this.fish.lengthInBlocks();
+        double arrived = arrivalDistance(this.fish);
         if (this.operation != Operation.MOVE_TO || x * x + y * y + z * z < arrived * arrived || !this.fish.isInWater())
         {
             this.operation = Operation.WAIT;

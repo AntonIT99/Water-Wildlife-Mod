@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -28,6 +29,8 @@ final class Portrait
     private static final float SIDE = 90.0F;
     private static final float TURN = 22.0F;
     private static final float TURN_TICKS = 160.0F;
+    /** How far a flatfish is tipped towards the reader, who would see no more than its edge otherwise. */
+    private static final float TIP = 60.0F;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, -1.0F).normalize();
@@ -49,9 +52,9 @@ final class Portrait
         this.species = species;
         this.outline = outline;
         FishBiology biology = species.biology();
-        this.fish.add(create(level, biology.typicalLength()));
-        if (biology.maleLength() != FishBiology.ONE_COLOUR)
-            this.fish.add(create(level, (biology.maleLength() + biology.maxLength()) / 2.0));
+        this.fish.add(create(level, biology.femaleExample()));
+        if (biology.hasMaleColours())
+            this.fish.add(create(level, biology.maleExample()));
     }
 
     private WildFish create(Level level, double length)
@@ -115,7 +118,13 @@ final class Portrait
     /** Pixels per block at which this fish just fits. */
     private static double scale(WildFish fish, double width, double height)
     {
-        return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * fish.getBbHeight()));
+        double tall = isFlat(fish) ? fish.biology().bodyWidth() * fish.lengthInBlocks() : fish.getBbHeight();
+        return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
+    }
+
+    private static boolean isFlat(WildFish fish)
+    {
+        return fish.biology().body() == BodyPlan.FLATFISH;
     }
 
     private void draw(GuiGraphics graphics, WildFish fish, double x, double y, double scale, float partialTick)
@@ -128,6 +137,8 @@ final class Portrait
         // On a screen, down is up. Only the matrix of places: mirrored normals would light the fish from inside.
         pose.last().pose().scale((float) scale, (float) scale, (float) -scale);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        if (isFlat(fish))
+            pose.mulPose(Axis.XP.rotationDegrees(-TIP));
         pose.translate(0.0, -fish.getBbHeight() / 2.0, 0.0);
 
         graphics.flush();

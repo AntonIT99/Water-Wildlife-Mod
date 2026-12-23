@@ -57,11 +57,11 @@ public final class FishStacks
             lines.add(size(species.biology(), (int) Math.round(length)).withStyle(ChatFormatting.GRAY));
     }
 
-    /** Whether the fish, dead or in a bucket, was a male in colours of its own. */
+    /** Whether the fish, dead or in a bucket, was a male in colours of its own. One without a length counts as a female. */
     public static boolean isMale(WildSpecies species, ItemStack stack)
     {
         double length = stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getDouble(BUCKET_LENGTH) : StackData.length(stack);
-        return length >= species.biology().maleLength();
+        return length > 0.0 && species.biology().isMale(length);
     }
 
     private static Component scientificName(FishBiology biology)

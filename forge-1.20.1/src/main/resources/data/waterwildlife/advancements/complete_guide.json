@@ -34,6 +34,9 @@
     "atlantic_mackerel": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_wolffish": {
+      "trigger": "minecraft:impossible"
+    },
     "ayu": {
       "trigger": "minecraft:impossible"
     },
@@ -91,10 +94,16 @@
     "european_perch": {
       "trigger": "minecraft:impossible"
     },
+    "european_plaice": {
+      "trigger": "minecraft:impossible"
+    },
     "european_seabass": {
       "trigger": "minecraft:impossible"
     },
     "freshwater_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "garfish": {
       "trigger": "minecraft:impossible"
     },
     "garibaldi": {
@@ -121,10 +130,16 @@
     "largemouth_bass": {
       "trigger": "minecraft:impossible"
     },
+    "lesser_sand_eel": {
+      "trigger": "minecraft:impossible"
+    },
     "lingcod": {
       "trigger": "minecraft:impossible"
     },
     "longnose_gar": {
+      "trigger": "minecraft:impossible"
+    },
+    "lumpfish": {
       "trigger": "minecraft:impossible"
     },
     "mediterranean_damselfish": {
@@ -206,6 +221,9 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "small_spotted_catshark": {
       "trigger": "minecraft:impossible"
     },
     "sohal_surgeonfish": {

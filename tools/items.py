@@ -31,6 +31,8 @@ SIZE = 32
 KEY = (255, 0, 255)
 LARGE = 512
 MALE = "_male"
+# These lie on one side, and only a look from above shows them.
+FLATFISH = ["european_plaice"]
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
 OCTOPUSES = ["common_octopus"]
@@ -78,11 +80,11 @@ def sexes(name):
 
 
 def fish(name, size, angle, sex=""):
-    """The model from the side, turned by an angle and fitted into a square."""
+    """The model from the side, or a flatfish from above, turned by an angle and fitted into a square."""
     model = preview.Model(name)
     model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{sex}.png").convert("RGBA"))
     low, high = preview.bounds(model)
-    image = preview.render(model, 0, 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)
+    image = preview.render(model, 0, 90 if name in FLATFISH else 0, scale=0.98 * LARGE / (high[2] - low[2]), size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
     image = image.rotate(angle, resample=Image.NEAREST)

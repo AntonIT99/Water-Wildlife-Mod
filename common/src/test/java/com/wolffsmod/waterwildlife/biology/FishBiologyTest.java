@@ -209,6 +209,36 @@ class FishBiologyTest
     }
 
     @Test
+    void northSeaFishWeighWhatIsPublished()
+    {
+        assertEquals(0.64, Species.EUROPEAN_PLAICE.massKilograms(40.0), 0.02);
+        // The heaviest on record weighed 3.7, 23.6 and 1.4 kg; the longest were 100, 150 and 104 cm.
+        assertEquals(3.7, Species.SMALL_SPOTTED_CATSHARK.massKilograms(100.0), 0.3);
+        assertTrue(Species.ATLANTIC_WOLFFISH.massKilograms(125.0) < 23.6 && Species.ATLANTIC_WOLFFISH.massKilograms(150.0) > 23.6);
+        assertEquals(1.4, Species.GARFISH.massKilograms(100.0), 0.2);
+        // Females of 50 cm weigh about 5 kg.
+        assertEquals(5.0, Species.LUMPFISH.massKilograms(50.0), 1.1);
+        assertEquals(0.0068, Species.LESSER_SAND_EEL.massKilograms(14.0), 0.0005);
+    }
+
+    @Test
+    void smallLumpfishAreMales()
+    {
+        FishBiology lumpfish = Species.LUMPFISH;
+        assertTrue(lumpfish.isMale(25.0) && !lumpfish.isMale(33.0) && !lumpfish.isMale(45.0));
+        assertTrue(lumpfish.isMale(lumpfish.maleExample()) && !lumpfish.isMale(lumpfish.femaleExample()));
+        assertTrue(lumpfish.maleExample() < lumpfish.femaleExample());
+        FishBiology wrasse = Species.CUCKOO_WRASSE;
+        assertTrue(wrasse.isMale(30.0) && !wrasse.isMale(20.0) && wrasse.isMale(wrasse.maleExample()) && !wrasse.isMale(wrasse.femaleExample()));
+        assertFalse(PERCH.isMale(12.0) || PERCH.isMale(45.0));
+        RandomSource random = RandomSource.create(3);
+        int males = 0;
+        for (int i = 0; i < 10_000; i++)
+            males += lumpfish.isMale(lumpfish.randomLength(random)) ? 1 : 0;
+        assertTrue(males > 3_000 && males < 5_500, "males: " + males);
+    }
+
+    @Test
     void onlySomeWrassesAreLargeMales()
     {
         RandomSource random = RandomSource.create(2);

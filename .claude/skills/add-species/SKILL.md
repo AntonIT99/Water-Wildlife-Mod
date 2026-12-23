@@ -53,7 +53,7 @@ Search the web for what is still missing. The code needs:
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
-| Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR` |
+| Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
 | Swims about, hangs in wait, lies on the bottom, creeps over it, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
@@ -93,7 +93,8 @@ Our guide for the brief:
 Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do not save on the rounded cross-section,
 the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
 
-The brief assumes the body plan of a typical fish. A ray, eel, seahorse, jellyfish or whale needs other
+The brief assumes the body plan of a typical fish. A flatfish lying on its side is
+`.withBody(BodyPlan.FLATFISH)`. A ray, eel, seahorse, jellyfish or whale needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
 species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
 takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how

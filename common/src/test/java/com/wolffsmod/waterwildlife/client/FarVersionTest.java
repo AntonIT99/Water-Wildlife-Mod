@@ -26,7 +26,8 @@ class FarVersionTest
         "cuckoo_wrasse", "european_seabass", "pollack", "sea_goldie", "powder_blue_tang", "common_bluestripe_snapper", "oriental_sweetlips", "coral_hind", "dash_and_dot_goatfish", "garibaldi",
         "california_sheephead", "copper_rockfish", "lingcod", "yellowfin_tuna", "ayu", "pond_loach", "amur_carp", "chinese_perch", "zebrafish", "golden_mahseer", "brown_trout", "gudgeon", "tench",
         "common_bream", "zander", "wels_catfish", "nile_tilapia", "african_tigerfish", "nile_perch", "african_sharptooth_catfish", "african_jewelfish", "elephantnose_fish", "red_sea_clownfish",
-        "bluecheek_butterflyfish", "sohal_surgeonfish", "red_sea_picasso_triggerfish", "klunzingers_wrasse", "indian_ocean_crocodilefish"})
+        "bluecheek_butterflyfish", "sohal_surgeonfish", "red_sea_picasso_triggerfish", "klunzingers_wrasse", "indian_ocean_crocodilefish", "european_plaice", "small_spotted_catshark",
+        "atlantic_wolffish", "garfish", "lumpfish", "lesser_sand_eel"})
     void farVersionHangsOnWhatItReplacesAndIsMuchSimpler(String species) throws IOException
     {
         int replaced = 0;
@@ -35,6 +36,7 @@ class FarVersionTest
         for (JsonElement bone : read(species))
         {
             bones.add(bone.getAsJsonObject().get("name").getAsString(), bone);
+            assertGeckoLibReads(bone.getAsJsonObject());
         }
         for (String name : bones.keySet())
         {
@@ -47,6 +49,19 @@ class FarVersionTest
             }
         }
         assertTrue(far > 0 && far * 2 < replaced, far + " faces instead of " + replaced);
+    }
+
+    /** One face with five corners, and the game stops as soon as it draws the animal. */
+    private static void assertGeckoLibReads(JsonObject bone)
+    {
+        if (bone.has("poly_mesh"))
+        {
+            for (JsonElement face : bone.getAsJsonObject("poly_mesh").getAsJsonArray("polys"))
+            {
+                int corners = face.getAsJsonArray().size();
+                assertTrue(corners == 3 || corners == 4, corners + " corners on a face of " + bone.get("name"));
+            }
+        }
     }
 
     private static int faces(JsonObject bone)

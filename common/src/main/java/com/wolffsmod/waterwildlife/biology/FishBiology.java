@@ -42,20 +42,23 @@ import net.minecraft.util.RandomSource;
  * @param mouthHeight
  *            how high the jaws meet above y = 0 of the model, as a share of the total length: long fins below the belly count
  * @param maleLength
- *            length from which all of them are males in colours of their own, in cm; {@link #ONE_COLOUR} if size does
- *            not show in the colours. Those are the texture of the species with "_male" added to its name
+ *            length from which all of them are males in colours of their own, in cm, or below which they are if males are
+ *            the smaller sex; {@link #ONE_COLOUR} if size does not show in the colours. Those are the texture of the
+ *            species with "_male" added to its name
  * @param hunting
  *            how it hunts other fish, or null if it does not
  * @param venom
  *            how long a prick by its spines poisons a player, in seconds; {@link #NOT_VENOMOUS} if it has none
  * @param breathInterval
  *            how long it stays under between two breaths of air, in seconds; {@link #BREATHES_WATER} if its gills are enough
+ * @param smallMales
+ *            whether males are the smaller sex
  * @param body
  *            what kind of body it has
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
-    @Nullable Hunting hunting, int venom, int breathInterval, BodyPlan body)
+    @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -78,13 +81,56 @@ public record FishBiology(String scientificName, double modelLength, double typi
             bodyWidth, mouthHeight, maleLength, hunting, NOT_VENOMOUS, BREATHES_WATER);
     }
 
-    /** Of every fish. */
+    /** Of species with the body of a fish and, if size tells the sexes apart, with males that are the larger ones. */
     public FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
         double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, BodyPlan.FISH);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH);
+    }
+
+    /** The same animal, but with males that are the smaller sex. */
+    public FishBiology withSmallMales()
+    {
+        return with(true, this.body);
+    }
+
+    /** The same animal, but with another kind of body. */
+    public FishBiology withBody(BodyPlan body)
+    {
+        return with(this.smallMales, body);
+    }
+
+    private FishBiology with(boolean smallMales, BodyPlan body)
+    {
+        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
+            this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
+            smallMales, body);
+    }
+
+    /** Whether the colours of males differ, which is then told by the length. */
+    public boolean hasMaleColours()
+    {
+        return this.maleLength != ONE_COLOUR;
+    }
+
+    /** Whether one of this length is a male in colours of its own. */
+    public boolean isMale(double length)
+    {
+        return hasMaleColours() && length < this.maleLength == this.smallMales;
+    }
+
+    /** A length that shows a male, for a picture of both sexes. */
+    public double maleExample()
+    {
+        return (this.maleLength + (this.smallMales ? this.minLength : this.maxLength)) / 2.0;
+    }
+
+    /** A length that shows a female, or any animal if both look the same. */
+    public double femaleExample()
+    {
+        return this.smallMales ? (this.maleLength + this.maxLength) / 2.0 : this.typicalLength;
     }
 
     public double massKilograms(double length)

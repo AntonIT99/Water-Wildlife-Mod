@@ -42,6 +42,15 @@ New animals of the Red Sea.
 - Red Sea clownfish, bluecheek butterflyfish, sohal surgeonfish, Red Sea Picasso triggerfish and Klunzinger's wrasse join
   the fish of the warm reefs, and the Indian Ocean crocodilefish lies in wait for small ones on the sand beside them.
 
+New animals of the Atlantic, the North Sea and the Baltic.
+
+- European plaice: a flatfish with orange spots that lies on its side on the bottom.
+- Small-spotted catshark: the first shark, small and harmless. It roams the bottom at night and rests by day.
+- Atlantic wolffish: a heavy, striped fish with strong teeth that lies on the bottom of deeper seas.
+- Garfish: slender hunters with a long beak that swim right below the surface.
+- Lumpfish: round and knobbly, holding on to the ground by a suction disc. Males are the smaller ones, in orange-red.
+- Lesser sand eel: shoals of thin silver fish along the shore, and food for almost everything larger.
+
 ## 0.3.0 – not published yet
 
 The field guide.

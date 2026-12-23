@@ -54,6 +54,8 @@ LIMITS:
   head and the outline of the fins; gill cover, lips, fin rays and small relief can be painted.
 - Texture at most 512x256 `<512x512 for an animal over 1 m>`, its size stated in the geo description. No mipmaps in
   the game, so keep contrast between single pixels low and put strong contrast into larger shapes.
+- Every face has 3 or 4 corners. GeckoLib rejects a model with a single face of 5, and the game stops when it draws it;
+  meshkit.py reports such a face.
 - The version seen from afar comes from `Model.add_far` in meshkit.py, called at the end of build() as in the
   other scripts: about `<number from the same table>` faces. Look at it with preview.py --far, beside the full one; at 60 pixels
   they must look alike.
