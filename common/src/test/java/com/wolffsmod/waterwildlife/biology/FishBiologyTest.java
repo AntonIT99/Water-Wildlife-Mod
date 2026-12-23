@@ -448,6 +448,24 @@ class FishBiologyTest
     }
 
     @Test
+    void largeFishOfWarmAndNorthernSeasWeighWhatWasMeasured()
+    {
+        // Record weights beside record lengths, so only roughly the same fish.
+        assertEquals(50.0, Species.GREAT_BARRACUDA.massKilograms(200.0), 5.0);
+        assertEquals(161.0, Species.ATLANTIC_TARPON.massKilograms(250.0), 25.0);
+        assertEquals(9.6, Species.LEOPARD_GROUPER.massKilograms(86.0), 3.0);
+        // The formula makes the longest one lighter than the heaviest known, 363 kg.
+        assertEquals(265.0, Species.PACIFIC_HALIBUT.massKilograms(267.0), 15.0);
+    }
+
+    @Test
+    void largeMexicanHogfishAreMales()
+    {
+        assertTrue(Species.MEXICAN_HOGFISH.isMale(Species.MEXICAN_HOGFISH.maleExample()) && !Species.MEXICAN_HOGFISH.isMale(Species.MEXICAN_HOGFISH.femaleExample()));
+        assertEquals("golden", Species.LEOPARD_GROUPER.variant("golden").name());
+    }
+
+    @Test
     void smallSculpinsAreMales()
     {
         FishBiology sculpin = Species.SHORTHORN_SCULPIN;

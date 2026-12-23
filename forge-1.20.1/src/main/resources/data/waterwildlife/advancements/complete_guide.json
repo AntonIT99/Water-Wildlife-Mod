@@ -55,6 +55,9 @@
     "atlantic_mackerel": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_tarpon": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_wolffish": {
       "trigger": "minecraft:impossible"
     },
@@ -68,6 +71,9 @@
       "trigger": "minecraft:impossible"
     },
     "ayu": {
+      "trigger": "minecraft:impossible"
+    },
+    "barberfish": {
       "trigger": "minecraft:impossible"
     },
     "barramundi": {
@@ -235,6 +241,9 @@
     "grass_carp": {
       "trigger": "minecraft:impossible"
     },
+    "great_barracuda": {
+      "trigger": "minecraft:impossible"
+    },
     "greenland_shark": {
       "trigger": "minecraft:impossible"
     },
@@ -286,6 +295,9 @@
     "largemouth_bass": {
       "trigger": "minecraft:impossible"
     },
+    "leopard_grouper": {
+      "trigger": "minecraft:impossible"
+    },
     "lesser_sand_eel": {
       "trigger": "minecraft:impossible"
     },
@@ -320,6 +332,9 @@
       "trigger": "minecraft:impossible"
     },
     "mediterranean_rainbow_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "mexican_hogfish": {
       "trigger": "minecraft:impossible"
     },
     "moon_jellyfish": {
@@ -358,6 +373,12 @@
     "ornate_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "pacific_halibut": {
+      "trigger": "minecraft:impossible"
+    },
+    "pacific_herring": {
+      "trigger": "minecraft:impossible"
+    },
     "pacific_sardine": {
       "trigger": "minecraft:impossible"
     },
@@ -386,6 +407,9 @@
       "trigger": "minecraft:impossible"
     },
     "pumpkinseed": {
+      "trigger": "minecraft:impossible"
+    },
+    "queen_angelfish": {
       "trigger": "minecraft:impossible"
     },
     "rainbow_trout": {
@@ -431,6 +455,9 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "sergeant_major": {
       "trigger": "minecraft:impossible"
     },
     "shore_crab": {

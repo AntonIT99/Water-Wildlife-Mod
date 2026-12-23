@@ -172,7 +172,7 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Pollack, *Pollachius pollachius* | Coasts and seas of cold and temperate oceans, from 5 m of depth | 20–110 cm, rarely to 130, mostly around 55 | Small groups, alone from 60 cm; rests at night. Hunts fish up to 40 % of its own length |
 | Sea goldie, *Pseudanthias squamipinnis* | Coasts and shallow seas of warm oceans, from 3 m of depth | 4–15 cm, mostly around 7 | Shoals of 10–24 in open water by day; from 9.5 cm males in violet pink; rests at night. The coral hind's natural prey |
 | Powder blue tang, *Acanthurus leucosternon* | Coasts and shallow seas of warm oceans | 8–23 cm, mostly around 19 | Alone or in groups of up to 8 near the bottom by day; rests at night |
-| Common bluestripe snapper, *Lutjanus kasmira* | Coasts and shallow seas of warm oceans, from 3 m of depth | 10–40 cm, mostly around 25 | Shoals of 6–16 near the bottom, day and night |
+| Common bluestripe snapper, *Lutjanus kasmira* | Coasts and shallow seas of lukewarm and warm oceans, from 3 m of depth | 10–40 cm, mostly around 25 | Shoals of 6–16 near the bottom, day and night |
 | Oriental sweetlips, *Plectorhinchus vittatus* | Coasts and shallow seas of warm oceans, from 3 m of depth | 25–72 cm, mostly around 40 | Alone or in groups of up to 5; stays in one place near the bottom for minutes at a time, day and night |
 | Coral hind, *Cephalopholis miniata* | Coasts and shallow seas of warm oceans, from 3 m of depth | 12–45 cm, rarely to 50, mostly around 27 | Alone; stays in one place for minutes at a time; rests at night. Hunts fish up to 40 % of its own length |
 | Dash-and-dot goatfish, *Parupeneus barberinus* | Coasts and shallow seas of warm oceans | 12–60 cm, mostly around 30 | Groups of up to 4 near the bottom by day, alone from 45 cm; rests at night |
@@ -303,6 +303,15 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Big-scale sand smelt, *Atherina boyeri* | Coasts and, more rarely, seas of lukewarm oceans | 3–13 cm, rarely to 20, mostly around 8 | Schools of 10–24 near the surface by day; rests at night |
 | Black-faced blenny, *Tripterygion delaisi* | Coasts and seas of lukewarm oceans, on the bottom | 3–8.9 cm, mostly around 6 | Alone or in twos, lies on the bottom by day and by night; from 6.5 cm yellow males with a black head |
 | Wide-eyed flounder, *Bothus podas* | Coasts and seas of lukewarm oceans, on the bottom | 6–28 cm, rarely to 45, mostly around 13 | Alone or in twos, lies on the bottom; from 15 cm males with eyes far apart and blue marks on the head |
+| Sergeant major, *Abudefduf saxatilis* | Coasts and shallow seas of lukewarm and warm oceans | 5–20 cm, rarely to 22.9, mostly around 14 | Shoals of 6–18 in open water by day; rests at night |
+| Great barracuda, *Sphyraena barracuda* | Coasts, shallow and deep seas of warm oceans, from 4 m of depth | 40–165 cm, rarely to 200, mostly around 105 | Alone from 80 cm, small ones also in twos and threes, by day. Hunts fish up to 40 % of its own length |
+| Atlantic tarpon, *Megalops atlanticus* | Coasts and shallow seas of lukewarm and warm oceans, from 4 m of depth | 50–200 cm, rarely to 250, mostly around 130 | Schools of 2–5 in open water, day and night. Comes up for air about every five minutes. Hunts fish up to 25 % of its own length |
+| Queen angelfish, *Holacanthus ciliaris* | Coasts and shallow seas of warm oceans | 12–40 cm, rarely to 45, mostly around 28 | Alone or in pairs near the bottom by day; rests at night |
+| Barberfish, *Johnrandallia nigrirostris* | Coasts and shallow seas of lukewarm and warm oceans | 6–20 cm, mostly around 14 | Shoals of 5–12 near the bottom by day; rests at night |
+| Leopard grouper, *Mycteroperca rosacea* | Coasts and shallow seas of lukewarm and warm oceans | 18–75 cm, rarely to 86, mostly around 48 | Alone or in twos and threes near the bottom, at dusk and dawn. Hunts fish up to 35 % of its own length; one in a hundred is golden |
+| Mexican hogfish, *Bodianus diplotaenia* | Coasts and shallow seas of lukewarm and warm oceans | 12–60 cm, rarely to 76, mostly around 33 | Alone or in twos and threes near the bottom by day; from 36 cm males with a hump and long streamers, alone; rests at night |
+| Pacific herring, *Clupea pallasii* | Coasts, shallow and deep seas of cold and temperate oceans | 10–36 cm, rarely to 46, mostly around 24 | Shoals of 10–24 in open water, day and night |
+| Pacific halibut, *Hippoglossus stenolepis* | Coasts, shallow and deep seas of cold and temperate oceans, from 6 m of depth | 30–190 cm, rarely to 267, mostly around 95 | Alone; lies on the bottom, day and night. Hunts fish up to 40 % of its own length |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

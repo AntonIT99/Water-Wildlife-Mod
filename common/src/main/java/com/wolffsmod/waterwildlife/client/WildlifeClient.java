@@ -223,6 +223,15 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.BIG_SCALE_SAND_SMELT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("big_scale_sand_smelt")));
         sink.register(WildlifeEntities.BLACK_FACED_BLENNY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_faced_blenny")));
         sink.register(WildlifeEntities.WIDE_EYED_FLOUNDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("wide_eyed_flounder")));
+        sink.register(WildlifeEntities.SERGEANT_MAJOR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sergeant_major")));
+        sink.register(WildlifeEntities.GREAT_BARRACUDA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_barracuda")));
+        sink.register(WildlifeEntities.ATLANTIC_TARPON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_tarpon")));
+        sink.register(WildlifeEntities.QUEEN_ANGELFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("queen_angelfish")));
+        sink.register(WildlifeEntities.BARBERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("barberfish")));
+        sink.register(WildlifeEntities.LEOPARD_GROUPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("leopard_grouper")));
+        sink.register(WildlifeEntities.MEXICAN_HOGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mexican_hogfish")));
+        sink.register(WildlifeEntities.PACIFIC_HERRING.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_herring")));
+        sink.register(WildlifeEntities.PACIFIC_HALIBUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_halibut")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

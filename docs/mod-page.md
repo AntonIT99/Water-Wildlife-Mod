@@ -58,7 +58,7 @@ machines: just vanilla waters that feel alive.
 | Pollack, *Pollachius pollachius* | Cold and temperate seas, above the bottom | 20–110 cm |
 | Sea goldie, *Pseudanthias squamipinnis* | Warm coasts, in open water | 4–15 cm |
 | Powder blue tang, *Acanthurus leucosternon* | Warm coasts, near the bottom | 8–23 cm |
-| Common bluestripe snapper, *Lutjanus kasmira* | Warm coasts, near the bottom | 10–40 cm |
+| Common bluestripe snapper, *Lutjanus kasmira* | Lukewarm and warm coasts, near the bottom | 10–40 cm |
 | Oriental sweetlips, *Plectorhinchus vittatus* | Warm coasts, near the bottom | 25–72 cm |
 | Coral hind, *Cephalopholis miniata* | Warm coasts, near the bottom | 12–45 cm |
 | Dash-and-dot goatfish, *Parupeneus barberinus* | Warm coasts, near the bottom | 12–60 cm |
@@ -189,6 +189,15 @@ machines: just vanilla waters that feel alive.
 | Big-scale sand smelt, *Atherina boyeri* | Lukewarm coasts, near the surface | 3–20 cm |
 | Black-faced blenny, *Tripterygion delaisi* | Lukewarm coasts, on the rocks | 3–9 cm |
 | Wide-eyed flounder, *Bothus podas* | Lukewarm coasts and seas, on sand | 6–45 cm |
+| Sergeant major, *Abudefduf saxatilis* | Lukewarm and warm coasts of the Atlantic | 5–20 cm |
+| Great barracuda, *Sphyraena barracuda* | Warm seas | 40–165 cm |
+| Atlantic tarpon, *Megalops atlanticus* | Lukewarm and warm coasts of the Atlantic | 50–200 cm |
+| Queen angelfish, *Holacanthus ciliaris* | Warm reefs of the western Atlantic | 12–40 cm |
+| Barberfish, *Johnrandallia nigrirostris* | Lukewarm and warm coasts of the eastern Pacific | 6–20 cm |
+| Leopard grouper, *Mycteroperca rosacea* | Lukewarm and warm coasts of the eastern Pacific; one in a hundred is golden | 18–75 cm |
+| Mexican hogfish, *Bodianus diplotaenia* | Lukewarm and warm coasts of the eastern Pacific | 12–60 cm |
+| Pacific herring, *Clupea pallasii* | Cold and temperate seas of the North Pacific | 10–36 cm |
+| Pacific halibut, *Hippoglossus stenolepis* | Cold and temperate seas of the North Pacific | 30–190 cm |
 
 More are on the way.
 

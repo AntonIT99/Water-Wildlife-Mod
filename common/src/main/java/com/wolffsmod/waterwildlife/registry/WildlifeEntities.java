@@ -15,11 +15,13 @@ import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
 import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
+import com.wolffsmod.waterwildlife.entity.AtlanticTarpon;
 import com.wolffsmod.waterwildlife.entity.AtlanticWolffish;
 import com.wolffsmod.waterwildlife.entity.AustralianBoxJellyfish;
 import com.wolffsmod.waterwildlife.entity.AustralianLungfish;
 import com.wolffsmod.waterwildlife.entity.AustralianSalmon;
 import com.wolffsmod.waterwildlife.entity.Ayu;
+import com.wolffsmod.waterwildlife.entity.Barberfish;
 import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
 import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
@@ -75,6 +77,7 @@ import com.wolffsmod.waterwildlife.entity.GoldenPerch;
 import com.wolffsmod.waterwildlife.entity.GoldenShiner;
 import com.wolffsmod.waterwildlife.entity.Goldfish;
 import com.wolffsmod.waterwildlife.entity.GrassCarp;
+import com.wolffsmod.waterwildlife.entity.GreatBarracuda;
 import com.wolffsmod.waterwildlife.entity.GreenlandShark;
 import com.wolffsmod.waterwildlife.entity.GreyReefShark;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
@@ -92,6 +95,7 @@ import com.wolffsmod.waterwildlife.entity.LakeChar;
 import com.wolffsmod.waterwildlife.entity.LakeConstanceWhitefish;
 import com.wolffsmod.waterwildlife.entity.LargeheadHairtail;
 import com.wolffsmod.waterwildlife.entity.LargemouthBass;
+import com.wolffsmod.waterwildlife.entity.LeopardGrouper;
 import com.wolffsmod.waterwildlife.entity.LesserSandEel;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
 import com.wolffsmod.waterwildlife.entity.LionsManeJellyfish;
@@ -104,6 +108,7 @@ import com.wolffsmod.waterwildlife.entity.MauveStinger;
 import com.wolffsmod.waterwildlife.entity.MediterraneanDamselfish;
 import com.wolffsmod.waterwildlife.entity.MediterraneanMoray;
 import com.wolffsmod.waterwildlife.entity.MediterraneanRainbowWrasse;
+import com.wolffsmod.waterwildlife.entity.MexicanHogfish;
 import com.wolffsmod.waterwildlife.entity.MoonJellyfish;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.MurrayCod;
@@ -116,6 +121,8 @@ import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OldWife;
 import com.wolffsmod.waterwildlife.entity.OrientalSweetlips;
 import com.wolffsmod.waterwildlife.entity.OrnateWrasse;
+import com.wolffsmod.waterwildlife.entity.PacificHalibut;
+import com.wolffsmod.waterwildlife.entity.PacificHerring;
 import com.wolffsmod.waterwildlife.entity.PacificSardine;
 import com.wolffsmod.waterwildlife.entity.PaintedComber;
 import com.wolffsmod.waterwildlife.entity.PeruvianAnchoveta;
@@ -126,6 +133,7 @@ import com.wolffsmod.waterwildlife.entity.PortJacksonShark;
 import com.wolffsmod.waterwildlife.entity.PortugueseManOWar;
 import com.wolffsmod.waterwildlife.entity.PowderBlueTang;
 import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
+import com.wolffsmod.waterwildlife.entity.QueenAngelfish;
 import com.wolffsmod.waterwildlife.entity.RainbowTrout;
 import com.wolffsmod.waterwildlife.entity.RedBelliedPiranha;
 import com.wolffsmod.waterwildlife.entity.RedLionfish;
@@ -141,6 +149,7 @@ import com.wolffsmod.waterwildlife.entity.Ruffe;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.Salema;
 import com.wolffsmod.waterwildlife.entity.SeaGoldie;
+import com.wolffsmod.waterwildlife.entity.SergeantMajor;
 import com.wolffsmod.waterwildlife.entity.ShoreCrab;
 import com.wolffsmod.waterwildlife.entity.ShorthornSculpin;
 import com.wolffsmod.waterwildlife.entity.SiameseFightingFish;
@@ -386,6 +395,15 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<BigScaleSandSmelt>> BIG_SCALE_SAND_SMELT = fish("big_scale_sand_smelt", BigScaleSandSmelt::new, 0.05F, 0.02F);
     public static final Supplier<EntityType<BlackFacedBlenny>> BLACK_FACED_BLENNY = fish("black_faced_blenny", BlackFacedBlenny::new, 0.05F, 0.02F);
     public static final Supplier<EntityType<WideEyedFlounder>> WIDE_EYED_FLOUNDER = fish("wide_eyed_flounder", WideEyedFlounder::new, 0.10F, 0.02F);
+    public static final Supplier<EntityType<SergeantMajor>> SERGEANT_MAJOR = fish("sergeant_major", SergeantMajor::new, 0.15F, 0.07F);
+    public static final Supplier<EntityType<GreatBarracuda>> GREAT_BARRACUDA = fish("great_barracuda", GreatBarracuda::new, 1.15F, 0.16F);
+    public static final Supplier<EntityType<AtlanticTarpon>> ATLANTIC_TARPON = fish("atlantic_tarpon", AtlanticTarpon::new, 1.15F, 0.30F);
+    public static final Supplier<EntityType<QueenAngelfish>> QUEEN_ANGELFISH = fish("queen_angelfish", QueenAngelfish::new, 0.30F, 0.14F);
+    public static final Supplier<EntityType<Barberfish>> BARBERFISH = fish("barberfish", Barberfish::new, 0.15F, 0.09F);
+    public static final Supplier<EntityType<LeopardGrouper>> LEOPARD_GROUPER = fish("leopard_grouper", LeopardGrouper::new, 0.52F, 0.15F);
+    public static final Supplier<EntityType<MexicanHogfish>> MEXICAN_HOGFISH = fish("mexican_hogfish", MexicanHogfish::new, 0.38F, 0.12F);
+    public static final Supplier<EntityType<PacificHerring>> PACIFIC_HERRING = fish("pacific_herring", PacificHerring::new, 0.24F, 0.05F);
+    public static final Supplier<EntityType<PacificHalibut>> PACIFIC_HALIBUT = fish("pacific_halibut", PacificHalibut::new, 0.72F, 0.12F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -566,7 +584,16 @@ public final class WildlifeEntities
         new WildSpecies("cardinalfish", CARDINALFISH, Species.CARDINALFISH, Species.CARDINALFISH_HABITAT, Species.CARDINALFISH_NOTES),
         new WildSpecies("big_scale_sand_smelt", BIG_SCALE_SAND_SMELT, Species.BIG_SCALE_SAND_SMELT, Species.BIG_SCALE_SAND_SMELT_HABITAT, Species.BIG_SCALE_SAND_SMELT_NOTES),
         new WildSpecies("black_faced_blenny", BLACK_FACED_BLENNY, Species.BLACK_FACED_BLENNY, Species.BLACK_FACED_BLENNY_HABITAT, Species.BLACK_FACED_BLENNY_NOTES),
-        new WildSpecies("wide_eyed_flounder", WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER_HABITAT, Species.WIDE_EYED_FLOUNDER_NOTES));
+        new WildSpecies("wide_eyed_flounder", WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER, Species.WIDE_EYED_FLOUNDER_HABITAT, Species.WIDE_EYED_FLOUNDER_NOTES),
+        new WildSpecies("sergeant_major", SERGEANT_MAJOR, Species.SERGEANT_MAJOR, Species.SERGEANT_MAJOR_HABITAT, Species.SERGEANT_MAJOR_NOTES),
+        new WildSpecies("great_barracuda", GREAT_BARRACUDA, Species.GREAT_BARRACUDA, Species.GREAT_BARRACUDA_HABITAT, Species.GREAT_BARRACUDA_NOTES),
+        new WildSpecies("atlantic_tarpon", ATLANTIC_TARPON, Species.ATLANTIC_TARPON, Species.ATLANTIC_TARPON_HABITAT, Species.ATLANTIC_TARPON_NOTES),
+        new WildSpecies("queen_angelfish", QUEEN_ANGELFISH, Species.QUEEN_ANGELFISH, Species.QUEEN_ANGELFISH_HABITAT, Species.QUEEN_ANGELFISH_NOTES),
+        new WildSpecies("barberfish", BARBERFISH, Species.BARBERFISH, Species.BARBERFISH_HABITAT, Species.BARBERFISH_NOTES),
+        new WildSpecies("leopard_grouper", LEOPARD_GROUPER, Species.LEOPARD_GROUPER, Species.LEOPARD_GROUPER_HABITAT, Species.LEOPARD_GROUPER_NOTES),
+        new WildSpecies("mexican_hogfish", MEXICAN_HOGFISH, Species.MEXICAN_HOGFISH, Species.MEXICAN_HOGFISH_HABITAT, Species.MEXICAN_HOGFISH_NOTES),
+        new WildSpecies("pacific_herring", PACIFIC_HERRING, Species.PACIFIC_HERRING, Species.PACIFIC_HERRING_HABITAT, Species.PACIFIC_HERRING_NOTES),
+        new WildSpecies("pacific_halibut", PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT, Species.PACIFIC_HALIBUT_HABITAT, Species.PACIFIC_HALIBUT_NOTES));
 
     private WildlifeEntities()
     {}
@@ -770,6 +797,15 @@ public final class WildlifeEntities
         sink.accept(BIG_SCALE_SAND_SMELT.get(), WildAnimal.createAttributes().build());
         sink.accept(BLACK_FACED_BLENNY.get(), WildAnimal.createAttributes().build());
         sink.accept(WIDE_EYED_FLOUNDER.get(), WildAnimal.createAttributes().build());
+        sink.accept(SERGEANT_MAJOR.get(), WildAnimal.createAttributes().build());
+        sink.accept(GREAT_BARRACUDA.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_TARPON.get(), WildAnimal.createAttributes().build());
+        sink.accept(QUEEN_ANGELFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(BARBERFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(LEOPARD_GROUPER.get(), WildAnimal.createAttributes().build());
+        sink.accept(MEXICAN_HOGFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(PACIFIC_HERRING.get(), WildAnimal.createAttributes().build());
+        sink.accept(PACIFIC_HALIBUT.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -948,6 +984,15 @@ public final class WildlifeEntities
         sink.register(BIG_SCALE_SAND_SMELT.get(), OpenWater::canSpawn);
         sink.register(BLACK_FACED_BLENNY.get(), OpenWater::canSpawn);
         sink.register(WIDE_EYED_FLOUNDER.get(), OpenWater::canSpawn);
+        sink.register(SERGEANT_MAJOR.get(), OpenWater::canSpawn);
+        sink.register(GREAT_BARRACUDA.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_TARPON.get(), OpenWater::canSpawn);
+        sink.register(QUEEN_ANGELFISH.get(), OpenWater::canSpawn);
+        sink.register(BARBERFISH.get(), OpenWater::canSpawn);
+        sink.register(LEOPARD_GROUPER.get(), OpenWater::canSpawn);
+        sink.register(MEXICAN_HOGFISH.get(), OpenWater::canSpawn);
+        sink.register(PACIFIC_HERRING.get(), OpenWater::canSpawn);
+        sink.register(PACIFIC_HALIBUT.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

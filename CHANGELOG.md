@@ -130,6 +130,18 @@ New animals of the temperate seas of Japan and southern Australia.
 - Port Jackson shark: rests by day and searches the bottom at night. Dark stripes lie on it like a harness.
 - Australian salmon: schools that chase small fish along the beaches of southern Australia.
 
+New animals of the warm Atlantic, the tropical coast of western America and the North Pacific. These regions no longer borrow fish from others.
+
+- Sergeant major: striped shoals over every reef of the warm Atlantic.
+- Great barracuda: hangs still over the reef, then shoots forward. Up to 2 m long.
+- Atlantic tarpon: small schools of silver giants that come up to gulp air.
+- Queen angelfish: blue and gold, alone or in pairs on warm reefs.
+- Barberfish: yellow shoals with black backs.
+- Leopard grouper: hunts shoals at dusk and dawn. One in a hundred is golden, with a spawn egg of its own.
+- Mexican hogfish: red females with dashed stripes, and large males with a hump and long streamers.
+- Pacific herring: large shoals in cold seas.
+- Pacific halibut: a flatfish of up to 2.7 m that hunts fish.
+
 New animals of the cold rivers of Siberia and western North America, and of the great lakes of East Africa.
 
 - Sockeye salmon: schools in red spawning dress. Large males have a hump and a hooked jaw.

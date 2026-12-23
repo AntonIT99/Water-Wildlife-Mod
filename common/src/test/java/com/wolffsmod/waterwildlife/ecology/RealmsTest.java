@@ -182,6 +182,25 @@ class RealmsTest
         }
     }
 
+    /** Warm seas of the Atlantic, the eastern Pacific and the Indo-Pacific each have a shoal and a predator of their own. */
+    @Test
+    void warmSeasOfTheAmericasNeedNoFishOfTheIndoPacific()
+    {
+        for (Realm realm : List.of(Realm.WESTERN_ATLANTIC, Realm.EASTERN_ATLANTIC, Realm.EASTERN_PACIFIC))
+        {
+            int seas = 0;
+            for (int x = 0; x < 2000; x++)
+            {
+                Set<Realm> realms = realms(x, WaterKind.SEA, 1.0);
+                if (realms.iterator().next() != realm)
+                    continue;
+                assertEquals(Set.of(realm), realms);
+                seas++;
+            }
+            assertTrue(seas > 100, seas + " warm seas of " + realm);
+        }
+    }
+
     @Test
     void europeanAndNorthAmericanFishDoNotShareALake()
     {

@@ -359,10 +359,10 @@ class EcologyTest
     void reefFishKeepToWarmCoastsAndSeas()
     {
         for (Habitat habitat : List.of(Species.OCELLARIS_CLOWNFISH_HABITAT, Species.REGAL_BLUE_TANG_HABITAT, Species.MOORISH_IDOL_HABITAT, Species.EMPEROR_ANGELFISH_HABITAT,
-            Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT, Species.SEA_GOLDIE_HABITAT, Species.POWDER_BLUE_TANG_HABITAT, Species.COMMON_BLUESTRIPE_SNAPPER_HABITAT,
-            Species.ORIENTAL_SWEETLIPS_HABITAT, Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT, Species.RED_SEA_CLOWNFISH_HABITAT, Species.BLUECHEEK_BUTTERFLYFISH_HABITAT,
-            Species.SOHAL_SURGEONFISH_HABITAT, Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT, Species.KLUNZINGERS_WRASSE_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT,
-            Species.HUMPHEAD_WRASSE_HABITAT, Species.GIANT_TREVALLY_HABITAT, Species.LONGSPINE_PORCUPINEFISH_HABITAT, Species.RIBBON_EEL_HABITAT, Species.SPOTTED_GARDEN_EEL_HABITAT))
+            Species.BULLETHEAD_PARROTFISH_HABITAT, Species.RED_LIONFISH_HABITAT, Species.SEA_GOLDIE_HABITAT, Species.POWDER_BLUE_TANG_HABITAT, Species.ORIENTAL_SWEETLIPS_HABITAT,
+            Species.CORAL_HIND_HABITAT, Species.DASH_AND_DOT_GOATFISH_HABITAT, Species.RED_SEA_CLOWNFISH_HABITAT, Species.BLUECHEEK_BUTTERFLYFISH_HABITAT, Species.SOHAL_SURGEONFISH_HABITAT,
+            Species.RED_SEA_PICASSO_TRIGGERFISH_HABITAT, Species.KLUNZINGERS_WRASSE_HABITAT, Species.INDIAN_OCEAN_CROCODILEFISH_HABITAT, Species.HUMPHEAD_WRASSE_HABITAT,
+            Species.GIANT_TREVALLY_HABITAT, Species.LONGSPINE_PORCUPINEFISH_HABITAT, Species.RIBBON_EEL_HABITAT, Species.SPOTTED_GARDEN_EEL_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 1.0, 1000) || habitat.accepts(WaterKind.STILL, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
@@ -576,6 +576,28 @@ class EcologyTest
         Habitat manOWar = Species.PORTUGUESE_MAN_O_WAR_HABITAT;
         assertTrue(manOWar.accepts(WaterKind.DEEP_SEA, 1.0, 1000) && manOWar.accepts(WaterKind.SEA, 0.5, 1000));
         assertFalse(manOWar.accepts(WaterKind.SEA, 0.25, 1000));
+    }
+
+    @Test
+    void fishOfTheNorthPacificKeepToColdSeas()
+    {
+        for (Habitat habitat : List.of(Species.PACIFIC_HERRING_HABITAT, Species.PACIFIC_HALIBUT_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.25, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && habitat.accepts(WaterKind.COAST, 0.25, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 0.0, 1000) || habitat.accepts(WaterKind.RIVER, 0.25, 1000));
+        }
+    }
+
+    @Test
+    void fishOfTheTropicalAmericasKeepToWarmSeas()
+    {
+        for (Habitat habitat : List.of(Species.SERGEANT_MAJOR_HABITAT, Species.ATLANTIC_TARPON_HABITAT, Species.BARBERFISH_HABITAT, Species.LEOPARD_GROUPER_HABITAT, Species.MEXICAN_HOGFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000) || habitat.accepts(WaterKind.RIVER, 1.0, 1000));
+        }
+        for (Habitat habitat : List.of(Species.GREAT_BARRACUDA_HABITAT, Species.QUEEN_ANGELFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SEA, 1.0, 1000) && !habitat.accepts(WaterKind.SEA, 0.75, 1000));
     }
 
     @Test

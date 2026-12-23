@@ -241,7 +241,7 @@ public final class WildlifeGameTests
                 WildAnimal fish = hatch(helper, player, egg);
                 helper.assertTrue(fish.variant() == variant && fish.getPickResult().is(egg), "The egg gives " + fish.variant());
 
-                fish.setLength(species.biology().typicalLength());
+                fish.setLength(Math.min(species.biology().typicalLength(), WildAnimal.BUCKET_LENGTH));
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
                 fish.interact(player, InteractionHand.MAIN_HAND);
                 ItemStack bucket = player.getMainHandItem();

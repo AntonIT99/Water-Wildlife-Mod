@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/leopard_grouper_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:golden": 1
+      },
+      "model": "waterwildlife:item/leopard_grouper_bucket_golden"
+    }
+  ]
+}

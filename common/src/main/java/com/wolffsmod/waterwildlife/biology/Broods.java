@@ -400,6 +400,24 @@ public final class Broods
         estimated(broods, "black_faced_blenny", SpawningPlace.PLANTS, 1.00);
         // Fishipedia: eggs drift in open water; Morato and others 2007: half are mature at 1.7 years.
         published(broods, "wide_eyed_flounder", SpawningPlace.OPEN_WATER, 1.70);
+        // Mature at about 11 cm or 2.5 years on the coast of Mexico (Marine Biology Research 2022); the male guards eggs on bare rock.
+        published(broods, "sergeant_major", SpawningPlace.ROCK, 2.50);
+        // Florida Museum: males at about 2 years, females at 4.
+        published(broods, "great_barracuda", SpawningPlace.OPEN_WATER, 3.00);
+        // Florida Museum: mature at 6-7 years; spawns offshore in summer.
+        published(broods, "atlantic_tarpon", SpawningPlace.OPEN_WATER, 6.50);
+        // Pairs rise at dusk and shed floating eggs; no age published.
+        estimated(broods, "queen_angelfish", SpawningPlace.OPEN_WATER, 3.00);
+        // Forms pairs; floating eggs as in other butterflyfish; no age published.
+        estimated(broods, "barberfish", SpawningPlace.OPEN_WATER, 1.50);
+        // Mature at about 41 cm and 3-5 years in the Gulf of California.
+        published(broods, "leopard_grouper", SpawningPlace.OPEN_WATER, 4.00);
+        // Males hold courting grounds; no age published.
+        estimated(broods, "mexican_hogfish", SpawningPlace.OPEN_WATER, 2.50);
+        // Mature at 2-3 years in California, 3-4 in Alaska; sticky eggs on eelgrass and kelp.
+        published(broods, "pacific_herring", SpawningPlace.PLANTS, 3.00);
+        // Males mature at 7-8 years, females at 8-12.
+        published(broods, "pacific_halibut", SpawningPlace.OPEN_WATER, 9.00);
         return Map.copyOf(broods);
     }
 }
