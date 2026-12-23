@@ -14,11 +14,14 @@ import java.util.EnumSet;
 public class FleeGoal extends Goal
 {
     private static final int LOOK_INTERVAL = 10;
+    /** A fish with no way out would otherwise look for one all the time, and its whole shoal with it. */
+    private static final int SEARCH_INTERVAL = 10;
     private static final double PLAYER_DISTANCE = 1.8;
     private static final double SNEAKING_PLAYER_DISTANCE = 0.8;
 
     private final WildFish fish;
     private int untilLook;
+    private int untilSearch;
 
     public FleeGoal(WildFish fish)
     {
@@ -56,7 +59,9 @@ public class FleeGoal extends Goal
     @Override
     public void tick()
     {
-        if (this.fish.getNavigation().isDone())
+        if (this.untilSearch > 0)
+            this.untilSearch--;
+        else if (this.fish.getNavigation().isDone())
             swimAway();
     }
 
@@ -71,6 +76,8 @@ public class FleeGoal extends Goal
         Vec3 threat = this.fish.threat();
         if (threat == null)
             return;
+        // After every search, not only a failed one: in a tight pond the way found may end where it began.
+        this.untilSearch = adjustedTickDelay(SEARCH_INTERVAL + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
         Vec3 refuge = DefaultRandomPos.getPosAway(this.fish, 7, 3, threat);
         if (refuge != null)
             this.fish.getNavigation().moveTo(refuge.x, refuge.y, refuge.z, this.fish.burst());

@@ -49,24 +49,31 @@ final class WaterSurveyor
 
     private final Map<Long, Entry> known = new HashMap<>();
 
-    private record Entry(WaterSurvey survey, long expires)
+    private record Entry(WaterSurvey survey, long expires, @Nullable Climate climate)
     {}
 
     WaterSurvey survey(ServerLevel level, int regionX, int regionZ)
     {
         long now = level.getGameTime();
-        Entry entry = this.known.get(ChunkPos.asLong(regionX, regionZ));
-        // The upper bound catches a clock that was set back.
-        if (entry != null && now < entry.expires && entry.expires - now <= VALID_TICKS)
-            return entry.survey;
+        Entry last = this.known.get(ChunkPos.asLong(regionX, regionZ));
+        if (last != null && isValid(last.expires, now))
+            return last.survey;
+        // A region with missing chunks is surveyed every few seconds, but its climate needs no chunks.
+        Climate climate = last != null && last.climate != null && isValid(last.climate.expires, now) ? last.climate : null;
         if (this.known.size() >= MAX_REMEMBERED)
             this.known.clear();
-        entry = look(level, regionX * WaterSurvey.REGION_SIZE, regionZ * WaterSurvey.REGION_SIZE, now);
+        Entry entry = look(level, regionX * WaterSurvey.REGION_SIZE, regionZ * WaterSurvey.REGION_SIZE, now, climate);
         this.known.put(ChunkPos.asLong(regionX, regionZ), entry);
         return entry.survey;
     }
 
-    private static Entry look(ServerLevel level, int fromX, int fromZ, long now)
+    /** The upper bound catches a clock that was set back. */
+    private static boolean isValid(long expires, long now)
+    {
+        return now < expires && expires - now <= VALID_TICKS;
+    }
+
+    private static Entry look(ServerLevel level, int fromX, int fromZ, long now, @Nullable Climate remembered)
     {
         List<WaterSurvey.Column> columns = new ArrayList<>();
         boolean complete = true;
@@ -91,14 +98,16 @@ final class WaterSurveyor
                     columns.add(column);
             }
         }
-        Climate climate = columns.isEmpty() ? Climate.NONE : climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2);
-        return new Entry(new WaterSurvey(columns, climate.land, climate.sea), now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS));
+        Climate climate = remembered;
+        if (climate == null && !columns.isEmpty())
+            climate = climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2, now);
+        WaterSurvey survey = climate == null ? new WaterSurvey(columns, 0.0, 0.0) : new WaterSurvey(columns, climate.land, climate.sea);
+        return new Entry(survey, now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS), climate);
     }
 
-    private record Climate(double land, double sea)
-    {
-        private static final Climate NONE = new Climate(0.0, 0.0);
-    }
+    /** It never changes by itself, but reloading data packs can change the tags it follows from. */
+    private record Climate(double land, double sea, long expires)
+    {}
 
     /**
      * The temperatures of land and sea around a water. Every river biome but the frozen one has the
@@ -106,7 +115,7 @@ final class WaterSurveyor
      * world generator, which needs no chunks. It asks high up in the air, because at sea level under a
      * hill it would hear of a cave, whose temperature has nothing to do with the land above.
      */
-    private static Climate climate(ServerLevel level, int centreX, int centreZ)
+    private static Climate climate(ServerLevel level, int centreX, int centreZ, long now)
     {
         int inTheAir = QuartPos.fromBlock(level.getMaxBuildHeight() - 1);
         double land = 0.0;
@@ -140,7 +149,7 @@ final class WaterSurveyor
         }
         double average = all / samples;
         double landTemperature = landSamples > 0 ? land / landSamples : average;
-        return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : landTemperature);
+        return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : landTemperature, now + VALID_TICKS);
     }
 
     /** Mostly the biome's own, but some biomes have one that does not fit what they stand for. */
