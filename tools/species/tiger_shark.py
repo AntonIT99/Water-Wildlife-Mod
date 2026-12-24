@@ -1,13 +1,13 @@
 """Tiger shark (Galeocerdo cuvier): model, texture and animations.
 
-    python tools/species/tiger_shark.py            writes the three asset files
+    python tools/species/tiger_shark.py            writes the asset files, with a second texture for the young
     python tools/species/tiger_shark.py --layout   writes a texture that shows the layout instead
 
 An adult of 330 cm total length at real size: 16 units to the block, so 52.8 units from the snout to the tip
 of the upper tail lobe. Proportions are shares of that length, `d` behind the tip of the snout and `y` above
 the ground, measured on photographs of living animals from the side, breadths on photographs from above,
 from below and from the front. Tails that swing towards or away from the camera were set right by the length
-in front of the tail fin. The sexes look alike.
+in front of the tail fin. The sexes look alike. The young, up to about 150 cm, wear bold dark blotches on light grey.
 """
 import argparse
 
@@ -415,7 +415,58 @@ def bars(d, low):
     return mark * fade * np.interp(d, [0.235, 0.310, 0.400, 0.790, 0.830], [0, 0.55, 1.0, 1.0, 0.6])
 
 
-def paint_skin(attrs, girths):
+# The young: almost black blotches in upright rows on light, cool grey, small and round on the back, drawn out into bars
+# low on the flank. They are what the species is named after, and fade as it grows.
+YOUNG_MARK, YOUNG_DARK = (40, 40, 49), (58, 60, 69)
+YOUNG_GREY = [(104, 108, 115), (130, 135, 142), (182, 187, 190), (214, 217, 218), (232, 234, 232)]
+YOUNG_REACH = ([0.24, 0.32, 0.45, 0.58, 0.68, 0.82], [0.58, 0.68, 0.69, 0.67, 0.64, 0.62])
+
+
+def way_down(d, low):
+    """Way over the skin from the middle of the back to a height, both as shares: of the length, and of the depth."""
+    ways = []
+    for i in (np.searchsorted(STATIONS, d) - 1, np.searchsorted(STATIONS, d)):
+        ring = section(i)[:, :2] / LENGTH
+        ways.append(np.interp(low, (ring[0, 1] - ring[:, 1]) / (ring[0, 1] - ring[-1, 1]), np.concatenate([[0], np.cumsum(np.hypot(*np.diff(ring, axis=0).T))])))
+    i = np.searchsorted(STATIONS, d)
+    return np.interp(d, STATIONS[i - 1:i + 1], ways)
+
+
+def young_blotches():
+    """Each blotch of one flank: place along the length, upper and lower end on the way down the skin, half breadth."""
+    chance = np.random.default_rng(7)
+    blotches, d, n = [], 0.246, 0
+    while d < 0.806:
+        end = way_down(d, np.interp(d, *YOUNG_REACH) + chance.uniform(-0.05, 0.05))
+        s = (0.0, 0.011)[n % 2] + chance.uniform(0, 0.003)  # neighbours are staggered
+        while s < end - 0.006:
+            share = s / end
+            high = chance.uniform(0.012, 0.020) if share < 0.45 else chance.uniform(0.024, 0.050)
+            if end - s - high < 0.014:
+                high = end - s
+            breadth = chance.uniform(0.0064, 0.0080) * np.interp(d, [0.25, 0.42], [0.80, 1.0]) * (1 if share < 0.45 else 0.88)
+            blotches.append((d + chance.uniform(-0.0018, 0.0018), s, s + high, breadth))
+            # now and then two fuse
+            s += high + (0.0075 if chance.random() > 0.15 else 0.001)
+        d += np.interp(d, [0.25, 0.42, 0.80], [0.0185, 0.0230, 0.0215]) * chance.uniform(0.94, 1.06)
+        n += 1
+    return blotches
+
+
+def young_marks(d, s):
+    """How dark the blotches are, 0 to 1, at a way `s` down the skin, a share of the length."""
+    a, b = d * LENGTH, s * LENGTH
+    d, s = d + 0.0042 * (noise(a * 1.1, b * 0.9, 24) - 0.5), s + 0.0060 * (noise(a * 0.9, b * 1.1, 25) - 0.5)
+    shade = np.zeros(d.shape)
+    for at, first, last, breadth in young_blotches():
+        breadth = breadth * np.interp(s, [last - 0.018, last], [1.0, 0.72])  # the bars taper downwards
+        inner = min(0.0060, (last - first) / 2)
+        off = s - np.clip(s, first + inner, last - inner)
+        shade = np.maximum(shade, smooth(step(1.22, 0.78, np.hypot((d - at) / breadth, off / inner))))
+    return shade
+
+
+def paint_skin(attrs, girths, young=False):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d, x, y = d / LENGTH + 0.5, x / LENGTH, y / LENGTH
     round_ = t * np.interp(d, STATIONS, girths)  # way from the middle of the back, in units
@@ -431,18 +482,20 @@ def paint_skin(attrs, girths):
     waver = 0.055 * (noise(along * 0.45, 0 * along, 5) - 0.5) + 0.060 * (noise(along * 1.5, round_ * 1.5, 6) - 0.5) + 0.045 * (noise(along * 3.6, round_ * 2.6, 7) - 0.5)
     pale = smooth(step(-1, 1, (low - line - waver) / soft))
     # pale light between the bars, then the bars themselves
-    marks = bars(d, low)
+    marks = 0 if young else bars(d, low)
     upper = np.interp(d, [0.27, 0.38, 0.79, 0.83], [0, 1, 1, 0]) * step(0.03, 0.14, low) * step(0.66, 0.36, low)
-    grey = mix(grey, BETWEEN, 0.40 * upper)
+    grey = ramp(share, [0.0, 0.10, 0.36, 0.70, 1.0], YOUNG_GREY) if young else mix(grey, BETWEEN, 0.40 * upper)
+    if young:  # head and shoulders are plain, and darker than the ground between the blotches
+        grey = mix(grey, ramp(share, [0.0, 0.5, 1.0], [(80, 84, 93), (112, 117, 126), (168, 173, 178)]), step(0.37, 0.20, d))
     grey = mix(grey, BAR, 0.84 * marks)
     colour = mix(grey, white, pale)
     # single specks of grey stand in the white just below the border
     specks = step(0.72, 0.86, noise(along * 2.3, round_ * 2.3, 9)) * step(0.08, 0.02, low - line) * (low > line) * step(0.02, 0.06, d)
-    colour = mix(colour, (150, 146, 133), 0.55 * specks)
+    colour = mix(colour, (150, 146, 133), (0.0 if young else 0.55) * specks)
     colour = hide(colour, along, round_, 11)
 
     # Head: darker on its top, a paler cheek behind the eye.
-    colour = mix(colour, (84, 82, 78), 0.45 * step(0.20, 0.05, d) * step(0.30, 0.10, low) * (1 - pale))
+    colour = mix(colour, (70, 74, 83) if young else (84, 82, 78), 0.45 * step(0.20, 0.05, d) * step(0.30, 0.10, low) * (1 - pale))
     cheek = np.hypot((d - 0.120) / 0.050, (low - 0.42) / 0.16)
     colour = mix(colour, (166, 162, 148), 0.35 * step(1.0, 0.3, cheek) * (1 - pale))
     # The pores of its electric sense, fine dark dots on the side of the snout.
@@ -510,7 +563,11 @@ def paint_skin(attrs, girths):
     colour *= (1 - 0.28 * step(0.0065, 0.0020, np.abs(d - 0.787)) * step(0.34, 0.16, low))[..., None]
     # In the tail fin the flesh takes the colours of the fin.
     # which hangs upright in less light, so that the flesh is painted a little darker
-    return mix(colour, tail_colour(d, y) * (1 - 0.18 * (k < 4))[..., None], step(0.800, 0.845, d))
+    colour = mix(colour, tail_colour(d, y, young) * (1 - 0.18 * (k < 4))[..., None], step(0.800, 0.845, d))
+    if young:  # over everything, so that the rows run on into the tail fin at full strength
+        marks = young_marks(d, round_ / LENGTH) * step(0.840, 0.825, d) * step(0.225, 0.300, d + 0.03 * noise(along * 0.8, round_ * 0.8, 26))
+        colour = mix(colour, YOUNG_MARK, 0.94 * np.maximum(marks, tail_dots(d, y)))
+    return colour
 
 
 def paint_eye(attrs):
@@ -538,8 +595,24 @@ def spots(p, q, places):
     return shade
 
 
-def tail_colour(d, y):
+def tail_dots(d, y):
+    """The blotches of the young go on as two rows of dots along the upper lobe, smaller and smaller."""
+    shade = np.zeros(d.shape)
+    for n, at in enumerate(np.arange(0.8205, 0.965, 0.0095)):
+        middle = np.interp(at, [0.795, 0.860, 0.930, 0.970], [float(top(0.795) + bot(0.795)) / 2, float(top(0.860) + bot(0.860)) / 2, 0.1790, 0.2020])
+        radius = np.interp(at, [0.83, 0.96], [0.0066, 0.0044])
+        apart = np.interp(at, [0.83, 0.96], [0.0105, 0.0055]) * (1, -1)[n % 2]
+        shade = np.maximum(shade, smooth(step(1.25, 0.75, np.hypot(d - at, (y - middle - apart) * 0.85) / radius)))
+    return shade
+
+
+def tail_colour(d, y, young=False):
     """Grey-brown, dark along the front and at the tip of the upper lobe, paler at the root, with dark spots."""
+    if young:
+        edge, _ = paintkit.polyline_distance(d, y, TAIL_EDGE)
+        colour = ramp(y - AXIS, [-0.100, -0.065, -0.020, 0.030, 0.090], [YOUNG_DARK, (112, 115, 122), (208, 211, 211), (184, 188, 191), (150, 155, 160)])
+        colour = mix(colour, YOUNG_DARK, 0.80 * step(0.010, 0.003, edge) * (d > 0.80))
+        return hide(mix(colour, YOUNG_DARK, 0.85 * step(0.945, 0.985, d)), d * LENGTH, y * LENGTH, 71)
     edge, _ = paintkit.polyline_distance(d, y, TAIL_EDGE)
     height = y - AXIS
     colour = ramp(height, [-0.100, -0.050, -0.012, 0.020, 0.090], [(116, 112, 103), (156, 152, 139), (176, 171, 157), (146, 141, 128), (120, 116, 106)])
@@ -548,6 +621,41 @@ def tail_colour(d, y):
     colour = mix(colour, FIN_DARK, 0.75 * step(0.955, 0.995, d))
     colour = mix(colour, FIN_DARK, 0.45 * step(-0.075, -0.100, height))
     return hide(colour, d * LENGTH, y * LENGTH, 71)
+
+
+YOUNG_DORSAL = [(0.376, 0.007, 0.0075, 0.0045), (0.396, 0.006, 0.0080, 0.0050), (0.418, 0.006, 0.0085, 0.0050), (0.440, 0.006, 0.0080, 0.0050), (0.461, 0.007, 0.0080, 0.0050),
+                (0.391, 0.020, 0.0070, 0.0045), (0.409, 0.021, 0.0080, 0.0052), (0.430, 0.021, 0.0085, 0.0052), (0.450, 0.022, 0.0070, 0.0050),
+                (0.412, 0.038, 0.0080, 0.0050), (0.432, 0.041, 0.0095, 0.0055), (0.450, 0.043, 0.0060, 0.0050)]
+
+
+def paint_young_fin(name, attrs, part):
+    """Slate fins with darker edges; the first dorsal fin is pale, with rows of blotches at its foot and dark towards the tip."""
+    p, q = attrs[..., 0], attrs[..., 1]
+    if name == "caudal":
+        return mix(tail_colour(p, q, True), YOUNG_MARK, 0.94 * tail_dots(p, q))
+    a, b = p * LENGTH, q * LENGTH
+    points = {key: point[:2] / LENGTH for key, point in part.points.items()}
+    from_line = lambda *names: paintkit.polyline_distance(p, q, [points[n] for n in names])[0]
+    if name == "dorsal_1":
+        foot = q - np.interp(p, *zip(points["F"], points["R"]))
+        colour = ramp(foot / 0.088, [0.0, 0.25, 0.60, 0.80, 1.0], [(170, 175, 179), (200, 204, 205), (188, 192, 194), (112, 116, 124), YOUNG_DARK])
+        colour = mix(colour, YOUNG_DARK, 0.85 * step(0.011, 0.004, from_line("F", "E1", "E2", "E3", "E4")))
+        colour = mix(colour, YOUNG_DARK, 0.70 * step(0.007, 0.002, from_line("E5", "E6", "E7", "E8", "E9")))
+        u, v = p + 0.005 * (noise(a * 1.1, b * 1.1, 51) - 0.5), foot + 0.005 * (noise(a * 1.1, b * 1.1, 52) - 0.5)
+        shade = np.max([smooth(step(1.25, 0.75, np.hypot((u - x) / long, (v - y) / high))) for x, y, long, high in YOUNG_DORSAL], axis=0)
+        return hide(mix(colour, YOUNG_MARK, 0.92 * shade), a, b, 61)
+    if name in ("dorsal_2", "anal"):
+        colour = np.broadcast_to(np.array((168, 173, 177) if name == "dorsal_2" else (222, 224, 222), float), (*p.shape, 3))
+        dark = step(0.026, 0.010, np.hypot(p - points["E3"][0], q - points["E3"][1]))
+        if name == "dorsal_2":
+            dark = np.maximum(dark, step(0.009, 0.003, from_line("F", "E1", "E2", "E3")))
+        return hide(mix(colour, YOUNG_DARK, 0.88 * dark), a, b, 67)
+    if name.endswith("_under"):
+        return paint_fin(name, attrs, part)
+    outwards = np.clip(p / points["E5" if name == "pectoral" else "E3"][0], 0, 1)
+    colour = ramp(outwards, [0.0, 0.5, 1.0], [(110, 114, 122), (90, 93, 102), YOUNG_DARK] if name == "pectoral" else [(128, 132, 138), (112, 116, 123), (76, 79, 88)])
+    rim = from_line("E5", "E6", "E7", "E8", "E9", "E10") if name == "pectoral" else from_line("E3", "E4", "E5", "E6")
+    return hide(mix(colour, YOUNG_DARK, 0.65 * step(0.009, 0.003, rim)), a, b, 79)
 
 
 def paint_fin(name, attrs, part):
@@ -612,7 +720,7 @@ def paint_teeth(attrs):
     return mix(colour, (186, 178, 158), 0.6 * ((f > hind - 0.09) & (down > 0.36))), solid
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     girths = [np.hypot(*np.diff(section(i)[:, :2], axis=0).T).sum() for i in range(len(STATIONS))]
@@ -623,11 +731,11 @@ def paint(model, parts):
         box = slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)
         colour[box][mask[box]] = painter(attrs[box])[mask[box]]
         alpha[mask] = True
-    show("skin", lambda attrs: paint_skin(attrs, girths))
+    show("skin", lambda attrs: paint_skin(attrs, girths, young))
     show("eye", paint_eye)
     show("mouth", paint_mouth)
     for island in ("dorsal_1", "dorsal_2", "anal", "caudal", "pectoral", "pelvic", "pectoral_under", "pelvic_under"):
-        show(island, lambda attrs: paint_fin(island, attrs, parts[island.removesuffix("_under")]))
+        show(island, lambda attrs: (paint_young_fin if young else paint_fin)(island, attrs, parts[island.removesuffix("_under")]))
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     mask, attrs = paintkit.bake(faces, "teeth", WIDTH, HEIGHT)
     teeth, solid = paint_teeth(attrs)
@@ -765,3 +873,5 @@ if __name__ == "__main__":
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(shark) if args.layout else paint(shark, fin_parts)))
     if args.layout:
         check_layout(shark)
+    else:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(shark, fin_parts, young=True))

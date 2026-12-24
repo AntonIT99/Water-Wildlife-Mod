@@ -1,6 +1,6 @@
-"""Great barracuda (Sphyraena barracuda): model, texture and animations.
+"""Great barracuda (Sphyraena barracuda), adult and young: model, textures and animations.
 
-    python tools/species/great_barracuda.py            writes the three asset files
+    python tools/species/great_barracuda.py            writes the asset files, with a second texture for the young
     python tools/species/great_barracuda.py --layout   writes a texture that shows the layout instead
 
 A big adult of 120 cm total length at real size: 16 units to the block, so 19.2 units from the tip of the
@@ -624,6 +624,139 @@ def paint_paired(m, p, q, fin, dusk):
 FIN_PAINTERS = {"dorsal_1": paint_spiny, "dorsal_2": paint_soft, "anal": paint_soft, "caudal": paint_caudal,
                 "pectoral": lambda *a: paint_paired(*a, 1.0), "pelvic": lambda *a: paint_paired(*a, 0.0)}
 
+# ---------------------------------------------------------------------------------------------
+# The young, up to about 30 cm: golden brown above and pale below, with a row of dark blotches along the flank that a
+# stripe from the snout through the eye joins, and saddles over the back above them. The marks are placed on the side
+# view, (d, y), so that they run on over the joints and the edge of the gill cover, and meet over the back.
+
+YOUNG_BACK_TO_BELLY = ([-1.00, -0.62, -0.34, -0.10, 0.25, 0.60, 1.00],
+                       [(255, 251, 234), (254, 247, 222), (244, 228, 178), (228, 204, 130), (206, 178, 98), (172, 146, 76), (138, 115, 58)])
+YOUNG_DARK = (56, 37, 24)
+YOUNG_SADDLE = (88, 65, 34)
+# The middle of the stripe: from the snout through the eye, then down to the middle of the tail.
+YOUNG_STRIPE = ([0.20, 1.45, 2.45, 3.50, 4.60, 8.00, 12.00, 16.60], [1.500, 1.690, 1.860, 1.800, 1.720, 1.560, 1.420, 1.315])
+YOUNG_BLOTCHES = 11
+
+
+def young_place(d, y):
+    """Height above (to 1, the ridge of the back) or below (to -1, the belly) the middle of the stripe."""
+    at = [ring[0][0] for ring in HEAD]
+    high = np.interp(d, [*at, *OUTLINE.at[2:]], [*(ring[0][2] for ring in HEAD), *(top(b) for b in OUTLINE.at[2:])])
+    low = np.interp(d, [0.3, 0.85, 2.0, 4.18, *OUTLINE.at[2:]], [0.98, 0.82, 0.60, 0.445, *(bot(b) for b in OUTLINE.at[2:])])
+    middle = np.interp(d, *YOUNG_STRIPE)
+    return np.where(y > middle, (y - middle) / (high - middle), (y - middle) / (middle - low))
+
+
+def young_marks(d, y):
+    """Strength 0..1 of the dark blotches with their stripe, and of the browner saddles above them."""
+    v, off = young_place(d, y), y - np.interp(d, *YOUNG_STRIPE)
+    ragged = 0.30 * (noise(d * 3.4, y * 4, 71) - 0.5) + 0.16 * (noise(d * 8, y * 9, 76) - 0.5)
+    half = np.interp(d, [0.2, 1.4, 2.4, 4.6, 6.0, 14.0, 16.4], [0.05, 0.12, 0.17, 0.17, 0.11, 0.10, 0.15])
+    stripe = np.interp(d, [4.4, 5.6, 14.5, 16.0], [0.95, 0.72, 0.72, 0.95]) * step(half + 0.05, half - 0.03, np.abs(off + 0.3 * ragged))
+    dark, saddle = stripe, np.zeros(np.shape(d))
+    for i, place in enumerate(np.linspace(5.10, 15.45, YOUNG_BLOTCHES)):
+        a, b, c = (float(paintkit.cell_random(i, s, 72)) for s in range(3))
+        place += 0.22 * (float(paintkit.cell_random(i, 3, 72)) - 0.5)      # no two alike, or they look printed
+        long_ = 0.28 + 0.13 * a
+        tall = np.interp(place, [5.0, 8.0, 12.0, 15.5], [0.34, 0.42, 0.38, 0.27]) * (0.82 + 0.38 * b)
+        # rounded blocks rather than discs: a disc is gone at the size at which the young are seen
+        block = ((np.abs(d - place) / long_) ** 2.6 + (np.abs(off + 0.04) / tall) ** 2.6) ** (1 / 2.6)
+        dark = np.maximum(dark, step(1.10, 0.90, block + ragged))
+        middle = place + 0.22 * (c - 0.5) * np.clip(v, 0, 1) - 0.10 * np.clip(v, 0, 1)
+        width = np.interp(v, [0.2, 0.6, 1.0], [0.25, 0.25, 0.33]) * (0.85 + 0.3 * a)
+        saddle = np.maximum(saddle, step(width + 0.06, width - 0.05, np.abs(d - middle) + 0.5 * ragged) * step(0.05, 0.2, v))
+    # the root of the tail is dark from top to bottom
+    dark = np.maximum(dark, step(16.10, 16.35, d + ragged))
+    return dark, saddle
+
+
+def paint_young_skin(mask, attrs):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    d = d + LENGTH / 2
+    ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
+    v = young_place(d, y)
+    colour = ramp(v + 0.12 * (noise(d * 1.3, y * 3, 73) - 0.5), *YOUNG_BACK_TO_BELLY)
+    # The snout has no throat below it, only the lower jaw: its side belongs to the brown of the back.
+    colour = mix(colour, (170, 137, 74), 0.75 * (ring < MOUTH) * step(-0.25, 0.10, v))
+
+    dark, saddle = young_marks(d, y)
+    head = step(4.9, 4.2, d)
+    colour = mix(colour, YOUNG_SADDLE, 0.82 * saddle * (1 - head))
+    colour = mix(colour, (118, 88, 46), 0.45 * head * step(0.35, 0.75, v) * step(0.35, 0.65, noise(d * 2.4, x * 3, 74)))
+    colour = mix(colour, YOUNG_DARK, 0.93 * dark)
+
+    # Fine scales behind the head and a soft gleam on the pale belly, so that no part is flat.
+    chance = paintkit.cell_random((xs + ys) // 3, (xs - ys) // 3, 25)
+    rows = ((xs + ys) / 3.0) % 1.0
+    colour *= (1 + (1 - head) * (0.02 - 0.06 * (rows > 0.62) + 0.10 * (chance - 0.5)))[..., None]
+    colour *= (1 + head * 0.10 * (noise(d * 6, y * 7, 32) - 0.5))[..., None]
+    # Form: light on the shoulder of the back, shade low on the flank, and the steps between the facets eased.
+    colour *= np.interp(t, [0.0, 0.12, 0.28, 0.45, 0.62, 0.74, 0.88, 1.0], [0.92, 1.02, 1.05, 1.03, 0.98, 0.95, 0.99, 1.0])[..., None]
+    colour *= np.interp(k, [1.98, 2.02, 2.98, 3.02, 4.0], [1.0, 1.02, 0.94, 1.05, 1.0])[..., None]
+
+    # Head: creases of the preopercle and the gill cover, a groove above the maxilla, the nostril.
+    edge, _ = paintkit.polyline_distance(d, y, PREOPERCLE_EDGE)
+    flank = (ring <= GILL_RING) * step(0.20, 0.30, t)
+    colour *= (1 - 0.24 * flank * step(0.085, 0.020, edge))[..., None]
+    colour = mix(colour, (112, 82, 46), 0.70 * step(GILL_RING - 0.15, GILL_RING - 0.08, ring) * (ring <= GILL_RING) * step(1.6, 2.2, k) * step(7.6, 7.0, k))
+    colour = mix(colour, (66, 46, 28), 0.60 * line(d, y, [(0.72, 1.565), (1.45, 1.605), (1.95, 1.500), (2.24, 1.345), (2.38, 1.220)], 0.022))
+    below = step(2.75, 2.10, d) * step(0.02, -0.04, y - mouth(d)) * (ring >= MOUTH)
+    colour = mix(colour, young_jaw_ramp(np.interp((mouth(d) - y) / 0.48, [0.0, 0.5, 0.87, 1.0], [1, 2, 3, 4])), 0.95 * below)
+    colour = mix(colour, YOUNG_DARK, 0.75 * step(0.95, 0.40, d))
+    socket = np.hypot(d - EYE["d"], y - EYE["y"]) / EYE["radius"]
+    colour = mix(colour, (236, 206, 130), 0.55 * step(1.55, 1.35, socket) * (k > 3.0) * (y < EYE["y"] - 0.12))
+    colour = mix(colour, YOUNG_DARK, 0.80 * step(1.28, 1.14, socket) * (k > 2.4))
+    colour = mix(colour, YOUNG_DARK, 0.80 * (np.hypot((d - 1.90) * 0.8, y - 1.86) < 0.036) * (k > 1.5))
+    # shadow under the edge of the gill cover
+    behind = ring - (GILL_RING + 1)
+    return colour * (1 - 0.35 * (behind >= 0) * step(0.26, 0.02, behind) * step(0.8, 1.8, k) * step(7.6, 6.4, k))[..., None]
+
+
+def young_jaw_ramp(k):
+    return ramp(k, [1.0, 1.4, 2.0, 2.6, 3.2, 4.0], [(116, 86, 48), (168, 134, 78), (222, 194, 132), (246, 230, 188), (253, 245, 220), (255, 251, 234)])
+
+
+def paint_young_jaw(attrs):
+    d, k = attrs[..., 2] + LENGTH / 2, attrs[..., 3]
+    colour = young_jaw_ramp(k) * (1 + 0.07 * (noise(d * 7, k * 5, 37) - 0.5))[..., None]
+    return mix(colour, YOUNG_DARK, 0.80 * step(0.95, 0.15, d + 0.10 * (k - 2)))
+
+
+def paint_young_maxilla(attrs):
+    """Brown like the snout above it, so that the blade does not stand out."""
+    d, y, v = (attrs[..., i] for i in range(3))
+    colour = ramp(v, [0.0, 0.18, 0.45, 0.75, 1.0], [(112, 82, 46), (178, 144, 82), (200, 166, 100), (166, 132, 74), (92, 66, 38)])
+    return mix(colour, YOUNG_DARK, 0.65 * step(1.15, 0.82, d))
+
+
+def paint_young_eye(attrs):
+    """A pale golden ring round the pupil: the one bright spot in the dark stripe."""
+    colour, alpha = paint_eye(attrs)
+    a, b = attrs[..., 0] / EYE["radius"], attrs[..., 1] / EYE["radius"]
+    radius = np.hypot(a, b)
+    iris = (radius >= 0.55) & (radius <= 0.91)
+    return np.where(iris[..., None], ramp(b, [-0.9, 0.0, 0.9], [(250, 232, 172), (242, 218, 146), (206, 172, 98)]), colour), alpha
+
+
+def paint_young_fin(m, p, q, fin, painter):
+    """Pale and nearly plain, cut out like the adult's fin; a little brown at the root of the unpaired ones."""
+    alpha = painter(m, p, q, fin)[1]
+    colour = ramp(m.along, [0.0, 0.25, 0.7, 1.0], [(204, 174, 112), (232, 208, 152), (244, 226, 180), (252, 238, 202)])
+    return rays_of(m, colour, (170, 138, 86), 0.45), alpha
+
+
+def paint_young_caudal(m, p, q, fin):
+    """Pale, with the dark root of the tail reaching on to it in a rounded edge, and a dusky smear along each lobe."""
+    colour, alpha = paint_young_fin(m, p, q, fin, paint_caudal)
+    high = np.abs(q - AXIS)
+    root = step(17.42, 17.22, p + 0.25 * high + 0.14 * (noise(q * 7, 0 * p, 75) - 0.5))
+    colour = mix(colour, (132, 100, 58), 0.45 * step(18.6, 17.2, p) * step(0.35, 0.60, m.along + high))
+    return mix(colour, YOUNG_DARK, 0.92 * root), alpha
+
+
+YOUNG_FIN_PAINTERS = {name: (lambda *a, painter=painter: paint_young_fin(*a, painter)) for name, painter in FIN_PAINTERS.items()} | {"caudal": paint_young_caudal}
+
+
 # Teeth: place of the middle in texels, width at the root, length. Fangs in front, a row of blades behind.
 ROWS = {
     "teeth_upper": [(3, 6, 15), (11, 6, 16), (19, 6, 13), (26, 4, 9), (33, 5, 12), (40, 4, 9), (46, 4, 8), (52, 4, 7), (58, 4, 7), (64, 3, 6)],
@@ -646,13 +779,14 @@ def paint_teeth(colour, alpha):
                         alpha[y0 + y, x0 + x] = True
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     mask, attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
-    colour[mask] = paint_skin(mask, attrs)[mask]
+    colour[mask] = (paint_young_skin if young else paint_skin)(mask, attrs)[mask]
     alpha |= mask
-    for name, painter in (("jaw", paint_jaw), ("maxilla", paint_maxilla)):
+    for name, painter in (("jaw", paint_young_jaw if young else paint_jaw), ("maxilla", paint_young_maxilla if young else paint_maxilla)):
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         colour[mask] = painter(attrs)[mask]
         alpha |= mask
@@ -664,9 +798,9 @@ def paint(model, parts):
     alpha[py:py + GUM, px:px + PATCH] = True
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, round_ = paint_eye(attrs)
+    eye, round_ = (paint_young_eye if young else paint_eye)(attrs)
     colour[mask], alpha[mask] = eye[mask], round_[mask]
-    for name, painter in FIN_PAINTERS.items():
+    for name, painter in (YOUNG_FIN_PAINTERS if young else FIN_PAINTERS).items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         p, q = attrs[..., 0], attrs[..., 1]
         fin_colour, fin_alpha = painter(paintkit.FinMap(p, q, parts[name].rays), p, q, parts[name])
@@ -777,6 +911,7 @@ if __name__ == "__main__":
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     if not args.layout:
         paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *paint(fish, fin_parts))
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))
     else:
         paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *layout_picture(fish))
         for part, fin in fin_parts.items():

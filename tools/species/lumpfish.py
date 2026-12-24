@@ -1,6 +1,6 @@
-"""Lumpfish (Cyclopterus lumpus): model, both textures and animations.
+"""Lumpfish (Cyclopterus lumpus): model, three textures and animations.
 
-    python tools/species/lumpfish.py            writes the four asset files
+    python tools/species/lumpfish.py            writes the five asset files
     python tools/species/lumpfish.py --layout   writes textures that show the layout instead
 
 An adult of 40 cm total length at real size: 16 units to the block, so 6.4 units from the lips to the edge
@@ -10,8 +10,9 @@ photograph of a whole female taken exactly from the side: depth with the crest 4
 eye at 6 %, crest highest at 34 %, second dorsal and anal fin from 64 to 77 %, tail stalk 10 %. Breadth,
 face and sucker follow photographs of living fish from the front and from below.
 
-One model carries two textures: females are blue-green with a pale belly, males in breeding colours
-orange-red below and on all fins, with a brick-brown back.
+One model carries three textures: females are blue-green with a pale belly, males in breeding colours
+orange-red below and on all fins, with a brick-brown back; the young, up to about 10 cm, are golden yellow with
+brown dots and knobs and a silvery streak through the eye.
 """
 import argparse
 
@@ -23,7 +24,7 @@ from meshkit import ASSETS, Fin, Loft, Model, Profile, frame_of, write_json
 from paintkit import mix, noise, ramp, step
 
 NAME = "lumpfish"
-TEXTURES = {"female": NAME, "male": f"{NAME}_male"}
+TEXTURES = {"female": NAME, "male": f"{NAME}_male", "young": f"{NAME}_young"}
 WIDTH, HEIGHT = 512, 256
 DENSITY = 56        # texels per unit: a texel is about 1.1 mm of fish
 EYE_DENSITY = 92
@@ -409,6 +410,15 @@ LOOK = {
         cloud=(214, 126, 80), dark=(104, 62, 54), dot=(64, 34, 34), knob=(255, 172, 100), lip=(255, 150, 58), lip_dark=(200, 74, 32),
         jaw=[(252, 116, 42), (255, 130, 46), (255, 118, 40)], disc=((230, 180, 164), (184, 108, 108), (244, 150, 150)), fin=[(250, 96, 36), (252, 110, 42), (255, 140, 62)], ray=(176, 52, 28), ray_top=(208, 78, 36),
         frill=(255, 170, 70), iris=(206, 84, 76), ring=(255, 160, 80), skin_dark=(92, 48, 42), mouth=(170, 66, 58)),
+    # `bump` colours the large knobs apart from the light edges, `streak` is the silvery line before and behind the eye, and
+    # `speckle` strengthens the dots, which would be lost on a fish of a few centimetres.
+    "young": dict(
+        skin=[(184, 186, 52), (190, 194, 56), (206, 206, 60), (244, 212, 62), (250, 204, 54), (255, 214, 64), (255, 202, 52), (255, 206, 64), (255, 222, 104)],
+        head=[(184, 188, 54), (192, 196, 58), (214, 210, 62), (240, 216, 62), (255, 208, 56), (255, 208, 58), (255, 206, 60), (255, 210, 76), (255, 222, 104)],
+        cloud=(248, 232, 104), dark=(166, 146, 40), dot=(116, 70, 26), knob=(255, 240, 136), lip=(250, 222, 96), lip_dark=(190, 150, 46),
+        jaw=[(250, 210, 62), (255, 222, 76), (255, 230, 104)], disc=((246, 224, 150), (196, 150, 76), (250, 214, 110)), fin=[(255, 202, 54), (255, 212, 76), (255, 228, 116)], ray=(190, 134, 36), ray_top=(214, 170, 64),
+        frill=(255, 238, 136), iris=(226, 132, 44), ring=(255, 214, 110), skin_dark=(150, 104, 34), mouth=(186, 112, 78),
+        bump=(134, 78, 44), streak=(224, 244, 255), speckle=1.7),
 }
 
 
@@ -474,18 +484,19 @@ def paint_skin(look, mask, attrs):
     fine = dots(xs, ys, 0.092, 30, 0.017)
     coarse = dots(xs, ys, 0.21, 40, 0.024)
     where = np.interp(k, [0, 5.0, 5.8, 6.6, 8], [1, 1, 0.55, 0.22, 0.12])
-    colour = mix(colour, look["dot"], (0.42 * fine + 0.16 * coarse * (1 - fine)) * where)
+    colour = mix(colour, look["dot"], (0.42 * fine + 0.16 * coarse * (1 - fine)) * where * look.get("speckle", 1))
 
     # The large knobs of the three rows, and those along the crest: a light top with a dark foot.
+    bump = look.get("bump", look["knob"])
     for i, knobs in KNOBS.items():
         for at_d, size in knobs:
             off_d, off_y = d - at_d, arc - ridge[i]
             away = np.hypot(off_d, off_y * 1.15) / size
             colour = mix(colour, look["dark"], 0.62 * step(1.9, 1.15, np.hypot(off_d, (off_y - 0.35 * size) * 1.1) / size))
-            colour = np.where((away < 1.0)[..., None], between(look["knob"], look["dark"], 0.45 * step(-0.2, 0.9, off_y / size)), colour)
+            colour = np.where((away < 1.0)[..., None], between(bump, look["dark"], 0.45 * step(-0.2, 0.9, off_y / size)), colour)
     for at_d in (1.62, 2.28, 2.96, 3.24, 3.76):
         away = np.hypot(d - at_d, arc - 0.03)
-        colour = mix(colour, look["knob"], 0.55 * step(0.09, 0.05, away))
+        colour = mix(colour, bump, (0.9 if "bump" in look else 0.55) * step(0.09, 0.05, away))
 
     # Breast: a fringed fold of skin at the foot of the pectoral, and soft shade behind the gill cover.
     behind = ring - (GILL_RING + 1)
@@ -511,6 +522,11 @@ def paint_head(look, colour, x, y, d, k, ring):
     fold = [(0.36, 1.10), (0.55, 1.02), (0.78, 0.98), (1.00, 1.02)]
     colour *= (1 - 0.26 * (ring > 2) * line(d, y, fold, 0.012, 0.05))[..., None]
     colour = mix(colour, look["knob"], 0.24 * (ring > 2) * line(d, y - 0.075, fold, 0.012, 0.035))
+    if "streak" in look:
+        for points in ([(0.66, 1.735), (0.90, 1.760), (1.16, 1.745)], [(0.10, 1.50), (0.17, 1.60), (0.24, 1.665)]):
+            flank = (k > 1.0) * step(0.17, 0.21, np.abs(x))      # not across the front of the snout
+            colour = mix(colour, look["skin_dark"], 0.35 * flank * line(d, y + 0.045, points, 0.018, 0.03))
+            colour = mix(colour, look["streak"], 0.95 * flank * line(d, y, points, 0.026, 0.012))
     # nostrils: a short pale tube on each side of the snout
     tube = np.hypot(np.abs(x) - 0.245, y - 1.790)
     front = (ring < 1.9) & (k < 3.4)

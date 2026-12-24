@@ -433,9 +433,11 @@ public final class Species
      * insects by day in summer; adults defend a place of their own. It leaps when hooked. That other frights make it leap too, how many do
      * and how high are estimates. Up waterfalls it leaps at most 3.4 m (Reiser and Peacock 1985); that is steelhead, and how many times
      * its length is an estimate from the brook trout.
+     * The young wear nearly round parr marks on the side. In truth many keep them for longer; that ours lose them at 12 cm, where the usual
+     * lengths begin, and the share of young are estimates.
      */
     public static final FishBiology RAINBOW_TROUT = new FishBiology("Oncorhynchus mykiss", 35.0, 28.0, 12.0, 65.0, 0.00933, 3.03, 1.0, 10.0, 35.0, 5, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0).withLeap(0.3, 1.0).withClimb(4.7, 3.4);
+        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0).withLeap(0.3, 1.0).withClimb(4.7, 3.4).withYoungColours(12.0, 5.0, 4);
 
     /**
      * Cold, clear rivers and lakes; it does best below 18 °C, so it stops short of the plains. Native to the Pacific side
@@ -450,9 +452,11 @@ public final class Species
      * FishBase gives 200 cm as the longest and the length-weight relationship; most are 71 to 122 cm long. It drifts near
      * the surface and snaps sideways at small fish, 98 % of its food in Missouri (Netsch 1964), mostly at night.
      * Speeds, the prey sizes, daily ration, strike distance and the share of strikes that hit are estimates.
+     * The young have a broad dark band with a scalloped upper edge along the side (Fishes of Texas); up to what length is an estimate from
+     * photos, as is their share.
      */
     public static final FishBiology LONGNOSE_GAR = new FishBiology("Lepisosteus osseus", 90.0, 80.0, 40.0, 150.0, 0.00126, 3.19, 0.4, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.LURKING, 0.11, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.3, 0.6)).withGiants(200.0);
+        SwimStyle.LURKING, 0.11, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.3, 0.6)).withGiants(200.0).withYoungColours(25.0, 8.0, 6);
 
     /** Sluggish pools, backwaters and oxbows of larger rivers, and lakes, near plants. How plentiful it is, is an estimate. */
     public static final Habitat LONGNOSE_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.7), 0.4, 0.6, 0.9, 300, 2, 0.3, 4.0, 1, 1)
@@ -510,9 +514,10 @@ public final class Species
      * longest; fish above 35 cm are rare. The large feed at dusk, dawn and night, the small by day, on fish, insects
      * and worms. They shoal for safety and not to hunt (Queiroz and Magurran 2005). Real ones mostly bite pieces out of
      * fish; ours swallow small ones whole. Common length, speeds, shoal size and all numbers of the hunt are estimates.
+     * The young are silver with black spots that fade with age; up to what length no source tells, so it is an estimate, as is their share.
      */
     public static final FishBiology RED_BELLIED_PIRANHA = new FishBiology("Pygocentrus nattereri", 24.0, 20.0, 10.0, 35.0, 0.02138, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 20,
-        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6)).withGiants(50.0);
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6)).withGiants(50.0).withYoungColours(8.0, 3.0, 6);
 
     /**
      * Rivers, creeks and ponds. It hunts, but its shoals would take the few places of the lone predators, so it counts
@@ -737,9 +742,11 @@ public final class Species
      * of its food are fish, above all sea goldies, which it takes in a sudden rush. A male shares his ground with up to 12
      * females, each with a place of her own, so ours lives alone. The usual length, speeds and all numbers of the hunt
      * are estimates.
+     * The young are orange to yellow with few, faint spots (Florida Museum, Australian Museum); up to what length is an estimate from photos,
+     * as is their share.
      */
     public static final FishBiology CORAL_HIND = new FishBiology("Cephalopholis miniata", 30.0, 27.0, 12.0, 45.0, 0.01148, 3.04, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6)).withGiants(50.0);
+        SwimStyle.LURKING, 0.17, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 0.8, 0.6)).withGiants(50.0).withYoungColours(12.0, 4.0, 6);
 
     /** Clear, exposed reefs from the Red Sea and East Africa to the Line Islands, 2 to 150 m deep. How plentiful it is, is an estimate. */
     public static final Habitat CORAL_HIND_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.75, 0.9, 1.5, 200, 3, 2.0, 50.0, 1, 1).nativeTo(Realm.RED_SEA,
@@ -943,9 +950,11 @@ public final class Species
      * insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and at night (Ovidio and others). Males only differ by
      * a hooked jaw when they spawn. Large ones eat fish too, which is left out. Up waterfalls one of 29.5 cm cleared 1.81 m, one of 26 cm
      * at least 0.59 (Ovidio et al. 2007).
+     * The young wear 10 or 11 dark parr marks on the side. In truth many keep them for longer; that ours lose them at 12 cm, where the usual
+     * lengths begin, and the share of young are estimates.
      */
     public static final FishBiology BROWN_TROUT = new FishBiology("Salmo trutta", 35.0, 25.0, 12.0, 70.0, 0.00871, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(140.0).withClimb(6.0, 1.8);
+        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(140.0).withClimb(6.0, 1.8).withYoungColours(12.0, 5.0, 4);
 
     /** Cool, clear streams first of all, lakes too, from the far north to the mountains of the south. How plentiful it is, is an estimate. */
     public static final Habitat BROWN_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.3, WaterKind.STILL, 0.15), 0.8, -0.5, 0.75, 80, 1, 0.5, 6.0, 1, 1).nativeTo(Realm.EUROPE);
@@ -1216,9 +1225,11 @@ public final class Species
      * at night. Spawning males turn a deep red and get a hooked jaw; since size does not tell the sexes apart, ours wear the colours of
      * the rest of the year. Large ones eat fish too, which is left out. In the laboratory small ones leapt up falls of 4.7 times their
      * length, larger ones 73.5 cm and never 93.5 (Kondratieff and Myrick 2006).
+     * The young wear broad parr marks on the side. In truth many keep them for longer; that ours lose them at 10 cm, where the usual lengths
+     * begin, and the share of young are estimates.
      */
     public static final FishBiology BROOK_TROUT = new FishBiology("Salvelinus fontinalis", 30.0, 25.0, 10.0, 60.0, 0.00912, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.143, 0.14, FishBiology.ONE_COLOUR, null).withGiants(86.0).withClimb(4.7, 0.75);
+        SwimStyle.LURKING, 0.143, 0.14, FishBiology.ONE_COLOUR, null).withGiants(86.0).withClimb(4.7, 0.75).withYoungColours(10.0, 4.0, 4);
 
     /** Cold, clear creeks and small rivers first of all, lakes too, in the east of North America. How plentiful it is, is an estimate. */
     public static final Habitat BROOK_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.4, WaterKind.STILL, 0.25), 0.8, -0.5, 0.65, 80, 1, 0.5, 6.0, 1, 1)
@@ -2443,9 +2454,11 @@ public final class Species
      * average, as many never grow old. Young ones stand in small groups, old ones alone. The largest prey, daily ration, both speeds and
      * the success of its strikes are estimates. It leaps when hooked. That other frights make it leap too, how many do and how high are
      * estimates.
+     * The young have large dark blotches along the side (FishBase) and stay in seagrass and mangroves up to about 30 cm; that they change
+     * there and their share are estimates.
      */
     public static final FishBiology GREAT_BARRACUDA = new FishBiology("Sphyraena barracuda", 120.0, 105.0, 40.0, 165.0, 0.00851, 2.93, 0.6, 9.0, 80.0, 3, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.11, 0.071, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.5, 0.5)).withGiants(200.0).withLeap(0.2, 1.5);
+        SwimStyle.CRUISING, 0.11, 0.071, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.015, 1.5, 0.5)).withGiants(200.0).withLeap(0.2, 1.5).withYoungColours(30.0, 8.0, 6);
 
     /** Warm seas all round the world except the eastern Pacific, 0 to 100 m deep, mostly 3 to 30. How plentiful it is, is an estimate. */
     public static final Habitat GREAT_BARRACUDA_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.75, 0.85, 1.5, 400, 4, 0.5, 30.0, 1,
@@ -2943,9 +2956,11 @@ public final class Species
      * swims slowly and can dart for a short way: both speeds are estimates, as no measured ones were found. Martin (2007) names it
      * among those that lower their pectoral fins as a threat. The numbers of the hunt are estimates. The sexes look alike, but
      * females grow larger; the stripes of the young fade with age.
+     * They are born at 51 to 76 cm with bold blotches, which stay distinct up to 150 to 180 cm (Fisheries and Oceans Canada). The share of
+     * young is an estimate.
      */
     public static final FishBiology TIGER_SHARK = new FishBiology("Galeocerdo cuvier", 330.0, 320.0, 150.0, 450.0, 0.000604, 3.404, 0.25, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
-        SwimStyle.ROVING, 0.157, 0.079, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.4, 0.01, 0.5, 0.5)).withGiants(550.0).withDefence(Defence.WARNS);
+        SwimStyle.ROVING, 0.157, 0.079, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.4, 0.01, 0.5, 0.5)).withGiants(550.0).withDefence(Defence.WARNS).withYoungColours(150.0, 60.0, 5);
 
     /** Warm seas of all oceans, on the coast, over reefs and far out. How rare it is, is an estimate. */
     public static final Habitat TIGER_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.3), 0.45, 0.65, 1.5, 600, 6, 1.5, 60.0, 1, 1)
@@ -3330,9 +3345,11 @@ public final class Species
      * documented, and the 430 of FishBase is refuted by both. Males mature at about 214 cm and 10 to 15 years, females at 223 to 231 and 15 to 20. Whitney et al. (2016) found it
      * cheapest to swim at 0.33 to 0.44 lengths per second. Hunts alone at night, rests in groups by day, which ours do not. It bites people who provoke it (Florida Museum). It
      * sucks in small fish too; ours does not hunt. Typical and smallest length and fleeing speed are estimates. The sexes look alike.
+     * The young are born at 27 to 30 cm with small black spots in pale rings, which they lose by about 60 cm (Florida Museum). Their share is
+     * an estimate.
      */
     public static final FishBiology NURSE_SHARK = new FishBiology("Ginglymostoma cirratum", 240.0, 220.0, 80.0, 265.0, 0.00417, 3.08, 0.33, 2.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.164, 0.031, FishBiology.ONE_COLOUR, null).withGiants(308.0).withDefence(Defence.BITES);
+        SwimStyle.CRUISING, 0.164, 0.031, FishBiology.ONE_COLOUR, null).withGiants(308.0).withDefence(Defence.BITES).withYoungColours(60.0, 30.0, 6);
 
     /**
      * Reefs, seagrass and mangroves from Rhode Island to Brazil and from Cape Verde to Gabon. Those of the eastern Pacific count as a species of their own by now. How plentiful it is, is an estimate.
@@ -3805,11 +3822,13 @@ public final class Species
      * Length-weight relationship as measured on wild ones of up to 25 cm, which gives a little more than the 5 kg
      * reported at 50 cm. Off Iceland males are mature from 25 to 35 cm and females from 35 to 45, so here length tells
      * them apart; in truth a few overlap, and males are red only while they breed. In a swim tunnel fish of 300 g could
-     * keep up 1.3 to 1.7 lengths per second at most. The young drift with seaweed and are left out. That it is active
+     * keep up 1.3 to 1.7 lengths per second at most. That it is active
      * by day and by night and its usual length are estimates. FishBase gives 61 cm as the longest.
+     * The young live among seaweed, and most on photos are yellow to green like it, though some are brown or red; up to what length and their
+     * share are estimates.
      */
     public static final FishBiology LUMPFISH = new FishBiology("Cyclopterus lumpus", 40.0, 34.0, 22.0, 50.0, 0.0333, 3.094, 0.4, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales().withGiants(61.0);
+        SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales().withGiants(61.0).withYoungColours(10.0, 3.0, 5);
 
     /** Rocky bottoms of cold and temperate seas, 0 to 868 m deep, near the coast in spring and summer. How plentiful it is, is an estimate. */
     public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
@@ -3911,9 +3930,11 @@ public final class Species
      * and sucks in prey; young ones took some of up to 60 % of their own length. Usual length, speeds, daily ration, the share of strikes
      * that hit and that it is active day and night are estimates. It leaps when hooked. That other frights make it leap too, how many do
      * and how high are estimates.
+     * The young are dark and mottled, with a white stripe down the forehead, seen at 1 to 5 cm (Fisheries of Western Australia) and on photos
+     * of larger ones too; the 10 cm at which ours lose it and their share are estimates.
      */
     public static final FishBiology BARRAMUNDI = new FishBiology("Lates calcarifer", 90.0, 80.0, 25.0, 140.0, 0.00977, 3.0, 0.5, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.14, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 0.8, 0.7)).withGiants(180.0).withLeap(0.4, 1.0);
+        SwimStyle.LURKING, 0.14, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.015, 0.8, 0.7)).withGiants(180.0).withLeap(0.4, 1.0).withYoungColours(10.0, 6.0, 6);
 
     /** Rivers, billabongs, swamps and coasts from the Persian Gulf to northern Australia; it spawns at river mouths. How plentiful it is, is an estimate. */
     public static final Habitat BARRAMUNDI_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.5, WaterKind.COAST, 0.3), 0.75, 0.91, 2.5, 300,
@@ -3928,9 +3949,11 @@ public final class Species
      * females; no difference in their colours is published. It takes small fish too; ours does not hunt. In 2025 it was moved
      * to the genus Crassilabrus; FishBase and nearly all books still have the old name. The usual length, speeds and
      * the 200 cm at which giants begin are estimates.
+     * The young are whitish, with a dark bar on each scale and black lines from the eye (FishBase); up to what length is an estimate from
+     * photos, as is their share.
      */
     public static final FishBiology HUMPHEAD_WRASSE = new FishBiology("Cheilinus undulatus", 120.0, 90.0, 40.0, 200.0, 0.01445, 2.98, 0.4, 3.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.17, 0.185, FishBiology.ONE_COLOUR, null).withGiants(229.0);
+        SwimStyle.CRUISING, 0.17, 0.185, FishBiology.ONE_COLOUR, null).withGiants(229.0).withYoungColours(25.0, 8.0, 5);
 
     /** Outer reef slopes, channels and lagoons, 0 to 100 m deep and mostly 2 to 60. It is rare everywhere; how rare it is here is an estimate. */
     public static final Habitat HUMPHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.15), 0.7, 0.9, 1.5, 300, 5, 3.0, 50.0, 1, 1)

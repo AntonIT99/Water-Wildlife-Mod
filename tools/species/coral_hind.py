@@ -1,6 +1,6 @@
-"""Coral hind (Cephalopholis miniata): model, texture and animations.
+"""Coral hind (Cephalopholis miniata): model, textures and animations.
 
-    python tools/species/coral_hind.py            writes the three asset files
+    python tools/species/coral_hind.py            writes the asset files, with a second texture for the young
     python tools/species/coral_hind.py --layout   writes a texture that shows the layout instead
 
 An adult of 30 cm total length at real size: 16 units to the block, so 4.8 units from the tip of the
@@ -10,6 +10,7 @@ fish taken exactly from the side: head 35 % of the total length, greatest depth 
 dorsal fin from 31 to 72 %, anal fin from 60 to 73 %.
 """
 import argparse
+import copy
 
 import numpy as np
 
@@ -514,11 +515,16 @@ def line(d, y, points, half, soft=0.012):
     return step(half + soft, half, paintkit.polyline_distance(d, y, points)[0])
 
 
+def head_reach(d):
+    """Lower and upper edge of the head."""
+    return (np.interp(d, [0.03, 0.45, 0.8, 1.2, 1.7], [0.44, 0.33, 0.25, 0.21, 0.20]),
+            np.interp(d, [0.03, 0.28, 0.46, 0.79, 1.12, 1.42], [0.82, 1.00, 1.165, 1.378, 1.545, 1.632]))
+
+
 def paint_head(x, y, d, k, ring, t, xs, ys):
     """Orange, reddest on the crown and paler towards jaws and throat, with the relief of cheek and gill cover."""
     # colour by height above the lower edge of the head, so that the snout is not painted by its own short girth
-    low = np.interp(d, [0.03, 0.45, 0.8, 1.2, 1.7], [0.44, 0.33, 0.25, 0.21, 0.20])
-    high = np.interp(d, [0.03, 0.28, 0.46, 0.79, 1.12, 1.42], [0.82, 1.00, 1.165, 1.378, 1.545, 1.632])
+    low, high = head_reach(d)
     fall = np.clip(1 - (y - low) / (high - low), 0, 1) + 0.08 * (noise(d * 4.0, y * 4.5, 11) - 0.5)
     head = ramp(np.clip(fall, 0, 1), *FRONT)
     head *= (1 + 0.08 * (noise(d * 11, y * 11 + x * 8, 12) - 0.5) + 0.05 * (paintkit.cell_random(xs // 2, ys // 2, 13) - 0.5))[..., None]
@@ -678,7 +684,94 @@ FIN_PAINTERS = {
 SPOTTED = ("dorsal_1", "dorsal_2", "anal", "caudal")
 
 
-def paint(model, parts):
+# ---------------------------------------------------------------------------------------------
+# The young, up to about 12 cm: plain glowing orange that turns yellow behind and on the fins, with a violet-blue ring
+# round the eye. Relief, scales and folds are those of the adult: its painters draw them without spots, and only how much
+# lighter or darker than their ground they are is laid on the new colours.
+
+YOUNG_RING = (112, 92, 255)
+YOUNG_EDGE = (150, 128, 40)
+
+
+class FaintSpots:
+    """Of the adult's spots only a few on cheek and gill cover, no more than a breath of blue."""
+
+    def __init__(self, spots):
+        d = spots.at[:, 2] + LENGTH / 2
+        self.spots = copy.copy(spots)
+        chosen = np.nonzero((d > 0.75) & (d < 1.75) & (spots.at[:, 1] < 1.15))[0][::2]
+        self.spots.at, self.spots.size, self.spots.reach = spots.at[chosen], 0.8 * spots.size[chosen], 0 * spots.reach[chosen]
+
+    def paint(self, colour, mask, x, y, zed, tone, strength=1.0, rim=0.45):
+        return colour
+
+    def paint_faint(self, colour, mask, x, y, zed):
+        return self.spots.paint(colour, mask, x, y, zed, (214, 176, 214), strength=0.42, rim=0.0)
+
+
+def light(colour):
+    return colour @ np.array((0.30, 0.59, 0.11))
+
+
+def young_ground(d, y):
+    """Orange, with a yellow face and rear. It follows the side view alone, so that the fins can go on with it."""
+    share = np.clip((top(d) - y) / (top(d) - bot(d)), 0, 1)
+    wave = 0.18 * (noise(d * 2.4, y * 3.0, 101) - 0.5)
+    flank = ramp(share, [0.0, 0.12, 0.35, 0.60, 0.82, 1.0], [(250, 112, 14), (255, 118, 16), (255, 124, 24), (255, 128, 28), (255, 144, 34), (255, 168, 50)])
+    yellow = ramp(share, [0.0, 0.5, 1.0], [(250, 182, 20), (255, 192, 28), (255, 202, 48)])
+    rear = step(2.55, 4.05, d + 0.45 * np.abs(share - 0.45) + wave)
+    face = 0.55 * step(0.75, 0.10, d + wave)
+    return mix(flank, yellow, np.maximum(rear, face))
+
+
+def paint_young_skin(mask, attrs, faint):
+    x, y, zed, k, ring, t = (attrs[..., i] for i in range(6))
+    d = zed + LENGTH / 2
+    # the adult's head has a ground of its own, by height and not by girth, and its tail root the red of the fin
+    low, high = head_reach(d)
+    head = ramp(np.clip(1 - (y - low) / (high - low), 0, 1), *FRONT)
+    under = mix(ground(d, y, t), tail_root(d, y), step(3.66, 3.95, d))
+    under = np.where((ring <= GILL_RING)[..., None], mix(head, under, step(THROAT + 0.6, GILL_RING - 0.1, ring) * step(2.35, 1.7, k)), under)
+    relief = np.clip(light(paint_skin(mask, attrs, faint)) / light(under), 0.45, 1.12)
+    # softer than on the adult, whose red bears deeper shade than yellow does
+    return faint.paint_faint(young_ground(d, y) * (relief ** 0.8)[..., None], mask, x, y, zed)
+
+
+def paint_young_plate(painter, mask, attrs, faint):
+    """Jaw and maxilla."""
+    y, d = attrs[..., 1], attrs[..., 2] + LENGTH / 2
+    lit = light(painter(mask, attrs, faint))
+    return mix(young_ground(d, y), (255, 190, 60), 0.35) * (np.clip(lit / np.percentile(lit[mask], 70), 0.45, 1.10) ** 0.8)[..., None]
+
+
+def paint_young_eye(attrs):
+    """A large dark pupil in a golden iris, and round it the violet-blue ring."""
+    a, b = attrs[..., 0] / EYE["radius"], attrs[..., 1] / EYE["radius"]
+    radius, pupil = np.hypot(a, b), np.hypot(a * 0.92, b * 1.08)
+    colour = ramp(b, [-0.8, 0.0, 0.8], [(255, 196, 120), (255, 168, 84), (238, 134, 60)])
+    colour = np.where((pupil < 0.54)[..., None], (18, 14, 26), colour)
+    colour = np.where((radius > 0.76)[..., None], ramp(b, [-0.9, 0.9], [(150, 134, 255), YOUNG_RING]), colour)
+    colour = np.where((np.maximum(np.abs(a + 0.22), np.abs(b - 0.24)) < 0.090)[..., None], (246, 248, 246), colour)
+    return colour, radius <= 1.0
+
+
+def paint_young_fin(name, m, p, q, fin):
+    """Yellow, from the colour of the body at the root, with the adult's outline."""
+    alpha = FIN_PAINTERS[name](m, p, q, fin)[1]
+    clear = ramp(m.along, [0.0, 0.5, 1.0], [(255, 186, 28), (255, 200, 34), (255, 212, 58)])
+    if name in ("pectoral", "pelvic"):
+        colour = mix(clear, (255, 170, 34), 0.7 * step(0.35, 0.0, m.along))
+    else:
+        colour = mix(young_ground(p, q), clear, step(0.05, 0.55, m.along))
+    colour = rays_of(m, colour, (222, 150, 24), 0.36)
+    colour *= (1 - 0.12 * step(0.10, 0.0, m.along) * (name != "caudal"))[..., None]
+    if name in ("dorsal_2", "anal", "caudal"):
+        colour = mix(colour, YOUNG_EDGE, 0.60 * step(0.036, 0.018, edge_of(p, q, fin)))
+    return colour, alpha
+
+
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
 
@@ -713,16 +806,21 @@ def paint(model, parts):
             fits &= (attrs[..., 3] > 1.55) & (attrs[..., 3] < 3.3) & (d < 0.85)
         places.append(np.stack([x, y, z(d)], axis=-1)[fits])
     spots = Spots(np.concatenate(places))
+    faint = FaintSpots(spots)
 
     for name, painter in (("skin", paint_skin), ("jaw", paint_jaw), ("maxilla", paint_maxilla)):
         mask, attrs = baked[name]
-        colour[mask] = painter(mask, attrs, spots)[mask]
+        if young:
+            done = paint_young_skin(mask, attrs, faint) if name == "skin" else paint_young_plate(painter, mask, attrs, faint)
+        else:
+            done = painter(mask, attrs, spots)
+        colour[mask] = done[mask]
         alpha |= mask
-    for name, plain in (("mouth", (232, 150, 128)), ("gills", (120, 30, 22)), ("rim", (206, 74, 38))):
+    for name, plain in (("mouth", (232, 150, 128)), ("gills", (150, 70, 24) if young else (120, 30, 22)), ("rim", (236, 134, 34) if young else (206, 74, 38))):
         px, py = LAYOUT[name]
         colour[py:py + PATCH, px:px + PATCH], alpha[py:py + PATCH, px:px + PATCH] = plain, True
     px, py = LAYOUT["lip"]
-    colour[py:py + PATCH, px:px + LIP_LENGTH] = ramp(np.arange(LIP_LENGTH), [4.0, 13.0], [(236, 98, 50), (232, 150, 128)])
+    colour[py:py + PATCH, px:px + LIP_LENGTH] = ramp(np.arange(LIP_LENGTH), [4.0, 13.0], [(246, 160, 48) if young else (236, 98, 50), (232, 150, 128)])
     alpha[py:py + PATCH, px:px + LIP_LENGTH] = True
     # Wide, because the long faces of the far version cut across the dips in the outline, but not up to
     # the fins, whose faces would show it beside their own outline.
@@ -731,12 +829,12 @@ def paint(model, parts):
     fin_area = paintkit.coverage([face for face in faces if face.island in parts], WIDTH, HEIGHT) > 0
     alpha &= painted | ~paintkit.grow(fin_area, 2)
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, round_ = paint_eye(attrs)
+    eye, round_ = (paint_young_eye if young else paint_eye)(attrs)
     colour[mask], alpha[mask] = eye[mask], round_[mask]
     for name, painter in FIN_PAINTERS.items():
         mask, p, q, m = baked[name]
-        fin_colour, fin_alpha = painter(m, p, q, parts[name])
-        if name in SPOTTED:
+        fin_colour, fin_alpha = paint_young_fin(name, m, p, q, parts[name]) if young else painter(m, p, q, parts[name])
+        if name in SPOTTED and not young:
             fin_colour = spots.paint(fin_colour, mask, 0 * p, q, z(p), SPOT_FIN, rim=0.45)
         inside = True if name == "dorsal_1" else within(p, q, parts[name])
         colour[mask], alpha[mask] = fin_colour[mask], (fin_alpha & inside)[mask]
@@ -845,3 +943,5 @@ if __name__ == "__main__":
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.06)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    if not args.layout:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))

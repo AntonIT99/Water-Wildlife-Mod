@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "waterwildlife:item/brown_trout"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/brown_trout_young"
+    }
+  ]
 }

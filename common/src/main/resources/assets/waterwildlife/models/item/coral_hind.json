@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "waterwildlife:item/coral_hind"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/coral_hind_young"
+    }
+  ]
 }

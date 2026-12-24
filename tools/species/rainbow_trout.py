@@ -1,6 +1,6 @@
 """Rainbow trout (Oncorhynchus mykiss), the form that lives in clear cold rivers: model, texture and animations.
 
-    python tools/species/rainbow_trout.py            writes the three asset files
+    python tools/species/rainbow_trout.py            writes the asset files, with a second texture for the young
     python tools/species/rainbow_trout.py --layout   writes a texture that shows the layout instead
 
 An adult of 35 cm total length at real size: 16 units to the block, so 5.6 units from the snout to
@@ -380,6 +380,15 @@ INK = (30, 27, 22)              # the spots
 BAND_MIDDLE = ([0.70, 1.20, 2.00, 3.30, 4.40, 5.10], [0.820, 0.850, 0.868, 0.846, 0.840, 0.830])
 BAND_WIDTH = ([1.10, 2.00, 3.30, 4.40, 5.00], [0.200, 0.200, 0.160, 0.095, 0.070])
 
+# The young (parr) are silvery with an olive back and a row of dark, rounded marks along the lateral line. The marks
+# are a little bolder than in life, because a fish this small is nearly always seen from afar.
+YOUNG_BACK_TO_BELLY = ([0.00, 0.10, 0.20, 0.29, 0.37, 0.46, 0.58, 0.72, 0.86, 1.00],
+                       [(94, 82, 52), (110, 98, 64), (142, 130, 90), (184, 173, 128), (222, 214, 168), (242, 236, 198), (248, 246, 216), (252, 251, 234), (254, 254, 243), (255, 255, 249)])
+PARR = (56, 62, 74)
+PARR_MARKS = [1.42 + 0.36 * i for i in range(10)]       # d of their middles
+PARR_WIDTH = 0.108                                      # half of it
+PARR_HEIGHT = ([1.30, 2.00, 3.00, 4.00, 4.70], [0.215, 0.245, 0.210, 0.150, 0.115])     # half of it, too
+
 # Spots as they are stamped into the texture: how black each texel is. Soft corners make them round.
 STAMPS = [np.array(stamp) for stamp in (
     [[0.85], [0.60]],
@@ -393,7 +402,7 @@ STAMPS = [np.array(stamp) for stamp in (
     [[0.40, 0.85, 0.45], [0.90, 1.00, 0.90], [0.85, 1.00, 0.85], [0.35, 0.75, 0.40]])]
 
 
-def spots(mask, d, y, t):
+def spots(mask, d, y, t, young=False):
     """How black the spots make each texel. They are strewn over a grid whose every cell holds one at a
     random place; where there are fewer of them, cells stay empty."""
     ink = np.zeros((HEIGHT, WIDTH))
@@ -411,20 +420,36 @@ def spots(mask, d, y, t):
                 share = 0.64 * float(step(0.80, 0.96, y[py, px])) * float(step(0.10, 0.30, at))
             else:
                 share = (0.92 + 0.08 * stalk) * float(step(0.62 + 0.24 * stalk, 0.40 + 0.22 * stalk, girth))
+            if young:       # small ones, on the back alone
+                share *= 0.62 * float(step(0.34, 0.26, girth))
             if chance >= share:
                 continue
             index = int(np.clip(kind * 5.8 + 3.6 * stalk - 0.4, 0, len(STAMPS) - 1))
-            stamp = STAMPS[index]
+            stamp = STAMPS[min(index, 4) if young else index]
             h, w = stamp.shape
             ink[py:py + h, px:px + w] = np.maximum(ink[py:py + h, px:px + w], stamp)
     return ink
 
 
-def paint_skin(mask, attrs):
+def parr_marks(d, y):
+    """How much of a parr mark each place holds, centred on the lateral line; uneven as in life."""
+    marks = np.zeros(d.shape)
+    for i, middle in enumerate(PARR_MARKS):
+        chance = lambda seed: float(paintkit.cell_random(i, 0, seed)) - 0.5
+        tall = np.interp(middle, *PARR_HEIGHT) * (1 + 0.20 * chance(81))
+        centre = np.interp(middle, *BAND_MIDDLE) - 0.0 + 0.04 * chance(82)
+        lean = 0.10 * chance(83)
+        away = (np.abs((d - middle - lean * (y - centre)) / PARR_WIDTH) ** 2.2 + np.abs((y - centre) / tall) ** 2.2) ** (1 / 2.2)
+        away += 0.30 * (noise(d * 11, y * 11, 85) - 0.5)        # a ragged edge, no button
+        marks = np.maximum(marks, step(1.16, 0.84, away) * (0.95 + 0.10 * chance(86)))
+    return marks
+
+
+def paint_skin(mask, attrs, young=False, coarse=False):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d + LENGTH / 2
     ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
-    colour = ramp(t + 0.035 * (noise(d * 3.0, t * 6, 21) - 0.5), *BACK_TO_BELLY)
+    colour = ramp(t + 0.035 * (noise(d * 3.0, t * 6, 21) - 0.5), *(YOUNG_BACK_TO_BELLY if young else BACK_TO_BELLY))
 
     # Scales are only a few texels long here: rows of slightly lighter and darker ones, no more.
     line = ys // 3
@@ -438,8 +463,12 @@ def paint_skin(mask, attrs):
     off = (y - middle) / (np.interp(d, *BAND_WIDTH) * (np.where(y > middle, 0.78, 0.92) + 0.42 * noise(d * 2.3, 3 + (y > middle) * 5.0, 26)))
     band = np.exp(-np.abs(off) ** 2.0 * 1.05) * np.interp(d, [1.1, 2.9, 3.7, 4.5, 5.1], [1.0, 1.0, 0.82, 0.60, 0.36])
     band *= 0.90 + 0.26 * (noise(d * 5, y * 16, 22) - 0.5)
+    if young:       # only a breath of rose, and no wider than the marks
+        band *= 0.20
     colour = mix(colour, ramp(-off, [-1.0, -0.42, 0.0, 0.5], BAND), np.clip(band, 0, 1))
-    colour = mix(colour, (255, 206, 222), 0.40 * np.exp(-((off - 0.12) / 0.24) ** 2) * step(4.4, 3.0, d))    # its silvery gleam
+    colour = mix(colour, (255, 206, 222), (0.12 if young else 0.40) * np.exp(-((off - 0.12) / 0.24) ** 2) * step(4.4, 3.0, d))    # its silvery gleam
+    if young:       # scales shimmer through the marks
+        colour = mix(colour, np.array(PARR) * (1 + 0.45 * shimmer + 0.5 * (noise(d * 9, y * 12, 87) - 0.5))[..., None], (0.94 if coarse else 0.88) * parr_marks(d, y))
     # Form, painted softly and the same on both sides, because the game lights each facet flat.
     colour *= np.interp(t, [0.0, 0.05, 0.16, 0.32, 0.50, 0.68, 0.82, 0.92, 1.0], [0.86, 0.94, 1.0, 1.03, 1.02, 0.98, 0.93, 0.97, 1.0])[..., None]
     # The belly facet gets less light than the flank above it: darkening towards their edge hides the step.
@@ -448,12 +477,12 @@ def paint_skin(mask, attrs):
     # shadow behind the gill cover, and a dark line where the fins stand on the body
     colour *= (1 - 0.36 * step(GILL_RING + 1.13, GILL_RING + 1.0, ring) * (k > 1.8) * (k < 6.4))[..., None]
     colour *= (1 - 0.12 * (t < 0.014) * (d > DORSAL_START) * (d < DORSAL_END))[..., None]
-    colour = np.where((ring <= GILL_RING)[..., None], paint_head(mask, y, d, k, ring, t, xs, ys), colour)
-    return mix(colour, INK, 0.90 * spots(mask, d, y, t))
+    colour = np.where((ring <= GILL_RING)[..., None], paint_head(mask, y, d, k, ring, t, xs, ys, young), colour)
+    return mix(colour, INK, 0.90 * spots(mask, d, y, t, young))
 
 
-def paint_head(mask, y, d, k, ring, t, xs, ys):
-    """Smooth and without scales: an olive crown, a brassy cheek and the red gill cover."""
+def paint_head(mask, y, d, k, ring, t, xs, ys, young=False):
+    """Smooth and without scales: an olive crown, a brassy cheek and the red gill cover, which is silvery in the young."""
     block_x, block_y = np.clip(xs // 2 * 2 + 1, 0, WIDTH - 1), np.clip(ys // 2 * 2 + 1, 0, HEIGHT - 1)
     block = lambda values: np.where(mask[block_y, block_x], values[block_y, block_x], values)
     fleck = noise(block(d) * 10, block(t) * 13, 2)
@@ -465,18 +494,23 @@ def paint_head(mask, y, d, k, ring, t, xs, ys):
     # The red patch lies on the gill cover and runs out over the cheek towards the eye.
     behind = ring > PREOPERCLE
     patch = np.exp(-(np.abs((y - 0.815) / 0.205) ** 3)) * np.interp(d, [0.50, 0.66, 0.80, 1.08, 1.20], [0.0, 0.50, 0.92, 0.92, 0.72])
+    if young:
+        head = mix(head, head.mean(axis=-1, keepdims=True) * (1.10, 1.09, 0.94), 0.60)
+        head = mix(head, (252, 252, 238), 0.45 * step(3.6, 5.0, k) * (d > 0.40))
+        head = mix(head, PARR, 0.62 * step(1.15, 0.75, np.hypot((d - 1.00) / 0.065, (y - 0.900) / 0.090)))
+        patch *= 0.10
     head = mix(head, GILL_COVER, patch * (0.90 + 0.20 * (noise(block(d) * 8, block(y) * 9, 4) - 0.5)))
     # Relief: the edge of the preopercle with its crease, light on the plate behind it.
     width = np.where(behind, ring - PREOPERCLE, (PREOPERCLE - ring) * 0.95) * 0.34      # about units from that edge
     sides = (k > 2.4) * (k < 6.6)
     head *= (1 - 0.16 * sides * ~behind * step(0.070, 0.0, width))[..., None]
     head = mix(head, (255, 214, 190), 0.34 * sides * behind * step(0.012, 0.026, width) * step(0.080, 0.036, width))
-    head = mix(head, (128, 60, 50), 0.50 * sides * behind * (width < 0.012))
+    head = mix(head, (112, 96, 72) if young else (128, 60, 50), 0.50 * sides * behind * (width < 0.012))
     seam, _ = paintkit.polyline_distance(d, y, [(0.80, 0.615), (0.95, 0.560), (1.12, 0.560)])
     head = mix(head, (150, 96, 76), 0.45 * (seam < 0.0075) * sides)
     # pale skin along the free edge of the gill cover
-    head = mix(head, (238, 176, 150), 0.45 * (ring > GILL_RING - 0.07) * (k > 2.6) * (k < 6.6))
-    head = mix(head, (150, 74, 62), 0.36 * (np.abs(ring - GILL_RING + 0.095) < 0.025) * (k > 2.8) * (k < 6.4))
+    head = mix(head, (240, 232, 196) if young else (238, 176, 150), 0.45 * (ring > GILL_RING - 0.07) * (k > 2.6) * (k < 6.6))
+    head = mix(head, (130, 116, 84) if young else (150, 74, 62), 0.36 * (np.abs(ring - GILL_RING + 0.095) < 0.025) * (k > 2.8) * (k < 6.4))
 
     # The upper jaw bone: a pale plate from the snout to below the rear edge of the eye, dark above and below.
     cleft = mouth(d)
@@ -568,7 +602,7 @@ def paint_paired(seed):
     return painter
 
 
-def paint_caudal(m):
+def paint_caudal(m, spotted=True):
     """Olive-gold with a rosy tint, black spots in rows along the rays all over it, and a dusky rear edge."""
     colour = ramp(m.along, [0.0, 0.3, 0.7, 0.92, 1.0], [(206, 188, 134), (206, 180, 126), (210, 170, 124), (196, 148, 112), (150, 116, 88)])
     outer = np.abs(m.position * 2 - 1)
@@ -576,7 +610,22 @@ def paint_caudal(m):
     colour *= (1 + 0.08 * (noise(m.position * 40, m.along * 6, 13) - 0.5))[..., None]
     colour *= (1 - 0.22 * (m.ray < THIN) * step(0.12, 0.35, m.along))[..., None]
     colour = mix(colour, (124, 110, 62), 0.45 * step(0.90, 0.98, outer))
-    return mix(colour, INK, 0.78 * rows_of_spots(m, 6.4, 0.18, 0.10, 0.95, 61, 0.26) * ((outer < 0.88) | (m.along < 0.84))), cut(m, 0.0)
+    return mix(colour, INK, 0.78 * spotted * rows_of_spots(m, 6.4, 0.18, 0.10, 0.95, 61, 0.26) * ((outer < 0.88) | (m.along < 0.84))), cut(m, 0.0)
+
+
+def paler(painter, tint, share):
+    """A fin of the young: that of the grown fish, thinner and paler."""
+    def paint_fin(m):
+        colour, alpha = painter(m)
+        return mix(colour, tint, share), alpha
+    return paint_fin
+
+
+def paint_young_dorsal(m):
+    """Pale and dusky, with fewer spots than later, a dark front edge and a clear white tip."""
+    colour = mix(paint_dorsal(m)[0], (226, 222, 184), 0.48)
+    colour = mix(colour, INK, 0.55 * step(0.17, 0.05, m.position) * step(0.86, 0.80, m.along))
+    return mix(colour, (255, 254, 240), 0.92 * step(0.78, 0.86, m.along) * step(0.62, 0.40, m.position)), cut(m)
 
 
 def averaged(colour, alpha, source, size):
@@ -593,11 +642,11 @@ def averaged(colour, alpha, source, size):
     return small, share
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     skin, skin_attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
-    colour[skin] = paint_skin(skin, skin_attrs)[skin]
+    colour[skin] = paint_skin(skin, skin_attrs, young)[skin]
     alpha |= skin
     for name, painter in (("jaw", paint_jaw), ("eye", paint_eye)):
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
@@ -609,7 +658,7 @@ def paint(model, parts):
 
     ys, xs = np.nonzero(skin)
     x, y = LAYOUT["skin"]
-    small, share = averaged(colour, skin, LAYOUT["skin"], (xs.max() + 1 - x, ys.max() + 1 - y))
+    small, share = averaged(paint_skin(skin, skin_attrs, True, coarse=True) if young else colour, skin, LAYOUT["skin"], (xs.max() + 1 - x, ys.max() + 1 - y))
     small, _ = paintkit.bleed(small, share > 0, 3)
     far = np.zeros_like(alpha)
     x, y = LAYOUT["far_skin"]
@@ -626,6 +675,10 @@ def paint(model, parts):
     alpha &= ~(beyond & ~skin)
     alpha &= ~((skin_attrs[..., 4] > FIRST_CAUDAL + 0.66 + 0.32 * tongues) & (skin_attrs[..., 3] > 1) & (skin_attrs[..., 3] < POINTS - 2))
     painters = {"dorsal": paint_dorsal, "adipose": paint_adipose, "anal": paint_anal, "pelvic": paint_paired(12), "caudal": paint_caudal, "pectoral": paint_paired(14)}
+    if young:
+        straw = (255, 224, 142)
+        painters = {"dorsal": paint_young_dorsal, "adipose": paler(paint_adipose, (232, 222, 170), 0.35), "caudal": paler(lambda m: paint_caudal(m, spotted=False), (255, 236, 172), 0.62),
+                    **{name: paler(painters[name], straw, 0.68) for name in ("anal", "pelvic", "pectoral")}}
     for name, painter in painters.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         place = paintkit.FinMap(attrs[..., 0], attrs[..., 1], parts[name].rays)
@@ -735,7 +788,8 @@ if __name__ == "__main__":
     print(f"{len(fish.faces())} faces, {fish.far_faces()} from afar")
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
-    paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    for suffix, young in (("", False), ("_young", True)):
+        paintkit.save(ASSETS / f"textures/entity/{NAME}{suffix}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts, young)))
     if args.layout:
         for part in sorted({face.island for face in all_faces(fish)}):
             every = np.concatenate([face.uvs for face in all_faces(fish) if face.island == part])

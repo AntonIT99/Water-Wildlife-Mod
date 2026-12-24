@@ -722,14 +722,16 @@ class FishBiologyTest
     }
 
     @Test
-    void youngOfReefFishLoseTheirColoursAsTheyGrow()
+    void youngLoseTheirColoursAsTheyGrow()
     {
         assertTrue(Species.ATLANTIC_BLUE_TANG.isYoung(5.0));
         assertFalse(Species.ATLANTIC_BLUE_TANG.isYoung(9.0));
         assertFalse(Species.REGAL_BLUE_TANG.isYoung(1.0));
         RandomSource random = RandomSource.create(1);
         for (FishBiology biology : List.of(Species.ATLANTIC_BLUE_TANG, Species.FRENCH_ANGELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.EMPEROR_ANGELFISH, Species.QUEEN_ANGELFISH,
-            Species.ORIENTAL_SWEETLIPS, Species.GARIBALDI, Species.BULLETHEAD_PARROTFISH, Species.RIBBON_EEL, Species.CALIFORNIA_SHEEPHEAD, Species.MEXICAN_HOGFISH, Species.ASIAN_SHEEPSHEAD_WRASSE))
+            Species.ORIENTAL_SWEETLIPS, Species.GARIBALDI, Species.BULLETHEAD_PARROTFISH, Species.RIBBON_EEL, Species.CALIFORNIA_SHEEPHEAD, Species.MEXICAN_HOGFISH, Species.ASIAN_SHEEPSHEAD_WRASSE,
+            Species.HUMPHEAD_WRASSE, Species.RED_BELLIED_PIRANHA, Species.NURSE_SHARK, Species.TIGER_SHARK, Species.BARRAMUNDI, Species.CORAL_HIND, Species.GREAT_BARRACUDA, Species.LONGNOSE_GAR,
+            Species.BROWN_TROUT, Species.RAINBOW_TROUT, Species.BROOK_TROUT, Species.LUMPFISH))
         {
             int young = 0;
             for (int i = 0; i < 1000; i++)
@@ -740,6 +742,8 @@ class FishBiologyTest
             }
             assertEquals(1000.0 / biology.young().oneIn(), young, 40.0);
             assertTrue(biology.isYoung(biology.youngExample()) && biology.isYoung(biology.young().shortest()));
+            // An animal is never made longer than its young are.
+            assertEquals(biology.young().shortest(), biology.clampLength(biology.young().shortest()));
             // Small males too get their colours only after those of the young.
             assertFalse(biology.isMale(biology.youngExample()));
             // Other changes to a species keep its young.

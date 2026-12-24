@@ -41,12 +41,12 @@ machines: just vanilla waters that feel alive.
 | Largemouth bass, *Micropterus nigricans* | Temperate and warm lakes, swamps and rivers | 15–65 cm |
 | Pumpkinseed, *Lepomis gibbosus* | Temperate lakes, swamps and rivers, near the bottom | 5–25 cm |
 | Channel catfish, *Ictalurus punctatus* | Temperate rivers, lakes and swamps, near the bottom | 20–100 cm |
-| Rainbow trout, *Oncorhynchus mykiss* | Cold rivers and lakes | 12–65 cm |
-| Longnose gar, *Lepisosteus osseus* | Temperate swamps, rivers and lakes | 40–150 cm |
+| Rainbow trout, *Oncorhynchus mykiss* | Cold rivers and lakes; the young have dark marks on the side | 5–65 cm |
+| Longnose gar, *Lepisosteus osseus* | Temperate swamps, rivers and lakes; the young have a dark band along the side | 8–150 cm |
 | Golden shiner, *Notemigonus crysoleucas* | Temperate lakes, swamps and rivers, in open water | 5–25 cm |
 | Neon tetra, *Paracheirodon innesi* | Jungle rivers, lakes and swamps | 2–4 cm |
 | Freshwater angelfish, *Pterophyllum scalare* | Jungle rivers, lakes and swamps | 5–15 cm |
-| Red-bellied piranha, *Pygocentrus nattereri* | Jungle rivers, lakes and swamps | 10–35 cm |
+| Red-bellied piranha, *Pygocentrus nattereri* | Jungle rivers, lakes and swamps; the young are silver with black spots | 3–35 cm |
 | Tambaqui, *Colossoma macropomum* | Jungle rivers, lakes and swamps | 25–100 cm |
 | Redtail catfish, *Phractocephalus hemioliopterus* | Jungle rivers, lakes and swamps, near the bottom | 25–130 cm |
 | Arapaima, *Arapaima gigas* | Jungle rivers, lakes and swamps | 80–250 cm |
@@ -60,7 +60,7 @@ machines: just vanilla waters that feel alive.
 | Powder blue tang, *Acanthurus leucosternon* | Warm coasts, near the bottom | 8–23 cm |
 | Common bluestripe snapper, *Lutjanus kasmira* | Lukewarm and warm coasts, near the bottom | 10–40 cm |
 | Oriental sweetlips, *Plectorhinchus vittatus* | Warm coasts, near the bottom; the young are dark with pale blotches | 5–72 cm |
-| Coral hind, *Cephalopholis miniata* | Warm coasts, near the bottom | 12–45 cm |
+| Coral hind, *Cephalopholis miniata* | Warm coasts, near the bottom; the young are plain orange | 4–45 cm |
 | Dash-and-dot goatfish, *Parupeneus barberinus* | Warm coasts, near the bottom | 12–60 cm |
 | Garibaldi, *Hypsypops rubicundus* | Temperate coasts, near the bottom; the young are marked in bright blue | 4–36 cm |
 | California sheephead, *Bodianus pulcher* | Temperate coasts, near the bottom; the young are orange with a white stripe and black spots | 4–85 cm |
@@ -73,7 +73,7 @@ machines: just vanilla waters that feel alive.
 | Chinese perch, *Siniperca chuatsi* | Rivers, lakes and swamps, cold to warm, near the bottom | 15–70 cm |
 | Zebrafish, *Danio rerio* | Jungle lakes, swamps and rivers | 2–5 cm |
 | Golden mahseer, *Tor putitora* | Jungle rivers and lakes | 25–150 cm |
-| Brown trout, *Salmo trutta* | Cold and mild rivers and lakes, near the bottom | 12–70 cm |
+| Brown trout, *Salmo trutta* | Cold and mild rivers and lakes, near the bottom; the young have dark marks on the side | 5–70 cm |
 | Gudgeon, *Gobio gobio* | Cold and temperate rivers and lakes, near the bottom | 6–19 cm |
 | Tench, *Tinca tinca* | Temperate lakes, swamps and rivers, near the bottom, at night | 15–65 cm |
 | Common bream, *Abramis brama* | Cold and temperate lakes, rivers and swamps, near the bottom | 15–75 cm |
@@ -95,15 +95,15 @@ machines: just vanilla waters that feel alive.
 | Small-spotted catshark, *Scyliorhinus canicula* | Temperate and lukewarm seas, near the bottom | 20–90 cm |
 | Atlantic wolffish, *Anarhichas lupus* | Cold and temperate seas, on the bottom | 25–125 cm |
 | Garfish, *Belone belone* | Temperate and lukewarm seas, near the surface | 25–90 cm |
-| Lumpfish, *Cyclopterus lumpus* | Cold and temperate seas, on the bottom | 22–50 cm |
+| Lumpfish, *Cyclopterus lumpus* | Cold and temperate seas, on the bottom; the young are yellow | 3–50 cm |
 | Lesser sand eel, *Ammodytes tobianus* | Cold and temperate coasts | 8–20 cm |
 | Murray cod, *Maccullochella peelii* | Temperate rivers and lakes | 25–140 cm |
 | Golden perch, *Macquaria ambigua* | Fresh water from temperate climate to deserts | 15–65 cm |
 | Murray River rainbowfish, *Melanotaenia fluviatilis* | Temperate fresh water | 4–13 cm |
 | Australian lungfish, *Neoceratodus forsteri* | Rivers and lakes, temperate to jungle | 60–140 cm |
 | Eel-tailed catfish, *Tandanus tandanus* | Fresh water, temperate to jungle, near the bottom | 15–70 cm |
-| Barramundi, *Lates calcarifer* | Hot rivers, lakes and swamps, and warm coasts | 25–140 cm |
-| Brook trout, *Salvelinus fontinalis* | Cold rivers and lakes, near the bottom | 10–60 cm |
+| Barramundi, *Lates calcarifer* | Hot rivers, lakes and swamps, and warm coasts; the young are dark with a white stripe on the head | 6–140 cm |
+| Brook trout, *Salvelinus fontinalis* | Cold rivers and lakes, near the bottom; the young have dark marks on the side | 4–60 cm |
 | Topmouth gudgeon, *Pseudorasbora parva* | Cold to warm lakes, swamps and rivers | 3–12 cm |
 | Lake Constance whitefish, *Coregonus wartmanni* | Deep lakes of cold and mild climates, in open water | 15–50 cm |
 | European chub, *Squalius cephalus* | Cold and temperate rivers, sometimes lakes, in open water | 12–65 cm |
@@ -111,7 +111,7 @@ machines: just vanilla waters that feel alive.
 | Ruffe, *Gymnocephalus cernua* | Cold and temperate lakes and rivers, near the bottom | 5–25 cm |
 | Common rudd, *Scardinius erythrophthalmus* | Cold and temperate lakes and swamps, sometimes rivers | 8–45 cm |
 | Lake char, *Salvelinus umbla* | Deep, cold lakes, near the bottom | 12–70 cm |
-| Humphead wrasse, *Cheilinus undulatus* | Warm coasts and seas, near the bottom | 40–200 cm |
+| Humphead wrasse, *Cheilinus undulatus* | Warm coasts and seas, near the bottom; the young are pale with dark dashes | 8–200 cm |
 | Giant trevally, *Caranx ignobilis* | Warm coasts and seas, in open water | 40–140 cm |
 | Long-spine porcupinefish, *Diodon holocanthus* | Warm coasts, near the bottom, at night | 9–35 cm |
 | Ribbon eel, *Rhinomuraena quaesita* | Warm coasts, in a burrow in the sand; the young are black | 35–120 cm |
@@ -190,7 +190,7 @@ machines: just vanilla waters that feel alive.
 | Black-faced blenny, *Tripterygion delaisi* | Lukewarm coasts, on the rocks | 3–9 cm |
 | Wide-eyed flounder, *Bothus podas* | Lukewarm coasts and seas, on sand | 6–45 cm |
 | Sergeant major, *Abudefduf saxatilis* | Lukewarm and warm coasts of the Atlantic | 5–20 cm |
-| Great barracuda, *Sphyraena barracuda* | Warm seas | 40–165 cm |
+| Great barracuda, *Sphyraena barracuda* | Warm seas; the young are brown and blotched | 8–165 cm |
 | Atlantic tarpon, *Megalops atlanticus* | Lukewarm and warm coasts of the Atlantic | 50–200 cm |
 | Queen angelfish, *Holacanthus ciliaris* | Warm reefs of the western Atlantic; the young are dark with pale blue bars | 3–40 cm |
 | Barberfish, *Johnrandallia nigrirostris* | Lukewarm and warm coasts of the eastern Pacific | 6–20 cm |
@@ -226,7 +226,7 @@ machines: just vanilla waters that feel alive.
 | Sperm whale, *Physeter macrocephalus* | Deep sea of all climates | 7.5–18 m |
 | Whale shark, *Rhincodon typus* | Warm open and deep sea, near the surface | 4–18.8 m |
 | Great white shark, *Carcharodon carcharias* | Cold to lukewarm seas of all oceans, near the coast and far out | 150–602 cm |
-| Tiger shark, *Galeocerdo cuvier* | Lukewarm and warm seas and coasts of all oceans | 150–550 cm |
+| Tiger shark, *Galeocerdo cuvier* | Lukewarm and warm seas and coasts of all oceans; the young are boldly blotched | 60–550 cm |
 | Great hammerhead, *Sphyrna mokarran* | Lukewarm and warm coasts and seas of all oceans | 150–610 cm |
 | Bull shark, *Carcharhinus leucas* | Warm coasts, and rivers of warm lands | 100–400 cm |
 | Blue shark, *Prionace glauca* | Open and deep seas, cold to lukewarm, of all oceans | 100–380 cm |
@@ -252,7 +252,7 @@ machines: just vanilla waters that feel alive.
 | Bluespotted ribbontail ray, *Taeniura lymma* | Warm reefs of the Indo-Pacific and the Red Sea, on the bottom | Disc 12–35 cm wide |
 | Ocellate river stingray, *Potamotrygon motoro* | Warm rivers, lakes and swamps of South America, on the bottom | Disc 15–50 cm wide |
 | Blacktip reef shark, *Carcharhinus melanopterus* | Warm lagoons and reefs of the Indo-Pacific and the Red Sea | 55–180 cm |
-| Nurse shark, *Ginglymostoma cirratum* | Lukewarm and warm coasts of the Atlantic, on the bottom, at night | 80–308 cm |
+| Nurse shark, *Ginglymostoma cirratum* | Lukewarm and warm coasts of the Atlantic, on the bottom, at night; the young have small black spots | 30–308 cm |
 | Shortfin mako, *Isurus oxyrinchus* | Open and deep seas, temperate to warm, of all oceans | 100–445 cm |
 | Crucian carp, *Carassius carassius* | Cold to temperate ponds and swamps, near the bottom, at night | 6–45 cm |
 | European bitterling, *Rhodeus amarus* | Temperate ponds, slow rivers and swamps, in open water | 3–9 cm |

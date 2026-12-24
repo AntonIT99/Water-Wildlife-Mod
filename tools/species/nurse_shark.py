@@ -1,12 +1,13 @@
 """Nurse shark (Ginglymostoma cirratum): model, texture and animations.
 
-    python tools/species/nurse_shark.py            writes the three asset files
+    python tools/species/nurse_shark.py            writes the asset files, with a second texture for the young
     python tools/species/nurse_shark.py --layout   writes a texture that shows the layout instead
 
 An adult of 240 cm total length at real size: 16 units to the block, so 38.4 units from the snout to the tip
 of the tail fin. Proportions are shares of that length, `d` behind the tip of the snout and `y` above the
 ground, measured on photographs of living animals from the side, breadths on photographs from above and from
-the front. It is a shark of the bottom: its flat belly lies just above y = 0 and the pectoral fins touch it.
+the front. It is a shark of the bottom: its flat belly lies just above y = 0 and the pectoral fins touch it. The young, up to about 60 cm,
+are greyer and wear small black spots, each in a paler ring.
 """
 import argparse
 
@@ -357,6 +358,68 @@ def belly_colour(t):
     return ramp(t, *BACK_TO_BELLY) * shade[..., None]
 
 
+# The young: the same skin, darker and greyer, with broad faint saddles and small black spots, each in a paler ring.
+SPOT, RING, SPOT_SIZE = (27, 24, 28), (172, 156, 146), 0.0050
+
+
+def young_tone(colour, d, pale=0.0):
+    """The colours of the adult turned into those of the young. `d` places the saddles, `pale` keeps the underside light."""
+    grey = colour.mean(axis=-1, keepdims=True)
+    colour = (0.45 * colour + 0.55 * grey) * (0.83, 0.785, 0.775)
+    colour = mix(colour, colour * 1.18, pale)
+    # one tone from 0.24 to 0.32: at the joint there the sleeve looks out over the back and shows the skin from behind it
+    saddle = np.interp(d, [0.08, 0.17, 0.24, 0.32, 0.385, 0.455, 0.515, 0.565, 0.615, 0.680, 0.745, 0.800, 0.860, 0.915, 0.965],
+                       [0.0, -1, 1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1])
+    return colour * (1 + 0.15 * np.sin(saddle * np.pi / 2) * (1 - 0.7 * pale))[..., None]
+
+
+def young_skin_spots():
+    """Spots of one flank: place along the length and way down the skin from the middle of the back, in shares of the length."""
+    chance = np.random.default_rng(12)
+    places = []
+    for n, d in enumerate(np.arange(0.050, 0.715, 0.0265)):
+        way = np.hypot(*np.diff(section(d)[:, :2], axis=0).T).sum() / LENGTH
+        for s in np.arange((0.017, 0.037)[n % 2], 0.74 * way, 0.044):
+            places.append((d + chance.uniform(-0.007, 0.007), s + chance.uniform(-0.006, 0.006)))
+    # the eye and the mouth stay free
+    return [(d, s) for d, s in places if d > 0.10 or s < 0.055]
+
+
+# Those of the fins, in the coordinates of each fin; those of the tail fin lie on its flesh as well.
+YOUNG_SPOTS = {
+    "caudal": [(0.735, 0.0890), (0.752, 0.0640), (0.774, 0.0960), (0.792, 0.0560), (0.806, 0.0820), (0.829, 0.1050), (0.838, 0.0690), (0.862, 0.0900),
+               (0.884, 0.1140), (0.896, 0.0920), (0.920, 0.1090), (0.944, 0.1240), (0.972, 0.1200)],
+    "dorsal_1": [(0.474, 0.1420), (0.497, 0.1610), (0.514, 0.1360), (0.523, 0.1830), (0.532, 0.1540)],
+    "dorsal_2": [(0.606, 0.1200), (0.629, 0.1400), (0.645, 0.1190), (0.646, 0.1610)],
+    "anal": [(0.655, 0.0220), (0.679, 0.0130)],
+    "pectoral": [(0.018, -0.0260), (0.030, -0.0680), (0.054, -0.0420), (0.070, -0.0800), (0.088, -0.0600), (0.108, -0.0940), (0.022, -0.0960)],
+    "pelvic": [(0.014, -0.0330), (0.029, -0.0550), (0.012, -0.0700)],
+}
+
+
+def add_spots(colour, a, b, places, size=SPOT_SIZE):
+    away = np.min([np.hypot(a - x, b - y) for x, y in places], axis=0) / size
+    colour = mix(colour, RING, 0.36 * step(2.20, 1.40, away))
+    return mix(colour, SPOT, 0.96 * step(1.12, 0.85, away))
+
+
+def paint_young_skin(attrs, girths):
+    d, k, ring, t = attrs[..., 2] / LENGTH + 0.5, attrs[..., 3], attrs[..., 4], attrs[..., 5]
+    colour = young_tone(paint_skin(attrs, girths), d, step(0.62, 0.84, t) * step(0.76, 0.66, d))
+    way = t * np.interp(ring, np.arange(len(girths)), girths) / LENGTH
+    on_trunk = add_spots(colour, d, way, young_skin_spots())
+    return np.where((d < 0.722)[..., None], on_trunk, add_spots(colour, d, attrs[..., 1] / LENGTH, YOUNG_SPOTS["caudal"]))
+
+
+def paint_young_fin(name, attrs, part):
+    p, q = attrs[..., 0], attrs[..., 1]
+    beside = name.startswith("pe")  # the paired fins have no place along the body, and so no saddles
+    colour = young_tone(paint_fin(name, attrs, part), 0 * p if beside else p, 1.0 if name.endswith("_under") else 0.0)
+    if beside:
+        colour = colour * 0.88  # they lie flat in the full light from above
+    return add_spots(colour, p, q, YOUNG_SPOTS[name]) if name in YOUNG_SPOTS else colour
+
+
 def paint_skin(attrs, girths):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d / LENGTH + 0.5
@@ -482,7 +545,7 @@ def paint_fin(name, attrs, part):
     return mix(colour, (166, 144, 114), 0.22 * step(0.0030, 0.0010, edge))
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     girths = [np.hypot(*np.diff(section(d)[:, :2], axis=0).T).sum() for d in STATIONS]
@@ -491,13 +554,13 @@ def paint(model, parts):
         mask, attrs = paintkit.bake(faces, island, WIDTH, HEIGHT)
         colour[mask] = painter(attrs)[mask]
         alpha[mask] = True
-    show("skin", lambda attrs: paint_skin(attrs, girths))
-    show("jaw", lambda attrs: paint_jaw(attrs, girths))
+    show("skin", lambda attrs: (paint_young_skin if young else paint_skin)(attrs, girths))
+    show("jaw", lambda attrs: young_tone(paint_jaw(attrs, girths), 0 * attrs[..., 1], 1.0) if young else paint_jaw(attrs, girths))
     show("eye", paint_eye)
     show("barbel", paint_barbel)
     tone = (0.975, 1.0, 1.02)  # brings the fins to the greyer brown of the body
     for island in ("dorsal_1", "dorsal_2", "anal", "caudal", "pectoral", "pelvic", "pectoral_under", "pelvic_under"):
-        show(island, lambda attrs: paint_fin(island, attrs, parts[island.removesuffix("_under")]) * tone)
+        show(island, lambda attrs: (paint_young_fin if young else paint_fin)(island, attrs, parts[island.removesuffix("_under")]) * tone)
     return paintkit.bleed(colour, alpha, 2)
 
 
@@ -606,3 +669,5 @@ if __name__ == "__main__":
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(shark) if args.layout else paint(shark, fin_parts)))
     if args.layout:
         check_layout(shark)
+    else:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(shark, fin_parts, young=True))

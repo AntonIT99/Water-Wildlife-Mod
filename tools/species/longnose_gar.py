@@ -1,6 +1,6 @@
-"""Longnose gar (Lepisosteus osseus): model, texture and animations.
+"""Longnose gar (Lepisosteus osseus), adult and young: model, textures and animations.
 
-    python tools/species/longnose_gar.py            writes the three asset files
+    python tools/species/longnose_gar.py            writes the asset files, with a second texture for the young
     python tools/species/longnose_gar.py --layout   writes a texture that shows the layout instead
 
 An adult of 90 cm total length at real size: 16 units to the block, so 14.4 units from the knob of the
@@ -656,10 +656,145 @@ FIN_PAINTERS = {"dorsal": lambda m: paint_midline_fin(m, DORSAL_STREAKS, 41), "a
                 "pectoral": lambda m: paint_paired(m, 61), "pelvic": lambda m: paint_paired(m, 71)}
 
 
-def paint(model, parts):
+# ---------------------------------------------------------------------------------------------
+# The young, up to about 25 cm: stripes along the whole fish. From the back down: a narrow dark one on the ridge, a golden one,
+# the broad blackish band with its scalloped upper edge, a white one, and brown along the belly.
+
+YOUNG_DARK = (44, 32, 24)
+YOUNG_RIDGE = (92, 64, 36)
+YOUNG_GOLD = (222, 186, 108)
+YOUNG_WHITE = (255, 243, 200)
+YOUNG_BELLY = (176, 134, 88)
+# Upper and lower edge of the band on the head, as heights on the side view: thin above the lip, through the eye, and
+# at the gill cover as wide as on the trunk, where the edges are shares of the girth.
+YOUNG_BAND_ON_HEAD = ([0.20, 1.45, 2.30, 2.86, 3.33, 3.80, 4.38], [0.505, 0.590, 0.690, 0.765, 0.815, 0.925, 1.085], [0.455, 0.535, 0.620, 0.672, 0.600, 0.600, 0.655])
+YOUNG_BAND = ([5.0, 8.0, 11.0, 12.4], [0.350, 0.345, 0.325, 0.290], [0.585, 0.585, 0.610, 0.650])
+
+
+def young_easing(k):
+    """The lift of the facets on the flank as on the adult, but less of it, for these colours are strong by themselves."""
+    return (1 + 0.8 * (np.interp(k, EASING_AT, EASING) - 1))[..., None]
+
+
+def paint_young_trunk(mask, attrs):
+    d, k, ring, t = attrs[..., 2] + LENGTH / 2, attrs[..., 3], attrs[..., 4], attrs[..., 5]
+    ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
+    fine = noise(d * 9, t * 22, 82) - 0.5
+    upper, lower = np.interp(d, YOUNG_BAND[0], YOUNG_BAND[1]), np.interp(d, YOUNG_BAND[0], YOUNG_BAND[2])
+    # Scallops: rounded lobes that rise from the band, each of its own height, lower in front where the band is nearly straight.
+    beat = d / 0.72 + 0.35 * np.sin(d * 1.9)
+    lobe = np.sqrt(np.abs(np.sin(np.pi * beat))) * (0.55 + 0.75 * paintkit.cell_random(np.floor(beat), 0, 81))
+    upper = upper + 0.030 - 0.085 * np.interp(d, [4.4, 6.0, 8.5], [0.35, 0.75, 1.0]) * lobe + 0.022 * fine
+    lower = lower + 0.018 * (noise(d * 2.2, 0 * d, 83) - 0.5) + 0.016 * fine
+    ridge = 0.125 + 0.050 * (noise(d * 2.4, 0 * d, 84) - 0.5) + 0.018 * fine
+
+    colour = np.zeros((*np.shape(d), 3)) + YOUNG_GOLD
+    colour = mix(colour, (198, 156, 82), 0.55 * step(0.24, 0.10, t))
+    colour = mix(colour, YOUNG_RIDGE, 0.90 * step(ridge + 0.012, ridge - 0.012, t))
+    colour = mix(colour, YOUNG_WHITE, step(lower - 0.05, lower, t))
+    belly = 0.765 + 0.030 * (noise(d * 2.6, 0 * d, 85) - 0.5) + 0.02 * fine
+    colour = mix(colour, YOUNG_BELLY, 0.85 * step(belly - 0.018, belly + 0.018, t))
+    band = step(upper - 0.010, upper + 0.010, t) * step(lower + 0.010, lower - 0.010, t)
+    # a little browner in the middle of its height, so that the band is round and no flat tape
+    dark = mix(np.zeros((*np.shape(d), 3)) + YOUNG_DARK, (78, 56, 38), 0.55 * step(0.12, 0.02, np.abs(t - 0.43)))
+    colour = mix(colour, dark, 0.96 * band)
+
+    # Scales: the adult's lattice, drawn faintly.
+    (dx, dy), (ux, uy) = SCALE_DOWN, SCALE_UP
+    area = dx * uy - dy * ux
+    a, b = (xs * uy - ys * ux) / area, (ys * dx - xs * dy) / area
+    shadow = ((a - np.floor(a + 1e-6)) < 0.17) | ((b - np.floor(b + 1e-6)) < 0.17)
+    colour *= (1 - 0.13 * shadow * step(0.98, 0.80, t))[..., None]
+    colour *= (1 + 0.10 * (paintkit.cell_random(np.floor(a + 1e-6), np.floor(b + 1e-6), 5) - 0.5))[..., None]
+    behind = ring - (GILL_RING + 1)
+    colour *= (1 - 0.35 * step(0.26, 0.04, behind) * step(0.4, 1.4, k) * step(7.8, 6.6, k))[..., None]
+    return unclipped(colour * young_easing(k))
+
+
+def paint_young_head(mask, attrs):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    d = d + LENGTH / 2
+    upper, lower = np.interp(d, YOUNG_BAND_ON_HEAD[0], YOUNG_BAND_ON_HEAD[1]), np.interp(d, YOUNG_BAND_ON_HEAD[0], YOUNG_BAND_ON_HEAD[2])
+    fine = noise(d * 9, y * 14, 86) - 0.5
+    soft = np.interp(d, [2.3, 4.0], [0.010, 0.020])
+    colour = np.zeros((*np.shape(d), 3)) + YOUNG_GOLD
+    colour = mix(colour, YOUNG_RIDGE, 0.85 * step(0.150, 0.110, t + 0.03 * fine))
+    colour = mix(colour, YOUNG_WHITE, step(lower + 0.02, lower - 0.03, y))
+    colour = mix(colour, YOUNG_BELLY, 0.80 * step(0.80, 0.84, t + 0.03 * fine) * step(2.9, 3.6, d))
+    band = step(upper + soft, upper - soft, y + 0.05 * fine * step(2.5, 4, d)) * step(lower - soft, lower + soft, y)
+    # along the beak the band breaks into dashes
+    dashes = step(0.30, 0.50, noise(d * 5.0, 0 * d, 87) + 0.45 * step(1.9, 2.7, d))
+    colour = mix(colour, YOUNG_DARK, 0.93 * band * (0.45 + 0.55 * dashes))
+    colour *= (1 + 0.10 * (noise(d * 15, t * 24, 13) - 0.5))[..., None]
+
+    # Plates, gape and nostril as on the adult, more quietly.
+    crease, _ = paintkit.polyline_distance(d, y, PREOPERCLE_EDGE)
+    side = (k > 1.7) & (k < 7.2)
+    colour *= (1 - 0.26 * side * step(0.044, 0.010, crease))[..., None]
+    colour = mix(colour, (150, 112, 62), 0.55 * step(GILL_RING - 0.12, GILL_RING - 0.06, ring) * step(1.2, 2.2, k) * step(7.6, 6.8, k) * (1 - band))
+    below = step(3.30, 2.90, d) * (y < mouth(d) + 0.01) * (ring >= 5)
+    colour = mix(colour, young_jaw_ramp(1 + 3 * np.clip((mouth(d) - y) / 0.32, 0, 1)), below)
+    colour = mix(colour, (66, 46, 30), 0.75 * line(d, y, [(2.80, 0.664), (2.98, 0.668), (3.08, 0.650)], 0.010))
+    colour = mix(colour, (70, 50, 36), 0.50 * (ring < 5) * (d > 0.30) * (y < mouth(d) + 0.010) * (k > 4))
+    colour = mix(colour, (150, 112, 64), 0.65 * step(0.27, 0.19, d))
+    colour = mix(colour, YOUNG_DARK, 0.85 * (np.maximum(np.abs(d - 0.115), np.abs(y - 0.532)) < 0.0176) * (k > 1.2))
+    return unclipped(colour * young_easing(k))
+
+
+def young_jaw_ramp(k):
+    return ramp(k, [1.0, 1.35, 1.7, 2.2, 3.0, 4.0], [(120, 86, 50), (190, 152, 92), (240, 220, 166), (255, 246, 214), (250, 236, 198), (236, 212, 164)])
+
+
+def paint_young_jaw(attrs):
+    """Pale, with a dashed dark line along the gape."""
+    y, d, k = attrs[..., 1], attrs[..., 2] + LENGTH / 2, attrs[..., 3]
+    colour = young_jaw_ramp(k)
+    colour = mix(colour, YOUNG_DARK, 0.80 * step(0.42, 0.58, noise(d * 5.0, 0 * d, 88)) * step(2.3, 1.7, k) * step(2.5, 2.1, d))
+    colour = mix(colour, (72, 48, 36), 0.80 * step(0.060, 0.042, mouth(d) - y) * step(0.22, 0.34, d) * step(2.90, 2.70, d))
+    return mix(colour, (150, 112, 64), 0.5 * step(0.40, 0.20, d))
+
+
+def paint_young_eye(attrs):
+    """The band runs through the eye: only a narrow golden ring round the pupil shines in it."""
+    colour, alpha = paint_eye(attrs)
+    radius = np.hypot(attrs[..., 0], attrs[..., 1]) / EYE["radius"]
+    colour = np.where(((radius >= 0.47) & (radius < 0.72))[..., None], (238, 202, 116), colour)
+    return np.where((radius >= 0.72)[..., None], (74, 53, 34), colour), alpha
+
+
+# Fewer and larger marks than on the adult's fins: small ones would be lost at the size of the young.
+YOUNG_DORSAL_STREAKS = [(0.86, 0.26, 0.84, 0.085), (0.62, 0.46, 0.98, 0.095), (0.38, 0.22, 0.66, 0.085), (0.18, 0.50, 1.05, 0.090)]
+YOUNG_ANAL_STREAKS = [(0.88, 0.30, 0.80, 0.075), (0.68, 0.50, 1.05, 0.085), (0.48, 0.22, 0.70, 0.080), (0.30, 0.50, 1.05, 0.080), (0.12, 0.30, 0.80, 0.070)]
+YOUNG_CAUDAL_STREAKS = [(0.900, 0.50, 0.90, 0.036), (0.790, 0.60, 1.05, 0.044), (0.690, 0.42, 0.88, 0.040), (0.580, 0.50, 1.05, 0.048), (0.470, 0.40, 0.92, 0.046),
+                        (0.360, 0.55, 1.05, 0.046), (0.255, 0.36, 0.86, 0.042), (0.150, 0.55, 1.05, 0.042), (0.060, 0.40, 0.86, 0.030)]
+
+
+def paint_young_fin(m, marks, seed, depth=0.020):
+    """An amber membrane with dark blotches, cut out like the adult's."""
+    colour = ramp(m.along, [0.0, 0.25, 0.70, 1.0], [(196, 146, 80), (224, 172, 98), (238, 188, 112), (242, 198, 128)])
+    colour = rays_of(m, colour, (250, 216, 150), 0.40)
+    return mix(colour, YOUNG_DARK, 0.92 * streaks(m, marks, seed)), rounded(m, depth)
+
+
+def paint_young_caudal(m):
+    """The band runs out into the middle of the fin, between the golden and the white stripe."""
+    colour, alpha = paint_young_fin(m, YOUNG_CAUDAL_STREAKS, 31, 0.014)
+    root = ramp(m.position, [0.25, 0.31, 0.67, 0.73, 0.90, 0.94], [YOUNG_WHITE, YOUNG_DARK, YOUNG_DARK, YOUNG_GOLD, YOUNG_GOLD, YOUNG_RIDGE])
+    reach = np.interp(m.position, [0.0, 0.2, 0.5, 0.75, 1.0], [0.10, 0.26, 0.44, 0.34, 0.30]) + 0.12 * (paintkit.cell_random(m.cell, 3, 33) - 0.5)
+    return mix(colour, root, step(reach + 0.03, reach - 0.03, m.along)), alpha
+
+
+YOUNG_PAIRED_STREAKS = [(0.75, 0.40, 0.80, 0.110), (0.35, 0.55, 0.95, 0.120)]
+YOUNG_FIN_PAINTERS = {"dorsal": lambda m: paint_young_fin(m, YOUNG_DORSAL_STREAKS, 41), "anal": lambda m: paint_young_fin(m, YOUNG_ANAL_STREAKS, 51), "caudal": paint_young_caudal,
+                      "pectoral": lambda m: paint_young_fin(m, YOUNG_PAIRED_STREAKS, 61), "pelvic": lambda m: paint_young_fin(m, YOUNG_PAIRED_STREAKS, 71)}
+
+
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
-    for island, painter in (("head", paint_head), ("trunk", paint_trunk), ("jaw", lambda mask, attrs: paint_jaw(attrs))):
+    head, trunk, jaw = (paint_young_head, paint_young_trunk, paint_young_jaw) if young else (paint_head, paint_trunk, paint_jaw)
+    for island, painter in (("head", head), ("trunk", trunk), ("jaw", lambda mask, attrs: jaw(attrs))):
         mask, attrs = paintkit.bake(faces, island, WIDTH, HEIGHT)
         colour[mask] = painter(mask, attrs)[mask]
         alpha |= mask
@@ -671,9 +806,9 @@ def paint(model, parts):
     px, py = LAYOUT["teeth"]
     colour[py:py + TEETH, px:px + teeth.shape[1]], alpha[py:py + TEETH, px:px + teeth.shape[1]] = teeth, teeth_alpha
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, round_ = paint_eye(attrs)
+    eye, round_ = (paint_young_eye if young else paint_eye)(attrs)
     colour[mask], alpha[mask] = eye[mask], round_[mask]
-    for name, painter in FIN_PAINTERS.items():
+    for name, painter in (YOUNG_FIN_PAINTERS if young else FIN_PAINTERS).items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         p, q = attrs[..., 0], attrs[..., 1]
         fin_colour, fin_alpha = painter(paintkit.FinMap(p, q, parts[name].rays))
@@ -780,3 +915,4 @@ if __name__ == "__main__":
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     if not args.layout:
         paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *paint(fish, fin_parts))
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))

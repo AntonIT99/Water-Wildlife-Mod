@@ -1,6 +1,6 @@
-"""Humphead wrasse or Napoleonfish (Cheilinus undulatus): model, texture and animations.
+"""Humphead wrasse or Napoleonfish (Cheilinus undulatus): model, textures and animations.
 
-    python tools/species/humphead_wrasse.py            writes the three asset files
+    python tools/species/humphead_wrasse.py            writes the asset files, with a second texture for the young
     python tools/species/humphead_wrasse.py --layout   writes a texture that shows the layout instead
 
 An adult of 120 cm total length at real size: 16 units to the block, so 19.2 units from the lower lip to the
@@ -270,7 +270,7 @@ DORSAL_1_PIVOT = (0, 34.6, 42.0)
 DORSAL_2_PIVOT = (0, float(top(DORSAL_END)) - 0.7, DORSAL_END)
 ANAL_PIVOT = (0, float(bot(ANAL_END)) + 0.7, ANAL_END)
 SKIN_CORNER = np.zeros(2)  # set by build(): what to add to a coordinate of the unrolled skin
-SKIN_CUT = np.zeros((HEIGHT, WIDTH), bool)  # set by paint_skin(): texels of the skin that are cut away
+SKIN_CUT = np.zeros((HEIGHT, WIDTH), bool)  # set by cut_stalk(): texels of the skin that are cut away
 
 
 def surface_x(loft, y, d):
@@ -495,6 +495,13 @@ def combs(xs, ys, d):
     return bar, thin
 
 
+def cut_stalk(mask, y, ring):
+    """Cuts the end of the stalk into a ragged edge over the fin, and returns how far it has run out there."""
+    into = step(FIRST_CAUDAL + 0.05, FIRST_CAUDAL + 0.95, ring)
+    SKIN_CUT[:] = (into > 0.35 + 0.55 * paintkit.cell_random(np.floor(y * 1.3), 0, 24)) & mask
+    return into
+
+
 def paint_skin(mask, attrs):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
@@ -533,10 +540,9 @@ def paint_skin(mask, attrs):
     # a dark line where each fin stands on the body
     colour *= (1 - 0.20 * (t < 0.018) * (d > DORSAL_START) * (d < DORSAL_END + 1) - 0.16 * (t > 0.985) * (d > ANAL_START) * (d < ANAL_END + 1))[..., None]
     # the stalk runs out over the bases of the fin's rays
-    into = step(FIRST_CAUDAL + 0.05, FIRST_CAUDAL + 0.95, ring)
+    into = cut_stalk(mask, y, ring)
     colour = mix(colour, CAUDAL_BASE, 0.85 * step(0.0, 0.7, into))
     colour *= (1 - 0.18 * into * step(0.42, 0.12, t))[..., None]
-    SKIN_CUT[:] = (into > 0.35 + 0.55 * paintkit.cell_random(np.floor(y * 1.3), 0, 24)) & mask
     # shadow under the edge of the gill cover
     colour *= (1 - 0.34 * step(GILL_RING + 1.14, GILL_RING + 1.0, ring) * (ring > GILL_RING) * (k > 2.8) * (k < 7.4))[..., None]
     return np.where((ring <= GILL_RING)[..., None], paint_head(y, d, k, ring, t, h, xs, ys, colour), colour)
@@ -571,14 +577,7 @@ def paint_head(y, d, k, ring, t, h, xs, ys, trunk):
     head = mix(head, trunk, step(23.0, 28.0, d + 1.5 * (noise(d / 1.6, y / 1.6, 43) - 0.5)) * step(20.5, 23.5, y))
     head *= np.interp(t, *FORM)[..., None]
 
-    # Form: the cheek bulges and falls away to the preopercle, whose edge is a fold; the gill cover is a low cushion.
-    edge, _ = polyline_distance(d, y, PREOPERCLE)
-    ahead = d < np.interp(y, [p[1] for p in PREOPERCLE[::-1]], [p[0] for p in PREOPERCLE[::-1]])
-    lateral = (y < 23.5) & (k < 7.6)
-    head *= (1 + 0.11 * np.clip(1 - np.hypot(d - 14.5, (y - 15.5) * 1.1) / 6.0, 0, 1) - 0.14 * lateral * ahead * step(1.6, 0.2, edge))[..., None]
-    head *= (1 - 0.22 * lateral * (edge < 0.17))[..., None]
-    head *= (1 + 0.09 * np.clip(1 - np.hypot(d - 23.6, (y - 17.5) * 0.6) / 3.6, 0, 1))[..., None]
-    head *= (1 - 0.30 * step(GILL_RING - 0.16, GILL_RING - 0.03, ring) * (k > 2.8) * (k < 7.5))[..., None]
+    head = head_form(head, d, y, k, ring)
     head = mix(head, (158, 204, 208), 0.35 * (ring > GILL_RING - 0.34) * (ring < GILL_RING - 0.16) * (k > 3.2) * (k < 7.2))
 
     # Lines of the eye: two run back, black with a pale border; dusky streaks slant down to the snout.
@@ -594,7 +593,23 @@ def paint_head(y, d, k, ring, t, h, xs, ys, trunk):
     for spot_d, spot_y in ((11.0, 21.9), (11.9, 22.7)):
         head = mix(head, (26, 40, 48), 0.75 * (np.hypot(d - spot_d, y - spot_y) < 0.27))
 
-    # The groove above the upper lip, the fold behind the corner of the mouth, and the cleft itself.
+    return mouth_lines(head, d, y)
+
+
+def head_form(head, d, y, k, ring):
+    """The cheek bulges and falls away to the preopercle, whose edge is a fold; the gill cover is a low cushion."""
+    edge, _ = polyline_distance(d, y, PREOPERCLE)
+    ahead = d < np.interp(y, [p[1] for p in PREOPERCLE[::-1]], [p[0] for p in PREOPERCLE[::-1]])
+    lateral = (y < 23.5) & (k < 7.6)
+    head *= (1 + 0.11 * np.clip(1 - np.hypot(d - 14.5, (y - 15.5) * 1.1) / 6.0, 0, 1) - 0.14 * lateral * ahead * step(1.6, 0.2, edge))[..., None]
+    head *= (1 - 0.22 * lateral * (edge < 0.17))[..., None]
+    head *= (1 + 0.09 * np.clip(1 - np.hypot(d - 23.6, (y - 17.5) * 0.6) / 3.6, 0, 1))[..., None]
+    head *= (1 - 0.30 * step(GILL_RING - 0.16, GILL_RING - 0.03, ring) * (k > 2.8) * (k < 7.5))[..., None]
+    return head
+
+
+def mouth_lines(head, d, y):
+    """The groove above the upper lip, the fold behind the corner of the mouth, and the cleft itself."""
     line = mouth(np.minimum(d, MOUTH_CORNER + 1.4))
     groove = np.abs(y - line - np.interp(d, [1.0, 5.4, 7.6, 9.2], [2.9, 2.5, 1.9, 0.6]))
     head *= (1 - 0.36 * (d < 9.6) * step(0.7, 0.15, groove))[..., None]
@@ -711,6 +726,114 @@ FIN_PAINTERS = {"dorsal_1": lambda *a: paint_dorsal(*a, 0), "dorsal_2": lambda *
                 "anal": paint_anal, "caudal": paint_caudal, "pectoral": paint_pectoral, "pelvic": paint_pelvic}
 
 
+# ---------------------------------------------------------------------------------------------
+# The young, up to about 25 cm: pale greenish yellow with an upright black dash on every scale. The dashes stand at
+# places of the side view and not of the texture, so they run on over the joints, over the back and out on the fins.
+# They are fewer and bolder than in life: a fish this small is seen small, where finer ones would melt into grey.
+
+YOUNG_COLUMN, YOUNG_ROW = 3.9, 6.0      # hundredths of the length between two dashes
+YOUNG_DARK = np.array((32, 27, 26), float)
+YOUNG_EYE_LINES = [[(16.5, 25.7), (19.0, 26.0), (22.0, 27.2), (25.0, 29.0)], [(16.4, 24.1), (19.0, 23.2), (22.0, 23.3), (25.6, 24.8)]]
+YOUNG_SNOUT_LINES = [[(13.6, 23.9), (12.2, 21.8), (10.7, 19.0), (9.6, 16.0)], [(13.3, 25.6), (10.8, 23.6), (8.2, 20.6), (6.6, 17.8)]]
+
+
+def young_coat(d, y, size=1.0):
+    """Colour at a place of the side view, on the body and on the fins that grow out of it."""
+    h = (top(d) - y) / (top(d) - bot(d))
+    colour = ramp(h, [-0.3, 0.0, 0.15, 0.40, 0.70, 0.92, 1.0, 1.3], [(250, 246, 140), (220, 222, 134), (230, 240, 156), (236, 255, 172), (242, 255, 186), (255, 255, 208), (255, 255, 206), (250, 246, 150)])
+    # broad bars, hardly darker than the ground, on which the dashes are stronger
+    broad = 0.5 + 0.5 * np.sin(2 * np.pi * (d + 1.2 * (noise(d / 5, y / 6, 61) - 0.5)) / 13.0)
+    colour *= (1 - 0.09 * broad + 0.05 * (noise(d / 4, y / 4, 62) - 0.5))[..., None]
+    middle, depth = (top(d) + bot(d)) / 2, top(d) - bot(d)
+    u = (d + 0.08 * (y - middle)) / YOUNG_COLUMN + 0.22 * (noise(d / 6, y / 5, 63) - 0.5)
+    column = np.floor(u)
+    v = (y - middle) / (YOUNG_ROW * np.interp(depth, [10.0, 34.0], [0.62, 1.0])) + 0.5 * (column % 2) + 0.22 * paintkit.cell_random(column, 0, 64)
+    chance = paintkit.cell_random(column, np.floor(v), 65)
+    off = np.abs(v - np.floor(v) - 0.5) * 2
+    size = size * np.interp(h, [0.55, 0.80, 0.95], [1.0, 0.72, 0.42]) * (0.86 + 0.28 * broad) * (0.84 + 0.30 * chance)
+    half = 0.98 * size * (1 - (off / np.clip(0.90 * size, 0.05, 0.93)) ** 2)
+    dash = step(-0.10, 0.14, half - np.abs(u - column - 0.5) * YOUNG_COLUMN)
+    return mix(colour, ramp(h, [0.0, 0.50, 0.80, 1.0], [YOUNG_DARK, (44, 32, 26), (112, 58, 32), (178, 92, 46)]), 0.95 * dash)
+
+
+def young_fade(d):
+    """The dashes end before the edge of the stalk, so that none is cut where it runs out over the tail fin."""
+    return step(86.0, 83.0, d)
+
+
+def paint_young_skin(mask, attrs):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    # the dashes begin behind the head, higher up a little earlier; cheek and gill cover carry only small dots
+    behind = step(20.0, 25.0, d + 0.35 * (y - 22.0))
+    colour = young_coat(d, y, np.interp(behind, [0, 1], [0.42, 1.0]) * step(9.0, 13.0, d) * young_fade(d))
+    colour *= np.interp(t, *FORM)[..., None]
+    colour *= (1 - 0.16 * (t < 0.018) * (d > DORSAL_START) * (d < DORSAL_END + 1) - 0.12 * (t > 0.985) * (d > ANAL_START) * (d < ANAL_END + 1))[..., None]
+    cut_stalk(mask, y, ring)
+    colour *= (1 - 0.22 * step(GILL_RING + 1.14, GILL_RING + 1.0, ring) * (ring > GILL_RING) * (k > 2.8) * (k < 7.4))[..., None]
+
+    head = head_form(colour, d, y, k, ring)
+    for line in YOUNG_EYE_LINES + YOUNG_SNOUT_LINES:
+        away, along = polyline_distance(d, y, line)
+        breadth = np.interp(along, [0.0, 0.5, 1.0], [0.52, 0.50, 0.30]) * step(0.05, 0.15, t)     # over the forehead they would run into one black wedge
+        head = mix(head, (250, 250, 226), 0.60 * (breadth > 0.2) * step(breadth + 0.75, breadth + 0.45, away))    # a pale border keeps them clear of the dots
+        head = mix(head, YOUNG_DARK, 0.96 * (breadth > 0.2) * step(breadth + 0.10, breadth - 0.10, away))
+    head = mouth_lines(head, d, y)
+    return np.where((ring <= GILL_RING)[..., None], head, colour)
+
+
+def paint_young_jaw(attrs):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    colour = ramp(k, [1.0, 2.0, 3.0, 4.0], [(206, 208, 158), (230, 234, 194), (246, 246, 224), (250, 248, 232)])
+    return colour * (1 - 0.24 * step(4.2, 2.6, d))[..., None]
+
+
+def paint_young_lip(attrs, upper):
+    """Pale, crossed by two dark smudges that carry on the lines of the snout."""
+    across, along = attrs[..., 3], attrs[..., 4]
+    colour = ramp(across, [0.0, 0.9, 1.35, 2.3, 3.2, 4.2, 5.0], [(92, 84, 66), (150, 146, 110), (222, 222, 176), (246, 244, 206), (238, 236, 192), (214, 214, 164), (170, 170, 124)])
+    smudge = np.maximum(step(0.34, 0.20, np.abs(along - 1.1)), step(0.34, 0.20, np.abs(along - 2.9)))
+    return mix(colour, YOUNG_DARK, (0.72 if upper else 0.45) * smudge * step(0.9, 1.4, across))
+
+
+def paint_young_eye(attrs):
+    """A pale iris with orange round the pupil, in a dark ring where the lines of the head meet."""
+    a, b = attrs[..., 0], attrs[..., 1]
+    radius = np.hypot(a, b) / EYE["radius"]
+    colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.9], [(250, 244, 206), (246, 234, 176), (222, 206, 142)])
+    colour = np.where((radius < 0.66)[..., None], (240, 150, 58), colour)
+    colour = np.where((radius < 0.48)[..., None], (16, 16, 24), colour)
+    colour = np.where((radius > 0.92)[..., None], YOUNG_DARK, colour)
+    skin = mix(ramp(b / EYE["radius"], [-1.4, 0.0, 1.4], [(242, 246, 212), (232, 238, 190), (214, 218, 150)]), YOUNG_DARK, 0.5 * step(1.24, 1.06, radius))
+    colour = np.where((radius > 1.08)[..., None], skin, colour)
+    colour = np.where((np.maximum(np.abs(a + 0.25), np.abs(b - 0.28)) < 0.13)[..., None], (246, 250, 252), colour)
+    return colour, np.ones(radius.shape, bool)
+
+
+def paint_young_fin(name, m, p, q, fin):
+    """The pattern of the body goes on over the unpaired fins; the paired ones are clear yellow. All keep their adult outline."""
+    alpha = FIN_PAINTERS[name](m, p, q, fin)[1]
+    if name in ("pectoral", "pelvic"):
+        colour = ramp(m.along, [0.0, 0.3, 1.0], [(238, 240, 186), (244, 238, 160), (250, 246, 200)])
+        colour = rays_of(m, colour, (206, 190, 104), 0.50, branch=0.45)
+        if name == "pelvic":    # orange-brown spots in rows across the rays
+            colour = mix(colour, (198, 104, 48), 0.80 * step(0.45, 0.70, np.sin(2 * np.pi * (3.0 * m.along + 0.5 * (m.cell % 2)))) * step(0.42, 0.28, np.abs(m.across - 0.5)))
+        return colour, alpha
+    colour = young_coat(p, q, young_fade(p) if name == "caudal" else 1.0)
+    edge = edge_of(p, q, fin)
+    if name == "caudal":
+        # two dark bands with a ragged edge, the hinder the stronger, and a clear pale yellow margin
+        ragged = edge + 1.0 * (noise(q / 1.5, p / 2.5, 66) - 0.5)
+        colour = mix(colour, (252, 246, 176), step(3.4, 1.8, edge))
+        colour = mix(colour, YOUNG_DARK, 0.92 * step(2.1, 2.4, ragged) * step(4.9, 4.6, ragged))
+        colour = mix(colour, YOUNG_DARK, 0.80 * step(6.0, 6.3, ragged) * step(7.6, 7.3, ragged))
+    else:
+        colour = mix(colour, (252, 244, 164), 0.90 * step(1.1, 0.7, edge))
+    return rays_of(m, colour, (176, 172, 104), 0.28), alpha
+
+
+# ---------------------------------------------------------------------------------------------
+
+
 def within(p, q, fin):
     """Whether points lie inside the outline of a fin; the rays of a pointed fin cross when drawn out beyond it."""
     outline = np.concatenate([fin.inner, fin.rays[::-1, 1]])
@@ -721,18 +844,20 @@ def within(p, q, fin):
     return result
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
+    skin, jaw, lip, iris = (paint_young_skin, paint_young_jaw, paint_young_lip, paint_young_eye) if young else (paint_skin, paint_jaw, paint_lip, paint_eye)
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
-    for name, painter in (("skin", paint_skin), ("jaw", lambda mask, a: paint_jaw(a)), ("lip_upper", lambda mask, a: paint_lip(a, True)), ("lip_lower", lambda mask, a: paint_lip(a, False))):
+    for name, painter in (("skin", skin), ("jaw", lambda mask, a: jaw(a)), ("lip_upper", lambda mask, a: lip(a, True)), ("lip_lower", lambda mask, a: lip(a, False))):
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         colour[mask] = painter(mask, attrs)[mask]
         alpha |= mask
-    for name, plain in (("mouth", (116, 74, 74)), ("gills", (62, 58, 48)), ("crease", (112, 112, 82)), ("stalk", tuple(0.72 * CAUDAL_BASE))):
+    for name, plain in (("mouth", (116, 74, 74)), ("gills", (62, 58, 48)), ("crease", (176, 176, 130) if young else (112, 112, 82)), ("stalk", (196, 200, 150) if young else tuple(0.72 * CAUDAL_BASE))):
         x, y = LAYOUT[name]
         colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = plain, True
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, _ = paint_eye(attrs)
+    eye, _ = iris(attrs)
     colour[mask], alpha[mask] = eye[mask], True
     colour, alpha = paintkit.bleed(np.clip(colour, 0, 255), alpha, 2)
     alpha &= ~SKIN_CUT
@@ -741,7 +866,8 @@ def paint(model, parts):
         ys, xs = np.nonzero(mask)
         box = slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)
         mask, p, q, fin = mask[box], attrs[box][..., 0], attrs[box][..., 1], parts[name]
-        fin_colour, fin_alpha = painter(paintkit.FinMap(p, q, fin.rays), p, q, fin)
+        m = paintkit.FinMap(p, q, fin.rays)
+        fin_colour, fin_alpha = paint_young_fin(name, m, p, q, fin) if young else painter(m, p, q, fin)
         if name == "dorsal_1":  # its root goes on below the back, which lies a little lower in the simple skin
             fin_alpha = fin_alpha | (q < top(p))
         colour[box][mask], alpha[box][mask] = fin_colour[mask], (fin_alpha & within(p, q, fin))[mask]
@@ -882,3 +1008,5 @@ if __name__ == "__main__":
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(3, 2, 0.25)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    if not args.layout:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))
