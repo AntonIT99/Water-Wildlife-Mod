@@ -392,6 +392,30 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GIANT_CUTTLEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_cuttlefish")));
         sink.register(WildlifeEntities.ROOSTERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("roosterfish")));
         sink.register(WildlifeEntities.HAWKSBILL_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("hawksbill_turtle")));
+        sink.register(WildlifeEntities.SHARPSNOUT_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sharpsnout_seabream")));
+        sink.register(WildlifeEntities.CHUM_SALMON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chum_salmon")));
+        sink.register(WildlifeEntities.CANARY_ROCKFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("canary_rockfish")));
+        sink.register(WildlifeEntities.BAT_RAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bat_ray")));
+        sink.register(WildlifeEntities.COBIA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("cobia")));
+        sink.register(WildlifeEntities.DUNGENESS_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dungeness_crab")));
+        sink.register(WildlifeEntities.ARCTIC_CHAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arctic_char")));
+        sink.register(WildlifeEntities.BELUGA_WHALE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("beluga_whale")));
+        sink.register(WildlifeEntities.NARWHAL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("narwhal")));
+        sink.register(WildlifeEntities.HUMPBACK_WHALE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("humpback_whale")));
+        sink.register(WildlifeEntities.WEEDY_SEADRAGON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("weedy_seadragon")));
+        sink.register(WildlifeEntities.BLACK_CRAPPIE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_crappie")));
+        sink.register(WildlifeEntities.LAKE_STURGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lake_sturgeon")));
+        sink.register(WildlifeEntities.CARDINAL_TETRA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("cardinal_tetra")));
+        sink.register(WildlifeEntities.ELECTRIC_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("electric_catfish")));
+        sink.register(WildlifeEntities.AFRICAN_BUTTERFLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("african_butterflyfish")));
+        sink.register(WildlifeEntities.GIANT_FRESHWATER_STINGRAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_freshwater_stingray")));
+        sink.register(WildlifeEntities.ROHU.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rohu")));
+        sink.register(WildlifeEntities.JAPANESE_EEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("japanese_eel")));
+        sink.register(WildlifeEntities.SPOTTED_SARATOGA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spotted_saratoga")));
+        sink.register(WildlifeEntities.SOOTY_GRUNTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sooty_grunter")));
+        sink.register(WildlifeEntities.GREATER_BLUE_RINGED_OCTOPUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("greater_blue_ringed_octopus")));
+        sink.register(WildlifeEntities.BOTTLENOSE_DOLPHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bottlenose_dolphin")));
+        sink.register(WildlifeEntities.BALA_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bala_shark")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

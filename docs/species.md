@@ -345,6 +345,30 @@
 | Giant cuttlefish, *Sepia apama* | Temperate southern Australia | mantle 12–45 cm, rarely to 52, mostly around 28 | Alone near the bottom by day |
 | Roosterfish, *Nematistius pectoralis* | Warm coasts of the eastern Pacific | 40–140 cm, rarely to 191, mostly around 85 | Small groups near the shore by day |
 | Hawksbill turtle, *Eretmochelys imbricata* | Reefs of all warm seas | shell 40–100 cm, mostly around 78 | Alone by day |
+| Sharpsnout seabream, *Diplodus puntazzo* | Warm temperate eastern Atlantic and Mediterranean | 12–45 cm, rarely to 60, mostly around 27 | Small groups near the bottom by day |
+| Chum salmon, *Oncorhynchus keta* | Cool rivers around the North Pacific | 45–88 cm, rarely to 100, mostly around 64 | Small shoals on the way to spawn |
+| Canary rockfish, *Sebastes pinniger* | Cool eastern Pacific | 20–62 cm, rarely to 76, mostly around 44 | Loose groups above rocks |
+| Bat ray, *Myliobatis californica* | Temperate eastern Pacific | 35–140 cm wide, rarely to 180, mostly around 95 | Alone near the bottom |
+| Cobia, *Rachycentron canadum* | Warm seas except the eastern Pacific | 45–165 cm, rarely to 200, mostly around 105 | Alone or in pairs, hunts by day |
+| Dungeness crab, *Metacarcinus magister* | Cool eastern Pacific | shell 7–21 cm wide, rarely to 22.5, mostly around 16 | Walks sideways over the bottom |
+| Arctic char, *Salvelinus alpinus* | Cold lakes and rivers around the Arctic | 18–80 cm, rarely to 107, mostly around 45 | Small shoals |
+| Beluga, *Delphinapterus leucas* | Frozen and cold seas of the Arctic | 160–460 cm, mostly around 385 | Small groups near the surface, comes up to breathe |
+| Narwhal, *Monodon monoceros* | Frozen seas of the Arctic | 170–480 cm without the tusk, mostly around 400 | Small groups, comes up to breathe |
+| Humpback whale, *Megaptera novaeangliae* | All oceans | 7–16 m, rarely to 18, mostly around 13 | Alone or in pairs near the surface, comes up to breathe |
+| Weedy seadragon, *Phyllopteryx taeniolatus* | Temperate southern Australia | 15–40 cm, rarely to 46, mostly around 30 | Alone or in pairs among weeds |
+| Black crappie, *Pomoxis nigromaculatus* | Temperate lakes and slow rivers of eastern North America | 10–38 cm, rarely to 49, mostly around 24 | Shoals |
+| Lake sturgeon, *Acipenser fulvescens* | Cool lakes and rivers of eastern North America | 45–190 cm, rarely to 274, mostly around 115 | Alone near the bottom |
+| Cardinal tetra, *Paracheirodon axelrodi* | Tropical forest waters of South America | 2–3.7 cm, mostly around 3 | Large shoals by day |
+| Electric catfish, *Malapterurus electricus* | Tropical rivers, lakes and swamps of Africa | 15–80 cm, rarely to 122, mostly around 42 | Alone near the bottom, hunts by night |
+| African butterflyfish, *Pantodon buchholzi* | Tropical swamps and creeks of Africa | 4–12 cm, mostly around 8 | Lurks right below the surface, leaps from danger |
+| Giant freshwater stingray, *Urogymnus polylepis* | Tropical rivers of South East Asia | 60–200 cm wide, rarely to 240, mostly around 140 | Alone on the bottom |
+| Rohu, *Labeo rohita* | Warm rivers and lakes of South Asia | 25–100 cm, rarely to 200, mostly around 58 | Mostly alone, by day |
+| Japanese eel, *Anguilla japonica* | Temperate rivers and lakes of East Asia | 20–90 cm, rarely to 150, mostly around 50 | Alone near the bottom, hunts by night |
+| Spotted saratoga, *Scleropages leichardti* | Warm still and slow waters of Queensland | 25–85 cm, rarely to 100, mostly around 60 | Alone near the surface by day |
+| Sooty grunter, *Hephaestus fuliginosus* | Warm rivers of northern Australia | 12–42 cm, rarely to 54, mostly around 28 | Small groups by day |
+| Greater blue-ringed octopus, *Hapalochlaena lunulata* | Warm Indo-Pacific | 5–15 cm with the arms, mostly around 10 | Alone on the bottom, venomous |
+| Common bottlenose dolphin, *Tursiops truncatus* | Temperate and warm seas | 190–350 cm, rarely to 380, mostly around 265 | Groups near the surface, comes up to breathe |
+| Bala shark, *Balantiocheilos melanopterus* | Tropical rivers and lakes of South East Asia | 10–35 cm, mostly around 22 | Shoals in open water by day |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

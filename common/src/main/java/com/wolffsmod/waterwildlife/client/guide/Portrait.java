@@ -48,7 +48,9 @@ final class Portrait
     private static final double RAY_SNOUT = 0.7;
     private static final double RAY_TAIL = 1.2;
     /** Those with a longer tail, by their Latin names. */
-    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6);
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6);
+    /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
+    private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
@@ -211,8 +213,22 @@ final class Portrait
             case CUTTLEFISH -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
-        double longest = isRay(fish) ? (RAY_SNOUT + rayTail(fish)) * fish.lengthInBlocks() : fish.bodyLength();
-        return Math.min(width / (1.05 * longest), height / (1.3 * tall));
+        return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
+    }
+
+    /** How far it reaches ahead of the point it turns about, in blocks. */
+    private static double ahead(WildAnimal fish)
+    {
+        if (isRay(fish))
+            return RAY_SNOUT * fish.lengthInBlocks();
+        double tusk = fish.isMale() ? TUSKS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
+        return fish.bodyLength() / 2.0 + tusk * fish.lengthInBlocks();
+    }
+
+    /** How far it reaches behind that point. */
+    private static double behind(WildAnimal fish)
+    {
+        return isRay(fish) ? rayTail(fish) * fish.lengthInBlocks() : fish.bodyLength() / 2.0;
     }
 
     private static boolean isRay(WildAnimal fish)
@@ -256,11 +272,8 @@ final class Portrait
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
-        if (isRay(fish))
-        {
-            Vec3 ahead = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((rayTail(fish) - RAY_SNOUT) / 2.0 * fish.lengthInBlocks());
-            pose.translate(ahead.x, 0.0, ahead.z);
-        }
+        Vec3 toMiddle = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((behind(fish) - ahead(fish)) / 2.0);
+        pose.translate(toMiddle.x, 0.0, toMiddle.z);
         pose.translate(0.0, (hanging(fish) - fish.getBbHeight()) / 2.0, 0.0);
 
         graphics.flush();

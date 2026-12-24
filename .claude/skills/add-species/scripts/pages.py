@@ -88,28 +88,34 @@ def split(arguments):
     return [part.strip() for part in re.split(r',(?![^()]*\))', arguments)]
 
 
+@functools.cache
+def facts():
+    """The code of biology/Species, all parts of it."""
+    return '\n'.join(part.read_text(encoding='utf-8') for part in sorted((CODE / 'biology').glob('*Species.java')))
+
+
 def constants():
     """The arguments of every constant in biology/Species."""
-    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    text = facts()
     return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
 
 
 def giants():
     """How long the rare giants of a species grow, in cm."""
-    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    text = facts()
     return {name: float(longest) for name, longest in re.findall(r'FishBiology (\w+) = [^;]*?\.withGiants\(([\d.]+)\)', text)}
 
 
 def stings():
     """What the tentacles of each jellyfish do."""
-    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    text = facts()
     return {name: sting.lower() for name, sting in re.findall(r'FishBiology (\w+) = [^;]*?\.withTentacles\([\d.]+, Sting\.(\w+)\)', text)}
 
 
 @functools.cache
 def turtles():
     """These hunt crabs, of which the food tells already."""
-    text = (CODE / 'biology/Species.java').read_text(encoding='utf-8')
+    text = facts()
     return re.findall(r'FishBiology (\w+) = [^;]*?\.withBody\(BodyPlan\.TURTLE\)', text)
 
 

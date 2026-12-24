@@ -358,6 +358,30 @@ machines: just vanilla waters that feel alive.
 | Giant cuttlefish, *Sepia apama* | Southern Australia | mantle 12–45 cm |
 | Roosterfish, *Nematistius pectoralis* | Eastern Pacific | 40–140 cm |
 | Hawksbill turtle, *Eretmochelys imbricata* | Reefs of all warm seas | shell 40–100 cm |
+| Sharpsnout seabream, *Diplodus puntazzo* | Mediterranean and eastern Atlantic | 12–45 cm |
+| Chum salmon, *Oncorhynchus keta* | Rivers around the North Pacific | 45–88 cm |
+| Canary rockfish, *Sebastes pinniger* | Cool eastern Pacific | 20–62 cm |
+| Bat ray, *Myliobatis californica* | Eastern Pacific | 35–140 cm wide |
+| Cobia, *Rachycentron canadum* | Warm seas | 45–165 cm |
+| Dungeness crab, *Metacarcinus magister* | Cool eastern Pacific | 7–21 cm wide |
+| Arctic char, *Salvelinus alpinus* | Cold fresh water around the Arctic | 18–80 cm |
+| Beluga, *Delphinapterus leucas* | Arctic seas | 160–460 cm |
+| Narwhal, *Monodon monoceros* | Arctic seas | 170–480 cm |
+| Humpback whale, *Megaptera novaeangliae* | All oceans | 7–16 m |
+| Weedy seadragon, *Phyllopteryx taeniolatus* | Southern Australia | 15–40 cm |
+| Black crappie, *Pomoxis nigromaculatus* | Eastern North America | 10–38 cm |
+| Lake sturgeon, *Acipenser fulvescens* | Eastern North America | 45–190 cm |
+| Cardinal tetra, *Paracheirodon axelrodi* | Tropical South America | 2–3.7 cm |
+| Electric catfish, *Malapterurus electricus* | Tropical Africa | 15–80 cm |
+| African butterflyfish, *Pantodon buchholzi* | Tropical Africa | 4–12 cm |
+| Giant freshwater stingray, *Urogymnus polylepis* | South East Asia | 60–200 cm wide |
+| Rohu, *Labeo rohita* | South Asia | 25–100 cm |
+| Japanese eel, *Anguilla japonica* | East Asia | 20–90 cm |
+| Spotted saratoga, *Scleropages leichardti* | Queensland | 25–85 cm |
+| Sooty grunter, *Hephaestus fuliginosus* | Northern Australia | 12–42 cm |
+| Greater blue-ringed octopus, *Hapalochlaena lunulata* | Indo-Pacific | 5–15 cm |
+| Common bottlenose dolphin, *Tursiops truncatus* | Temperate and warm seas | 190–350 cm |
+| Bala shark, *Balantiocheilos melanopterus* | South East Asia | 10–35 cm |
 
 More are on the way.
 

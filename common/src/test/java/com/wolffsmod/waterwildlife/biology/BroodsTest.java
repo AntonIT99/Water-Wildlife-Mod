@@ -42,7 +42,7 @@ class BroodsTest
     void theYoungGrowUpToBothSexes() throws IllegalAccessException
     {
         List<FishBiology> all = new ArrayList<>();
-        for (Field field : Species.class.getDeclaredFields())
+        for (Field field : Species.class.getFields())
             if (field.getType() == FishBiology.class)
                 all.add((FishBiology) field.get(null));
         assertFalse(all.isEmpty());

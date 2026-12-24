@@ -377,7 +377,7 @@ class FishBiologyTest
     @Test
     void theExamplesOfBothSexesDiffer() throws IllegalAccessException
     {
-        for (Field field : Species.class.getDeclaredFields())
+        for (Field field : Species.class.getFields())
         {
             if (field.getType() == FishBiology.class && field.get(null) instanceof FishBiology biology && biology.hasMaleColours())
                 assertTrue(biology.isMale(biology.maleExample()) && !biology.isMale(biology.femaleExample()), biology.scientificName());
@@ -962,5 +962,68 @@ class FishBiologyTest
         assertEquals(6.89, Species.CHINOOK_SALMON.massKilograms(82.0), 0.138);
         assertEquals(6.82, Species.MONKFISH.massKilograms(85.0), 0.136);
         assertEquals(3197.62, Species.BASKING_SHARK.massKilograms(720.0), 63.952);
+    }
+
+    /** The curves of FishBase, and estimates through published lengths and weights for the whales, both rays, the crab and the octopus. */
+    @Test
+    void animalsOfFarWatersWeighWhatIsPublished()
+    {
+        assertEquals(5.74, Species.CHUM_SALMON.massKilograms(64.0), 0.115);
+        assertEquals(9.46, Species.COBIA.massKilograms(105.0), 0.189);
+        assertEquals(10.08, Species.LAKE_STURGEON.massKilograms(115.0), 0.202);
+        assertEquals(0.157, Species.JAPANESE_EEL.massKilograms(50.0), 0.0031);
+        assertEquals(119.09, Species.GIANT_FRESHWATER_STINGRAY.massKilograms(140.0), 2.382);
+        assertEquals(12.09, Species.BAT_RAY.massKilograms(95.0), 0.242);
+        assertEquals(18894.20, Species.HUMPBACK_WHALE.massKilograms(1300.0), 377.884);
+        assertEquals(219.59, Species.BOTTLENOSE_DOLPHIN.massKilograms(265.0), 4.392);
+        assertEquals(878.83, Species.BELUGA_WHALE.massKilograms(385.0), 17.577);
+        assertEquals(908.80, Species.NARWHAL.massKilograms(400.0), 18.176);
+        assertEquals(0.770, Species.DUNGENESS_CRAB.massKilograms(16.0), 0.0154);
+        assertEquals(0.0222, Species.GREATER_BLUE_RINGED_OCTOPUS.massKilograms(10.0), 0.00044);
+        assertEquals(2.20, Species.ROHU.massKilograms(58.0), 0.044);
+        assertEquals(0.274, Species.SHARPSNOUT_SEABREAM.massKilograms(27.0), 0.0055);
+        assertEquals(1.20, Species.CANARY_ROCKFISH.massKilograms(44.0), 0.024);
+        assertEquals(0.723, Species.ARCTIC_CHAR.massKilograms(45.0), 0.0145);
+        assertEquals(0.121, Species.WEEDY_SEADRAGON.massKilograms(30.0), 0.0024);
+        assertEquals(0.179, Species.BLACK_CRAPPIE.massKilograms(24.0), 0.0036);
+        assertEquals(0.000404, Species.CARDINAL_TETRA.massKilograms(3.2), 0.0000081);
+        assertEquals(0.750, Species.ELECTRIC_CATFISH.massKilograms(42.0), 0.0150);
+        assertEquals(0.00751, Species.AFRICAN_BUTTERFLYFISH.massKilograms(8.5), 0.000150);
+        assertEquals(1.36, Species.SPOTTED_SARATOGA.massKilograms(60.0), 0.027);
+        assertEquals(0.309, Species.SOOTY_GRUNTER.massKilograms(28.0), 0.0062);
+        assertEquals(0.0908, Species.BALA_SHARK.massKilograms(22.0), 0.00182);
+    }
+
+    @Test
+    void theLargestOfFarWatersStayWithinTheHeaviestOnRecord()
+    {
+        assertTrue(Species.COBIA.massKilograms(200.0) < 68.1);
+        assertTrue(Species.LAKE_STURGEON.massKilograms(274.0) < 125.1);
+        assertTrue(Species.JAPANESE_EEL.massKilograms(150.0) < 2.0);
+        assertTrue(Species.ROHU.massKilograms(200.0) < 45.1);
+        assertTrue(Species.HUMPBACK_WHALE.massKilograms(1800.0) < 41001.0);
+        assertEquals(82.2, Species.BAT_RAY.massKilograms(180.0), 1.0);
+        assertEquals(600.0, Species.GIANT_FRESHWATER_STINGRAY.massKilograms(240.0), 5.0);
+        assertEquals(2.0, Species.DUNGENESS_CRAB.massKilograms(22.0), 0.05);
+        assertEquals(1500.0, Species.BELUGA_WHALE.massKilograms(460.0), 10.0);
+        assertEquals(650.0, Species.BOTTLENOSE_DOLPHIN.massKilograms(380.0), 10.0);
+    }
+
+    /** Only the humpback is a giant by its length. The smaller whales are not. */
+    @Test
+    void onlyTheHumpbackOfTheNewWhalesIsHuge()
+    {
+        assertTrue(Species.HUMPBACK_WHALE.isHuge());
+        assertFalse(Species.BELUGA_WHALE.isHuge() || Species.NARWHAL.isHuge() || Species.BOTTLENOSE_DOLPHIN.isHuge());
+        for (FishBiology whale : List.of(Species.HUMPBACK_WHALE, Species.BELUGA_WHALE, Species.NARWHAL, Species.BOTTLENOSE_DOLPHIN))
+            assertTrue(whale.isSpared());
+    }
+
+    @Test
+    void largeNarwhalsSalmonAndCharAreMales()
+    {
+        assertTrue(Species.NARWHAL.isMale(470.0) && !Species.NARWHAL.isMale(400.0));
+        assertTrue(Species.CHUM_SALMON.isMale(75.0) && !Species.CHUM_SALMON.isMale(60.0));
+        assertTrue(Species.ARCTIC_CHAR.isMale(60.0) && !Species.ARCTIC_CHAR.isMale(40.0));
     }
 }

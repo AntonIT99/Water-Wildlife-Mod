@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlaybackTest
 {
-    private static final Set<String> WALKERS = Set.of("edible_crab", "shore_crab");
+    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
     private static final Set<String> TURTLES = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle");
 

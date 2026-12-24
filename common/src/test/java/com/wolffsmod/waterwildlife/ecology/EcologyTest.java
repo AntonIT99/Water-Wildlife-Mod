@@ -1112,4 +1112,50 @@ class EcologyTest
         }
         assertTrue(Species.ATLANTIC_SALMON_HABITAT.isNativeTo(Set.of(Realm.EUROPE)) && !Species.CHINOOK_SALMON_HABITAT.isNativeTo(Set.of(Realm.EUROPE)));
     }
+
+    @Test
+    void whalesOfTheArcticStayInTheCold()
+    {
+        for (Habitat whale : List.of(Species.BELUGA_WHALE_HABITAT, Species.NARWHAL_HABITAT))
+        {
+            assertTrue(whale.accepts(WaterKind.SEA, 0.0, 4000) && whale.isNativeTo(Set.of(Realm.ARCTIC)));
+            assertFalse(whale.accepts(WaterKind.SEA, 0.5, 4000) || whale.accepts(WaterKind.STILL, 0.0, 4000));
+        }
+        assertTrue(Species.BOTTLENOSE_DOLPHIN_HABITAT.accepts(WaterKind.SEA, 1.0, 4000) && !Species.BOTTLENOSE_DOLPHIN_HABITAT.accepts(WaterKind.SEA, 0.25, 4000));
+        assertTrue(Species.HUMPBACK_WHALE_HABITAT.accepts(WaterKind.SEA, 0.0, 4000) && Species.HUMPBACK_WHALE_HABITAT.accepts(WaterKind.SEA, 1.0, 4000));
+    }
+
+    @Test
+    void animalsOfThePacificCoastOfAmericaLikeItCool()
+    {
+        for (Habitat habitat : List.of(Species.CANARY_ROCKFISH_HABITAT, Species.DUNGENESS_CRAB_HABITAT, Species.BAT_RAY_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.isNativeTo(Set.of(Realm.EASTERN_PACIFIC)));
+            assertFalse(habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.isNativeTo(Set.of(Realm.EASTERN_ATLANTIC)));
+        }
+        assertTrue(Species.WEEDY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.WEEDY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertTrue(Species.SHARPSNOUT_SEABREAM_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) && !Species.SHARPSNOUT_SEABREAM_HABITAT.accepts(WaterKind.COAST, 0.25, 1000));
+        assertTrue(Species.COBIA_HABITAT.accepts(WaterKind.SEA, 1.0, 1000) && !Species.COBIA_HABITAT.isNativeTo(Set.of(Realm.EASTERN_PACIFIC)));
+        assertTrue(Species.GREATER_BLUE_RINGED_OCTOPUS_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) && !Species.GREATER_BLUE_RINGED_OCTOPUS_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
+    }
+
+    @Test
+    void fishOfTropicalRiversRefuseTheTemperateOnes()
+    {
+        for (Habitat habitat : List.of(Species.CARDINAL_TETRA_HABITAT, Species.ELECTRIC_CATFISH_HABITAT, Species.AFRICAN_BUTTERFLYFISH_HABITAT, Species.GIANT_FRESHWATER_STINGRAY_HABITAT,
+            Species.BALA_SHARK_HABITAT, Species.ROHU_HABITAT, Species.SPOTTED_SARATOGA_HABITAT, Species.SOOTY_GRUNTER_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 1.0, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.5, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+    }
+
+    @Test
+    void fishOfCoolFreshWaterRefuseTheJungle()
+    {
+        for (Habitat habitat : List.of(Species.LAKE_STURGEON_HABITAT, Species.BLACK_CRAPPIE_HABITAT, Species.JAPANESE_EEL_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.8, 1000) && !habitat.accepts(WaterKind.STILL, 1.25, 1000));
+        assertTrue(Species.ARCTIC_CHAR_HABITAT.accepts(WaterKind.STILL, 0.0, 1000) && !Species.ARCTIC_CHAR_HABITAT.accepts(WaterKind.STILL, 0.8, 1000));
+        assertTrue(Species.CHUM_SALMON_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.CHUM_SALMON_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
+    }
 }

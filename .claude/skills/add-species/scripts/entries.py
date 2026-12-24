@@ -147,8 +147,9 @@ def main():
     def lines(template):
         return ''.join(template % one for one in species)
 
-    facts = JAVA / 'biology/Species.java'
-    write(facts, read(facts).replace('\n    private Species()', '\n' + '\n'.join(one['java'].strip('\n') + '\n' for one in species) + '\n    private Species()', 1))
+    # The part of biology/Species that still has room.
+    facts = JAVA / 'biology/MoreSpecies.java'
+    write(facts, read(facts).replace('\n    MoreSpecies()', '\n' + '\n'.join(one['java'].strip('\n') + '\n' for one in species) + '\n    MoreSpecies()', 1))
 
     after_last(JAVA / 'biology/Broods.java', r'^        \w+\(broods, .*\);\n',
                ''.join('        // {3}\n        {0}(broods, "{id}", SpawningPlace.{1}, {2:.2f});\n'.format(*one['breeding'], id=one['id']) for one in species))

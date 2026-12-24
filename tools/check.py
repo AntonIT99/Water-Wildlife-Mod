@@ -42,9 +42,10 @@ SPECIES, BEHAVIOUR, COST = GROUPS = ('species', 'behaviour', 'cost')
 JAVA = 'common/src/main/java/com/wolffsmod/waterwildlife/'
 TESTS = JAVA + 'dev/WildlifeGameTests.java'
 SELECTION = JAVA + 'dev/GameTestSelection.java'
-FACTS = JAVA + 'biology/Species.java'
+# In several parts, for a class has room for some 350 species only.
+FACTS = re.compile(re.escape(JAVA) + r'biology/\w*Species\.java$')
 # The lists to which each species adds. Its own small class is in entity/, beside WildFish, which is shared code.
-LISTS = re.compile(re.escape(JAVA) + r'(biology/Species|registry/Wildlife(Entities|Items)|entity/(?!WildFish)\w+)\.java$')
+LISTS = re.compile(re.escape(JAVA) + r'(biology/\w*Species|registry/Wildlife(Entities|Items)|entity/(?!WildFish)\w+)\.java$')
 # A dedicated server never loads these.
 UNTESTED = re.compile(re.escape(JAVA) + r'(client/|dev/BridgeHooks\.java)')
 BUILD = re.compile(r'(gradle\.properties|gradle/shared\.gradle|gradle/wrapper/.*\.properties)$')
@@ -147,7 +148,8 @@ def keys(commit=None):
     """For each game test of each module a name for the content it depends on."""
     code_of.cache_clear()
     files = contents(commit)
-    species = re.findall(r'public static final FishBiology ([A-Z_]+)\s*=', code_of(FACTS))
+    facts = '\n'.join(code_of(name) for name in sorted(files) if FACTS.match(name))
+    species = re.findall(r'public static final FishBiology ([A-Z_]+)\s*=', facts)
     of_species, of_cost = (groups()[group] for group in (SPECIES, COST))
 
     def those(choose):
@@ -159,7 +161,6 @@ def keys(commit=None):
     shared += ''.join(without_species(name, species) for name in sorted(lists) if '/entity/' not in name)
     build = those(BUILD.search)
     entries = those(lambda name: name in lists or name.startswith('common/src/main/resources/data/'))
-    facts = code_of(FACTS)
 
     def named_species(code):
         """The facts and classes of the species that a test names: changing those can change the result."""
@@ -196,7 +197,7 @@ def gradle(*arguments):
         lines = log.read_text(encoding='utf-8', errors='replace').splitlines()
         if any('stop command received' in line for line in lines):
             print('Gradle was stopped from outside: run this again')
-        print('\n'.join(line[:300] for line in lines if re.search(r'error:|FAILED$|went wrong|^> (?!Task |Run with|Get more|Process )|^\s+.*(expected|Error)', line))[-4000:], f'\nall of it: {log}')
+        print('\n'.join(line[:300] for line in lines if re.search(r'error:|Fehler:|FAILED$|went wrong|^> (?!Task |Run with|Get more|Process )|^\s+.*(expected|Error)', line))[-4000:], f'\nall of it: {log}')
     return done.returncode == 0
 
 

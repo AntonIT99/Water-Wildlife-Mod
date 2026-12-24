@@ -738,6 +738,54 @@ public final class Broods
         guessed(broods, "roosterfish", SpawningPlace.OPEN_WATER, 4.00);
         // Nests on beaches; the age is an estimate.
         estimated(broods, "hawksbill_turtle", SpawningPlace.LAND, 20.00);
+        // No published values looked up.
+        guessed(broods, "sharpsnout_seabream", SpawningPlace.OPEN_WATER, 2.00);
+        // Buries its eggs in the gravel of rivers as all Pacific salmon do; the age is an estimate.
+        estimated(broods, "chum_salmon", SpawningPlace.BOTTOM, 4.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "canary_rockfish", SpawningPlace.OPEN_WATER, 8.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "bat_ray", SpawningPlace.OPEN_WATER, 5.00);
+        // FishBase: eggs and larvae drift in open water; the age is an estimate.
+        published(broods, "cobia", SpawningPlace.OPEN_WATER, 2.00);
+        // The female carries the eggs under her tail.
+        guessed(broods, "dungeness_crab", SpawningPlace.BOTTOM, 2.00);
+        // FishBase: spawns over pebbles and stones; the age is an estimate.
+        estimated(broods, "arctic_char", SpawningPlace.ROCK, 6.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "beluga_whale", SpawningPlace.OPEN_WATER, 8.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "narwhal", SpawningPlace.OPEN_WATER, 8.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "humpback_whale", SpawningPlace.OPEN_WATER, 7.00);
+        // The male carries the eggs under his tail.
+        guessed(broods, "weedy_seadragon", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: males dig nests in sand and mud; the age is an estimate.
+        published(broods, "black_crappie", SpawningPlace.BOTTOM, 2.00);
+        // FishBase: spawns over rock; the age is an estimate.
+        estimated(broods, "lake_sturgeon", SpawningPlace.ROCK, 20.00);
+        // No published values looked up.
+        guessed(broods, "cardinal_tetra", SpawningPlace.PLANTS, 0.75);
+        // No published values looked up.
+        guessed(broods, "electric_catfish", SpawningPlace.BOTTOM, 3.00);
+        // No published values looked up.
+        guessed(broods, "african_butterflyfish", SpawningPlace.OPEN_WATER, 1.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "giant_freshwater_stingray", SpawningPlace.OPEN_WATER, 8.00);
+        // FishBase: spawns in flooded rivers; the age is an estimate.
+        estimated(broods, "rohu", SpawningPlace.OPEN_WATER, 2.50);
+        // FishBase: spawns once, in the sea; the age is an estimate.
+        estimated(broods, "japanese_eel", SpawningPlace.OPEN_WATER, 8.00);
+        // The eggs are kept in the mouth.
+        guessed(broods, "spotted_saratoga", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: spawns when the monsoon raises the rivers; place and age are estimates.
+        estimated(broods, "sooty_grunter", SpawningPlace.BOTTOM, 2.00);
+        // The female carries her eggs.
+        guessed(broods, "greater_blue_ringed_octopus", SpawningPlace.ROCK, 0.50);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "bottlenose_dolphin", SpawningPlace.OPEN_WATER, 9.00);
+        // No published values looked up.
+        guessed(broods, "bala_shark", SpawningPlace.OPEN_WATER, 1.50);
         return Map.copyOf(broods);
     }
 }

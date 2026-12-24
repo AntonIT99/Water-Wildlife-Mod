@@ -123,7 +123,7 @@ each movement goes.
 
 A ray is `.withBody(BodyPlan.RAY)`, and all its lengths are widths of the disc, W, also in the length-weight relationship. `southern_stingray.py` is the
 example, and `RAYS` in `tools/items.py` lists it. The guide relies on where its model lies: snout at z = -0.70 W, tail tip at 1.2 W at most. One with
-a longer tail goes into `LONG_TAILS` in `client/guide/Portrait`. `idle` lies on the ground, `swim` runs waves along the wings, `flop` stays on the belly. `bodyWidth` is 1. Its sting is `venom`.
+a longer tail goes into `LONG_TAILS` in `client/guide/Portrait`, as does one with a tusk into `TUSKS`. `idle` lies on the ground, `swim` runs waves along the wings, `flop` stays on the belly. `bodyWidth` is 1. Its sting is `venom`.
 
 A cuttlefish is `.withBody(BodyPlan.CUTTLEFISH)`, and all its lengths are those of the mantle, while the model lies with the middle of its whole length
 at z = 0. `common_cuttlefish.py` is the example, and `CUTTLEFISHES` in `tools/items.py` lists it. Beyond the usual movements it needs `jet` (turned round, hind end
@@ -166,7 +166,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 `scripts/entries.py` does steps 1 to 6, 8 and the tables of 9 from one description file, also for a single species; `--example`
 prints one. What belongs where, with `<name>` such as `saddled_seabream`:
 
-1. `biology/Species`: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
+1. `biology/MoreSpecies`, the newer part of `biology/Species`, which inherits it because one class has no room for all: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
    `biology/Broods`: a line with a comment on the source. `published` if place and age are known, `estimated` if only the
    place is, `guessed` if neither is. Without it the species fails `BroodsTest`.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
@@ -254,6 +254,7 @@ running shows the old build, and that has cost hours.
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
   river -484,-740; desert river -32,10976; jungle river 6184,744; lukewarm coast with a river mouth 6800,800;
   warm sea with coral reefs 291,10798. A large swamp: `--seed 2 --at=-288,1824`.
+  Most waters near a jungle are too cool for fish that need 0.91 or more, as is `--pond jungle` with 0.76. `--seed 3 --biomes jungle,sparse_jungle,mangrove_swamp` is warm enough.
   For still water in any other climate, such as a savanna, `--pond savanna_plateau` digs one there. Do not take a biome that lies
   on the coast there, as the `savanna` of seed 1 does: the pond would be counted as sea.
   For caves, `--cave plains` digs a dark flooded hall below that biome. Fish of `WaterKind.CAVE` come only while the player is below
