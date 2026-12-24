@@ -10,6 +10,7 @@ import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.ecology.Realm;
+import com.wolffsmod.waterwildlife.ecology.Run;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.Waters;
 import org.junit.jupiter.api.Test;
@@ -66,6 +67,7 @@ class TranslationTest
             needed.add("guide.waterwildlife.sting." + sting.name().toLowerCase(Locale.ROOT));
         addKeys(needed, "climate", Climate.values());
         addKeys(needed, "water", WaterKind.values());
+        addKeys(needed, "run", new Run[]{Run.SPRING, Run.AUTUMN});
         addKeys(needed, "food", Food.values());
         addKeys(needed, "realm", Realm.values());
         addKeys(needed, "spawns", SpawningPlace.values());

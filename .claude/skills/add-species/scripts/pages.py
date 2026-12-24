@@ -97,7 +97,7 @@ def facts():
 def constants():
     """The arguments of every constant in biology/Species."""
     text = facts()
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|over|climbingIn|inMouths|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
 
 
 def giants():
@@ -131,6 +131,12 @@ def ashore():
     """When a species leaves the water by itself."""
     text = facts()
     return {name: habit.lower() for name, habit in re.findall(r'FishBiology (\w+) = [^;]*?\.withAshore\(Ashore\.(\w+)\)', text)}
+
+
+@functools.cache
+def ways():
+    """What each habitat says beyond its arguments: its run, and whether it enters river mouths."""
+    return dict(re.findall(r'Habitat (\w+)_HABITAT = new Habitat\((.*?);', facts(), re.S))
 
 
 def climates(low, high, salt):
@@ -173,7 +179,10 @@ def pages(species, facts, texts, widths, width):
 
     right.write(say('lives_in'))
     kinds = [kind for kind in ('river', 'still', 'swamp', 'coast', 'sea', 'deep_sea', 'cave') if f'WaterKind.{kind.upper()},' in habitat[1]]
-    right.write(', '.join(say('water.' + kind) for kind in kinds), 4)
+    way = ways()[species.upper()]
+    mouths = ['estuary'] if '.inMouths(' in way else []
+    # In the order of WaterKind, where the mouths come last.
+    right.write(', '.join(say('water.' + kind) for kind in kinds + mouths), 4)
     if notes[1] != 'FieldNotes.UNKNOWN_DEPTH':
         right.write(say('depth.down_to', notes[1]) if notes[0] == '0' else say('depth.range', *notes[:2]), 4)
     found = climates(float(habitat[3]), float(habitat[4]), bool({'coast', 'sea', 'deep_sea'} & set(kinds)))
@@ -199,6 +208,8 @@ def pages(species, facts, texts, widths, width):
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     if notes[2:]:
         right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)
+    if run := re.search(r'\.climbingIn\(Run\.(\w+)\)', way):
+        right.write(say('run.' + run[1].lower()), 4)
     if species in broods():
         right.write(say('spawns.' + broods()[species]), 4)
     return left, right

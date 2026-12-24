@@ -5,22 +5,27 @@ small fish one common limit. `world/WildlifeSpawner` settles the waters instead,
 that know nothing of Minecraft and are tested without it:
 
 1. **Survey.** Every region of 64×64 blocks is sampled for water: its kind (river, still water, swamp,
-   coast, sea, deep sea, cave), area and depth. The climate comes from the land around, because a river biome
+   coast, sea, deep sea, cave, river mouth), area, depth and ground. The climate comes from the land around, because a river biome
    has the same temperature in a desert as in a taiga. The sea has a temperature of its own, by the biome
    tags `waterwildlife:sea/frozen`, `cold`, `lukewarm` and `warm`; an ocean in none of them counts as
-   temperate, or as its own temperature says.
+   temperate, or as its own temperature says. A beach without an ocean near it goes by the land, but is never warmer than a warm sea.
    Caves are dark pools of still source water at least 10 blocks below the top of the ground, one below the other if
    there are several, but not below an ocean. They have the climate of the land above.
 2. **Region.** The seed decides which part of the real world a water takes its species from; see below.
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
-   there and how plentiful each is. A lake keeps its species, and the next one may have others.
+   there and how plentiful each is. It takes no more species of a group than the group's usual limit has room for in small
+   shoals, common ones more often, and a shoaling one first. So a new species never thins out the shoals of the others.
+   A lake is one water, however many cells it covers: `ecology/WaterBody` follows it across regions, and `world/Lakes` saves
+   which cell it goes by, so that it keeps its species whichever shore is seen first. The next lake may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
    and bottom dwellers have a share each, so no group crowds out another. Drifters, giants and large sharks come on top. With `withAtMost` a species stays scarce even where it is the only one of its guild. A pond too small for a whole
    shoal has either one or none. Caves have a stock of their own, which takes nothing from the lake above, and the room
    of guilds that a cave lacks goes to those it has, because most have a single species.
    Each animal there has three times the water, for caves have little food.
+   Ground and runs shift the shares; see [Ground, river mouths and runs](#ground-river-mouths-and-runs).
 5. **Limits.** `maxPerPlayer` cuts this down around each player, for each group by itself and for all its species alike. The last
-   animal of a species always stays, unless a very low limit has fewer places than the group has species. The limits count on
+   animal of a species always stays, unless a very low limit has fewer places than the group has species. Where waters with
+   different species meet and not all shoals have room, those of the nearest water stay whole and the others wait. The limits count on
    the player's side of the ground only: on caves below, on all other waters above.
    `ecology/SettledArea` fits them to the size of the area, which a low simulation distance makes smaller.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
@@ -57,6 +62,10 @@ its own. Others help out only as long as it lacks a shoal of small fish or a pre
 first, so no water is empty and no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
 Caves never borrow: their fish live nowhere else, and a cave needs no predator.
 
+The sea of an area is one on whose shores its land lies (`Realm.shores`), as far as one of them suits the climate. So a river of
+Europe flows into the eastern Atlantic, the Mediterranean or the Arctic, never onto a reef of the Indo-Pacific. This goes by the land that the
+seed wants: an operator who changes the rivers does not change the sea.
+
 Operators can look at a region and change it, wherever they stand or for a rectangle:
 
 ```
@@ -71,6 +80,21 @@ Without corners, the command changes the whole area around. `inland`, `swamp`, `
 one, it covers all that suit the region. Fish that no longer belong there go at once, but not those that a player put there.
 The choice is by cells of 256×256 blocks, goes before the seed, and is saved in `data/waterwildlife_regions.dat` of each
 dimension (`world/ChosenRealms`).
+
+## Ground, river mouths and runs
+
+- **Ground.** Each column of water is coral, rock, soft ground or plants (`ecology/Ground`). `Habitat.over` names what a species
+  prefers. It is a preference and never a must: where next to none of it is found, a species is 0.4 times as frequent beside
+  others, and it settles over its ground where there is some. A water whose species all miss their ground is as full as any other.
+- **River mouths.** Within 48 blocks of where a river meets the sea, both are `ESTUARY`; a beach with no ocean near it makes none. Species that live in rivers and on coasts, such as
+  bull shark, mullet and eel, are at home there and more frequent than elsewhere; those of one side only stray in. Coastal species
+  that are known to enter mouths but no rivers say so with `inMouths`.
+- **Runs.** Salmon climb the rivers around the first quarter of the moon and the beluga sturgeon around the last, three days each
+  (`ecology/Run`), which stand for autumn and spring because Minecraft has no seasons. They are then 1.5 times as frequent in rivers and
+  mouths, and otherwise `spawning.salmonOutsideRuns` times. Lakes and seas keep theirs all the time.
+- **Night.** Animals of the deep that rise at night also settle near the surface then.
+
+The numbers here, apart from which species do it, are chosen for play and not measured.
 
 ## Populations
 

@@ -9,6 +9,7 @@ import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
+import com.wolffsmod.waterwildlife.ecology.Run;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -101,6 +102,8 @@ final class SpeciesPages
         // Of some rare species, nobody has found out yet.
         if (!notes.food().isEmpty())
             page.fact(Component.translatable(KEY + "eats", food(notes)));
+        if (species.habitat().run() != Run.NONE)
+            page.fact(Component.translatable(KEY + "run." + name(species.habitat().run())));
         Breeding breeding = Broods.of(species.id());
         if (breeding.isPlacePublished())
             page.fact(Component.translatable(KEY + "spawns." + name(breeding.place())));

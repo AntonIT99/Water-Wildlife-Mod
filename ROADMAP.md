@@ -78,7 +78,7 @@ tank, a mask and fins see more of them the calmer they swim.
 ## Ideas, not planned
 
 - Water plants, as cover for pike and as spawning ground.
-- Seasons and spawning migrations.
+- Seasons. Salmon already climb the rivers by the moon.
 - Sounds of our own instead of vanilla's cod.
 - Newer Minecraft versions, once players ask for them.
 

@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.ecology;
 
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -19,7 +20,7 @@ import java.util.Set;
  * @param maxTemperature
  *            warmest climate
  * @param minArea
- *            water surface it needs within one region of 64 by 64 blocks, in blocks
+ *            surface the whole water must have, in blocks; more than 4096 is never asked for
  * @param minWaterDepth
  *            depth the water must have, in blocks
  * @param highest
@@ -36,14 +37,24 @@ import java.util.Set;
  * @param largestShare
  *            the part of its guild it makes up at most, 1 for all. Only an animal that is scarce even where it has no rivals
  *            needs it, for else it would take their places too
+ * @param grounds
+ *            what it prefers below or around it, any of them. Empty if it does not care
+ * @param run
+ *            when it climbs rivers to spawn
  */
 public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
-    int minGroup, int maxGroup, Set<Realm> realms, double largestShare)
+    int minGroup, int maxGroup, Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run)
 {
+    /** How plentiful a species that lives in rivers and on coasts is where they meet, compared with either. An estimate, as is the next. */
+    private static final double AT_HOME_IN_MOUTHS = 1.5;
+    /** The same for one that lives on one side only and strays into the mixed water. */
+    private static final double STRAYS_INTO_MOUTHS = 0.3;
+
     public Habitat
     {
         abundance = Map.copyOf(abundance);
         realms = Set.copyOf(realms);
+        grounds = Set.copyOf(grounds);
         if (minGroup < 1 || maxGroup < minGroup || deepest < highest || maxTemperature < minTemperature)
             throw new IllegalArgumentException("Contradictory habitat");
     }
@@ -51,20 +62,75 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
     public Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
         int minGroup, int maxGroup)
     {
-        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0);
+        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0, Set.of(), Run.NONE);
+    }
+
+    private Habitat with(Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run)
+    {
+        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
+            this.maxGroup, realms, largestShare, grounds, run);
     }
 
     public Habitat nativeTo(Realm... realms)
     {
-        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
-            this.maxGroup, Set.of(realms), this.largestShare);
+        return with(Set.of(realms), this.largestShare, this.grounds, this.run);
     }
 
     /** The same habitat, but it never makes up more than this part of its guild. */
     public Habitat withAtMost(double share)
     {
-        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
-            this.maxGroup, this.realms, share);
+        return with(this.realms, share, this.grounds, this.run);
+    }
+
+    /** The same habitat, preferably over such ground. It still lives elsewhere, but fewer do. */
+    public Habitat over(Ground... grounds)
+    {
+        return with(this.realms, this.largestShare, Set.of(grounds), this.run);
+    }
+
+    /** The same habitat, but most are in fresh water only during their run. */
+    public Habitat climbingIn(Run run)
+    {
+        return with(this.realms, this.largestShare, this.grounds, run);
+    }
+
+    /** The same habitat, but it is also known to live where rivers meet the sea. One of rivers and coasts need not say so. */
+    public Habitat inMouths(double abundance)
+    {
+        Map<WaterKind, Double> waters = new EnumMap<>(WaterKind.class);
+        waters.putAll(this.abundance);
+        waters.put(WaterKind.ESTUARY, abundance);
+        return new Habitat(this.guild, waters, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup, this.maxGroup,
+            this.realms, this.largestShare, this.grounds, this.run);
+    }
+
+    public boolean likes(Set<Ground> ground)
+    {
+        return this.grounds.isEmpty() || !Collections.disjoint(this.grounds, ground);
+    }
+
+    /** Whether it is at home in such water. One that lives in rivers and on coasts is so where they meet. */
+    public boolean livesIn(WaterKind kind)
+    {
+        return abundanceIn(kind) > 0.0 || kind == WaterKind.ESTUARY && abundanceIn(WaterKind.RIVER) > 0.0 && abundanceIn(WaterKind.COAST) > 0.0;
+    }
+
+    /**
+     * How plentiful it is where a river meets the sea. Fresh water has the climate of the land, but the coast that of the sea.
+     *
+     * @param inland
+     *            the realms the river takes its species from
+     * @param sea
+     *            those of the sea
+     */
+    public double abundanceInMouth(double landTemperature, double seaTemperature, Set<Realm> inland, Set<Realm> sea)
+    {
+        double fromRiver = suits(WaterKind.RIVER, landTemperature) && isNativeTo(inland) ? abundanceIn(WaterKind.RIVER) : 0.0;
+        double fromCoast = suits(WaterKind.COAST, seaTemperature) && isNativeTo(sea) ? abundanceIn(WaterKind.COAST) : 0.0;
+        double most = Math.max(fromRiver, fromCoast);
+        if (most <= 0.0 || !livesIn(WaterKind.ESTUARY))
+            return most * STRAYS_INTO_MOUTHS;
+        return this.abundance.getOrDefault(WaterKind.ESTUARY, most * AT_HOME_IN_MOUTHS);
     }
 
     /** Whether it comes from any of these. */

@@ -296,6 +296,7 @@ public final class GuideScreen extends Screen
     {
         List<Component> names = new ArrayList<>();
         for (WaterKind water : WaterKind.values())
+            // River mouths are named only for those of the coast that enter no rivers. Of the others they go without saying.
             if (species.habitat().abundanceIn(water) > 0.0)
                 names.add(Component.translatable("guide.waterwildlife.water." + water.id()));
         return ComponentUtils.formatList(names, Component.literal(", "));

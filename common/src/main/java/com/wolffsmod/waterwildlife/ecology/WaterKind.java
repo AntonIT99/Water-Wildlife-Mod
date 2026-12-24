@@ -9,7 +9,9 @@ public enum WaterKind
     /** Ponds and lakes. How large they are is a matter of area, not of kind. */
     STILL, SWAMP, COAST, SEA, DEEP_SEA,
     /** Pools and streams under the ground, without daylight. They are fresh. */
-    CAVE;
+    CAVE,
+    /** Where a river meets the sea and their waters mix. */
+    ESTUARY;
 
     /** The depth to which daylight and waves make the sea a coast. */
     private static final int COAST_DEPTH = 10;

@@ -59,17 +59,16 @@ public record Realms(long seed, int areaSize, Chosen chosen)
      * regions are {@link #isMixed() mixed}. Caves never borrow: their few species are found nowhere else, and most have no
      * predator among them.
      */
-    public Set<Realm> at(int cellX, int cellZ, WaterKind kind, double temperature, Collection<? extends Inhabitant> all)
+    public Set<Realm> at(int cellX, int cellZ, WaterKind water, double temperature, Collection<? extends Inhabitant> all)
     {
         if (isMixed())
             return EnumSet.allOf(Realm.class);
+        // The fresh half of a river mouth. Its other half is a coast.
+        WaterKind kind = water == WaterKind.ESTUARY ? WaterKind.RIVER : water;
         List<Habitat> suited = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(kind, temperature)).toList();
         Set<Realm> realms = new LinkedHashSet<>();
         Waters waters = Waters.of(kind);
-        // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
-        // Nor does it make a region of rivers alone: the mullet of all continents would open some where nothing else lives.
-        List<Realm> settled = order(cellX, cellZ, waters).stream()
-            .filter(realm -> waters.canBelongTo(realm) && realm.has(temperature) && suited.stream().anyMatch(habitat -> habitat.realms().contains(realm) && !visits(habitat, waters))).toList();
+        List<Realm> settled = settled(waters == Waters.SEA ? seaOrder(cellX, cellZ, temperature, all) : order(cellX, cellZ, waters), waters, temperature, suited);
         for (Realm realm : nearestFirst(settled))
         {
             realms.add(realm);
@@ -80,6 +79,38 @@ public record Realms(long seed, int areaSize, Chosen chosen)
                 break;
         }
         return realms;
+    }
+
+    /** Those of the realms that have species of their own for such a water. */
+    private static List<Realm> settled(List<Realm> order, Waters waters, double temperature, List<Habitat> suited)
+    {
+        // A species of rivers and coasts names both, and must not turn a river into a piece of its ocean.
+        // Nor does it make a region of rivers alone: the mullet of all continents would open some where nothing else lives.
+        return order.stream().filter(realm -> waters.canBelongTo(realm) && realm.has(temperature) && suited.stream().anyMatch(habitat -> habitat.realms().contains(realm) && !visits(habitat, waters)))
+            .toList();
+    }
+
+    /**
+     * The seas in the order in which they come into question: first those on whose shores the land of this area really lies, so that a river
+     * of Europe does not end in the Indian Ocean. The seed decides between them. It goes by the land the seed
+     * wants, not by one that an operator has chosen, for that choice is meant for the rivers alone.
+     */
+    private List<Realm> seaOrder(int cellX, int cellZ, double temperature, Collection<? extends Inhabitant> all)
+    {
+        Realms seeded = new Realms(this.seed, this.areaSize, Chosen.NOTHING);
+        double onLand = landBeside(temperature);
+        List<Habitat> rivers = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(WaterKind.RIVER, onLand)).toList();
+        Set<Realm> shores = settled(seeded.order(cellX, cellZ, Waters.INLAND), Waters.INLAND, onLand, rivers).stream().findFirst().map(Realm::shores).orElse(Set.of());
+        Realm first = this.chosen.at(cellX, cellZ, Waters.SEA);
+        return order(cellX, cellZ, Waters.SEA).stream().sorted(Comparator.comparingInt(realm -> realm == first ? 0 : shores.contains(realm) ? 1 : 2)).toList();
+    }
+
+    /** The climate of the land beside a sea. Nobody can ask for the real one far from any coast, and all of a sea has to belong together. */
+    private static double landBeside(double seaTemperature)
+    {
+        if (seaTemperature <= 0.25)
+            return 0.25;
+        return seaTemperature <= 0.6 ? 0.8 : seaTemperature <= 0.9 ? 0.95 : 1.3;
     }
 
     private static List<Realm> nearestFirst(List<Realm> order)

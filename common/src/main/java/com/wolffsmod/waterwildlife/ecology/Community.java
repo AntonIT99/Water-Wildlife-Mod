@@ -18,6 +18,8 @@ import java.util.Set;
 public final class Community
 {
     public static final int CELL_SIZE = 256;
+    private static final int SMALLEST_SHOAL = 4;
+    private static final double SHOAL_ABOVE_LEAST = 1.5;
 
     private Community()
     {}
@@ -32,20 +34,56 @@ public final class Community
     public static <S extends Inhabitant> Map<S, Double> of(long seed, int cellX, int cellZ, WaterKind kind, double temperature, double area, Realms realms, Collection<S> all)
     {
         Set<Realm> from = realms.at(cellX, cellZ, kind, temperature, all);
+        Map<S, Double> suited = new LinkedHashMap<>();
+        for (S species : all)
+            if (species.habitat().accepts(kind, temperature, area) && species.habitat().isNativeTo(from))
+                suited.put(species, species.habitat().abundanceIn(kind));
+        return settle(seed, cellX, cellZ, kind, suited);
+    }
+
+    /** The community of one kind of water in a surveyed region, with what lives in all of that water. */
+    public static <S extends Inhabitant> Map<S, Double> of(long seed, WaterBody body, WaterKind kind, WaterSurvey survey, Realms realms, Collection<S> all)
+    {
+        int cellX = body.cellX(kind);
+        int cellZ = body.cellZ(kind);
+        if (kind != WaterKind.ESTUARY)
+            return of(seed, cellX, cellZ, kind, survey.temperature(kind), body.area(kind), realms, all);
+        Set<Realm> inland = realms.at(cellX, cellZ, WaterKind.RIVER, survey.landTemperature(), all);
+        Set<Realm> sea = realms.at(cellX, cellZ, WaterKind.COAST, survey.seaTemperature(), all);
+        // Neither the river nor the sea ends here, so only their meeting counts for no more than it is.
+        double area = body.area(WaterKind.ESTUARY) + body.area(WaterKind.RIVER) + body.area(WaterKind.COAST);
+        Map<S, Double> suited = new LinkedHashMap<>();
+        for (S species : all)
+        {
+            double abundance = species.habitat().abundanceInMouth(survey.landTemperature(), survey.seaTemperature(), inland, sea);
+            if (abundance > 0.0 && area >= species.habitat().minArea())
+                suited.put(species, abundance);
+        }
+        return settle(seed, cellX, cellZ, kind, suited);
+    }
+
+    /**
+     * @param suited
+     *            the species that could live there, each with how plentiful it is in such water
+     */
+    private static <S extends Inhabitant> Map<S, Double> settle(long seed, int cellX, int cellZ, WaterKind kind, Map<S, Double> suited)
+    {
         Map<S, Double> community = new LinkedHashMap<>();
         for (Guild guild : Guild.values())
         {
-            List<S> suited = all.stream().filter(species -> species.habitat().guild() == guild && species.habitat().accepts(kind, temperature, area) && species.habitat().isNativeTo(from)).toList();
-            List<S> present = new ArrayList<>(suited.stream().filter(species -> rarity(seed, cellX, cellZ, kind, species) < 1.0).toList());
+            List<S> ranked = suited.keySet().stream().filter(species -> species.habitat().guild() == guild)
+                .sorted(Comparator.<S>comparingDouble(species -> rarity(seed, cellX, cellZ, kind, species) / suited.get(species)).thenComparing(Inhabitant::id)).toList();
+            List<S> present = new ArrayList<>(ranked.stream().filter(species -> rarity(seed, cellX, cellZ, kind, species) < 1.0).toList());
             // Small fish are what a water lives on, so one that could have some always does.
             if (present.isEmpty() && guild == Guild.SMALL_FISH)
-                suited.stream().min(Comparator.comparingDouble(species -> rarity(seed, cellX, cellZ, kind, species))).ifPresent(present::add);
+                ranked.stream().min(Comparator.comparingDouble(species -> rarity(seed, cellX, cellZ, kind, species))).ifPresent(present::add);
+            present = withRoom(present, guild.usualLimit());
 
             double total = 0.0;
             for (S species : present)
             {
                 // From half to one and a half times as many as usual, so no two waters are alike.
-                double amount = species.habitat().abundanceIn(kind) * (0.5 + SeedHash.of(seed, species.id() + "/amount/" + kind, cellX, cellZ));
+                double amount = suited.get(species) * (0.5 + SeedHash.of(seed, species.id() + "/amount/" + kind, cellX, cellZ));
                 community.put(species, amount);
                 total += amount;
             }
@@ -53,6 +91,37 @@ public final class Community
                 community.put(species, Math.min(community.get(species) / total, species.habitat().largestShare()));
         }
         return community;
+    }
+
+    /**
+     * As many of the species as can live side by side in shoals of their usual size. The more species there are on earth, the more
+     * waters differ: else each new one would take fish from the shoals of all others, until none is left that deserves the name.
+     *
+     * @param ranked
+     *            those that come first are preferred
+     * @param places
+     *            how many animals of the guild swim around a player
+     */
+    private static <S extends Inhabitant> List<S> withRoom(List<S> ranked, int places)
+    {
+        List<S> present = new ArrayList<>();
+        // Loners take little room. Were they alone, a few of them would have to fill the water, so a shoal goes first.
+        ranked.stream().filter(species -> species.habitat().minGroup() >= SMALLEST_SHOAL).findFirst().ifPresent(present::add);
+        double taken = present.stream().mapToDouble(Community::shoal).sum();
+        for (S species : ranked)
+        {
+            if (present.contains(species) || !present.isEmpty() && taken + shoal(species) > places)
+                continue;
+            present.add(species);
+            taken += shoal(species);
+        }
+        return present;
+    }
+
+    /** How many of a species belong together: some more than the fewest that ever do. */
+    private static double shoal(Inhabitant species)
+    {
+        return Math.min(SHOAL_ABOVE_LEAST * species.habitat().minGroup(), species.habitat().maxGroup());
     }
 
     /** Below 1 if the species is present. */

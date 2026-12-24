@@ -23,6 +23,7 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ForgeConfigSpec.BooleanValue NATIVE_REGIONS;
     private static final ForgeConfigSpec.IntValue NATIVE_REGION_SIZE;
+    private static final ForgeConfigSpec.DoubleValue OUTSIDE_SALMON_RUNS;
 
     private static final ForgeConfigSpec.BooleanValue POPULATIONS_ENABLED;
     private static final ForgeConfigSpec.IntValue FISH_PER_VISIBLE_FISH;
@@ -87,6 +88,9 @@ public final class WildlifeConfig
             .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
                 "Changing it changes which fish live where, in existing worlds too.")
             .defineInRange("nativeRegionSize", 1500, 512, 100000);
+        OUTSIDE_SALMON_RUNS = builder.comment("Salmon and a few others climb the rivers to spawn, for three days in each cycle of the moon: most between new moon and full moon,",
+            "those that spawn in spring between full moon and new moon. This is the part of their usual number that is in rivers at other times.",
+            "0 is none, and 1 turns the runs off, so that there are always equally many.").defineInRange("salmonOutsideRuns", 0.25, 0.0, 1.0);
         builder.comment("The most animals of each group that settle around one player by themselves, if the area is 192 blocks wide (see areaSize).",
             "These are upper limits, not targets: how many really live in a water depends on its size. A pond has a few fish and never", "reaches them, a wide sea does.", "",
             "All species of a group share its number. With small_fish = 65, a sea with herring, mackerel and anchovy has 65 of them together,",
@@ -200,6 +204,12 @@ public final class WildlifeConfig
     public static int nativeRegionSize()
     {
         return NATIVE_REGION_SIZE.get();
+    }
+
+    /** The part of those that climb rivers to spawn which is there outside their run. */
+    public static double salmonOutsideRuns()
+    {
+        return OUTSIDE_SALMON_RUNS.get();
     }
 
     public static boolean populationsEnabled()

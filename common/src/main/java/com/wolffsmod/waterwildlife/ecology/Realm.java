@@ -67,6 +67,12 @@ public enum Realm
         Map.entry(EASTERN_ATLANTIC, Set.of(MEDITERRANEAN, WESTERN_ATLANTIC, ARCTIC)), Map.entry(WESTERN_ATLANTIC, Set.of(ARCTIC)),
         Map.entry(INDO_PACIFIC, Set.of(RED_SEA, NORTHWEST_PACIFIC, SOUTHERN_AUSTRALIA)), Map.entry(NORTHWEST_PACIFIC, Set.of(EASTERN_PACIFIC)), Map.entry(SOUTHERN_AUSTRALIA, Set.of(SOUTHERN_OCEAN)));
 
+    /** The seas on whose shores each land lies, with those its rivers flow into. The Black Sea counts as Mediterranean. */
+    private static final Map<Realm, Set<Realm>> SHORES = Map.of(EUROPE, Set.of(EASTERN_ATLANTIC, MEDITERRANEAN, ARCTIC), SIBERIA, Set.of(ARCTIC, NORTHWEST_PACIFIC), EAST_ASIA,
+        Set.of(NORTHWEST_PACIFIC, INDO_PACIFIC), SOUTH_ASIA, Set.of(INDO_PACIFIC), EASTERN_NORTH_AMERICA, Set.of(WESTERN_ATLANTIC, ARCTIC), WESTERN_NORTH_AMERICA, Set.of(EASTERN_PACIFIC, ARCTIC),
+        SOUTH_AMERICA, Set.of(WESTERN_ATLANTIC, EASTERN_PACIFIC, SOUTHERN_OCEAN), AFRICA, Set.of(EASTERN_ATLANTIC, MEDITERRANEAN, RED_SEA, INDO_PACIFIC), EAST_AFRICA, Set.of(INDO_PACIFIC), OCEANIA,
+        Set.of(INDO_PACIFIC, SOUTHERN_AUSTRALIA, SOUTHERN_OCEAN));
+
     private final String key;
     private final double minTemperature;
     private final double maxTemperature;
@@ -116,6 +122,12 @@ public enum Realm
     public boolean has(double minTemperature, double maxTemperature)
     {
         return maxTemperature >= this.minTemperature && minTemperature <= this.maxTemperature;
+    }
+
+    /** The seas beside this land. Empty for a sea. */
+    public Set<Realm> shores()
+    {
+        return SHORES.getOrDefault(this, Set.of());
     }
 
     public boolean isNear(Realm other)

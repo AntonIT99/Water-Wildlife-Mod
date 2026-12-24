@@ -83,7 +83,8 @@ class RealmsTest
         {
             Set<Realm> realms = fish.habitat().realms();
             boolean salt = fish.habitat().abundance().keySet().stream().anyMatch(WaterKind::isSalt);
-            boolean fresh = fish.habitat().abundance().keySet().stream().anyMatch(kind -> !kind.isSalt());
+            // One of coasts that comes into river mouths needs no continent.
+            boolean fresh = fish.habitat().abundance().keySet().stream().anyMatch(kind -> !kind.isSalt() && kind != WaterKind.ESTUARY);
             assertFalse(realms.isEmpty(), () -> fish.id() + " needs nativeTo");
             assertEquals(salt, realms.stream().anyMatch(Realm::isSea), () -> fish.id() + " and the seas");
             assertEquals(fresh, !realms.stream().allMatch(Realm::isSea), () -> fish.id() + " and the continents");
@@ -324,7 +325,7 @@ class RealmsTest
         {
             Habitat habitat = fish.habitat();
             double temperature = (habitat.minTemperature() + habitat.maxTemperature()) / 2.0;
-            WaterKind kind = habitat.abundance().entrySet().stream().max(Map.Entry.comparingByValue()).orElseThrow().getKey();
+            WaterKind kind = habitat.abundance().entrySet().stream().filter(water -> water.getKey() != WaterKind.ESTUARY).max(Map.Entry.comparingByValue()).orElseThrow().getKey();
             boolean found = false;
             for (int x = 0; x < 1000 && !found; x++)
                 found = community(x, kind, temperature).contains(fish.id());
@@ -337,8 +338,8 @@ class RealmsTest
     {
         for (WaterKind kind : WaterKind.values())
         {
-            // Caves do without.
-            if (kind == WaterKind.CAVE)
+            // Caves do without, and a river mouth is half river and half coast.
+            if (kind == WaterKind.CAVE || kind == WaterKind.ESTUARY)
                 continue;
             for (double temperature : new double[]{0.0, 0.25, 0.5, 0.75, 0.8, 0.95, 1.0, 1.2})
             {
@@ -432,6 +433,35 @@ class RealmsTest
             different += realms(x, WaterKind.SWAMP, 0.8).equals(realms(x, WaterKind.STILL, 0.8)) ? 0 : 1;
         }
         assertTrue(different > 400, different + " of 2000");
+    }
+
+    /** Whoever follows a river of Europe down to the sea comes to the North Sea or the Mediterranean, not to a coral reef. */
+    @Test
+    void riversFlowIntoTheSeasOfTheirContinent()
+    {
+        double[][] climates = {{0.25, 0.25}, {0.8, 0.5}, {0.95, 0.75}, {1.3, 1.0}};
+        for (double[] climate : climates)
+        {
+            for (int x = 0; x < 1000; x++)
+            {
+                Realm land = realms(x, WaterKind.RIVER, climate[0]).iterator().next();
+                Realm sea = realms(x, WaterKind.COAST, climate[1]).iterator().next();
+                boolean hasShore = land.shores().stream()
+                    .anyMatch(shore -> shore.has(climate[1]) && ALL.stream().anyMatch(fish -> fish.habitat().suits(WaterKind.COAST, climate[1]) && fish.habitat().isNativeTo(Set.of(shore))));
+                assertTrue(!hasShore || land.shores().contains(sea), land + " beside " + sea + " at " + climate[1]);
+            }
+        }
+        for (Realm realm : Realm.values())
+            assertTrue(realm.isSea() == realm.shores().isEmpty() && realm.shores().stream().allMatch(Realm::isSea), realm::name);
+    }
+
+    /** An operator turns the rivers into African ones. The sea beside them stays as it is until it is changed itself. */
+    @Test
+    void aChosenRealmInlandLeavesTheSeaAlone()
+    {
+        Realms chosen = new Realms(7L, SIZE, (cellX, cellZ, waters) -> waters == Waters.INLAND ? Realm.AFRICA : null);
+        for (int x = 0; x < 200; x++)
+            assertEquals(realms(x, WaterKind.COAST, 1.0), chosen.at(x, 3, WaterKind.COAST, 1.0, ALL));
     }
 
     /** The grey mullet comes into the rivers of every continent. */

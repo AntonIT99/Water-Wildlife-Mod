@@ -11,6 +11,7 @@
 | `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
 | `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
+| `spawning.salmonOutsideRuns` | `0.25` | How many salmon and beluga sturgeon rivers hold outside the three days of each moon in which they climb them, as a part of their usual number. `1` makes them the same all the time. |
 | `populations.enabled` | `true` | Waters remember what players take. If `false`, whatever is caught is simply replaced. |
 | `populations.fishPerVisibleFish` | `10` | How many animals live in a water for each one that swims there. The higher, the less a single catch matters. |
 | `populations.lowestLevel` | `0.25` | Part of the usual number of a species that always remains. |

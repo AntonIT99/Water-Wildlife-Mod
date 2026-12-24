@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -189,8 +190,8 @@ class EcologyTest
     @Test
     void aTightLimitThinsAllSpeciesOfAGuildAlike()
     {
-        assertEquals(Map.of(PERCH, 30, ROACH, 10, PIKE, 2), Stock.withinLimits(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), guild -> 40));
-        assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinLimits(Map.of(PERCH, 60, PIKE, 2), guild -> 0));
+        assertEquals(Map.of(PERCH, 30, ROACH, 10, PIKE, 2), Stock.withinLimits(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), Map.of(), guild -> 40));
+        assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinLimits(Map.of(PERCH, 60, PIKE, 2), Map.of(), guild -> 0));
         assertEquals(1.0, Stream.of(Guild.SMALL_FISH, Guild.LARGE_FISH, Guild.PREDATOR, Guild.BOTTOM_DWELLER).mapToDouble(Guild::share).sum(), 1.0E-9);
     }
 
@@ -198,8 +199,8 @@ class EcologyTest
     void noGuildTakesPlacesFromAnother()
     {
         Fish jellyfish = fish("jellyfish", Guild.DRIFTER, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(ROACH, 65, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Guild::usualLimit));
-        assertEquals(Map.of(ROACH, 65, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
+        assertEquals(Map.of(ROACH, 65, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), Guild::usualLimit));
+        assertEquals(Map.of(ROACH, 65, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
@@ -208,30 +209,170 @@ class EcologyTest
     {
         Fish catfish = fish("catfish", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
         Fish zander = fish("zander", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(PIKE, 7, catfish, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1), guild -> 8));
-        assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 1), guild -> 8));
+        assertEquals(Map.of(PIKE, 7, catfish, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1), Map.of(), guild -> 8));
+        assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 1), Map.of(), guild -> 8));
         // Two places for three species.
-        assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 2), guild -> 2));
+        assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 2), Map.of(), guild -> 2));
     }
 
-    /** Else the rarest would be missing wherever all of them occur. Too many need a higher limit, or another guild. */
+    /** Herring of which two are left are no herring any more. The nearest water goes first. */
     @Test
-    void theUsualLimitsHaveAPlaceForEverySpecies() throws IllegalAccessException
+    void whereNotAllShoalsHaveRoomTheNearestStayWhole()
+    {
+        Fish herring = fish("herring", Guild.SMALL_FISH, 0.8, 0.0, 0.9, 80, 12);
+        Map<Fish, Integer> stock = Map.of(herring, 30, PERCH, 30, ROACH, 30);
+        assertEquals(Map.of(herring, 12, PERCH, 8, ROACH, 0), Stock.withinLimits(stock, Map.of(ROACH, 2.0), guild -> 20));
+        assertEquals(Map.of(herring, 0, PERCH, 10, ROACH, 10), Stock.withinLimits(stock, Map.of(herring, 2.0), guild -> 20));
+        assertEquals(Map.of(herring, 5), Stock.withinLimits(Map.of(herring, 30), Map.of(), guild -> 5));
+    }
+
+    private static List<Fish> everySpecies() throws IllegalAccessException
     {
         List<Fish> all = new ArrayList<>();
         for (Field field : Species.class.getFields())
             if (field.get(null) instanceof Habitat habitat)
                 all.add(new Fish(field.getName(), habitat));
-        for (Realm realm : Realm.values())
-            for (double temperature = 0.0; temperature <= 2.0; temperature += 0.05)
-                for (Guild guild : Guild.values())
+        return all;
+    }
+
+    /** Each new species would else take fish from the shoals of all others, until none is left that deserves the name. */
+    @Test
+    void aWaterHasNoMoreSpeciesThanItHasRoomForShoals() throws IllegalAccessException
+    {
+        List<Fish> all = everySpecies();
+        for (WaterKind kind : List.of(WaterKind.RIVER, WaterKind.STILL, WaterKind.COAST, WaterKind.SEA))
+        {
+            for (double temperature : new double[]{0.25, 0.5, 0.75, 1.0})
+            {
+                for (int x = 0; x < 40; x++)
                 {
-                    double here = temperature;
-                    // A player at a river mouth has all kinds of water around.
-                    List<String> together = all.stream().filter(fish -> fish.habitat().guild() == guild && fish.habitat().isNativeTo(Set.of(realm)))
-                        .filter(fish -> List.of(WaterKind.values()).stream().anyMatch(kind -> fish.habitat().accepts(kind, here, 4096.0))).map(Fish::id).toList();
-                    assertTrue(together.size() <= guild.usualLimit(), guild + " of " + realm + " at " + here + ": " + together);
+                    Map<Fish, Double> community = Community.of(3L, x, 0, kind, temperature, 4096.0, Realms.MIXED, all);
+                    for (Guild guild : Guild.values())
+                    {
+                        List<Fish> together = community.keySet().stream().filter(fish -> fish.habitat().guild() == guild).toList();
+                        int fewest = together.stream().mapToInt(fish -> fish.habitat().minGroup()).sum();
+                        assertTrue(together.size() <= 1 || fewest <= guild.usualLimit(), guild + " of " + kind + " at " + temperature + ": " + together);
+                    }
                 }
+            }
+        }
+    }
+
+    @Test
+    void theEdgeOfALakeIsAPartOfTheLake()
+    {
+        // A lake that fills one region and reaches a little into the next.
+        WaterBody.Surveys lake = (x, z) -> z != 0 ? null : x == 3 ? filled(3, 0, 0, 16, WaterKind.STILL, 63) : x == 4 ? filled(4, 0, 0, 2, WaterKind.STILL, 63) : null;
+        WaterBody.Region edge = new WaterBody.Region(4, 0);
+        assertEquals(Set.of(edge, new WaterBody.Region(3, 0)), WaterBody.lake(edge, lake));
+        assertEquals(4096.0 + 512.0, WaterBody.of(edge, 0, 0, lake).area(WaterKind.STILL));
+        assertEquals(512.0, WaterBody.alone(4, 0, lake.at(4, 0)).area(WaterKind.STILL));
+
+        // Pike needs more room than the edge has, but it is the same lake, though in another cell.
+        List<Fish> all = List.of(fish("pike", Guild.PREDATOR, 1.0, 0.0, 0.9, 1000, 1), PERCH, ROACH);
+        WaterBody whole = WaterBody.of(edge, 0, 0, lake);
+        assertEquals(1, whole.cellX());
+        assertEquals(Community.of(1L, WaterBody.of(new WaterBody.Region(3, 0), 0, 0, lake), WaterKind.STILL, lake.at(3, 0), Realms.MIXED, all),
+            Community.of(1L, whole, WaterKind.STILL, lake.at(4, 0), Realms.MIXED, all));
+        assertTrue(Community.of(1L, whole, WaterKind.STILL, lake.at(4, 0), Realms.MIXED, all).containsKey(all.get(0)));
+    }
+
+    @Test
+    void watersThatDoNotTouchAreNotOne()
+    {
+        WaterBody.Region region = new WaterBody.Region(0, 0);
+        WaterSurvey here = filled(0, 0, 12, 16, WaterKind.STILL, 63);
+        assertEquals(1, WaterBody.lake(region, (x, z) -> z != 0 ? null : x == 0 ? here : x == 1 ? filled(1, 0, 1, 16, WaterKind.STILL, 63) : null).size(), "there is land between them");
+        assertEquals(1, WaterBody.lake(region, (x, z) -> z != 0 ? null : x == 0 ? here : x == 1 ? filled(1, 0, 0, 16, WaterKind.STILL, 70) : null).size(), "one lies higher");
+        assertEquals(1, WaterBody.lake(region, (x, z) -> z != 0 ? null : x == 0 ? here : x == 1 ? filled(1, 0, 0, 16, WaterKind.RIVER, 63) : null).size(), "one is a river");
+        assertEquals(0, WaterBody.lake(new WaterBody.Region(5, 5), (x, z) -> null).size());
+        int lakes = WaterBody.lake(region, (x, z) -> filled(x, z, 0, 16, WaterKind.STILL, 63)).size();
+        assertEquals((2 * WaterBody.FARTHEST + 1) * (2 * WaterBody.FARTHEST + 1), lakes, "a lake without end must not be followed for ever");
+    }
+
+    /** Strips of a region from one column to another along x, over its whole length along z. */
+    private static WaterSurvey filled(int regionX, int regionZ, int from, int to, WaterKind kind, int surface)
+    {
+        List<WaterSurvey.Column> all = new ArrayList<>();
+        for (int x = from; x < to; x++)
+            for (int z = 0; z < 16; z++)
+                all.add(new WaterSurvey.Column(regionX * 64 + x * 4 + 2, regionZ * 64 + z * 4 + 2, surface, 5, kind));
+        return new WaterSurvey(all, 0.8, 0.5);
+    }
+
+    @Test
+    void aRiverMixesWithTheSeaOnlyAtItsMouth()
+    {
+        List<WaterSurvey.Column> all = new ArrayList<>();
+        for (int x = 0; x < 100; x++)
+            all.add(new WaterSurvey.Column(x * 4, 0, 63, 5, x < 50 ? WaterKind.RIVER : x < 90 ? WaterKind.COAST : WaterKind.SEA));
+        WaterSurvey survey = new WaterSurvey(all, 0.8, 0.5).withMouths(List.of(), List.of());
+        assertEquals(WaterKind.RIVER, survey.nearest(100, 60, 0).kind());
+        assertEquals(WaterKind.ESTUARY, survey.nearest(180, 60, 0).kind());
+        assertEquals(WaterKind.ESTUARY, survey.nearest(220, 60, 0).kind());
+        assertEquals(WaterKind.COAST, survey.nearest(280, 60, 0).kind());
+        assertEquals(WaterKind.SEA, survey.nearest(380, 60, 0).kind());
+
+        // The sea begins in the next region.
+        WaterSurvey river = water(WaterKind.RIVER, 40, 3);
+        assertEquals(0.0, river.withMouths(List.of(), List.of()).area(WaterKind.ESTUARY));
+        assertEquals(river.area(WaterKind.RIVER), river.withMouths(List.of(new WaterSurvey.Place(40, 20)), List.of()).area(WaterKind.ESTUARY));
+        assertEquals(water(WaterKind.STILL, 40, 3), water(WaterKind.STILL, 40, 3).withMouths(List.of(new WaterSurvey.Place(40, 20)), List.of()));
+    }
+
+    @Test
+    void fishOfBothWatersAreAtHomeInARiverMouth() throws IllegalAccessException
+    {
+        Set<Realm> land = Set.of(Realm.EASTERN_NORTH_AMERICA);
+        Set<Realm> sea = Set.of(Realm.WESTERN_ATLANTIC);
+        assertTrue(Species.BULL_SHARK_HABITAT.livesIn(WaterKind.ESTUARY));
+        assertFalse(Species.NORTHERN_PIKE_HABITAT.livesIn(WaterKind.ESTUARY));
+        assertTrue(Species.BULL_SHARK_HABITAT.abundanceInMouth(1.0, 1.0, land, sea) > Species.BULL_SHARK_HABITAT.abundanceIn(WaterKind.COAST));
+        double pike = Species.NORTHERN_PIKE_HABITAT.abundanceInMouth(0.8, 0.5, land, sea);
+        assertTrue(pike > 0.0 && pike < Species.NORTHERN_PIKE_HABITAT.abundanceIn(WaterKind.RIVER));
+        // The river is too warm for it, whatever the sea is like.
+        assertEquals(0.0, Species.NORTHERN_PIKE_HABITAT.abundanceInMouth(1.5, 0.5, land, sea));
+        assertEquals(0.0, Species.EUROPEAN_SEABASS_HABITAT.abundanceInMouth(0.8, 0.5, land, sea));
+        assertEquals(0.9, Species.EUROPEAN_SEABASS_HABITAT.abundanceInMouth(0.8, 0.5, Set.of(Realm.EUROPE), Set.of(Realm.EASTERN_ATLANTIC)));
+    }
+
+    @Test
+    void speciesPreferTheirGroundButNoWaterIsEmptyWithoutIt()
+    {
+        Fish reefFish = new Fish("reef_fish", fish("reef_fish", Guild.SMALL_FISH, 1.0, 0.0, 0.9, 0, 4).habitat().over(Ground.CORAL));
+        Fish anyFish = fish("any_fish", Guild.SMALL_FISH, 1.0, 0.0, 0.9, 0, 4);
+        Map<Fish, Integer> overSand = Stock.of(1L, 0, 0, over(Ground.SOFT), Realms.MIXED, List.of(reefFish, anyFish));
+        Map<Fish, Integer> overCoral = Stock.of(1L, 0, 0, over(Ground.CORAL), Realms.MIXED, List.of(reefFish, anyFish));
+        assertTrue(overSand.get(reefFish) > 0 && overSand.get(reefFish) < overCoral.get(reefFish), overSand + " and " + overCoral);
+        assertTrue(overSand.get(anyFish) > overCoral.get(anyFish));
+        assertEquals(Stock.of(1L, 0, 0, over(Ground.CORAL), Realms.MIXED, List.of(reefFish)), Stock.of(1L, 0, 0, over(Ground.SOFT), Realms.MIXED, List.of(reefFish)));
+    }
+
+    private static WaterSurvey over(Ground ground)
+    {
+        return new WaterSurvey(water(WaterKind.STILL, 100, 5).columns().stream().map(column -> new WaterSurvey.Column(column.x(), column.z(), 63, 5, WaterKind.STILL, Set.of(ground))).toList(), 0.8,
+            0.5);
+    }
+
+    @Test
+    void salmonClimbTheRiversForThreeDaysOfEachMoon()
+    {
+        // As Minecraft counts them, 0 is full moon and 4 is new moon.
+        assertEquals(List.of(0.25, 0.25, 0.25, 0.25, 0.25, 1.5, 1.5, 1.5), IntStream.range(0, 8).mapToObj(moon -> Run.AUTUMN.strength(moon, 0.25)).toList());
+        assertEquals(1.5, Run.SPRING.strength(2, 0.25));
+        assertEquals(1.0, Run.AUTUMN.strength(6, 1.0), "the config turns runs off");
+        assertEquals(1.0, Run.NONE.strength(2, 0.0));
+
+        Fish salmon = new Fish("salmon", fish("salmon", Guild.SMALL_FISH, 1.0, 0.0, 0.9, 0, 1).habitat().climbingIn(Run.AUTUMN));
+        WaterSurvey river = water(WaterKind.RIVER, 100, 5);
+        WaterSurvey lake = water(WaterKind.STILL, 100, 5);
+        assertEquals(6.0, amount(salmon, river, 6) / (double) amount(salmon, river, 2), 1.0);
+        assertEquals(amount(salmon, lake, 6), amount(salmon, lake, 2), "those of lakes stay there");
+    }
+
+    private static int amount(Fish fish, WaterSurvey survey, int moon)
+    {
+        return Stock.of(1L, 0, 0, survey, Stock.communities(1L, WaterBody.alone(0, 0, survey), survey, run -> run.strength(moon, 0.25), Realms.MIXED, List.of(fish))).get(fish);
     }
 
     @Test

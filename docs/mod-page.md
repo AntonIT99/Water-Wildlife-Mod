@@ -440,7 +440,8 @@ More are on the way.
 - **Caves are alive.** Take a torch far below the ground: dark pools hold pale, blind fish that live nowhere else, one kind for
   each part of the world.
 - **Every area has its own part of the world.** Travel from a lake with European perch and pike to one with American bass
-  and gar. Where a region has few species yet, others fill in.
+  and gar, and down a river to the sea of the same continent. Where a region has few species yet, others fill in.
+- **Rivers change with the moon.** Salmon climb them for three days of each cycle, and where a river meets the sea, fish of both mingle.
 
 ## Fishing
 

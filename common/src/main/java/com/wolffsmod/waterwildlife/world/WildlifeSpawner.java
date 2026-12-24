@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.world;
 
 import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.SwimLevel;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Guild;
@@ -9,6 +10,7 @@ import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
 import com.wolffsmod.waterwildlife.ecology.Stock;
+import com.wolffsmod.waterwildlife.ecology.WaterBody;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
@@ -78,6 +80,14 @@ public final class WildlifeSpawner
     private static final double NEAREST_ON_ARRIVAL = 10.0;
     private static final double ARRIVAL_DISTANCE = 48.0;
     private static final int PLACES_TRIED = 8;
+    /** Most appear over ground they like, but not all: fish swim about. */
+    private static final double OVER_LIKED_GROUND = 0.85;
+    /** How often to look whether more of a lake or river has come into view. */
+    private static final int LOOK_AROUND_TICKS = 60;
+    private static final double NEARNESS_STEP = 32.0;
+    /** How many leave at a time for those that come, about one shoal. */
+    private static final int MOST_LEAVING = 10;
+    private static final double TOLERATED_SURPLUS = 0.5;
 
     private final WaterSurveyor surveyor = new WaterSurveyor();
     private final Map<Long, Region> regions = new HashMap<>();
@@ -129,12 +139,23 @@ public final class WildlifeSpawner
     {
         private final Map<Long, Map<EntityType<?>, Integer>> regions = new HashMap<>();
         private final List<WildAnimal> giants = new ArrayList<>();
+        private final List<WildAnimal> settled = new ArrayList<>();
 
         private void add(Entity entity)
         {
             this.regions.computeIfAbsent(ChunkPos.asLong(regionOf(entity.getX()), regionOf(entity.getZ())), key -> new HashMap<>()).merge(entity.getType(), 1, Integer::sum);
-            if (entity instanceof WildAnimal animal && animal.biology().isHuge())
+            if (!(entity instanceof WildAnimal animal))
+                return;
+            this.settled.add(animal);
+            if (animal.biology().isHuge())
                 this.giants.add(animal);
+        }
+
+        private void remove(WildAnimal animal)
+        {
+            this.regions.get(ChunkPos.asLong(regionOf(animal.getX()), regionOf(animal.getZ()))).merge(animal.getType(), -1, Integer::sum);
+            this.giants.remove(animal);
+            this.settled.remove(animal);
         }
 
         /** All that are not yet so far away that they go. One that has just left the regions around the player would else be replaced again and again. */
@@ -180,8 +201,29 @@ public final class WildlifeSpawner
     private record Surroundings(List<Region> regions, Map<WildSpecies, Double> levels, Map<WildSpecies, Integer> limits, Map<WildSpecies, Integer> counts)
     {}
 
-    private record Region(int x, int z, WaterSurvey survey, int realmSize, boolean settled, Map<WildSpecies, Integer> stock)
-    {}
+    /**
+     * @param outsideRuns
+     *            from the config, and the phase of the moon with it
+     * @param looked
+     *            when the water around was last looked at
+     */
+    private record Region(int x, int z, WaterSurvey survey, WaterBody body, int realmSize, double outsideRuns, int moon, boolean settled, long looked,
+        Map<WaterKind, Map<WildSpecies, Double>> communities, Map<WildSpecies, Integer> stock)
+    {
+        private Region lookedAt(long now)
+        {
+            return new Region(this.x, this.z, this.survey, this.body, this.realmSize, this.outsideRuns, this.moon, this.settled, now, this.communities, this.stock);
+        }
+
+        /** From the nearest edge, in blocks. 0 inside. */
+        private double distanceTo(Vec3 place)
+        {
+            double x = (this.x + 0.5) * WaterSurvey.REGION_SIZE - place.x;
+            double z = (this.z + 0.5) * WaterSurvey.REGION_SIZE - place.z;
+            double half = WaterSurvey.REGION_SIZE * 0.5;
+            return Math.hypot(Math.max(0.0, Math.abs(x) - half), Math.max(0.0, Math.abs(z) - half));
+        }
+    }
 
     /** A region's stock, worked out again only when its water has been surveyed again or the config has changed. */
     private Region region(ServerLevel level, int x, int z)
@@ -189,15 +231,54 @@ public final class WildlifeSpawner
         WaterSurvey survey = this.surveyor.survey(level, x, z);
         Realms realms = realms(level);
         boolean settled = Dimensions.haveAnimals(level);
+        double outsideRuns = WildlifeConfig.salmonOutsideRuns();
+        int moon = level.getMoonPhase();
+        long now = level.getGameTime();
         long key = ChunkPos.asLong(x, z);
         Region known = this.regions.get(key);
-        if (known != null && known.survey == survey && known.realmSize == realms.areaSize() && known.settled == settled)
+        boolean isSame = known != null && known.survey == survey && known.realmSize == realms.areaSize() && known.outsideRuns == outsideRuns && known.moon == moon && known.settled == settled;
+        if (isSame && now >= known.looked && now - known.looked < LOOK_AROUND_TICKS)
             return known;
+        WaterBody body = survey.columns().isEmpty() ? WaterBody.alone(x, z, survey) : body(level, x, z);
+        Region region;
+        if (isSame && known.body.equals(body))
+        {
+            region = known.lookedAt(now);
+        }
+        else
+        {
+            Map<WaterKind, Map<WildSpecies, Double>> communities = settled
+                ? Stock.communities(level.getSeed(), body, survey, run -> run.strength(moon, outsideRuns), realms, WildlifeEntities.species())
+                : Map.of();
+            region = new Region(x, z, survey, body, realms.areaSize(), outsideRuns, moon, settled, now, communities, Stock.of(level.getSeed(), x, z, survey, communities));
+        }
         if (this.regions.size() >= WaterSurveyor.MAX_REMEMBERED)
             this.regions.clear();
-        Region region = new Region(x, z, survey, realms.areaSize(), settled, settled ? Stock.of(level.getSeed(), x, z, survey, realms, WildlifeEntities.species()) : Map.of());
         this.regions.put(key, region);
         return region;
+    }
+
+    /** How this region's waters continue around it, as far as chunks are loaded there. */
+    private WaterBody body(ServerLevel level, int x, int z)
+    {
+        WaterBody.Region region = new WaterBody.Region(x, z);
+        WaterBody.Surveys surveys = (otherX, otherZ) -> this.surveyor.survey(level, otherX, otherZ);
+        long cell = Lakes.of(level).cellOf(region, WaterBody.lake(region, surveys));
+        int lakeX = ChunkPos.getX(cell);
+        int lakeZ = ChunkPos.getZ(cell);
+        // An operator who has decided for one end of a lake means that end.
+        ChosenRealms chosen = ChosenRealms.of(level);
+        boolean isOneRealm = chosen.at(lakeX, lakeZ, Waters.INLAND) == chosen.at(region.cellX(), region.cellZ(), Waters.INLAND);
+        return WaterBody.of(region, isOneRealm ? lakeX : region.cellX(), isOneRealm ? lakeZ : region.cellZ(), surveys);
+    }
+
+    /** The realms from which one kind of water takes its animals. A river mouth has some for each of the waters that meet there. */
+    private static Map<Waters, Set<Realm>> realmsOf(ServerLevel level, Region region, WaterKind kind)
+    {
+        Map<Waters, Set<Realm>> found = new EnumMap<>(Waters.class);
+        for (WaterKind part : kind == WaterKind.ESTUARY ? new WaterKind[]{WaterKind.RIVER, WaterKind.COAST} : new WaterKind[]{kind})
+            found.put(Waters.of(part), realms(level).at(region.body.cellX(part), region.body.cellZ(part), part, region.survey.temperature(part), WildlifeEntities.species()));
+        return found;
     }
 
     static Realms realms(ServerLevel level)
@@ -208,32 +289,28 @@ public final class WildlifeSpawner
     /** Which realms the waters around this place take their animals from, their own first. Empty if there is no water. */
     Map<Waters, Set<Realm>> realmsAt(ServerLevel level, BlockPos pos)
     {
-        WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
+        Region region = region(level, regionOf(pos.getX()), regionOf(pos.getZ()));
         Map<Waters, Set<Realm>> found = new EnumMap<>(Waters.class);
         for (WaterKind kind : WaterKind.values())
-            if (survey.area(kind) > 0.0)
-                found.computeIfAbsent(Waters.of(kind), key -> new LinkedHashSet<>()).addAll(
-                    realms(level).at(Math.floorDiv(pos.getX(), Community.CELL_SIZE), Math.floorDiv(pos.getZ(), Community.CELL_SIZE), kind, survey.temperature(kind), WildlifeEntities.species()));
+            if (region.survey.area(kind) > 0.0)
+                realmsOf(level, region, kind).forEach((waters, realms) -> found.computeIfAbsent(waters, key -> new LinkedHashSet<>()).addAll(realms));
         return found;
     }
 
     /** The realm that each of the waters around this place belongs to, without those that fill in. Nearest water first. */
     public Map<Waters, Realm> homeRealms(ServerLevel level, BlockPos pos)
     {
-        Realms realms = realms(level);
-        if (realms.isMixed() || !Dimensions.haveAnimals(level))
+        if (realms(level).isMixed() || !Dimensions.haveAnimals(level))
             return Map.of();
-        WaterSurvey survey = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ()));
-        Map<Waters, WaterKind> nearest = new LinkedHashMap<>();
+        Region region = region(level, regionOf(pos.getX()), regionOf(pos.getZ()));
+        Set<WaterKind> nearest = new LinkedHashSet<>();
         // Whoever walks through a cave does not ask about the river above it, nor the other way round.
         boolean below = WaterSurveyor.isUnderground(level, pos);
-        survey.columns().stream().filter(column -> column.kind() == WaterKind.CAVE == below)
-            .sorted(Comparator.comparingInt(column -> Math.abs(column.x() - pos.getX()) + Math.abs(column.z() - pos.getZ())))
-            .forEach(column -> nearest.putIfAbsent(Waters.of(column.kind()), column.kind()));
+        region.survey.columns().stream().filter(column -> column.kind() == WaterKind.CAVE == below)
+            .sorted(Comparator.comparingInt(column -> Math.abs(column.x() - pos.getX()) + Math.abs(column.z() - pos.getZ()))).forEach(column -> nearest.add(column.kind()));
         Map<Waters, Realm> homes = new LinkedHashMap<>();
-        nearest.forEach(
-            (waters, kind) -> realms.at(Math.floorDiv(pos.getX(), Community.CELL_SIZE), Math.floorDiv(pos.getZ(), Community.CELL_SIZE), kind, survey.temperature(kind), WildlifeEntities.species())
-                .stream().findFirst().ifPresent(realm -> homes.put(waters, realm)));
+        for (WaterKind kind : nearest)
+            realmsOf(level, region, kind).forEach((waters, realms) -> realms.stream().findFirst().ifPresent(realm -> homes.putIfAbsent(waters, realm)));
         return homes;
     }
 
@@ -264,6 +341,7 @@ public final class WildlifeSpawner
         Map<WildSpecies, Integer> belongs = new LinkedHashMap<>();
         Map<WildSpecies, Double> present = new HashMap<>();
         Map<WildSpecies, Integer> counts = new HashMap<>();
+        Map<WildSpecies, Double> distances = new HashMap<>();
         Populations populations = Populations.of(level);
         int centreX = regionOf(player.getX());
         int centreZ = regionOf(player.getZ());
@@ -274,8 +352,11 @@ public final class WildlifeSpawner
             {
                 Region region = region(level, x, z);
                 Map<String, Double> levels = populations.levels(x, z, region.stock);
+                // In steps, or two species as far away as each other would replace one another with every move of the player.
+                double distance = Math.floor(region.distanceTo(player.position()) / NEARNESS_STEP);
                 region.stock.forEach((species, amount) ->
                 {
+                    distances.merge(species, distance, Math::min);
                     belongs.merge(species, amount, Integer::sum);
                     present.merge(species, amount * levels.getOrDefault(species.id(), 1.0), Double::sum);
                 });
@@ -293,7 +374,7 @@ public final class WildlifeSpawner
         boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
         Map<WildSpecies, Integer> here = new LinkedHashMap<>(belongs);
         here.keySet().removeIf(species -> species.habitat().isOnlyInCaves() != below);
-        return new Surroundings(regions, present, Stock.around(here, present, guild -> area.limit(WildlifeConfig.maxPerPlayer(guild))), counts);
+        return new Surroundings(regions, present, Stock.around(here, present, distances, guild -> area.limit(WildlifeConfig.maxPerPlayer(guild))), counts);
     }
 
     /** Adds at most one group, of the species that is furthest below what belongs here. */
@@ -305,6 +386,8 @@ public final class WildlifeSpawner
             .sorted(Comparator.comparingDouble(species -> (double) around.counts.get(species) / around.limits.get(species))).toList();
         for (WildSpecies species : missing)
         {
+            if (!makeRoom(level, player, census, around, species.habitat().guild(), area))
+                continue;
             EntityType<?> type = species.type().get();
             int wanted = around.limits.get(species) - around.counts.get(species);
             // Giants roam over all these regions. Bound to the player's own, they could never appear: all of it is too near.
@@ -315,11 +398,36 @@ public final class WildlifeSpawner
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
-                Vec3 place = findPlace(level, region.survey, species, arriving, area);
+                Vec3 place = findPlace(level, region, species, arriving, area);
                 if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
                     return;
             }
         }
+    }
+
+    /**
+     * Whoever swims on comes to other species, while those of the last water are still near enough to stay. Those that have no place here any more go
+     * first, out of sight, or the server would have to bear both.
+     *
+     * @return whether another group of the guild can come
+     */
+    private static boolean makeRoom(ServerLevel level, ServerPlayer player, Census census, Surroundings around, Guild guild, SettledArea area)
+    {
+        int limit = area.limit(WildlifeConfig.maxPerPlayer(guild));
+        int surplus = around.limits.keySet().stream().filter(species -> species.habitat().guild() == guild).mapToInt(species -> around.counts.get(species)).sum() - limit;
+        if (surplus < 0)
+            return true;
+        List<WildAnimal> leaving = census.settled.stream()
+            .filter(animal -> animal.species().habitat().guild() == guild && around.limits.getOrDefault(animal.species(), 1) == 0 && level.getNearestPlayer(animal, -1.0) == player
+                && isOutOfSight(level, animal.position(), animal.biology().isHuge(), animal.biology().isHuge() ? NEAREST_HUGE : NEAREST))
+            .sorted(Comparator.<WildAnimal>comparingDouble(animal -> animal.distanceToSqr(player)).reversed()).limit(surplus + (long) MOST_LEAVING).toList();
+        for (WildAnimal animal : leaving)
+        {
+            census.remove(animal);
+            animal.discard();
+        }
+        // Some cannot go as long as somebody looks at them. The newcomers do not wait for all of those.
+        return surplus - leaving.size() <= limit * TOLERATED_SURPLUS;
     }
 
     /**
@@ -341,18 +449,28 @@ public final class WildlifeSpawner
     }
 
     @Nullable
-    private static Vec3 findPlace(ServerLevel level, WaterSurvey survey, WildSpecies species, boolean arriving, SettledArea area)
+    private static Vec3 findPlace(ServerLevel level, Region region, WildSpecies species, boolean arriving, SettledArea area)
     {
         Habitat habitat = species.habitat();
-        // Chosen among those that suit it: beside a lake, a small cave would hardly ever be drawn.
-        Set<WaterKind> kinds = habitat.abundance().keySet().stream().filter(kind -> habitat.accepts(kind, survey.temperature(kind), survey.area(kind))).collect(Collectors.toSet());
-        List<WaterSurvey.Column> columns = survey.columns().stream().filter(column -> column.depth() >= habitat.minWaterDepth() && kinds.contains(column.kind())).toList();
+        // Chosen among those where it lives: beside a lake, a small cave would hardly ever be drawn.
+        List<WaterSurvey.Column> columns = region.survey.columns().stream()
+            .filter(column -> column.depth() >= habitat.minWaterDepth() && region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species)).toList();
         if (columns.isEmpty())
             return null;
         RandomSource random = level.random;
+        List<WaterSurvey.Column> liked = columns.stream().filter(column -> habitat.likes(column.ground())).toList();
+        if (!liked.isEmpty() && random.nextDouble() < OVER_LIKED_GROUND)
+            columns = liked;
         WaterSurvey.Column column = columns.get(random.nextInt(columns.size()));
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
-        double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
+        double highest = habitat.highest();
+        if (species.biology().swimLevel() == SwimLevel.DEEP_BY_DAY && level.isNight())
+        {
+            // By then they have risen, and would else have to do so before anyone's eyes.
+            highest = Math.min(highest, 1.0);
+            deepest = Math.min(deepest, SwimLevel.NIGHT_LAYER);
+        }
+        double below = Math.min(highest + random.nextDouble() * Math.max(0.0, deepest - highest), deepest);
         if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING || species.biology().swimStyle() == SwimStyle.HOLDING)
         {
             // Right above the ground, where it lives. The way down would take such a small animal minutes.
@@ -373,20 +491,27 @@ public final class WildlifeSpawner
     {
         boolean huge = biology.isHuge();
         double nearest = arriving ? NEAREST_ON_ARRIVAL + (huge ? biology.typicalLength() / 100.0 : 0.0) : huge ? NEAREST_HUGE : NEAREST;
-        boolean near = false;
-        for (ServerPlayer player : level.players())
+        double farthest = huge ? area.farthestOfGiants() : area.farthest();
+        List<ServerPlayer> watching = watching(level);
+        return watching.stream().anyMatch(player -> player.getEyePosition().distanceTo(place) < farthest)
+            && (arriving ? watching.stream().noneMatch(player -> player.getEyePosition().distanceTo(place) < nearest) : isOutOfSight(level, place, huge, nearest));
+    }
+
+    private static List<ServerPlayer> watching(ServerLevel level)
+    {
+        return level.players().stream().filter(player -> !player.isSpectator()).toList();
+    }
+
+    private static boolean isOutOfSight(ServerLevel level, Vec3 place, boolean huge, double nearest)
+    {
+        for (ServerPlayer player : watching(level))
         {
-            if (player.isSpectator())
-                continue;
             double distance = player.getEyePosition().distanceTo(place);
-            if (distance < nearest)
-                return false;
-            if (!arriving && distance < (huge ? OUT_OF_VIEW_OF_HUGE : OUT_OF_VIEW)
+            if (distance < nearest || distance < (huge ? OUT_OF_VIEW_OF_HUGE : OUT_OF_VIEW)
                 && level.clip(new ClipContext(player.getEyePosition(), place, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS)
                 return false;
-            near |= distance < (huge ? area.farthestOfGiants() : area.farthest());
         }
-        return near;
+        return true;
     }
 
     private static boolean spawnGroup(ServerLevel level, WildSpecies species, Vec3 place, int most, Census census)
@@ -499,14 +624,11 @@ public final class WildlifeSpawner
     {
         if (!Dimensions.haveAnimals(level))
             return Map.of();
-        int regionX = regionOf(pos.getX());
-        int regionZ = regionOf(pos.getZ());
-        WaterSurvey survey = this.surveyor.survey(level, regionX, regionZ);
-        WaterSurvey.Column here = survey.nearest(pos.getX(), pos.getY(), pos.getZ());
+        Region region = region(level, regionOf(pos.getX()), regionOf(pos.getZ()));
+        WaterSurvey.Column here = region.survey.nearest(pos.getX(), pos.getY(), pos.getZ());
         if (here == null)
             return Map.of();
-        Map<WildSpecies, Double> community = new LinkedHashMap<>(Community.of(level.getSeed(), Math.floorDiv(regionX * WaterSurvey.REGION_SIZE, Community.CELL_SIZE),
-            Math.floorDiv(regionZ * WaterSurvey.REGION_SIZE, Community.CELL_SIZE), here.kind(), survey.temperature(here.kind()), survey.area(here.kind()), realms(level), WildlifeEntities.species()));
+        Map<WildSpecies, Double> community = new LinkedHashMap<>(region.communities.get(here.kind()));
         community.keySet().removeIf(species -> here.depth() < species.habitat().minWaterDepth());
         return community;
     }
@@ -537,7 +659,8 @@ public final class WildlifeSpawner
         SettledArea area = area(level);
         Census census = takeCensus(level, area);
         Surroundings around = lookAround(level, player, census, area);
-        WaterSurvey here = this.surveyor.survey(level, regionOf(player.getX()), regionOf(player.getZ()));
+        Region region = region(level, regionOf(player.getX()), regionOf(player.getZ()));
+        WaterSurvey here = region.survey;
         Map<WaterKind, Double> areas = new LinkedHashMap<>();
         Map<WaterKind, Set<Realm>> realms = new LinkedHashMap<>();
         Map<String, Double> community = new LinkedHashMap<>();
@@ -546,13 +669,11 @@ public final class WildlifeSpawner
             if (here.area(kind) <= 0.0)
                 continue;
             areas.put(kind, here.area(kind));
-            realms.put(kind, realms(level).at(Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(kind),
-                WildlifeEntities.species()));
-            Community.of(level.getSeed(), Math.floorDiv(player.getBlockX(), Community.CELL_SIZE), Math.floorDiv(player.getBlockZ(), Community.CELL_SIZE), kind, here.temperature(kind), here.area(kind),
-                realms(level), WildlifeEntities.species()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
+            realms.put(kind, realmsOf(level, region, kind).values().stream().flatMap(Set::stream).collect(Collectors.toCollection(LinkedHashSet::new)));
+            region.communities.getOrDefault(kind, Map.of()).forEach((species, share) -> community.put(kind + "/" + species.id(), share));
         }
         Map<String, Integer> belongs = new LinkedHashMap<>();
-        around.regions.forEach(region -> region.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
+        around.regions.forEach(other -> other.stock.forEach((species, amount) -> belongs.merge(species.id(), amount, Integer::sum)));
         return new Report(areas, realms, here.landTemperature(), here.seaTemperature(), community, belongs, byId(around.levels), byId(around.limits), byId(around.counts), 2.0 * area.reach(),
             this.averageMicros);
     }

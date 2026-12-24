@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The water of one region of 64 by 64 blocks, known from columns {@link #STEP} blocks apart.
@@ -25,17 +26,81 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
     private static final int COUNTED_DEPTH = 12;
     private static final int NEAR = 2 * STEP;
 
+    /** The width of the river's last stretch and of the coast before it whose waters mix. An estimate that fits the short rivers of the game. */
+    private static final int MOUTH = 48;
+
     public WaterSurvey
     {
         columns = joinToMainWater(columns);
     }
 
     /**
+     * The same water with the mouths of its rivers.
+     *
+     * @param sea
+     *            places in the sea around, also outside this region
+     * @param rivers
+     *            places in the rivers around
+     */
+    public WaterSurvey withMouths(List<Place> sea, List<Place> rivers)
+    {
+        List<Place> salt = placesOf(true, sea);
+        List<Place> fresh = placesOf(false, rivers);
+        if (salt.isEmpty() || fresh.isEmpty())
+            return this;
+        List<Column> mixed = this.columns.stream().map(column ->
+        {
+            boolean isMouth = switch (column.kind())
+            {
+                case RIVER -> isNear(column, salt);
+                case COAST -> isNear(column, fresh);
+                default -> false;
+            };
+            return isMouth ? column.as(WaterKind.ESTUARY) : column;
+        }).toList();
+        return new WaterSurvey(mixed, this.landTemperature, this.seaTemperature);
+    }
+
+    private List<Place> placesOf(boolean salt, List<Place> around)
+    {
+        List<Place> places = new ArrayList<>(around);
+        for (Column column : this.columns)
+            if (salt ? column.kind().isSalt() : column.kind() == WaterKind.RIVER)
+                places.add(new Place(column.x(), column.z()));
+        return places;
+    }
+
+    private static boolean isNear(Column column, List<Place> places)
+    {
+        return places.stream().anyMatch(place -> Math.hypot(column.x() - place.x, column.z() - place.z) <= MOUTH);
+    }
+
+    public record Place(int x, int z)
+    {}
+
+    /**
      * @param surface
      *            height of the water's surface
      */
-    public record Column(int x, int z, int surface, int depth, WaterKind kind)
-    {}
+    public record Column(int x, int z, int surface, int depth, WaterKind kind, Set<Ground> ground)
+    {
+        public Column(int x, int z, int surface, int depth, WaterKind kind)
+        {
+            this(x, z, surface, depth, kind, Set.of());
+        }
+
+        private Column as(WaterKind other)
+        {
+            return new Column(this.x, this.z, this.surface, this.depth, other, this.ground);
+        }
+    }
+
+    /** Which part of this kind of water lies over ground that a species likes, from 0 to 1. */
+    public double liked(Habitat habitat, WaterKind kind)
+    {
+        long all = this.columns.stream().filter(column -> column.kind() == kind).count();
+        return all == 0 ? 0.0 : (double) this.columns.stream().filter(column -> column.kind() == kind && habitat.likes(column.ground())).count() / all;
+    }
 
     public double temperature(WaterKind kind)
     {
@@ -76,7 +141,7 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
         WaterKind main = salt > river ? WaterKind.COAST : WaterKind.RIVER;
         List<Column> joined = new ArrayList<>(columns.size());
         for (Column column : columns)
-            joined.add(column.kind() == WaterKind.STILL ? new Column(column.x(), column.z(), column.surface(), column.depth(), main) : column);
+            joined.add(column.kind() == WaterKind.STILL ? column.as(main) : column);
         return List.copyOf(joined);
     }
 }

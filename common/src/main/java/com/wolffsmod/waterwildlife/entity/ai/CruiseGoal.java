@@ -15,8 +15,6 @@ public class CruiseGoal extends RandomSwimmingGoal
 {
     private static final int INTERVAL = 30;
     private static final int LONGEST_CLIMB = 8;
-    /** How many blocks of water one that rises at night uses then. */
-    private static final int NIGHT_LAYER = 9;
     /** How many blocks of water a fish of the surface uses. */
     private static final int SURFACE_LAYER = 2;
 
@@ -46,7 +44,7 @@ public class CruiseGoal extends RandomSwimmingGoal
         if (this.level == SwimLevel.NEAR_SURFACE)
             return belowSurface(first, SURFACE_LAYER);
         if (this.level == SwimLevel.DEEP_BY_DAY && this.mob.level().isNight())
-            return belowSurface(first, NIGHT_LAYER);
+            return belowSurface(first, SwimLevel.NIGHT_LAYER);
         if (this.level == SwimLevel.DEEP || this.level == SwimLevel.DEEP_BY_DAY)
             return farDown((WildFish) this.mob, first);
         Vec3 second = super.getPosition();

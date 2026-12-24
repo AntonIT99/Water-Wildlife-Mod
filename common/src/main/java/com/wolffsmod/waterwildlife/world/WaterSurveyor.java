@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.world;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
+import com.wolffsmod.waterwildlife.ecology.Ground;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -27,9 +29,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Finds out what water a region has, and remembers it for a while. Never loads a chunk. */
 final class WaterSurveyor
@@ -116,11 +120,14 @@ final class WaterSurveyor
         if (climate == null && !columns.isEmpty())
             climate = climate(level, fromX + WaterSurvey.REGION_SIZE / 2, fromZ + WaterSurvey.REGION_SIZE / 2, now);
         WaterSurvey survey = climate == null ? new WaterSurvey(columns, 0.0, 0.0) : new WaterSurvey(columns, climate.land, climate.sea);
+        // A river also passes beaches with no sea in sight, and is no mouth there.
+        if (climate != null && !climate.salt.isEmpty())
+            survey = survey.withMouths(climate.salt, climate.rivers);
         return new Entry(survey, now + (complete ? VALID_TICKS : INCOMPLETE_VALID_TICKS), climate);
     }
 
     /** It never changes by itself, but reloading data packs can change the tags it follows from. */
-    record Climate(double land, double sea, long expires)
+    record Climate(double land, double sea, List<WaterSurvey.Place> salt, List<WaterSurvey.Place> rivers, long expires)
     {}
 
     /**
@@ -138,6 +145,8 @@ final class WaterSurveyor
         int seaSamples = 0;
         double all = 0.0;
         int samples = 0;
+        List<WaterSurvey.Place> salt = new ArrayList<>();
+        List<WaterSurvey.Place> rivers = new ArrayList<>();
         for (int x = -CLIMATE_RADIUS; x <= CLIMATE_RADIUS; x += CLIMATE_STEP)
         {
             for (int z = -CLIMATE_RADIUS; z <= CLIMATE_RADIUS; z += CLIMATE_STEP)
@@ -153,8 +162,13 @@ final class WaterSurveyor
                         continue;
                     sea += seaTemperature(biome);
                     seaSamples++;
+                    salt.add(new WaterSurvey.Place(centreX + x, centreZ + z));
                 }
-                else if (!biome.is(BiomeTags.IS_RIVER))
+                else if (biome.is(BiomeTags.IS_RIVER))
+                {
+                    rivers.add(new WaterSurvey.Place(centreX + x, centreZ + z));
+                }
+                else
                 {
                     land += temperature;
                     landSamples++;
@@ -163,7 +177,8 @@ final class WaterSurveyor
         }
         double average = all / samples;
         double landTemperature = landSamples > 0 ? land / landSamples : average;
-        return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : landTemperature, now + VALID_TICKS);
+        // Without a sea in sight, that of a beach is guessed by the land. No sea is as hot as a desert.
+        return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : Math.max(0.0, Math.min(landTemperature, 1.0)), salt, rivers, now + VALID_TICKS);
     }
 
     /** Mostly the biome's own, but some biomes have one that does not fit what they stand for. */
@@ -200,6 +215,7 @@ final class WaterSurveyor
     {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, top, z);
         boolean ice = false;
+        boolean pads = false;
         // Ice and lily pads lie on top of water that is water all the same.
         for (int covers = 0; covers < 3 && !isWater(chunk, pos); covers++)
         {
@@ -208,6 +224,7 @@ final class WaterSurveyor
             if (!isIce && !cover.is(Blocks.LILY_PAD))
                 return null;
             ice |= isIce;
+            pads |= !isIce;
             pos.move(0, -1, 0);
         }
         if (!isWater(chunk, pos))
@@ -229,7 +246,29 @@ final class WaterSurveyor
         // A pond on such an island is no sea.
         boolean belowIslands = biome.is(ABOVE_DEEP_SEA) && surface <= chunk.getLevel().getSeaLevel();
         return new WaterSurvey.Column(x, z, surface, depth,
-            WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean || belowIslands, biome.is(BiomeTags.IS_DEEP_OCEAN) || belowIslands, depth));
+            WaterKind.of(river, biome.is(SWAMP), biome.is(BiomeTags.IS_BEACH), ocean || belowIslands, biome.is(BiomeTags.IS_DEEP_OCEAN) || belowIslands, depth),
+            ground(chunk, pos.set(x, surface - depth, z), pads));
+    }
+
+    /** What covers the bottom at this place, which is the lowest block of water. */
+    private static Set<Ground> ground(LevelChunk chunk, BlockPos.MutableBlockPos pos, boolean pads)
+    {
+        Set<Ground> ground = EnumSet.noneOf(Ground.class);
+        if (pads)
+            ground.add(Ground.PLANTS);
+        BlockState above = chunk.getBlockState(pos);
+        if (above.is(BlockTags.CORALS) || above.is(BlockTags.WALL_CORALS) || above.is(Blocks.SEA_PICKLE))
+            ground.add(Ground.CORAL);
+        else if (isWater(chunk, pos) && !(above.getBlock() instanceof LiquidBlock))
+            ground.add(Ground.PLANTS);
+        BlockState floor = chunk.getBlockState(pos.move(0, -1, 0));
+        if (floor.is(BlockTags.CORAL_BLOCKS))
+            ground.add(Ground.CORAL);
+        else if (floor.is(Blocks.MANGROVE_ROOTS))
+            ground.add(Ground.PLANTS);
+        else
+            ground.add(floor.is(BlockTags.SAND) || floor.is(BlockTags.DIRT) || floor.is(Blocks.CLAY) ? Ground.SOFT : Ground.ROCK);
+        return ground;
     }
 
     /** Which sections hold any water. That spares looking at each block of the many that do not. */

@@ -123,11 +123,11 @@ class PopulationTest
     void lossesShowInLargeWatersToo()
     {
         Map<Animal, Integer> sea = Map.of(ROACH, 400, PIKE, 30);
-        int usual = Stock.around(sea, Map.of(), Guild::usualLimit).get(ROACH);
+        int usual = Stock.around(sea, Map.of(), Map.of(), Guild::usualLimit).get(ROACH);
         assertEquals(65, usual);
-        assertEquals(Math.round(0.25 * usual), (long) Stock.around(sea, Map.of(ROACH, 0.25), Guild::usualLimit).get(ROACH));
-        assertEquals(usual, Stock.around(sea, Map.of(ROACH, 1.3), Guild::usualLimit).get(ROACH), "a surplus broke the limit");
-        assertEquals(16, Stock.around(STOCK, Map.of(ROACH, 1.3), Guild::usualLimit).get(ROACH));
+        assertEquals(Math.round(0.25 * usual), (long) Stock.around(sea, Map.of(ROACH, 0.25), Map.of(), Guild::usualLimit).get(ROACH));
+        assertEquals(usual, Stock.around(sea, Map.of(ROACH, 1.3), Map.of(), Guild::usualLimit).get(ROACH), "a surplus broke the limit");
+        assertEquals(16, Stock.around(STOCK, Map.of(ROACH, 1.3), Map.of(), Guild::usualLimit).get(ROACH));
     }
 
     @Test
