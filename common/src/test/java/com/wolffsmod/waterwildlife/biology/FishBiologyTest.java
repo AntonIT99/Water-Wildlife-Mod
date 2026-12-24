@@ -1026,4 +1026,53 @@ class FishBiologyTest
         assertTrue(Species.CHUM_SALMON.isMale(75.0) && !Species.CHUM_SALMON.isMale(60.0));
         assertTrue(Species.ARCTIC_CHAR.isMale(60.0) && !Species.ARCTIC_CHAR.isMale(40.0));
     }
+
+    /** The length-weight relationships of FishBase at the usual length of each. */
+    @Test
+    void fishOfTheFourInlandRealmsWeighWhatFishBaseSays()
+    {
+        assertEquals(1.953, Species.EMPEROR_CICHLID.massKilograms(52.0), 0.039);
+        assertEquals(0.03127, Species.CUCKOO_CATFISH.massKilograms(14.0), 0.00063);
+        assertEquals(0.004861, Species.PRINCESS_CICHLID.massKilograms(7.0), 9.7E-5);
+        assertEquals(0.0195, Species.WHITE_SPOTTED_CICHLID.massKilograms(10.0), 0.00039);
+        assertEquals(0.008686, Species.SARDINE_CICHLID.massKilograms(8.5), 0.00017);
+        assertEquals(0.2604, Species.AUSTRALIAN_BASS.massKilograms(27.0), 0.0052);
+        assertEquals(0.5374, Species.SILVER_PERCH.massKilograms(32.0), 0.011);
+        assertEquals(0.04047, Species.SPANGLED_PERCH.massKilograms(14.0), 0.00081);
+        assertEquals(0.006243, Species.BOESEMANS_RAINBOWFISH.massKilograms(8.0), 0.00012);
+        assertEquals(0.004062, Species.PURPLE_SPOTTED_GUDGEON.massKilograms(7.5), 8.1E-5);
+        assertEquals(2.801, Species.COHO_SALMON.massKilograms(61.0), 0.056);
+        assertEquals(1.844, Species.PINK_SALMON.massKilograms(49.0), 0.037);
+        assertEquals(0.2785, Species.HUMPBACK_CHUB.massKilograms(28.0), 0.0056);
+        assertEquals(0.06074, Species.GOLDEN_TROUT.massKilograms(18.0), 0.0012);
+        assertEquals(0.204, Species.SACRAMENTO_PERCH.massKilograms(24.0), 0.0041);
+        assertEquals(2.046, Species.CHINESE_SUCKER.massKilograms(54.0), 0.041);
+        assertEquals(0.002036, Species.PARADISE_FISH.massKilograms(5.5), 4.1E-5);
+        assertEquals(0.0003016, Species.WHITE_CLOUD_MOUNTAIN_MINNOW.massKilograms(3.0), 6E-6);
+        assertEquals(5.42, Species.YELLOWCHEEK.massKilograms(85.0), 0.11);
+        assertEquals(0.04081, Species.YELLOW_CATFISH.massKilograms(17.0), 0.00082);
+    }
+
+    @Test
+    void theLargestOfTheFourInlandRealmsStayWithinTheHeaviestOnRecord()
+    {
+        assertTrue(Species.EMPEROR_CICHLID.massKilograms(80.0) < 4.51);
+        assertTrue(Species.COHO_SALMON.massKilograms(108.0) < 15.21);
+        assertTrue(Species.PINK_SALMON.massKilograms(76.0) < 7.01);
+        assertTrue(Species.SACRAMENTO_PERCH.massKilograms(61.0) < 3.61);
+        assertTrue(Species.CHINESE_SUCKER.massKilograms(68.0) < 4.01);
+        assertTrue(Species.YELLOWCHEEK.massKilograms(200.0) < 40.1);
+        assertTrue(Species.YELLOW_CATFISH.massKilograms(34.5) < 0.301);
+    }
+
+    @Test
+    void grownMalesOfTheFourInlandRealmsWearTheirColours()
+    {
+        assertTrue(Species.SARDINE_CICHLID.isMale(10.0) && !Species.SARDINE_CICHLID.isMale(8.0));
+        assertTrue(Species.BOESEMANS_RAINBOWFISH.isMale(10.0) && !Species.BOESEMANS_RAINBOWFISH.isMale(7.0));
+        assertTrue(Species.COHO_SALMON.isMale(70.0) && !Species.COHO_SALMON.isMale(55.0));
+        assertTrue(Species.PINK_SALMON.isMale(55.0) && !Species.PINK_SALMON.isMale(45.0));
+        assertTrue(Species.CHINESE_SUCKER.isMale(62.0) && !Species.CHINESE_SUCKER.isMale(50.0));
+        assertTrue(Species.PARADISE_FISH.isMale(7.0) && !Species.PARADISE_FISH.isMale(5.0));
+    }
 }

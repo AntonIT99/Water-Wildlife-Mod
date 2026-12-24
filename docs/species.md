@@ -369,6 +369,26 @@
 | Greater blue-ringed octopus, *Hapalochlaena lunulata* | Warm Indo-Pacific | 5–15 cm with the arms, mostly around 10 | Alone on the bottom, venomous |
 | Common bottlenose dolphin, *Tursiops truncatus* | Temperate and warm seas | 190–350 cm, rarely to 380, mostly around 265 | Groups near the surface, comes up to breathe |
 | Bala shark, *Balantiocheilos melanopterus* | Tropical rivers and lakes of South East Asia | 10–35 cm, mostly around 22 | Shoals in open water by day |
+| Emperor cichlid, *Boulengerochromis microlepis* | Large, warm still waters: Lake Tanganyika | 18–80 cm, mostly around 52 | Alone or in small groups; hunts fish |
+| Cuckoo catfish, *Synodontis multipunctatus* | Large, warm still waters: Lake Tanganyika | 6–27.5 cm, mostly around 14 | In groups near the bottom |
+| Princess cichlid, *Neolamprologus brichardi* | Large, warm still waters: Lake Tanganyika | 3–9 cm, mostly around 7 | In shoals over rocks |
+| White-spotted cichlid, *Tropheus duboisi* | Large, warm still waters: Lake Tanganyika | 3.5–12 cm, mostly around 10 | Alone or in twos and threes, among rocks |
+| Sardine cichlid, *Cyprichromis leptosoma* | Large, warm still waters: Lake Tanganyika | 4–11 cm, mostly around 8.5 | In large shoals in open water |
+| Australian bass, *Percalates novemaculeatus* | Temperate rivers and lakes of Australia | 12–50 cm, rarely to 60, mostly around 27 | Alone or in twos and threes, at night |
+| Silver perch, *Bidyanus bidyanus* | Rivers and lakes of inland Australia, temperate to hot | 13–40 cm, mostly around 32 | In small shoals near the surface |
+| Spangled perch, *Leiopotherapon unicolor* | Hot rivers, lakes and swamps of Australia, also in deserts | 5–24 cm, rarely to 31, mostly around 14 | In small groups |
+| Boeseman's rainbowfish, *Melanotaenia boesemani* | Jungle lakes and streams of New Guinea | 3–12 cm, mostly around 8 | In shoals |
+| Purple-spotted gudgeon, *Mogurnda adspersa* | Still, slow and swampy waters of eastern Australia | 3–14 cm, mostly around 7.5 | Alone or in pairs near the bottom |
+| Coho salmon, *Oncorhynchus kisutch* | Cool rivers around the North Pacific, some lakes | 38–95 cm, rarely to 108, mostly around 61 | In small groups; leaps up waterfalls |
+| Pink salmon, *Oncorhynchus gorbuscha* | Cold rivers around the North Pacific | 36–64 cm, rarely to 76, mostly around 49 | In shoals |
+| Humpback chub, *Gila cypha* | Warm to hot rivers of the Colorado basin | 11–38 cm, rarely to 48, mostly around 28 | Young ones in small groups, large ones alone; at night |
+| Golden trout, *Oncorhynchus aguabonita* | Cold mountain streams and lakes of western North America | 8–30 cm, rarely to 71, mostly around 18 | Alone or in twos and threes |
+| Sacramento perch, *Archoplites interruptus* | Temperate lakes, swamps and slow rivers of western North America | 9–42 cm, rarely to 61, mostly around 24 | Alone or in twos and threes |
+| Chinese sucker, *Myxocyprinus asiaticus* | Large temperate rivers and lakes of China | 18–68 cm, mostly around 54 | In small groups near the bottom |
+| Paradise fish, *Macropodus opercularis* | Swamps, ponds and slow waters of temperate to warm East Asia | 2.5–8 cm, mostly around 5.5 | Alone; breathes at the surface |
+| White cloud mountain minnow, *Tanichthys albonubes* | Clear, slow streams and ponds of temperate East Asia | 2–4 cm, mostly around 3 | In shoals |
+| Yellowcheek, *Elopichthys bambusa* | Large temperate rivers and lakes of East Asia | 30–150 cm, rarely to 200, mostly around 85 | Alone; hunts fish near the surface |
+| Yellow catfish, *Tachysurus fulvidraco* | Temperate lakes, rivers and swamps of East Asia | 7–34.5 cm, mostly around 17 | In small groups near the bottom, at night |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/coho_salmon_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/coho_salmon_bucket_male"
+    }
+  ]
+}

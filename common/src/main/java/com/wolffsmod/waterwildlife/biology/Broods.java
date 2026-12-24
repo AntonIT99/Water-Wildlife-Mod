@@ -786,6 +786,46 @@ public final class Broods
         guessed(broods, "bottlenose_dolphin", SpawningPlace.OPEN_WATER, 9.00);
         // No published values looked up.
         guessed(broods, "bala_shark", SpawningPlace.OPEN_WATER, 1.50);
+        // Seriously Fish: mature after a little over two years; FishBase: digs its nests in sand and between stones.
+        published(broods, "emperor_cichlid", SpawningPlace.BOTTOM, 2.20);
+        // It slips its eggs among those that mouthbrooding cichlids take up from the ground, for which there is no word here; its age is an estimate.
+        guessed(broods, "cuckoo_catfish", SpawningPlace.BOTTOM, 1.50);
+        // FishBase: lays its eggs on rock, in holes; the age is an estimate after its size.
+        estimated(broods, "princess_cichlid", SpawningPlace.ROCK, 1.00);
+        // A mouthbrooder; the age is an estimate after its size.
+        estimated(broods, "white_spotted_cichlid", SpawningPlace.BOTTOM, 1.50);
+        // A mouthbrooder that spawns in open water, where the female catches the falling eggs; the age is an estimate after its size.
+        estimated(broods, "sardine_cichlid", SpawningPlace.OPEN_WATER, 1.00);
+        // Harris 1986: males from 3 years, females from 5 or 6; eggs that sink, in estuaries.
+        published(broods, "australian_bass", SpawningPlace.BOTTOM, 4.50);
+        // ACT Scientific Committee: males from 3 years, females from 5; its eggs drift.
+        published(broods, "silver_perch", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: over soft ground in the shallows, the male fans the eggs; the age is an estimate after its size.
+        estimated(broods, "spangled_perch", SpawningPlace.BOTTOM, 1.00);
+        // Rainbowfish hang their eggs on plants; the age is an estimate after the eastern rainbowfish.
+        estimated(broods, "boesemans_rainbowfish", SpawningPlace.PLANTS, 1.00);
+        // FishBase: on rock and wood, guarded by the male; the age is an estimate after its size.
+        estimated(broods, "purple_spotted_gudgeon", SpawningPlace.ROCK, 1.00);
+        // Buries its eggs in the gravel of rivers as all Pacific salmon do; the age is an estimate.
+        estimated(broods, "coho_salmon", SpawningPlace.BOTTOM, 3.00);
+        // FishBase: 18 months in the sea, then to the gravel of riffles; all come back at two years.
+        published(broods, "pink_salmon", SpawningPlace.BOTTOM, 2.00);
+        // US Fish and Wildlife Service: from 3 to 5 years; over cobble and boulders.
+        published(broods, "humpback_chub", SpawningPlace.BOTTOM, 4.00);
+        // California Department of Fish and Wildlife and FishBase: from 3 or 4 years; buries its eggs in gravel.
+        published(broods, "golden_trout", SpawningPlace.BOTTOM, 3.50);
+        // From 2 or 3 years; Crain and Moyle: near water plants, where the male guards a place.
+        published(broods, "sacramento_perch", SpawningPlace.PLANTS, 2.50);
+        // Males from 5 years, females from 6; that it uses gravel is an estimate after other suckers.
+        estimated(broods, "chinese_sucker", SpawningPlace.BOTTOM, 5.50);
+        // FishBase: under a nest of bubbles that the male guards, for which there is no word here; it floats among plants. The age is an estimate.
+        guessed(broods, "paradise_fish", SpawningPlace.PLANTS, 0.50);
+        // Scatters its eggs among plants; the age is an estimate after its size.
+        estimated(broods, "white_cloud_mountain_minnow", SpawningPlace.PLANTS, 0.50);
+        // Spawns in rivers in summer; mature at about 6 years. That its eggs drift as those of its relatives do is an estimate.
+        estimated(broods, "yellowcheek", SpawningPlace.OPEN_WATER, 6.00);
+        // Mature from one year on (Lake Ce); FishBase: the male digs a nest hole in clay and guards eggs and young.
+        published(broods, "yellow_catfish", SpawningPlace.BOTTOM, 1.50);
         return Map.copyOf(broods);
     }
 }

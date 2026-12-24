@@ -106,11 +106,19 @@ def main():
                 bridge.wait(60)
                 if sum(bridge.state().get('waters', {}).get('area', {}).values()) > 400:
                     break
+                # The spawner remembers for this long how dry the place was before the water came.
+                bridge.pass_time(6000)
+            bridge.command('time set noon')
             # The chunks around are new, and fish settle group by group.
             bridge.pass_time(400)
         if options.region:
             # What settled on arrival under the old one goes again.
             bridge.command(f'waterwildlife region set {options.region}')
+        if digger:
+            # Only who has just arrived finds fish as near as the banks of a pond are. Away and back again counts as that.
+            bridge.command(f'tp @s {place[0]} 140 {place[1]}')
+            bridge.wait(60)
+            bridge.command(f'tp @s {place[0]} {1 if digger is dig_cave else 62} {place[1]}')
         settle_in(bridge)
         report(bridge, f'{biome} at {place[0]} {place[1]}', options.species)
     if there:

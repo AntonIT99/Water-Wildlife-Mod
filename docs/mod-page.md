@@ -382,6 +382,26 @@ machines: just vanilla waters that feel alive.
 | Greater blue-ringed octopus, *Hapalochlaena lunulata* | Indo-Pacific | 5–15 cm |
 | Common bottlenose dolphin, *Tursiops truncatus* | Temperate and warm seas | 190–350 cm |
 | Bala shark, *Balantiocheilos melanopterus* | South East Asia | 10–35 cm |
+| Emperor cichlid, *Boulengerochromis microlepis* | Warm lakes of East Africa, in open water | 18–80 cm |
+| Cuckoo catfish, *Synodontis multipunctatus* | Warm lakes of East Africa, near the bottom | 6–28 cm |
+| Princess cichlid, *Neolamprologus brichardi* | Warm lakes of East Africa, over rocks | 3–9 cm |
+| White-spotted cichlid, *Tropheus duboisi* | Warm lakes of East Africa, among rocks | 3.5–12 cm |
+| Sardine cichlid, *Cyprichromis leptosoma* | Warm lakes of East Africa, in open water | 4–11 cm |
+| Australian bass, *Percalates novemaculeatus* | Temperate rivers and lakes of Australia, at night | 12–50 cm |
+| Silver perch, *Bidyanus bidyanus* | Rivers and lakes of inland Australia, near the surface | 13–40 cm |
+| Spangled perch, *Leiopotherapon unicolor* | Hot rivers, lakes and swamps of Australia | 5–24 cm |
+| Boeseman's rainbowfish, *Melanotaenia boesemani* | Jungle lakes and streams of New Guinea | 3–12 cm |
+| Purple-spotted gudgeon, *Mogurnda adspersa* | Still and slow waters of eastern Australia, near the bottom | 3–14 cm |
+| Coho salmon, *Oncorhynchus kisutch* | Cool rivers around the North Pacific | 38–95 cm |
+| Pink salmon, *Oncorhynchus gorbuscha* | Cold rivers around the North Pacific | 36–64 cm |
+| Humpback chub, *Gila cypha* | Warm to hot rivers of the Colorado basin, at night | 11–38 cm |
+| Golden trout, *Oncorhynchus aguabonita* | Cold streams and lakes of western North America | 8–30 cm |
+| Sacramento perch, *Archoplites interruptus* | Temperate lakes, swamps and slow rivers of western North America | 9–42 cm |
+| Chinese sucker, *Myxocyprinus asiaticus* | Large temperate rivers and lakes of China, near the bottom | 18–68 cm |
+| Paradise fish, *Macropodus opercularis* | Swamps, ponds and slow waters of East Asia | 2.5–8 cm |
+| White cloud mountain minnow, *Tanichthys albonubes* | Clear, slow streams and ponds of East Asia | 2–4 cm |
+| Yellowcheek, *Elopichthys bambusa* | Large temperate rivers and lakes of East Asia, near the surface | 30–150 cm |
+| Yellow catfish, *Tachysurus fulvidraco* | Temperate lakes, rivers and swamps of East Asia, near the bottom, at night | 7–35 cm |
 
 More are on the way.
 

@@ -202,6 +202,8 @@ Choosing the habitat:
   than 1.5, not 2, so fish of the jungle stop at 1.25.
 - **Group size** has to fit the limit of the guild, `Guild.usualLimit`, which all its species share. If a guild is full, do not cut the
   climate of a species: raise the limit of that guild.
+  A scarce species with a large smallest group is missing from most stretches of a river, for each has a whole group or none:
+  the salmon have 2.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
 - **A species that lives alone must not fill a water** because the seed left out the others of its guild there: one of
   the plentiful species of that climate needs a `commonness` of 1, as the herring has. One that is scarce everywhere, as a

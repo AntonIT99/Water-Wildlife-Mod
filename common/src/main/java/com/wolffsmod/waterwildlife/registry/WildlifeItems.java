@@ -1055,6 +1055,63 @@ public final class WildlifeItems
 
     public static final Supplier<Item> BALA_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("bala_shark_spawn_egg", WildlifeEntities.BALA_SHARK, Species.BALA_SHARK.scientificName(), 0xC9CEC8, 0x17171A);
 
+    public static final Supplier<Item> EMPEROR_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("emperor_cichlid_spawn_egg", WildlifeEntities.EMPEROR_CICHLID, Species.EMPEROR_CICHLID.scientificName(),
+        0xC9B25A, 0x3E4A3A);
+
+    public static final Supplier<Item> CUCKOO_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("cuckoo_catfish_spawn_egg", WildlifeEntities.CUCKOO_CATFISH, Species.CUCKOO_CATFISH.scientificName(), 0xD8B98A,
+        0x1E1714);
+
+    public static final Supplier<Item> PRINCESS_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("princess_cichlid_spawn_egg", WildlifeEntities.PRINCESS_CICHLID, Species.PRINCESS_CICHLID.scientificName(),
+        0xCDB79A, 0x6FA3C8);
+
+    public static final Supplier<Item> WHITE_SPOTTED_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("white_spotted_cichlid_spawn_egg", WildlifeEntities.WHITE_SPOTTED_CICHLID,
+        Species.WHITE_SPOTTED_CICHLID.scientificName(), 0x23252E, 0xE8E6D8);
+
+    public static final Supplier<Item> SARDINE_CICHLID_SPAWN_EGG = ItemRegistry.spawnEgg("sardine_cichlid_spawn_egg", WildlifeEntities.SARDINE_CICHLID, Species.SARDINE_CICHLID.scientificName(),
+        0x8C7F6E, 0xF0C22E);
+
+    public static final Supplier<Item> AUSTRALIAN_BASS_SPAWN_EGG = ItemRegistry.spawnEgg("australian_bass_spawn_egg", WildlifeEntities.AUSTRALIAN_BASS, Species.AUSTRALIAN_BASS.scientificName(),
+        0x6E6B3F, 0xC9B977);
+
+    public static final Supplier<Item> SILVER_PERCH_SPAWN_EGG = ItemRegistry.spawnEgg("silver_perch_spawn_egg", WildlifeEntities.SILVER_PERCH, Species.SILVER_PERCH.scientificName(), 0xB9C0C4,
+        0x59636B);
+
+    public static final Supplier<Item> SPANGLED_PERCH_SPAWN_EGG = ItemRegistry.spawnEgg("spangled_perch_spawn_egg", WildlifeEntities.SPANGLED_PERCH, Species.SPANGLED_PERCH.scientificName(), 0xA9A79A,
+        0xB5602E);
+
+    public static final Supplier<Item> BOESEMANS_RAINBOWFISH_SPAWN_EGG = ItemRegistry.spawnEgg("boesemans_rainbowfish_spawn_egg", WildlifeEntities.BOESEMANS_RAINBOWFISH,
+        Species.BOESEMANS_RAINBOWFISH.scientificName(), 0x3F5F8C, 0xF08A24);
+
+    public static final Supplier<Item> PURPLE_SPOTTED_GUDGEON_SPAWN_EGG = ItemRegistry.spawnEgg("purple_spotted_gudgeon_spawn_egg", WildlifeEntities.PURPLE_SPOTTED_GUDGEON,
+        Species.PURPLE_SPOTTED_GUDGEON.scientificName(), 0x8A6A52, 0xB23A5A);
+
+    public static final Supplier<Item> COHO_SALMON_SPAWN_EGG = ItemRegistry.spawnEgg("coho_salmon_spawn_egg", WildlifeEntities.COHO_SALMON, Species.COHO_SALMON.scientificName(), 0x7E8F96, 0xB3322E);
+
+    public static final Supplier<Item> PINK_SALMON_SPAWN_EGG = ItemRegistry.spawnEgg("pink_salmon_spawn_egg", WildlifeEntities.PINK_SALMON, Species.PINK_SALMON.scientificName(), 0x8C9A86, 0xD9A6A0);
+
+    public static final Supplier<Item> HUMPBACK_CHUB_SPAWN_EGG = ItemRegistry.spawnEgg("humpback_chub_spawn_egg", WildlifeEntities.HUMPBACK_CHUB, Species.HUMPBACK_CHUB.scientificName(), 0x8E9A93,
+        0xD98A4E);
+
+    public static final Supplier<Item> GOLDEN_TROUT_SPAWN_EGG = ItemRegistry.spawnEgg("golden_trout_spawn_egg", WildlifeEntities.GOLDEN_TROUT, Species.GOLDEN_TROUT.scientificName(), 0xE0A526,
+        0xC23A22);
+
+    public static final Supplier<Item> SACRAMENTO_PERCH_SPAWN_EGG = ItemRegistry.spawnEgg("sacramento_perch_spawn_egg", WildlifeEntities.SACRAMENTO_PERCH, Species.SACRAMENTO_PERCH.scientificName(),
+        0x7C7A5C, 0x2F3026);
+
+    public static final Supplier<Item> CHINESE_SUCKER_SPAWN_EGG = ItemRegistry.spawnEgg("chinese_sucker_spawn_egg", WildlifeEntities.CHINESE_SUCKER, Species.CHINESE_SUCKER.scientificName(), 0x5A3A3E,
+        0xC0574A);
+
+    public static final Supplier<Item> PARADISE_FISH_SPAWN_EGG = ItemRegistry.spawnEgg("paradise_fish_spawn_egg", WildlifeEntities.PARADISE_FISH, Species.PARADISE_FISH.scientificName(), 0x2E7F9E,
+        0xD2482C);
+
+    public static final Supplier<Item> WHITE_CLOUD_MOUNTAIN_MINNOW_SPAWN_EGG = ItemRegistry.spawnEgg("white_cloud_mountain_minnow_spawn_egg", WildlifeEntities.WHITE_CLOUD_MOUNTAIN_MINNOW,
+        Species.WHITE_CLOUD_MOUNTAIN_MINNOW.scientificName(), 0x8A7A4A, 0xD6452E);
+
+    public static final Supplier<Item> YELLOWCHEEK_SPAWN_EGG = ItemRegistry.spawnEgg("yellowcheek_spawn_egg", WildlifeEntities.YELLOWCHEEK, Species.YELLOWCHEEK.scientificName(), 0x9FA79A, 0xE2B33A);
+
+    public static final Supplier<Item> YELLOW_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("yellow_catfish_spawn_egg", WildlifeEntities.YELLOW_CATFISH, Species.YELLOW_CATFISH.scientificName(), 0xB99A3A,
+        0x3A3218);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1233,6 +1290,9 @@ public final class WildlifeItems
             GIANT_CUTTLEFISH_SPAWN_EGG, ROOSTERFISH_SPAWN_EGG, HAWKSBILL_TURTLE_SPAWN_EGG, SHARPSNOUT_SEABREAM_SPAWN_EGG, CHUM_SALMON_SPAWN_EGG, CANARY_ROCKFISH_SPAWN_EGG, BAT_RAY_SPAWN_EGG,
             COBIA_SPAWN_EGG, DUNGENESS_CRAB_SPAWN_EGG, ARCTIC_CHAR_SPAWN_EGG, BELUGA_WHALE_SPAWN_EGG, NARWHAL_SPAWN_EGG, HUMPBACK_WHALE_SPAWN_EGG, WEEDY_SEADRAGON_SPAWN_EGG, BLACK_CRAPPIE_SPAWN_EGG,
             LAKE_STURGEON_SPAWN_EGG, CARDINAL_TETRA_SPAWN_EGG, ELECTRIC_CATFISH_SPAWN_EGG, AFRICAN_BUTTERFLYFISH_SPAWN_EGG, GIANT_FRESHWATER_STINGRAY_SPAWN_EGG, ROHU_SPAWN_EGG, JAPANESE_EEL_SPAWN_EGG,
-            SPOTTED_SARATOGA_SPAWN_EGG, SOOTY_GRUNTER_SPAWN_EGG, GREATER_BLUE_RINGED_OCTOPUS_SPAWN_EGG, BOTTLENOSE_DOLPHIN_SPAWN_EGG, BALA_SHARK_SPAWN_EGG);
+            SPOTTED_SARATOGA_SPAWN_EGG, SOOTY_GRUNTER_SPAWN_EGG, GREATER_BLUE_RINGED_OCTOPUS_SPAWN_EGG, BOTTLENOSE_DOLPHIN_SPAWN_EGG, BALA_SHARK_SPAWN_EGG, EMPEROR_CICHLID_SPAWN_EGG,
+            CUCKOO_CATFISH_SPAWN_EGG, PRINCESS_CICHLID_SPAWN_EGG, WHITE_SPOTTED_CICHLID_SPAWN_EGG, SARDINE_CICHLID_SPAWN_EGG, AUSTRALIAN_BASS_SPAWN_EGG, SILVER_PERCH_SPAWN_EGG,
+            SPANGLED_PERCH_SPAWN_EGG, BOESEMANS_RAINBOWFISH_SPAWN_EGG, PURPLE_SPOTTED_GUDGEON_SPAWN_EGG, COHO_SALMON_SPAWN_EGG, PINK_SALMON_SPAWN_EGG, HUMPBACK_CHUB_SPAWN_EGG, GOLDEN_TROUT_SPAWN_EGG,
+            SACRAMENTO_PERCH_SPAWN_EGG, CHINESE_SUCKER_SPAWN_EGG, PARADISE_FISH_SPAWN_EGG, WHITE_CLOUD_MOUNTAIN_MINNOW_SPAWN_EGG, YELLOWCHEEK_SPAWN_EGG, YELLOW_CATFISH_SPAWN_EGG);
     }
 }

@@ -1299,6 +1299,280 @@ public class MoreSpecies
 
     public static final FieldNotes BALA_SHARK_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
+    /**
+     * FishBase, species 6008: up to 80 cm and 4.5 kg, mature from 40; the length-weight relationship is its estimate from related species.
+     * Elsewhere males of 90 cm are named, which it does not confirm. Grown ones hunt fish in small groups over open bottom. Usual length, both
+     * speeds, group size, activity and all numbers of the hunt are estimates. The sexes differ in size only.
+     */
+    public static final FishBiology EMPEROR_CICHLID = new FishBiology("Boulengerochromis microlepis", 60.0, 52.0, 18.0, 80.0, 0.01445, 2.99, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.144, 0.1, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.015, 1.0, 0.6)).withHeaviest(4.5);
+
+    /** Lake Tanganyika, over sand and open water. How plentiful it is, is an estimate. */
+    public static final Habitat EMPEROR_CICHLID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0), 0.7, 0.9, 2.5, 200, 3, 1.0, 85.0, 1, 4).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes EMPEROR_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, 85, Food.FISH);
+
+    /**
+     * FishBase, species 10489: up to 27.5 cm, over muddy bottoms down to 100 m, where it eats mostly snails; the length-weight relationship is its
+     * estimate from related species. Aquarium fish stay at about 15 cm. It is a brood parasite of mouthbrooding cichlids, which is left out.
+     * Smallest length, speeds and group size are estimates. The sexes hardly differ.
+     */
+    public static final FishBiology CUCKOO_CATFISH = new FishBiology("Synodontis multipunctatus", 15.0, 14.0, 6.0, 27.5, 0.01445, 2.91, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.182, 0.16, FishBiology.ONE_COLOUR, null);
+
+    /** Lake Tanganyika, from the shore to the deep mud. How plentiful it is, is an estimate. */
+    public static final Habitat CUCKOO_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0), 1.0, 0.9, 2.5, 60, 2, 1.0, 100.0, 3, 8).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes CUCKOO_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, 100, Food.MOLLUSCS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase: up to 9 cm, along rocky shores, where it takes plankton out of the water; the length-weight relationship is its estimate from
+     * related species. It lives in large shoals, and the older young help to raise the next brood, which is left out. Usual and smallest length,
+     * speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology PRINCESS_CICHLID = new FishBiology("Neolamprologus brichardi", 8.0, 7.0, 3.0, 9.0, 0.01445, 2.99, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.116, 0.166, FishBiology.ONE_COLOUR, null);
+
+    /** Rocky shores of northern Lake Tanganyika. How plentiful it is, is an estimate. */
+    public static final Habitat PRINCESS_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 0.9, 0.9, 2.5, 60, 2, 0.8, 25.0, 6, 14).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes PRINCESS_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * FishBase: up to 12 cm, on rocks down to 30 m, where it grazes algae; the length-weight relationship is its estimate from related species.
+     * Young ones are black with white spots and change into a blue head and a pale band; the length at which they do, how many are young, usual
+     * length, speeds and group size are estimates. The sexes look alike.
+     */
+    public static final FishBiology WHITE_SPOTTED_CICHLID = new FishBiology("Tropheus duboisi", 11.0, 10.0, 3.5, 12.0, 0.01862, 3.02, 1.0, 8.0, 0.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.17, 0.171, FishBiology.ONE_COLOUR, null).withYoungColours(6, 3.5, 4);
+
+    /** Rocky shores of Lake Tanganyika, somewhat deeper than its relatives. How plentiful it is, is an estimate. */
+    public static final Habitat WHITE_SPOTTED_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 0.75, 0.9, 2.5, 60, 2, 1.0, 30.0, 1, 3).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes WHITE_SPOTTED_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, 30, Food.PLANTS);
+
+    /**
+     * FishBase, species 8573: up to 11 cm, in shoals off rocky slopes, where it eats plankton; the length-weight relationship is its estimate from
+     * related species. Males are dark with blue fins and a yellow or blue tail, females plain silvery brown; from which length ours are males is
+     * an estimate, as are usual length, speeds and shoal size.
+     */
+    public static final FishBiology SARDINE_CICHLID = new FishBiology("Cyprichromis leptosoma", 10.0, 8.5, 4.0, 11.0, 0.01445, 2.99, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.19, 9.0, null);
+
+    /** Open water off the rocky slopes of Lake Tanganyika. How plentiful it is, is an estimate. */
+    public static final Habitat SARDINE_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 1.0, 0.9, 2.5, 100, 3, 1.0, 40.0, 10, 20).nativeTo(Realm.EAST_AFRICA);
+
+    public static final FieldNotes SARDINE_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON);
+
+    /**
+     * FishBase, species 6463: up to 60 cm; its length-weight relationship is an estimate from related species. Most wild ones have 20 to 30 cm.
+     * Tagged ones in the Lane Cove River were more active at night. It eats insects, crustaceans and fish. Females grow larger, but do not look
+     * different. Usual largest length, speeds, group size and the numbers of the hunt are estimates.
+     */
+    public static final FishBiology AUSTRALIAN_BASS = new FishBiology("Percalates novemaculeatus", 30.0, 27.0, 12.0, 50.0, 0.01122, 3.05, 0.7, 8.0, 0.0, 3, Activity.NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.153, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.015, 0.8, 0.6)).withGiants(60.0);
+
+    /** Coastal rivers of south-eastern Australia and their pools. How plentiful it is, is an estimate. */
+    public static final Habitat AUSTRALIAN_BASS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.5), 0.75, 0.45, 0.95, 80, 2, 0.6, 10.0, 1, 3)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes AUSTRALIAN_BASS_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase, species 12232: up to 40 cm without the tail fin, commonly 30; the length-weight relationship is its estimate from related species.
+     * New South Wales DPI: usually 30 to 40 cm and 0.5 to 1.5 kg. Ours stop at 40, because no source gives the length with the tail fin. It shoals
+     * near the surface. Smallest length, activity, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology SILVER_PERCH = new FishBiology("Bidyanus bidyanus", 35.0, 32.0, 13.0, 40.0, 0.01698, 2.99, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.141, 0.165, FishBiology.ONE_COLOUR, null);
+
+    /** Rivers of the Murray-Darling basin and lakes beside them. How plentiful it is, is an estimate. */
+    public static final Habitat SILVER_PERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.75, 0.45, 1.8, 100, 2, 0.4, 10.0, 3, 6)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes SILVER_PERCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase, up to 31 cm, from 5 to 44 °C, also in desert springs and in wheel ruts after rain; it eats insects, crustaceans, molluscs and
+     * plants. The length-weight relationship is its estimate from the body shape. Usual lengths, activity, speeds and group size are estimates.
+     * The sexes look alike.
+     */
+    public static final FishBiology SPANGLED_PERCH = new FishBiology("Leiopotherapon unicolor", 18.0, 14.0, 5.0, 24.0, 0.01259, 3.06, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.149, 0.174, FishBiology.ONE_COLOUR, null).withGiants(31.0);
+
+    /** Nearly every water of the hot north and the deserts of Australia. How plentiful it is, is an estimate. */
+    public static final Habitat SPANGLED_PERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.6), 0.95, 0.85, 2.5, 20, 1, 0.3, 6.0, 2, 5)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes SPANGLED_PERCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * FishBase: males up to 9 cm, females up to 7, both without the tail fin; the Australia New Guinea Fishes Association says up to 12, mostly
+     * below 10. The length-weight relationship is FishBase's estimate from the body shape. Males are blue in front and orange behind, females much
+     * duller; from which length ours are males is an estimate, as are speeds and shoal size.
+     */
+    public static final FishBiology BOESEMANS_RAINBOWFISH = new FishBiology("Melanotaenia boesemani", 9.0, 8.0, 3.0, 12.0, 0.01122, 3.04, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 15, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.113, 0.331, 8.5, null);
+
+    /** The Ajamaru Lakes of western New Guinea and streams nearby. How plentiful it is, is an estimate. */
+    public static final Habitat BOESEMANS_RAINBOWFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.4), 0.75, 0.91, 1.25, 40, 1, 0.3, 5.0, 6, 14)
+        .nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes BOESEMANS_RAINBOWFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase: up to 14 cm, commonly 7, mature from 4.5 to 4.9; it eats worms, insect larvae, crustaceans and small fish. The length-weight
+     * relationship is its estimate from related species. FishBase calls the sexes different, but photos show no more than brighter fins of
+     * courting males, so ours look alike. Activity, speeds and group size are estimates. Ours does not hunt.
+     */
+    public static final FishBiology PURPLE_SPOTTED_GUDGEON = new FishBiology("Mogurnda adspersa", 9.0, 7.5, 3.0, 14.0, 0.00741, 3.13, 0.7, 8.0, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.166, 0.262, FishBiology.ONE_COLOUR, null);
+
+    /** Slow and still waters with weeds and rocks in eastern Australia. How plentiful it is, is an estimate. */
+    public static final Habitat PURPLE_SPOTTED_GUDGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.6, WaterKind.SWAMP, 0.6), 1.0, 0.45, 1.25, 25, 1,
+        0.4, 5.0, 1, 2).nativeTo(Realm.OCEANIA);
+
+    public static final FieldNotes PURPLE_SPOTTED_GUDGEON_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase: up to 108 cm and 15.2 kg, commonly 60 to 71. Spawning males turn red with a hooked jaw. The fish of the game are on their way to
+     * the spawning grounds; that they die afterwards is left out. From which length males show their dress, usual lengths, speeds, group size and
+     * frightened leaps are estimates. Up waterfalls it is commonly said to leap 2.2 m.
+     */
+    public static final FishBiology COHO_SALMON = new FishBiology("Oncorhynchus kisutch", 65.0, 61.0, 38.0, 95.0, 0.01047, 3.04, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.116, 0.147, 63.0, null).withGiants(108.0).withHeaviest(15.2).withLeap(0.2, 1.0).withClimb(3.6, 2.2);
+
+    /** Small, cool coastal rivers around the North Pacific. Not in the sea, where its spawning dress would be wrong. How plentiful it is, is an estimate. */
+    public static final Habitat COHO_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.3), 0.7, -0.2, 0.8, 100, 1, 0.5, 15.0, 2, 6)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA, Realm.SIBERIA).withAtMost(0.5);
+
+    public static final FieldNotes COHO_SALMON_NOTES = new FieldNotes(0, 250, Food.CRUSTACEANS, Food.CEPHALOPODS, Food.FISH);
+
+    /**
+     * FishBase: up to 76 cm and 7 kg, commonly 50.5; it matures at 40 to 50 cm and never grows older than 3 years. Spawning males have a high hump
+     * and a hooked jaw. The fish of the game are on their way to the spawning grounds; that they die afterwards is left out. From which length
+     * males show their hump, usual lengths, speeds, group size and frightened leaps are estimates. It leaps badly, so it does not climb
+     * waterfalls.
+     */
+    public static final FishBiology PINK_SALMON = new FishBiology("Oncorhynchus gorbuscha", 52.0, 49.0, 36.0, 64.0, 0.01148, 3.08, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 14, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.15, 50.5, null).withGiants(76.0).withHeaviest(7.0).withLeap(0.1, 0.8);
+
+    /** Cold, short rivers around the North Pacific, close to the coast. Not in the sea, where its spawning dress would be wrong. How plentiful it is, is an estimate. */
+    public static final Habitat PINK_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0), 0.7, -0.3, 0.6, 120, 1, 0.5, 12.0, 2, 8)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA, Realm.SIBERIA).withAtMost(0.5);
+
+    public static final FieldNotes PINK_SALMON_NOTES = new FieldNotes(0, 250, Food.PLANKTON, Food.CRUSTACEANS, Food.CEPHALOPODS, Food.FISH);
+
+    /**
+     * FishBase, species 2762: up to 38 cm, commonly 25; the US Fish and Wildlife Service names 1.5 feet, about 48 cm. The length-weight
+     * relationship is FishBase's estimate from related species. Grown ones come to the banks at night and spend the day in deep pools (US
+     * Geological Survey). Usual length, speeds, group size and from which length it swims alone are estimates. Males only grow small tubercles,
+     * which are left out.
+     */
+    public static final FishBiology HUMPBACK_CHUB = new FishBiology("Gila cypha", 32.0, 28.0, 11.0, 38.0, 0.01148, 3.03, 1.2, 9.0, 20.0, 4, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.122, 0.131, FishBiology.ONE_COLOUR, null).withGiants(48.0);
+
+    /** Swift, rocky canyons of the Colorado River and their pools. How plentiful it is, is an estimate. */
+    public static final Habitat HUMPBACK_CHUB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0), 0.7, 0.7, 2.5, 100, 2, 0.8, 15.0, 1, 4).nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes HUMPBACK_CHUB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase: up to 71 cm and 5 kg, commonly 29.8; giants came from lakes. In its native streams it stays small. It lives above 2100 m in clear,
+     * cool headwaters. The length-weight relationship is FishBase's. Usual lengths, group size, speeds and leaps are estimates. Grown ones keep
+     * the marks of young trout. The sexes hardly differ.
+     */
+    public static final FishBiology GOLDEN_TROUT = new FishBiology("Oncorhynchus aguabonita", 22.0, 18.0, 8.0, 30.0, 0.00955, 3.03, 0.9, 10.0, 18.0, 3, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.123, 0.124, FishBiology.ONE_COLOUR, null).withGiants(71.0).withLeap(0.3, 0.5);
+
+    /** Headwaters and lakes high in the Sierra Nevada. How plentiful it is, is an estimate. */
+    public static final Habitat GOLDEN_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.7, -0.3, 0.6, 30, 1, 0.3, 8.0, 1, 3)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes GOLDEN_TROUT_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 3362: commonly 30 cm; it names 73 cm, but Crain and Moyle's review gives 61 cm and 3.6 kg, so ours stop there. The length-
+     * weight relationship is FishBase's. It eats insects and crustaceans, and fish when large. Usual lengths, activity, speeds, group size and the
+     * numbers of the hunt are estimates. Breeding males are only somewhat darker.
+     */
+    public static final FishBiology SACRAMENTO_PERCH = new FishBiology("Archoplites interruptus", 25.0, 24.0, 9.0, 42.0, 0.01259, 3.05, 0.6, 7.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.14, 0.217, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.015, 0.8, 0.6)).withGiants(61.0).withHeaviest(3.6);
+
+    /** Weedy sloughs, slow rivers and lakes of the Central Valley of California. How plentiful it is, is an estimate. */
+    public static final Habitat SACRAMENTO_PERCH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.5), 0.85, 0.4, 1.0, 50, 1, 0.5, 10.0, 1,
+        3).nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes SACRAMENTO_PERCH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase, species 12304: up to 68 cm and 4 kg; the length-weight relationship is its estimate from related species. 135 cm and 40 kg are
+     * named elsewhere, but not confirmed by it, so they are left out. Young ones have three dark bands and a sail for a back fin and lose both at
+     * 30 to 36 cm. Grown males are red, females dark purple with a reddish band. From which length ours are males, how many are young, usual
+     * length, activity, speeds and group size are estimates.
+     */
+    public static final FishBiology CHINESE_SUCKER = new FishBiology("Myxocyprinus asiaticus", 60.0, 54.0, 18.0, 68.0, 0.01023, 3.06, 0.8, 6.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.07, 57.0, null).withHeaviest(4.0).withYoungColours(33.0, 18.0, 5);
+
+    /** The Yangtze, its large tributaries and lakes. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_SUCKER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 1.0, 0.4, 1.0, 150, 2, 0.8, 15.0, 2, 4)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes CHINESE_SUCKER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * FishBase, species 4777: up to 6.7 cm without the tail fin, commonly 5.5; Seriously Fish names 8. The length-weight relationship is
+     * FishBase's. It has to breathe air and lives even in rice fields and ditches; males fight. They have longer fins and stronger colours; from
+     * which length ours are males is an estimate, as are speeds and the time between two breaths.
+     */
+    public static final FishBiology PARADISE_FISH = new FishBiology("Macropodus opercularis", 7.0, 5.5, 2.5, 8.0, 0.01288, 2.97, 0.8, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.122, 0.274, 5.8, null, FishBiology.NOT_VENOMOUS, 150);
+
+    /** Rice fields, ditches, ponds and slow streams from southern China to Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat PARADISE_FISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 0.6, WaterKind.STILL, 0.5, WaterKind.RIVER, 0.2), 0.8, 0.65, 1.25, 12, 1, 0.1, 3.0, 1, 1)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes PARADISE_FISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase: up to 4 cm, in clean, slow streams among plants; it survives 5 °C. The length-weight relationship is its estimate from related
+     * species. Usual and smallest length, speeds and shoal size are estimates. Males are only slimmer and somewhat brighter.
+     */
+    public static final FishBiology WHITE_CLOUD_MOUNTAIN_MINNOW = new FishBiology("Tanichthys albonubes", 3.5, 3.0, 2.0, 4.0, 0.01023, 3.08, 2.5, 14.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.138, FishBiology.ONE_COLOUR, null);
+
+    /** Clear, slow streams of southern China and northern Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat WHITE_CLOUD_MOUNTAIN_MINNOW_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.5), 0.75, 0.6, 1.0, 12, 1, 0.2, 2.5, 8, 18)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes WHITE_CLOUD_MOUNTAIN_MINNOW_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase: up to 2 m and 40 kg, mature from about 90 cm; the length-weight relationship is FishBase's. A fast hunter of other fish. Usual
+     * lengths, that it lives alone, activity, speeds and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology YELLOWCHEEK = new FishBiology("Elopichthys bambusa", 90.0, 85.0, 30.0, 150.0, 0.00676, 3.06, 1.0, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.117, 0.113, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.02, 1.2, 0.6)).withGiants(200.0).withHeaviest(40.0);
+
+    /** Large rivers and their floodplain lakes from the Amur to the Red River. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOWCHEEK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8), 0.6, 0.2, 1.0, 300, 2, 0.5, 12.0, 1, 1).nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes YELLOWCHEEK_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH);
+
+    /**
+     * FishBase, species 28052: up to 34.5 cm and 300 g; the length-weight relationship is FishBase's. It eats insects, molluscs and sometimes fish
+     * on the bottom. In Lake Ce it matures at one year. That it is active at night as its relatives are, usual and smallest length, speeds and
+     * group size are estimates. Males grow larger, but do not look different.
+     */
+    public static final FishBiology YELLOW_CATFISH = new FishBiology("Tachysurus fulvidraco", 22.0, 17.0, 7.0, 34.5, 0.01072, 2.91, 0.6, 7.0, FishBiology.NEVER_SOLITARY, 4, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.147, FishBiology.ONE_COLOUR, null).withHeaviest(0.3);
+
+    /** Rivers and lakes from the Amur to Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOW_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.5), 0.9, 0.15, 1.0, 50, 1, 0.8, 12.0,
+        1, 4).nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes YELLOW_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.FISH);
+
     MoreSpecies()
     {}
 }

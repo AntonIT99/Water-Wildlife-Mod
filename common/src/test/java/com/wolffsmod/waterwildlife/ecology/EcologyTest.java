@@ -1158,4 +1158,48 @@ class EcologyTest
         assertTrue(Species.ARCTIC_CHAR_HABITAT.accepts(WaterKind.STILL, 0.0, 1000) && !Species.ARCTIC_CHAR_HABITAT.accepts(WaterKind.STILL, 0.8, 1000));
         assertTrue(Species.CHUM_SALMON_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.CHUM_SALMON_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
     }
+
+    @Test
+    void moreCichlidsOfLakeTanganyikaKeepToWarmStillWater()
+    {
+        for (Habitat habitat : List.of(Species.EMPEROR_CICHLID_HABITAT, Species.CUCKOO_CATFISH_HABITAT, Species.PRINCESS_CICHLID_HABITAT, Species.WHITE_SPOTTED_CICHLID_HABITAT,
+            Species.SARDINE_CICHLID_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.STILL, 1.25, 1000) && habitat.isNativeTo(Set.of(Realm.EAST_AFRICA)));
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.76, 1000) || habitat.accepts(WaterKind.RIVER, 1.25, 1000) || habitat.isNativeTo(Set.of(Realm.AFRICA)));
+        }
+    }
+
+    @Test
+    void fishOfAustraliaShareTheirContinentByClimate()
+    {
+        for (Habitat habitat : List.of(Species.AUSTRALIAN_BASS_HABITAT, Species.SILVER_PERCH_HABITAT, Species.PURPLE_SPOTTED_GUDGEON_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.5, 1000) && !habitat.accepts(WaterKind.RIVER, 0.25, 1000) && !habitat.accepts(WaterKind.STILL, 2.0, 1000));
+        for (Habitat habitat : List.of(Species.SPANGLED_PERCH_HABITAT, Species.BOESEMANS_RAINBOWFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.STILL, 1.0, 1000) && !habitat.accepts(WaterKind.STILL, 0.8, 1000));
+        assertTrue(Species.SPANGLED_PERCH_HABITAT.accepts(WaterKind.RIVER, 1.6, 1000) && !Species.BOESEMANS_RAINBOWFISH_HABITAT.accepts(WaterKind.RIVER, 1.6, 1000));
+    }
+
+    @Test
+    void fishOfWesternNorthAmericaGoFromColdCreeksToDesertCanyons()
+    {
+        for (Habitat habitat : List.of(Species.COHO_SALMON_HABITAT, Species.PINK_SALMON_HABITAT, Species.GOLDEN_TROUT_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.25, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000) || habitat.accepts(WaterKind.SEA, 0.25, 1000));
+        }
+        assertTrue(Species.HUMPBACK_CHUB_HABITAT.accepts(WaterKind.RIVER, 1.6, 1000) && !Species.HUMPBACK_CHUB_HABITAT.accepts(WaterKind.RIVER, 0.5, 1000));
+        assertTrue(Species.SACRAMENTO_PERCH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && !Species.SACRAMENTO_PERCH_HABITAT.accepts(WaterKind.STILL, 0.25, 1000));
+    }
+
+    @Test
+    void fishOfEastAsiaRefuseTheDesertAndTheTaiga()
+    {
+        for (Habitat habitat : List.of(Species.CHINESE_SUCKER_HABITAT, Species.PARADISE_FISH_HABITAT, Species.WHITE_CLOUD_MOUNTAIN_MINNOW_HABITAT, Species.YELLOWCHEEK_HABITAT,
+            Species.YELLOW_CATFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.isNativeTo(Set.of(Realm.EAST_ASIA)));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.1, 1000) || habitat.accepts(WaterKind.RIVER, 1.6, 1000));
+        }
+    }
 }
