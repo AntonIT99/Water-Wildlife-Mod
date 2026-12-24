@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
+import com.wolffsmod.waterwildlife.biology.Stun;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -28,12 +29,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
@@ -79,6 +82,11 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private static final float PRICK = 1.0F;
     /** Between two pricks by the same animal, or staying close would hurt far more than the venom. */
     private static final int PRICK_INTERVAL = 40;
+    /** From so far away whoever strikes an electric fish in the water feels it, in blocks. */
+    private static final double SHOCK_RANGE = 3.0;
+    /** How long the muscles of whoever got a shock fail, in ticks. */
+    private static final int CRAMP = 40;
+    private static final int SPARKS = 12;
     public static final double STARTLE_RADIUS = 4.0;
     /** The least part of an item that it eats. */
     private static final double SMALLEST_BITE = 0.1;
@@ -112,6 +120,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private int satedTicks;
     private int heldTicks;
     private int untilPrick;
+    private int stunnedTicks;
     private int breathTicks;
     /** Client only: for how long its breath still leaves the blowhole. */
     private int blowTicks;
@@ -547,6 +556,9 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         // A weapon keeps the spines at a distance, a bare hand does not.
         if (hurt && source.getDirectEntity() instanceof Player player && player.getMainHandItem().isEmpty())
             prick(player);
+        // Water conducts, so that a sword is no help here.
+        if (hurt && source.getDirectEntity() instanceof LivingEntity attacker && attacker.distanceTo(this) < SHOCK_RANGE)
+            shock(attacker);
         return hurt;
     }
 
@@ -563,6 +575,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void playerTouch(Player player)
     {
         super.playerTouch(player);
+        if (biology().stun() != null && getBoundingBox().intersects(player.getBoundingBox()))
+            shock(player);
         if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox())
             && (biology().body() != BodyPlan.RAY || isUnderFoot(player)))
             prick(player);
@@ -580,6 +594,62 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
             return;
         this.untilPrick = PRICK_INTERVAL;
         player.addEffect(new MobEffectInstance(MobEffects.POISON, (int) (biology().venom() * TICKS_PER_SECOND)), this);
+    }
+
+    // ---- shocks and blows
+
+    /** Whether the player lets animals bite and shock in this world. */
+    public boolean mayHarm()
+    {
+        return WildlifeConfig.animalsBite() && level().getDifficulty() != Difficulty.PEACEFUL;
+    }
+
+    /** Defends itself with its electric organs, if it has any. The organs need a while to recover. */
+    private void shock(LivingEntity other)
+    {
+        Stun stun = biology().stun();
+        if (stun == null || stun.means() != Stun.Means.SHOCK || level().isClientSide() || this.untilPrick > 0 || !isAlive() || isCaught() || !isInWater() || !other.isInWater() || !mayHarm())
+            return;
+        this.untilPrick = PRICK_INTERVAL;
+        double harm = stun.harm(length() / biology().typicalLength()) * WildlifeConfig.biteStrength();
+        if (!other.hurt(damageSources().mobAttack(this), (float) harm))
+            return;
+        showStun(other.getBoundingBox().getCenter());
+        if (other instanceof WildAnimal animal)
+            animal.stun(stun.seconds());
+        else
+        {
+            other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CRAMP, 3), this);
+            other.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, CRAMP), this);
+        }
+    }
+
+    /** For all to see and hear where it stuns something. */
+    public void showStun(Vec3 at)
+    {
+        if (biology().stun() == null || !(level() instanceof ServerLevel level))
+            return;
+        boolean electric = biology().stun().means() == Stun.Means.SHOCK;
+        double spread = electric ? 0.25 * lengthInBlocks() : 0.1 * lengthInBlocks();
+        level.sendParticles(electric ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.BUBBLE, at.x, at.y, at.z, electric ? SPARKS : 4 * SPARKS, spread, spread, spread, 0.1);
+        if (electric)
+            playSound(SoundEvents.REDSTONE_TORCH_BURNOUT, 0.3F, 1.8F);
+        else
+            playSound(SoundEvents.DOLPHIN_SPLASH, 1.0F, 0.6F);
+    }
+
+    /** It cannot move for so many seconds. */
+    public void stun(double seconds)
+    {
+        this.stunnedTicks = Math.max(this.stunnedTicks, (int) (seconds * TICKS_PER_SECOND));
+        halt();
+        // The game stops a helpless animal's swimming ahead by itself, but not its rising and sinking.
+        setYya(0.0F);
+    }
+
+    public boolean isStunned()
+    {
+        return this.stunnedTicks > 0;
     }
 
     // ---- hunting
@@ -632,7 +702,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     protected boolean isImmobile()
     {
-        return isCaught() || super.isImmobile();
+        return isCaught() || isStunned() || super.isImmobile();
     }
 
     @Override
@@ -773,6 +843,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
             this.heldTicks--;
         if (this.untilPrick > 0)
             this.untilPrick--;
+        if (this.stunnedTicks > 0)
+            this.stunnedTicks--;
         if (this.breathTicks > 0 && (this.tickCount % CALM == 0 || !biology().activity().isResting(level())))
             this.breathTicks--;
         if (level() instanceof ServerLevel level)

@@ -121,8 +121,9 @@ public final class WildlifeConfig
             .define("speciesCanDieOut", false);
         builder.pop();
         builder.comment("No animal of this mod goes after players. Some bite once when they are hurt, cornered or pressed on in spite of a warning.").push("defence");
-        ANIMALS_BITE = builder.comment("If false, they only warn and flee. On Peaceful they never bite.").define("animalsBite", true);
-        BITE_STRENGTH = builder.comment("How strong bites are: 2 is twice as strong. At 1 a shark of 130 kg takes four hearts of a player without armour, and most others far less.")
+        ANIMALS_BITE = builder.comment("If false, they only warn and flee, and electric fish give no shocks to players. On Peaceful they never bite or shock.").define("animalsBite", true);
+        BITE_STRENGTH = builder
+            .comment("How strong bites and electric shocks are: 2 is twice as strong. At 1 a shark of 130 kg takes four hearts of a player without armour, and most others far less.")
             .defineInRange("biteStrength", 1.0, 0.0, 10.0);
         builder.pop();
         builder.push("fieldGuide");

@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.Hunting;
+import com.wolffsmod.waterwildlife.biology.Stun;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -31,15 +32,21 @@ public class HuntGoal extends Goal
     private static final double SIGHT = 10.0;
     /** One that lies on the bottom lets its prey come and does not go after it. */
     private static final double SIGHT_OF_RESTING = 2.5;
+    /** A whale of six metres needs that much way to aim. */
+    private static final double SIGHT_OF_HUGE = 16.0;
     /** At this multiple of its sight a prey is lost. */
     private static final double LOST = 1.4;
     private static final int LONGEST_STALK = 600;
     /** Farther from its leader, one of a shoal lets the prey go, well before {@link ShoalGoal} would lose the shoal. */
     private static final double FARTHEST_FROM_SHOAL = 11.0;
+    /** The same of very long animals, in body lengths. */
+    private static final double FARTHEST_FROM_POD = 3.0;
     /** It swims up at this multiple of its cruising speed, and creeps once it is this many strikes away. */
     private static final double APPROACH = 2.5;
     private static final double CREEPING_DISTANCE = 2.5;
     private static final int LONGEST_STRIKE = 16;
+    /** Tonnes take longer to get there, and what they have stunned waits. */
+    private static final int LONGEST_STRIKE_OF_HUGE = 60;
     private static final int LONGEST_MISS = 5;
     private static final int HOLD = 50;
     private static final int TURN = 15;
@@ -69,7 +76,7 @@ public class HuntGoal extends Goal
     {
         this.fish = fish;
         this.hunting = hunting;
-        this.sight = fish.biology().swimStyle() == SwimStyle.RESTING ? SIGHT_OF_RESTING : SIGHT;
+        this.sight = fish.biology().swimStyle() == SwimStyle.RESTING ? SIGHT_OF_RESTING : fish.biology().isHuge() ? SIGHT_OF_HUGE : SIGHT;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -80,8 +87,13 @@ public class HuntGoal extends Goal
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
         this.prey = this.fish.level().getEntitiesOfClass(WildAnimal.class, this.fish.getBoundingBox().inflate(this.sight), this::isPrey).stream()
-            .sorted(Comparator.comparingDouble(this.fish::distanceToSqr)).limit(MOST_LOOKED_AT).filter(this.fish::hasLineOfSight).findFirst().orElse(null);
+            .sorted(Comparator.comparingDouble(this.fish::distanceToSqr)).limit(MOST_LOOKED_AT).filter(this::isWithinReach).findFirst().orElse(null);
         return this.prey != null;
+    }
+
+    private boolean isWithinReach(WildAnimal other)
+    {
+        return this.fish.hasLineOfSight(other) && (!this.fish.biology().isHuge() || OpenWater.isClearWay(this.fish, middle(other)));
     }
 
     private boolean isPrey(WildAnimal other)
@@ -164,6 +176,7 @@ public class HuntGoal extends Goal
         if (way.length() <= this.hunting.strikeDistance() * this.fish.lengthInBlocks() && way.normalize().dot(this.fish.heading()) > AIM && this.fish.hasLineOfSight(target))
         {
             this.missed = null;
+            stun(target);
             if (this.fish.getRandom().nextDouble() >= this.hunting.strikeSuccess())
             {
                 this.missed = target.position();
@@ -183,7 +196,23 @@ public class HuntGoal extends Goal
     private boolean isLeftBehind()
     {
         WildFish leader = this.fish.leader();
-        return leader != null && leader.distanceToSqr(this.fish) > Mth.square(FARTHEST_FROM_SHOAL);
+        double farthest = this.fish.biology().isHuge() ? FARTHEST_FROM_POD * this.fish.lengthInBlocks() : FARTHEST_FROM_SHOAL;
+        return leader != null && leader.distanceToSqr(this.fish) > Mth.square(farthest);
+    }
+
+    /** With a shock or a slap of the tail, if it is one that does so. Those next to its prey are hit too. */
+    private void stun(WildAnimal target)
+    {
+        Stun stun = this.fish.biology().stun();
+        if (stun == null)
+            return;
+        double reach = stun.reach() * this.fish.lengthInBlocks();
+        for (WildAnimal other : this.fish.level().getEntitiesOfClass(WildAnimal.class, target.getBoundingBox().inflate(reach), this::isPrey))
+        {
+            if (other == target || other.distanceTo(target) < reach)
+                other.stun(stun.seconds());
+        }
+        this.fish.showStun(middle(target));
     }
 
     private void strike(WildAnimal target)
@@ -208,7 +237,7 @@ public class HuntGoal extends Goal
             enter(Phase.HOLD);
             return;
         }
-        if (this.phaseTicks > LONGEST_STRIKE)
+        if (this.phaseTicks > (this.fish.biology().isHuge() ? LONGEST_STRIKE_OF_HUGE : LONGEST_STRIKE))
         {
             alarm(target);
             giveUp(PAUSE_AFTER_MISS);

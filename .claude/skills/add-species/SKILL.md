@@ -79,6 +79,7 @@ Search the web for what is still missing. The code needs:
 | Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | Whether it bites people who hurt or corner it, and whether it warns them; only with a source | `withDefence` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
+| Whether it stuns its prey, shoots insects off plants or cleans other fish | `.withStun(Stun.shock(…))` or `Stun.tail(…)`, `.withSpit(range)`, `.withCleaning()`; see `docs/behaviour.md` |
 | River, still water, swamp, coast, open or deep sea, cave; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `GIANT` from about 5 m on, `SHARK` for large sharks below that, which are few and come on top of the others, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |

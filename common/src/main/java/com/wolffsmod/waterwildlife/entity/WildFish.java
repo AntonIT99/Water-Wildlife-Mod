@@ -11,6 +11,7 @@ import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
+import com.wolffsmod.waterwildlife.entity.ai.CleanGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ClimbGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
@@ -25,6 +26,7 @@ import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
 import com.wolffsmod.waterwildlife.entity.ai.PaceGoal;
+import com.wolffsmod.waterwildlife.entity.ai.PoseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ReturnGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RoamGoal;
@@ -32,6 +34,7 @@ import com.wolffsmod.waterwildlife.entity.ai.RoveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
+import com.wolffsmod.waterwildlife.entity.ai.SpitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.Waterfall;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import org.jetbrains.annotations.Nullable;
@@ -80,6 +83,10 @@ public abstract class WildFish extends WildAnimal
     private static final double WEIGHT = 0.015;
     /** What looks out of the ground of one that has dug itself in, as a share of its height. */
     private static final double LOOKS_OUT = 0.4;
+    /** How long a fish that is cleaned has to be, in lengths of the cleaner. */
+    private static final double LEAST_CLIENT = 1.5;
+    /** Three minutes. An estimate: some fish have themselves cleaned over a hundred times a day. */
+    private static final int STAYS_CLEAN = 3600;
 
     @Nullable
     private WildFish leader;
@@ -99,6 +106,10 @@ public abstract class WildFish extends WildAnimal
     /** The bait it has come to look at. */
     @Nullable
     private Bait bait;
+    @Nullable
+    private WildFish cleaner;
+    /** By its own count of ticks. */
+    private int cleanUntil;
 
     protected WildFish(EntityType<? extends WildFish> type, Level level)
     {
@@ -138,6 +149,12 @@ public abstract class WildFish extends WildAnimal
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
         this.goalSelector.addGoal(3, new FeedGoal(this));
+        if (biology().spit() != null)
+            this.goalSelector.addGoal(3, new SpitGoal(this, biology().spit()));
+        if (biology().cleans())
+            this.goalSelector.addGoal(3, new CleanGoal(this));
+        else if (hasUseForCleaners())
+            this.goalSelector.addGoal(3, new PoseGoal(this));
         if (biology().climb() != null)
             this.goalSelector.addGoal(3, new ClimbGoal(this, biology().climb()));
         // Garden eels court from burrow to burrow, without leaving them.
@@ -246,7 +263,7 @@ public abstract class WildFish extends WildAnimal
         // Each of a shoal frightens the others too, so one danger comes to its ears several times.
         boolean surprised = threat() == null;
         super.frighten(from);
-        if (surprised && this.leaping != null)
+        if (surprised && this.leaping != null && !isStunned())
             this.leaping.startle();
         if (biology().body() == BodyPlan.PUFFER && isInWater() && !isCaught())
         {
@@ -301,6 +318,46 @@ public abstract class WildFish extends WildAnimal
     public void lure(Bait newBait)
     {
         this.bait = newBait;
+    }
+
+    // ---- cleaning
+
+    /** Whether its kind can wait at a cleaning station: those that swim freely and can stop. */
+    private boolean hasUseForCleaners()
+    {
+        return biology().body() == BodyPlan.FISH && !biology().isHuge() && (biology().swimStyle() == SwimStyle.CRUISING || biology().swimStyle() == SwimStyle.LURKING);
+    }
+
+    /** Whether it would come now if this one offered to clean it. */
+    public boolean wantsCleaning(WildFish offering)
+    {
+        return hasUseForCleaners() && (this.cleaner == null || !this.cleaner.isAlive()) && this.tickCount >= this.cleanUntil && length() >= LEAST_CLIENT * offering.length() && isAlive() && isInWater()
+            && !isCaught() && !isStunned() && threat() == null && posture() == Posture.FREE && bait() == null && !needsAir() && !biology().activity().isResting(level()) && !isHunting();
+    }
+
+    /** The one it holds still for, or null. */
+    @Nullable
+    public WildFish cleaner()
+    {
+        return this.cleaner;
+    }
+
+    public void visit(@Nullable WildFish newCleaner)
+    {
+        this.cleaner = newCleaner;
+    }
+
+    /** It is rid of its parasites, which does it good, and does not come back for a while. */
+    public void cleaned()
+    {
+        this.cleaner = null;
+        this.cleanUntil = this.tickCount + STAYS_CLEAN;
+        heal(1.0F);
+    }
+
+    public boolean isClean()
+    {
+        return this.tickCount < this.cleanUntil;
     }
 
     // ---- movement

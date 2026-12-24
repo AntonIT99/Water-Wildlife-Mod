@@ -17,15 +17,20 @@ package com.wolffsmod.waterwildlife.biology;
 public record Hunting(double smallestPrey, double largestPrey, double dailyRation, double strikeDistance, double strikeSuccess)
 {
     private static final int TICKS_PER_DAY = 24000;
+    /**
+     * Between two meals, in ticks. A dolphin would need another fish every half minute, and a school of them would soon have emptied the
+     * water around a player, where each animal stands for many.
+     */
+    private static final int SHORTEST_MEAL = 2400;
 
     public boolean suits(double hunterLength, double preyLength)
     {
         return preyLength >= this.smallestPrey * hunterLength && preyLength <= this.largestPrey * hunterLength;
     }
 
-    /** How long a meal lasts, in ticks: a large one for days. */
+    /** How long a meal lasts, in ticks: a large one for days, a tiny one for two minutes. */
     public int satedTicks(double hunterMass, double preyMass)
     {
-        return (int) (preyMass / hunterMass / this.dailyRation * TICKS_PER_DAY);
+        return Math.max(SHORTEST_MEAL, (int) (preyMass / hunterMass / this.dailyRation * TICKS_PER_DAY));
     }
 }

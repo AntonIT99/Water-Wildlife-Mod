@@ -29,6 +29,14 @@ class HuntingTest
     }
 
     @Test
+    void aWhaleRestsBetweenTwoSmallFish()
+    {
+        assertEquals(2400, Species.ORCA.hunting().satedTicks(Species.ORCA.massKilograms(600.0), 0.25));
+        assertTrue(Species.ORCA.hunting().suits(600.0, 30.0));
+        assertFalse(Species.BOTTLENOSE_DOLPHIN.hunting().suits(265.0, 100.0));
+    }
+
+    @Test
     void aCrabIsWorthItsWeightAndNotItsWidth()
     {
         // 44 g, as a roach of that length.

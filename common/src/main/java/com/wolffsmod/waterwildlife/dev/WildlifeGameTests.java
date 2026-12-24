@@ -81,6 +81,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -726,6 +727,43 @@ public final class WildlifeGameTests
         });
     }
 
+    /** A sword does not help, being out of the water does. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void anElectricEelShocksWhoStrikesIt(GameTestHelper helper)
+    {
+        fill(helper);
+        Vec3 place = helper.absoluteVec(new Vec3(10.5, 3.5, 10.5));
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), place.add(2.0, 0.0, 0.0));
+        // Nothing hurts a player in the first three seconds, which only pass while it is ticked.
+        helper.onEachTick(player::doTick);
+        helper.runAfterDelay(80, () ->
+        {
+            float byPerch = shockOf(helper, player, "european_perch", place, 30.0);
+            float byEel = shockOf(helper, player, "electric_eel", place, 120.0);
+            boolean cramped = player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            player.setPos(place.add(2.0, 3.5, 0.0));
+            player.baseTick();
+            player.invulnerableTime = 0;
+            float fromLand = shockOf(helper, player, "electric_eel", place, 120.0);
+            player.discard();
+            helper.assertTrue(byPerch == 0.0F, "A perch gives shocks");
+            helper.assertTrue(byEel > 0.0F && cramped, "The shock cost " + byEel + ", cramped: " + cramped);
+            helper.assertTrue(fromLand == 0.0F, "It shocks somebody on land");
+            helper.succeed();
+        });
+    }
+
+    /** What a player loses who strikes this animal once. */
+    private static float shockOf(GameTestHelper helper, ServerPlayer player, String id, Vec3 place, double length)
+    {
+        WildAnimal animal = add(helper.getLevel(), species(id), place, length);
+        animal.baseTick();
+        float before = player.getHealth();
+        animal.hurt(player.damageSources().playerAttack(player), 0.5F);
+        animal.discard();
+        return before - player.getHealth();
+    }
+
     // ---- diving
 
     /** Both circle it at the same distance. Only the second is in a hurry. */
@@ -1140,6 +1178,66 @@ public final class WildlifeGameTests
         });
         helper.succeedWhen(
             () -> helper.assertTrue(!crab.isAlive() && seabass.stream().mapToInt(WildAnimal::catches).sum() == 1, "They struck " + seabass.stream().mapToInt(WildAnimal::strikes).sum() + " times"));
+    }
+
+    /** In a small sea it has to turn, aim and stop with its whole length, and stuns before it takes. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void anOrcaCatchesHerring(GameTestHelper helper)
+    {
+        catchesHerring(helper, "orca", 450.0);
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aDolphinCatchesHerring(GameTestHelper helper)
+    {
+        catchesHerring(helper, "bottlenose_dolphin", 250.0);
+    }
+
+    private static void catchesHerring(GameTestHelper helper, String hunter, double length)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildAnimal whale = add(level, species(hunter), helper.absoluteVec(new Vec3(5.5, 3.0, 10.5)), length);
+        whale.breathe();
+        for (int i = 0; i < 6; i++)
+            add(level, species("atlantic_herring"), helper.absoluteVec(new Vec3(14.5, 3.5, 8.0 + i)), 30.0);
+        helper.onEachTick(() -> level.getEntitiesOfClass(WildAnimal.class, bounds(helper)).forEach(fish -> fish.setNoActionTime(0)));
+        helper.succeedWhen(() -> helper.assertTrue(whale.catches() > 0, "It has caught nothing after " + whale.strikes() + " strikes"));
+    }
+
+    /** From leaves two blocks above the water, by day. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void anArcherfishShootsInsectsOffLeaves(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(NOON);
+        BlockPos from = new BlockPos(1, WATER + 1, 1);
+        BlockPos to = new BlockPos(WIDTH - 2, WATER + 1, WIDTH - 2);
+        BlockPos.betweenClosed(from, to).forEach(pos -> helper.setBlock(pos, Blocks.AIR));
+        BlockPos.betweenClosed(from.above(), to.above()).forEach(pos -> helper.setBlock(pos, Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)));
+        WildAnimal fish = add(helper.getLevel(), species("banded_archerfish"), helper.absoluteVec(new Vec3(10.5, 5.0, 10.5)), 18.0);
+        helper.onEachTick(() -> fish.setNoActionTime(0));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(fish.catches() > 0, "It has hit nothing with " + fish.strikes() + " shots");
+            BlockPos.betweenClosed(from.above(), to.above()).forEach(pos -> helper.setBlock(pos, Blocks.AIR));
+        });
+    }
+
+    /** Even a hungry pike, which would eat any other fish of that size. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aCleanerWrasseCleansAPike(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(NOON);
+        WildAnimal cleaner = add(helper.getLevel(), species("bluestreak_cleaner_wrasse"), helper.absoluteVec(new Vec3(10.5, 3.0, 10.5)), 10.0);
+        WildFish pike = (WildFish) add(helper.getLevel(), species("northern_pike"), helper.absoluteVec(new Vec3(14.5, 3.5, 10.5)), 60.0);
+        helper.onEachTick(() ->
+        {
+            cleaner.setNoActionTime(0);
+            pike.setNoActionTime(0);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(cleaner.isAlive() && pike.isClean(), "The cleaner lives: " + cleaner.isAlive() + ", the pike has come: " + (pike.cleaner() != null)));
     }
 
     /** It starts at the bottom, comes up, and stays in the upper two of four blocks of water. */

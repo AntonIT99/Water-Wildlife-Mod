@@ -204,10 +204,12 @@ public class MoreSpecies
     /**
      * Longest length, 250 cm, and heaviest, 20 kg, follow FishBase, as does the length-weight relationship, which it estimates from
      * related species and which is rather high. It has to come up for air, about every ten minutes (Wikipedia). Usual lengths, both speeds
-     * and all numbers of the hunt are estimates. Its shocks are not in the game.
+     * and all numbers of the hunt are estimates. Its shocks reach 650 V (the record for the genus before 2019) and stun what it hunts;
+     * to a person even those of a small one feel like an electric fence (Catania 2017). How far and how long they stun are estimates.
      */
     public static final FishBiology ELECTRIC_EEL = new FishBiology("Electrophorus electricus", 150.0, 120.0, 45.0, 200.0, 0.00389, 3.12, 0.4, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.085, 0.044, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.2, 0.01, 0.8, 0.8), FishBiology.NOT_VENOMOUS, 600).withGiants(250.0).withHeaviest(20.0);
+        SwimStyle.CRUISING, 0.085, 0.044, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.2, 0.01, 0.8, 1.0), FishBiology.NOT_VENOMOUS, 600).withGiants(250.0).withHeaviest(20.0)
+        .withStun(Stun.shock(650, 0.8, 3.0));
 
     /** Calm, muddy water of swamps, creeks and the coastal plain. How plentiful it is, is an estimate. */
     public static final Habitat ELECTRIC_EEL_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.7, WaterKind.RIVER, 0.5), 0.5, 0.91, 1.25, 150, 2, 0.4, 10.0, 1, 1)
@@ -272,11 +274,10 @@ public class MoreSpecies
 
     /**
      * Length-weight relationship and lengths follow FishBase: commonly 20 cm, at most 30; its shooting range is about 150 cm. It feeds at
-     * the surface by day and lives in small groups. The usual length here, speeds and group size are estimates. That it shoots is not in
-     * the game.
+     * the surface by day and lives in small groups. The usual length here, speeds and group size are estimates.
      */
     public static final FishBiology BANDED_ARCHERFISH = new FishBiology("Toxotes jaculatrix", 18.0, 16.0, 5.0, 25.0, 0.0166, 3.00, 0.8, 9.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.136, 0.284, FishBiology.ONE_COLOUR, null).withGiants(30.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.136, 0.284, FishBiology.ONE_COLOUR, null).withGiants(30.0).withSpit(1.5);
 
     /** Mangroves and river mouths, also some way up rivers and near plants that hang over reefs. How plentiful it is, is an estimate. */
     public static final Habitat BANDED_ARCHERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.COAST, 0.5, WaterKind.RIVER, 0.5), 0.8, 0.91, 1.25, 50, 1, 0.1, 3.0, 2,
@@ -419,10 +420,10 @@ public class MoreSpecies
 
     /**
      * Lengths, weights, depth and food are FishBase values. Females turn into males, which look the same. The usual length and the speeds
-     * are estimates. It cleans no other fish in the game, which would be a mechanic of its own.
+     * are estimates. It cleans some 2300 fish a day (Grutter 1996), and is eaten far less than other fish of the reef.
      */
     public static final FishBiology BLUESTREAK_CLEANER_WRASSE = new FishBiology("Labroides dimidiatus", 9.0, 8.5, 3.5, 14.0, 0.00603, 3.16, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.105, 0.219, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.105, 0.219, FishBiology.ONE_COLOUR, null).withCleaning();
 
     /** Every kind of warm reef, each group at its own cleaning station. How plentiful it is, is an estimate. */
     public static final Habitat BLUESTREAK_CLEANER_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.6), 0.9, 0.9, 1.5, 100, 2, 1.0, 40.0, 1, 3)
@@ -927,10 +928,13 @@ public class MoreSpecies
     /**
      * Lengths and weights are those of SeaLifeBase: males to 980 cm, females to 850, 10 t at most. The curve follows Bigg and Wolman 1975.
      * In the North Pacific adult males average 8.2 m, females 7 m (Alaska Department of Fish and Game). From which length on one is drawn
-     * as a male, speeds and the time under water are estimates. It hunts nothing in the game, as no giant does so far.
+     * as a male, speeds and the time under water are estimates. It hunts as off Norway: it stuns herring with slaps of its tail and then
+     * eats them one by one (Domenici 2000), some 285 to 578 a day (Matika 2022), which is about a fortieth of its weight. How large
+     * its prey may be and how far a slap reaches are estimates. Seals and whales are not among its prey here.
      */
     public static final FishBiology ORCA = new FishBiology("Orcinus orca", 600.0, 600.0, 400.0, 850.0, 0.208, 2.577, 0.25, 1.3, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.197, 0.128, 680.0, null, FishBiology.NOT_VENOMOUS, 200).withBlow(new Blow(0.395, 0.19, 2.0, false)).withGiants(980.0).withHeaviest(10000.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.197, 0.128, 680.0, new Hunting(0.04, 0.2, 0.025, 0.5, 1.0), FishBiology.NOT_VENOMOUS, 200).withBlow(new Blow(0.395, 0.19, 2.0, false))
+        .withGiants(980.0).withHeaviest(10000.0).withStun(Stun.tail(0.4, 10.0));
 
     /** All oceans, most plentiful in cold ones. One of the giants, so it is rare. A single pod, even where no other giant lives. */
     public static final Habitat ORCA_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.4, -0.5, 1.5, 1600, 10, 2.5, 40.0, 2, 4).nativeTo(Realm.EASTERN_ATLANTIC,
@@ -1165,10 +1169,11 @@ public class MoreSpecies
 
     /**
      * Greatest length 122 cm without the tail fin, and nothing longer is assumed here; weight, age and food are FishBase values. Usual
-     * length, speeds and hunting are estimates. Its shocks of 300 to 400 V have no effect in the game so far. Both sexes look alike.
+     * length, speeds and hunting are estimates. Its shocks of 300 to 400 V stun its prey and may stun a person, but are not known to have
+     * killed one; how far and how long they stun are estimates. Both sexes look alike.
      */
     public static final FishBiology ELECTRIC_CATFISH = new FishBiology("Malapterurus electricus", 45.0, 42.0, 15.0, 80.0, 0.01175, 2.96, 0.4, 3.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.186, 0.09, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.02, 0.7, 0.8)).withGiants(122.0).withHeaviest(20.0);
+        SwimStyle.CRUISING, 0.186, 0.09, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.02, 0.7, 1.0)).withGiants(122.0).withHeaviest(20.0).withStun(Stun.shock(350, 0.8, 3.0));
 
     /** Slow water between rocks and roots in tropical Africa. How plentiful it is, is an estimate. */
     public static final Habitat ELECTRIC_CATFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.6), 0.7, 0.91, 2.0, 120, 2, 0.6, 15.0, 1,
@@ -1272,12 +1277,12 @@ public class MoreSpecies
 
     /**
      * 190 to 380 cm and 136 to 635 kg, in groups of 2 to 15, dives usually 3 to 46 m deep and to over 500 (Texas Tech University). The
-     * curve is an estimate through these. Usual length, speeds, leaps and the time under water are estimates. It hunts nothing in the
-     * game, as no whale does so far. Both sexes look alike.
+     * curve is an estimate through these. Usual length, speeds, leaps and the time under water are estimates. It eats 4 to 6 %
+     * of its weight a day (SeaWorld); how large its prey may be and how often it misses are estimates. Both sexes look alike.
      */
     public static final FishBiology BOTTLENOSE_DOLPHIN = new FishBiology("Tursiops truncatus", 270.0, 265.0, 190.0, 350.0, 0.0118, 3.0, 0.8, 3.5, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.173, 0.0785, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 120).withBlow(new Blow(0.365, 0.165, 0.6, false)).withGiants(380.0)
-        .withLeap(0.3, 2.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.173, 0.0785, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.15, 0.05, 0.6, 0.7), FishBiology.NOT_VENOMOUS, 120)
+        .withBlow(new Blow(0.365, 0.165, 0.6, false)).withGiants(380.0).withLeap(0.3, 2.0);
 
     /** Temperate and warm seas of the whole world. How plentiful it is, is an estimate. A single school, even where no other giant lives. */
     public static final Habitat BOTTLENOSE_DOLPHIN_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 0.6, 0.4, 1.5, 900, 5, 1.2, 25.0, 2, 5)

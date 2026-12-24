@@ -31,6 +31,8 @@ public final class OpenWater
     /** Water it leaves above itself and below, in blocks. */
     private static final double MARGIN = 1.0;
     private static final int DEEPEST_LOOK = 48;
+    /** The part of a way to a prey that has to be clear: the back may come out of the water there. */
+    private static final double MOSTLY = 0.8;
 
     private OpenWater()
     {}
@@ -82,6 +84,12 @@ public final class OpenWater
         Vec3 middle = fish.position().add(0.0, 0.5 * fish.getBbHeight(), 0.0);
         Vec3 ahead = fish.heading();
         return clearShare(fish, middle.add(ahead.scale(0.5 * fish.bodyLength())), middle.add(ahead.scale(0.5 * fish.bodyLength() + blocks))) >= 1.0;
+    }
+
+    /** Whether a long animal can swim there without ploughing through the ground. */
+    static boolean isClearWay(WildAnimal animal, Vec3 to)
+    {
+        return clearShare(animal, animal.position().add(0.0, 0.5 * animal.getBbHeight(), 0.0), to) >= MOSTLY;
     }
 
     /** Somewhere between surface and ground there, but not so far up or down that the way would be steep. */

@@ -428,6 +428,8 @@ More are on the way.
   never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
   and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
   gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Seahorses hold on to seagrass with their tails, and cuttlefish lie buried in the sand by day. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
+- **Some have a trick of their own.** Archerfish shoot insects off leaves above the water, larger fish hold still for a cleaner wrasse, and
+  electric eels stun their prey. Strike or touch one, and you feel it too.
 - **Nothing hunts you,** not even a great white shark. The large sharks never stop swimming, and one may pass you closely to have a
   look. Rush at a shark and it warns you: it lowers its fins, or arches its back. Back off, and it swims away. Those that can bite do so
   once, and only if you hurt or corner them. A great hammerhead cruises on its side, as real ones do.

@@ -8,7 +8,6 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -134,7 +133,7 @@ public class DefendGoal extends Goal
 
     private boolean bites()
     {
-        return WildlifeConfig.animalsBite() && this.fish.level().getDifficulty() != Difficulty.PEACEFUL;
+        return this.fish.mayHarm();
     }
 
     private boolean isReachable(LivingEntity other)

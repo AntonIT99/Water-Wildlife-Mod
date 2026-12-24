@@ -6,6 +6,26 @@
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 A ray lets itself be touched and stings only who steps on its back or hits it with a bare hand.
 
+## Electric shocks
+
+A species with `Stun.shock` in its `FishBiology` defends itself with its electric organs: it shocks who touches it, and whoever strikes it in the
+water from within 3 blocks, for water conducts and a sword is no help. The shock costs half a heart for every 200 V, less from one that is
+shorter than usual, and makes the muscles fail for two seconds. `animalsBite` and `biteStrength` apply to it as to bites. It is never
+aimed at players, and what stuns its prey does not reach them. See "Hunting" for that.
+
+## Shooting at insects
+
+`withSpit` says from how far away a species shoots insects off plants. It rises to the surface below leaves, flowers, vines, mangrove roots or
+sugar cane, takes aim, spits a jet of water and snaps up what falls (`entity/ai/SpitGoal`). After a miss it tries again, three times at most.
+The farther the target, the more often it misses. The insects are only drawn: no animal, player or block is ever hit.
+
+## Cleaning
+
+A species `withCleaning` picks parasites off larger fish. It looks for one within 8 blocks that is at least one and a half times as long as itself
+and calls it (`entity/ai/CleanGoal`). The other comes, holds still for 10 to 25 seconds, regains half a heart and stays away for three minutes
+(`entity/ai/PoseGoal`). Hunters come too, and hunt nothing meanwhile. No hunter eats a cleaner. Fish that cannot stop, lie on the bottom or live
+in a burrow do not come, and neither do giants.
+
 ## Leaping
 
 `withLeap` in `FishBiology` makes a species leap out of the water when startled (`biology/Leap`, `entity/Leaping`): by a player, by a blow, or by
@@ -136,9 +156,13 @@ as `Hunting` says for each species, the prey notices in time and darts aside; th
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 
+A species with a `Stun` stuns its prey before it takes it, with a shock or, as the orca, with a slap of its tail. Those close to
+the prey are hit too. None of them can dart aside or flee until it is over. A giant only hunts where the way to its prey is clear for its whole body, and
+lets it go when that takes it more than three body lengths from its leader.
+
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
-starts as one that has eaten within the last day.
+starts as one that has eaten within the last day. No meal lasts less than two minutes, or a school of dolphins would empty the sea around a player.
 
 Named fish and those with `PersistenceRequired` are never prey. Players and vanilla fish are not either, and
 eaten fish leave no drops.
