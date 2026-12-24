@@ -1,9 +1,11 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.client.WildlifeClient;
+import com.wolffsmod.waterwildlife.client.diving.DivingView;
 import com.wolffsmod.waterwildlife.dev.BridgeHooks;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -22,6 +24,13 @@ final class WaterWildlifeClientSetup
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> WildlifeClient.registerRenderers(event::registerEntityRenderer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> WildlifeClient.registerBlockRenderers(event::registerBlockEntityRenderer));
         modBus.addListener(AquariumModel::onModifyBakingResult);
+        modBus.addListener(DivingClient::onAddLayers);
+        modBus.addListener(DivingClient::onRegisterGui);
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) ->
+        {
+            if (event.phase == TickEvent.Phase.END)
+                DivingView.tick();
+        });
         MinecraftForge.EVENT_BUS.addListener(UnderwaterView::onFog);
         MinecraftForge.EVENT_BUS.addListener(UnderwaterView::onFogColour);
         MinecraftForge.EVENT_BUS.addListener(UnderwaterView::onOverlay);

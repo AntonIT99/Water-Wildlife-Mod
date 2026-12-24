@@ -21,6 +21,10 @@ Cast your rod where fish swim, and they come to look at the bait. The one that b
 
 Craft it from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a spyglass if it is shy, and its page fills in: how to recognise it, where it lives, how big it gets, and a map of where in the world it is native. It also keeps your longest catch.
 
+## Diving
+
+Put on a diving tank, a mask and fins, fill the tank with a hand pump, and take your time: fish flee early from a diver in a hurry and let a calm one come close. Air runs out faster in the depth, so keep an eye on the gauge.
+
 ## Aquariums and breeding
 
 - Carry fish of up to 40 cm home in a water bucket.
@@ -42,7 +46,7 @@ Yes. You can turn them off in the config, one by one or all together.
 Yes, through biome tags. Biomes O' Plenty, Terralith, Regions Unexplored and Nature's Spirit have been tested on both versions, Oh The Biomes We've Gone on 1.21.1.
 
 **Can I change how it plays?**
-Yes. The number of animals, regions, overfishing, bites, breeding and more are options in `config/waterwildlife-common.toml`. Changes apply without a restart.
+Yes. The number of animals, regions, overfishing, bites, diving, breeding and more are options in `config/waterwildlife-common.toml`. Changes apply without a restart.
 
 **Can I use it in my modpack?**
 Yes. The unmodified mod may be used in modpacks, on servers, and in videos and streams, even if they earn money.

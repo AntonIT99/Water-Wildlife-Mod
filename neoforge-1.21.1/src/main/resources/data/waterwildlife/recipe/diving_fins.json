@@ -1,0 +1,20 @@
+{
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L L",
+    "K K"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    }
+  },
+  "result": {
+    "id": "waterwildlife:diving_fins",
+    "count": 1
+  }
+}

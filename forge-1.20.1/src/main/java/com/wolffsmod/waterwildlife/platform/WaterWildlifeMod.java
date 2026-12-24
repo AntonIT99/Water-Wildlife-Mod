@@ -45,6 +45,7 @@ public final class WaterWildlifeMod
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onPositionCheck);
         MinecraftForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
+        MinecraftForge.EVENT_BUS.addListener(DivingEvents::onBreathe);
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> RegionCommand.register(event.getDispatcher()));
 

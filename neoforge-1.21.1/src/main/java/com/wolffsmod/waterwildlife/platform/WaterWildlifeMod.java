@@ -43,6 +43,7 @@ public final class WaterWildlifeMod
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onPotentialSpawns);
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onPositionCheck);
         NeoForge.EVENT_BUS.addListener(SpawnEvents::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(DivingEvents::onBreathe);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> RegionCommand.register(event.getDispatcher()));
     }

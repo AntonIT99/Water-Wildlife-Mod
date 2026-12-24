@@ -6,6 +6,8 @@ import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
+import com.wolffsmod.waterwildlife.diving.DivingRules;
+import com.wolffsmod.waterwildlife.diving.DivingTankItem;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
@@ -58,6 +60,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -96,6 +99,9 @@ public final class WildlifeGameTests
     private static final String BASIN = "basin";
     private static final int WIDTH = 21;
     private static final int WATER = 5;
+    /** Farther than fish let a calm diver come, closer than they let one in a hurry. */
+    private static final double DIVER_DISTANCE = 2.6;
+    private static final int CALM_TICKS = 60;
     private static final int LID = 9;
     private static final BlockPos MIDDLE = new BlockPos(10, 3, 10);
     private static final double LENGTH = 33.4;
@@ -624,6 +630,86 @@ public final class WildlifeGameTests
             player.discard();
             helper.assertTrue(bites[0] == 1, "It bit " + bites[0] + " times");
             helper.succeed();
+        });
+    }
+
+    // ---- diving
+
+    /** Both circle it at the same distance. Only the second is in a hurry. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.diving_shyness", timeoutTicks = 200)
+    public static void aCalmDiverComesCloserThanOneInAHurry(GameTestHelper helper)
+    {
+        fill(helper);
+        Vec3 middle = helper.absoluteVec(new Vec3(10.5, 3.0, 10.5));
+        WildAnimal perch = add(helper.getLevel(), species("european_perch"), middle, 30.0);
+        perch.setSettled();
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), middle.add(DIVER_DISTANCE, 0.0, 0.0));
+        double[] angle = {0.0};
+        helper.onEachTick(() ->
+        {
+            boolean calm = helper.getTick() <= CALM_TICKS;
+            helper.assertTrue(!calm || perch.threat() == null, "It fled from a calm diver");
+            // Once it flees, all is seen.
+            if (perch.threat() != null)
+                return;
+            // Notices that it is in the water.
+            player.doTick();
+            perch.setPos(middle);
+            angle[0] += (calm ? 1.5 : 4.5) / 20.0 / DIVER_DISTANCE;
+            player.setPos(middle.add(DIVER_DISTANCE * Math.cos(angle[0]), 0.0, DIVER_DISTANCE * Math.sin(angle[0])));
+        });
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(helper.getTick() > CALM_TICKS && perch.threat() != null, "It let one in a hurry come as close");
+            player.discard();
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.diving_air", timeoutTicks = 500)
+    public static void aDiverBreathesFromTheTankUntilItIsEmpty(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)));
+        ItemStack tank = new ItemStack(WildlifeItems.DIVING_TANK.get());
+        player.setItemSlot(EquipmentSlot.CHEST, tank);
+        // For two breaths at rest, in shallow water.
+        int air = 150;
+        DivingTankItem.setAir(tank, air);
+        boolean[] breathed = {false};
+        helper.onEachTick(() ->
+        {
+            player.doTick();
+            int left = DivingTankItem.air(tank);
+            helper.assertTrue(left == 0 || player.getAirSupply() == player.getMaxAirSupply(), "Held its breath with air in the tank");
+            breathed[0] |= left > 0 && left < air;
+        });
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(breathed[0] && DivingTankItem.air(tank) == 0, "Air left in the tank: " + DivingTankItem.air(tank));
+            helper.assertTrue(player.getAirSupply() < player.getMaxAirSupply() - 20, "Breathes from an empty tank");
+            player.discard();
+        });
+    }
+
+    /** From half full, on land. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.diving_pump", timeoutTicks = 300)
+    public static void aHandPumpFillsTheTankOnTheBack(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(10.5, WATER + 2.0, 10.5)));
+        ItemStack tank = new ItemStack(WildlifeItems.DIVING_TANK.get());
+        DivingTankItem.setAir(tank, DivingRules.FULL / 2);
+        player.setItemSlot(EquipmentSlot.CHEST, tank);
+        ItemStack pump = new ItemStack(WildlifeItems.HAND_PUMP.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, pump);
+        pump.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(player.isUsingItem(), "It does not pump");
+        helper.onEachTick(player::doTick);
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(DivingTankItem.air(tank) == DivingRules.FULL && !player.isUsingItem(), "Air in the tank: " + DivingTankItem.air(tank));
+            helper.assertTrue(helper.getTick() > 80, "It was full after " + helper.getTick() + " ticks");
+            player.discard();
         });
     }
 

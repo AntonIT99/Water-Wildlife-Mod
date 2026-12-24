@@ -10,7 +10,8 @@ collecting, or it is left out.
 
 Fish settle waters by habitat, shoal, flee, hunt, rest at night and have a size of their own, which they keep on
 the hook, in the bucket and as an item. A field guide records what each player has watched and caught. Waters remember
-what was taken from them and recover over some days. Kept fish live calmly in tanks and breed there.
+what was taken from them and recover over some days. Kept fish live calmly in tanks and breed there. Divers with a
+tank, a mask and fins see more of them the calmer they swim.
 
 ## 0.2 – Catch and keep: the first release (built, not published yet)
 
@@ -67,10 +68,12 @@ what was taken from them and recover over some days. Kept fish live calmly in ta
 
 *Done when* one walking, one air-breathing and one dangerous animal live in the game.
 
-## 0.7 – Diving
+## 0.7 – Diving (built, not published yet)
 
 - Simple, realistic scuba gear: a tank with limited air, a mask and fins. No machines, no energy.
-- Bubbles and noise make fish shyer, so that a calm diver sees more.
+- Speed, bubbles and overfishing make fish shyer, so that a calm diver sees more.
+
+*Done when* a calm diver gets closer to the same fish than one in a hurry.
 
 ## Ideas, not planned
 

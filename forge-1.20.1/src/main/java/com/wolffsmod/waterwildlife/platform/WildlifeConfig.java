@@ -48,6 +48,10 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.DoubleValue GROWTH_SPEED;
     private static final ForgeConfigSpec.BooleanValue HUNTERS_EAT_KEPT_FISH;
 
+    private static final ForgeConfigSpec.DoubleValue AIR_SUPPLY;
+    private static final ForgeConfigSpec.DoubleValue DEPTH_INFLUENCE;
+    private static final ForgeConfigSpec.DoubleValue SHYNESS_INFLUENCE;
+
     static
     {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -119,6 +123,14 @@ public final class WildlifeConfig
         GROWTH_SPEED = builder.comment("How fast kept animals grow: 2 is twice as fast, 0 is never. At 1 the young are grown up after 2 to 10 days, depending on the species.",
             "Young then stay young, so leave breeding off with 0.").defineInRange("growthSpeed", 1.0, 0.0, 100.0);
         HUNTERS_EAT_KEPT_FISH = builder.comment("Let hunters eat kept animals too, whether they are kept themselves or not.").define("huntersEatKeptAnimals", false);
+        builder.pop();
+        builder.comment("Diving gear, and how close animals let someone in the water come.").push("diving");
+        AIR_SUPPLY = builder.comment("How long the air in a tank lasts: 2 is twice as long, 0 is for ever. At 1 a full tank lasts 20 minutes for a calm swimmer near the surface.")
+            .defineInRange("airSupply", 1.0, 0.0, 100.0);
+        DEPTH_INFLUENCE = builder.comment("How much faster air is used up in the depth: 2 is twice as much, 0 is not at all. At 1 it lasts half as long at 10 blocks and a quarter at 30.")
+            .defineInRange("depthInfluence", 1.0, 0.0, 10.0);
+        SHYNESS_INFLUENCE = builder.comment("How much the distance at which animals flee depends on how fast a player swims, on the bubbles of a tank and on how much is fished there.",
+            "2 is twice as much, 0 is not at all.").defineInRange("shynessInfluence", 1.0, 0.0, 2.0);
         builder.pop();
         SPEC = builder.build();
     }
@@ -274,5 +286,20 @@ public final class WildlifeConfig
     public static boolean huntersEatKeptFish()
     {
         return HUNTERS_EAT_KEPT_FISH.get();
+    }
+
+    public static double airSupply()
+    {
+        return AIR_SUPPLY.get();
+    }
+
+    public static double depthInfluence()
+    {
+        return DEPTH_INFLUENCE.get();
+    }
+
+    public static double shynessInfluence()
+    {
+        return SHYNESS_INFLUENCE.get();
     }
 }

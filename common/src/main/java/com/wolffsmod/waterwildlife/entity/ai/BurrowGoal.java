@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.diving.Divers;
 import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.world.Tank;
@@ -169,17 +170,25 @@ public class BurrowGoal extends Goal
         if (this.fish.threat() != null)
             return true;
         double distance = this.fish.isSolitary() ? PLAYER_DISTANCE : PLAYER_DISTANCE_OF_COLONY;
-        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), distance, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
-        if (player == null || player.isShiftKeyDown() && player.distanceToSqr(this.fish) > Mth.square(SNEAKING * distance))
+        Tank tank = this.fish.tank();
+        Player player = tank == null ? Divers.tooClose(this.fish, distance) : nearestTo(distance);
+        if (player == null)
             return false;
         // In a tank it has got used to those outside.
-        Tank tank = this.fish.tank();
         if (tank != null && !tank.contains(player.blockPosition()) && !tank.contains(BlockPos.containing(player.getEyePosition())))
             return false;
         // The first to see someone warns its neighbours.
         if (!this.fish.isHidden())
             this.fish.startle(player.position());
         return true;
+    }
+
+    /** One in a tank minds neither speed nor bubbles. */
+    @Nullable
+    private Player nearestTo(double distance)
+    {
+        Player player = this.fish.level().getNearestPlayer(this.fish.getX(), this.fish.getY(), this.fish.getZ(), distance, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+        return player != null && player.isShiftKeyDown() && player.distanceToSqr(this.fish) > Mth.square(SNEAKING * distance) ? null : player;
     }
 
     private void faceTheCurrent()

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.guide;
 
+import com.wolffsmod.waterwildlife.diving.DivingMaskItem;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 
@@ -21,6 +22,8 @@ public final class Watching
     /** Looks in a row, so two seconds. */
     private static final int LOOKS = 4;
     private static final double RANGE = 12.0;
+    /** Through a mask everything under water looks a quarter nearer. */
+    private static final double MASK_RANGE = RANGE / 0.75;
     private static final double SPYGLASS_RANGE = 48.0;
     /** Around the middle of the screen, where a player looks. The spyglass shows hardly more than this. */
     private static final double ANGLE = 25.0;
@@ -101,7 +104,9 @@ public final class Watching
 
     private static double range(ServerPlayer player)
     {
-        return player.isScoping() ? SPYGLASS_RANGE : RANGE;
+        if (player.isScoping())
+            return SPYGLASS_RANGE;
+        return DivingMaskItem.helps(player) ? MASK_RANGE : RANGE;
     }
 
     private static double angle(ServerPlayer player)

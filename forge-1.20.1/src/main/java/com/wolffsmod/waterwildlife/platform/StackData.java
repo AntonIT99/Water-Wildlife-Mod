@@ -11,6 +11,7 @@ public final class StackData
 {
     private static final String LENGTH = "FishLength";
     private static final String VARIANT = "FishVariant";
+    private static final String AIR = "Air";
 
     private StackData()
     {}
@@ -44,6 +45,18 @@ public final class StackData
     public static void setVariant(ItemStack stack, String variant)
     {
         stack.getOrCreateTag().putString(VARIANT, variant);
+    }
+
+    /** What is left in a diving tank, or 0 if it was never filled. */
+    public static int air(ItemStack stack)
+    {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? 0 : tag.getInt(AIR);
+    }
+
+    public static void setAir(ItemStack stack, int air)
+    {
+        stack.getOrCreateTag().putInt(AIR, air);
     }
 
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */

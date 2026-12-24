@@ -64,6 +64,9 @@ code against one version; `./gradlew build` checks both.
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
 | `defence.animalsBite` | `true` | Some animals bite once when they are hurt, cornered or pressed on in spite of a warning. If `false`, they only warn and flee. On Peaceful they never bite. |
 | `defence.biteStrength` | `1.0` | How strong bites are. At `1` a shark of 130 kg takes four hearts of a player without armour, most others far less. |
+| `diving.airSupply` | `1.0` | How long the air in a tank lasts. `2` is twice as long, `0` is for ever. |
+| `diving.depthInfluence` | `1.0` | How much faster air is used up in the depth. `0` is not at all. |
+| `diving.shynessInfluence` | `1.0` | How much speed, bubbles and overfishing change the distance at which animals flee. `0` is not at all. |
 | `aquariums.calmBehaviour` | `true` | Kept animals mind the walls of their tank, swim calmly and get used to people outside it. Kept are those from buckets, spawn eggs, commands and tanks. If `false`, they behave as in open water. |
 | `aquariums.largestTank` | `4096` | Waters of more blocks than this are no tanks: kept animals grow there but do not breed. A higher number costs more server time. |
 | `aquariums.breeding` | `true` | Kept animals breed in tanks. |
@@ -562,6 +565,29 @@ round (`Tank.cellsFor`), so a pike of more than about 67 cm stays out of a tunne
 no entity but its bucket, drawn by `CubeRenderer`, and everything in it stays when it is picked up.
 `python tools/aquariums.py` writes textures, models, recipes and loot tables.
 
+## Diving
+
+Four things help to watch animals under water. None protects from anything, and without them all is as in vanilla.
+
+| Gear | Effect |
+| --- | --- |
+| Diving tank (chest) | Its wearer breathes from it while there is air, then holds the breath as usual. A new one is empty |
+| Hand pump | Fills the tank on its user's back in ten seconds, above water |
+| Diving mask (head) | Clear sight at once instead of after 30 seconds. The field guide knows animals from 16 blocks instead of 12, as everything looks a quarter nearer |
+| Diving fins (feet) | A quarter faster in water, slower on land |
+
+`diving/DivingRules` holds all numbers, with their sources. Air lasts 60 minutes at rest near the surface, 20 swimming and 6
+sprinting; half of that at 10 blocks and a quarter at 30. Whoever can breathe by a potion or a conduit uses none. There is no
+decompression and no harm from depth. The gauge above the air bubbles turns red in the last quarter.
+
+**Shyness.** `diving/Divers` measures how fast each player really moves. Fish of open water let one who drifts come to 1
+block, one who swims calmly to 1.8, and one who sprints to 3.5, times their own fear. Breathing out from a tank adds a quarter for a
+moment. Where a species is overfished it keeps up to half as much more distance, until it has recovered. Whales, large sharks and
+animals in tanks behave as without all this.
+
+`client/diving` draws the gear on players and armour stands and the gauge. `python tools/diving.py` writes textures, models and
+recipes; its boxes must match `DivingGearModel`.
+
 ## Field guide
 
 A book and an ink sac make the field guide. What it tells belongs to the player and not to the book: it survives
@@ -571,7 +597,7 @@ the player). A species has three stages:
 | Stage | How | What the guide shows |
 | --- | --- | --- |
 | Unseen | | A dark outline, the kinds of water it lives in and the map of where it is native |
-| Watched | Keep a wild one in view for about two seconds, within 12 blocks or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life |
+| Watched | Keep a wild one in view for about two seconds, within 12 blocks, 16 with a diving mask or 48 with a spyglass, or kill one | The moving animal, names, a short text, waters, climate, size and way of life |
 | Caught | By rod or bucket | Also the longest catch, with weight and day |
 
 The guide need not be carried for this. A fish that was set free from a bucket counts for neither.
@@ -806,7 +832,7 @@ an animal if one is aimed at, `waterwildlife.tooltip` shows the
 held item with its tooltip, `waterwildlife.guide?species=&length=` opens the
 field guide at a species as if one of that length had been caught, or none seen for 0, `waterwildlife.pause_menu` opens the menu that leads to
 the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI
-coordinates, `waterwildlife.close_screen` closes it, `waterwildlife.aquarium?block=&from=&to=&filled=&ground=&decoration=` builds an aquarium between two corners `x,y,z`, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
+coordinates, `waterwildlife.close_screen` closes it, `waterwildlife.camera?type=third_person_front` looks at the player from outside, `waterwildlife.hold_keys?keys=forward,sprint` keeps keys down until the next call, `waterwildlife.aquarium?block=&from=&to=&filled=&ground=&decoration=` builds an aquarium between two corners `x,y,z`, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
 
 ## Releasing
 

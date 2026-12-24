@@ -5,6 +5,10 @@ import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.Species;
+import com.wolffsmod.waterwildlife.diving.DivingFinsItem;
+import com.wolffsmod.waterwildlife.diving.DivingMaskItem;
+import com.wolffsmod.waterwildlife.diving.DivingTankItem;
+import com.wolffsmod.waterwildlife.diving.HandPumpItem;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FieldGuideItem;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -648,6 +652,11 @@ public final class WildlifeItems
 
     public static final Supplier<Item> FIELD_GUIDE = ItemRegistry.custom("field_guide", FieldGuideItem::new);
 
+    public static final Supplier<Item> DIVING_TANK = ItemRegistry.custom("diving_tank", DivingTankItem::new);
+    public static final Supplier<Item> DIVING_MASK = ItemRegistry.custom("diving_mask", DivingMaskItem::new);
+    public static final Supplier<Item> DIVING_FINS = ItemRegistry.custom("diving_fins", DivingFinsItem::new);
+    public static final Supplier<Item> HAND_PUMP = ItemRegistry.custom("hand_pump", HandPumpItem::new);
+
     public static final Supplier<Item> DARK_AQUARIUM = ItemRegistry.block("dark_aquarium", WildlifeBlocks.DARK_AQUARIUM, (stack, lines) ->
     {
     });
@@ -722,8 +731,9 @@ public final class WildlifeItems
     /** The field guide, what fish are cut into, and one dead animal of each species in its usual length. */
     static List<ItemStack> catchStacks()
     {
-        List<ItemStack> stacks = Stream.of(FIELD_GUIDE, RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM).map(item -> new ItemStack(item.get()))
-            .collect(Collectors.toCollection(ArrayList::new));
+        List<ItemStack> stacks = Stream.of(FIELD_GUIDE, DIVING_MASK, DIVING_FINS, HAND_PUMP, RAW_FISH_FILLET, COOKED_FISH_FILLET, RAW_OCTOPUS_ARM, COOKED_OCTOPUS_ARM)
+            .map(item -> new ItemStack(item.get())).collect(Collectors.toCollection(ArrayList::new));
+        stacks.add(1, DivingTankItem.filled(new ItemStack(DIVING_TANK.get())));
         FISH.keySet().stream().filter(species -> !species.biology().isSpared()).forEach(species -> stacks.add(FishStacks.of(species, species.biology().typicalLength())));
         return stacks;
     }

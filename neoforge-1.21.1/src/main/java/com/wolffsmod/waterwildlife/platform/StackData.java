@@ -26,6 +26,8 @@ public final class StackData
 
     private static final Supplier<DataComponentType<String>> VARIANT = COMPONENTS.register("variant",
         () -> DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
+    private static final Supplier<DataComponentType<Integer>> AIR = COMPONENTS.register("air",
+        () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
     private StackData()
     {}
@@ -56,6 +58,17 @@ public final class StackData
     public static void setVariant(ItemStack stack, String variant)
     {
         stack.set(VARIANT.get(), variant);
+    }
+
+    /** What is left in a diving tank, or 0 if it was never filled. */
+    public static int air(ItemStack stack)
+    {
+        return stack.getOrDefault(AIR.get(), 0);
+    }
+
+    public static void setAir(ItemStack stack, int air)
+    {
+        stack.set(AIR.get(), air);
     }
 
     /** What a bucket knows about the animal in it. Changing the result changes nothing. */

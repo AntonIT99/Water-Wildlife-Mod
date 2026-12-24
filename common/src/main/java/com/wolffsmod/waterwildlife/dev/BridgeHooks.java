@@ -21,7 +21,9 @@ import dev.testbridge.api.ArrayBuilder;
 import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
 
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -49,7 +51,9 @@ import net.minecraft.world.phys.EntityHitResult;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -91,6 +95,9 @@ public final class BridgeHooks
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".aquarium", (request, result) -> buildAquarium(request.require("block"), request.require("from"), request.require("to"),
             Boolean.parseBoolean(request.require("filled")), request.require("ground"), request.require("decoration")));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".camera",
+            (request, result) -> Minecraft.getInstance().options.setCameraType(CameraType.valueOf(request.require("type").toUpperCase(Locale.ROOT))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".hold_keys", (request, result) -> holdKeys(request.require("keys")));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
     }
@@ -149,6 +156,18 @@ public final class BridgeHooks
         if (minecraft.hitResult instanceof EntityHitResult aimed && minecraft.gameMode.interact(minecraft.player, aimed.getEntity(), InteractionHand.MAIN_HAND).consumesAction())
             return;
         minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+    }
+
+    /** Those of forward, sprint, jump, sneak and use that are named stay down until the next call. An empty list lets go of all. */
+    private static void holdKeys(String names)
+    {
+        Options options = Minecraft.getInstance().options;
+        Set<String> held = Set.of(names.split(","));
+        options.keyUp.setDown(held.contains("forward"));
+        options.keySprint.setDown(held.contains("sprint"));
+        options.keyJump.setDown(held.contains("jump"));
+        options.keyShift.setDown(held.contains("sneak"));
+        options.keyUse.setDown(held.contains("use"));
     }
 
     /** Left-clicks on any open screen, in GUI coordinates. */
