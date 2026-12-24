@@ -1,6 +1,7 @@
 package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.ecology.Guild;
+import com.wolffsmod.waterwildlife.ecology.SettledArea;
 import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -17,6 +18,7 @@ public final class WildlifeConfig
 
     static final ModConfigSpec.BooleanValue DISABLE_ALL_OTHER_AQUATIC_SPAWNS;
     static final Map<VanillaAquatic, ModConfigSpec.BooleanValue> DISABLE_VANILLA = new EnumMap<>(VanillaAquatic.class);
+    private static final ModConfigSpec.IntValue AREA_SIZE;
     private static final Map<Guild, ModConfigSpec.IntValue> MAX_PER_PLAYER = new EnumMap<>(Guild.class);
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ModConfigSpec.BooleanValue NATIVE_REGIONS;
@@ -62,6 +64,19 @@ public final class WildlifeConfig
                 "That is all that spawns in water, so drowned and guardians too, and turtles. The options in disableVanilla then make no difference there.",
                 "The rod then catches other fish only where no fish of this mod lives.", "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.")
             .define("disableAllOtherAquaticSpawns", false);
+        AREA_SIZE = builder
+            .comment("How wide the area around each player is in which animals of this mod settle, in blocks. This is the full width: 192 means",
+                "about 96 blocks from you in each direction. The area goes with you. Animals appear in it out of your sight, and those you",
+                "leave behind are removed once they are outside it and no other player is near. If you come back, new ones settle there.",
+                "Animals from buckets and spawn eggs, and those with a name, are never removed.", "",
+                "The limits in maxPerPlayer are meant for a width of 192 and are adapted to any other, so that the water always looks equally full:", "  128: a bit less than half as many animals",
+                "  192: exactly the numbers in maxPerPlayer", "  320: almost three times as many, which also costs the server almost three times as much",
+                "You hardly see farther than the usual area under water, so a larger one is seldom worth it.", "",
+                "Animals beyond the simulation distance of the server would stand still. If that is lower than half of this width, the area",
+                "therefore shrinks to fit, and the limits with it. With a simulation distance of 5 chunks (80 blocks) it is 160 wide and holds",
+                "about 70 % of the animals. If the simulation distance is raised again, the area grows back by itself, but never beyond this width.",
+                "Very long animals such as whales are seen from afar, so they come and go farther out, up to 128 blocks from you.")
+            .defineInRange("areaSize", SettledArea.USUAL_SIZE, SettledArea.SMALLEST_SIZE, SettledArea.LARGEST_SIZE);
         ADDITIONAL_DIMENSIONS = builder
             .comment("Dimensions besides the Overworld where animals of this mod settle and bite, such as [\"twilightforest:twilight_forest\"].",
                 "Only for waters under an open sky, and where the climate suits them. Buckets and spawn eggs work in every dimension.")
@@ -72,9 +87,15 @@ public final class WildlifeConfig
             .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
                 "Changing it changes which fish live where, in existing worlds too.")
             .defineInRange("nativeRegionSize", 1500, 512, 100000);
-        builder.comment("Most animals of each group that settle around one player by themselves, in an area of about 192 by 192 blocks.",
-            "Lower numbers save server time and make waters emptier, but not poorer in species, unless a group has fewer places than species. 0 turns a group off.",
-            "drifter: jellyfish. giant: whales and other animals from about 5 m on. shark: large sharks. predator: fish that hunt alone, such as pike.").push("maxPerPlayer");
+        builder.comment("The most animals of each group that settle around one player by themselves, if the area is 192 blocks wide (see areaSize).",
+            "These are upper limits, not targets: how many really live in a water depends on its size. A pond has a few fish and never", "reaches them, a wide sea does.", "",
+            "All species of a group share its number. With small_fish = 65, a sea with herring, mackerel and anchovy has 65 of them together,",
+            "not 65 of each. The groups do not take places from each other. If there are more species than places, the rarest are missing.",
+            "Players close together share the same animals, players far apart each have their own.", "",
+            "Lower numbers save server time and make waters emptier. 0 turns a group off. What already swims there stays until you leave.", "",
+            "  small_fish: small and medium fish, up to about 40 cm, such as roach, perch and herring", "  large_fish: larger fish, and hunters that live in schools, such as tuna",
+            "  predator: fish that hunt others alone, such as pike", "  bottom_dweller: what lives on or in the ground, such as plaice", "  drifter: jellyfish",
+            "  giant: whales, whale sharks and other animals from about 5 m on", "  shark: large sharks").push("maxPerPlayer");
         for (Guild guild : Guild.values())
             MAX_PER_PLAYER.put(guild, builder.defineInRange(guild.id(), guild.usualLimit(), 0, 400));
         builder.pop();
@@ -153,7 +174,13 @@ public final class WildlifeConfig
         return DISABLE_VANILLA.get(mob).get();
     }
 
-    /** The most animals of a guild that settle around one player. */
+    /** The width in blocks of the area around a player in which animals settle. */
+    public static int areaSize()
+    {
+        return AREA_SIZE.get();
+    }
+
+    /** The most animals of a guild that settle around one player, in an area of the usual size. */
     public static int maxPerPlayer(Guild guild)
     {
         return MAX_PER_PLAYER.get(guild).get();

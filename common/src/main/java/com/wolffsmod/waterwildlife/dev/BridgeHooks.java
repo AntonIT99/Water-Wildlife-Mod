@@ -304,7 +304,7 @@ public final class BridgeHooks
             return;
         waters.object("area", areas -> report.areas().forEach((kind, area) -> areas.put(kind.name(), area)));
         waters.object("realms", realms -> report.realms().forEach((kind, from) -> realms.put(kind.name(), from.toString())));
-        waters.put("landTemperature", report.landTemperature()).put("seaTemperature", report.seaTemperature()).put("spawnerMicros", report.averageMicros());
+        waters.put("landTemperature", report.landTemperature()).put("seaTemperature", report.seaTemperature()).put("areaSize", report.areaSize()).put("spawnerMicros", report.averageMicros());
         waters.object("community", community -> report.community().forEach(community::put));
         waters.object("belongs", belongs -> report.belongs().forEach((species, amount) -> belongs.put(species, (long) amount)));
         waters.object("levels", levels -> report.levels().forEach(levels::put));

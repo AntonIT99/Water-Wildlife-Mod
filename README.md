@@ -48,7 +48,8 @@ code against one version; `./gradlew build` checks both.
 | --- | --- | --- |
 | `spawning.disableAllOtherAquaticSpawns` | `false` | Stops every aquatic mob but ours from spawning naturally in the Overworld, those of other mods included: all that spawns in water, so drowned and guardians too, and turtles. The rod then catches other fish only where no fish of this mod lives. Existing mobs, spawn eggs, buckets, spawners and commands are unaffected. |
 | `spawning.disableVanilla.<mob>` | `false` | The same for one vanilla mob, in every dimension: `cod`, `salmon`, `tropical_fish`, `pufferfish`, `squid`, `glow_squid`, `dolphin`, `axolotl`, `turtle`, `drowned` or `guardian`. |
-| `spawning.maxPerPlayer.<group>` | see effect | Most animals of one group that settle around one player by themselves, in an area of about 192 × 192 blocks: `small_fish` 65, `large_fish` 18, `predator` 12, `bottom_dweller` 18, `drifter` 8 (jellyfish), `giant` 5, `shark` 6. The species of a group share its number, so a lower one makes waters emptier but not poorer in species. `0` turns a group off. |
+| `spawning.areaSize` | `192` | How wide the area around each player is in which animals settle, in blocks, from 128 to 320. The limits below grow and shrink with it, so twice the width means four times the animals and server time. It never reaches beyond the simulation distance of the server, and follows that when it changes: 5 chunks make it 160 wide. |
+| `spawning.maxPerPlayer.<group>` | see effect | Most animals of one group that settle around one player by themselves in an area of the usual size: `small_fish` 65 (also medium ones, up to about 40 cm), `large_fish` 18, `predator` 12, `bottom_dweller` 18, `drifter` 8 (jellyfish), `giant` 5, `shark` 6. The species of a group share its number, so a lower one makes waters emptier but not poorer in species. `0` turns a group off. |
 | `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
 | `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
@@ -518,8 +519,8 @@ animal's middle:
 - **Being hit:** `platform/BodyPart` lines three to eight parts up along the body. What hits one hits the animal. Its own box cannot be hit.
 - **Finding a way:** no paths from block to block. `entity/ai/OpenWater` looks at the water along the whole body, on the way there and beyond, and
   `RoamGoal` strings such ways together. It swims in curves that are wider the longer it is, and never steeply.
-- **Settling:** it appears 64 to 96 blocks away, only where it fits into the water from snout to tail, and goes beyond 128. That is
-  wider than a region, so it comes in any of the regions around the player that suits it, and all within these 128 blocks are counted.
+- **Settling:** it appears 64 to 96 blocks away, only where it fits into the water from snout to tail, and goes beyond 128, or at the simulation distance if that is less. That is
+  wider than a region, so it comes in any of the regions around the player that suits it, and all that have not gone yet are counted.
 - **Players:** it does not flee from divers and boats, only when hurt. It leaves nothing, and no angler catches it (`isSpared`).
 
 `withSieve` is for those that filter their food: now and then they swim with an open mouth (`SieveGoal`).
@@ -714,13 +715,14 @@ that know nothing of Minecraft and are tested without it:
 5. **Limits.** `maxPerPlayer` cuts this down around each player, for each group by itself and for all its species alike. The last
    animal of a species always stays, unless a very low limit has fewer places than the group has species. The limits count on
    the player's side of the ground only: on caves below, on all other waters above.
+   `ecology/SettledArea` fits them to the size of the area, which a low simulation distance makes smaller.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
    what the limits leave; see below.
 7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
    and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
-   taken away. Giants come and go farther off, see "Giants".
+   taken away. All this is for the usual `areaSize`. Giants come and go farther off, see "Giants".
 
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those

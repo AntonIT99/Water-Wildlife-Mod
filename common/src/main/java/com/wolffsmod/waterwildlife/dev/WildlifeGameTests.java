@@ -994,7 +994,8 @@ public final class WildlifeGameTests
                 helper.setBlock(new BlockPos(x, 2, z), Blocks.SEAGRASS);
             }
         }
-        WildAnimal seahorse = add(helper.getLevel(), species("long_snouted_seahorse"), helper.absoluteVec(new Vec3(8.5, 3.0, 10.5)), 14.0);
+        // Right above the plants: it needs ten seconds for a block.
+        WildAnimal seahorse = add(helper.getLevel(), species("long_snouted_seahorse"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 14.0);
         helper.succeedWhen(() ->
         {
             helper.assertTrue(seahorse.posture() == Posture.HOLDING, "It is " + seahorse.posture());
