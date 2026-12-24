@@ -14,6 +14,7 @@ import com.wolffsmod.waterwildlife.entity.AmericanPaddlefish;
 import com.wolffsmod.waterwildlife.entity.AmurCarp;
 import com.wolffsmod.waterwildlife.entity.AntarcticKrill;
 import com.wolffsmod.waterwildlife.entity.AntarcticSeaStar;
+import com.wolffsmod.waterwildlife.entity.AntarcticSeaUrchin;
 import com.wolffsmod.waterwildlife.entity.AntarcticSilverfish;
 import com.wolffsmod.waterwildlife.entity.AntarcticSpinyPlunderfish;
 import com.wolffsmod.waterwildlife.entity.AntarcticToothfish;
@@ -30,6 +31,7 @@ import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHagfish;
 import com.wolffsmod.waterwildlife.entity.AtlanticHalibut;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
+import com.wolffsmod.waterwildlife.entity.AtlanticHorseshoeCrab;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
 import com.wolffsmod.waterwildlife.entity.AtlanticMenhaden;
 import com.wolffsmod.waterwildlife.entity.AtlanticSalmon;
@@ -117,6 +119,7 @@ import com.wolffsmod.waterwildlife.entity.CommonDace;
 import com.wolffsmod.waterwildlife.entity.CommonDentex;
 import com.wolffsmod.waterwildlife.entity.CommonDragonet;
 import com.wolffsmod.waterwildlife.entity.CommonGalaxias;
+import com.wolffsmod.waterwildlife.entity.CommonHermitCrab;
 import com.wolffsmod.waterwildlife.entity.CommonJackMackerel;
 import com.wolffsmod.waterwildlife.entity.CommonNase;
 import com.wolffsmod.waterwildlife.entity.CommonOctopus;
@@ -133,6 +136,7 @@ import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CopperbandButterflyfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CreolePerch;
+import com.wolffsmod.waterwildlife.entity.CrownOfThornsStarfish;
 import com.wolffsmod.waterwildlife.entity.CrucianCarp;
 import com.wolffsmod.waterwildlife.entity.CuckooCatfish;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
@@ -167,11 +171,13 @@ import com.wolffsmod.waterwildlife.entity.EuropeanEel;
 import com.wolffsmod.waterwildlife.entity.EuropeanFlounder;
 import com.wolffsmod.waterwildlife.entity.EuropeanGrayling;
 import com.wolffsmod.waterwildlife.entity.EuropeanHake;
+import com.wolffsmod.waterwildlife.entity.EuropeanLobster;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPilchard;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
 import com.wolffsmod.waterwildlife.entity.EuropeanPondTurtle;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
+import com.wolffsmod.waterwildlife.entity.EuropeanSpinyLobster;
 import com.wolffsmod.waterwildlife.entity.EuropeanSquid;
 import com.wolffsmod.waterwildlife.entity.EuropeanWeatherfish;
 import com.wolffsmod.waterwildlife.entity.FlatheadGreyMullet;
@@ -187,6 +193,7 @@ import com.wolffsmod.waterwildlife.entity.Garfish;
 import com.wolffsmod.waterwildlife.entity.Garibaldi;
 import com.wolffsmod.waterwildlife.entity.GiantCuttlefish;
 import com.wolffsmod.waterwildlife.entity.GiantFreshwaterStingray;
+import com.wolffsmod.waterwildlife.entity.GiantIsopod;
 import com.wolffsmod.waterwildlife.entity.GiantMantaRay;
 import com.wolffsmod.waterwildlife.entity.GiantMoray;
 import com.wolffsmod.waterwildlife.entity.GiantOarfish;
@@ -207,6 +214,7 @@ import com.wolffsmod.waterwildlife.entity.GrassCarp;
 import com.wolffsmod.waterwildlife.entity.GreatBarracuda;
 import com.wolffsmod.waterwildlife.entity.GreatCrestedNewt;
 import com.wolffsmod.waterwildlife.entity.GreatHammerhead;
+import com.wolffsmod.waterwildlife.entity.GreatScallop;
 import com.wolffsmod.waterwildlife.entity.GreatWhiteShark;
 import com.wolffsmod.waterwildlife.entity.GreaterAmberjack;
 import com.wolffsmod.waterwildlife.entity.GreaterBlueRingedOctopus;
@@ -327,6 +335,7 @@ import com.wolffsmod.waterwildlife.entity.PortugueseManOWar;
 import com.wolffsmod.waterwildlife.entity.PowderBlueTang;
 import com.wolffsmod.waterwildlife.entity.PrincessCichlid;
 import com.wolffsmod.waterwildlife.entity.Pumpkinseed;
+import com.wolffsmod.waterwildlife.entity.PurpleSeaUrchin;
 import com.wolffsmod.waterwildlife.entity.PurpleSpottedGudgeon;
 import com.wolffsmod.waterwildlife.entity.QueenAngelfish;
 import com.wolffsmod.waterwildlife.entity.QueenTriggerfish;
@@ -338,6 +347,7 @@ import com.wolffsmod.waterwildlife.entity.RedLionfish;
 import com.wolffsmod.waterwildlife.entity.RedScorpionfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaClownfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaPicassoTriggerfish;
+import com.wolffsmod.waterwildlife.entity.RedSeaUrchin;
 import com.wolffsmod.waterwildlife.entity.RedSeabream;
 import com.wolffsmod.waterwildlife.entity.RedStarfish;
 import com.wolffsmod.waterwildlife.entity.RedsideShiner;
@@ -380,6 +390,7 @@ import com.wolffsmod.waterwildlife.entity.SloanesViperfish;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SmallmouthBass;
 import com.wolffsmod.waterwildlife.entity.SmallmouthYellowfish;
+import com.wolffsmod.waterwildlife.entity.SnowCrab;
 import com.wolffsmod.waterwildlife.entity.SnowTrout;
 import com.wolffsmod.waterwildlife.entity.SockeyeSalmon;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
@@ -419,6 +430,7 @@ import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
 import com.wolffsmod.waterwildlife.entity.Trahira;
 import com.wolffsmod.waterwildlife.entity.Tripodfish;
 import com.wolffsmod.waterwildlife.entity.TubGurnard;
+import com.wolffsmod.waterwildlife.entity.TubularSeaCucumber;
 import com.wolffsmod.waterwildlife.entity.Turbot;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.UpsideDownCatfish;
@@ -936,6 +948,18 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<LeafySeadragon>> LEAFY_SEADRAGON = fish("leafy_seadragon", LeafySeadragon::new, 0.18F, 0.15F);
     public static final Supplier<EntityType<LiveSharksucker>> LIVE_SHARKSUCKER = fish("live_sharksucker", LiveSharksucker::new, 0.39F, 0.09F);
     public static final Supplier<EntityType<Opah>> OPAH = fish("opah", Opah::new, 0.72F, 0.75F);
+    public static final Supplier<EntityType<EuropeanLobster>> EUROPEAN_LOBSTER = fish("european_lobster", EuropeanLobster::new, 0.26F, 0.07F);
+    public static final Supplier<EntityType<EuropeanSpinyLobster>> EUROPEAN_SPINY_LOBSTER = fish("european_spiny_lobster", EuropeanSpinyLobster::new, 0.24F, 0.07F);
+    public static final Supplier<EntityType<PurpleSeaUrchin>> PURPLE_SEA_URCHIN = fish("purple_sea_urchin", PurpleSeaUrchin::new, 0.05F, 0.03F);
+    public static final Supplier<EntityType<RedSeaUrchin>> RED_SEA_URCHIN = fish("red_sea_urchin", RedSeaUrchin::new, 0.11F, 0.06F);
+    public static final Supplier<EntityType<AntarcticSeaUrchin>> ANTARCTIC_SEA_URCHIN = fish("antarctic_sea_urchin", AntarcticSeaUrchin::new, 0.04F, 0.03F);
+    public static final Supplier<EntityType<TubularSeaCucumber>> TUBULAR_SEA_CUCUMBER = fish("tubular_sea_cucumber", TubularSeaCucumber::new, 0.12F, 0.05F);
+    public static final Supplier<EntityType<CrownOfThornsStarfish>> CROWN_OF_THORNS_STARFISH = fish("crown_of_thorns_starfish", CrownOfThornsStarfish::new, 0.22F, 0.05F);
+    public static final Supplier<EntityType<AtlanticHorseshoeCrab>> ATLANTIC_HORSESHOE_CRAB = fish("atlantic_horseshoe_crab", AtlanticHorseshoeCrab::new, 0.27F, 0.10F);
+    public static final Supplier<EntityType<CommonHermitCrab>> COMMON_HERMIT_CRAB = fish("common_hermit_crab", CommonHermitCrab::new, 0.09F, 0.06F);
+    public static final Supplier<EntityType<SnowCrab>> SNOW_CRAB = fish("snow_crab", SnowCrab::new, 0.30F, 0.09F);
+    public static final Supplier<EntityType<GiantIsopod>> GIANT_ISOPOD = fish("giant_isopod", GiantIsopod::new, 0.18F, 0.08F);
+    public static final Supplier<EntityType<GreatScallop>> GREAT_SCALLOP = fish("great_scallop", GreatScallop::new, 0.09F, 0.03F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -1396,7 +1420,19 @@ public final class WildlifeEntities
         new WildSpecies("baikal_oilfish", BAIKAL_OILFISH, Species.BAIKAL_OILFISH, Species.BAIKAL_OILFISH_HABITAT, Species.BAIKAL_OILFISH_NOTES),
         new WildSpecies("leafy_seadragon", LEAFY_SEADRAGON, Species.LEAFY_SEADRAGON, Species.LEAFY_SEADRAGON_HABITAT, Species.LEAFY_SEADRAGON_NOTES),
         new WildSpecies("live_sharksucker", LIVE_SHARKSUCKER, Species.LIVE_SHARKSUCKER, Species.LIVE_SHARKSUCKER_HABITAT, Species.LIVE_SHARKSUCKER_NOTES),
-        new WildSpecies("opah", OPAH, Species.OPAH, Species.OPAH_HABITAT, Species.OPAH_NOTES));
+        new WildSpecies("opah", OPAH, Species.OPAH, Species.OPAH_HABITAT, Species.OPAH_NOTES),
+        new WildSpecies("european_lobster", EUROPEAN_LOBSTER, Species.EUROPEAN_LOBSTER, Species.EUROPEAN_LOBSTER_HABITAT, Species.EUROPEAN_LOBSTER_NOTES),
+        new WildSpecies("european_spiny_lobster", EUROPEAN_SPINY_LOBSTER, Species.EUROPEAN_SPINY_LOBSTER, Species.EUROPEAN_SPINY_LOBSTER_HABITAT, Species.EUROPEAN_SPINY_LOBSTER_NOTES),
+        new WildSpecies("purple_sea_urchin", PURPLE_SEA_URCHIN, Species.PURPLE_SEA_URCHIN, Species.PURPLE_SEA_URCHIN_HABITAT, Species.PURPLE_SEA_URCHIN_NOTES),
+        new WildSpecies("red_sea_urchin", RED_SEA_URCHIN, Species.RED_SEA_URCHIN, Species.RED_SEA_URCHIN_HABITAT, Species.RED_SEA_URCHIN_NOTES),
+        new WildSpecies("antarctic_sea_urchin", ANTARCTIC_SEA_URCHIN, Species.ANTARCTIC_SEA_URCHIN, Species.ANTARCTIC_SEA_URCHIN_HABITAT, Species.ANTARCTIC_SEA_URCHIN_NOTES),
+        new WildSpecies("tubular_sea_cucumber", TUBULAR_SEA_CUCUMBER, Species.TUBULAR_SEA_CUCUMBER, Species.TUBULAR_SEA_CUCUMBER_HABITAT, Species.TUBULAR_SEA_CUCUMBER_NOTES),
+        new WildSpecies("crown_of_thorns_starfish", CROWN_OF_THORNS_STARFISH, Species.CROWN_OF_THORNS_STARFISH, Species.CROWN_OF_THORNS_STARFISH_HABITAT, Species.CROWN_OF_THORNS_STARFISH_NOTES),
+        new WildSpecies("atlantic_horseshoe_crab", ATLANTIC_HORSESHOE_CRAB, Species.ATLANTIC_HORSESHOE_CRAB, Species.ATLANTIC_HORSESHOE_CRAB_HABITAT, Species.ATLANTIC_HORSESHOE_CRAB_NOTES),
+        new WildSpecies("common_hermit_crab", COMMON_HERMIT_CRAB, Species.COMMON_HERMIT_CRAB, Species.COMMON_HERMIT_CRAB_HABITAT, Species.COMMON_HERMIT_CRAB_NOTES),
+        new WildSpecies("snow_crab", SNOW_CRAB, Species.SNOW_CRAB, Species.SNOW_CRAB_HABITAT, Species.SNOW_CRAB_NOTES),
+        new WildSpecies("giant_isopod", GIANT_ISOPOD, Species.GIANT_ISOPOD, Species.GIANT_ISOPOD_HABITAT, Species.GIANT_ISOPOD_NOTES),
+        new WildSpecies("great_scallop", GREAT_SCALLOP, Species.GREAT_SCALLOP, Species.GREAT_SCALLOP_HABITAT, Species.GREAT_SCALLOP_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1881,6 +1917,18 @@ public final class WildlifeEntities
         sink.accept(LEAFY_SEADRAGON.get(), WildAnimal.createAttributes().build());
         sink.accept(LIVE_SHARKSUCKER.get(), WildAnimal.createAttributes().build());
         sink.accept(OPAH.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_LOBSTER.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_SPINY_LOBSTER.get(), WildAnimal.createAttributes().build());
+        sink.accept(PURPLE_SEA_URCHIN.get(), WildAnimal.createAttributes().build());
+        sink.accept(RED_SEA_URCHIN.get(), WildAnimal.createAttributes().build());
+        sink.accept(ANTARCTIC_SEA_URCHIN.get(), WildAnimal.createAttributes().build());
+        sink.accept(TUBULAR_SEA_CUCUMBER.get(), WildAnimal.createAttributes().build());
+        sink.accept(CROWN_OF_THORNS_STARFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_HORSESHOE_CRAB.get(), WildAnimal.createAttributes().build());
+        sink.accept(COMMON_HERMIT_CRAB.get(), WildAnimal.createAttributes().build());
+        sink.accept(SNOW_CRAB.get(), WildAnimal.createAttributes().build());
+        sink.accept(GIANT_ISOPOD.get(), WildAnimal.createAttributes().build());
+        sink.accept(GREAT_SCALLOP.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -2334,6 +2382,18 @@ public final class WildlifeEntities
         sink.register(LEAFY_SEADRAGON.get(), OpenWater::canSpawn);
         sink.register(LIVE_SHARKSUCKER.get(), OpenWater::canSpawn);
         sink.register(OPAH.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_LOBSTER.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_SPINY_LOBSTER.get(), OpenWater::canSpawn);
+        sink.register(PURPLE_SEA_URCHIN.get(), OpenWater::canSpawn);
+        sink.register(RED_SEA_URCHIN.get(), OpenWater::canSpawn);
+        sink.register(ANTARCTIC_SEA_URCHIN.get(), OpenWater::canSpawn);
+        sink.register(TUBULAR_SEA_CUCUMBER.get(), OpenWater::canSpawn);
+        sink.register(CROWN_OF_THORNS_STARFISH.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_HORSESHOE_CRAB.get(), OpenWater::canSpawn);
+        sink.register(COMMON_HERMIT_CRAB.get(), OpenWater::canSpawn);
+        sink.register(SNOW_CRAB.get(), OpenWater::canSpawn);
+        sink.register(GIANT_ISOPOD.get(), OpenWater::canSpawn);
+        sink.register(GREAT_SCALLOP.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

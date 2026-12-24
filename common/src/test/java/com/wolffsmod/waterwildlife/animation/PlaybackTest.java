@@ -21,9 +21,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlaybackTest
 {
-    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab");
+    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
-    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish");
+    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish", "european_lobster",
+        "european_spiny_lobster");
+    /** Those that walk head first. */
+    private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
+    /** They have no other movement than to feel about, with arms, spines or feelers. */
+    private static final Set<String> CREEPERS = Set.of("red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "antarctic_sea_urchin",
+        "tubular_sea_cucumber");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
@@ -122,9 +128,10 @@ class PlaybackTest
 
     private static List<String> movements(String species)
     {
-        // It has no other than to feel about with the tips of its arms.
-        if (species.equals("red_starfish") || species.equals("antarctic_sea_star"))
+        if (CREEPERS.contains(species))
             return List.of("idle");
+        if (CRAWLERS.contains(species))
+            return List.of("idle", "walk", "flop");
         if (WALKERS.contains(species))
             return List.of("idle", "walk_left", "walk_right", "threat", "flop");
         if (WARNING.contains(species))
@@ -158,9 +165,9 @@ class PlaybackTest
     /** What an animal does with its body besides swimming. */
     @ParameterizedTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",
-        "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "antarctic_krill,jet",
-        "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book",
-        "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book"})
+        "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "european_lobster,jet", "european_spiny_lobster,jet", "common_hermit_crab,hide",
+        "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book",
+        "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

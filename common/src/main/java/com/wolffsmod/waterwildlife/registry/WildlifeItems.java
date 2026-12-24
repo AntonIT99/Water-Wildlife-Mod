@@ -1284,6 +1284,41 @@ public final class WildlifeItems
 
     public static final Supplier<Item> OPAH_SPAWN_EGG = ItemRegistry.spawnEgg("opah_spawn_egg", WildlifeEntities.OPAH, Species.OPAH.scientificName(), 0x8C8FB5, 0xD8362A);
 
+    public static final Supplier<Item> EUROPEAN_LOBSTER_SPAWN_EGG = ItemRegistry.spawnEgg("european_lobster_spawn_egg", WildlifeEntities.EUROPEAN_LOBSTER, Species.EUROPEAN_LOBSTER.scientificName(),
+        0x1F2F52, 0xE0A15A);
+
+    public static final Supplier<Item> EUROPEAN_SPINY_LOBSTER_SPAWN_EGG = ItemRegistry.spawnEgg("european_spiny_lobster_spawn_egg", WildlifeEntities.EUROPEAN_SPINY_LOBSTER,
+        Species.EUROPEAN_SPINY_LOBSTER.scientificName(), 0x8A3B2E, 0xF0C85A);
+
+    public static final Supplier<Item> PURPLE_SEA_URCHIN_SPAWN_EGG = ItemRegistry.spawnEgg("purple_sea_urchin_spawn_egg", WildlifeEntities.PURPLE_SEA_URCHIN,
+        Species.PURPLE_SEA_URCHIN.scientificName(), 0x4A2A55, 0x8A7A3C);
+
+    public static final Supplier<Item> RED_SEA_URCHIN_SPAWN_EGG = ItemRegistry.spawnEgg("red_sea_urchin_spawn_egg", WildlifeEntities.RED_SEA_URCHIN, Species.RED_SEA_URCHIN.scientificName(), 0x8E1F2D,
+        0x3A0F1C);
+
+    public static final Supplier<Item> ANTARCTIC_SEA_URCHIN_SPAWN_EGG = ItemRegistry.spawnEgg("antarctic_sea_urchin_spawn_egg", WildlifeEntities.ANTARCTIC_SEA_URCHIN,
+        Species.ANTARCTIC_SEA_URCHIN.scientificName(), 0xA8465A, 0xE8D2CC);
+
+    public static final Supplier<Item> TUBULAR_SEA_CUCUMBER_SPAWN_EGG = ItemRegistry.spawnEgg("tubular_sea_cucumber_spawn_egg", WildlifeEntities.TUBULAR_SEA_CUCUMBER,
+        Species.TUBULAR_SEA_CUCUMBER.scientificName(), 0x6B3A2A, 0x3A211C);
+
+    public static final Supplier<Item> CROWN_OF_THORNS_STARFISH_SPAWN_EGG = ItemRegistry.spawnEgg("crown_of_thorns_starfish_spawn_egg", WildlifeEntities.CROWN_OF_THORNS_STARFISH,
+        Species.CROWN_OF_THORNS_STARFISH.scientificName(), 0x3B2F5E, 0xC8452F);
+
+    public static final Supplier<Item> ATLANTIC_HORSESHOE_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("atlantic_horseshoe_crab_spawn_egg", WildlifeEntities.ATLANTIC_HORSESHOE_CRAB,
+        Species.ATLANTIC_HORSESHOE_CRAB.scientificName(), 0x5E5A36, 0x2F2C1D);
+
+    public static final Supplier<Item> COMMON_HERMIT_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("common_hermit_crab_spawn_egg", WildlifeEntities.COMMON_HERMIT_CRAB,
+        Species.COMMON_HERMIT_CRAB.scientificName(), 0xB5532E, 0xCDB892);
+
+    public static final Supplier<Item> SNOW_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("snow_crab_spawn_egg", WildlifeEntities.SNOW_CRAB, Species.SNOW_CRAB.scientificName(), 0xB8713F, 0xF0DFC0);
+
+    public static final Supplier<Item> GIANT_ISOPOD_SPAWN_EGG = ItemRegistry.spawnEgg("giant_isopod_spawn_egg", WildlifeEntities.GIANT_ISOPOD, Species.GIANT_ISOPOD.scientificName(), 0xB9A9A6,
+        0x6E5F68);
+
+    public static final Supplier<Item> GREAT_SCALLOP_SPAWN_EGG = ItemRegistry.spawnEgg("great_scallop_spawn_egg", WildlifeEntities.GREAT_SCALLOP, Species.GREAT_SCALLOP.scientificName(), 0xB5654A,
+        0xF2E3CF);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1475,6 +1510,9 @@ public final class WildlifeItems
             ALLIS_SHAD_SPAWN_EGG, GREAT_CRESTED_NEWT_SPAWN_EGG, EUROPEAN_FLOUNDER_SPAWN_EGG, EUROPEAN_PILCHARD_SPAWN_EGG, COMMON_DRAGONET_SPAWN_EGG, COMMON_PANDORA_SPAWN_EGG,
             ATLANTIC_STARGAZER_SPAWN_EGG, HARBOUR_PORPOISE_SPAWN_EGG, LARGETOOTH_SAWFISH_SPAWN_EGG, SEA_LAMPREY_SPAWN_EGG, ATLANTIC_HAGFISH_SPAWN_EGG, RABBIT_FISH_SPAWN_EGG, GIANT_OARFISH_SPAWN_EGG,
             GOBLIN_SHARK_SPAWN_EGG, FRILLED_SHARK_SPAWN_EGG, COMMON_THRESHER_SPAWN_EGG, MEGAMOUTH_SHARK_SPAWN_EGG, BAIKAL_OILFISH_SPAWN_EGG, LEAFY_SEADRAGON_SPAWN_EGG, LIVE_SHARKSUCKER_SPAWN_EGG,
-            OPAH_SPAWN_EGG);
+            OPAH_SPAWN_EGG,
+            EUROPEAN_LOBSTER_SPAWN_EGG, EUROPEAN_SPINY_LOBSTER_SPAWN_EGG, PURPLE_SEA_URCHIN_SPAWN_EGG,
+            RED_SEA_URCHIN_SPAWN_EGG, ANTARCTIC_SEA_URCHIN_SPAWN_EGG, TUBULAR_SEA_CUCUMBER_SPAWN_EGG, CROWN_OF_THORNS_STARFISH_SPAWN_EGG, ATLANTIC_HORSESHOE_CRAB_SPAWN_EGG,
+            COMMON_HERMIT_CRAB_SPAWN_EGG, SNOW_CRAB_SPAWN_EGG, GIANT_ISOPOD_SPAWN_EGG, GREAT_SCALLOP_SPAWN_EGG);
     }
 }

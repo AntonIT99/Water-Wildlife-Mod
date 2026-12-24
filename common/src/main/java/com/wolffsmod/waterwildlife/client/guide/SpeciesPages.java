@@ -1,7 +1,6 @@
 package com.wolffsmod.waterwildlife.client.guide;
 
 import com.wolffsmod.waterwildlife.biology.Ashore;
-import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Breeding;
 import com.wolffsmod.waterwildlife.biology.Broods;
 import com.wolffsmod.waterwildlife.biology.FieldNotes;

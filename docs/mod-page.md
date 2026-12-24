@@ -464,6 +464,18 @@ machines: just vanilla waters that feel alive.
 | Leafy seadragon, *Phycodurus eques* | Temperate coasts of southern Australia, among plants | 13–35 cm |
 | Live sharksucker, *Echeneis naucrates* | Lukewarm and warm coasts and seas; rides on larger animals | 25–110 cm |
 | Opah, *Lampris guttatus* | Deep cold to lukewarm seas, in open water | 50–163 cm |
+| European lobster, *Homarus gammarus* | Rocky ground of European seas, at night | 18–65 cm |
+| European spiny lobster, *Palinurus elephas* | Rocky ground of the Mediterranean and western Europe, at night | 15–60 cm |
+| Purple sea urchin, *Paracentrotus lividus* | Rocky coasts of the Mediterranean and western Europe | 2–7 cm without spines |
+| Red sea urchin, *Mesocentrotus franciscanus* | Kelp forests of the eastern Pacific | 4–18 cm without spines |
+| Antarctic sea urchin, *Sterechinus neumayeri* | Seabed around Antarctica | 2–7 cm without spines |
+| Tubular sea cucumber, *Holothuria tubulosa* | Sand and seagrass of the Mediterranean | 12–30 cm |
+| Crown-of-thorns starfish, *Acanthaster planci* | Tropical coral reefs | 12–70 cm |
+| Atlantic horseshoe crab, *Limulus polyphemus* | Sandy bays of the western Atlantic, at night | 20–60 cm |
+| Common hermit crab, *Pagurus bernhardus* | Coasts of northern Europe | 1–4.5 cm of carapace, in a whelk shell |
+| Snow crab, *Chionoecetes opilio* | Cold northern seas, on mud and sand | 4–16.5 cm of width |
+| Giant isopod, *Bathynomus giganteus* | Deep western Atlantic | 12–50 cm |
+| Great scallop, *Pecten maximus* | Sandy ground of the eastern Atlantic | 6–17 cm |
 
 More are on the way.
 

@@ -1358,6 +1358,22 @@ class EcologyTest
     }
 
     @Test
+    void animalsOfTheSeabedKeepToTheirSeas()
+    {
+        for (Habitat europe : List.of(Species.EUROPEAN_LOBSTER_HABITAT, Species.EUROPEAN_SPINY_LOBSTER_HABITAT, Species.PURPLE_SEA_URCHIN_HABITAT, Species.TUBULAR_SEA_CUCUMBER_HABITAT))
+        {
+            assertTrue(europe.accepts(WaterKind.COAST, 0.5, 1000) && europe.isNativeTo(Set.of(Realm.MEDITERRANEAN)) && !europe.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)));
+            assertFalse(europe.accepts(WaterKind.COAST, 0.0, 1000) || europe.accepts(WaterKind.COAST, 1.0, 1000) || europe.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+        assertTrue(Species.ANTARCTIC_SEA_URCHIN_HABITAT.accepts(WaterKind.COAST, 0.0, 1000) && !Species.ANTARCTIC_SEA_URCHIN_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(Species.RED_SEA_URCHIN_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.RED_SEA_URCHIN_HABITAT.accepts(WaterKind.SEA, 1.0, 1000));
+        assertTrue(Species.CROWN_OF_THORNS_STARFISH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) && !Species.CROWN_OF_THORNS_STARFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        // It stays out of the shallows, and so it never walks ashore.
+        assertTrue(Species.SNOW_CRAB_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000) && !Species.SNOW_CRAB_HABITAT.suits(WaterKind.COAST, 0.0));
+        assertTrue(Species.GIANT_ISOPOD_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000) && !Species.GIANT_ISOPOD_HABITAT.suits(WaterKind.SEA, 1.0));
+    }
+
+    @Test
     void moreAnimalsOfTheCoolCoastsKeepToTheirSeas()
     {
         for (Habitat habitat : List.of(Species.SOUTHERN_BLUE_DEVIL_HABITAT, Species.SENATOR_WRASSE_HABITAT, Species.KING_GEORGE_WHITING_HABITAT, Species.MADO_HABITAT, Species.BARRED_KNIFEJAW_HABITAT,

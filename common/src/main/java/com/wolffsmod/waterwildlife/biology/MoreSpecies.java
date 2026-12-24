@@ -2459,6 +2459,163 @@ public class MoreSpecies
 
     public static final FieldNotes OPAH_NOTES = new FieldNotes(0, 200, Food.CEPHALOPODS, Food.FISH);
 
+    /**
+     * SeaLifeBase gives 65 cm and 6 kg as the greatest, 40 as common; those caught in pots measure 23 to 38 cm and weigh 0.7 to 2.2 kg. The weight goes through the
+     * greatest, with an exponent chosen to come near the others. Nocturnal, alone in a hole it defends (MarLIN). Smallest size and speeds are estimates.
+     * Males have relatively larger claws and females the broader abdomen. Size does not tell the sexes apart in nature; that those from 36 cm on are males is our choice.
+     */
+    public static final FishBiology EUROPEAN_LOBSTER = new FishBiology("Homarus gammarus", 40.0, 34.0, 18.0, 50.0, 0.0504, 2.8, 0.15, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.24, 0.10, 36.0, null).withBody(BodyPlan.CRAYFISH).withGiants(65.0);
+
+    /** Rocky ground from Norway to Morocco, in the Mediterranean and the west of the Black Sea, mostly above 50 m. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.7), 0.6, 0.2, 0.8, 150, 3, 1.5, 50.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK);
+
+    public static final FieldNotes EUROPEAN_LOBSTER_NOTES = new FieldNotes(0, 150, Food.CRUSTACEANS, Food.MOLLUSCS, Food.SEA_URCHINS, Food.WORMS);
+
+    /**
+     * Up to 60 cm, rarely above 40 (MarLIN); SeaLifeBase gives 50. The weight goes through 455 g for a male with a carapace of 87 mm, which we take for 24 cm in all.
+     * Out at night. Smallest size, speeds and the size of its groups are estimates. The sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_SPINY_LOBSTER = new FishBiology("Palinurus elephas", 36.0, 30.0, 15.0, 42.0, 0.033, 3.0, 0.15, 6.0, 0.0, 2, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.24, 0.10, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH).withGiants(60.0);
+
+    /** Rocks from the Orkney Islands to Morocco and in the Mediterranean, mainly between 10 and 70 m. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_SPINY_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8), 0.6, 0.35, 0.9, 200, 5, 3.0, 70.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK);
+
+    public static final FieldNotes EUROPEAN_SPINY_LOBSTER_NOTES = new FieldNotes(5, 200, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS, Food.SEA_URCHINS);
+
+    /**
+     * All lengths are widths of the shell without the spines, at most 7 cm (MarLIN). The weight follows the Antarctic sea urchin and is an estimate, as are usual and
+     * smallest size. It creeps too slowly for anyone to have published a speed we found; here as slowly as the starfish. The sexes look alike.
+     */
+    public static final FishBiology PURPLE_SEA_URCHIN = new FishBiology("Paracentrotus lividus", 5.0, 4.5, 2.0, 7.0, 0.457, 2.9, 0.01, 0.01, 0.0, 6, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.5, 0.13, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.URCHIN);
+
+    /** Rocks and seagrass from Scotland to Morocco and in the Mediterranean, mostly above 20 m. How plentiful it is, is an estimate. */
+    public static final Habitat PURPLE_SEA_URCHIN_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.85, 0.35, 0.9, 60, 1, 0.3, 20.0, 2, 5)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes PURPLE_SEA_URCHIN_NOTES = new FieldNotes(0, 80, Food.PLANTS);
+
+    /**
+     * All lengths are widths of the shell without the spines, which are as long as 8 cm: at most 18 cm (Kato and Schroeter 1985), mature at 4 to 5 cm. The weight follows
+     * the Antarctic sea urchin and is an estimate, as are usual size, the usual largest and speed. The sexes look alike.
+     */
+    public static final FishBiology RED_SEA_URCHIN = new FishBiology("Mesocentrotus franciscanus", 10.0, 9.0, 4.0, 14.0, 0.457, 2.9, 0.01, 0.01, 0.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.7, 0.17, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.URCHIN).withGiants(18.0);
+
+    /** Rocks and kelp from Alaska to Baja California. How plentiful it is, is an estimate. */
+    public static final Habitat RED_SEA_URCHIN_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.8), 0.85, 0.15, 0.65, 100, 2, 1.0, 60.0, 2, 5)
+        .nativeTo(Realm.EASTERN_PACIFIC).over(Ground.PLANTS, Ground.ROCK);
+
+    public static final FieldNotes RED_SEA_URCHIN_NOTES = new FieldNotes(0, 125, Food.PLANTS);
+
+    /**
+     * All lengths are widths of the shell without the spines: at most 7 cm (Brey et al. 1995), a wet weight of about 129 g at that. It grows very slowly. Mature at about
+     * 2 cm. The exponent, the usual size and the speed are estimates. The sexes look alike.
+     */
+    public static final FishBiology ANTARCTIC_SEA_URCHIN = new FishBiology("Sterechinus neumayeri", 4.0, 3.5, 2.0, 7.0, 0.457, 2.9, 0.01, 0.01, 0.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.4, 0.175, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.URCHIN);
+
+    /** The seabed around Antarctica, where it is one of the most common animals. How plentiful it is, is an estimate. */
+    public static final Habitat ANTARCTIC_SEA_URCHIN_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, -0.5, 0.35, 60, 1, 0.3, 60.0, 2, 5)
+        .nativeTo(Realm.SOUTHERN_OCEAN).over(Ground.ROCK, Ground.SOFT);
+
+    public static final FieldNotes ANTARCTIC_SEA_URCHIN_NOTES = new FieldNotes(0, 250, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * SeaLifeBase gives 30 cm as the greatest length and others up to 45; those studied weighed 340 g on average, which we take for 25 cm, and mature at about 18.
+     * The exponent, usual and smallest size are estimates. A near relative covers 5 to 15 m a day, which nobody would see; it creeps a little faster here. The sexes look alike.
+     */
+    public static final FishBiology TUBULAR_SEA_CUCUMBER = new FishBiology("Holothuria tubulosa", 24.0, 22.0, 12.0, 30.0, 0.109, 2.5, 0.004, 0.004, 0.0, 3, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 0.25, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_CUCUMBER);
+
+    /** Sand and seagrass of the Mediterranean and the nearby Atlantic to the Bay of Biscay. How plentiful it is, is an estimate. */
+    public static final Habitat TUBULAR_SEA_CUCUMBER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.8, 0.45, 0.9, 80, 1, 0.5, 60.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT, Ground.PLANTS);
+
+    public static final FieldNotes TUBULAR_SEA_CUCUMBER_NOTES = new FieldNotes(0, 100, Food.PLANTS);
+
+    /**
+     * Its length is that from arm tip to arm tip, mostly 25 to 35 cm, with some of over 70, and mature at about 20 (Animal Diversity Web). It creeps up to 35 cm a minute
+     * (Pratchett et al. 2017). The weight is an estimate, about 1 kg at 30 cm, and so are the smallest size and how long a prick poisons. The sexes look alike.
+     */
+    public static final FishBiology CROWN_OF_THORNS_STARFISH = new FishBiology("Acanthaster planci", 30.0, 30.0, 12.0, 45.0, 0.138, 2.6, 0.015, 0.02, 0.0, 2, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 1.0, 0.01, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.STARFISH).withGiants(70.0);
+
+    /** Coral reefs of the Indian Ocean; its nearest relatives, long taken for the same species, live in the Pacific. How plentiful it is, is an estimate for a reef without an outbreak. */
+    public static final Habitat CROWN_OF_THORNS_STARFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.6), 0.5, 0.8, 1.5, 150, 2, 1.0, 40.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC).over(Ground.CORAL);
+
+    public static final FieldNotes CROWN_OF_THORNS_STARFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * Its length is that with the tail spine: females reach 60 cm and 4.8 kg, through which the weight goes; they are a quarter to a third longer than males but look
+     * alike. Looks for worms and mussels at night. Usual and smallest size and both speeds are estimates.
+     */
+    public static final FishBiology ATLANTIC_HORSESHOE_CRAB = new FishBiology("Limulus polyphemus", 45.0, 42.0, 20.0, 60.0, 0.0222, 3.0, 0.15, 0.4, 0.0, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.50, 0.074, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.HORSESHOE_CRAB);
+
+    /** Sandy bays from Maine to Yucatan, mostly above 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_HORSESHOE_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.7, 0.35, 1.2, 150, 1, 0.5, 30.0, 1, 3)
+        .nativeTo(Realm.WESTERN_ATLANTIC).over(Ground.SOFT);
+
+    public static final FieldNotes ATLANTIC_HORSESHOE_CRAB_NOTES = new FieldNotes(0, 290, Food.WORMS, Food.MOLLUSCS);
+
+    /**
+     * All lengths are those of the carapace, at most 35 mm (MarLIN) to 45 (Animal Diversity Web). Weight without the borrowed shell, usual and smallest size, activity
+     * and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_HERMIT_CRAB = new FishBiology("Pagurus bernhardus", 2.5, 2.3, 1.0, 3.5, 0.6, 3.0, 1.0, 3.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.8, 0.65, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.HERMIT_CRAB).withGiants(4.5);
+
+    /** Rocks and sand from Iceland and Svalbard to Portugal, from the shore to 140 m. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_HERMIT_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.85, 0.05, 0.7, 60, 1, 0.3, 60.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.ARCTIC).over(Ground.ROCK, Ground.SOFT);
+
+    public static final FieldNotes COMMON_HERMIT_CRAB_NOTES = new FieldNotes(0, 140, Food.INVERTEBRATES, Food.WORMS);
+
+    /**
+     * All lengths are widths of the shell: males reach 16.5 cm, females 9.5, so those above are males, and those are mature from about 5 cm on. The weight goes through
+     * 864 g at 13.7 cm (SeaLifeBase). Grown males have much longer claws. Exponent, usual size, activity and speeds are estimates.
+     */
+    public static final FishBiology SNOW_CRAB = new FishBiology("Chionoecetes opilio", 10.0, 9.0, 4.0, 14.0, 0.336, 3.0, 0.6, 2.0, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 2.4, 0.35, 9.5, null).withBody(BodyPlan.CRAB).withGiants(16.5);
+
+    /** Mud and sand under water of -1 to 5 °C in the Arctic, the northern Pacific and off Canada, mostly between 70 and 300 m. How plentiful it is, is an estimate. */
+    public static final Habitat SNOW_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.85, -0.5, 0.35, 150, 6, 4.0, 80.0, 1, 3)
+        .nativeTo(Realm.ARCTIC, Realm.WESTERN_ATLANTIC, Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC).over(Ground.SOFT);
+
+    public static final FieldNotes SNOW_CRAB_NOTES = new FieldNotes(4, 1400, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.INVERTEBRATES);
+
+    /**
+     * Mostly 19 to 36 cm, at most about 50; a report of 76 cm is not confirmed. Mature at about 18. The weight follows a study off Yucatan, W = 0.037 L^2.96. Activity,
+     * usual size and both speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology GIANT_ISOPOD = new FishBiology("Bathynomus giganteus", 28.0, 27.0, 12.0, 36.0, 0.037, 2.96, 0.15, 0.8, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.45, 0.065, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.ISOPOD).withGiants(50.0);
+
+    /** Mud of the deep western Atlantic from Georgia to Brazil, mostly between 365 and 730 m. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_ISOPOD_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.DEEP_SEA, 0.8), 0.6, 0.6, 1.5, 300, 18, 14.0, 80.0, 1, 2).nativeTo(Realm.WESTERN_ATLANTIC)
+        .over(Ground.SOFT);
+
+    public static final FieldNotes GIANT_ISOPOD_NOTES = new FieldNotes(310, 2140, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Its length is the width of the shell, commonly 10 to 15 cm (MarLIN); SeaLifeBase gives 17 as the greatest. Mature at about 6 cm. The weight, about 200 g at 12 cm,
+     * usual size and speeds are estimates: a smaller relative reaches 40 cm a second. Each animal is male and female at once.
+     */
+    public static final FishBiology GREAT_SCALLOP = new FishBiology("Pecten maximus", 12.0, 11.0, 6.0, 15.0, 0.12, 3.0, 0.3, 3.5, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 1.0, 0.25, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SCALLOP).withGiants(17.0);
+
+    /** Sand and fine gravel from Norway to West Africa, mostly between 10 and 125 m. How plentiful it is, is an estimate. */
+    public static final Habitat GREAT_SCALLOP_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.75, 0.2, 0.8, 100, 3, 2.0, 60.0, 2, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC).over(Ground.SOFT);
+
+    public static final FieldNotes GREAT_SCALLOP_NOTES = new FieldNotes(0, 125, Food.PLANKTON);
+
     MoreSpecies()
     {}
 }

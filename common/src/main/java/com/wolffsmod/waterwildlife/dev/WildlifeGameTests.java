@@ -479,6 +479,31 @@ public final class WildlifeGameTests
         });
     }
 
+    /** It draws back into its shell from what comes too near, and a horseshoe crab goes where its front points, unlike a crab. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aHermitCrabWithdrawsAndAHorseshoeCrabWalksHeadFirst(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildAnimal hermit = add(level, species("common_hermit_crab"), helper.absoluteVec(new Vec3(5.5, 2.0, 5.5)), 2.5);
+        WildAnimal horseshoe = add(level, species("atlantic_horseshoe_crab"), helper.absoluteVec(new Vec3(8.5, 2.0, 13.5)), 45.0);
+        horseshoe.goalSelector.removeAllGoals(goal -> true);
+        horseshoe.goTo(horseshoe.position().add(3.0, 0.0, 0.0), horseshoe.burst());
+        double start = horseshoe.getX();
+        helper.assertTrue(species("california_sheephead").eats(60.0, species("red_sea_urchin"), 6.0) && !species("salema").eats(45.0, species("red_sea_urchin"), 6.0),
+            "The wrong ones eat sea urchins");
+        hermit.startle(hermit.position().add(1.0, 0.0, 0.0));
+        boolean[] withdrew = new boolean[1];
+        helper.onEachTick(() -> withdrew[0] |= hermit.posture() == Posture.WITHDRAWN);
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(withdrew[0], "It is " + hermit.posture());
+            helper.assertTrue(horseshoe.getX() - start > 1.0, "It came " + (horseshoe.getX() - start) + " blocks far");
+            // The way leads to the east, which is a yaw of -90.
+            helper.assertTrue(Mth.sin(-horseshoe.getYRot() * Mth.DEG_TO_RAD) > 0.95F, "It is turned to " + horseshoe.getYRot());
+        });
+    }
+
     /** Dry sand of ten blocks by nine as high as the water. */
     private static void bank(GameTestHelper helper)
     {

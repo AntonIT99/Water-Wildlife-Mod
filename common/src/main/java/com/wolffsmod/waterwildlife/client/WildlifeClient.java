@@ -498,6 +498,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.LEAFY_SEADRAGON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("leafy_seadragon")));
         sink.register(WildlifeEntities.LIVE_SHARKSUCKER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("live_sharksucker")));
         sink.register(WildlifeEntities.OPAH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("opah")));
+        sink.register(WildlifeEntities.EUROPEAN_LOBSTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_lobster")));
+        sink.register(WildlifeEntities.EUROPEAN_SPINY_LOBSTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_spiny_lobster")));
+        sink.register(WildlifeEntities.PURPLE_SEA_URCHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("purple_sea_urchin")));
+        sink.register(WildlifeEntities.RED_SEA_URCHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_sea_urchin")));
+        sink.register(WildlifeEntities.ANTARCTIC_SEA_URCHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("antarctic_sea_urchin")));
+        sink.register(WildlifeEntities.TUBULAR_SEA_CUCUMBER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("tubular_sea_cucumber")));
+        sink.register(WildlifeEntities.CROWN_OF_THORNS_STARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("crown_of_thorns_starfish")));
+        sink.register(WildlifeEntities.ATLANTIC_HORSESHOE_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_horseshoe_crab")));
+        sink.register(WildlifeEntities.COMMON_HERMIT_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_hermit_crab")));
+        sink.register(WildlifeEntities.SNOW_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("snow_crab")));
+        sink.register(WildlifeEntities.GIANT_ISOPOD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_isopod")));
+        sink.register(WildlifeEntities.GREAT_SCALLOP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_scallop")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

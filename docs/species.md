@@ -451,6 +451,18 @@
 | Leafy seadragon, *Phycodurus eques* | Temperate coasts and seas of southern Australia, above all among plants, from 4 m of depth | 13–32 cm, rarely to 35, mostly around 27 | Alone or in pairs near the bottom by day; sways like a piece of kelp |
 | Live sharksucker, *Echeneis naucrates* | Lukewarm and warm coasts and seas, but not of the eastern Pacific, from 4 m of depth | 25–90 cm, rarely to 110, mostly around 60 | Alone or in pairs, day and night. Holds on below larger fish, rays, turtles and whales and lets them carry it |
 | Opah, *Lampris guttatus* | Deep cold to lukewarm seas of the northeast Atlantic and the Mediterranean, from 16 m of depth | 50–125 cm, rarely to 163, mostly around 95 | Alone in open water, day and night; beats its pectoral fins like wings. Hunts fish up to 25 % of its own length |
+| European lobster, *Homarus gammarus* | Rocky coasts and seas of cold to lukewarm climates in Europe | 18–50 cm, rarely to 65, mostly around 34 | Alone |
+| European spiny lobster, *Palinurus elephas* | Rocky coasts and seas of temperate and lukewarm climates in Europe | 15–42 cm, rarely to 60, mostly around 30 | Alone or in twos |
+| Purple sea urchin, *Paracentrotus lividus* | Rocks and seagrass on temperate and lukewarm coasts of Europe | 2–7 cm without spines, mostly around 4.5 | In groups of up to five |
+| Red sea urchin, *Mesocentrotus franciscanus* | Kelp and rocks on cold and temperate coasts of the eastern Pacific | 4–14 cm without spines, rarely to 18, mostly around 9 | In groups of up to five |
+| Antarctic sea urchin, *Sterechinus neumayeri* | Seabed of the icy and cold Southern Ocean | 2–7 cm without spines, mostly around 3.5 | In groups of up to five |
+| Tubular sea cucumber, *Holothuria tubulosa* | Sand and seagrass on temperate and lukewarm coasts of Europe | 12–30 cm, mostly around 22 | Alone or in twos and threes |
+| Crown-of-thorns starfish, *Acanthaster planci* | Coral reefs of tropical seas | 12–45 cm, rarely to 70, mostly around 30 | Alone or in twos |
+| Atlantic horseshoe crab, *Limulus polyphemus* | Sandy coasts and seas of temperate to warm climates in the western Atlantic | 20–60 cm with the tail spine, mostly around 42 | Alone or in twos and threes |
+| Common hermit crab, *Pagurus bernhardus* | Coasts and seas of icy to temperate climates in Europe | 1–3.5 cm of carapace, rarely to 4.5, mostly around 2.3; its shell is three times as long | Alone or in twos and threes |
+| Snow crab, *Chionoecetes opilio* | Soft ground of icy and cold northern seas | 4–14 cm of width, rarely to 16.5, mostly around 9 | Alone or in twos and threes |
+| Giant isopod, *Bathynomus giganteus* | Floor of the deep sea in warm climates of the western Atlantic | 12–36 cm, rarely to 50, mostly around 27 | Alone or in twos |
+| Great scallop, *Pecten maximus* | Sandy coasts and seas of cold to lukewarm climates in Europe | 6–15 cm, rarely to 17, mostly around 11 | In groups of up to four |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

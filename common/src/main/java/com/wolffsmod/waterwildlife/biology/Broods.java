@@ -950,6 +950,30 @@ public final class Broods
         estimated(broods, "live_sharksucker", SpawningPlace.OPEN_WATER, 2.00);
         // FishBase: probably spawns in spring; the age is an estimate.
         estimated(broods, "opah", SpawningPlace.OPEN_WATER, 4.00);
+        // The female carries her eggs under the tail for most of a year. The age is an estimate.
+        estimated(broods, "european_lobster", SpawningPlace.ROCK, 6.00);
+        // The female carries her eggs under the tail. The age is an estimate.
+        estimated(broods, "european_spiny_lobster", SpawningPlace.ROCK, 5.00);
+        // Sheds its eggs into the water. The age is an estimate.
+        estimated(broods, "purple_sea_urchin", SpawningPlace.OPEN_WATER, 2.00);
+        // Sheds its eggs into the water. The age is an estimate.
+        estimated(broods, "red_sea_urchin", SpawningPlace.OPEN_WATER, 3.00);
+        // Sheds its eggs into the water. It grows very slowly; the age is an estimate.
+        estimated(broods, "antarctic_sea_urchin", SpawningPlace.OPEN_WATER, 8.00);
+        // Rears up and sheds its eggs into the water. The age is an estimate.
+        estimated(broods, "tubular_sea_cucumber", SpawningPlace.OPEN_WATER, 3.00);
+        // Sheds millions of eggs into the water. The age is an estimate.
+        estimated(broods, "crown_of_thorns_starfish", SpawningPlace.OPEN_WATER, 2.00);
+        // Comes to sandy beaches at spring tide to bury its eggs, which it does not do here. It takes about ten years to mature; the age is an estimate.
+        estimated(broods, "atlantic_horseshoe_crab", SpawningPlace.BOTTOM, 10.00);
+        // The female carries her eggs inside the shell. The age is an estimate.
+        estimated(broods, "common_hermit_crab", SpawningPlace.BOTTOM, 1.00);
+        // The female carries her eggs for one to two years. The age is an estimate.
+        estimated(broods, "snow_crab", SpawningPlace.BOTTOM, 6.00);
+        // The female carries her eggs in a pouch under her body. The age is an estimate.
+        estimated(broods, "giant_isopod", SpawningPlace.BOTTOM, 5.00);
+        // Sheds eggs and sperm into the water. The age is an estimate.
+        estimated(broods, "great_scallop", SpawningPlace.OPEN_WATER, 2.50);
         return Map.copyOf(broods);
     }
 }

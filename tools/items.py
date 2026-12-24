@@ -374,13 +374,14 @@ def animal_pictures(name):
         octopus_in_bucket(name).save(folder / f"{name}_bucket.png")
         return
     if name in CRABS:
-        fish(name, SIZE, 0).save(folder / f"{name}.png")
-        icon = Image.new("RGBA", (SIZE, SIZE))
-        # It looks over the rim.
-        whole = fish(name, 22, 0)
-        whole = whole.crop(whole.getbbox())
-        icon.alpha_composite(whole, ((SIZE - whole.width) // 2, 12 - whole.height))
-        icon.save(folder / f"{name}_bucket.png")
+        for look in looks(name):
+            fish(name, SIZE, 0, look).save(folder / f"{name}{look}.png")
+            icon = Image.new("RGBA", (SIZE, SIZE))
+            # It looks over the rim.
+            whole = fish(name, 22, 0, look)
+            whole = whole.crop(whole.getbbox())
+            icon.alpha_composite(whole, ((SIZE - whole.width) // 2, 12 - whole.height))
+            icon.save(folder / f"{name}_bucket{look}.png")
         return
     if name in JELLYFISHES:
         jellyfish(name, SIZE, 0.75).save(folder / f"{name}.png")

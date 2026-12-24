@@ -52,6 +52,9 @@
     "antarctic_sea_star": {
       "trigger": "minecraft:impossible"
     },
+    "antarctic_sea_urchin": {
+      "trigger": "minecraft:impossible"
+    },
     "antarctic_silverfish": {
       "trigger": "minecraft:impossible"
     },
@@ -98,6 +101,9 @@
       "trigger": "minecraft:impossible"
     },
     "atlantic_herring": {
+      "trigger": "minecraft:impossible"
+    },
+    "atlantic_horseshoe_crab": {
       "trigger": "minecraft:impossible"
     },
     "atlantic_mackerel": {
@@ -361,6 +367,9 @@
     "common_galaxias": {
       "trigger": "minecraft:impossible"
     },
+    "common_hermit_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "common_jack_mackerel": {
       "trigger": "minecraft:impossible"
     },
@@ -407,6 +416,9 @@
       "trigger": "minecraft:impossible"
     },
     "creole_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "crown_of_thorns_starfish": {
       "trigger": "minecraft:impossible"
     },
     "crucian_carp": {
@@ -511,6 +523,9 @@
     "european_hake": {
       "trigger": "minecraft:impossible"
     },
+    "european_lobster": {
+      "trigger": "minecraft:impossible"
+    },
     "european_perch": {
       "trigger": "minecraft:impossible"
     },
@@ -524,6 +539,9 @@
       "trigger": "minecraft:impossible"
     },
     "european_seabass": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_spiny_lobster": {
       "trigger": "minecraft:impossible"
     },
     "european_squid": {
@@ -569,6 +587,9 @@
       "trigger": "minecraft:impossible"
     },
     "giant_freshwater_stingray": {
+      "trigger": "minecraft:impossible"
+    },
+    "giant_isopod": {
       "trigger": "minecraft:impossible"
     },
     "giant_manta_ray": {
@@ -629,6 +650,9 @@
       "trigger": "minecraft:impossible"
     },
     "great_hammerhead": {
+      "trigger": "minecraft:impossible"
+    },
+    "great_scallop": {
       "trigger": "minecraft:impossible"
     },
     "great_white_shark": {
@@ -991,6 +1015,9 @@
     "pumpkinseed": {
       "trigger": "minecraft:impossible"
     },
+    "purple_sea_urchin": {
+      "trigger": "minecraft:impossible"
+    },
     "purple_spotted_gudgeon": {
       "trigger": "minecraft:impossible"
     },
@@ -1022,6 +1049,9 @@
       "trigger": "minecraft:impossible"
     },
     "red_sea_picasso_triggerfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_sea_urchin": {
       "trigger": "minecraft:impossible"
     },
     "red_seabream": {
@@ -1150,6 +1180,9 @@
     "smallmouth_yellowfish": {
       "trigger": "minecraft:impossible"
     },
+    "snow_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "snow_trout": {
       "trigger": "minecraft:impossible"
     },
@@ -1265,6 +1298,9 @@
       "trigger": "minecraft:impossible"
     },
     "tub_gurnard": {
+      "trigger": "minecraft:impossible"
+    },
+    "tubular_sea_cucumber": {
       "trigger": "minecraft:impossible"
     },
     "turbot": {

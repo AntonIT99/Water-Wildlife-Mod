@@ -1091,6 +1091,25 @@ class FishBiologyTest
         assertTrue(Species.NOBLE_CRAYFISH.body().walksOnLand() && !Species.COMMON_PRAWN.body().walksOnLand());
     }
 
+    /** Published weights, and what sets animals of the seabed apart. */
+    @Test
+    void animalsOfTheSeabed()
+    {
+        assertEquals(6.0, Species.EUROPEAN_LOBSTER.massKilograms(65.0), 0.12);
+        assertEquals(0.455, Species.EUROPEAN_SPINY_LOBSTER.massKilograms(24.0), 0.01);
+        assertEquals(0.129, Species.ANTARCTIC_SEA_URCHIN.massKilograms(7.0), 0.003);
+        assertEquals(0.340, Species.TUBULAR_SEA_CUCUMBER.massKilograms(25.0), 0.007);
+        assertEquals(4.8, Species.ATLANTIC_HORSESHOE_CRAB.massKilograms(60.0), 0.1);
+        assertEquals(0.864, Species.SNOW_CRAB.massKilograms(13.7), 0.017);
+        assertTrue(Species.EUROPEAN_LOBSTER.isMale(45.0) && !Species.EUROPEAN_LOBSTER.isMale(30.0));
+        assertTrue(Species.SNOW_CRAB.isMale(12.0) && !Species.SNOW_CRAB.isMale(9.0));
+        assertTrue(Species.CROWN_OF_THORNS_STARFISH.venom() > 0);
+        for (FishBiology creeper : List.of(Species.PURPLE_SEA_URCHIN, Species.TUBULAR_SEA_CUCUMBER, Species.CROWN_OF_THORNS_STARFISH))
+            assertTrue(creeper.body().creeps());
+        for (FishBiology walker : List.of(Species.ATLANTIC_HORSESHOE_CRAB, Species.COMMON_HERMIT_CRAB, Species.GIANT_ISOPOD))
+            assertTrue(walker.body().isCrustacean() && walker.body().gait() == Gait.AHEAD);
+    }
+
     /** Weights follow the length-weight relationships of FishBase. */
     @Test
     void animalsOfTheCoolCoastsWeighWhatTheyShould()
