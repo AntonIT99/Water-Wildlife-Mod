@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/asian_sheepshead_wrasse_young"
+  }
+}

@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "waterwildlife:item/garibaldi"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/garibaldi_young"
+    }
+  ]
 }

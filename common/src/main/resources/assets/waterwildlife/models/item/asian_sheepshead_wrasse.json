@@ -9,6 +9,12 @@
         "waterwildlife:male": 1
       },
       "model": "waterwildlife:item/asian_sheepshead_wrasse_male"
+    },
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/asian_sheepshead_wrasse_young"
     }
   ]
 }

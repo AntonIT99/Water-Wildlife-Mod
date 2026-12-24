@@ -3,5 +3,13 @@
   "textures": {
     "layer0": "minecraft:item/water_bucket",
     "layer1": "waterwildlife:item/mediterranean_damselfish_bucket"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/mediterranean_damselfish_bucket_young"
+    }
+  ]
 }

@@ -714,7 +714,8 @@ class FishBiologyTest
         assertFalse(Species.ATLANTIC_BLUE_TANG.isYoung(9.0));
         assertFalse(Species.REGAL_BLUE_TANG.isYoung(1.0));
         RandomSource random = RandomSource.create(1);
-        for (FishBiology biology : List.of(Species.ATLANTIC_BLUE_TANG, Species.FRENCH_ANGELFISH))
+        for (FishBiology biology : List.of(Species.ATLANTIC_BLUE_TANG, Species.FRENCH_ANGELFISH, Species.MEDITERRANEAN_DAMSELFISH, Species.EMPEROR_ANGELFISH, Species.QUEEN_ANGELFISH,
+            Species.ORIENTAL_SWEETLIPS, Species.GARIBALDI, Species.BULLETHEAD_PARROTFISH, Species.RIBBON_EEL, Species.CALIFORNIA_SHEEPHEAD, Species.MEXICAN_HOGFISH, Species.ASIAN_SHEEPSHEAD_WRASSE))
         {
             int young = 0;
             for (int i = 0; i < 1000; i++)
@@ -725,6 +726,8 @@ class FishBiologyTest
             }
             assertEquals(1000.0 / biology.young().oneIn(), young, 40.0);
             assertTrue(biology.isYoung(biology.youngExample()) && biology.isYoung(biology.young().shortest()));
+            // Small males too get their colours only after those of the young.
+            assertFalse(biology.isMale(biology.youngExample()));
             // Other changes to a species keep its young.
             assertTrue(biology.withGiants(80.0).hasYoungColours());
         }

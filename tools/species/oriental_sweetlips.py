@@ -1,6 +1,6 @@
-"""Indian Ocean oriental sweetlips (Plectorhinchus vittatus): model, texture and animations.
+"""Indian Ocean oriental sweetlips (Plectorhinchus vittatus): model, textures and animations.
 
-    python tools/species/oriental_sweetlips.py            writes the three asset files
+    python tools/species/oriental_sweetlips.py            writes the asset files, with a second texture for the young
     python tools/species/oriental_sweetlips.py --layout   writes a texture that shows the layout instead
 
 An adult of 45 cm total length at real size: 16 units to the block, so 7.2 units from the lips to the tips
@@ -9,6 +9,7 @@ the belly at 0.2. Outline, fins and the course of every stripe are measured on t
 adults seen from the side, one with its fins folded and one with all of them spread, and averaged: greatest
 depth 29 % of the length, tail stalk 9 %, eye 6 %. The rays are the usual count of the species
 (D XIII,18; A III,8).
+One model carries two textures: the striped adult and the dark young with its large cream blotches.
 """
 import argparse
 
@@ -666,20 +667,170 @@ def paint_pelvic(m, p, q, rays):
 FIN_PAINTERS = {"dorsal_1": paint_dorsal_1, "dorsal_2": paint_dorsal_2, "anal": paint_anal, "pelvic": paint_pelvic, "caudal": paint_caudal, "pectoral": paint_pectoral}
 
 
-def paint(model, parts):
+# The young: chocolate brown with a few large cream blotches in a glowing orange rim. The blotches are closed outlines on
+# the side view, (d, y), so they run on over joints and from the body onto the fins. Places and shapes follow
+# photographs of living young from the side; they are a little larger than in life, or they would be lost on a
+# fish that is mostly seen a few pixels long.
+CREAM, GOLD, ORANGE, RUST = (255, 250, 232), (255, 196, 52), (255, 134, 14), (142, 52, 18)
+BLOTCHES = [
+    # across the snout, in front of the eye and down to the corner of the mouth
+    [(0.20, 1.75), (0.45, 1.70), (0.49, 1.52), (0.36, 1.34), (0.325, 1.17), (0.35, 0.98), (0.47, 0.84), (0.52, 0.66), (0.36, 0.40), (-0.20, 0.40), (-0.20, 1.10)],
+    # over the nape, slanting back towards the shoulder
+    [(0.70, 2.35), (0.79, 1.94), (1.00, 1.72), (1.22, 1.53), (1.45, 1.42), (1.64, 1.50), (1.70, 1.72), (1.58, 1.98), (1.38, 2.45), (1.05, 2.60)],
+    # from the gill cover down to the breast
+    [(0.74, 0.44), (0.86, 0.70), (1.02, 0.90), (1.24, 1.01), (1.44, 0.98), (1.49, 0.82), (1.40, 0.58), (1.26, 0.34), (1.16, 0.05), (0.80, 0.05)],
+    # the long one low on the flank
+    [(1.80, 0.76), (1.86, 1.06), (2.12, 1.17), (2.55, 1.12), (3.02, 1.04), (3.40, 0.88), (3.46, 0.64), (3.10, 0.47), (2.50, 0.38), (2.02, 0.42)],
+    # the middle of the back, up into the dorsal fin
+    [(3.38, 2.50), (3.16, 2.30), (2.98, 2.02), (2.80, 1.68), (2.86, 1.42), (3.14, 1.34), (3.46, 1.42), (3.70, 1.64), (3.72, 1.90), (3.66, 2.20), (3.60, 2.46)],
+    # before the anal fin
+    [(3.72, 0.60), (3.86, 0.77), (4.12, 0.84), (4.34, 0.78), (4.34, 0.62), (4.18, 0.44), (3.80, 0.40)],
+    # behind the dorsal fin, whose last rays are cream too, and down the tail stalk
+    [(5.12, 2.02), (4.98, 1.76), (4.76, 1.56), (4.60, 1.28), (4.70, 1.02), (4.96, 0.90), (5.24, 0.94), (5.42, 1.16), (5.46, 1.50), (5.72, 1.70), (5.60, 2.02)],
+    # upper half of the tail fin: from its root towards the corner, wider at the rear edge
+    [(5.92, 1.28), (6.08, 1.40), (6.34, 1.44), (6.64, 1.60), (7.00, 1.83), (7.40, 1.96), (7.40, 1.32), (7.06, 1.40), (6.74, 1.32), (6.42, 1.14), (6.10, 1.12)],
+    # lower half: one at the root, one towards the corner
+    [(6.02, 0.84), (6.12, 0.96), (6.32, 0.96), (6.44, 0.84), (6.36, 0.70), (6.14, 0.68)],
+    [(6.62, 0.66), (6.78, 0.78), (7.02, 0.78), (7.40, 0.62), (7.40, 0.28), (7.04, 0.36), (6.74, 0.48)],
+]
+
+
+def rounded(points):
+    """A closed curve through the points, without corners."""
+    points = np.asarray(points, float)
+    before, after, beyond = (np.roll(points, -i, axis=0) for i in (-1, 1, 2))
+    s = np.linspace(0, 1, 6, endpoint=False)[:, None, None]
+    curve = 0.5 * (2 * points + s * (after - before) + s ** 2 * (2 * before - 5 * points + 4 * after - beyond) + s ** 3 * (3 * points - before - 3 * after + beyond))
+    return curve.transpose(1, 0, 2).reshape(-1, 2)
+
+
+def in_blotch(d, y):
+    """How far inside the nearest blotch every place of the side view lies, in units, negative outside."""
+    best = np.full(np.shape(d), -9.0)
+    for points in BLOTCHES:
+        curve = rounded(points)
+        within = np.zeros(np.shape(d), bool)
+        for (ax, ay), (bx, by) in zip(curve, np.roll(curve, -1, axis=0)):
+            if ay != by:
+                within ^= ((ay > y) != (by > y)) & (d < ax + (y - ay) * (bx - ax) / (by - ay))
+        distance = paintkit.polyline_distance(d, y, [*curve, curve[0]])[0]
+        best = np.maximum(best, np.where(within, distance, -distance))
+    return best
+
+
+def young_coat(d, y, blotch):
+    """Colour of a young one at a place of the side view, `blotch` deep inside a blotch. Body and fins on the midline share it."""
+    soft = paintkit.noise(d * 2.2, y * 2.2, 21) - 0.5
+    dark = paintkit.ramp(y + 0.2 * soft, [0.20, 0.55, 1.10, 1.80, 2.40], [(96, 44, 26), (70, 35, 25), (52, 30, 26), (54, 30, 24), (64, 33, 22)])
+    dark = paintkit.mix(dark, (98, 42, 24), 0.55 * paintkit.step(1.5, 0.5, d))      # the head is a warmer brown
+    inside = blotch + 0.018 * (paintkit.noise(d * 16, y * 16, 22) - 0.5)
+    colour = paintkit.mix(dark, RUST, 0.75 * paintkit.step(-0.11, -0.050, inside))
+    colour = paintkit.mix(colour, ORANGE, paintkit.step(-0.055, -0.025, inside))
+    colour = paintkit.mix(colour, GOLD, paintkit.step(-0.005, 0.030, inside))
+    return paintkit.mix(colour, CREAM, paintkit.step(0.035, 0.065, inside))
+
+
+def paint_young_skin(mask, attrs):
+    x, y, d, k, ring, t = (attrs[mask][:, None, i] for i in range(6))
+    d = d + LENGTH / 2
+    colour = young_coat(d, y, in_blotch(d, y))
+    head = ring <= GILL_RING
+    # the tip of the nose is brown again, above the pale lips
+    nose = np.hypot((d - 0.02) / 0.17, (y - 1.075) / 0.15)
+    colour = paintkit.mix(colour, ORANGE, 0.9 * paintkit.step(1.30, 1.05, nose))
+    colour = paintkit.mix(colour, (122, 52, 28), 0.9 * paintkit.step(1.05, 0.75, nose))
+    ys, xs = np.where(mask)
+    rows = (ys[:, None] + 0.5) / SCALE[1]
+    along = xs[:, None] / SCALE[0] + 0.5 * (np.floor(rows) % 2)
+    rim = paintkit.step(0.40, 0.80, np.hypot(along - np.floor(along) - 0.25, (rows - np.floor(rows) - 0.5) * 0.95))
+    form = np.interp(t, [0.0, 0.06, 0.18, 0.34, 0.50, 0.68, 0.82, 0.92, 1.0], [0.92, 0.97, 1.03, 1.06, 1.03, 0.98, 0.92, 0.92, 0.95])
+    colour = colour * (form * (1.01 - 0.05 * rim * (d > 0.75)))[..., None]
+    # relief of the head: the preopercle, the edge of the gill cover and the shadow behind it, the socket of the eye
+    edge_line = paintkit.polyline_distance(d, y, PREOPERCLE)[0]
+    colour *= (1 - 0.14 * (edge_line < 0.0085) * head * (y < 1.30) * (y > 0.48))[..., None]
+    colour *= (1 - 0.30 * (ring > GILL_RING - 0.06) * head * (k > 2.2) * (k < 6.0))[..., None]
+    colour *= (1 - 0.28 * paintkit.step(GILL_RING + 1.14, GILL_RING + 1.0, ring) * (ring > GILL_RING + 0.5) * (k > 0.8) * (k < 6.2))[..., None]
+    socket = np.hypot(d - EYE["d"], y - EYE["y"]) / EYE["radius"]
+    colour = paintkit.mix(colour, (70, 32, 24), 0.85 * paintkit.step(1.22, 1.06, socket))
+    lip = mouth(d) + np.interp(d, [0.0, 0.10, 0.20, 0.42], [0.135, 0.130, 0.112, 0.060])
+    colour = paintkit.mix(colour, (214, 104, 44), 0.55 * (d < 0.42) * (np.abs(y - lip - 0.006) < 0.018))
+    colour = paintkit.mix(colour, (84, 38, 26), 0.9 * (np.hypot(d - 0.275, y - 1.150) < 0.020))     # the nostril
+    whole = np.zeros((*mask.shape, 3))
+    whole[mask] = colour[:, 0]
+    return whole
+
+
+def paint_young_jaw(attrs):
+    d, k = attrs[..., 2] + LENGTH / 2, attrs[..., 3]
+    colour = paintkit.ramp(k, [1.0, 2.0, 3.0, 4.0], [(255, 226, 170), (252, 206, 128), (238, 150, 66), (196, 96, 44)])
+    return paintkit.mix(colour, (150, 64, 30), 0.7 * paintkit.step(0.30, 0.42, d))      # it meets the brown throat
+
+
+def paint_young_lip(attrs):
+    """Flushed with salmon, the crest almost cream."""
+    return paintkit.ramp(attrs[..., 1], [0.0, 0.15, 0.45, 0.70, 0.88, 1.0], [(240, 146, 70), (252, 190, 126), (255, 220, 176), (252, 184, 134), (196, 96, 66), (104, 46, 36)])
+
+
+def paint_young_eye(attrs):
+    """Dark, with a reddish brown iris and a fine copper ring round the pupil."""
+    a, b = attrs[..., 0], attrs[..., 1]
+    radius = np.hypot(a, b) / EYE["radius"]
+    colour = paintkit.ramp(radius, [0.50, 0.62, 0.84, 1.0], [(190, 92, 44), (124, 54, 34), (92, 42, 30), (52, 27, 24)])
+    colour = np.where((radius < 0.52)[..., None], (17, 17, 32), colour)
+    colour = np.where((np.maximum(np.abs(a + 0.045), np.abs(b - 0.042)) < 0.0160)[..., None], (246, 250, 255), colour)
+    return colour, radius <= 1.03
+
+
+def young_fin(painter, streaks, edge):
+    """Painter of a fin of the midline: the coat of the body runs on over it, between rays that are lit up in orange and towards an orange
+    edge. The shape is the adult's."""
+    def painted(m, p, q, rays):
+        alpha = painter(m, p, q, rays)[1]
+        blotch = np.full(p.shape, -9.0)
+        blotch[m.inside] = in_blotch(p[m.inside], q[m.inside])
+        colour, dark = young_coat(p, q, blotch), paintkit.step(-0.02, -0.10, blotch)
+        colour = paintkit.mix(colour, (176, 72, 26), streaks * dark * (m.ray < 0.011) * paintkit.step(0.15, 0.6, m.along))
+        return paintkit.mix(colour, (240, 116, 26), edge * dark * paintkit.step(0.72, 0.92, m.along)), alpha
+    return painted
+
+
+def paint_young_caudal(m, p, q, rays):
+    """Dark in the middle, where only the rear edge is narrowly pale."""
+    colour, alpha = young_fin(paint_caudal, 0.30, 0.0)(m, p, q, rays)
+    middle = np.minimum(paintkit.step(0.28, 0.33, m.position), paintkit.step(0.68, 0.63, m.position))
+    return paintkit.mix(colour, (250, 214, 160), 0.85 * paintkit.step(0.945, 0.965, m.along) * middle), alpha
+
+
+def paint_young_pectoral(m, p, q, rays):
+    """Dark and cut shorter than the adult's, or it would hide the blotch on the flank."""
+    colour = paintkit.ramp(m.along, [0.0, 0.15, 0.5, 1.0], [(150, 66, 28), (74, 37, 28), (50, 31, 30), (58, 37, 34)])
+    return paintkit.mix(colour, (92, 52, 40), 0.5 * (m.ray < 0.009)), m.inside & (m.along <= 0.74 - 0.04 * np.sin(np.pi * m.across))
+
+
+def paint_young_pelvic(m, p, q, rays):
+    colour = paintkit.ramp(m.along, [0.0, 0.3, 0.7, 1.0], [(120, 50, 26), (62, 33, 26), (92, 42, 24), (226, 110, 32)])
+    return paintkit.mix(colour, (222, 108, 32), 0.8 * paintkit.step(0.12, 0.05, m.position)), paint_pelvic(m, p, q, rays)[1]
+
+
+YOUNG_FIN_PAINTERS = {"dorsal_1": young_fin(paint_dorsal_1, 0.75, 0.85), "dorsal_2": young_fin(paint_dorsal_2, 0.45, 0.80), "anal": young_fin(paint_anal, 0.45, 0.90),
+                      "pelvic": paint_young_pelvic, "caudal": paint_young_caudal, "pectoral": paint_young_pectoral}
+
+
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
-    for name, painter in (("skin", None), ("jaw", paint_jaw), ("lip", paint_lip)):
+    for name, painter in (("skin", None), ("jaw", paint_young_jaw if young else paint_jaw), ("lip", paint_young_lip if young else paint_lip)):
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
-        colour[mask] = (painter(attrs) if painter else paint_skin(mask, attrs))[mask]
+        colour[mask] = (painter(attrs) if painter else (paint_young_skin if young else paint_skin)(mask, attrs))[mask]
         alpha |= mask
     x, y = LAYOUT["mouth"]
     colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = (120, 66, 58), True
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, round_ = paint_eye(attrs)
+    eye, round_ = (paint_young_eye if young else paint_eye)(attrs)
     colour[mask], alpha[mask] = eye[mask], round_[mask]
-    for name, painter in FIN_PAINTERS.items():
+    for name, painter in (YOUNG_FIN_PAINTERS if young else FIN_PAINTERS).items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         p, q = attrs[..., 0], attrs[..., 1]
         fin_colour, fin_alpha = painter(paintkit.FinMap(p, q, parts[name].rays), p, q, parts[name].rays)
@@ -791,3 +942,4 @@ if __name__ == "__main__":
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     if not args.layout:
         paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *paint(fish, fin_parts))
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))

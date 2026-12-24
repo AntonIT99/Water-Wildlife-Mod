@@ -20,7 +20,7 @@ machines: just vanilla waters that feel alive.
 | Northern pike, *Esox lucius* | Lakes, rivers and swamps, cold to temperate | 20–110 cm |
 | Saddled seabream, *Oblada melanura* | Lukewarm coasts, in open water | 10–34 cm |
 | Two-banded seabream, *Diplodus vulgaris* | Lukewarm coasts, near the bottom | 10–40 cm |
-| Mediterranean damselfish, *Chromis chromis* | Lukewarm coasts, in open water | 6–18 cm |
+| Mediterranean damselfish, *Chromis chromis* | Lukewarm coasts, in open water; the young are glowing blue | 2–18 cm |
 | Mediterranean rainbow wrasse, *Coris julis* | Lukewarm coasts, near the bottom | 7–24 cm |
 | Salema, *Sarpa salpa* | Lukewarm coasts, near the bottom | 12–45 cm |
 | Dusky grouper, *Epinephelus marginatus* | Lukewarm coasts, near the bottom | 20–120 cm |
@@ -35,8 +35,8 @@ machines: just vanilla waters that feel alive.
 | Ocellaris clownfish, *Amphiprion ocellaris* | Warm coasts, at a coral | 4–11 cm |
 | Regal blue tang, *Paracanthurus hepatus* | Warm coasts, near the bottom | 8–31 cm |
 | Moorish idol, *Zanclus cornutus* | Warm coasts, near the bottom | 10–23 cm |
-| Emperor angelfish, *Pomacanthus imperator* | Warm coasts, near the bottom | 12–40 cm |
-| Bullethead parrotfish, *Chlorurus spilurus* | Warm coasts, near the bottom | 10–40 cm |
+| Emperor angelfish, *Pomacanthus imperator* | Warm coasts, near the bottom; the young are dark blue with white rings | 4–40 cm |
+| Bullethead parrotfish, *Chlorurus spilurus* | Warm coasts, near the bottom; the young are striped lengthwise | 3–40 cm |
 | Red lionfish, *Pterois volitans* | Warm coasts, near the bottom | 12–45 cm |
 | Largemouth bass, *Micropterus nigricans* | Temperate and warm lakes, swamps and rivers | 15–65 cm |
 | Pumpkinseed, *Lepomis gibbosus* | Temperate lakes, swamps and rivers, near the bottom | 5–25 cm |
@@ -59,11 +59,11 @@ machines: just vanilla waters that feel alive.
 | Sea goldie, *Pseudanthias squamipinnis* | Warm coasts, in open water | 4–15 cm |
 | Powder blue tang, *Acanthurus leucosternon* | Warm coasts, near the bottom | 8–23 cm |
 | Common bluestripe snapper, *Lutjanus kasmira* | Lukewarm and warm coasts, near the bottom | 10–40 cm |
-| Oriental sweetlips, *Plectorhinchus vittatus* | Warm coasts, near the bottom | 25–72 cm |
+| Oriental sweetlips, *Plectorhinchus vittatus* | Warm coasts, near the bottom; the young are dark with pale blotches | 5–72 cm |
 | Coral hind, *Cephalopholis miniata* | Warm coasts, near the bottom | 12–45 cm |
 | Dash-and-dot goatfish, *Parupeneus barberinus* | Warm coasts, near the bottom | 12–60 cm |
-| Garibaldi, *Hypsypops rubicundus* | Temperate coasts, near the bottom | 15–36 cm |
-| California sheephead, *Bodianus pulcher* | Temperate coasts, near the bottom | 18–85 cm |
+| Garibaldi, *Hypsypops rubicundus* | Temperate coasts, near the bottom; the young are marked in bright blue | 4–36 cm |
+| California sheephead, *Bodianus pulcher* | Temperate coasts, near the bottom; the young are orange with a white stripe and black spots | 4–85 cm |
 | Copper rockfish, *Sebastes caurinus* | Cold and temperate seas, near the bottom | 15–58 cm |
 | Lingcod, *Ophiodon elongatus* | Cold and temperate seas, on the bottom | 30–140 cm |
 | Yellowfin tuna, *Thunnus albacares* | Lukewarm and warm seas, in open water | 45–190 cm |
@@ -114,7 +114,7 @@ machines: just vanilla waters that feel alive.
 | Humphead wrasse, *Cheilinus undulatus* | Warm coasts and seas, near the bottom | 40–200 cm |
 | Giant trevally, *Caranx ignobilis* | Warm coasts and seas, in open water | 40–140 cm |
 | Long-spine porcupinefish, *Diodon holocanthus* | Warm coasts, near the bottom, at night | 9–35 cm |
-| Ribbon eel, *Rhinomuraena quaesita* | Warm coasts, in a burrow in the sand | 65–120 cm |
+| Ribbon eel, *Rhinomuraena quaesita* | Warm coasts, in a burrow in the sand; the young are black | 35–120 cm |
 | Mahi-mahi, *Coryphaena hippurus* | Lukewarm and warm open seas, near the surface | 45–160 cm |
 | Spotted garden eel, *Heteroconger hassi* | Warm coasts, in burrows in the sand | 18–40 cm |
 | Guppy, *Poecilia reticulata* | Jungle ponds, streams and swamps, near the surface | 2–6 cm |
@@ -137,7 +137,7 @@ machines: just vanilla waters that feel alive.
 | Japanese horse mackerel, *Trachurus japonicus* | Temperate seas around Japan, in open water | 9–40 cm |
 | Red seabream, *Pagrus major* | Temperate seas around Japan, near the bottom | 12–75 cm |
 | Japanese amberjack, *Seriola quinqueradiata* | Temperate seas around Japan, in open water | 35–120 cm |
-| Asian sheepshead wrasse or kobudai, *Bodianus reticulatus* | Temperate seas around Japan, near the bottom | 20–80 cm |
+| Asian sheepshead wrasse or kobudai, *Bodianus reticulatus* | Temperate seas around Japan, near the bottom; the young are red with a white stripe | 6–80 cm |
 | Tiger pufferfish, *Takifugu rubripes* | Temperate seas around Japan, near the bottom | 10–65 cm |
 | Pacific sardine, *Sardinops sagax* | Temperate seas of Australia and western America, in open water | 9–30 cm |
 | Old wife, *Enoplosus armatus* | Temperate seas of southern Australia, near the bottom | 6–25 cm |
@@ -192,10 +192,10 @@ machines: just vanilla waters that feel alive.
 | Sergeant major, *Abudefduf saxatilis* | Lukewarm and warm coasts of the Atlantic | 5–20 cm |
 | Great barracuda, *Sphyraena barracuda* | Warm seas | 40–165 cm |
 | Atlantic tarpon, *Megalops atlanticus* | Lukewarm and warm coasts of the Atlantic | 50–200 cm |
-| Queen angelfish, *Holacanthus ciliaris* | Warm reefs of the western Atlantic | 12–40 cm |
+| Queen angelfish, *Holacanthus ciliaris* | Warm reefs of the western Atlantic; the young are dark with pale blue bars | 3–40 cm |
 | Barberfish, *Johnrandallia nigrirostris* | Lukewarm and warm coasts of the eastern Pacific | 6–20 cm |
 | Leopard grouper, *Mycteroperca rosacea* | Lukewarm and warm coasts of the eastern Pacific; one in a hundred is golden | 18–75 cm |
-| Mexican hogfish, *Bodianus diplotaenia* | Lukewarm and warm coasts of the eastern Pacific | 12–60 cm |
+| Mexican hogfish, *Bodianus diplotaenia* | Lukewarm and warm coasts of the eastern Pacific; the young are yellow | 4–60 cm |
 | Pacific herring, *Clupea pallasii* | Cold and temperate seas of the North Pacific | 10–36 cm |
 | Pacific halibut, *Hippoglossus stenolepis* | Cold and temperate seas of the North Pacific | 30–190 cm |
 | Blind cave tetra, *Astyanax mexicanus* | Caves below jungles, savannas and deserts | 3–9 cm |

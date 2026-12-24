@@ -1,6 +1,6 @@
-"""Mexican hogfish (Bodianus diplotaenia): model, two textures and animations.
+"""Mexican hogfish (Bodianus diplotaenia): model, three textures and animations.
 
-    python tools/species/mexican_hogfish.py            writes the four asset files
+    python tools/species/mexican_hogfish.py            writes the five asset files
     python tools/species/mexican_hogfish.py --layout   writes textures that show the layout instead
 
 An adult of 40 cm total length at real size: 16 units to the block, so 6.4 units from the lips to the corners of
@@ -14,6 +14,9 @@ hangs on bones of its own: `nape` holds the upper side of head and trunk and `ca
 so that the lower head, the flanks, the eyes and the jaw are there only once. Each of them has a version for the male
 (`nape_male`), which ends in the very same corners where it meets the rest. Both textures use the same layout, and
 each is painted from the shape of its own sex.
+
+The young are bright yellow with two broken dark stripes. Their texture lies on
+the female's shape and layout; only the long tips of her fins are cut off.
 """
 import argparse
 
@@ -475,7 +478,12 @@ UPPER_STRIPE = [(17.0, 21.5), (22.0, 22.6), (30.0, 24.1), (40.0, 24.9), (50.0, 2
 LOWER_STRIPE = [(15.5, 17.0), (22.0, 17.2), (32.0, 17.6), (45.0, 17.1), (58.0, 16.2), (70.0, 15.3), (80.0, 14.5), (84.0, 14.2)]
 PREOPERCLE = [(20.6, 18.8), (21.8, 15.4), (22.2, 11.8), (21.6, 8.4), (19.8, 5.8), (17.0, 4.4)]  # its edge, downwards
 FORM = ([0.0, 0.05, 0.16, 0.30, 0.48, 0.66, 0.80, 0.91, 1.0], [0.90, 0.95, 1.0, 1.04, 1.02, 0.98, 0.94, 0.98, 1.0])
-CAUDAL_BASE = {"female": (250, 196, 58), "male": (190, 212, 212)}
+CAUDAL_BASE = {"female": (250, 196, 58), "male": (190, 212, 212), "young": (255, 214, 30)}
+# The stripes of the young run on from the snout to the tail in one piece, over the head and all joints.
+YOUNG_UPPER = [(15.6, 20.6), (20.0, 22.0), *UPPER_STRIPE[2:]]
+YOUNG_LOWER = [(1.5, 15.0), (6.0, 16.2), (13.5, 17.9), (20.0, 17.5), *LOWER_STRIPE[2:]]
+YOUNG_DARK = (62, 18, 20)
+YOUNG_FIN_LENGTH = {"dorsal_2": 10.0, "anal": 9.5, "pelvic": 11.5}      # the lobes are still short and round
 
 
 def scales(d, y, xs, ys):
@@ -514,6 +522,27 @@ def stripes(centre, height, chance):
     return dark
 
 
+def young_stripes(colour, d, y):
+    """The two stripes of the young, drawn as lines and not by whole scales: these would be coarse on so small a fish.
+    A little broader than in life, so that they are still there when the fish is seen small."""
+    ragged = noise(d / 0.9, y / 0.9, 61) - 0.5
+    for number, line in enumerate((YOUNG_UPPER, YOUNG_LOWER)):
+        off = np.abs(y - np.interp(d, *zip(*line)) - 0.5 * (noise(d / 3.5, 0 * d, 62 + number) - 0.5))
+        # the upper one thins out below the end of the dorsal fin, the lower one stays strong
+        wide = np.interp(d, [2.0, 12.0, 26.0, 60.0, 70.0, 84.0], [(0.55, 0.60, 1.05, 1.05, 0.75, 0.60), (0.50, 0.75, 1.25, 1.20, 1.00, 0.80)][number])
+        # dashes of uneven length, rounded at their ends; the lower stripe is nearly whole in front, both come apart towards the tail
+        beat = np.interp(d, [0.0, 16.0, 60.0, 84.0], [0.0, 2.0, 8.6, 13.2]) + 0.4 * number
+        nearest = np.round(beat)
+        length = np.interp(d, [0.0, 16.0, 60.0, 84.0], [8.0, 7.3, 5.9, 5.0])
+        shift = 0.44 * (cell_random(nearest, number, 63) - 0.5)
+        gap = np.interp(d, [20.0, 45.0, 66.0, 84.0], [(0.45, 0.75, 1.25, 1.70), (0.05, 0.35, 0.65, 1.15)][number]) * (0.6 + 0.8 * cell_random(nearest, number, 64))
+        inside = np.abs(beat - nearest - shift) * length - gap       # how far into a dash, along the stripe
+        taper = np.where((d < 16.0) & (number == 1), 1.0, np.sqrt(step(-0.1, 1.3, inside + 0.9 * ragged)))
+        dark = (off + 0.75 * ragged < wide * taper) & (taper > 0) & (d > line[0][0]) & (d < 85.0)
+        colour = mix(colour, YOUNG_DARK, 0.94 * dark)
+    return colour
+
+
 def paint_skin(form, mask, attrs):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
@@ -542,6 +571,17 @@ def paint_skin(form, mask, attrs):
         # two black marks at the base of the tail fin
         for mark_d, mark_y in ((84.2, AXIS + 1.3), (84.4, AXIS - 4.0)):
             colour = mix(colour, (44, 30, 34), 0.94 * (np.hypot((d - mark_d) / 1.55, (y - mark_y) / 1.0) + 0.45 * (cell_random(xs // 2, ys // 2, 9) - 0.5) < 1.0))
+    elif form == "young":
+        # Golden yellow, more orange on the back, with faint rows of scales. On the flanks it is warmer than in life:
+        # lemon yellow turns olive in the half light the game gives them.
+        pale = step(1.05, 0.55, oval)
+        edge = ramp(t, [0.0, 0.14, 0.32, 0.55, 0.75, 1.0], [(226, 146, 14), (238, 160, 16), (246, 172, 16), (248, 178, 18), (250, 184, 28), (255, 206, 72)])
+        heart = ramp(t, [0.0, 0.14, 0.32, 0.55, 0.75, 1.0], [(250, 188, 28), (255, 204, 32), (255, 216, 34), (255, 220, 40), (255, 222, 58), (255, 226, 100)])
+        colour = mix(edge, heart, 0.92 * pale * flat + 0.60 * (1 - flat))
+        colour *= (1 + 0.04 * (chance - 0.5))[..., None]
+        into = step(FIRST_CAUDAL + 0.05, FIRST_CAUDAL + 0.95, ring)
+        colour = mix(colour, CAUDAL_BASE[form], 0.90 * step(0.0, 0.55, into))
+        colour = young_stripes(colour, d, y)
     else:
         pale = step(1.00, 0.72, away)     # a narrow net of scale edges
         edge = ramp(t, [0.0, 0.14, 0.32, 0.55, 0.75, 1.0], [(80, 90, 97), (90, 101, 108), (120, 132, 138), (134, 139, 150), (148, 145, 160), (178, 174, 188)])
@@ -564,7 +604,7 @@ def paint_skin(form, mask, attrs):
     colour *= (1 - 0.13 * (t < 0.020) * (d > DORSAL_START) * (d < DORSAL_END + 1) - 0.12 * (t > 0.985) * (d > ANAL_START) * (d < ANAL_END + 1))[..., None]
     # the root of the pectoral fin in a soft hollow
     root = np.hypot((d - PECTORAL_ORIGIN[2]) / 1.0, (y - PECTORAL_ORIGIN[1]) / 1.3)
-    colour = mix(colour, (232, 96, 96) if form == "female" else (170, 96, 88), 0.55 * step(3.2, 1.4, root))
+    colour = mix(colour, {"female": (232, 96, 96), "male": (170, 96, 88), "young": (248, 160, 40)}[form], 0.55 * step(3.2, 1.4, root))
     # the end of the stalk slants back and catches more light than the fin behind it, its upper edge most of all
     colour *= ((1 - 0.10 * step(0.0, 0.3, into)) * (1 - 0.16 * into * step(0.42, 0.12, t)))[..., None]
     # ... and ends ragged: each strip between two rays stops at its own length
@@ -577,7 +617,7 @@ def paint_skin(form, mask, attrs):
 
 def paint_head(form, y, d, k, ring, t, xs, ys, trunk):
     """Smooth in front; on the nape the scales of the trunk begin."""
-    female = form == "female"
+    female, young = form == "female", form == "young"
     lip = mouth(np.minimum(d, MOUTH_CORNER))
     wander = noise(d / 1.6, y / 1.6, 41) - 0.5
     if female:
@@ -590,6 +630,9 @@ def paint_head(form, y, d, k, ring, t, xs, ys, trunk):
         ripple = np.sin(3.3 * (y + 0.30 * d) + 6.0 * noise(d / 1.5, y / 1.5, 49))
         head = mix(head, (232, 104, 92), 0.42 * step(0.25, 0.85, ripple) * (1 - upper) * step(1.5, 4.0, d) * step(5.0, 8.0, y))
         head = mix(head, (255, 214, 204), 0.40 * step(-0.35, -0.90, ripple) * (1 - upper))
+    elif young:
+        head = ramp(t, [0.0, 0.14, 0.34, 0.56, 0.76, 1.0], [(238, 140, 24), (250, 158, 28), (255, 188, 36), (255, 202, 46), (255, 212, 80), (255, 222, 130)])
+        head = mix(head, (252, 92, 92), 0.90 * step(8.0, 3.0, d + 1.2 * wander))      # the pinkish red snout
     else:
         head = ramp(t, [0.0, 0.14, 0.34, 0.56, 0.76, 1.0], [(160, 88, 74), (178, 98, 82), (222, 130, 112), (226, 142, 130), (226, 160, 156), (232, 196, 196)])
         head = mix(head, (208, 164, 96), 0.65 * step(13.0, 3.0, d + 0.30 * (y - 14)))                  # the snout is more yellow
@@ -604,12 +647,12 @@ def paint_head(form, y, d, k, ring, t, xs, ys, trunk):
     lateral = (y < 19.0) & (y > 4.2)
     head *= (1 + 0.07 * np.clip(1 - np.hypot(d - 17.0, (y - 12.0) * 1.1) / 5.0, 0, 1) - 0.11 * lateral * ahead * step(1.2, 0.15, edge))[..., None]
     head *= (1 - 0.22 * lateral * (edge < 0.16))[..., None]
-    light = (255, 206, 200) if female else (232, 196, 190)
+    light = (255, 206, 200) if female else (255, 240, 130) if young else (232, 196, 190)
     head = mix(head, light, 0.32 * lateral * ~ahead * (edge > 0.16) * (edge < 0.50))
     head *= (1 + 0.05 * np.clip(1 - np.hypot(d - 25.4, (y - 13.0) * 0.55) / 3.4, 0, 1))[..., None]   # the gill cover is a low cushion
 
     # The nape is scaled like the trunk, down to the height of the eye
-    behind = np.interp(y, [18.0, 21.0, 24.0, 28.0], [25.5, 21.0, 18.5, 17.5] if female else [27.5, 25.0, 22.5, 20.5])
+    behind = np.interp(y, [18.0, 21.0, 24.0, 28.0], [25.5, 21.0, 18.5, 17.5] if female or young else [27.5, 25.0, 22.5, 20.5])
     head = mix(head, trunk, step(behind - (1.2 if female else 3.5), behind + (1.2 if female else 2.5), d + 2.0 * wander) * step(17.4, 19.0, y + wander))
     if female:
         # the stripes begin on the head: from the tip of the snout through the eye, and one more behind and above it
@@ -627,6 +670,8 @@ def paint_head(form, y, d, k, ring, t, xs, ys, trunk):
         # the bright yellow lid over the eye
         lid = np.hypot(d - EYE["d"], y - EYE["y"])
         head = mix(head, (255, 214, 40), 0.95 * (lid < 2.45) * (y - EYE["y"] > 0.9))
+    elif young:
+        head = young_stripes(head, d, y)
     else:
         # the white of the lower jaw runs on over the throat, with an uneven border
         border = np.interp(d, [9.0, 12.0, 16.0, 20.0, 23.0], [10.0, 9.4, 8.2, 6.2, 3.0]) + 1.6 * wander
@@ -641,9 +686,9 @@ def paint_head(form, y, d, k, ring, t, xs, ys, trunk):
     # The thick upper lip: a roll over the mouth, set off by a line; the cleft; two nostrils before the eye.
     roll = lip + np.interp(d, [0.0, 2.6, 6.0, 9.0, 10.6], [1.25, 1.5, 1.4, 1.0, 0.3])
     upper_lip = (d < 10.6) & (y > lip) & (y < roll)
-    head = mix(head, (255, 176, 170) if female else (224, 172, 132), 0.62 * upper_lip * step(0.0, 0.7, y - lip))
+    head = mix(head, (255, 176, 170) if female else (255, 112, 116) if young else (224, 172, 132), 0.62 * upper_lip * step(0.0, 0.7, y - lip))
     head *= (1 - 0.24 * (d < 10.6) * (np.abs(y - roll - 0.12) < 0.13))[..., None]
-    head = mix(head, (110, 32, 44) if female else (74, 40, 40), 0.85 * (d < MOUTH_CORNER + 0.7) * (y > lip - 0.3) * (y < lip + 0.16))
+    head = mix(head, (110, 32, 44) if female or young else (74, 40, 40), 0.85 * (d < MOUTH_CORNER + 0.7) * (y > lip - 0.3) * (y < lip + 0.16))
     for spot_d, spot_y in ((9.6, 18.9), (10.6, 19.4)):
         head = mix(head, (110, 40, 40) if female else (84, 48, 40), 0.65 * (np.hypot(d - spot_d, y - spot_y) < 0.20))
     return head
@@ -654,6 +699,9 @@ def paint_jaw(form, attrs):
     if form == "female":
         colour = ramp(k, [1.0, 1.5, 2.0, 3.0, 4.0, 5.0], [(255, 178, 172), (255, 186, 182), (252, 200, 198), (254, 212, 208), (252, 214, 210), (252, 214, 211)])
         colour = mix(colour, (208, 66, 82), 0.62 * step(0.30, 0.12, np.abs(k - 2.0)) * step(1.0, 3.0, d))   # a red line along it
+    elif form == "young":
+        colour = ramp(k, [1.0, 2.0, 3.0, 5.0], [(255, 214, 120), (255, 222, 116), (255, 228, 122), (255, 232, 140)])
+        colour = mix(colour, (252, 104, 104), 0.90 * step(7.0, 2.5, d))
     else:
         colour = ramp(k, [1.0, 2.0, 3.0, 5.0], [(255, 253, 254), (250, 249, 252), (240, 240, 245), (234, 234, 240)])
     colour *= (1 - 0.07 * step(0.30, 0.14, np.abs(k - 1.46)) * step(9.6, 7.0, d))[..., None]     # the lower lip ends in a fold
@@ -668,12 +716,15 @@ def paint_eye(form, attrs):
         colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.9], [(240, 96, 78), (226, 62, 56), (206, 50, 48)])
         ring, rim = (255, 206, 96), (150, 44, 48)
         colour = np.where(((radius > 0.72) & (b > 0.30 * EYE["radius"]))[..., None], (255, 212, 48), colour)
+    elif form == "young":
+        colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.9], [(255, 92, 60), (244, 62, 44), (226, 52, 40)])
+        ring, rim = (255, 206, 84), (176, 34, 36)
     else:
         colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.9], [(208, 168, 98), (184, 138, 74), (140, 98, 58)])
         ring, rim = (244, 214, 128), (88, 58, 48)
     colour = mix(colour, ring, 0.90 * (radius < 0.56))
     colour = np.where((radius < 0.44)[..., None], (14, 18, 24), colour)
-    colour = np.where(((radius > 0.90) & ((b < 0.30 * EYE["radius"]) | (form == "male")))[..., None], rim, colour)
+    colour = np.where(((radius > 0.90) & ((b < 0.30 * EYE["radius"]) | (form != "female")))[..., None], rim, colour)
     colour = np.where((np.maximum(np.abs(a + 0.34), np.abs(b - 0.38)) < 0.15)[..., None], (244, 248, 255), colour)
     return colour, radius <= 1.03
 
@@ -769,10 +820,22 @@ def paint_pelvic(form, m):
     return rays_of(m, colour, ray, THIN, 0.42, first_spines=1), m.inside & (m.along <= 1 - 0.05 * np.sin(np.pi * m.across))
 
 
+def paint_young_fin(name, m):
+    """Clear yellow; the front of the dorsal and the anal fin edged with orange, as is the rim of the tail fin near its root."""
+    colour = ramp(m.along, [0.0, 0.35, 1.0], [CAUDAL_BASE["young"] if name == "caudal" else (250, 192, 30), (255, 218, 38), (255, 228, 66)])
+    if name in ("dorsal_1", "anal"):
+        colour = mix(colour, (255, 140, 36), 0.70 * step(0.55, 0.95, m.along) * (step(0.75, 0.45, m.position) if name == "anal" else 1))
+    if name == "caudal":
+        colour = mix(colour, (250, 160, 36), 0.55 * step(0.86, 0.97, np.abs(m.position - 0.5) * 2) * step(0.8, 0.3, m.along))
+    colour = colour * (1 + 0.05 * (noise(m.position * 24, m.along * 5, 14) - 0.5) - 0.08 * step(0.12, 0.0, m.along) * (name != "caudal"))[..., None]
+    return rays_of(m, colour, (226, 158, 20), THIN, 0.40, branch=0.45)
+
+
 FIN_PAINTERS = {"dorsal_1": lambda form, m: paint_dorsal(form, m, 0), "dorsal_2": lambda form, m: paint_dorsal(form, m, DORSAL_SPLIT - 1),
                 "anal": paint_anal, "caudal": paint_caudal, "pectoral": paint_pectoral, "pelvic": paint_pelvic}
 PLAIN = {"female": (("mouth", (150, 66, 72)), ("gills", (150, 52, 60)), ("crease", (206, 106, 108)), ("teeth", (255, 252, 240))),
-         "male": (("mouth", (140, 74, 74)), ("gills", (110, 58, 58)), ("crease", (166, 118, 116)), ("teeth", (255, 252, 240)))}
+         "male": (("mouth", (140, 74, 74)), ("gills", (110, 58, 58)), ("crease", (166, 118, 116)), ("teeth", (255, 252, 240))),
+         "young": (("mouth", (170, 70, 68)), ("gills", (190, 92, 24)), ("crease", (226, 156, 30)), ("teeth", (250, 112, 108)))}     # no fangs to be seen yet
 
 
 def outline(fin, name):
@@ -802,12 +865,19 @@ def paint(form, faces, parts):
     for name, painter in FIN_PAINTERS.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         fin_map = paintkit.FinMap(attrs[..., 0], attrs[..., 1], parts[name].rays)
-        fin_colour, fin_alpha = painter(form, fin_map)
+        fin_colour, fin_alpha = painter("female" if form == "young" else form, fin_map)
         # between a filament and the short ray beside it the map leaves gaps: they take the colour of their surroundings
         gaps = outline(parts[name], name) & mask & (~fin_map.inside | (name == "caudal"))
         if name in ("dorsal_2", "anal", "caudal"):      # a filament stays whole down to its tip
             for base, tip in sorted(parts[name].rays, key=lambda ray: -np.hypot(*(ray[1] - ray[0])))[:2 if name == "caudal" else 1]:
                 gaps |= mask & (paintkit.segment_distance(attrs[..., 0], attrs[..., 1], base, tip)[0] < 0.24)
+        if form == "young":     # the female's fin in other colours, without its long tip
+            fin_colour, rays = paint_young_fin(name, fin_map), np.asarray(parts[name].rays)
+            if name in YOUNG_FIN_LENGTH:
+                lengths = np.hypot(*(rays[:, 1] - rays[:, 0]).T)
+                fin_alpha &= fin_map.along * np.interp(fin_map.cell + fin_map.across, np.arange(len(lengths)), lengths) <= YOUNG_FIN_LENGTH[name]
+                # nor the gaps out there; those near the body are filled as ever
+                gaps &= paintkit.polyline_distance(attrs[..., 0], attrs[..., 1], rays[:, 0])[0] < 0.4 * YOUNG_FIN_LENGTH[name]
         fin_colour, _ = paintkit.bleed(fin_colour, fin_alpha & mask, 12)
         colour[mask], alpha[mask] = fin_colour[mask], (fin_alpha | gaps)[mask]
     return colour, alpha
@@ -949,5 +1019,7 @@ if __name__ == "__main__":
                 print(colour_form, part, fin.size(DENSITY))
             loft_low, loft_high = Loft(rings(colour_form), DENSITY, anchor=WIDEST).bounds()
             print("skin", loft_high - loft_low, "eye", EYE_SIZE)
+    if not args.layout:     # the young share the female's shape, so also her layout
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint("young", form_faces["female"], fin_parts["female"]))
     for colour_form in TEXTURES:
         check_layout(form_faces[colour_form])

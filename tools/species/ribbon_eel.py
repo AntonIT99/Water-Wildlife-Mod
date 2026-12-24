@@ -1,6 +1,6 @@
-"""Ribbon eel (Rhinomuraena quaesita): model, two textures and animations.
+"""Ribbon eel (Rhinomuraena quaesita): model, three textures and animations.
 
-    python tools/species/ribbon_eel.py            writes the four asset files
+    python tools/species/ribbon_eel.py            writes the five asset files
     python tools/species/ribbon_eel.py --layout   writes textures that show the layout instead
 
 An adult of 90 cm total length at real size: 16 units to the block, so 14.4 units from the snout to the tip
@@ -11,6 +11,7 @@ fin begins at a third of the length: 90 of about 278 vertebrae lie before it (Sm
 pectoral nor pelvic fins, and no scales.
 
 The species changes sex: blue males become yellow females. Both wear the same model.
+The young, up to about 65 cm, wear it too: black, with a yellow dorsal fin.
 """
 import argparse
 
@@ -292,16 +293,37 @@ def build():
 # ---------------------------------------------------------------------------------------------
 # Texture.
 
+# What both adults share.
+ADULT = dict(
+    wart=(255, 238, 178), lip=(120, 78, 60), crease=(112, 72, 74), socket=(170, 112, 30), jaw_lip=(140, 92, 58), stripe=None,
+    iris=((255, 226, 88), (254, 218, 52), (240, 190, 34)), iris_inner=(206, 142, 22), iris_rim=(146, 100, 30), iris_ring=None,
+    palate=(214, 194, 206), flesh=((178, 140, 168), (214, 190, 218), (222, 204, 226)), gullet=(92, 40, 52),
+    stalk=((244, 214, 92), (248, 204, 44)), barbel=((224, 220, 112), (248, 204, 44)),
+    leaf=((248, 204, 44), (255, 224, 92), (248, 232, 136), (236, 234, 170), (228, 232, 184)), vein=(196, 178, 84), leaf_edge=(255, 250, 200))
 MALE = dict(
-    back=(32, 72, 214), flank=(48, 116, 252), low=(78, 158, 255), belly=(140, 204, 255), wrinkle=(16, 38, 140), sheen=(112, 172, 255),
+    ADULT, back=(32, 72, 214), flank=(48, 116, 252), low=(78, 158, 255), belly=(140, 204, 255), wrinkle=(16, 38, 140), sheen=(112, 172, 255),
     rear_back=(100, 92, 134), rear=(74, 94, 226), rear_low=(92, 124, 236),
     cheek=(162, 138, 230), throat=(196, 192, 244), snout=(248, 204, 44), brow=(246, 168, 38), corner=(250, 212, 62),
     fin=(250, 206, 40), fin_foot=(214, 158, 26), fin_rear=(222, 188, 44), seam=(124, 104, 88), gill=(255, 214, 96), pore=(22, 34, 100))
 FEMALE = dict(
+    ADULT, stalk=((244, 214, 92), (250, 200, 40)), barbel=((224, 220, 112), (250, 200, 40)),
+    leaf=((250, 200, 40), *ADULT["leaf"][1:]),
     back=(228, 180, 30), flank=(252, 212, 46), low=(255, 224, 70), belly=(255, 236, 124), wrinkle=(168, 120, 14), sheen=(255, 226, 108),
     rear_back=(196, 156, 34), rear=(206, 188, 84), rear_low=(158, 172, 162),
     cheek=(236, 200, 112), throat=(226, 206, 184), snout=(250, 200, 40), brow=(246, 172, 34), corner=(252, 210, 60),
     fin=(252, 208, 46), fin_foot=(220, 160, 24), fin_rear=(232, 190, 48), seam=(206, 146, 22), gill=(255, 214, 92), pore=(120, 84, 16))
+# Black velvet is painted as a dark brownish blue with a sheen: with less light on it in the game, true black would hide the
+# form of the ribbon. Only the marks are bright: dorsal fin, stripe on the lower jaw, gill opening and tips of the barbels.
+YOUNG = dict(
+    back=(38, 35, 48), flank=(56, 50, 68), low=(44, 39, 52), belly=(34, 30, 40), wrinkle=(25, 21, 30), sheen=(124, 116, 154),
+    rear_back=(38, 35, 48), rear=(54, 49, 66), rear_low=(38, 34, 46),
+    cheek=(54, 46, 58), throat=(38, 32, 42), snout=(48, 43, 57), brow=(38, 34, 46), corner=(46, 38, 46),
+    fin=(255, 236, 58), fin_foot=(236, 196, 28), fin_rear=(255, 230, 52), seam=(104, 86, 28), gill=(255, 242, 176), pore=(84, 78, 100),
+    wart=(168, 168, 196), lip=(30, 25, 34), crease=(24, 19, 26), socket=(26, 23, 32), jaw_lip=(34, 28, 36), stripe=(255, 242, 88),
+    iris=((62, 48, 44), (52, 42, 46), (44, 38, 50)), iris_inner=(40, 34, 46), iris_rim=(34, 30, 40), iris_ring=(158, 146, 112),
+    palate=(74, 48, 54), flesh=((66, 42, 45), (80, 52, 55), (66, 45, 49)), gullet=(40, 20, 26),
+    stalk=((112, 104, 58), (52, 46, 52)), barbel=((255, 236, 60), (58, 50, 46)),
+    leaf=((52, 46, 50), (84, 76, 54), (150, 140, 84), (184, 174, 108), (198, 188, 122)), vein=(86, 78, 52), leaf_edge=(226, 216, 140))
 EDGE, ANAL = (246, 246, 236), (34, 32, 48)
 
 
@@ -312,6 +334,14 @@ def wrinkles(d, v):
     line = np.abs((row % 1.0) - 0.5) * 2
     broken = noise(d * 3.0, np.floor(row) * 3.7, 13)
     return step(0.42, 0.0, line) * step(0.18, 0.45, broken)
+
+
+def jaw_stripe(d, y):
+    """The yellow stripe of the young along the lower jaw, 0..1. It is drawn from the side, so that it runs on from the jaw to the
+    corner of the mouth, and it grows broader towards the back."""
+    lip, chin = (np.interp(d, *np.array(JAW).T[[0, i]]) for i in (2, 3))
+    middle, reach = lip - 0.40 * (lip - chin), np.interp(d, [0.12, 0.22, 0.42, 0.50], [0.003, 0.0085, 0.0125, 0.0105])
+    return step(reach + 0.0025, reach - 0.0025, np.abs(y - middle)) * step(0.115, 0.135, d) * step(0.515, 0.490, d)
 
 
 def paint_skin(attrs, c):
@@ -349,16 +379,18 @@ def paint_skin(attrs, c):
     # the edge of the lip, dark where the mouth closes, with the small warts that sit on it
     lip = np.interp(d, *np.array(SNOUT).T[[0, 2]])
     ahead = ring < MOUTH
-    colour = mix(colour, (255, 238, 178), 0.55 * (np.abs(y - lip - 0.0145) < 0.0045) * ((d * DENSITY / 4) % 1 < 0.5) * ahead * (d > 0.05))
-    colour = mix(colour, (120, 78, 60), 0.65 * (y < lip + 0.007) * ahead)
+    colour = mix(colour, c["wart"], 0.55 * (np.abs(y - lip - 0.0145) < 0.0045) * ((d * DENSITY / 4) % 1 < 0.5) * ahead * (d > 0.05))
+    colour = mix(colour, c["lip"], 0.65 * (y < lip + 0.007) * ahead)
     crease = paintkit.polyline_distance(d, y, [(0.33, 0.349), (0.40, 0.336), (0.455, 0.322)])[0]
-    colour = mix(colour, (112, 72, 74), 0.70 * step(0.0085, 0.004, crease) * (ring >= MOUTH - 1))
+    colour = mix(colour, c["crease"], 0.70 * step(0.0085, 0.004, crease) * (ring >= MOUTH - 1))
+    if c["stripe"]:
+        colour = mix(colour, c["stripe"], jaw_stripe(d, y) * (ring >= MOUTH) * step(0.480, 0.455, d))     # just behind the corner, or it forks when the mouth opens
     # pores behind the eye, in a row
     for i in range(6):
         colour = mix(colour, c["pore"], 0.34 * (np.maximum(np.abs(d - 0.66 - 0.060 * i), np.abs(y - 0.462 - 0.004 * i)) < 0.0062))
     # the hollow round the eye
     socket = np.hypot(d - EYE["d"], y - EYE["y"]) / EYE["radius"]
-    colour = mix(colour, (170, 112, 30), 0.55 * step(1.42, 1.12, socket) * ahead)
+    colour = mix(colour, c["socket"], 0.55 * step(1.42, 1.12, socket) * ahead)
 
     # The gill opening: a small slit below a golden lobe that points back and down. No dark hole in it, which would look like an eye.
     along, across = (d - GILL[0]) * 0.94 - (y - GILL[1]) * 0.34, (y - GILL[1]) * 0.94 + (d - GILL[0]) * 0.34
@@ -376,6 +408,11 @@ def paint_skin(attrs, c):
     rays = np.abs(((d + 0.10 * up) / 0.050) % 1.0 - 0.5) * 2
     fin = mix(fin, c["fin_foot"], 0.24 * step(0.45, 0.0, rays) * step(1.0, 0.6, up))
     colour = np.where(((k < 1) & (d > FIN["dorsal"][0][0] - 0.02))[..., None], fin, colour)
+    if c["stripe"]:
+        # On the black young the fin darkens at its very foot, or yellow texels of the far side shine along the back.
+        colour = mix(colour, c["seam"], step(0.90, 0.97, k) * (k < 1) * (back > 0.02))
+        # Seen from above it begins in a point; a blunt yellow end would stand out against the black.
+        colour = mix(colour, c["back"], step(-0.06, 0.06, k - (d - FIN["dorsal"][0][0]) / 0.24) * (k < 1) * (d < 0.90))
     # between fin and back a brownish seam, or single yellow texels would shine there
     colour = mix(colour, c["seam"], step(1.34, 1.12, k) * (k >= 1) * step(0.70, 1.1, d))
     colour = mix(colour, EDGE, 0.96 * (up * back > back - np.minimum(0.029, 0.30 * back)) * (k < 1) * step(0.70, 0.90, d))
@@ -391,24 +428,27 @@ def paint_skin(attrs, c):
 
 
 def paint_jaw(attrs, c):
-    """Yellow, violet towards the cheek, a light lip and faint folds along it."""
+    """Yellow, violet towards the cheek, a light lip and faint folds along it; on the young dark, with a yellow stripe."""
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d + LENGTH / 2
     colour = ramp(k, [1.0, 1.4, 2.0, 3.0], [c["corner"], c["snout"], c["snout"], c["brow"]])
     colour = mix(colour, c["throat"], 0.80 * step(0.26, 0.46, d + 0.05 * (k - 1.5)) * step(1.15, 1.7, k))
     colour = mix(colour, c["brow"], 0.35 * step(0.35, 0.0, np.abs(((k * 3.1) % 1.0) - 0.5) * 2) * (k > 1.3))
     colour = mix(colour, c["cheek"], 0.45 * step(0.40, 0.52, d) * (k > 1.5))
-    return mix(colour, (140, 92, 58), 0.55 * (k < 1.16))
+    colour = mix(colour, c["jaw_lip"], 0.55 * (k < 1.16))
+    return mix(colour, c["stripe"], jaw_stripe(d, y)) if c["stripe"] else colour
 
 
-def paint_eye(attrs):
-    """A bright yellow iris round a black pupil, with one highlight."""
+def paint_eye(attrs, c):
+    """A bright yellow iris round a black pupil, with one highlight. The young have a dark iris in a thin pale ring."""
     a, b = attrs[..., 0] / EYE["radius"], attrs[..., 1] / EYE["radius"]
     radius = np.hypot(a, b)
-    colour = ramp(b, [-0.9, 0.0, 0.9], [(255, 226, 88), (254, 218, 52), (240, 190, 34)])
-    colour = np.where((radius < 0.56)[..., None], (206, 142, 22), colour)
+    colour = ramp(b, [-0.9, 0.0, 0.9], c["iris"])
+    colour = np.where((radius < 0.56)[..., None], c["iris_inner"], colour)
     colour = np.where((np.hypot(a / 0.40, b / 0.47) < 1)[..., None], (10, 10, 16), colour)
-    colour = np.where((radius > 0.88)[..., None], (146, 100, 30), colour)
+    colour = np.where((radius > 0.88)[..., None], c["iris_rim"], colour)
+    if c["iris_ring"]:
+        colour = np.where((np.abs(radius - 0.80) < 0.075)[..., None], c["iris_ring"], colour)
     return np.where((np.maximum(np.abs(a + 0.18), np.abs(b - 0.20)) < 0.12)[..., None], (244, 248, 252), colour), radius <= 1.03
 
 
@@ -427,24 +467,24 @@ def paint(model, c):
         colour[mask] = painter(attrs, c)[mask]
         alpha |= mask
     # the inside of the mouth: pale violet flesh, yellow along the front, dark in the throat
-    for name, lip in (("palate", (214, 194, 206)), ("floor", c["corner"])):
+    for name, lip in (("palate", c["palate"]), ("floor", c["corner"])):
         px, py = LAYOUT[name]
         vs, us = np.mgrid[0:GUM[1], 0:GUM[0]]
         us, vs = us / (GUM[0] - 1), vs / (GUM[1] - 1)
-        flesh = ramp(vs, [0.0, 0.35, 0.75, 1.0], [(178, 140, 168), (214, 190, 218), (222, 204, 226), lip])
+        flesh = ramp(vs, [0.0, 0.35, 0.75, 1.0], [*c["flesh"], lip])
         flesh = mix(flesh, c["snout"], 0.55 * step(0.22, 0.02, us))
-        flesh = mix(flesh, (92, 40, 52), 0.92 * step(0.66, 0.96, us) * step(1.1, 0.4, vs))
+        flesh = mix(flesh, c["gullet"], 0.92 * step(0.66, 0.96, us) * step(1.1, 0.4, vs))
         colour[py:py + GUM[1], px:px + GUM[0]], alpha[py:py + GUM[1], px:px + GUM[0]] = flesh, True
     px, py = LAYOUT["stalk"]
-    colour[py:py + 14, px:px + 10] = ramp(np.linspace(0, 1, 14), [0, 1], [(244, 214, 92), c["snout"]])[:, None]
+    colour[py:py + 14, px:px + 10] = ramp(np.linspace(0, 1, 14), [0, 1], c["stalk"])[:, None]
     alpha[py:py + 14, px:px + 10] = True
     px, py = LAYOUT["spike"]
-    colour[py:py + 12, px:px + 6] = ramp(np.linspace(0, 1, 12), [0, 1], [(224, 220, 112), c["snout"]])[:, None]
+    colour[py:py + 12, px:px + 6] = ramp(np.linspace(0, 1, 12), [0, 1], c["barbel"])[:, None]
     alpha[py:py + 12, px:px + 6] = True
     colour, alpha = paintkit.bleed(colour, alpha, 1)
 
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    eye, round_ = paint_eye(attrs)
+    eye, round_ = paint_eye(attrs, c)
     colour[mask], alpha[mask] = eye[mask], round_[mask]
 
     # The leaf, painted with the foot that only the simple version shows: clear skin with veins that spread from a yellow stalk.
@@ -453,10 +493,10 @@ def paint(model, c):
     vs, us = np.mgrid[0:tall, 0:wide] + 0.5
     across, along = (us - 1) / (FLAP_HALF * FLAP_DENSITY) - 1, 1 - (vs - 1) / (FLAP_LONG * FLAP_DENSITY)
     room = leaf(across, along)
-    skin = ramp(along, [-0.1, 0.12, 0.40, 0.75, 1.0], [c["snout"], (255, 224, 92), (248, 232, 136), (236, 234, 170), (228, 232, 184)])
+    skin = ramp(along, [-0.1, 0.12, 0.40, 0.75, 1.0], c["leaf"])
     vein = np.abs(((across / np.maximum(0.25 + along, 0.1)) * 3.2) % 1.0 - 0.5) * 2
-    skin = mix(skin, (196, 178, 84), 0.42 * step(0.34, 0.0, vein) * step(0.10, 0.35, along))
-    skin = mix(skin, (255, 250, 200), 0.75 * (room < 0.10) * (along > 0.08))
+    skin = mix(skin, c["vein"], 0.42 * step(0.34, 0.0, vein) * step(0.10, 0.35, along))
+    skin = mix(skin, c["leaf_edge"], 0.75 * (room < 0.10) * (along > 0.08))
     colour[py:py + tall, px:px + wide], alpha[py:py + tall, px:px + wide] = skin, room > 0
     return colour, alpha
 
@@ -640,7 +680,7 @@ if __name__ == "__main__":
     print(f"{len(fish.faces())} faces, {fish.far_faces()} from afar")
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(3, 2.5, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
-    for suffix, colours in (("", FEMALE), ("_male", MALE)):
+    for suffix, colours in (("", FEMALE), ("_male", MALE), ("_young", YOUNG)):
         paintkit.save(ASSETS / f"textures/entity/{NAME}{suffix}.png", *(layout_picture(fish) if args.layout else paint(fish, colours)))
     if args.layout:
         for island in sorted({face.island for face in fish.faces()}):

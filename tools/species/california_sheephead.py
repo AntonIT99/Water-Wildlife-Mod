@@ -1,6 +1,6 @@
-"""California sheephead (Bodianus pulcher, long Semicossyphus pulcher): model, two textures and animations.
+"""California sheephead (Bodianus pulcher, long Semicossyphus pulcher): model, three textures and animations.
 
-    python tools/species/california_sheephead.py            writes the five asset files
+    python tools/species/california_sheephead.py            writes the six asset files
     python tools/species/california_sheephead.py --layout   writes textures that show the layout instead
 
 An adult of 45 cm total length at real size: 16 units to the block, so 7.2 units from the lips to the corners
@@ -10,9 +10,10 @@ model is brought to size, by `place`. The outline follows two males seen exactly
 fins, and a living female; the head with its mouth shut is taken from living fish. Fin counts are the species'
 usual ones (D XII,10; A III,12).
 
-One model carries two textures: all begin as rosy brown females, and turn into males with a black head, a red
+One model carries three textures: grown fish all begin as rosy brown females, and turn into males with a black head, a red
 middle and a black hind body. Both have the white chin. The forehead of old males bulges; this one is steep
-enough for either sex.
+enough for either sex. The young, up to about 20 cm, are orange-red with a white stripe along the flank and velvet
+black spots on the fins.
 """
 import argparse
 
@@ -23,7 +24,7 @@ import paintkit
 from meshkit import ASSETS, Fin, Loft, Model, Profile, frame_of, write_json
 
 NAME = "california_sheephead"
-TEXTURES = {"female": NAME, "male": f"{NAME}_male"}
+TEXTURES = {"female": NAME, "male": f"{NAME}_male", "young": f"{NAME}_young"}
 WIDTH, HEIGHT = 512, 256
 UNIT = 0.072        # units in one hundredth of the length
 GROUND = 0.46       # height of the belly in units: the anal and pelvic fins reach down to about 0
@@ -453,6 +454,44 @@ def female_flesh(h):
     return paintkit.ramp(h, [0.0, 0.14, 0.32, 0.52, 0.70, 0.86, 1.0], [(160, 78, 60), (182, 90, 67), (218, 114, 86), (240, 136, 104), (246, 157, 126), (250, 180, 151), (252, 200, 175)])
 
 
+# The marks of the young, measured from photographs exactly from the side. They are places of the side view, (d, y), so
+# that skin and fins agree on them and nothing breaks off at a joint or a fin base; all are a little bolder than in life,
+# for a young one is mostly seen small.
+YOUNG_STRIPE = [(8.6, 15.0, 0.5), (11.0, 14.9, 1.1), (16.0, 15.3, 1.5), (24.0, 16.4, 1.6), (36.0, 16.9, 1.6), (50.0, 16.1, 1.5), (62.0, 14.6, 1.35), (72.0, 13.4, 1.2), (79.0, 12.9, 1.0), (82.5, 12.6, 0.5)]  # middle, half the height
+YOUNG_SPOTS = {"front": (33.8, 33.4, 4.3, 3.7), "rear": (61.6, 31.2, 4.7, 3.7), "tail": (84.9, 16.4, 3.7, 3.4), "anal": (66.0, -0.2, 4.9, 4.1)}    # middle, half length, half height
+VELVET, CREAM = (34, 25, 34), (255, 250, 232)
+
+
+def spot(name, d, y):
+    """How far out a place is from the middle of a spot: 1 on its edge, which is not quite even."""
+    middle_d, middle_y, length, height = YOUNG_SPOTS[name]
+    return np.hypot((d - middle_d) / length, (y - middle_y) / height) + 0.16 * (paintkit.noise(d / 1.7, y / 1.7, 53) - 0.5)
+
+
+def spotted(colour, d, y, *names):
+    for name in names:
+        colour = np.where((spot(name, d, y) < 1)[..., None], VELVET, colour)
+    return colour
+
+
+def young_red(h):
+    """Orange-red, a little more golden below. Not as much as in life: in the little light down there gold turns to olive."""
+    return paintkit.ramp(h, [0.0, 0.14, 0.32, 0.52, 0.70, 0.86, 1.0], [(222, 58, 28), (240, 68, 32), (255, 88, 42), (255, 106, 54), (255, 128, 68), (255, 148, 84), (255, 178, 122)])
+
+
+def young_marks(colour, d, y, ring):
+    """The white stripe and those parts of the spots that lie on the skin."""
+    middle, half = (np.interp(d, [p[0] for p in YOUNG_STRIPE], [p[i] for p in YOUNG_STRIPE]) for i in (1, 2))
+    # ragged in steps of about a scale, above and below for themselves
+    above = half + 0.9 * (paintkit.noise(d / 1.5, 0 * d, 57) - 0.5)
+    below = half + 0.9 * (paintkit.noise(d / 1.5, 0 * d + 7, 58) - 0.5)
+    stripe = (d > YOUNG_STRIPE[0][0]) & (d < YOUNG_STRIPE[-1][0]) & (y < middle + above) & (y > middle - below)
+    # it runs over the edge of the gill cover, but keeps the shadow there
+    shade = 1 - 0.20 * paintkit.step(GILL_RING + 1.14, GILL_RING + 1.0, ring) * (ring > GILL_RING) - 0.10 * (np.abs(ring - GILL_RING + 0.2) < 0.10)
+    colour = np.where(stripe[..., None], np.array(CREAM, float) * shade[..., None], colour)
+    return spotted(colour, d, y, "front", "rear", "tail", "anal")
+
+
 def paint_skin(form, mask, attrs):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
@@ -467,6 +506,10 @@ def paint_skin(form, mask, attrs):
         colour = paintkit.mix(colour, (150, 126, 128), 0.40 * amount * paintkit.step(0.86, 1.0, h) * paintkit.step(74.0, 62.0, d))
         edge = np.where((amount > 0.5)[..., None], np.array([0.30, 0.32, 0.30]), np.array([0.11, 0.27, 0.27]))
         spread = np.where(amount > 0.5, 0.10, 0.06)
+    elif form == "young":
+        # small scales that hardly show, or they would drown the marks
+        colour, edge, spread = young_red(h), np.array([0.07, 0.15, 0.15]), 0.05
+        colour = paintkit.mix(colour, CAUDAL_BASE[form], 0.75 * paintkit.step(66.0, 84.0, d) * paintkit.step(0.45, 0.75, h))   # the gold ends before the tail fin
     else:
         colour = female_flesh(h)
         colour = paintkit.mix(colour, (206, 104, 66), 0.40 * paintkit.step(60.0, 84.0, d))    # browner towards the tail
@@ -482,7 +525,7 @@ def paint_skin(form, mask, attrs):
     colour *= (1 - 0.13 * (t < 0.020) * (d > DORSAL_START) * (d < DORSAL_END + 1) - 0.12 * (t > 0.985) * (d > ANAL_START) * (d < ANAL_END + 1))[..., None]
     # the root of the pectoral fin: a flush of red in a soft hollow
     root = np.hypot((d - 31.0) / 1.0, (y - 9.6) / 1.35)
-    colour = paintkit.mix(colour, (236, 58, 48) if form == "male" else (214, 104, 82), 0.60 * paintkit.step(3.4, 1.4, root))
+    colour = paintkit.mix(colour, {"male": (236, 58, 48), "female": (214, 104, 82), "young": (232, 66, 30)}[form], 0.60 * paintkit.step(3.4, 1.4, root))
     # the stalk runs out over the bases of the fin's rays
     into = paintkit.step(FIRST_CAUDAL + 0.05, FIRST_CAUDAL + 0.95, ring)
     colour = paintkit.mix(colour, CAUDAL_BASE[form], 0.90 * paintkit.step(0.0, 0.6, into))
@@ -492,7 +535,8 @@ def paint_skin(form, mask, attrs):
     SKIN_CUT[:] = (into > 0.30 + 0.6 * paintkit.cell_random(np.floor(y * 1.6), 0, 24)) & mask
     # shadow under the edge of the gill cover
     colour *= (1 - 0.24 * paintkit.step(GILL_RING + 1.16, GILL_RING + 1.0, ring) * (ring > GILL_RING) * (k > 2.8) * (k < 6.4))[..., None]
-    return np.where((ring <= GILL_RING)[..., None], paint_head(form, y, d, k, ring, t, h, xs, ys, colour), colour)
+    colour = np.where((ring <= GILL_RING)[..., None], paint_head(form, y, d, k, ring, t, h, xs, ys, colour), colour)
+    return young_marks(colour, d, y, ring) if form == "young" else colour
 
 
 def paint_head(form, y, d, k, ring, t, h, xs, ys, trunk):
@@ -504,6 +548,8 @@ def paint_head(form, y, d, k, ring, t, h, xs, ys, trunk):
         head = black(h)
         head = paintkit.mix(head, (88, 66, 84), 0.35 * paintkit.step(9.0, 1.0, d))              # the lips and snout have a breath of purple
         head = paintkit.mix(head, (92, 84, 92), 0.45 * paintkit.step(3.2, 0.0, np.abs(d - 8.5 - (y - 20) * 0.55)) * (y > 15) * paintkit.step(0.02, 0.16, h))  # light on the bulging brow
+    elif form == "young":
+        head = paintkit.mix(young_red(h), (240, 70, 40), 0.35 * paintkit.step(9.0, 1.0, d))
     else:
         head = paintkit.ramp(h, [0.0, 0.14, 0.34, 0.56, 0.76, 1.0], [(164, 72, 58), (182, 84, 66), (222, 108, 86), (236, 122, 98), (238, 138, 114), (240, 168, 146)])
         head = paintkit.mix(head, (196, 92, 80), 0.35 * paintkit.step(9.0, 1.0, d))
@@ -517,7 +563,7 @@ def paint_head(form, y, d, k, ring, t, h, xs, ys, trunk):
     lateral = (y < 20.8) & (y > 3.0)
     head *= (1 + 0.09 * np.clip(1 - np.hypot(d - 15.5, (y - 11.5) * 1.1) / 5.0, 0, 1) - 0.12 * lateral * ahead * paintkit.step(1.3, 0.15, edge))[..., None]
     head *= (1 - 0.24 * lateral * (edge < 0.16))[..., None]
-    pale = (132, 116, 126) if form == "male" else (255, 178, 154)
+    pale = {"male": (132, 116, 126), "female": (255, 178, 154), "young": (255, 164, 96)}[form]
     head = paintkit.mix(head, pale, 0.32 * lateral * ~ahead * (edge > 0.16) * (edge < 0.50))
     head *= (1 + 0.06 * np.clip(1 - np.hypot(d - 24.8, (y - 13.0) * 0.55) / 3.6, 0, 1))[..., None]   # the gill cover is a low cushion
     head *= (1 - 0.14 * paintkit.step(GILL_RING - 0.36, GILL_RING - 0.12, ring) * (k > 1.8) * (k < 6.4))[..., None]
@@ -542,7 +588,7 @@ def paint_head(form, y, d, k, ring, t, h, xs, ys, trunk):
     # The thick upper lip: a roll over the mouth, set off by a line; the cleft; two nostrils before the eye.
     roll = lip + np.interp(d, [0.0, 2.0, 6.0, 9.0, 10.2], [2.8, 2.5, 1.8, 1.2, 0.3])
     upper_lip = (d < 10.2) & (y > lip) & (y < roll)
-    head = paintkit.mix(head, (112, 90, 106) if form == "male" else (232, 142, 124), 0.62 * upper_lip * paintkit.step(0.0, 0.9, y - lip))
+    head = paintkit.mix(head, {"male": (112, 90, 106), "female": (232, 142, 124), "young": (255, 128, 84)}[form], 0.62 * upper_lip * paintkit.step(0.0, 0.9, y - lip))
     head *= (1 - 0.30 * (d < 10.2) * (np.abs(y - roll - 0.12) < 0.13))[..., None]
     head = paintkit.mix(head, (52, 26, 32), 0.85 * (d < MOUTH_CORNER + 0.7) * (y > lip - 0.3) * (y < lip + 0.16))
     # the strong front teeth show between the lips
@@ -552,7 +598,8 @@ def paint_head(form, y, d, k, ring, t, h, xs, ys, trunk):
     return head
 
 
-WHITE_TONE = {"male": np.array((248, 246, 250), float), "female": np.array((250, 240, 236), float)}
+WHITE_TONE = {"male": np.array((248, 246, 250), float), "female": np.array((250, 240, 236), float),
+              "young": np.array((255, 228, 192), float)}      # the chin is only a little paler
 
 
 def paint_jaw(form, attrs):
@@ -568,15 +615,17 @@ def paint_eye(form, attrs):
     a, b = attrs[..., 0], attrs[..., 1]
     radius = np.hypot(a, b) / EYE["radius"]
     tones = [(206, 54, 56), (178, 36, 42), (126, 26, 36)] if form == "male" else [(206, 86, 62), (176, 60, 48), (120, 38, 38)]
+    if form == "young":
+        tones = [(255, 146, 72), (255, 104, 44), (244, 78, 36)]
     colour = paintkit.ramp(b / EYE["radius"], [-0.9, 0.0, 0.9], tones)
-    colour = paintkit.mix(colour, (255, 176, 150) if form == "male" else (246, 190, 96), 0.90 * (radius < 0.60))
+    colour = paintkit.mix(colour, {"male": (255, 176, 150), "female": (246, 190, 96), "young": (255, 214, 120)}[form], 0.90 * (radius < 0.60))
     colour = np.where((radius < 0.46)[..., None], (12, 12, 20), colour)
-    colour = np.where((radius > 0.88)[..., None], (44, 32, 40) if form == "male" else (112, 48, 46), colour)
+    colour = np.where((radius > 0.88)[..., None], {"male": (44, 32, 40), "female": (112, 48, 46), "young": (188, 48, 28)}[form], colour)
     colour = np.where((np.maximum(np.abs(a + 0.36), np.abs(b - 0.40)) < 0.155)[..., None], (244, 248, 255), colour)
     return colour, radius <= 1.03
 
 
-CAUDAL_BASE = {"male": (66, 58, 66), "female": (198, 98, 66)}
+CAUDAL_BASE = {"male": (66, 58, 66), "female": (198, 98, 66), "young": (255, 106, 60)}
 THIN = 0.112    # half the width of a ray one texel thick
 
 
@@ -587,7 +636,7 @@ def rays_of(fin_map, colour, ray_colour, thickness, strength=1.0, branch=0.55, f
     return paintkit.mix(colour, ray_colour, strength * (lines + 0.45 * twig * ~lines))
 
 
-def paint_dorsal(form, m, first):
+def paint_dorsal(form, m, first, d, y):
     """One fin on two sheets: `first` is the number of the ray the sheet begins with."""
     number, along = first + m.cell + m.across, m.along
     if form == "male":
@@ -606,12 +655,21 @@ def paint_dorsal(form, m, first):
         ray, strength = np.array((140, 62, 50), float), 0.50
     colour = colour * (1 + 0.08 * (paintkit.noise(number * 1.6, along * 5, 7) - 0.5) - 0.14 * paintkit.step(0.14, 0.0, along))[..., None]
     colour = paintkit.mix(colour, ray, strength * (m.ray < THIN))
+    if form == "young":
+        # clear orange between two black spots, bluish behind the second; the tips are white
+        colour = paintkit.ramp(along, [0.0, 0.5, 1.0], [(248, 84, 36), (255, 128, 66), (255, 158, 104)])
+        colour = paintkit.mix(colour, (176, 132, 146), 0.75 * paintkit.step(15.5, 18.5, number + along))
+        colour = paintkit.mix(colour, (214, 74, 44), 0.45 * (m.ray < THIN))
+        near = np.minimum(spot("front", d, y), spot("rear", d, y))
+        white = (along > 0.86) & (number < 18) | (near < 1.22) & (along > 0.55)
+        colour = np.where(white[..., None], CREAM, colour)
+        colour = spotted(colour, d, y, "front", "rear")
     notch = np.interp(number, [0, 2, 9, 11, 12.5], [0.34, 0.34, 0.30, 0.20, 0.03])  # the membrane dips deeply behind each spine
     dip = np.where(m.across < 0.62, m.across / 0.62, (1 - m.across) / 0.38)
     return colour, m.inside & (along <= 1 - notch * dip)
 
 
-def paint_anal(form, m):
+def paint_anal(form, m, d, y):
     if form == "male":
         colour = paintkit.ramp(m.along, [0.0, 0.30, 0.70, 1.0], [(112, 100, 108), (92, 84, 92), (70, 62, 72), (58, 52, 62)])
         colour = paintkit.mix(colour, (206, 178, 172), 0.60 * paintkit.step(0.28, 0.0, m.position) * paintkit.step(0.8, 0.2, m.along))    # pale in front, where it leaves the belly
@@ -622,10 +680,15 @@ def paint_anal(form, m):
         ray = (164, 82, 62)
     colour = colour * (1 + 0.06 * (paintkit.noise(m.position * 24, m.along * 5, 11) - 0.5) - 0.10 * paintkit.step(0.12, 0.0, m.along))[..., None]
     colour = rays_of(m, colour, ray, THIN, 0.45, branch=0.6, first_spines=3)
+    if form == "young":     # one great black spot with a white border all round
+        colour = paintkit.ramp(m.along, [0.0, 0.40, 1.0], [(255, 138, 62), (255, 164, 104), (214, 150, 150)])
+        colour = paintkit.mix(colour, (232, 104, 66), 0.35 * (m.ray < THIN))
+        colour = np.where(((spot("anal", d, y) < 1.30) | (m.along > 0.86) | (m.position < 0.10))[..., None], CREAM, colour)
+        colour = spotted(colour, d, y, "anal")
     return colour, m.inside & (m.along <= 1 - np.where(m.cell < 3, 0.16, 0.04) * np.sin(np.pi * m.across))
 
 
-def paint_caudal(form, m):
+def paint_caudal(form, m, d, y):
     outer = np.abs(m.position - 0.5) * 2
     if form == "male":
         colour = paintkit.ramp(m.along, [0.0, 0.40, 0.86], [CAUDAL_BASE[form], (68, 59, 68), (60, 53, 62)])
@@ -639,10 +702,17 @@ def paint_caudal(form, m):
         colour = colour * (1 - 0.16 * paintkit.step(0.80, 1.0, outer))[..., None]
         ray = (124, 56, 46)
     colour = colour * (1 + 0.07 * (paintkit.noise(m.position * 30, m.along * 6, 12) - 0.5))[..., None]
+    if form == "young":     # clear: red at the root, bluish grey towards the hind edge
+        colour = paintkit.ramp(m.along, [0.0, 0.30, 0.70, 1.0], [CAUDAL_BASE[form], (250, 116, 84), (220, 138, 138), (176, 150, 176)])
+        colour = spotted(rays_of(m, colour, (206, 78, 66), THIN, 0.45, branch=0.42), d, y, "tail")
+        return colour, m.inside & (m.along <= 1 - 0.015 * np.sin(np.pi * m.across))
     return rays_of(m, colour, ray, THIN, 0.45, branch=0.42), m.inside & (m.along <= 1 - 0.015 * np.sin(np.pi * m.across))
 
 
-def paint_pectoral(form, m):
+def paint_pectoral(form, m, *_):
+    if form == "young":     # clear reddish, and its clear outer part is left out, or it would cover the white stripe
+        colour = paintkit.ramp(m.along, [0.0, 0.18, 0.55, 0.75], [(240, 76, 36), (255, 122, 62), (255, 158, 98), (255, 178, 126)])
+        return rays_of(m, colour, (226, 88, 48), THIN, 0.40, branch=0.4), m.inside & (m.along <= 0.72 - 0.045 * (1 - np.abs(2 * m.across - 1)))
     if form == "male":
         colour = paintkit.ramp(m.along, [0.0, 0.18, 0.45, 0.75, 1.0], [(226, 46, 40), (244, 78, 64), (246, 122, 104), (226, 140, 128), (192, 134, 132)])
         dark = np.maximum(paintkit.step(0.26, 0.04, m.position) * paintkit.step(0.10, 0.45, m.along), 0.85 * paintkit.step(0.80, 1.0, m.along) * paintkit.step(0.95, 0.55, m.position))
@@ -655,7 +725,12 @@ def paint_pectoral(form, m):
     return rays_of(m, colour, ray, THIN, 0.50, branch=0.5), m.inside & (m.along <= 1 - 0.045 * (1 - np.abs(2 * m.across - 1)))
 
 
-def paint_pelvic(form, m):
+def paint_pelvic(form, m, *_):
+    if form == "young":     # black with a white edge
+        colour = paintkit.mix(np.broadcast_to(np.array(VELVET, float), (*m.along.shape, 3)), (70, 58, 72), 0.6 * (m.ray < THIN))
+        colour = np.where((m.along < 0.12)[..., None], (255, 160, 84), colour)
+        white = (m.along > 0.76) | (m.position < 0.10) | (m.position > 0.92)
+        return np.where(white[..., None], CREAM, colour), m.inside & (m.along <= 1 - 0.05 * np.sin(np.pi * m.across))
     if form == "male":
         colour = paintkit.ramp(m.along, [0.0, 0.4, 1.0], [(255, 214, 196), (236, 214, 208), (206, 198, 206)])
         colour = paintkit.mix(colour, (64, 54, 64), 0.85 * np.maximum(paintkit.step(0.30, 0.08, m.position) * paintkit.step(0.05, 0.35, m.along), 0.7 * paintkit.step(0.82, 1.0, m.along)))
@@ -667,10 +742,11 @@ def paint_pelvic(form, m):
     return rays_of(m, colour, ray, THIN, 0.45, first_spines=1), m.inside & (m.along <= 1 - 0.05 * np.sin(np.pi * m.across))
 
 
-FIN_PAINTERS = {"dorsal_1": lambda form, m: paint_dorsal(form, m, 0), "dorsal_2": lambda form, m: paint_dorsal(form, m, DORSAL_SPLIT - 1),
+FIN_PAINTERS = {"dorsal_1": lambda form, m, *place: paint_dorsal(form, m, 0, *place), "dorsal_2": lambda form, m, *place: paint_dorsal(form, m, DORSAL_SPLIT - 1, *place),
                 "anal": paint_anal, "caudal": paint_caudal, "pectoral": paint_pectoral, "pelvic": paint_pelvic}
 PLAIN = {"male": (("mouth", (120, 62, 68)), ("gills", (150, 48, 44)), ("crease", (190, 116, 100))),
-         "female": (("mouth", (132, 66, 66)), ("gills", (120, 56, 48)), ("crease", (176, 104, 86)))}
+         "female": (("mouth", (132, 66, 66)), ("gills", (120, 56, 48)), ("crease", (176, 104, 86))),
+         "young": (("mouth", (190, 92, 78)), ("gills", (176, 52, 26)), ("crease", (240, 132, 60)))}
 
 
 def paint(form, model, parts):
@@ -692,7 +768,7 @@ def paint(form, model, parts):
     colour[mask], alpha[mask] = eye[mask], round_[mask]
     for name, painter in FIN_PAINTERS.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
-        fin_colour, fin_alpha = painter(form, paintkit.FinMap(attrs[..., 0], attrs[..., 1], parts[name].rays))
+        fin_colour, fin_alpha = painter(form, paintkit.FinMap(attrs[..., 0], attrs[..., 1], parts[name].rays), attrs[..., 0], attrs[..., 1])
         colour[mask], alpha[mask] = fin_colour[mask], fin_alpha[mask]
     return colour, alpha
 

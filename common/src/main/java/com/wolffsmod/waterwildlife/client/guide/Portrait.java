@@ -26,7 +26,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A living picture of a species, both sexes if they look different, or else its rare colours or a young one beside the usual one: the real model, swimming on the spot, or no more than its outline.
+ * A living picture of a species, both sexes if they look different, or else its rare colours beside the usual ones, and a young one if it has
+ * colours of its own: the real model, swimming on the spot, or no more than its outline.
  */
 final class Portrait
 {
@@ -55,16 +56,19 @@ final class Portrait
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
     private static final Vector3f SECOND_LIGHT = new Vector3f(-0.2F, -1.0F, 0.0F).normalize();
 
+    /** A young one is drawn at least so long, as a share of the adult's length, or nobody would see its colours. */
+    private static final double SMALLEST_YOUNG = 0.4;
+
     /** What each of two animals leaves of its share of the picture for its sign. */
     private static final int SIGN_WIDTH = 8;
     private static final Component FEMALE = Component.literal("\u2640");
     private static final Component MALE = Component.literal("\u2642");
 
     private final WildSpecies species;
-    /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour, or an old and a young one. */
+    /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour; then perhaps a young one. */
     private final List<WildAnimal> fish = new ArrayList<>();
     private final boolean outline;
-    /** 0 if the two are no pair, which then have no signs. */
+    /** 0 if the first two are no pair, which then have no signs. */
     private final int signWidth;
     private int ticks;
 
@@ -82,7 +86,7 @@ final class Portrait
             rare.setVariant(biology.variants().get(0));
             this.fish.add(rare);
         }
-        else if (!outline && biology.hasYoungColours())
+        if (!outline && biology.hasYoungColours() && biology.variants().isEmpty())
             this.fish.add(create(level, biology.youngExample()));
         this.signWidth = biology.hasMaleColours() ? SIGN_WIDTH : 0;
     }
@@ -107,48 +111,90 @@ final class Portrait
         this.fish.forEach(one -> one.tickCount++);
     }
 
-    /** Fills a box, as far as the shape of the fish allows. Two of them share it, at their true sizes. */
+    /** Fills a box, as far as the shape of the fish allows. Several share it, at their true sizes but for the smallest young. */
     void draw(GuiGraphics graphics, int x, int y, int width, int height, float partialTick)
     {
-        if (this.fish.size() == 1)
-        {
-            WildAnimal only = this.fish.get(0);
-            draw(graphics, only, x + width / 2.0, y + height / 2.0, scale(only, width, height), partialTick);
-            return;
-        }
-        WildAnimal female = this.fish.get(0);
-        WildAnimal male = this.fish.get(1);
         // Long fish have more room one above the other, high ones side by side.
-        double stacked = Math.min(scale(male, width - this.signWidth, height * share(male, female)), scale(female, width - this.signWidth, height * share(female, male)));
-        double beside = Math.min(scale(male, width * share(male, female) - this.signWidth, height), scale(female, width * share(female, male) - this.signWidth, height));
+        List<Box> boxes = stacked(this.fish, width, height);
+        List<List<Box>> others = new ArrayList<>(List.of(beside(this.fish, width, height)));
+        if (this.fish.size() == 3)
+            others.add(besideThePair(width, height));
+        for (List<Box> other : others)
+        {
+            if (scale(other) > scale(boxes))
+                boxes = other;
+        }
+        double scale = scale(boxes);
         Font font = Minecraft.getInstance().font;
-        if (stacked >= beside)
+        for (int i = 0; i < boxes.size(); i++)
         {
-            double middle = height * share(female, male);
-            draw(graphics, female, x + (width + this.signWidth) / 2.0, y + middle / 2.0, stacked, partialTick);
-            draw(graphics, male, x + (width + this.signWidth) / 2.0, y + (middle + height) / 2.0, stacked, partialTick);
-            sign(graphics, FEMALE, x, y + (int) middle / 2 - font.lineHeight / 2);
-            sign(graphics, MALE, x, y + (int) (middle + height) / 2 - font.lineHeight / 2);
-        }
-        else
-        {
-            double middle = width * share(female, male);
-            draw(graphics, female, x + (middle + this.signWidth) / 2.0, y + height / 2.0, beside, partialTick);
-            draw(graphics, male, x + (middle + width + this.signWidth) / 2.0, y + height / 2.0, beside, partialTick);
-            sign(graphics, FEMALE, x, y);
-            sign(graphics, MALE, x + (int) middle, y);
+            Box box = boxes.get(i);
+            double middle = box.y + box.height / 2.0;
+            draw(graphics, box.fish, x + box.x + (box.width + this.signWidth) / 2.0, y + middle, scale * enlarged(box.fish), partialTick);
+            // The first is the female and the second the male, if they are a pair.
+            if (this.signWidth > 0 && i < 2)
+                graphics.drawString(font, i == 0 ? FEMALE : MALE, x + (int) box.x, box.height < height ? y + (int) middle - font.lineHeight / 2 : y, Print.FADED_INK, false);
         }
     }
 
-    private void sign(GuiGraphics graphics, Component sign, int x, int y)
+    /** The part of the picture that one animal gets, with its sign. */
+    private record Box(WildAnimal fish, double x, double y, double width, double height)
+    {}
+
+    private List<Box> stacked(List<WildAnimal> animals, double width, double height)
     {
-        if (this.signWidth > 0)
-            graphics.drawString(Minecraft.getInstance().font, sign, x, y, Print.FADED_INK, false);
+        List<Box> boxes = new ArrayList<>();
+        double all = animals.stream().mapToDouble(this::drawnLength).sum();
+        double start = 0.0;
+        for (WildAnimal one : animals)
+        {
+            double part = height * drawnLength(one) / all;
+            boxes.add(new Box(one, 0.0, start, width, part));
+            start += part;
+        }
+        return boxes;
     }
 
-    private static double share(WildAnimal one, WildAnimal other)
+    private List<Box> beside(List<WildAnimal> animals, double width, double height)
     {
-        return one.length() / (one.length() + other.length());
+        List<Box> boxes = new ArrayList<>();
+        double all = animals.stream().mapToDouble(this::drawnLength).sum();
+        double start = 0.0;
+        for (WildAnimal one : animals)
+        {
+            double part = width * drawnLength(one) / all;
+            boxes.add(new Box(one, start, 0.0, part, height));
+            start += part;
+        }
+        return boxes;
+    }
+
+    /** Female and male one above the other, and the young one to their right. */
+    private List<Box> besideThePair(double width, double height)
+    {
+        WildAnimal young = this.fish.get(2);
+        double longest = Math.max(drawnLength(this.fish.get(0)), drawnLength(this.fish.get(1)));
+        double column = (width - this.signWidth) * drawnLength(young) / (longest + drawnLength(young));
+        List<Box> boxes = stacked(this.fish.subList(0, 2), width - column, height);
+        // It has no sign, so its box begins that much further to the left.
+        boxes.add(new Box(young, width - column - this.signWidth, 0.0, column + this.signWidth, height));
+        return boxes;
+    }
+
+    /** Pixels per block at which each fits its box. */
+    private double scale(List<Box> boxes)
+    {
+        return boxes.stream().mapToDouble(box -> scale(box.fish, box.width - this.signWidth, box.height) / enlarged(box.fish)).min().orElseThrow();
+    }
+
+    private double drawnLength(WildAnimal one)
+    {
+        return one.length() * enlarged(one);
+    }
+
+    private double enlarged(WildAnimal one)
+    {
+        return one.biology().isYoung(one.length()) ? Math.max(1.0, SMALLEST_YOUNG * this.fish.get(0).length() / one.length()) : 1.0;
     }
 
     /** Pixels per block at which this fish just fits. */

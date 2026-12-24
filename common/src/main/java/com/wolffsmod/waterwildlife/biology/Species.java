@@ -98,12 +98,13 @@ public final class Species
     public static final FieldNotes COMMON_ROACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
     /**
-     * Length-weight relationship and lengths follow FishBase, which gives 13 cm as common and 25 as the longest; the
-     * blue young are left out. By day it feeds on plankton above the rocks, by night it shelters among them (Pinnegar
-     * and others, Marine Biology 2007). It sculls more than it swims. Speeds and shoal size are estimates.
+     * Length-weight relationship and lengths follow FishBase, which gives 13 cm as common and 25 as the longest. The
+     * young are a glowing blue, which has faded by 3 to 4 cm at the end of their first summer (DORIS). By day it feeds on plankton above the rocks, by night it shelters among them (Pinnegar
+     * and others, Marine Biology 2007). It sculls more than it swims. Speeds, shoal size and the share of young
+     * are estimates.
      */
     public static final FishBiology MEDITERRANEAN_DAMSELFISH = new FishBiology("Chromis chromis", 12.0, 12.0, 6.0, 18.0, 0.0123, 2.95, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null).withGiants(25.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null).withGiants(25.0).withYoungColours(4.0, 2.0, 5);
 
     /** Above rocks and seagrass, 2 to 40 m deep, and one of the most numerous fish of the Mediterranean coasts. */
     public static final Habitat MEDITERRANEAN_DAMSELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.9), 0.9, 0.6, 0.9, 200, 3, 1.5, 25.0, 8, 24)
@@ -336,11 +337,11 @@ public final class Species
 
     /**
      * FishBase, species 6504, gives 40 cm as the longest and the length-weight relationship. The young are dark blue
-     * with white rings and change colour at 8 to 12 cm (Australian Museum); only the coloured adults are here. It lives
-     * alone or in pairs, by day. Common length and speeds are estimates.
+     * with white rings and change colour from 8 to 12 cm on (Australian Museum, DORIS). It lives
+     * alone or in pairs, by day. Common length, speeds and the share of young are estimates.
      */
     public static final FishBiology EMPEROR_ANGELFISH = new FishBiology("Pomacanthus imperator", 30.0, 28.0, 12.0, 40.0, 0.01738, 2.88, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.30, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.30, FishBiology.ONE_COLOUR, null).withYoungColours(12.0, 4.0, 6);
 
     /** Reefs with rich coral from the Red Sea to the Tuamotus, 1 to 100 m deep. How plentiful it is, is an estimate. */
     public static final Habitat EMPEROR_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.2), 0.7, 0.9, 1.5, 250, 3, 2.0, 50.0, 1, 2)
@@ -351,10 +352,11 @@ public final class Species
     /**
      * The length-weight relationship follows FishBase, which gives 48.6 cm to the fork of the tail as the longest.
      * Females and small males wear reddish brown and graze in groups by day; large fish are males in blue and green.
-     * The length at which they change, common length, speeds and group size are estimates.
+     * The young are striped lengthwise and turn brown at 5 to 6 cm without the tail fin (Bellwood and Choat 1989), which is about 7 with it.
+     * The length at which males change, common length, speeds, group size and the share of young are estimates.
      */
     public static final FishBiology BULLETHEAD_PARROTFISH = new FishBiology("Chlorurus spilurus", 25.0, 24.0, 10.0, 40.0, 0.01202, 3.04, 1.0, 8.0, 27.0, 12, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.17, 0.19, 27.0, null).withGiants(48.6);
+        SwimStyle.CRUISING, 0.17, 0.19, 27.0, null).withGiants(48.6).withYoungColours(7.0, 3.0, 6);
 
     /** Reefs and lagoons of the western and central Pacific, where it is one of the most common grazers. */
     public static final Habitat BULLETHEAD_PARROTFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.9, 0.9, 1.5, 200, 2, 1.0, 30.0, 4, 10)
@@ -718,11 +720,11 @@ public final class Species
     /**
      * Length-weight relationship follows FishBase, species 25706, which has it only from related species. Its longest
      * is 72 cm, others give 55 to 60. By day it hangs under ledges, alone or in groups, and at night it searches the
-     * sand for food; ours keeps still in both. The young, spotted instead of striped, are left out. The usual length,
-     * speeds and group size are estimates.
+     * sand for food; ours keeps still in both. The young are dark with large pale blotches instead of stripes, up to
+     * about 15 cm (DORIS). The usual length, speeds, group size and the share of young are estimates.
      */
     public static final FishBiology ORIENTAL_SWEETLIPS = new FishBiology("Plectorhinchus vittatus", 45.0, 40.0, 25.0, 72.0, 0.01349, 3.0, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 6,
-        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.15, 0.1, FishBiology.ONE_COLOUR, null);
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.15, 0.1, FishBiology.ONE_COLOUR, null).withYoungColours(15.0, 5.0, 8);
 
     /** Reefs from East Africa to New Caledonia, 2 to 25 m deep. How plentiful it is, is an estimate. It is on every reef, so that the rare humphead wrasse never fills one. */
     public static final Habitat ORIENTAL_SWEETLIPS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 1.0, 0.9, 1.5, 250, 3, 2.0, 25.0, 1, 5)
@@ -762,11 +764,11 @@ public final class Species
     /**
      * Length-weight relationship follows FishBase, species 3648, which has it only from related species. The longest are
      * given with 36 to 38 cm. Adults defend a home of a few square metres all year, the male also the nest he clears in the
-     * red algae. The young, marked in blue, are left out. The usual length, that it rests at night and speeds are
-     * estimates.
+     * red algae. The young are marked in blue up to about 15 cm (SIMoN), some for longer. The usual length, that it rests
+     * at night, speeds and the share of young are estimates.
      */
     public static final FishBiology GARIBALDI = new FishBiology("Hypsypops rubicundus", 25.0, 24.0, 15.0, 36.0, 0.01995, 2.99, 0.8, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.HOMEBOUND, 0.17, 0.21, FishBiology.ONE_COLOUR, null).withGiants(38.0);
+        SwimStyle.HOMEBOUND, 0.17, 0.21, FishBiology.ONE_COLOUR, null).withGiants(38.0).withYoungColours(15.0, 4.0, 6);
 
     /**
      * Rocks and kelp of California and Mexico, down to 30 m. It needs the warmer part of temperate seas. How plentiful it
@@ -780,11 +782,11 @@ public final class Species
     /**
      * Length-weight relationship and the greatest length, 91 cm, follow FishBase, which has the relationship only from
      * related species. Every one begins as a female and becomes a male, at 30 cm by FishBase and about 45 by others, as
-     * different places have it. Fish that large have become rare. It is active by day. The usual length, speeds and group
-     * size are estimates.
+     * different places have it. Fish that large have become rare. The young, with a white stripe and black spots, change at
+     * about 10 cm (SIMoN). It is active by day. The usual length, speeds, group size and the share of young are estimates.
      */
     public static final FishBiology CALIFORNIA_SHEEPHEAD = new FishBiology("Bodianus pulcher", 45.0, 36.0, 18.0, 85.0, 0.01047, 3.09, 0.7, 7.0, 45.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.16, 0.15, 45.0, null).withGiants(91.0);
+        SwimStyle.CRUISING, 0.16, 0.15, 45.0, null).withGiants(91.0).withYoungColours(10.0, 4.0, 8);
 
     /** Rocks and kelp forests of California and Mexico, mostly 3 to 30 m deep. How plentiful it is, is an estimate. */
     public static final Habitat CALIFORNIA_SHEEPHEAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 3, 2.0, 40.0, 1, 3)
@@ -1628,11 +1630,12 @@ public final class Species
     /**
      * Length-weight relationship is an estimate after its relative, the California sheephead; FishBase gives 100 cm as the longest, and 14.7 kg. All begin
      * as females. The change of sex follows their company rather than a length, but above about 45 cm without the tail fin nearly all
-     * are males, and the bulge grows with the fish; so here length tells them apart. In the Seto Inland Sea the oldest was 31 years. That it is active by
-     * day follows other wrasses; both speeds are estimates.
+     * are males, and the bulge grows with the fish; so here length tells them apart. In the Seto Inland Sea the oldest was 31 years. The young are red with a
+     * white stripe that fades slowly, hardly any of it left at 25 to 30 cm by Japanese divers; the 20 cm at which ours lose it are an estimate. That it is active by
+     * day follows other wrasses; both speeds and the share of young are estimates.
      */
     public static final FishBiology ASIAN_SHEEPSHEAD_WRASSE = new FishBiology("Bodianus reticulatus", 60.0, 48.0, 20.0, 80.0, 0.01047, 3.09, 0.7, 6.0, 52.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.162, 0.160, 52.0, null).withGiants(100.0);
+        SwimStyle.CRUISING, 0.162, 0.160, 52.0, null).withGiants(100.0).withYoungColours(20.0, 6.0, 8);
 
     /** Rocky reefs of Japan, Korea and China. We found no published depth, so the one here and how plentiful it is are estimates. */
     public static final Habitat ASIAN_SHEEPSHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 4, 2.0, 40.0, 1, 3)
@@ -2466,10 +2469,11 @@ public final class Species
 
     /**
      * Lengths and length-weight relationship from FishBase, species 3609: commonly 30 cm, up to 45, mature at 22. Males grow larger, but look the
-     * same. Both speeds are estimates.
+     * same. The young are dark with pale blue bars up to 5 cm, and at 10 the pattern of the adults is taking shape (NOAA's key to angelfishes). The 8 cm at which
+     * ours change, both speeds and the share of young are estimates.
      */
     public static final FishBiology QUEEN_ANGELFISH = new FishBiology("Holacanthus ciliaris", 30.0, 28.0, 12.0, 40.0, 0.03020, 2.89, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.162, 0.252, FishBiology.ONE_COLOUR, null).withGiants(45.0);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.162, 0.252, FishBiology.ONE_COLOUR, null).withGiants(45.0).withYoungColours(8.0, 3.0, 6);
 
     /** Coral reefs from Florida to Brazil, 1 to 70 m deep. How plentiful it is, is an estimate. */
     public static final Habitat QUEEN_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.25), 0.7, 0.9, 1.5, 250, 3, 1.5, 50.0, 1, 2)
@@ -2504,10 +2508,11 @@ public final class Species
     /**
      * Longest and common length and the length-weight relationship from FishBase, species 8270: 76 and 45 cm. All begin as females and turn into
      * males at 22 to 25 cm or later; hump and streamers come with size, so the length from which ours wear them is an estimate, as are the
-     * usual length and both speeds.
+     * usual length and both speeds. The young are yellow with two dark broken stripes (STRI); no source gives the length at which they turn red, so 12 cm is an
+     * estimate too, as is their share.
      */
     public static final FishBiology MEXICAN_HOGFISH = new FishBiology("Bodianus diplotaenia", 40.0, 33.0, 12.0, 60.0, 0.01047, 3.09, 0.8, 7.0, 36.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.14, 0.182, 36.0, null).withGiants(76.0);
+        SwimStyle.CRUISING, 0.14, 0.182, 36.0, null).withGiants(76.0).withYoungColours(12.0, 4.0, 6);
 
     /** Rocky and coral reefs from the Gulf of California to Chile, 5 to 76 m deep, mostly 5 to 18. How plentiful it is, is an estimate. */
     public static final Habitat MEXICAN_HOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.8, 0.7, 1.5, 250, 3, 2.0, 50.0, 1, 3)
@@ -3758,12 +3763,12 @@ public final class Species
 
     /**
      * Length-weight relationship and the 130 cm of the longest follow FishBase. Blue males measure 65 to 94 cm and yellow females
-     * more; that the ones become the others is concluded from the colours and not proven. The black young are left
-     * out. By day it looks out of a hole in sand or rubble and snaps at small fish; ours does not hunt. The usual length, speeds
-     * and its rest at night are estimates.
+     * more; that the ones become the others is concluded from the colours and not proven. The young are black; that they
+     * turn blue at 65 cm follows from the smallest males, for no study gives it. By day it looks out of a hole in sand or rubble and snaps at small fish; ours does not hunt. The usual length, speeds,
+     * its rest at night and the share of young are estimates.
      */
     public static final FishBiology RIBBON_EEL = new FishBiology("Rhinomuraena quaesita", 90.0, 93.0, 65.0, 120.0, 0.00049, 3.26, 0.5, 2.5, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.BURROWING, 0.03, 0.026, 94.0, null).withSmallMales().withGiants(130.0);
+        SwimStyle.BURROWING, 0.03, 0.026, 94.0, null).withSmallMales().withGiants(130.0).withYoungColours(65.0, 35.0, 5);
 
     /** Sand and rubble of lagoons and reefs, 1 to 67 m deep. How plentiful it is, is an estimate. */
     public static final Habitat RIBBON_EEL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.7), 0.7, 0.9, 1.5, 200, 2, 1.0, 50.0, 1, 1)

@@ -9,6 +9,12 @@
         "waterwildlife:male": 1
       },
       "model": "waterwildlife:item/california_sheephead_male"
+    },
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/california_sheephead_young"
     }
   ]
 }

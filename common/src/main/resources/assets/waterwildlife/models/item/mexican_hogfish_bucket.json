@@ -10,6 +10,12 @@
         "waterwildlife:male": 1
       },
       "model": "waterwildlife:item/mexican_hogfish_bucket_male"
+    },
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/mexican_hogfish_bucket_young"
     }
   ]
 }

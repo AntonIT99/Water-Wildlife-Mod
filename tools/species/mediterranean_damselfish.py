@@ -1,6 +1,6 @@
-"""Mediterranean damselfish (Chromis chromis): model, texture and animations.
+"""Mediterranean damselfish (Chromis chromis), adult and young: model, textures and animations.
 
-    python tools/species/mediterranean_damselfish.py            writes the three asset files
+    python tools/species/mediterranean_damselfish.py            writes the asset files, with a second texture for the young
     python tools/species/mediterranean_damselfish.py --layout   writes a texture that shows the layout instead
 
 An adult of 12 cm total length at real size: 16 units to the block, so 1.92 units from the snout to
@@ -588,21 +588,163 @@ def paint_pectoral(m):
     return colour, m.inside & (m.along <= 1 - 0.05 * (1 - np.abs(2 * m.across - 1)))
 
 
-def paint(model, parts):
+# ---------------------------------------------------------------------------------------------
+# The young, on the same model: near-black blue with electric blue lines and rows of blue scales, as in photographs of
+# living fish of a few centimetres. The marks are drawn by the place on the girth `t`, 0 on the back and 1 under the
+# belly, so they run on over the joints, and are broader than in life, or the fish would be a black one from afar.
+
+INK = (13, 16, 46)              # back, belly and fins
+DEEP = (13, 28, 152)            # between the rows of the flank: blue already, for a small picture blends it with them
+GLOW = ([0.0, 0.40, 1.0], [(24, 92, 255), (30, 138, 255), (100, 204, 255)])     # from the edge of a line to its middle
+SPOT = ([0.0, 0.40, 1.0], [(28, 70, 255), (36, 98, 255), (62, 140, 255)])     # the same for the scales, nearer to cobalt
+FLASH = (66, 180, 255)          # leading edges of the fins
+ROWS = 6                        # rows of blue scales between the line along the back and the belly
+
+# The line from the snout over the eye along the back, and the lower end of the rows, which becomes a line on the tail.
+UPPER = ([0.075, 0.15, 0.25, 0.40, 0.55, 0.70, 0.90, 1.10, 1.25, 1.40], [0.285, 0.290, 0.245, 0.180, 0.130, 0.110, 0.110, 0.125, 0.150, 0.200])
+LOWER = ([0.20, 0.45, 0.80, 1.00, 1.25, 1.40], [0.80, 0.90, 0.93, 0.93, 0.90, 0.84])
+SNOUT = [(0.000, 0.462), (0.030, 0.490), (0.080, 0.531)]                                        # its start, on the side view
+CHEEK = [(0.030, 0.396), (0.080, 0.386), (0.150, 0.381), (0.215, 0.396), (0.280, 0.425)]        # the line below the eye
+
+
+def girth_at(d):
+    """Way from the middle of the back round to the middle of the belly."""
+    return np.interp(d, [0.075, 0.15, 0.25, 0.40, 0.60, 0.80, 1.00, 1.20, 1.40], [0.313, 0.418, 0.507, 0.582, 0.637, 0.612, 0.494, 0.300, 0.181])
+
+
+def paint_young_skin(attrs):
+    x, y, d, k, ring, t, h = (attrs[..., i] for i in range(7))
+    d = d + LENGTH / 2
+    girth = girth_at(d)
+    upper, lower = np.interp(d, *UPPER), np.interp(d, *LOWER)
+    along = np.interp(d, _AT, _COLUMNS)
+
+    # The ground: blue on the flank, nearly black on back and belly.
+    flank = step(upper - 0.02, upper + 0.04, t) * step(lower + 0.05, lower - 0.04, t) * step(0.20, 0.36, d)
+    colour = mix(np.broadcast_to(np.array(INK, float), (*d.shape, 3)), DEEP, flank)
+    colour *= (1 + 0.25 * (noise(d * 26, h * 26, 41) - 0.5))[..., None]
+
+    # Rows of scales, parallel to the line above them. The first is broken, which leaves that line standing free.
+    place = (t - upper) / (lower - upper) * ROWS
+    number = np.round(place)
+    across = (place - number) * 2
+    shifted = along + 0.5 * (number % 2)
+    column, cx = np.floor(shifted), shifted - np.floor(shifted)
+    chance = paintkit.cell_random(column, number + 60, 43)
+    size = np.where(number == 1, 0.60 + 0.26 * (chance > 0.35), 0.80 + 0.18 * chance)
+    size = size * np.where((number == 1) & (chance < 0.18), 0, 1) * np.interp(d, [0.20, 0.30, 0.42], [0.95, 1.12, 1.0])
+    reach = (np.abs(across) / np.maximum(size, 0.01)) ** 2.4 + (np.abs(cx - 0.5) / 0.50) ** 2.8
+    # On the cheek they are loose patches, which begin behind the eye scale by scale and not at a straight edge.
+    front = d - (cx - 0.5) * 0.044 - 0.07 * (chance - 0.5)
+    shown = (number >= 1) & (number <= ROWS) & (front > np.interp(t, [0.2, 0.5, 0.9], [0.250, 0.250, 0.290])) & (d < 1.40)
+    light = np.clip(1.15 - reach, 0, 1) * (0.55 + 0.45 * chance)
+    colour = np.where((shown & (reach < 1))[..., None], ramp(light, *SPOT), colour)
+
+    # The line along the back, notched by the scales it runs over; on the snout both sides meet.
+    behind = np.abs(t - upper) * girth
+    ahead, _ = paintkit.polyline_distance(d, y, SNOUT)
+    width = np.interp(d, [0.0, 0.08, 0.16, 0.40, 0.70, 1.10, 1.30, 1.40], [0.018, 0.019, 0.021, 0.030, 0.032, 0.029, 0.024, 0.024])
+    notch = np.where(d > 0.24, 1 - 0.22 * (np.abs(along - np.floor(along) - 0.5) > 0.36), 1)
+    line = np.where(d < 0.078, ahead, behind) / (width * notch)
+    colour = np.where((line < 1)[..., None], ramp(1 - line, *GLOW), colour)
+    # below the eye across the cheek
+    cheek, _ = paintkit.polyline_distance(d, y, CHEEK)
+    cheek = cheek / np.interp(d, [0.03, 0.10, 0.16, 0.28], [0.012, 0.020, 0.024, 0.016])
+    colour = np.where(((cheek < 1) & (ring > 2.4) & (k > 2))[..., None], ramp(1.25 - cheek, *GLOW), colour)
+    # Both lines close round the end of the tail, on which the blue ends.
+    colour = mix(colour, ramp(0.35 + 0.65 * paintkit.cell_random(column, number, 47), *GLOW), 0.85 * step(1.31, 1.35, d) * (t > 0.10) * (t < 0.90))
+    colour = mix(colour, INK, step(1.40, 1.43, d))
+    # a patch of blue scales on the nape, wider behind
+    nape = (t * girth < np.interp(d, [0.29, 0.33, 0.41, 0.43], [0.008, 0.016, 0.040, 0.030])) & (d > 0.29) & (d < 0.43)
+    colour = np.where(nape[..., None], ramp(0.35 + 0.5 * chance, *GLOW), colour)
+
+    # Form, softly, and the little relief of the head: gill cover, mouth and nostril.
+    colour *= np.interp(t, [0.0, 0.10, 0.30, 0.50, 0.72, 0.90, 1.0], [1.0, 1.0, 1.04, 1.02, 0.96, 0.88, 0.88])[..., None]
+    colour = mix(colour, INK, 0.38 * (ring > GILL_RING - 0.03) * (ring < GILL_RING + 1.06) * (k > 2.6) * (k < 6.5))
+    colour = mix(colour, INK, 0.95 * step(1.15, 0.90, np.hypot((d - 0.447) / 0.030, (y - 0.382) / 0.028)))
+    colour = mix(colour, INK, 0.9 * step(0.084, 0.074, d) * (y > mouth(d) - 0.010) * (y < mouth(d) + 0.0050))
+    return colour
+
+
+def paint_young_jaw(attrs):
+    """Dark, with the beginning of the line across the cheek."""
+    d, k = attrs[..., 2] + LENGTH / 2, attrs[..., 3]
+    colour = np.broadcast_to(np.array(INK, float), (*d.shape, 3))
+    return np.where(((k > 1.18) & (k < 1.95) & (d > 0.010))[..., None], ramp(1 - np.abs(k - 1.55) / 0.40, *GLOW), colour)
+
+
+def paint_young_eye(attrs):
+    """Dark, with a narrow blue ring round the pupil and a blue rim, brightest above."""
+    a, b = attrs[..., 0], attrs[..., 1]
+    radius = np.hypot(a, b) / EYE["radius"]
+    colour = ramp(b / EYE["radius"], [-0.9, 0.9], [(24, 34, 84), (18, 24, 62)])
+    colour = np.where(((radius > 0.55) & (radius < 0.68))[..., None], (92, 128, 196), colour)
+    colour = np.where((radius <= 0.55)[..., None], (9, 9, 18), colour)
+    rim = ramp(b / EYE["radius"], [-1.2, -0.3, 0.3, 1.1], [(26, 92, 236), (18, 40, 128), (28, 96, 240), (84, 184, 255)])
+    colour = np.where((radius > 1.00)[..., None], rim, colour)
+    return np.where((np.maximum(np.abs(a + 0.0125), np.abs(b - 0.0125)) < 0.0055)[..., None], (236, 244, 255), colour)
+
+
+def young_fin(m, first=0):
+    """Dark membrane, a little bluer at the root, with rays that just show."""
+    colour = ramp(m.along, [0.0, 0.25, 1.0], [(22, 48, 150), (17, 26, 78), (15, 18, 52)])
+    colour *= (1 + 0.14 * (noise(m.position * 44, m.along * 6, 51) - 0.5))[..., None]
+    return rays_of(m, colour, (34, 52, 118), THIN, 0.6, first=first)
+
+
+def paint_young_dorsal(m, first, last):
+    """Dark, with blue at the root and on the edge between the spines."""
+    alpha = paint_dorsal(m, first, last)[1]
+    place = m.cell + m.across
+    colour = young_fin(m, first=SPINES)
+    colour = mix(colour, (30, 96, 246), 0.85 * step(0.20, 0.08, m.along + 0.10 * (np.abs(m.across - 0.5) > 0.3)))
+    colour = mix(colour, FLASH, 0.75 * step(0.0200, 0.0150, from_edge(m, dorsal_rays()) - 0.02 * (m.cell < SPINES - 1) * m.across) * step(SPINES + 5.5, SPINES + 3.5, place))
+    return colour, alpha
+
+
+def paint_young_anal(m):
+    alpha = paint_anal(m)[1]
+    colour = young_fin(m, first=2)
+    colour = mix(colour, (30, 96, 246), 0.8 * step(0.16, 0.06, m.along))
+    return mix(colour, FLASH, 0.95 * (from_edge(m, anal_rays()) < 0.034) * step(8.5, 7.0, m.cell + m.across)), alpha
+
+
+def paint_young_pelvic(m):
+    alpha = paint_pelvic(m)[1]
+    return mix(young_fin(m, first=1), FLASH, 0.95 * (m.cell + m.across < 0.85)), alpha
+
+
+def paint_young_caudal(m):
+    """Dark lobes with a blue outer edge that fades towards the tips."""
+    alpha = paint_caudal(m)[1]
+    outer = np.abs(m.position * 2 - 1)
+    colour = mix(young_fin(m), (30, 96, 246), 0.7 * step(0.18, 0.06, m.along))
+    return mix(colour, (38, 124, 255), 0.9 * (outer > 0.92) * step(0.85, 0.45, m.along)), alpha
+
+
+def paint_young_pectoral(m):
+    """Clear in life. Here it is as blue as the flank behind it on average, so that it does not lie on the rows as a dark plate."""
+    alpha = paint_pectoral(m)[1]
+    colour = ramp(m.along, [0.0, 0.15, 1.0], [INK, (28, 70, 220), (32, 82, 236)])
+    return rays_of(m, colour, (56, 122, 255), THIN, 0.7, branch=0.62), alpha
+
+
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     skin, attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
-    colour[skin] = paint_skin(skin, attrs)[skin]
+    colour[skin] = (paint_young_skin(attrs) if young else paint_skin(skin, attrs))[skin]
     alpha |= skin
     ring = attrs[..., 4]
     mask, attrs = paintkit.bake(faces, "jaw", WIDTH, HEIGHT)
-    colour[mask] = paint_jaw(attrs)[mask]
+    colour[mask] = (paint_young_jaw if young else paint_jaw)(attrs)[mask]
     alpha |= mask
-    for name, plain in (("mouth", (112, 74, 76)), ("gills", (88, 74, 60))):
+    for name, plain in (("mouth", (112, 74, 76)), ("gills", (18, 30, 92) if young else (88, 74, 60))):
         x, y = LAYOUT[name]
         colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = plain, True
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    colour[mask], alpha[mask] = paint_eye(attrs)[mask], True
+    colour[mask], alpha[mask] = (paint_young_eye if young else paint_eye)(attrs)[mask], True
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     # The scales of the tail end in uneven tongues between the rays of the fin that lies beneath.
     tongues = paintkit.cell_random(np.mgrid[0:HEIGHT, 0:WIDTH][0] // 2, 0, 31)
@@ -613,6 +755,9 @@ def paint(model, parts):
     whole = dorsal_rays()
     painters = {"dorsal_1": lambda m: paint_dorsal(m, 0, SHARED), "dorsal_2": lambda m: paint_dorsal(m, SHARED, len(whole)),
                 "anal": paint_anal, "pelvic": paint_pelvic, "caudal": paint_caudal, "pectoral": paint_pectoral}
+    if young:
+        painters = {"dorsal_1": lambda m: paint_young_dorsal(m, 0, SHARED), "dorsal_2": lambda m: paint_young_dorsal(m, SHARED, len(whole)),
+                    "anal": paint_young_anal, "pelvic": paint_young_pelvic, "caudal": paint_young_caudal, "pectoral": paint_young_pectoral}
     for name, painter in painters.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         fin_colour, fin_alpha = painter(paintkit.FinMap(attrs[..., 0], attrs[..., 1], whole if name.startswith("dorsal") else parts[name].rays))
@@ -715,6 +860,8 @@ if __name__ == "__main__":
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    if not args.layout:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))
     if args.layout:
         for part in sorted({face.island for face in fish.faces()}):
             every = np.concatenate([face.uvs for face in fish.faces() if face.island == part])
