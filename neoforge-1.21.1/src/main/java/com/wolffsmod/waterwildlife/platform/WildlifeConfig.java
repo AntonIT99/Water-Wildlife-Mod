@@ -102,7 +102,7 @@ public final class WildlifeConfig
             "Players close together share the same animals, players far apart each have their own.", "",
             "Lower numbers save server time and make waters emptier. 0 turns a group off. What already swims there stays until you leave.", "",
             "  small_fish: small and medium fish, up to about 40 cm, such as roach, perch and herring", "  large_fish: larger fish, and hunters that live in schools, such as tuna",
-            "  predator: fish that hunt others alone, such as pike", "  bottom_dweller: what lives on or in the ground, such as plaice", "  drifter: jellyfish",
+            "  predator: fish that hunt others alone, such as pike", "  bottom_dweller: what lives on or in the ground, such as plaice", "  drifter: jellyfish and others that go with the current",
             "  giant: whales, whale sharks and other animals from about 5 m on", "  shark: large sharks").push("maxPerPlayer");
         for (Guild guild : Guild.values())
             MAX_PER_PLAYER.put(guild, builder.defineInRange(guild.id(), guild.usualLimit(), 0, 400));

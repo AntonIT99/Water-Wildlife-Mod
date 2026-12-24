@@ -77,11 +77,11 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
     }
 
-    /** One can see through a jellyfish and through some skins. Blending costs more than cutting out, so all others do without. */
+    /** One can see through a jellyfish and its like, and through some skins. Blending costs more than cutting out, so all others do without. */
     @Override
     public RenderType getRenderType(T fish, ResourceLocation texture)
     {
-        return this.clearSkin || fish.biology().isJellyfish() ? RenderType.entityTranslucent(texture) : super.getRenderType(fish, texture);
+        return this.clearSkin || fish.biology().body().isJelly() ? RenderType.entityTranslucent(texture) : super.getRenderType(fish, texture);
     }
 
     @Override

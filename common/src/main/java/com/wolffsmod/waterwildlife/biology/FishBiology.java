@@ -285,11 +285,6 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return this.body.isSpared() || isHuge();
     }
 
-    public boolean isJellyfish()
-    {
-        return this.body == BodyPlan.JELLYFISH;
-    }
-
     /** Whether the colours of males differ, which is then told by the length. */
     public boolean hasMaleColours()
     {

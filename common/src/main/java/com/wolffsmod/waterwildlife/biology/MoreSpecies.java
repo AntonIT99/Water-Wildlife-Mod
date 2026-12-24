@@ -801,7 +801,7 @@ public class MoreSpecies
     public static final Habitat OCEAN_SUNFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.6, 0.35, 1.1, 800, 10, 3.0, 30.0, 1, 1)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.12);
 
-    public static final FieldNotes OCEAN_SUNFISH_NOTES = new FieldNotes(30, 1515, Food.INVERTEBRATES, Food.PLANKTON, Food.FISH);
+    public static final FieldNotes OCEAN_SUNFISH_NOTES = new FieldNotes(30, 1515, Food.JELLYFISH, Food.PLANKTON, Food.FISH);
 
     /**
      * Lengths, weights, depth and food are FishBase values. Males reach 150 cm, females 120. Mature from 73.1 cm. The greatest height of a

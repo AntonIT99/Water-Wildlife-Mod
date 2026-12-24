@@ -48,10 +48,13 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
     {
         BodyPlan body = prey.biology.body();
         Food foodClass = body.foodClass();
-        // Not every hunter can crack a shell or cares for newts, and those that live on shells are too slow for anything else.
+        // Not every hunter can crack a shell or cares for newts or jelly, and those that live on shells are too slow for anything else.
         boolean isFood = !body.isDistasteful() && (foodClass == null ? huntsFish() : this.notes.food().contains(foodClass));
+        // Who lives on squid, as a sperm whale does, leaves fish alone while it looks for them.
+        if (isFood && this.notes.food().indexOf(Food.CEPHALOPODS) == 0)
+            isFood = body.isCephalopod();
         // Sharks leave their sharksuckers alone.
-        boolean isSpared = prey.biology.isJellyfish() || prey.biology.cleans() || prey.biology.cling() != null && !prey.biology.cling().feeds();
+        boolean isSpared = prey.biology.cleans() || prey.biology.cling() != null && !prey.biology.cling().feeds();
         return this.biology.hunting() != null && isFood && !isSpared && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

@@ -2916,11 +2916,12 @@ public final class Species extends MoreSpecies
      * Lockyer (1976) gives W = 6.648 * L^3.18 in kg and m. Females reach 11 m and 15 t, males 16 m and 45 t, the largest of them 18 to 19; older reports of
      * more than 20 m are doubtful. Groups count six to nine, and old males live alone; ours are smaller, because the sea holds few large animals. It
      * hastens at 7 to 9.6 m per second. A usual dive lasts 35 minutes and goes 400 m deep, but there is no such depth here, so ours come up after ten. The blow goes forwards and to the
-     * left, 2 m or more. In males the head is larger, and in old ones scarred. It eats squid of the deep, which this mod
-     * does not have, so it does not hunt here. The unhurried speed is an estimate.
+     * left, 2 m or more. In males the head is larger, and in old ones scarred. It eats some 3 % of its weight a day, nearly all of it squid
+     * (Lockyer 1981), from those of a pound to giant squid. The unhurried speed and how it strikes are estimates.
      */
     public static final FishBiology SPERM_WHALE = new FishBiology("Physeter macrocephalus", 1100.0, 1100.0, 750.0, 1700.0, 0.00290196, 3.18, 0.12, 0.65, 1350.0, 6, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.175, 0.035, 1250.0, null, FishBiology.NOT_VENOMOUS, 600).withBlow(new Blow(0.473, 0.17, 3.0, true)).withGiants(1800.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.175, 0.035, 1250.0, new Hunting(0.04, 0.35, 0.03, 0.4, 0.9), FishBiology.NOT_VENOMOUS, 600).withBlow(new Blow(0.473, 0.17, 3.0, true))
+        .withGiants(1800.0);
 
     /** Deep water of all oceans from the ice to the equator, with the Mediterranean. How rare it is, is an estimate. */
     public static final Habitat SPERM_WHALE_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.DEEP_SEA, 1.0), 0.35, -0.5, 1.5, 2000, 16, 3.5, 60.0, 3, 5).nativeTo(Realm.EASTERN_ATLANTIC,

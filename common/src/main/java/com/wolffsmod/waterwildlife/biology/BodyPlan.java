@@ -21,7 +21,7 @@ public enum BodyPlan
     TURTLE(1.45, 0.82),
     /**
      * Its length is the width of the bell, or of the float of a man o' war. It has no head and no fear, drifts instead of
-     * swimming to a goal, lies still when stranded, and neither hunter nor angler has a use for it.
+     * swimming to a goal, lies still when stranded, and neither angler nor any hunter but a sea turtle has a use for it.
      */
     JELLYFISH(1.0, 0.0),
     /**
@@ -61,6 +61,25 @@ public enum BodyPlan
     PRAWN(1.0, BodyPlan.NEAR_THE_FRONT),
     /** A newt or another salamander: walks on four legs, under water and on land. Killing one yields nothing and no angler gets one, because they are protected. */
     NEWT(1.0, BodyPlan.NEAR_THE_FRONT),
+    /**
+     * Its length is the diameter of its shell, and head and tentacles reach out of it. It swims slowly with the head ahead and jets away with the
+     * shell ahead, but it has no ink.
+     */
+    NAUTILUS(1.35, 0.6),
+    /** Its length is that of the thin shell that females carry. It flees like a squid, shell first and behind ink. Males have no shell. */
+    ARGONAUT(1.4, 0.6),
+    /**
+     * An octopus of the deep with a web between its arms, or a vampire squid. It rows with two fins, mantle ahead and arms behind, so that its
+     * mouth is no use for hunting. It has no ink, which nobody would see down there.
+     */
+    CIRRATE(1.0, 0.0),
+    /**
+     * Soft and translucent as a jellyfish, and adrift like one, but without tentacles: comb jellies, sea angels, pyrosomes. It stands upright, so its
+     * length is its height.
+     */
+    PLANKTON(0.5, 0.0),
+    /** A sea slug that lies on its back under the surface and goes with the wind. */
+    SEA_SLUG(1.0, 0.0),
     /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
     STARFISH(1.0, 0.0),
     /** Its length is the width of its shell without the spines, as urchins are measured. It creeps as a starfish does, and few know how to open it. */
@@ -111,10 +130,28 @@ public enum BodyPlan
         return this == TURTLE || this == WHALE || this == MANATEE || this == SEAHORSE || this == NEWT;
     }
 
-    /** Whether it has ink and arms, and is no fish for a cook. */
+    /** Whether it has arms, and is no fish for a cook. */
     public boolean isCephalopod()
     {
-        return this == OCTOPUS || this == CUTTLEFISH || this == SQUID;
+        return hasInk() || this == NAUTILUS || this == CIRRATE;
+    }
+
+    /** Whether it leaves a cloud of ink behind when something frightens it. */
+    public boolean hasInk()
+    {
+        return this == OCTOPUS || this == CUTTLEFISH || this == SQUID || this == ARGONAUT;
+    }
+
+    /** Whether it goes where the water goes, without fear and without a use for a cook. */
+    public boolean drifts()
+    {
+        return isJelly() || this == SEA_SLUG;
+    }
+
+    /** Whether one can see through it, and what lives on jellyfish eats it. */
+    public boolean isJelly()
+    {
+        return this == JELLYFISH || this == PLANKTON;
     }
 
     /** Whether it has a shell to be cracked, and only what eats crustaceans takes it. */
@@ -143,7 +180,7 @@ public enum BodyPlan
     /** Whether there is meat in it that is worth cutting out. */
     public boolean hasMeat()
     {
-        return !isCrustacean() && !creeps() && this != CUTTLEFISH && this != SQUID && this != JELLYFISH && this != SCALLOP;
+        return !isCrustacean() && !creeps() && !drifts() && (!isCephalopod() || this == OCTOPUS) && this != SCALLOP;
     }
 
     /** What a hunter has to live on to take it. None if anything with jaws does. */
@@ -152,6 +189,8 @@ public enum BodyPlan
     {
         if (isCrustacean())
             return Food.CRUSTACEANS;
+        if (isJelly())
+            return Food.JELLYFISH;
         return switch (this)
         {
             case URCHIN -> Food.SEA_URCHINS;
@@ -161,16 +200,16 @@ public enum BodyPlan
         };
     }
 
-    /** Whether nothing eats it: starfish and sea cucumbers taste of poison. */
+    /** Whether nothing eats it: starfish, sea cucumbers and drifting slugs taste of poison. */
     public boolean isDistasteful()
     {
-        return this == STARFISH || this == SEA_CUCUMBER;
+        return this == STARFISH || this == SEA_CUCUMBER || this == SEA_SLUG;
     }
 
     /** Whether it shoots away with its hind end ahead when something frightens it. */
     public boolean fleesBackwards()
     {
-        return this == CUTTLEFISH || this == SQUID || this == CRAYFISH || this == PRAWN;
+        return this == CUTTLEFISH || this == SQUID || this == NAUTILUS || this == ARGONAUT || this == CRAYFISH || this == PRAWN;
     }
 
     /** Whether it gets along on land and finds back to the water, where a fish lies helpless. It does not suffocate there either. */
@@ -200,6 +239,10 @@ public enum BodyPlan
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */
     public boolean isMeasuredInPart()
     {
-        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH || this == SQUID || this == URCHIN || this == HORSESHOE_CRAB || this == HERMIT_CRAB;
+        return switch (this)
+        {
+            case CRAB, TURTLE, RAY, CUTTLEFISH, SQUID, NAUTILUS, ARGONAUT, URCHIN, HORSESHOE_CRAB, HERMIT_CRAB -> true;
+            default -> false;
+        };
     }
 }

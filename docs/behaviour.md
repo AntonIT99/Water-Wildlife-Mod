@@ -66,7 +66,10 @@ every other animal is one, and nothing is of a length in between.
 ## Jellyfish
 
 A `DRIFTING` animal goes where the water goes (`entity/ai/Currents`), only holds its depth and never sleeps. A `FLOATING` one lies
-on the surface. Neither flees, takes a bait or gives meat. Hunters leave them alone.
+on the surface. Neither flees, takes a bait or gives meat. Only hunters whose `FieldNotes` name `JELLYFISH` eat them, which so far is the leatherback.
+
+Besides a `JELLYFISH` two more body plans drift. `PLANKTON` is as translucent, but has no bell: comb jellies, sea angels and pyrosomes, whose length is
+their height. A `SEA_SLUG` lies on its back under the surface, is not translucent, and no hunter eats it. `BodyPlan.drifts` and `isJelly` tell them apart.
 
 `entity/WildJellyfish` is their base. They are a guild of their own, `DRIFTER`, and take their places from the small fish. The
 dangerous ones are kept few with `withAtMost`.
@@ -100,7 +103,7 @@ three fifths of that, leaves ink when frightened, at most every 30 seconds, does
 cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
 is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
 shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
-no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
+no angler catches one, because turtles are protected. Of other animals it eats only crabs, or jellyfish if its `FieldNotes` name them. Its place to breed is `LAND`, which no tank offers.
 A `NEWT` is any salamander. It is spared too and walks on land in the same way. Those that breathe through gills or skin all their life get no `breathInterval`.
 A turtle that is `RESTING` lies in wait: the alligator snapping turtle opens its mouth in the movement `rest`, where a worm on its tongue lures fish.
 A `MANATEE` is spared as well, beats its paddle up and down and breathes through the nostrils on its snout with `AirGoal`, like a turtle. On land it lies
@@ -108,7 +111,11 @@ helpless without suffocating.
 
 A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
 `SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
-`BodyPlan.walksOnLand`, `hasLegs`, `fleesBackwards` and `isCrustacean` say which plan does what.
+
+The length of a `NAUTILUS` and of an `ARGONAUT` is that of the shell. Both shoot away with the shell ahead, the argonaut behind ink. A `CIRRATE`, that is a
+vampire squid or a dumbo octopus, rows with its fins, mantle ahead, and has no ink. A hunter whose `FieldNotes` name `CEPHALOPODS` first, such as the
+sperm whale, takes nothing else.
+`BodyPlan.walksOnLand`, `hasLegs`, `hasInk`, `fleesBackwards` and `isCrustacean` say which plan does what.
 
 `withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain.
 They stay on the bank for one to four minutes, up to four blocks from the water, and go back at once if something frightens them. Those that somebody keeps stay in.

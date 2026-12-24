@@ -24,7 +24,7 @@ public final class Fillets
             fish = stack;
         }
         WildSpecies species = WildlifeItems.speciesOf(fish);
-        // There is not enough meat in a crab to cut it out, and none in a jellyfish or starfish. Cuttlefish and squid are no fish and have no arms worth it.
+        // There is not enough meat in a crab to cut it out, and none in a jellyfish or starfish. Squid and their like are no fish and, but for an octopus, have no arms worth it.
         return species == null || !species.biology().body().hasMeat() || species.biology().isSpared()
             ? ItemStack.EMPTY
             : new ItemStack(WildlifeItems.rawMeat(species), species.biology().fillets(FishStacks.length(species, fish)));

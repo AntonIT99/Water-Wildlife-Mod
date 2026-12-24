@@ -228,7 +228,7 @@ final class Portrait
     {
         double tall = switch (fish.biology().body())
         {
-            case FLATFISH, RAY -> fish.biology().bodyWidth() * fish.lengthInBlocks();
+            case FLATFISH, RAY, SEA_SLUG -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             case CUTTLEFISH, SQUID -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
@@ -297,7 +297,7 @@ final class Portrait
     {
         return switch (fish.biology().body())
         {
-            case FLATFISH, RAY, STARFISH -> TIP;
+            case FLATFISH, RAY, STARFISH, SEA_SLUG -> TIP;
             case CRAB -> TIP_OF_CRAB;
             case HORSESHOE_CRAB, ISOPOD, SCALLOP, URCHIN -> TIP_OF_FLAT;
             case SEA_CUCUMBER, HERMIT_CRAB -> TIP_OF_NEWT;

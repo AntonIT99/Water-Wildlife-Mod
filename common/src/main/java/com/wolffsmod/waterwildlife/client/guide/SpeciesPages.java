@@ -141,6 +141,7 @@ final class SpeciesPages
             case TURTLE -> "size.shell_length";
             case RAY -> "size.disc";
             case CUTTLEFISH, SQUID -> "size.mantle";
+            case NAUTILUS, ARGONAUT -> "size.shell";
             case STARFISH -> "size.span";
             case URCHIN -> "size.without_spines";
             case HERMIT_CRAB -> "size.carapace";
@@ -173,7 +174,7 @@ final class SpeciesPages
             return "shoal_when_young";
         if (biology.swimStyle() == SwimStyle.BURROWING)
             return "colony";
-        if (biology.isJellyfish())
+        if (biology.body().drifts())
             return "swarm";
         // A pair of angelfish or the few clownfish of one anemone are no shoal.
         if (biology.maxShoal() <= 2)

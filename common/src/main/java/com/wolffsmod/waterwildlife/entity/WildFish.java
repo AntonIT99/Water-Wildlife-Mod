@@ -298,7 +298,7 @@ public abstract class WildFish extends WildAnimal
     /** Whether it would leave a cloud of ink behind if something frightened it now. */
     public boolean hasInk()
     {
-        return biology().body().isCephalopod() && this.untilInk <= 0 && isInWater();
+        return biology().body().hasInk() && this.untilInk <= 0 && isInWater();
     }
 
     /** Tries to leap up the waterfall it is standing before. Whether it succeeds is seen when it no longer leaps. */

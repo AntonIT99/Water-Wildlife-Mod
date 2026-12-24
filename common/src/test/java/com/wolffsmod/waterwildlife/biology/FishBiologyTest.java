@@ -139,8 +139,8 @@ class FishBiologyTest
         // The heaviest barrel jellyfish on record had 35 kg, and the widest measured 90 cm. For a box jellyfish 6 kg is the most reported.
         assertEquals(35.0, Species.BARREL_JELLYFISH.massKilograms(90.0), 0.1);
         assertTrue(Species.AUSTRALIAN_BOX_JELLYFISH.massKilograms(35.0) < 6.0);
-        assertTrue(Species.LIONS_MANE_JELLYFISH.isGiant(200.0) && Species.LIONS_MANE_JELLYFISH.isJellyfish());
-        assertFalse(Species.COMMON_OCTOPUS.isJellyfish());
+        assertTrue(Species.LIONS_MANE_JELLYFISH.isGiant(200.0) && Species.LIONS_MANE_JELLYFISH.body().isJelly());
+        assertFalse(Species.COMMON_OCTOPUS.body().isJelly());
     }
 
     @Test
