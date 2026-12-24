@@ -2785,6 +2785,172 @@ public class MoreSpecies
 
     public static final FieldNotes COMMON_PLECO_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.CRUSTACEANS);
 
+    /**
+     * Around 3 m and 200 to 600 kg as a rule, at most 460 cm and 1,655 kg; the curve, 400 kg at 3 m, is an estimate through these. It travels at
+     * 5 to 8 km/h and sprints at 24 (Oceana), breathes every three to four minutes and stays down for up to twenty. Newborns measure 1.2 m;
+     * the smallest here are weaned, an estimate. Both sexes look alike.
+     */
+    public static final FishBiology WEST_INDIAN_MANATEE = new FishBiology("Trichechus manatus", 300.0, 300.0, 200.0, 360.0, 0.0148, 3.0, 0.4, 2.2, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.25, 0.08, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 210).withBody(BodyPlan.MANATEE).withGiants(460.0);
+
+    /** Warm rivers, their mouths and shallow coasts with water plants, from Florida to Brazil. How plentiful it is and how much room it needs are estimates. */
+    public static final Habitat WEST_INDIAN_MANATEE_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.RIVER, 0.6, WaterKind.COAST, 0.4, WaterKind.STILL, 0.2, WaterKind.SWAMP, 0.4), 0.6, 0.75, 1.25,
+        400, 3, 0.6, 6.0, 1, 2).nativeTo(Realm.EASTERN_NORTH_AMERICA, Realm.SOUTH_AMERICA, Realm.WESTERN_ATLANTIC).withAtMost(0.25).inMouths(1.0).over(Ground.PLANTS, Ground.SOFT).inWaterAsWideAs(12);
+
+    /** Mostly in one to five metres of water, seldom where it is deeper than six. */
+    public static final FieldNotes WEST_INDIAN_MANATEE_NOTES = new FieldNotes(1, 6, Food.PLANTS);
+
+    /**
+     * Males measure 232 cm and 154 kg on average, at most 255 cm; females 200 cm and 100 kg (Martin and da Silva, Marine Mammal Science 2006),
+     * which the curve goes between. Males are also the pinker ones, so length tells the two apart here; in truth some overlap. It swims at 1.5 to
+     * 3.2 km/h, at most at 22, and breathes every 30 to 110 seconds. Its prey is 5 to 80 cm long and makes up 2.5 to 5.5 % of its weight a
+     * day. How far it strikes and how often it misses, and how often it leaps, are estimates.
+     */
+    public static final FishBiology AMAZON_RIVER_DOLPHIN = new FishBiology("Inia geoffrensis", 205.0, 212.0, 160.0, 255.0, 0.0124, 3.0, 0.35, 2.8, FishBiology.NEVER_SOLITARY, 3,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.10, 215.0, new Hunting(0.025, 0.35, 0.04, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 70)
+        .withBlow(new Blow(0.285, 0.17, 0.5, false)).withLeap(0.1, 1.0);
+
+    /** Large rivers, their lakes and the flooded forest of the Amazon and the Orinoco. How plentiful it is and how much room it needs are estimates. */
+    public static final Habitat AMAZON_RIVER_DOLPHIN_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.5, WaterKind.SWAMP, 0.3), 0.7, 0.91, 1.25, 500, 3, 0.8, 15.0, 1,
+        3).nativeTo(Realm.SOUTH_AMERICA).withAtMost(0.25).inWaterAsWideAs(12);
+
+    public static final FieldNotes AMAZON_RIVER_DOLPHIN_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * 220 to 260 cm, at most 267 cm and 108 kg, which the curve goes through; most weigh 51 to 89 kg. It swims at 5.4 km/h, at most at 27, and dives
+     * for 70 to 100 seconds. Close to the bottom it swims on its side and feels its way with one flipper. The hunt and the smallest length are
+     * estimates. Females grow larger, and else both look the same. Reports of 4 m contradict all others and are left out.
+     */
+    public static final FishBiology GANGES_RIVER_DOLPHIN = new FishBiology("Platanista gangetica", 220.0, 220.0, 150.0, 267.0, 0.00567, 3.0, 0.65, 3.4, 0.0, 2, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.18, 0.086, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.15, 0.04, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 85)
+        .withBlow(new Blow(0.28, 0.186, 0.4, false));
+
+    /** Deep pools and bends of the Ganges, the Brahmaputra and their tributaries. How plentiful it is and how much room it needs are estimates. */
+    public static final Habitat GANGES_RIVER_DOLPHIN_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.15), 0.7, 0.7, 1.6, 500, 3, 0.8, 9.0, 1, 2)
+        .nativeTo(Realm.SOUTH_ASIA).withAtMost(0.25).inMouths(0.4).inWaterAsWideAs(12);
+
+    public static final FieldNotes GANGES_RIVER_DOLPHIN_NOTES = new FieldNotes(0, 9, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * 100 to 130 cm and 11 to 30 kg as a rule, at most 180 cm and 59 kg, which the curve goes through. It breathes through its skin, but has to come up
+     * for air now and then (San Diego Zoo); how often, both speeds, the smallest length and the numbers of the hunt are estimates. It never
+     * leaves the water. Both sexes look alike.
+     */
+    public static final FishBiology CHINESE_GIANT_SALAMANDER = new FishBiology("Andrias davidianus", 115.0, 115.0, 45.0, 160.0, 0.0101, 3.0, 0.1, 1.6, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.17, 0.044, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.35, 0.01, 0.3, 0.6), FishBiology.NOT_VENOMOUS, 600).withBody(BodyPlan.NEWT).withGiants(180.0);
+
+    /** Clear hill streams at 100 to 1,500 m, with caves and hollows under rocks, and a few lakes. In the wild it is critically endangered. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_GIANT_SALAMANDER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.2), 0.5, 0.15, 0.85, 60, 1, 0.4, 8.0, 1, 1)
+        .nativeTo(Realm.EAST_ASIA).withAtMost(0.15).over(Ground.ROCK);
+
+    public static final FieldNotes CHINESE_GIANT_SALAMANDER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.FISH, Food.FROGS, Food.INVERTEBRATES);
+
+    /**
+     * 45 to 60 cm as a rule, 30 to 74 cm in all, and 2.5 kg at most, which the curve goes through; it gives 0.7 kg at 48 cm, within the 0.4 to 1 kg of
+     * Animal Diversity Web. It breathes through the folds of its skin and uses its lungs only to float, so it need not come up. Speeds and
+     * the numbers of the hunt are estimates. Both sexes look alike.
+     */
+    public static final FishBiology HELLBENDER = new FishBiology("Cryptobranchus alleganiensis", 48.0, 48.0, 30.0, 64.0, 0.0062, 3.0, 0.25, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.17, 0.034, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.3, 0.015, 0.3, 0.5)).withBody(BodyPlan.NEWT).withGiants(74.0);
+
+    /** Clear, fast, cool streams of 9 to 22 °C with large flat rocks, from New York to Alabama and in the Ozarks. How plentiful it is, is an estimate. */
+    public static final Habitat HELLBENDER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0), 0.7, 0.2, 0.8, 40, 1, 0.3, 6.0, 1, 1).nativeTo(Realm.EASTERN_NORTH_AMERICA)
+        .withAtMost(0.25).over(Ground.ROCK);
+
+    public static final FieldNotes HELLBENDER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * 20 to 30 cm, mostly 23 to 25, and rarely up to 40; 15 to 20 g (Voituron et al., Biology Letters 2010), which the curve goes through. It
+     * keeps its gills for life. Speeds are estimates. It feels for small crustaceans, snails and insects, too small to be animals of their own
+     * here. Both sexes look alike.
+     */
+    public static final FishBiology OLM = new FishBiology("Proteus anguinus", 24.0, 24.0, 20.0, 30.0, 0.00127, 3.0, 0.2, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING,
+        0.08, 0.033, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.NEWT).withGiants(40.0);
+
+    /** Waters of 8 to 11 °C in the caves between Trieste and Montenegro. A cave has few, even without rivals; how few is an estimate. */
+    public static final Habitat OLM_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.CAVE, 1.0), 0.8, 0.15, 0.9, 12, 1, 0.2, 20.0, 1, 2).nativeTo(Realm.EUROPE).withAtMost(0.25);
+
+    public static final FieldNotes OLM_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.MOLLUSCS, Food.INVERTEBRATES);
+
+    /**
+     * All lengths are those of the shell: females reach 33 cm and males 27, and they breed from 18 or 19 cm on. The weight, 2.5 kg at 30 cm, the usual
+     * and the smallest length, speeds, time between breaths and the numbers of the hunt are estimates. Its bite hurts. Males have a longer
+     * tail, and else both look the same.
+     */
+    public static final FishBiology CHINESE_SOFTSHELL_TURTLE = new FishBiology("Pelodiscus sinensis", 22.0, 20.0, 9.0, 29.0, 0.0926, 3.0, 0.7, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.82, 0.196, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.6, 0.02, 0.5, 0.6), FishBiology.NOT_VENOMOUS, 480).withBody(BodyPlan.TURTLE).withGiants(33.0)
+        .withDefence(Defence.BITES);
+
+    /** Slow rivers, lakes, ponds and swamps with sand or mud, from the Amur to Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_SOFTSHELL_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.6, 0.35, 1.25, 80, 1, 0.3,
+        6.0, 1, 1).nativeTo(Realm.EAST_ASIA).withAtMost(0.25).over(Ground.SOFT);
+
+    public static final FieldNotes CHINESE_SOFTSHELL_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS, Food.INVERTEBRATES,
+        Food.PLANTS);
+
+    /**
+     * All lengths are those of the shell: 55.5 cm on average over the curve in 267 animals from Dalaman in Türkiye, 35 kg in the heaviest of
+     * them, and 108.4 cm in the longest on record (Taskavak and Akcinar 2009). The curve goes through 4.93 kg at 40.7 cm and 30 kg at 79.8 (IUCN
+     * account in Chelonian Research Monographs). It breathes through its throat as well and can stay down for hours; the time here is that of an active one, and
+     * an estimate, as are speeds, the smallest length and the numbers of the hunt. Males have a longer tail, and else both look the same.
+     */
+    public static final FishBiology AFRICAN_SOFTSHELL_TURTLE = new FishBiology("Trionyx triunguis", 56.0, 56.0, 20.0, 82.0, 0.2375, 2.682, 0.5, 3.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.81, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.5, 0.015, 0.4, 0.6), FishBiology.NOT_VENOMOUS, 600).withBody(BodyPlan.TURTLE).withGiants(108.0)
+        .withDefence(Defence.BITES).withAshore(Ashore.BASKING);
+
+    /** Rivers, lakes and river mouths from Senegal and the Nile to Namibia, and of the eastern Mediterranean, whose few river mouths in Türkiye are left out. How plentiful it is, is an estimate. */
+    public static final Habitat AFRICAN_SOFTSHELL_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.3), 0.5, 0.7, 2.5, 200, 2, 0.4,
+        20.0, 1, 1).nativeTo(Realm.AFRICA, Realm.EAST_AFRICA).withAtMost(0.2).inMouths(0.6).over(Ground.SOFT);
+
+    /** It also takes insects, fruit and carrion. One was trawled from 55 m at sea, which says nothing about its rivers. */
+    public static final FieldNotes AFRICAN_SOFTSHELL_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.FROGS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * All lengths are those of the shell: adults measure 35 to 80.8 cm and weigh 8.4 to 80 kg, 13 to 21 as a rule. The curve goes through 8 kg at 33 cm
+     * and 80 at 80.8. It stays down for 40 to 50 minutes at most; the time here is that of an active one, and an estimate, as are the usual and the
+     * smallest length, speeds and the numbers of the hunt. Males grow larger, and else both look the same.
+     */
+    public static final FishBiology ALLIGATOR_SNAPPING_TURTLE = new FishBiology("Macrochelys temminckii", 50.0, 45.0, 18.0, 66.0, 0.996, 2.572, 0.25, 1.5, 0.0, 1, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.80, 0.18, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.7, 0.01, 0.4, 0.7), FishBiology.NOT_VENOMOUS, 1200).withBody(BodyPlan.TURTLE).withGiants(80.0)
+        .withDefence(Defence.WARNS);
+
+    /** Deep rivers, oxbows, lakes and swamps that flow into the Gulf of Mexico, with mud and sunken wood. How plentiful it is, is an estimate. */
+    public static final Habitat ALLIGATOR_SNAPPING_TURTLE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.5), 0.6, 0.65, 1.25, 100, 2,
+        1.0, 10.0, 1, 1).nativeTo(Realm.EASTERN_NORTH_AMERICA).withAtMost(0.15).over(Ground.SOFT);
+
+    public static final FieldNotes ALLIGATOR_SNAPPING_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.MOLLUSCS, Food.CRUSTACEANS, Food.FROGS,
+        Food.PLANTS);
+
+    /**
+     * All lengths are those of the shell: females breed from 30.5 cm and 5.9 kg on, and the largest measured 57 cm at about 22 kg (IUCN account in
+     * Chelonian Research Monographs, 2008), which the curve goes through. It is active by day and by night. The usual and the smallest length,
+     * speeds and time between breaths are estimates. Only the female leaves the water, to lay her eggs. Males have a longer tail, and else both
+     * look the same.
+     */
+    public static final FishBiology PIG_NOSED_TURTLE = new FishBiology("Carettochelys insculpta", 40.0, 38.0, 14.0, 50.0, 4.45, 2.104, 0.7, 3.5, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.78, 0.15, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 360).withBody(BodyPlan.TURTLE).withGiants(57.0);
+
+    /** Rivers, billabongs and river mouths of southern New Guinea and the far north of Australia. How plentiful it is, is an estimate. */
+    public static final Habitat PIG_NOSED_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.3), 0.6, 0.91, 2.0, 120, 2, 0.5, 7.0, 1,
+        2).nativeTo(Realm.OCEANIA).withAtMost(0.25).inMouths(0.5).over(Ground.SOFT, Ground.PLANTS);
+
+    public static final FieldNotes PIG_NOSED_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.MOLLUSCS, Food.INVERTEBRATES);
+
+    /**
+     * All lengths are those of the shell: females measure 64 to 71 cm on average and males 40 to 50 (University of the West Indies), nesting ones mostly
+     * 65 to 79 (Vanzolini 1967), and the largest 109 cm at 90 kg, which the curve goes through. The usual length lies between the sexes. Males
+     * keep the yellow marks on the head that both have when young, so length tells the two apart here; a female between the two lengths would
+     * still wear a trace of them. Speeds and time between breaths are estimates.
+     */
+    public static final FishBiology ARRAU_TURTLE = new FishBiology("Podocnemis expansa", 65.0, 57.0, 38.0, 80.0, 0.0714, 3.0, 0.5, 2.6, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.78, 0.16, 52.0, null, FishBiology.NOT_VENOMOUS, 420).withSmallMales().withBody(BodyPlan.TURTLE).withGiants(109.0).withAshore(Ashore.BASKING);
+
+    /** Large rivers of the Amazon and the Orinoco, their lagoons and the flooded forest. How plentiful it is, is an estimate. */
+    public static final Habitat ARRAU_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.3), 0.6, 0.91, 1.25, 250, 2, 0.5, 10.0, 2, 4)
+        .nativeTo(Realm.SOUTH_AMERICA).withAtMost(0.25);
+
+    public static final FieldNotes ARRAU_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES);
+
     MoreSpecies()
     {}
 }

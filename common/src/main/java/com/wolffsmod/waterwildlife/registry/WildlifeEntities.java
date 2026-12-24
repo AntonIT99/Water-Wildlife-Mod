@@ -5,11 +5,14 @@ import com.wolffsmod.waterwildlife.entity.AbyssalGrenadier;
 import com.wolffsmod.waterwildlife.entity.AfricanButterflyfish;
 import com.wolffsmod.waterwildlife.entity.AfricanJewelfish;
 import com.wolffsmod.waterwildlife.entity.AfricanSharptoothCatfish;
+import com.wolffsmod.waterwildlife.entity.AfricanSoftshellTurtle;
 import com.wolffsmod.waterwildlife.entity.AfricanTigerfish;
 import com.wolffsmod.waterwildlife.entity.AlaskaPollock;
 import com.wolffsmod.waterwildlife.entity.AlligatorGar;
+import com.wolffsmod.waterwildlife.entity.AlligatorSnappingTurtle;
 import com.wolffsmod.waterwildlife.entity.AllisShad;
 import com.wolffsmod.waterwildlife.entity.AlpineNewt;
+import com.wolffsmod.waterwildlife.entity.AmazonRiverDolphin;
 import com.wolffsmod.waterwildlife.entity.AmericanPaddlefish;
 import com.wolffsmod.waterwildlife.entity.AmurCarp;
 import com.wolffsmod.waterwildlife.entity.AntarcticKrill;
@@ -22,6 +25,7 @@ import com.wolffsmod.waterwildlife.entity.ArabianKillifish;
 import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.ArcticChar;
 import com.wolffsmod.waterwildlife.entity.ArcticGrayling;
+import com.wolffsmod.waterwildlife.entity.ArrauTurtle;
 import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
 import com.wolffsmod.waterwildlife.entity.Asp;
 import com.wolffsmod.waterwildlife.entity.AtlanticBlueMarlin;
@@ -101,7 +105,9 @@ import com.wolffsmod.waterwildlife.entity.CardinalTetra;
 import com.wolffsmod.waterwildlife.entity.Cardinalfish;
 import com.wolffsmod.waterwildlife.entity.Chanchito;
 import com.wolffsmod.waterwildlife.entity.ChannelCatfish;
+import com.wolffsmod.waterwildlife.entity.ChineseGiantSalamander;
 import com.wolffsmod.waterwildlife.entity.ChinesePerch;
+import com.wolffsmod.waterwildlife.entity.ChineseSoftshellTurtle;
 import com.wolffsmod.waterwildlife.entity.ChineseSucker;
 import com.wolffsmod.waterwildlife.entity.ChineseTrumpetfish;
 import com.wolffsmod.waterwildlife.entity.ChinookSalmon;
@@ -194,6 +200,7 @@ import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.FriedEggJellyfish;
 import com.wolffsmod.waterwildlife.entity.FrilledShark;
 import com.wolffsmod.waterwildlife.entity.FrontosaCichlid;
+import com.wolffsmod.waterwildlife.entity.GangesRiverDolphin;
 import com.wolffsmod.waterwildlife.entity.Garfish;
 import com.wolffsmod.waterwildlife.entity.Garibaldi;
 import com.wolffsmod.waterwildlife.entity.GiantCuttlefish;
@@ -235,6 +242,7 @@ import com.wolffsmod.waterwildlife.entity.Haddock;
 import com.wolffsmod.waterwildlife.entity.HarbourPorpoise;
 import com.wolffsmod.waterwildlife.entity.HarlequinRasbora;
 import com.wolffsmod.waterwildlife.entity.HawksbillTurtle;
+import com.wolffsmod.waterwildlife.entity.Hellbender;
 import com.wolffsmod.waterwildlife.entity.Hogfish;
 import com.wolffsmod.waterwildlife.entity.HornedGoldenLineBarbel;
 import com.wolffsmod.waterwildlife.entity.Huchen;
@@ -314,6 +322,7 @@ import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
 import com.wolffsmod.waterwildlife.entity.OcellateRiverStingray;
 import com.wolffsmod.waterwildlife.entity.OldWife;
 import com.wolffsmod.waterwildlife.entity.OliveFlounder;
+import com.wolffsmod.waterwildlife.entity.Olm;
 import com.wolffsmod.waterwildlife.entity.Opah;
 import com.wolffsmod.waterwildlife.entity.OrangeRiverMudfish;
 import com.wolffsmod.waterwildlife.entity.Orca;
@@ -332,6 +341,7 @@ import com.wolffsmod.waterwildlife.entity.Payara;
 import com.wolffsmod.waterwildlife.entity.PearlGourami;
 import com.wolffsmod.waterwildlife.entity.Pejerrey;
 import com.wolffsmod.waterwildlife.entity.PeruvianAnchoveta;
+import com.wolffsmod.waterwildlife.entity.PigNosedTurtle;
 import com.wolffsmod.waterwildlife.entity.PilotFish;
 import com.wolffsmod.waterwildlife.entity.Pineconefish;
 import com.wolffsmod.waterwildlife.entity.PinkSalmon;
@@ -451,6 +461,7 @@ import com.wolffsmod.waterwildlife.entity.Vundu;
 import com.wolffsmod.waterwildlife.entity.Walleye;
 import com.wolffsmod.waterwildlife.entity.WeedySeadragon;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
+import com.wolffsmod.waterwildlife.entity.WestIndianManatee;
 import com.wolffsmod.waterwildlife.entity.WestIndianOceanCoelacanth;
 import com.wolffsmod.waterwildlife.entity.WesternMosquitofish;
 import com.wolffsmod.waterwildlife.entity.WhaleShark;
@@ -984,6 +995,17 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<PilotFish>> PILOT_FISH = fish("pilot_fish", PilotFish::new, 0.23F, 0.10F);
     public static final Supplier<EntityType<NorthernRedSnapper>> NORTHERN_RED_SNAPPER = fish("northern_red_snapper", NorthernRedSnapper::new, 0.33F, 0.19F);
     public static final Supplier<EntityType<CommonPleco>> COMMON_PLECO = fish("common_pleco", CommonPleco::new, 0.18F, 0.055F);
+    public static final Supplier<EntityType<WestIndianManatee>> WEST_INDIAN_MANATEE = fish("west_indian_manatee", WestIndianManatee::new, 1.10F, 0.80F);
+    public static final Supplier<EntityType<AmazonRiverDolphin>> AMAZON_RIVER_DOLPHIN = fish("amazon_river_dolphin", AmazonRiverDolphin::new, 0.80F, 0.55F);
+    public static final Supplier<EntityType<GangesRiverDolphin>> GANGES_RIVER_DOLPHIN = fish("ganges_river_dolphin", GangesRiverDolphin::new, 0.75F, 0.55F);
+    public static final Supplier<EntityType<ChineseGiantSalamander>> CHINESE_GIANT_SALAMANDER = fish("chinese_giant_salamander", ChineseGiantSalamander::new, 0.45F, 0.16F);
+    public static final Supplier<EntityType<Hellbender>> HELLBENDER = fish("hellbender", Hellbender::new, 0.20F, 0.07F);
+    public static final Supplier<EntityType<Olm>> OLM = fish("olm", Olm::new, 0.10F, 0.04F);
+    public static final Supplier<EntityType<ChineseSoftshellTurtle>> CHINESE_SOFTSHELL_TURTLE = fish("chinese_softshell_turtle", ChineseSoftshellTurtle::new, 0.26F, 0.08F);
+    public static final Supplier<EntityType<AfricanSoftshellTurtle>> AFRICAN_SOFTSHELL_TURTLE = fish("african_softshell_turtle", AfricanSoftshellTurtle::new, 0.65F, 0.20F);
+    public static final Supplier<EntityType<AlligatorSnappingTurtle>> ALLIGATOR_SNAPPING_TURTLE = fish("alligator_snapping_turtle", AlligatorSnappingTurtle::new, 0.62F, 0.26F);
+    public static final Supplier<EntityType<PigNosedTurtle>> PIG_NOSED_TURTLE = fish("pig_nosed_turtle", PigNosedTurtle::new, 0.45F, 0.20F);
+    public static final Supplier<EntityType<ArrauTurtle>> ARRAU_TURTLE = fish("arrau_turtle", ArrauTurtle::new, 0.78F, 0.30F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -1469,7 +1491,18 @@ public final class WildlifeEntities
             Species.TROPICAL_TWO_WING_FLYINGFISH_NOTES),
         new WildSpecies("pilot_fish", PILOT_FISH, Species.PILOT_FISH, Species.PILOT_FISH_HABITAT, Species.PILOT_FISH_NOTES),
         new WildSpecies("northern_red_snapper", NORTHERN_RED_SNAPPER, Species.NORTHERN_RED_SNAPPER, Species.NORTHERN_RED_SNAPPER_HABITAT, Species.NORTHERN_RED_SNAPPER_NOTES),
-        new WildSpecies("common_pleco", COMMON_PLECO, Species.COMMON_PLECO, Species.COMMON_PLECO_HABITAT, Species.COMMON_PLECO_NOTES));
+        new WildSpecies("common_pleco", COMMON_PLECO, Species.COMMON_PLECO, Species.COMMON_PLECO_HABITAT, Species.COMMON_PLECO_NOTES),
+        new WildSpecies("west_indian_manatee", WEST_INDIAN_MANATEE, Species.WEST_INDIAN_MANATEE, Species.WEST_INDIAN_MANATEE_HABITAT, Species.WEST_INDIAN_MANATEE_NOTES),
+        new WildSpecies("amazon_river_dolphin", AMAZON_RIVER_DOLPHIN, Species.AMAZON_RIVER_DOLPHIN, Species.AMAZON_RIVER_DOLPHIN_HABITAT, Species.AMAZON_RIVER_DOLPHIN_NOTES),
+        new WildSpecies("ganges_river_dolphin", GANGES_RIVER_DOLPHIN, Species.GANGES_RIVER_DOLPHIN, Species.GANGES_RIVER_DOLPHIN_HABITAT, Species.GANGES_RIVER_DOLPHIN_NOTES),
+        new WildSpecies("chinese_giant_salamander", CHINESE_GIANT_SALAMANDER, Species.CHINESE_GIANT_SALAMANDER, Species.CHINESE_GIANT_SALAMANDER_HABITAT, Species.CHINESE_GIANT_SALAMANDER_NOTES),
+        new WildSpecies("hellbender", HELLBENDER, Species.HELLBENDER, Species.HELLBENDER_HABITAT, Species.HELLBENDER_NOTES),
+        new WildSpecies("olm", OLM, Species.OLM, Species.OLM_HABITAT, Species.OLM_NOTES),
+        new WildSpecies("chinese_softshell_turtle", CHINESE_SOFTSHELL_TURTLE, Species.CHINESE_SOFTSHELL_TURTLE, Species.CHINESE_SOFTSHELL_TURTLE_HABITAT, Species.CHINESE_SOFTSHELL_TURTLE_NOTES),
+        new WildSpecies("african_softshell_turtle", AFRICAN_SOFTSHELL_TURTLE, Species.AFRICAN_SOFTSHELL_TURTLE, Species.AFRICAN_SOFTSHELL_TURTLE_HABITAT, Species.AFRICAN_SOFTSHELL_TURTLE_NOTES),
+        new WildSpecies("alligator_snapping_turtle", ALLIGATOR_SNAPPING_TURTLE, Species.ALLIGATOR_SNAPPING_TURTLE, Species.ALLIGATOR_SNAPPING_TURTLE_HABITAT, Species.ALLIGATOR_SNAPPING_TURTLE_NOTES),
+        new WildSpecies("pig_nosed_turtle", PIG_NOSED_TURTLE, Species.PIG_NOSED_TURTLE, Species.PIG_NOSED_TURTLE_HABITAT, Species.PIG_NOSED_TURTLE_NOTES),
+        new WildSpecies("arrau_turtle", ARRAU_TURTLE, Species.ARRAU_TURTLE, Species.ARRAU_TURTLE_HABITAT, Species.ARRAU_TURTLE_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1978,6 +2011,17 @@ public final class WildlifeEntities
         sink.accept(PILOT_FISH.get(), WildAnimal.createAttributes().build());
         sink.accept(NORTHERN_RED_SNAPPER.get(), WildAnimal.createAttributes().build());
         sink.accept(COMMON_PLECO.get(), WildAnimal.createAttributes().build());
+        sink.accept(WEST_INDIAN_MANATEE.get(), WildAnimal.createAttributes().build());
+        sink.accept(AMAZON_RIVER_DOLPHIN.get(), WildAnimal.createAttributes().build());
+        sink.accept(GANGES_RIVER_DOLPHIN.get(), WildAnimal.createAttributes().build());
+        sink.accept(CHINESE_GIANT_SALAMANDER.get(), WildAnimal.createAttributes().build());
+        sink.accept(HELLBENDER.get(), WildAnimal.createAttributes().build());
+        sink.accept(OLM.get(), WildAnimal.createAttributes().build());
+        sink.accept(CHINESE_SOFTSHELL_TURTLE.get(), WildAnimal.createAttributes().build());
+        sink.accept(AFRICAN_SOFTSHELL_TURTLE.get(), WildAnimal.createAttributes().build());
+        sink.accept(ALLIGATOR_SNAPPING_TURTLE.get(), WildAnimal.createAttributes().build());
+        sink.accept(PIG_NOSED_TURTLE.get(), WildAnimal.createAttributes().build());
+        sink.accept(ARRAU_TURTLE.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -2455,6 +2499,17 @@ public final class WildlifeEntities
         sink.register(PILOT_FISH.get(), OpenWater::canSpawn);
         sink.register(NORTHERN_RED_SNAPPER.get(), OpenWater::canSpawn);
         sink.register(COMMON_PLECO.get(), OpenWater::canSpawn);
+        sink.register(WEST_INDIAN_MANATEE.get(), OpenWater::canSpawn);
+        sink.register(AMAZON_RIVER_DOLPHIN.get(), OpenWater::canSpawn);
+        sink.register(GANGES_RIVER_DOLPHIN.get(), OpenWater::canSpawn);
+        sink.register(CHINESE_GIANT_SALAMANDER.get(), OpenWater::canSpawn);
+        sink.register(HELLBENDER.get(), OpenWater::canSpawn);
+        sink.register(OLM.get(), OpenWater::canSpawn);
+        sink.register(CHINESE_SOFTSHELL_TURTLE.get(), OpenWater::canSpawn);
+        sink.register(AFRICAN_SOFTSHELL_TURTLE.get(), OpenWater::canSpawn);
+        sink.register(ALLIGATOR_SNAPPING_TURTLE.get(), OpenWater::canSpawn);
+        sink.register(PIG_NOSED_TURTLE.get(), OpenWater::canSpawn);
+        sink.register(ARRAU_TURTLE.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

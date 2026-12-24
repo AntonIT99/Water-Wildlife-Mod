@@ -97,7 +97,7 @@ def facts():
 def constants():
     """The arguments of every constant in biology/Species."""
     text = facts()
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|over|climbingIn|inMouths|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|over|climbingIn|in[A-Z]\w+|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
 
 
 def giants():

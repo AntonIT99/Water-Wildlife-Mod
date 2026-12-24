@@ -1426,6 +1426,24 @@ class EcologyTest
     }
 
     @Test
+    void largeAnimalsOfRiversKeepToTheirContinents()
+    {
+        for (Habitat wide : List.of(Species.WEST_INDIAN_MANATEE_HABITAT, Species.AMAZON_RIVER_DOLPHIN_HABITAT, Species.GANGES_RIVER_DOLPHIN_HABITAT))
+        {
+            assertTrue(wide.room() >= 12 && wide.minWaterDepth() >= 3 && wide.largestShare() < 1.0);
+            assertTrue(wide.accepts(WaterKind.RIVER, 0.95, 4000) && !wide.accepts(WaterKind.RIVER, 0.25, 4000) && !wide.accepts(WaterKind.RIVER, 0.95, 100));
+        }
+        for (Habitat cool : List.of(Species.CHINESE_GIANT_SALAMANDER_HABITAT, Species.HELLBENDER_HABITAT))
+            assertTrue(cool.accepts(WaterKind.RIVER, 0.3, 1000) && !cool.accepts(WaterKind.RIVER, 0.95, 1000) && !cool.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertTrue(Species.OLM_HABITAT.accepts(WaterKind.CAVE, 0.7, 1000) && !Species.OLM_HABITAT.accepts(WaterKind.STILL, 0.7, 1000) && Species.OLM_HABITAT.realms().equals(Set.of(Realm.EUROPE)));
+        assertTrue(Species.AFRICAN_SOFTSHELL_TURTLE_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000) && Species.PIG_NOSED_TURTLE_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000));
+        for (Habitat american : List.of(Species.ALLIGATOR_SNAPPING_TURTLE_HABITAT, Species.HELLBENDER_HABITAT))
+            assertEquals(Set.of(Realm.EASTERN_NORTH_AMERICA), american.realms());
+        for (Habitat amazonian : List.of(Species.ARRAU_TURTLE_HABITAT, Species.AMAZON_RIVER_DOLPHIN_HABITAT))
+            assertTrue(amazonian.realms().equals(Set.of(Realm.SOUTH_AMERICA)) && !amazonian.accepts(WaterKind.RIVER, 0.8, 4000));
+    }
+
+    @Test
     void fishOfTheTemperateSouthDoWithoutTheTropics()
     {
         for (Habitat habitat : List.of(Species.SMALLMOUTH_YELLOWFISH_HABITAT, Species.ORANGE_RIVER_MUDFISH_HABITAT, Species.ROCK_CATFISH_HABITAT, Species.PEJERREY_HABITAT, Species.CHANCHITO_HABITAT,

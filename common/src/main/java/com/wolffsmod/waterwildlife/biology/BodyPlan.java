@@ -59,7 +59,7 @@ public enum BodyPlan
     CRAYFISH(1.35, BodyPlan.NEAR_THE_FRONT),
     /** Small and light, with the tail fan and the backward flight of a crayfish, but without its claws, and helpless on land. */
     PRAWN(1.0, BodyPlan.NEAR_THE_FRONT),
-    /** Walks on four legs, under water and on land, and breathes air. Killing one yields nothing and no angler gets one, because newts are protected. */
+    /** A newt or another salamander: walks on four legs, under water and on land. Killing one yields nothing and no angler gets one, because they are protected. */
     NEWT(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
     STARFISH(1.0, 0.0),

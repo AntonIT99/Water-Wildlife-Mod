@@ -381,6 +381,20 @@ public final class WildlifeGameTests
         comesUpForAir(helper, "loggerhead_turtle", 60.0);
     }
 
+    /** A mammal that breathes through its snout, and roams through open water as river dolphins do. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void aManateeComesUpForAir(GameTestHelper helper)
+    {
+        comesUpForAir(helper, "west_indian_manatee", 200.0);
+    }
+
+    /** It crawls over the bottom and has to leave it for that. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 800)
+    public static void aGiantSalamanderComesUpForAir(GameTestHelper helper)
+    {
+        comesUpForAir(helper, "chinese_giant_salamander", 100.0);
+    }
+
     /** From a dry place four blocks from the edge. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
     public static void aTurtleCrawlsBackToTheWater(GameTestHelper helper)
@@ -558,8 +572,20 @@ public final class WildlifeGameTests
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
     public static void aWhaleComesUpToBlow(GameTestHelper helper)
     {
+        comesUpToBlow(helper, "sperm_whale", 750.0);
+    }
+
+    /** Small enough to follow paths, and those end at whole blocks. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void aRiverDolphinComesUpToBlow(GameTestHelper helper)
+    {
+        comesUpToBlow(helper, "amazon_river_dolphin", 200.0);
+    }
+
+    private static void comesUpToBlow(GameTestHelper helper, String species, double length)
+    {
         fill(helper);
-        WildAnimal whale = add(helper.getLevel(), species("sperm_whale"), helper.absoluteVec(new Vec3(10.5, 2.2, 5.5)), 750.0);
+        WildAnimal whale = add(helper.getLevel(), species(species), helper.absoluteVec(new Vec3(10.5, 2.2, 5.5)), length);
         whale.runOutOfAir();
         double surface = helper.absoluteVec(new Vec3(0.0, 5.8, 0.0)).y;
         double[] highest = {Double.NEGATIVE_INFINITY};

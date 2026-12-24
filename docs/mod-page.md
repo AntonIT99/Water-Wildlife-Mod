@@ -488,6 +488,17 @@ machines: just vanilla waters that feel alive.
 | Pilot fish, *Naucrates ductor* | Lukewarm and warm open seas of all oceans | 12–70 cm |
 | Northern red snapper, *Lutjanus campechanus* | Lukewarm and warm western Atlantic, over rock and reefs | 18–100 cm |
 | Common pleco, *Hypostomus plecostomus* | Warm rivers and swamps of South America, on the bottom, at night | 8–28 cm |
+| West Indian manatee, *Trichechus manatus* | Warm rivers and coasts from Florida to Brazil, comes up to breathe | 200–460 cm |
+| Amazon river dolphin, *Inia geoffrensis* | Large jungle rivers and lakes of South America, comes up to breathe | 160–255 cm |
+| Ganges river dolphin, *Platanista gangetica* | Large rivers of South Asia, on its side near the bottom, comes up to breathe | 150–267 cm |
+| Chinese giant salamander, *Andrias davidianus* | Cool hill streams of China, on the bottom, at night | 45–180 cm |
+| Hellbender, *Cryptobranchus alleganiensis* | Cool, clear rivers of eastern North America, on the bottom, at night | 30–74 cm |
+| Olm, *Proteus anguinus* | Caves of Europe | 20–40 cm |
+| Chinese softshell turtle, *Pelodiscus sinensis* | Still and slow waters of East Asia, at night | Shell 9–33 cm |
+| African softshell turtle, *Trionyx triunguis* | Rivers and lakes of Africa, basks on the bank | Shell 20–108 cm |
+| Alligator snapping turtle, *Macrochelys temminckii* | Rivers and swamps of the southern United States, lies in wait on the bottom | Shell 18–80 cm |
+| Pig-nosed turtle, *Carettochelys insculpta* | Rivers and lakes of New Guinea and northern Australia | Shell 14–57 cm |
+| Arrau turtle, *Podocnemis expansa* | Large jungle rivers and lakes of South America, basks on the bank | Shell 38–109 cm |
 
 More are on the way.
 

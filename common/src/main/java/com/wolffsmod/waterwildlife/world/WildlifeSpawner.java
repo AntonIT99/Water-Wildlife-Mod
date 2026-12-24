@@ -628,7 +628,7 @@ public final class WildlifeSpawner
         if (here == null)
             return Map.of();
         Map<WildSpecies, Double> community = new LinkedHashMap<>(region.communities.get(here.kind()));
-        community.keySet().removeIf(species -> here.depth() < species.habitat().minWaterDepth());
+        community.keySet().removeIf(species -> here.depth() < species.habitat().minWaterDepth() || species.habitat().room() > 0 && !region.survey.suitable(species.habitat()).contains(here));
         return community;
     }
 

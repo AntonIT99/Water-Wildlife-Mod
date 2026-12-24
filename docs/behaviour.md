@@ -101,7 +101,8 @@ cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened 
 is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
 shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
 no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
-A `NEWT` is spared too, breathes air and walks on land in the same way.
+A `NEWT` is any salamander. It is spared too and walks on land in the same way. Those that breathe through gills or skin all their life get no `breathInterval`.
+A turtle that is `RESTING` lies in wait: the alligator snapping turtle opens its mouth in the movement `rest`, where a worm on its tongue lures fish.
 A `MANATEE` is spared as well, beats its paddle up and down and breathes through the nostrils on its snout with `AirGoal`, like a turtle. On land it lies
 helpless without suffocating.
 
@@ -144,13 +145,14 @@ rises until its mouth is out of the water, gulps and goes down again (`entity/ai
 again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
 
 A whale (`BodyPlan.WHALE`, set by `withBlow`) breathes through the hole on its head instead: it rises while it swims on, blows three to five times and
-dives (`BlowGoal`). `biology/Blow` says where the hole is, how high the blow rises and whether it leans forwards and to the left.
+dives (`BlowGoal`), and bears away where a bank is before it. `biology/Blow` says where the hole is, how high the blow rises and whether it leans forwards and to the left.
 
 ## Long animals in rivers
 
 River dolphins and manatees are not huge, but too long for a brook. `Habitat.inWaterAsWideAs` says how wide deep water has to be in both directions. The
 spawner sets them down only there, turned so that they lie in the water from snout to tail, and a region without such water has none. They swim as giants do
-(`WildAnimal.needsOpenWater`): to places that their whole body reaches, without looking for a path.
+(`WildAnimal.needsOpenWater`): to places that their whole body reaches, without looking for a path. The Ganges river dolphin swims on its side (movement `side`)
+wherever more than two blocks of water are above it, and turns upright near the surface to blow.
 
 ## Giants
 

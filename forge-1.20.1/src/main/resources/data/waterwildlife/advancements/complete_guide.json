@@ -25,6 +25,9 @@
     "african_sharptooth_catfish": {
       "trigger": "minecraft:impossible"
     },
+    "african_softshell_turtle": {
+      "trigger": "minecraft:impossible"
+    },
     "african_tigerfish": {
       "trigger": "minecraft:impossible"
     },
@@ -34,10 +37,16 @@
     "alligator_gar": {
       "trigger": "minecraft:impossible"
     },
+    "alligator_snapping_turtle": {
+      "trigger": "minecraft:impossible"
+    },
     "allis_shad": {
       "trigger": "minecraft:impossible"
     },
     "alpine_newt": {
+      "trigger": "minecraft:impossible"
+    },
+    "amazon_river_dolphin": {
       "trigger": "minecraft:impossible"
     },
     "american_paddlefish": {
@@ -74,6 +83,9 @@
       "trigger": "minecraft:impossible"
     },
     "arctic_grayling": {
+      "trigger": "minecraft:impossible"
+    },
+    "arrau_turtle": {
       "trigger": "minecraft:impossible"
     },
     "asian_sheepshead_wrasse": {
@@ -313,7 +325,13 @@
     "channel_catfish": {
       "trigger": "minecraft:impossible"
     },
+    "chinese_giant_salamander": {
+      "trigger": "minecraft:impossible"
+    },
     "chinese_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "chinese_softshell_turtle": {
       "trigger": "minecraft:impossible"
     },
     "chinese_sucker": {
@@ -592,6 +610,9 @@
     "frontosa_cichlid": {
       "trigger": "minecraft:impossible"
     },
+    "ganges_river_dolphin": {
+      "trigger": "minecraft:impossible"
+    },
     "garfish": {
       "trigger": "minecraft:impossible"
     },
@@ -713,6 +734,9 @@
       "trigger": "minecraft:impossible"
     },
     "hawksbill_turtle": {
+      "trigger": "minecraft:impossible"
+    },
+    "hellbender": {
       "trigger": "minecraft:impossible"
     },
     "hogfish": {
@@ -952,6 +976,9 @@
     "olive_flounder": {
       "trigger": "minecraft:impossible"
     },
+    "olm": {
+      "trigger": "minecraft:impossible"
+    },
     "opah": {
       "trigger": "minecraft:impossible"
     },
@@ -1004,6 +1031,9 @@
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
+      "trigger": "minecraft:impossible"
+    },
+    "pig_nosed_turtle": {
       "trigger": "minecraft:impossible"
     },
     "pilot_fish": {
@@ -1361,6 +1391,9 @@
       "trigger": "minecraft:impossible"
     },
     "wels_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "west_indian_manatee": {
       "trigger": "minecraft:impossible"
     },
     "west_indian_ocean_coelacanth": {

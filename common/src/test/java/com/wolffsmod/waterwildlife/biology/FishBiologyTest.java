@@ -1228,4 +1228,42 @@ class FishBiologyTest
         assertTrue(Species.OCEANIC_WHITETIP_SHARK.massKilograms(400.0) < 168.0);
         assertTrue(Species.NORTHERN_RED_SNAPPER.massKilograms(100.0) < 22.9);
     }
+
+    /** Published weights: averages of both sexes, the heaviest on record, or those the accounts of the species give for a length. */
+    @Test
+    void largeAnimalsOfRiversWeighWhatTheyShould()
+    {
+        assertEquals(400.0, Species.WEST_INDIAN_MANATEE.massKilograms(300.0), 5.0);
+        assertTrue(Species.WEST_INDIAN_MANATEE.massKilograms(460.0) < 1655.0);
+        assertEquals(100.0, Species.AMAZON_RIVER_DOLPHIN.massKilograms(200.0), 3.0);
+        assertEquals(154.0, Species.AMAZON_RIVER_DOLPHIN.massKilograms(232.0), 3.0);
+        assertEquals(108.0, Species.GANGES_RIVER_DOLPHIN.massKilograms(267.0), 1.0);
+        assertEquals(59.0, Species.CHINESE_GIANT_SALAMANDER.massKilograms(180.0), 1.0);
+        assertEquals(2.5, Species.HELLBENDER.massKilograms(74.0), 0.1);
+        assertEquals(0.0175, Species.OLM.massKilograms(24.0), 0.001);
+        assertEquals(4.93, Species.AFRICAN_SOFTSHELL_TURTLE.massKilograms(40.7), 0.1);
+        assertEquals(30.0, Species.AFRICAN_SOFTSHELL_TURTLE.massKilograms(79.8), 0.5);
+        assertEquals(8.0, Species.ALLIGATOR_SNAPPING_TURTLE.massKilograms(33.0), 0.2);
+        assertEquals(80.0, Species.ALLIGATOR_SNAPPING_TURTLE.massKilograms(80.8), 1.0);
+        assertEquals(22.0, Species.PIG_NOSED_TURTLE.massKilograms(57.0), 0.3);
+        assertEquals(90.0, Species.ARRAU_TURTLE.massKilograms(108.0), 1.0);
+    }
+
+    @Test
+    void largeAnimalsOfRiversBreatheAsTheyDoInNature()
+    {
+        for (FishBiology animal : List.of(Species.WEST_INDIAN_MANATEE, Species.AMAZON_RIVER_DOLPHIN, Species.GANGES_RIVER_DOLPHIN, Species.CHINESE_GIANT_SALAMANDER, Species.CHINESE_SOFTSHELL_TURTLE,
+            Species.AFRICAN_SOFTSHELL_TURTLE, Species.ALLIGATOR_SNAPPING_TURTLE, Species.PIG_NOSED_TURTLE, Species.ARRAU_TURTLE))
+            assertTrue(animal.breathInterval() != FishBiology.BREATHES_WATER && animal.body().hasLungs() && animal.isSpared(), animal.scientificName());
+        for (FishBiology animal : List.of(Species.HELLBENDER, Species.OLM))
+            assertTrue(animal.breathInterval() == FishBiology.BREATHES_WATER && animal.isSpared(), animal.scientificName());
+        assertFalse(Species.WEST_INDIAN_MANATEE.isHuge() || Species.AMAZON_RIVER_DOLPHIN.isHuge());
+    }
+
+    @Test
+    void lengthTellsTheSexesOfRiverDolphinsAndArrauTurtles()
+    {
+        assertTrue(Species.AMAZON_RIVER_DOLPHIN.isMale(232.0) && !Species.AMAZON_RIVER_DOLPHIN.isMale(200.0));
+        assertTrue(Species.ARRAU_TURTLE.isMale(45.0) && !Species.ARRAU_TURTLE.isMale(67.0) && !Species.ARRAU_TURTLE.hasDwarfMales());
+    }
 }

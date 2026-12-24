@@ -43,7 +43,7 @@ FLATFISH = ["atlantic_halibut", "common_sole", "european_flounder", "european_pl
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
+FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
     "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
@@ -57,8 +57,8 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["dungeness_crab", "edible_crab", "shore_crab", "snow_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle"]
-NEWTS = ["alpine_newt", "great_crested_newt"]
+TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
+NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
@@ -69,7 +69,7 @@ CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starf
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
 SCALLOPS = ["great_scallop"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
-GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "whale_shark"]
+GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 

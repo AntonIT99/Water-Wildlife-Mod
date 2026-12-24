@@ -998,6 +998,28 @@ public final class Broods
         published(broods, "northern_red_snapper", SpawningPlace.OPEN_WATER, 2.00);
         // FishBase: eggs on smooth rocks, guarded. Its age is an estimate.
         estimated(broods, "common_pleco", SpawningPlace.ROCK, 2.00);
+        // Mature at three to five years; bears a single live calf, so the guide names no spawning place.
+        guessed(broods, "west_indian_manatee", SpawningPlace.OPEN_WATER, 4.00);
+        // Animal Diversity Web: mature at about five years; bears a single live calf, so the guide names no spawning place.
+        guessed(broods, "amazon_river_dolphin", SpawningPlace.OPEN_WATER, 5.00);
+        // Mature at about ten years; bears a single live calf, so the guide names no spawning place.
+        guessed(broods, "ganges_river_dolphin", SpawningPlace.OPEN_WATER, 10.00);
+        // Mature at five to six years; the male guards the eggs in a hollow under water.
+        published(broods, "chinese_giant_salamander", SpawningPlace.ROCK, 5.50);
+        // Mature at five to eight years; the male guards the eggs under a flat rock.
+        published(broods, "hellbender", SpawningPlace.ROCK, 6.50);
+        // Voituron et al. 2010: mature at 15.6 years; glues its eggs under stones and guards them.
+        published(broods, "olm", SpawningPlace.ROCK, 15.00);
+        // Mature at four to six years; lays its eggs in a hole on the bank.
+        published(broods, "chinese_softshell_turtle", SpawningPlace.LAND, 5.00);
+        // Lays its eggs into sandy banks and beaches; no age at maturity is known, so it is an estimate from its size.
+        estimated(broods, "african_softshell_turtle", SpawningPlace.LAND, 10.00);
+        // Mature at 11 to 13 years; only the female leaves the water, to lay her eggs.
+        published(broods, "alligator_snapping_turtle", SpawningPlace.LAND, 12.00);
+        // IUCN account of 2008: females mature at about 18 years, males at 16; nests in sandbanks.
+        published(broods, "pig_nosed_turtle", SpawningPlace.LAND, 17.00);
+        // Breeds from four to eight years on; nests on sandy beaches in large numbers.
+        published(broods, "arrau_turtle", SpawningPlace.LAND, 6.00);
         return Map.copyOf(broods);
     }
 }

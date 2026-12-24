@@ -522,6 +522,17 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.PILOT_FISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pilot_fish")));
         sink.register(WildlifeEntities.NORTHERN_RED_SNAPPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_red_snapper")));
         sink.register(WildlifeEntities.COMMON_PLECO.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_pleco")));
+        sink.register(WildlifeEntities.WEST_INDIAN_MANATEE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("west_indian_manatee")));
+        sink.register(WildlifeEntities.AMAZON_RIVER_DOLPHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("amazon_river_dolphin")));
+        sink.register(WildlifeEntities.GANGES_RIVER_DOLPHIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ganges_river_dolphin")));
+        sink.register(WildlifeEntities.CHINESE_GIANT_SALAMANDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chinese_giant_salamander")));
+        sink.register(WildlifeEntities.HELLBENDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("hellbender")));
+        sink.register(WildlifeEntities.OLM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("olm")));
+        sink.register(WildlifeEntities.CHINESE_SOFTSHELL_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chinese_softshell_turtle")));
+        sink.register(WildlifeEntities.AFRICAN_SOFTSHELL_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("african_softshell_turtle")));
+        sink.register(WildlifeEntities.ALLIGATOR_SNAPPING_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alligator_snapping_turtle")));
+        sink.register(WildlifeEntities.PIG_NOSED_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pig_nosed_turtle")));
+        sink.register(WildlifeEntities.ARRAU_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arrau_turtle")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */
