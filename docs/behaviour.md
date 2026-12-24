@@ -6,6 +6,11 @@
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 A ray lets itself be touched and stings only who steps on its back or hits it with a bare hand.
 
+The venom of a snake (`BodyPlan.SEA_SNAKE`, `SEA_KRAIT`) is in its teeth: touching it is harmless, and it bites only in defence (`withDefence`). The bite hardly
+hurts, but poisons for `venom` seconds, slows for twice and weakens for four times as long. `animalsBite` applies to it.
+
+`withPoison` is for flesh that is poisonous: no hunter takes such an animal, and it cannot be cut into fillets. Touching it does nothing.
+
 ## Electric shocks
 
 A species with `Stun.shock` in its `FishBiology` defends itself with its electric organs: it shocks who touches it, and whoever strikes it in the
@@ -108,6 +113,7 @@ A `NEWT` is any salamander. It is spared too and walks on land in the same way. 
 A turtle that is `RESTING` lies in wait: the alligator snapping turtle opens its mouth in the movement `rest`, where a worm on its tongue lures fish.
 A `MANATEE` is spared as well, beats its paddle up and down and breathes through the nostrils on its snout with `AirGoal`, like a turtle. On land it lies
 helpless without suffocating.
+A `SEA_SNAKE` is spared, breathes air and does not suffocate on land, but lies helpless there. A `SEA_KRAIT` crawls there as a turtle does.
 
 A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
 `SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
@@ -117,7 +123,8 @@ vampire squid or a dumbo octopus, rows with its fins, mantle ahead, and has no i
 sperm whale, takes nothing else.
 `BodyPlan.walksOnLand`, `hasLegs`, `hasInk`, `fleesBackwards` and `isCrustacean` say which plan does what.
 
-`withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain.
+`withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain,
+`RESTING` at any time, for about half of its life.
 They stay on the bank for one to four minutes, up to four blocks from the water, and go back at once if something frightens them. Those that somebody keeps stay in.
 The length of a `RAY` is the width of its disc; the tail comes on top of that. Hunters judge it by its weight, as they do crabs.
 

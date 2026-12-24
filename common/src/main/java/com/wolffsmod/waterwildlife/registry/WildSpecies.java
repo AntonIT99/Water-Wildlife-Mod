@@ -54,7 +54,7 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
         if (isFood && this.notes.food().indexOf(Food.CEPHALOPODS) == 0)
             isFood = body.isCephalopod();
         // Sharks leave their sharksuckers alone.
-        boolean isSpared = prey.biology.cleans() || prey.biology.cling() != null && !prey.biology.cling().feeds();
+        boolean isSpared = prey.biology.cleans() || prey.biology.poisonous() || prey.biology.cling() != null && !prey.biology.cling().feeds();
         return this.biology.hunting() != null && isFood && !isSpared && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

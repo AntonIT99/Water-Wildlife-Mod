@@ -99,9 +99,18 @@ public enum BodyPlan
     /** Armoured and flat, on seven pairs of legs, with its head ahead. */
     ISOPOD(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Lies on the bottom with its valves ajar, and swims off by clapping them together. Out of water it can do nothing. */
-    SCALLOP(1.0, BodyPlan.NEAR_THE_FRONT);
+    SCALLOP(1.0, BodyPlan.NEAR_THE_FRONT),
+    /**
+     * Winds through the water with a tail like an oar and breathes air. On land it lies helpless, but does not suffocate. If it is venomous, so is its
+     * bite, which it uses only in defence. Killing one yields nothing and no angler gets one, as with the other reptiles.
+     */
+    SEA_SNAKE(1.0, BodyPlan.AT_THE_TIP),
+    /** A sea snake with the broad belly scales of one on land, where it crawls and rests. */
+    SEA_KRAIT(1.0, BodyPlan.AT_THE_TIP);
 
     private static final double NEAR_THE_FRONT = 0.42;
+    /** Its head is short for its length. */
+    private static final double AT_THE_TIP = 0.48;
 
     private final double extent;
     private final double mouthAhead;
@@ -127,7 +136,12 @@ public enum BodyPlan
     /** Whether players get nothing for its death, and a rod does not catch it. */
     public boolean isSpared()
     {
-        return this == TURTLE || this == WHALE || this == MANATEE || this == SEAHORSE || this == NEWT;
+        return this == TURTLE || this == WHALE || this == MANATEE || this == SEAHORSE || this == NEWT || isSnake();
+    }
+
+    public boolean isSnake()
+    {
+        return this == SEA_SNAKE || this == SEA_KRAIT;
     }
 
     /** Whether it has arms, and is no fish for a cook. */
@@ -200,10 +214,10 @@ public enum BodyPlan
         };
     }
 
-    /** Whether nothing eats it: starfish, sea cucumbers and drifting slugs taste of poison. */
+    /** Whether nothing eats it: starfish, sea cucumbers and drifting slugs taste of poison, and most hunters shun sea snakes. */
     public boolean isDistasteful()
     {
-        return this == STARFISH || this == SEA_CUCUMBER || this == SEA_SLUG;
+        return this == STARFISH || this == SEA_CUCUMBER || this == SEA_SLUG || isSnake();
     }
 
     /** Whether it shoots away with its hind end ahead when something frightens it. */
@@ -215,16 +229,16 @@ public enum BodyPlan
     /** Whether it gets along on land and finds back to the water, where a fish lies helpless. It does not suffocate there either. */
     public boolean walksOnLand()
     {
-        return this == TURTLE || this == NEWT || this == CRAYFISH;
+        return this == TURTLE || this == NEWT || this == CRAYFISH || this == SEA_KRAIT;
     }
 
     /** Whether it breathes out and in with lungs, where a fish that needs air swallows a bubble. */
     public boolean hasLungs()
     {
-        return this == TURTLE || this == NEWT || this == WHALE || this == MANATEE;
+        return this == TURTLE || this == NEWT || this == WHALE || this == MANATEE || isSnake();
     }
 
-    /** Whether it has movements of its own for walking over the ground and for resting on it. */
+    /** Whether it has movements of its own for walking or crawling over the ground and for resting on it. */
     public boolean hasLegs()
     {
         return walksOnLand() || this == PRAWN;
@@ -233,7 +247,7 @@ public enum BodyPlan
     /** Whether it lies where it stranded, where a fish leaps about. */
     public boolean isLimpOnLand()
     {
-        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP || this == MANATEE;
+        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP || this == MANATEE || this == SEA_SNAKE;
     }
 
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */

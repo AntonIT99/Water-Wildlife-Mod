@@ -597,10 +597,21 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
 
     private void prick(Player player)
     {
-        if (biology().venom() == FishBiology.NOT_VENOMOUS || level().isClientSide() || this.untilPrick > 0 || !player.hurt(damageSources().mobAttack(this), PRICK))
+        if (biology().venom() == FishBiology.NOT_VENOMOUS || biology().bitesWithVenom() || level().isClientSide() || this.untilPrick > 0 || !player.hurt(damageSources().mobAttack(this), PRICK))
             return;
         this.untilPrick = PRICK_INTERVAL;
         player.addEffect(new MobEffectInstance(MobEffects.POISON, (int) (biology().venom() * TICKS_PER_SECOND)), this);
+    }
+
+    /** What the bite of a snake does beyond the wound: the venom of sea snakes makes the muscles fail. */
+    public void envenom(LivingEntity bitten)
+    {
+        if (!biology().bitesWithVenom())
+            return;
+        int ticks = (int) (biology().venom() * TICKS_PER_SECOND);
+        bitten.addEffect(new MobEffectInstance(MobEffects.POISON, ticks), this);
+        bitten.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2 * ticks), this);
+        bitten.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 4 * ticks), this);
     }
 
     // ---- shocks and blows

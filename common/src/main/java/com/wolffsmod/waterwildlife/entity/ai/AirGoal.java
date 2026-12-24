@@ -136,7 +136,7 @@ public class AirGoal extends Goal
         this.fish.breathe();
         this.fish.setMouthOpen(true);
         float size = (float) Math.min(1.0, 0.5 * this.fish.lengthInBlocks());
-        // A turtle does not swallow the air but blows out the old and draws in new.
+        // A turtle or a snake does not swallow the air but blows out the old and draws in new.
         boolean hasLungs = this.fish.biology().body().hasLungs();
         this.fish.playSound(hasLungs ? SoundEvents.PLAYER_BREATH : SoundEvents.GENERIC_DRINK, size, 0.5F);
         this.fish.playSound(SoundEvents.FISHING_BOBBER_SPLASH, 0.3F * size, 0.7F);

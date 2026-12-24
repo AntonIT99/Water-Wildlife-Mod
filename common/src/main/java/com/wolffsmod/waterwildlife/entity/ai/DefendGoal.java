@@ -263,7 +263,8 @@ public class DefendGoal extends Goal
         Vec3 goal = nearest(other, mouth);
         if (goal.distanceTo(mouth) < 0.1 + 0.15 * this.fish.lengthInBlocks())
         {
-            other.hurt(this.fish.damageSources().mobAttack(this.fish), (float) (this.fish.biology().bite(this.fish.length()) * WildlifeConfig.biteStrength()));
+            if (other.hurt(this.fish.damageSources().mobAttack(this.fish), (float) (this.fish.biology().bite(this.fish.length()) * WildlifeConfig.biteStrength())))
+                this.fish.envenom(other);
             this.fish.playSound(SoundEvents.PHANTOM_BITE, 0.6F, this.fish.getVoicePitch());
             leave(other, PAUSE);
         }
