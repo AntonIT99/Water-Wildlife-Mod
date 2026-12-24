@@ -429,10 +429,11 @@ public final class Species
      * FishBase gives 123 cm as the longest and the length-weight relationship. Its common 60 cm include those that grow up at sea; ours
      * are the smaller ones that stay in fresh water, so lengths are estimates, as are speeds and group size. It lives mostly on drifting
      * insects by day in summer; adults defend a place of their own. It leaps when hooked. That other frights make it leap too, how many do
-     * and how high are estimates.
+     * and how high are estimates. Up waterfalls it leaps at most 3.4 m (Reiser and Peacock 1985); that is steelhead, and how many times
+     * its length is an estimate from the brook trout.
      */
     public static final FishBiology RAINBOW_TROUT = new FishBiology("Oncorhynchus mykiss", 35.0, 28.0, 12.0, 65.0, 0.00933, 3.03, 1.0, 10.0, 35.0, 5, Activity.DAY, SwimLevel.MIDWATER,
-        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0).withLeap(0.3, 1.0);
+        SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(123.0).withLeap(0.3, 1.0).withClimb(4.7, 3.4);
 
     /**
      * Cold, clear rivers and lakes; it does best below 18 °C, so it stops short of the plains. Native to the Pacific side
@@ -935,14 +936,14 @@ public final class Species
     // Fresh waters of Europe.
 
     /**
-     * FishBase gives the length-weight relationship and 140 cm as the longest. Its common 72 cm include those that grow
-     * up at sea; ours stay in fresh water, so lengths are estimates, as are speeds. Adults hold and defend a place in
-     * the current. It takes drifting insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and
-     * at night (Ovidio and others). Males only differ by a hooked jaw when they spawn. Large ones eat fish too, which
-     * is left out.
+     * FishBase gives the length-weight relationship and 140 cm as the longest. Its common 72 cm include those that grow up at sea; ours
+     * stay in fresh water, so lengths are estimates, as are speeds. Adults hold and defend a place in the current. It takes drifting
+     * insects by day, but tagged trout in Belgian streams moved most at dusk, dawn and at night (Ovidio and others). Males only differ by
+     * a hooked jaw when they spawn. Large ones eat fish too, which is left out. Up waterfalls one of 29.5 cm cleared 1.81 m, one of 26 cm
+     * at least 0.59 (Ovidio et al. 2007).
      */
     public static final FishBiology BROWN_TROUT = new FishBiology("Salmo trutta", 35.0, 25.0, 12.0, 70.0, 0.00871, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(140.0);
+        SwimStyle.LURKING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(140.0).withClimb(6.0, 1.8);
 
     /** Cool, clear streams first of all, lakes too, from the far north to the mountains of the south. How plentiful it is, is an estimate. */
     public static final Habitat BROWN_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.3, WaterKind.STILL, 0.15), 0.8, -0.5, 0.75, 80, 1, 0.5, 6.0, 1, 1).nativeTo(Realm.EUROPE);
@@ -1208,14 +1209,14 @@ public final class Species
     public static final FieldNotes INDIAN_OCEAN_CROCODILEFISH_NOTES = new FieldNotes(1, 15, Food.CRUSTACEANS, Food.FISH);
 
     /**
-     * Length-weight relationship follows FishBase; the longest on record has 86 cm, most stay far smaller, so the
-     * lengths here are estimates, as are speeds. It is a char, not a trout. Tagged ones in a lake of Newfoundland were
-     * active by day all year and much less at night. Spawning males turn a deep red and get a hooked jaw; since size
-     * does not tell the sexes apart, ours wear the colours of the rest of the year. Large ones eat fish too, which is
-     * left out.
+     * Length-weight relationship follows FishBase; the longest on record has 86 cm, most stay far smaller, so the lengths here are
+     * estimates, as are speeds. It is a char, not a trout. Tagged ones in a lake of Newfoundland were active by day all year and much less
+     * at night. Spawning males turn a deep red and get a hooked jaw; since size does not tell the sexes apart, ours wear the colours of
+     * the rest of the year. Large ones eat fish too, which is left out. In the laboratory small ones leapt up falls of 4.7 times their
+     * length, larger ones 73.5 cm and never 93.5 (Kondratieff and Myrick 2006).
      */
     public static final FishBiology BROOK_TROUT = new FishBiology("Salvelinus fontinalis", 30.0, 25.0, 10.0, 60.0, 0.00912, 3.03, 1.0, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.LURKING, 0.143, 0.14, FishBiology.ONE_COLOUR, null).withGiants(86.0);
+        SwimStyle.LURKING, 0.143, 0.14, FishBiology.ONE_COLOUR, null).withGiants(86.0).withClimb(4.7, 0.75);
 
     /** Cold, clear creeks and small rivers first of all, lakes too, in the east of North America. How plentiful it is, is an estimate. */
     public static final Habitat BROOK_TROUT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.4, WaterKind.STILL, 0.25), 0.8, -0.5, 0.65, 80, 1, 0.5, 6.0, 1, 1)
@@ -1814,11 +1815,12 @@ public final class Species
     /**
      * FishBase gives 84 cm as the longest male and 71 the longest female, about 58 as usual, and the length-weight relationship. Ours wear
      * their spawning dress, as in every river they are seen in. Males grow larger, so large fish are males here; in truth many overlap. It
-     * spawns once and dies, which is left out. Speeds, group size and the length that tells the sexes apart are estimates. It leaps up
-     * waterfalls, and salmon leap when hooked. That other frights make it leap too, how many do and how high are estimates.
+     * spawns once and dies, which is left out. Speeds, group size and the length that tells the sexes apart are estimates. Salmon leap
+     * when hooked. That other frights make it leap too, how many do and how high are estimates. Up waterfalls it leaps at most 2.1 m
+     * (Reiser and Peacock 1985), which is about 4 times the usual length.
      */
     public static final FishBiology SOCKEYE_SALMON = new FishBiology("Oncorhynchus nerka", 60.0, 56.0, 35.0, 84.0, 0.01047, 3.04, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.108, 0.13, 58.0, null).withLeap(0.2, 1.0);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.108, 0.13, 58.0, null).withLeap(0.2, 1.0).withClimb(4.0, 2.1);
 
     /** Rivers and lakes around the North Pacific, from the Columbia over Alaska to Kamchatka. How plentiful it is, is an estimate. */
     public static final Habitat SOCKEYE_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7), 0.8, -0.3, 0.85, 120, 1, 0.5, 15.0, 4, 8)

@@ -19,6 +19,18 @@ class LeapTest
         assertTrue(highest(20.0) < 0.3);
     }
 
+    /** One brown trout of 29.5 cm got up 1.81 m, but no brook trout up 93.5 cm. A step of two blocks starts 1.1 above the water below it. */
+    @Test
+    void troutAndSalmonGetUpWaterfallsAsHighAsMeasured()
+    {
+        assertEquals(1.8, Species.BROWN_TROUT.climb().reach(0.305), 0.05);
+        assertEquals(0.75, Species.BROOK_TROUT.climb().reach(0.5), 0.001);
+        assertEquals(2.1, Species.SOCKEYE_SALMON.climb().reach(0.56), 0.2);
+        Leap.Launch launch = Climb.launch(1.5, 0.35, 1.4);
+        assertEquals(1.5, launch.height(), 0.001);
+        assertEquals(1.4, launch.forward() * (0.35 / launch.up() + launch.up() / Leap.GRAVITY), 0.001);
+    }
+
     private static double highest(double length)
     {
         FishBiology carp = Species.SILVER_CARP;

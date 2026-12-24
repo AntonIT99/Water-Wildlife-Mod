@@ -372,6 +372,12 @@ the oars of a boat within five blocks, which other fish do not mind. It says wha
 length and the greatest speed, for a fish leaves the water no faster than it swims. It leaps only where the arc is free and ends in water, never
 in a tank, and neither hurts nor pushes anyone.
 
+`withClimb` lets a species leap up waterfalls (`biology/Climb`, `entity/ai/ClimbGoal`, `entity/ai/Waterfall`): so many times its length and
+so many metres high at most, as measured. Now and then it looks for falling water within eight blocks that ends in water and comes over an edge
+it can reach, swims there and tries up to six times. A step of one block is easy for all four species, one of two blocks for most sockeye salmon
+and larger trout, one of three only for large rainbow trout, and brook trout stay below two. There has to be a block of air above
+the upper water. Kept fish do it too if both waters are one tank.
+
 ### The deep
 
 `swimLevel` says where between surface and bottom a species swims. `DEEP` ones stay as far below the surface as `highest` in their

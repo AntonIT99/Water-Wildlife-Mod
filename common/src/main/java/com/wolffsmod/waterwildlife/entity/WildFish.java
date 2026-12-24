@@ -2,12 +2,14 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.biology.Defence;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
+import com.wolffsmod.waterwildlife.entity.ai.ClimbGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
@@ -27,6 +29,7 @@ import com.wolffsmod.waterwildlife.entity.ai.RoveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
+import com.wolffsmod.waterwildlife.entity.ai.Waterfall;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,7 +93,7 @@ public abstract class WildFish extends WildAnimal
     {
         super(type, level);
         this.moveControl = new FishMoveControl(this);
-        this.leaping = biology().leap() == null ? null : new Leaping(this, biology().leap());
+        this.leaping = biology().leap() == null && biology().climb() == null ? null : new Leaping(this, biology().leap());
         // A fish looks where it swims. Vanilla's look control would level its pitch every tick.
         this.lookControl = new LookControl(this)
         {
@@ -120,6 +123,8 @@ public abstract class WildFish extends WildAnimal
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
         this.goalSelector.addGoal(3, new FeedGoal(this));
+        if (biology().climb() != null)
+            this.goalSelector.addGoal(3, new ClimbGoal(this, biology().climb()));
         // Garden eels court from burrow to burrow, without leaving them.
         if (!burrows)
             this.goalSelector.addGoal(3, new CourtGoal(this));
@@ -234,6 +239,12 @@ public abstract class WildFish extends WildAnimal
     public boolean hasInk()
     {
         return biology().body() == BodyPlan.OCTOPUS && this.untilInk <= 0 && isInWater();
+    }
+
+    /** Tries to leap up the waterfall it is standing before. Whether it succeeds is seen when it no longer leaps. */
+    public boolean leapUp(Waterfall fall, Climb climb)
+    {
+        return this.leaping != null && this.leaping.climb(fall, climb);
     }
 
     @Override

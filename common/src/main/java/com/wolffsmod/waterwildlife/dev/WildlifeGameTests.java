@@ -765,6 +765,34 @@ public final class WildlifeGameTests
         });
     }
 
+    /** The fall is two blocks high, and not every leap is high enough. Kept ones do it too, as somebody has built it for them. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void salmonLeapUpAWaterfall(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int x = 12; x <= 18; x++)
+        {
+            for (int z = 8; z <= 12; z++)
+            {
+                helper.setBlock(new BlockPos(x, WATER + 1, z), Blocks.GLASS);
+                boolean isPool = x < 18 && z > 8 && z < 12 && (x > 12 || z == 10);
+                helper.setBlock(new BlockPos(x, WATER + 2, z), isPool ? Blocks.WATER : Blocks.GLASS);
+            }
+        }
+        List<WildAnimal> salmon = new ArrayList<>();
+        for (int i = 0; i < 4; i++)
+            salmon.add(add(helper.getLevel(), species("sockeye_salmon"), helper.absoluteVec(new Vec3(6.5 + i, 4.5, 10.5)), 56.0));
+        double edge = helper.absoluteVec(new Vec3(0.0, WATER + 2.0, 0.0)).y;
+        Set<WildAnimal> leapt = new HashSet<>();
+        helper.onEachTick(() -> salmon.stream().filter(fish -> fish.posture() == Posture.LEAPING).forEach(leapt::add));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(!leapt.isEmpty(), "None leaps");
+            helper.assertTrue(leapt.stream().anyMatch(fish -> fish.getY() > edge - 0.1 && fish.isInWater() && fish.posture() != Posture.LEAPING), "None gets up");
+            helper.assertTrue(salmon.stream().allMatch(fish -> fish.getHealth() == fish.getMaxHealth()), "One is hurt");
+        });
+    }
+
     /** Of twelve, one that never leaps would need a chance of one in 4000. The oars are heard before anyone is close. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 200)
     public static void silverCarpLeapFromABoatAndFallBackIntoTheWater(GameTestHelper helper)

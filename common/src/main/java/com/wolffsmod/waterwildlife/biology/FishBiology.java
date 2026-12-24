@@ -73,11 +73,13 @@ import java.util.List;
  *            how a whale breathes out, or null for all others
  * @param sieves
  *            whether it now and then swims with its mouth open to filter its food from the water
+ * @param climb
+ *            how high it leaps to get up a waterfall, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -114,7 +116,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -164,30 +166,37 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, new Leap(share, greatestHeight), this.tentacles);
     }
 
-    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-        @Nullable Tentacles tentacles)
+    /** The same animal, but one that leaps up waterfalls, at most so many times its length and so many metres high. */
+    public FishBiology withClimb(double lengths, double greatestHeight)
     {
-        return with(maxLength, smallMales, body, defence, usualMaxLength, variants, leap, tentacles, this.blow, this.sieves);
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves,
+            new Climb(lengths, greatestHeight));
     }
 
     private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-        @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves)
+        @Nullable Tentacles tentacles)
+    {
+        return with(maxLength, smallMales, body, defence, usualMaxLength, variants, leap, tentacles, this.blow, this.sieves, this.climb);
+    }
+
+    private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
+        @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb)
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb);
     }
 
     /** The same facts for a whale. */
     public FishBiology withBlow(Blow blow)
     {
-        return with(this.maxLength, this.smallMales, BodyPlan.WHALE, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, blow, this.sieves);
+        return with(this.maxLength, this.smallMales, BodyPlan.WHALE, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, blow, this.sieves, this.climb);
     }
 
     /** The same animal, but one that now and then swims with its mouth open and filters its food from the water. */
     public FishBiology withSieve()
     {
-        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true);
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true, this.climb);
     }
 
     /**

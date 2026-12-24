@@ -1,6 +1,8 @@
 package com.wolffsmod.waterwildlife.entity;
 
+import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.biology.Leap;
+import com.wolffsmod.waterwildlife.entity.ai.Waterfall;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -15,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Takes a startled fish out of the water in an arc and back into it. It leaps only where the arc is free and ends in water, so
- * none strands by itself; a boat that has moved there in the meantime is bad luck. It hurts and pushes nobody.
+ * none strands by itself; a boat that has moved there in the meantime is bad luck. It hurts and pushes nobody. Some also leap up
+ * waterfalls, without any fright.
  */
 final class Leaping
 {
@@ -35,19 +38,28 @@ final class Leaping
     /** For so many ticks it still dives as it fell in. The clients see it a little later, and it would flop to them above the water. */
     private static final int DIVE = 5;
     private static final double DIVE_DRAG = 0.8;
+    /** Share of the greatest height that the weakest leap up a waterfall reaches. */
+    private static final double LEAST_EFFORT = 0.6;
+    /** How far above the upper water it rises if it can. */
+    private static final double SPARE = 0.25;
 
     private final WildFish fish;
+    /** Null for one that only leaps up waterfalls. */
+    @Nullable
     private final Leap leap;
     private int untilStart;
     private int untilRested;
     /** Its way in one tick, or null if it is not leaping. */
     @Nullable
     private Vec3 way;
+    /** The one it is leaping up, or null in any other leap. */
+    @Nullable
+    private Waterfall fall;
     private boolean outOfWater;
     private int untilEnd;
     private int ticks;
 
-    Leaping(WildFish fish, Leap leap)
+    Leaping(WildFish fish, @Nullable Leap leap)
     {
         this.fish = fish;
         this.leap = leap;
@@ -60,7 +72,7 @@ final class Leaping
 
     void startle()
     {
-        if (this.way == null && this.untilStart == 0 && this.untilRested == 0 && this.fish.getRandom().nextDouble() < this.leap.share())
+        if (this.leap != null && this.way == null && this.untilStart == 0 && this.untilRested == 0 && this.fish.getRandom().nextDouble() < this.leap.share())
             this.untilStart = 1 + this.fish.getRandom().nextInt(LATEST_START);
     }
 
@@ -70,6 +82,44 @@ final class Leaping
             this.untilRested--;
         if (this.untilStart > 0 && --this.untilStart == 0)
             start();
+    }
+
+    /** From where it is, over the edge of the fall. Not every try is its best, so that some fall short. */
+    boolean climb(Waterfall fall, Climb climb)
+    {
+        if (this.way != null || this.fish.posture() != Posture.FREE)
+            return false;
+        double best = climb.reach(this.fish.lengthInBlocks()) * (LEAST_EFFORT + (1.0 - LEAST_EFFORT) * this.fish.getRandom().nextDouble());
+        Vec3 ahead = fall.edge().subtract(this.fish.position()).multiply(1.0, 0.0, 1.0);
+        Leap.Launch launch = Climb.launch(Math.min(best, fall.above() - fall.below() + SPARE), Math.max(0.0, fall.below() - this.fish.getY()), ahead.length());
+        this.way = ahead.normalize().scale(launch.forward()).add(0.0, launch.up(), 0.0);
+        this.fall = fall;
+        this.outOfWater = false;
+        this.untilStart = 0;
+        this.untilEnd = 0;
+        this.ticks = 0;
+        this.fish.setPosture(Posture.LEAPING);
+        return true;
+    }
+
+    /** The falling water before the edge does not end this leap, and does not carry it either. */
+    private void rise(Waterfall fall)
+    {
+        double height = this.fish.getY();
+        if (height > fall.below())
+        {
+            if (!this.outOfWater)
+                splash(0.5F);
+            this.outOfWater = true;
+            this.way = this.way.subtract(0.0, Leap.GRAVITY, 0.0);
+        }
+        if (this.outOfWater && this.way.y < 0.0 && this.fish.isInWater() && (fall.isClearedAt(this.fish.position()) || height <= fall.below()))
+        {
+            splash(1.0F);
+            this.way = this.way.scale(LEFT_AFTER_SPLASH);
+            this.untilEnd = DIVE;
+        }
+        this.fish.setDeltaMovement(Vec3.ZERO);
     }
 
     /** One tick of the leap. Afterwards the fish has this momentum. */
@@ -84,6 +134,8 @@ final class Leaping
                 return end(this.way);
             this.way = this.way.scale(DIVE_DRAG);
         }
+        else if (this.fall != null)
+            rise(this.fall);
         else if (!inWater && !this.outOfWater)
         {
             this.outOfWater = true;
@@ -120,6 +172,7 @@ final class Leaping
     private Vec3 end(Vec3 momentum)
     {
         this.way = null;
+        this.fall = null;
         this.untilRested = PAUSE;
         if (this.fish.posture() == Posture.LEAPING)
             this.fish.setPosture(Posture.FREE);
@@ -130,7 +183,7 @@ final class Leaping
     {
         Vec3 threat = this.fish.threat();
         // In a tank it would jump out or into the lid.
-        if (threat == null || !this.fish.isInWater() || this.fish.isCaught() || this.fish.tank() != null || this.fish.posture() != Posture.FREE)
+        if (this.leap == null || threat == null || !this.fish.isInWater() || this.fish.isCaught() || this.fish.tank() != null || this.fish.posture() != Posture.FREE)
             return;
         double surface = surface();
         if (Double.isNaN(surface))
