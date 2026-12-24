@@ -792,6 +792,29 @@ field guide at a species as if one of that length had been caught, or none seen 
 the mod list, and `waterwildlife.click_screen?x=&y=` clicks on any screen in GUI
 coordinates, `waterwildlife.close_screen` closes it, `waterwildlife.aquarium?block=&from=&to=&filled=&ground=&decoration=` builds an aquarium between two corners `x,y,z`, and `waterwildlife.hover_screen?x=&y=` shows it as if the pointer were there. The endpoints are described in the Test Bridge README.
 
+## Releasing
+
+The workflow **Release** in the Actions tab builds `mod_version` and publishes both jars in one GitHub release, tagged
+`v<version>`. If you tick them, it then uploads the same jars to CurseForge and Modrinth, with GeckoLib as a required dependency.
+
+1. Raise `mod_version` in `gradle.properties` and give `CHANGELOG.md` a heading `## <version>`, with nothing after the number. The
+   text below it becomes the release notes on all three sites. New changes go there until the version is released.
+2. Run `python tools/check.py` and push to `master`. The workflow runs the unit tests only, not the game tests.
+3. Run the workflow with `dry_run` ticked, as it is by default. It shows the notes and uploads, and keeps the jars to try out.
+4. Run it again without `dry_run`. This works on `master` only.
+
+Each site is set up once. Tokens are repository secrets (Settings > Secrets and variables > Actions):
+
+| Site | In `gradle.properties` | Secret |
+| --- | --- | --- |
+| GitHub | | none needed |
+| CurseForge | `curseforge_project_id` | `CURSEFORGE_API_TOKEN`, from <https://legacy.curseforge.com/account/api-tokens> |
+| Modrinth | `modrinth_project_id`, empty until there is a project | `MODRINTH_API_TOKEN`, from <https://modrinth.com/settings/pats> with the scope "Create versions" |
+
+If an upload fails, or a site is to follow later, run the workflow again for the same version: it takes the jars from the GitHub
+release and sends only what is missing. If it is not known whether a file arrived, it stops there. Look for the
+file on the site, also among those awaiting approval, and tick `retry_unconfirmed` only if it is not there.
+
 ## License
 
 Water Wildlife, code and assets alike, is licensed under

@@ -1,0 +1,98 @@
+name: Release
+
+# Releases mod_version of gradle.properties for both Minecraft versions: always on GitHub, and on CurseForge and
+# Modrinth if ticked. Manual only, and a dry run unless unticked. If the version is on GitHub already, only the uploads
+# that are still missing are made, with the jars of that release.
+# "Releasing" in README.md explains the setup and what to do after a failure; tools/release.py does the work.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and preview only; publish nothing
+        type: boolean
+        default: true
+      curseforge:
+        description: Upload to CurseForge
+        type: boolean
+        default: true
+      modrinth:
+        description: Upload to Modrinth (needs modrinth_project_id in gradle.properties)
+        type: boolean
+        default: false
+      retry_unconfirmed:
+        description: Repeat uploads whose outcome is unknown; first check on the site that the files are not there
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  # Each accepted upload is noted as a status of the released commit, so that no file is ever sent twice.
+  statuses: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CURSEFORGE: ${{ inputs.curseforge }}
+      MODRINTH: ${{ inputs.modrinth }}
+      RETRY_UNCONFIRMED: ${{ inputs.retry_unconfirmed }}
+    steps:
+      - name: Check the branch
+        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/master' }}
+        run: |
+          echo "::error::Releases are published from master only; tick dry_run on other branches."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # Fails before the long build if a changelog, a project id or a token is missing.
+      - name: Check what is to be released
+        id: check
+        env:
+          CURSEFORGE_API_TOKEN: ${{ secrets.CURSEFORGE_API_TOKEN }}
+          MODRINTH_API_TOKEN: ${{ secrets.MODRINTH_API_TOKEN }}
+        run: python3 tools/release.py check
+
+      # The last JDK becomes JAVA_HOME and runs Gradle; the toolchain of each module finds its own.
+      - name: Setup JDK 17 and 21
+        if: steps.check.outputs.build == 'true'
+        uses: actions/setup-java@v5
+        with:
+          java-version: |
+            17
+            21
+          distribution: temurin
+
+      - name: Setup Gradle
+        if: steps.check.outputs.build == 'true'
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build and run the unit tests
+        if: steps.check.outputs.build == 'true'
+        run: ./gradlew build --stacktrace --console=plain
+
+      - name: Keep the jars
+        if: steps.check.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: waterwildlife-${{ steps.check.outputs.version }}
+          path: "*/build/libs/*.jar"
+          if-no-files-found: error
+
+      - name: Publish
+        env:
+          CURSEFORGE_API_TOKEN: ${{ secrets.CURSEFORGE_API_TOKEN }}
+          MODRINTH_API_TOKEN: ${{ secrets.MODRINTH_API_TOKEN }}
+        run: python3 tools/release.py publish

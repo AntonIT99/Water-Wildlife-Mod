@@ -2,7 +2,21 @@
 
 What players and server owners notice, newest first. Both versions of a release have the same content.
 
-## 0.6.0 – not published yet
+## 1.0.0
+
+The first published version. Rivers, lakes, caves and oceans fill with more than 200 real aquatic animals.
+
+- Every animal has a length of its own, and its size, health and speed follow from it. Shoals, hunters, hiding places, day and night:
+  each behaves as its species does, and nothing hunts you.
+- Each lives where it belongs, by region of the world, climate, depth and kind of water. Waters you overfish take days to recover.
+- Your rod catches the very fish you saw at the bait.
+- A field guide fills in as you watch, with facts, a map of where each species is native, and your longest catch.
+- Carry fish home in a bucket, build aquariums of any shape and size, and raise young.
+- The giants of the sea: blue whale, sperm whale and whale shark.
+- Options for nearly everything in `config/waterwildlife-common.toml`.
+- For Minecraft 1.21.1 with NeoForge and 1.20.1 with Forge, on client and server. Needs GeckoLib. In English, German and French.
+
+## 0.6.0 – development version
 
 More than fish.
 
@@ -30,7 +44,7 @@ More than fish.
   on its nape from China, and the pnar mahseer of India, the largest cave fish of the world.
 - Zander, golden shiner and red lionfish are out at dusk and dawn and rest at noon and in the middle of the night.
 
-## 0.5.0 – not published yet
+## 0.5.0 – development version
 
 Aquariums and breeding.
 
@@ -75,7 +89,7 @@ Jellyfish: eight of them, translucent and pulsing, that drift with the current t
   jellyfish can kill. Armour helps.
 - They can be caught with a bucket, but give no meat.
 
-## 0.4.0 – not published yet
+## 0.4.0 – development version
 
 Waters that remember.
 
@@ -263,7 +277,7 @@ New animals of warm reefs and the open ocean.
 - Mahi-mahi: golden schools right below the surface of the open sea. Bulls have a high, steep forehead.
 - Spotted garden eel: whole colonies stand in the sand like grass and sink away when you come near. Sneak up on them.
 
-## 0.3.0 – not published yet
+## 0.3.0 – development version
 
 The field guide.
 
@@ -314,7 +328,7 @@ Also:
 - Male rainbow wrasses, ornate wrasses, cuckoo wrasses, parrotfish, sea goldies, seaperch and sheephead have icons of their own,
   as items and in the bucket.
 
-## 0.2.0 – not published yet
+## 0.2.0 – development version
 
 The first release: catch and keep.
 
