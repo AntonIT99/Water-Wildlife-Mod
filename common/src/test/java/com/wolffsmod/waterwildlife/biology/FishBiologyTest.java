@@ -674,6 +674,25 @@ class FishBiologyTest
 
     /** Lockyer's formulas give what whalers weighed, and the game allows no more health than 1024. */
     @Test
+    void fishOfTheCaribbeanReefWeighWhatIsPublished()
+    {
+        assertEquals(0.6247, Species.FRENCH_ANGELFISH.massKilograms(28.0), 0.00625);
+        assertEquals(0.8728, Species.STOPLIGHT_PARROTFISH.massKilograms(38.0), 0.00873);
+        assertEquals(0.3530, Species.ATLANTIC_BLUE_TANG.massKilograms(25.0), 0.00353);
+        assertEquals(0.8058, Species.YELLOWTAIL_SNAPPER.massKilograms(40.0), 0.00806);
+        assertEquals(3.0430, Species.NASSAU_GROUPER.massKilograms(60.0), 0.03043);
+        assertEquals(8.0949, Species.GREEN_MORAY.massKilograms(150.0), 0.08095);
+        assertTrue(Species.GREEN_MORAY.massKilograms(250.0) < 45.0 && Species.NASSAU_GROUPER.massKilograms(122.0) < 28.0);
+    }
+
+    @Test
+    void aRayIsMeasuredByItsDiscAndCountsAsPreyByItsWeight()
+    {
+        assertTrue(Species.SOUTHERN_STINGRAY.massKilograms(150.0) < 135.6);
+        assertTrue(Species.SOUTHERN_STINGRAY.lengthAsPrey(90.0) > 1.2 * 90.0);
+    }
+
+    @Test
     void theLargestAnimalsWeighWhatIsPublished()
     {
         assertEquals(88700.0, Species.BLUE_WHALE.massKilograms(2400.0), 900.0);

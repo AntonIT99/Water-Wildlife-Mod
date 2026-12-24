@@ -620,12 +620,14 @@ class EcologyTest
     @Test
     void fishOfTheTropicalAmericasKeepToWarmSeas()
     {
-        for (Habitat habitat : List.of(Species.SERGEANT_MAJOR_HABITAT, Species.ATLANTIC_TARPON_HABITAT, Species.BARBERFISH_HABITAT, Species.LEOPARD_GROUPER_HABITAT, Species.MEXICAN_HOGFISH_HABITAT))
+        for (Habitat habitat : List.of(Species.SERGEANT_MAJOR_HABITAT, Species.ATLANTIC_TARPON_HABITAT, Species.BARBERFISH_HABITAT, Species.LEOPARD_GROUPER_HABITAT, Species.MEXICAN_HOGFISH_HABITAT,
+            Species.ATLANTIC_BLUE_TANG_HABITAT, Species.YELLOWTAIL_SNAPPER_HABITAT, Species.GREEN_MORAY_HABITAT, Species.SOUTHERN_STINGRAY_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000) || habitat.accepts(WaterKind.RIVER, 1.0, 1000));
         }
-        for (Habitat habitat : List.of(Species.GREAT_BARRACUDA_HABITAT, Species.QUEEN_ANGELFISH_HABITAT))
+        for (Habitat habitat : List.of(Species.GREAT_BARRACUDA_HABITAT, Species.QUEEN_ANGELFISH_HABITAT, Species.FRENCH_ANGELFISH_HABITAT, Species.STOPLIGHT_PARROTFISH_HABITAT,
+            Species.NASSAU_GROUPER_HABITAT))
             assertTrue(habitat.accepts(WaterKind.SEA, 1.0, 1000) && !habitat.accepts(WaterKind.SEA, 0.75, 1000));
     }
 

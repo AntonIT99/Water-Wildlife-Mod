@@ -39,6 +39,8 @@ LARGE = 512
 MALE = "_male"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["european_plaice"]
+# So do these, whose length in the game is the width of the disc.
+RAYS = ["southern_stingray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
 FROM_ABOVE = {"great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
@@ -117,7 +119,7 @@ def fish(name, size, angle, look=""):
     low, high = preview.bounds(model)
     crab = name in CRABS
     longest = max(high[0] - low[0], high[2] - low[2]) if crab else high[2] - low[2]
-    image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH else 40 if crab else 50 if name in TURTLES else FROM_ABOVE.get(name, 0), scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
+    image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH + RAYS else 40 if crab else 50 if name in TURTLES else FROM_ABOVE.get(name, 0), scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
     image = image.rotate(angle, resample=Image.NEAREST)

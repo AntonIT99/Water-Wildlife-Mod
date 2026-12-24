@@ -14,6 +14,7 @@ import com.wolffsmod.waterwildlife.entity.ArabianKillifish;
 import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.ArcticGrayling;
 import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
+import com.wolffsmod.waterwildlife.entity.AtlanticBlueTang;
 import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
@@ -84,6 +85,7 @@ import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
 import com.wolffsmod.waterwildlife.entity.FlatheadGreyMullet;
+import com.wolffsmod.waterwildlife.entity.FrenchAngelfish;
 import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
 import com.wolffsmod.waterwildlife.entity.FriedEggJellyfish;
 import com.wolffsmod.waterwildlife.entity.FrontosaCichlid;
@@ -102,6 +104,7 @@ import com.wolffsmod.waterwildlife.entity.GrassCarp;
 import com.wolffsmod.waterwildlife.entity.GreatBarracuda;
 import com.wolffsmod.waterwildlife.entity.GreatHammerhead;
 import com.wolffsmod.waterwildlife.entity.GreatWhiteShark;
+import com.wolffsmod.waterwildlife.entity.GreenMoray;
 import com.wolffsmod.waterwildlife.entity.GreenlandShark;
 import com.wolffsmod.waterwildlife.entity.GreyReefShark;
 import com.wolffsmod.waterwildlife.entity.Gudgeon;
@@ -142,6 +145,7 @@ import com.wolffsmod.waterwildlife.entity.MoonJellyfish;
 import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.MurrayCod;
 import com.wolffsmod.waterwildlife.entity.MurrayRiverRainbowfish;
+import com.wolffsmod.waterwildlife.entity.NassauGrouper;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NilePerch;
 import com.wolffsmod.waterwildlife.entity.NileTilapia;
@@ -198,9 +202,11 @@ import com.wolffsmod.waterwildlife.entity.SloanesViperfish;
 import com.wolffsmod.waterwildlife.entity.SmallSpottedCatshark;
 import com.wolffsmod.waterwildlife.entity.SockeyeSalmon;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
+import com.wolffsmod.waterwildlife.entity.SouthernStingray;
 import com.wolffsmod.waterwildlife.entity.SpermWhale;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
+import com.wolffsmod.waterwildlife.entity.StoplightParrotfish;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
@@ -225,6 +231,7 @@ import com.wolffsmod.waterwildlife.entity.WideEyedFlounder;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.YellowfinTuna;
 import com.wolffsmod.waterwildlife.entity.YellowmouthBarracuda;
+import com.wolffsmod.waterwildlife.entity.YellowtailSnapper;
 import com.wolffsmod.waterwildlife.entity.Zander;
 import com.wolffsmod.waterwildlife.entity.ZebraMbuna;
 import com.wolffsmod.waterwildlife.entity.Zebrafish;
@@ -490,6 +497,13 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<PacificCod>> PACIFIC_COD = fish("pacific_cod", PacificCod::new, 0.33F, 0.20F);
     public static final Supplier<EntityType<SkinnycheekLanternfish>> SKINNYCHEEK_LANTERNFISH = fish("skinnycheek_lanternfish", SkinnycheekLanternfish::new, 0.05F, 0.02F);
     public static final Supplier<EntityType<CommonJackMackerel>> COMMON_JACK_MACKEREL = fish("common_jack_mackerel", CommonJackMackerel::new, 0.26F, 0.10F);
+    public static final Supplier<EntityType<FrenchAngelfish>> FRENCH_ANGELFISH = fish("french_angelfish", FrenchAngelfish::new, 0.20F, 0.20F);
+    public static final Supplier<EntityType<StoplightParrotfish>> STOPLIGHT_PARROTFISH = fish("stoplight_parrotfish", StoplightParrotfish::new, 0.23F, 0.14F);
+    public static final Supplier<EntityType<AtlanticBlueTang>> ATLANTIC_BLUE_TANG = fish("atlantic_blue_tang", AtlanticBlueTang::new, 0.16F, 0.15F);
+    public static final Supplier<EntityType<YellowtailSnapper>> YELLOWTAIL_SNAPPER = fish("yellowtail_snapper", YellowtailSnapper::new, 0.26F, 0.14F);
+    public static final Supplier<EntityType<NassauGrouper>> NASSAU_GROUPER = fish("nassau_grouper", NassauGrouper::new, 0.39F, 0.22F);
+    public static final Supplier<EntityType<GreenMoray>> GREEN_MORAY = fish("green_moray", GreenMoray::new, 0.55F, 0.16F);
+    public static final Supplier<EntityType<SouthernStingray>> SOUTHERN_STINGRAY = fish("southern_stingray", SouthernStingray::new, 0.75F, 0.14F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -722,7 +736,14 @@ public final class WildlifeEntities
         new WildSpecies("capelin", CAPELIN, Species.CAPELIN, Species.CAPELIN_HABITAT, Species.CAPELIN_NOTES),
         new WildSpecies("pacific_cod", PACIFIC_COD, Species.PACIFIC_COD, Species.PACIFIC_COD_HABITAT, Species.PACIFIC_COD_NOTES),
         new WildSpecies("skinnycheek_lanternfish", SKINNYCHEEK_LANTERNFISH, Species.SKINNYCHEEK_LANTERNFISH, Species.SKINNYCHEEK_LANTERNFISH_HABITAT, Species.SKINNYCHEEK_LANTERNFISH_NOTES),
-        new WildSpecies("common_jack_mackerel", COMMON_JACK_MACKEREL, Species.COMMON_JACK_MACKEREL, Species.COMMON_JACK_MACKEREL_HABITAT, Species.COMMON_JACK_MACKEREL_NOTES));
+        new WildSpecies("common_jack_mackerel", COMMON_JACK_MACKEREL, Species.COMMON_JACK_MACKEREL, Species.COMMON_JACK_MACKEREL_HABITAT, Species.COMMON_JACK_MACKEREL_NOTES),
+        new WildSpecies("french_angelfish", FRENCH_ANGELFISH, Species.FRENCH_ANGELFISH, Species.FRENCH_ANGELFISH_HABITAT, Species.FRENCH_ANGELFISH_NOTES),
+        new WildSpecies("stoplight_parrotfish", STOPLIGHT_PARROTFISH, Species.STOPLIGHT_PARROTFISH, Species.STOPLIGHT_PARROTFISH_HABITAT, Species.STOPLIGHT_PARROTFISH_NOTES),
+        new WildSpecies("atlantic_blue_tang", ATLANTIC_BLUE_TANG, Species.ATLANTIC_BLUE_TANG, Species.ATLANTIC_BLUE_TANG_HABITAT, Species.ATLANTIC_BLUE_TANG_NOTES),
+        new WildSpecies("yellowtail_snapper", YELLOWTAIL_SNAPPER, Species.YELLOWTAIL_SNAPPER, Species.YELLOWTAIL_SNAPPER_HABITAT, Species.YELLOWTAIL_SNAPPER_NOTES),
+        new WildSpecies("nassau_grouper", NASSAU_GROUPER, Species.NASSAU_GROUPER, Species.NASSAU_GROUPER_HABITAT, Species.NASSAU_GROUPER_NOTES),
+        new WildSpecies("green_moray", GREEN_MORAY, Species.GREEN_MORAY, Species.GREEN_MORAY_HABITAT, Species.GREEN_MORAY_NOTES),
+        new WildSpecies("southern_stingray", SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY_HABITAT, Species.SOUTHERN_STINGRAY_NOTES));
 
     private WildlifeEntities()
     {}
@@ -984,6 +1005,13 @@ public final class WildlifeEntities
         sink.accept(PACIFIC_COD.get(), WildAnimal.createAttributes().build());
         sink.accept(SKINNYCHEEK_LANTERNFISH.get(), WildAnimal.createAttributes().build());
         sink.accept(COMMON_JACK_MACKEREL.get(), WildAnimal.createAttributes().build());
+        sink.accept(FRENCH_ANGELFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(STOPLIGHT_PARROTFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_BLUE_TANG.get(), WildAnimal.createAttributes().build());
+        sink.accept(YELLOWTAIL_SNAPPER.get(), WildAnimal.createAttributes().build());
+        sink.accept(NASSAU_GROUPER.get(), WildAnimal.createAttributes().build());
+        sink.accept(GREEN_MORAY.get(), WildAnimal.createAttributes().build());
+        sink.accept(SOUTHERN_STINGRAY.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1214,6 +1242,13 @@ public final class WildlifeEntities
         sink.register(PACIFIC_COD.get(), OpenWater::canSpawn);
         sink.register(SKINNYCHEEK_LANTERNFISH.get(), OpenWater::canSpawn);
         sink.register(COMMON_JACK_MACKEREL.get(), OpenWater::canSpawn);
+        sink.register(FRENCH_ANGELFISH.get(), OpenWater::canSpawn);
+        sink.register(STOPLIGHT_PARROTFISH.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_BLUE_TANG.get(), OpenWater::canSpawn);
+        sink.register(YELLOWTAIL_SNAPPER.get(), OpenWater::canSpawn);
+        sink.register(NASSAU_GROUPER.get(), OpenWater::canSpawn);
+        sink.register(GREEN_MORAY.get(), OpenWater::canSpawn);
+        sink.register(SOUTHERN_STINGRAY.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

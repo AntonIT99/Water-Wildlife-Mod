@@ -668,6 +668,26 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_JACK_MACKEREL_SPAWN_EGG = ItemRegistry.spawnEgg("common_jack_mackerel_spawn_egg", WildlifeEntities.COMMON_JACK_MACKEREL,
         Species.COMMON_JACK_MACKEREL.scientificName(), 0x5C7A78, 0xE3E6DA);
 
+    public static final Supplier<Item> FRENCH_ANGELFISH_SPAWN_EGG = ItemRegistry.spawnEgg("french_angelfish_spawn_egg", WildlifeEntities.FRENCH_ANGELFISH, Species.FRENCH_ANGELFISH.scientificName(),
+        0x2A2F38, 0xE3B92F);
+
+    public static final Supplier<Item> STOPLIGHT_PARROTFISH_SPAWN_EGG = ItemRegistry.spawnEgg("stoplight_parrotfish_spawn_egg", WildlifeEntities.STOPLIGHT_PARROTFISH,
+        Species.STOPLIGHT_PARROTFISH.scientificName(), 0x2FA58E, 0xD8452F);
+
+    public static final Supplier<Item> ATLANTIC_BLUE_TANG_SPAWN_EGG = ItemRegistry.spawnEgg("atlantic_blue_tang_spawn_egg", WildlifeEntities.ATLANTIC_BLUE_TANG,
+        Species.ATLANTIC_BLUE_TANG.scientificName(), 0x2F62C4, 0xF2E6A0);
+
+    public static final Supplier<Item> YELLOWTAIL_SNAPPER_SPAWN_EGG = ItemRegistry.spawnEgg("yellowtail_snapper_spawn_egg", WildlifeEntities.YELLOWTAIL_SNAPPER,
+        Species.YELLOWTAIL_SNAPPER.scientificName(), 0xA9B8D6, 0xF2C21B);
+
+    public static final Supplier<Item> NASSAU_GROUPER_SPAWN_EGG = ItemRegistry.spawnEgg("nassau_grouper_spawn_egg", WildlifeEntities.NASSAU_GROUPER, Species.NASSAU_GROUPER.scientificName(), 0xC9B79A,
+        0x5A4030);
+
+    public static final Supplier<Item> GREEN_MORAY_SPAWN_EGG = ItemRegistry.spawnEgg("green_moray_spawn_egg", WildlifeEntities.GREEN_MORAY, Species.GREEN_MORAY.scientificName(), 0x5E7D2A, 0xB3C24A);
+
+    public static final Supplier<Item> SOUTHERN_STINGRAY_SPAWN_EGG = ItemRegistry.spawnEgg("southern_stingray_spawn_egg", WildlifeEntities.SOUTHERN_STINGRAY,
+        Species.SOUTHERN_STINGRAY.scientificName(), 0x6E6553, 0xEDEAE2);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -825,6 +845,8 @@ public final class WildlifeItems
             RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG, CONGO_TETRA_SPAWN_EGG,
             UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG, BLUE_WHALE_SPAWN_EGG, SPERM_WHALE_SPAWN_EGG, WHALE_SHARK_SPAWN_EGG, GREAT_WHITE_SHARK_SPAWN_EGG, TIGER_SHARK_SPAWN_EGG,
             GREAT_HAMMERHEAD_SPAWN_EGG, BULL_SHARK_SPAWN_EGG, BLUE_SHARK_SPAWN_EGG, ARABIAN_KILLIFISH_SPAWN_EGG, MANGAR_SPAWN_EGG, MEDAKA_SPAWN_EGG, BLOTCHED_SNAKEHEAD_SPAWN_EGG,
-            SAILFIN_MOLLY_SPAWN_EGG, ALLIGATOR_GAR_SPAWN_EGG, MARBLED_LUNGFISH_SPAWN_EGG, CAPELIN_SPAWN_EGG, PACIFIC_COD_SPAWN_EGG, SKINNYCHEEK_LANTERNFISH_SPAWN_EGG, COMMON_JACK_MACKEREL_SPAWN_EGG);
+            SAILFIN_MOLLY_SPAWN_EGG, ALLIGATOR_GAR_SPAWN_EGG, MARBLED_LUNGFISH_SPAWN_EGG, CAPELIN_SPAWN_EGG, PACIFIC_COD_SPAWN_EGG, SKINNYCHEEK_LANTERNFISH_SPAWN_EGG, COMMON_JACK_MACKEREL_SPAWN_EGG,
+            FRENCH_ANGELFISH_SPAWN_EGG, STOPLIGHT_PARROTFISH_SPAWN_EGG, ATLANTIC_BLUE_TANG_SPAWN_EGG, YELLOWTAIL_SNAPPER_SPAWN_EGG, NASSAU_GROUPER_SPAWN_EGG, GREEN_MORAY_SPAWN_EGG,
+            SOUTHERN_STINGRAY_SPAWN_EGG);
     }
 }

@@ -275,6 +275,13 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.PACIFIC_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_cod")));
         sink.register(WildlifeEntities.SKINNYCHEEK_LANTERNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("skinnycheek_lanternfish")));
         sink.register(WildlifeEntities.COMMON_JACK_MACKEREL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_jack_mackerel")));
+        sink.register(WildlifeEntities.FRENCH_ANGELFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("french_angelfish")));
+        sink.register(WildlifeEntities.STOPLIGHT_PARROTFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("stoplight_parrotfish")));
+        sink.register(WildlifeEntities.ATLANTIC_BLUE_TANG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_blue_tang")));
+        sink.register(WildlifeEntities.YELLOWTAIL_SNAPPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellowtail_snapper")));
+        sink.register(WildlifeEntities.NASSAU_GROUPER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("nassau_grouper")));
+        sink.register(WildlifeEntities.GREEN_MORAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("green_moray")));
+        sink.register(WildlifeEntities.SOUTHERN_STINGRAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("southern_stingray")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

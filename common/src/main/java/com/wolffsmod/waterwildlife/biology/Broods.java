@@ -504,6 +504,20 @@ public final class Broods
         guessed(broods, "skinnycheek_lanternfish", SpawningPlace.OPEN_WATER, 0.50);
         // Australian Museum: mature at 3-4 years.
         published(broods, "common_jack_mackerel", SpawningPlace.OPEN_WATER, 3.50);
+        // FishBase: spawns in pairs, eggs drift; mature at 23 cm. The age is an estimate.
+        estimated(broods, "french_angelfish", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: mature at 16 cm, oldest 9 years; eggs drift. The age is an estimate.
+        estimated(broods, "stoplight_parrotfish", SpawningPlace.OPEN_WATER, 2.00);
+        // Eggs drift, as those of all surgeonfish. The age is an estimate.
+        estimated(broods, "atlantic_blue_tang", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: tm 2 years; eggs drift.
+        published(broods, "yellowtail_snapper", SpawningPlace.OPEN_WATER, 2.00);
+        // NOAA Fisheries: mature at 4 to 5 years; eggs drift.
+        published(broods, "nassau_grouper", SpawningPlace.OPEN_WATER, 4.50);
+        // The larvae drift (FishBase); nobody has published an age.
+        guessed(broods, "green_moray", SpawningPlace.OPEN_WATER, 6.00);
+        // Bears three or four live young, which no place to breed says. The age is an estimate.
+        guessed(broods, "southern_stingray", SpawningPlace.OPEN_WATER, 5.00);
         return Map.copyOf(broods);
     }
 }

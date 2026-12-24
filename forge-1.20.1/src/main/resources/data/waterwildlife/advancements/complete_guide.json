@@ -52,6 +52,9 @@
     "asian_sheepshead_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_blue_tang": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
@@ -262,6 +265,9 @@
     "flathead_grey_mullet": {
       "trigger": "minecraft:impossible"
     },
+    "french_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
     "freshwater_angelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -314,6 +320,9 @@
       "trigger": "minecraft:impossible"
     },
     "great_white_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "green_moray": {
       "trigger": "minecraft:impossible"
     },
     "greenland_shark": {
@@ -434,6 +443,9 @@
       "trigger": "minecraft:impossible"
     },
     "murray_river_rainbowfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "nassau_grouper": {
       "trigger": "minecraft:impossible"
     },
     "neon_tetra": {
@@ -604,6 +616,9 @@
     "sohal_surgeonfish": {
       "trigger": "minecraft:impossible"
     },
+    "southern_stingray": {
+      "trigger": "minecraft:impossible"
+    },
     "sperm_whale": {
       "trigger": "minecraft:impossible"
     },
@@ -611,6 +626,9 @@
       "trigger": "minecraft:impossible"
     },
     "spotted_lanternfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "stoplight_parrotfish": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {
@@ -680,6 +698,9 @@
       "trigger": "minecraft:impossible"
     },
     "yellowmouth_barracuda": {
+      "trigger": "minecraft:impossible"
+    },
+    "yellowtail_snapper": {
       "trigger": "minecraft:impossible"
     },
     "zander": {

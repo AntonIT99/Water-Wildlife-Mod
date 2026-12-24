@@ -358,6 +358,13 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Pacific cod, *Gadus macrocephalus* | Cold and frozen oceans, coasts and deep sea | 22–100 cm, rarely to 119, mostly around 65 | Groups of 2–4 near the bottom; hunts fish |
 | Skinnycheek lanternfish, *Benthosema pterotum* | Deep warm oceans | 2–7 cm, mostly around 4.5 | Shoals of 8–20, deep by day and higher at night; light organs along the belly |
 | Common jack mackerel, *Trachurus declivis* | Cold and temperate oceans, coasts and deep sea | 12–47 cm, rarely to 64, mostly around 35 | Shoals of 8–20 in open water |
+| French angelfish, *Pomacanthus paru* | Coasts and shallow seas of warm oceans | 12–41.1 cm, mostly around 28 | In pairs near the bottom by day; rests at night |
+| Stoplight parrotfish, *Sparisoma viride* | Coasts and shallow seas of warm oceans | 12–50 cm, rarely to 64, mostly around 31; males from 33 | Small groups near the bottom by day, large males alone; rests at night |
+| Atlantic blue tang, *Acanthurus coeruleus* | Coasts and shallow seas of lukewarm and warm oceans | 10–39 cm, mostly around 22 | Troops near the bottom by day; rests at night |
+| Yellowtail snapper, *Ocyurus chrysurus* | Coasts and shallow seas of lukewarm and warm oceans | 14–65 cm, rarely to 86.3, mostly around 36 | Loose shoals in open water above the reef, day and night |
+| Nassau grouper, *Epinephelus striatus* | Coasts and shallow seas of warm oceans | 20–95 cm, rarely to 122, mostly around 52 | Alone; lies in wait near the bottom by day. Hunts fish up to 35 % of its own length |
+| Green moray, *Gymnothorax funebris* | Coasts and shallow seas of lukewarm and warm oceans | 50–200 cm, rarely to 250, mostly around 140 | Alone near the bottom at night; hides by day. Hunts fish up to 25 % of its own length. Bites whoever hurts or corners it |
+| Southern stingray, *Hypanus americanus* | Coasts and shallow seas of lukewarm and warm oceans | Disc 25–125 cm wide, rarely to 150, mostly around 80 | Alone; glides over the bottom at night and lies on it by day. Stings whoever steps on it or hits it with a bare hand |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
@@ -378,6 +385,7 @@ length-weight relationship. A player is the measure: 75 kg and 20.
 
 `venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
+A ray lets itself be touched and stings only who steps on its back or hits it with a bare hand.
 
 ### Leaping
 
@@ -439,6 +447,7 @@ cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened 
 is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
 shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
 no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
+The length of a `RAY` is the width of its disc; the tail comes on top of that. Hunters judge it by its weight, as they do crabs.
 
 ### Walking
 

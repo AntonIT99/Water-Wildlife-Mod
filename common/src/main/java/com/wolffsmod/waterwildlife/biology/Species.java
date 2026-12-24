@@ -3158,6 +3158,106 @@ public final class Species
 
     public static final FieldNotes COMMON_JACK_MACKEREL_NOTES = new FieldNotes(0, 500, Food.PLANKTON, Food.CRUSTACEANS);
 
+    /**
+     * Lengths and length-weight relationship from FishBase, species 1118: commonly 28 cm, up to 41.1, mature at 23. Pairs seem to stay together for
+     * good and defend their part of the reef. Male and female look alike; the young, black with yellow bars, are not shown. Both speeds are estimates.
+     */
+    public static final FishBiology FRENCH_ANGELFISH = new FishBiology("Pomacanthus paru", 30.0, 28.0, 12.0, 41.1, 0.03715, 2.92, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.158, 0.296, FishBiology.ONE_COLOUR, null);
+
+    /** Shallow reefs from Florida to Brazil, 3 to 100 m deep, often near sea fans. How plentiful it is, is an estimate. */
+    public static final Habitat FRENCH_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.25, WaterKind.SEA, 0.25), 0.75, 0.9, 1.5, 250, 3, 1.5, 50.0, 2, 2)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes FRENCH_ANGELFISH_NOTES = new FieldNotes(3, 100, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Lengths from FishBase, species 1161: commonly 38 cm, up to 64, mature at 16; length-weight relationship from there too. Females and young males
+     * are mottled brown and red, large males green. Sources give the change at 18 to 37 cm or from 30 on, so 33 is our choice.
+     * The usual length in the wild, speeds and group size are estimates.
+     */
+    public static final FishBiology STOPLIGHT_PARROTFISH = new FishBiology("Sparisoma viride", 35.0, 31.0, 12.0, 50.0, 0.01479, 3.02, 1.0, 8.0, 33.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.16, 0.178, 33.0, null).withGiants(64.0);
+
+    /** Coral reefs with clear water from Florida and Bermuda to Brazil, 3 to 50 m deep; one of the most abundant parrotfish there. */
+    public static final Habitat STOPLIGHT_PARROTFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.7), 0.85, 0.9, 1.5, 200, 3, 1.0, 45.0, 2, 5)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes STOPLIGHT_PARROTFISH_NOTES = new FieldNotes(3, 50, Food.PLANTS);
+
+    /**
+     * Lengths and length-weight relationship from FishBase, species 944: commonly 25 cm, up to 39, mature from 13. It eats only algae, alone, in small groups or
+     * in troops that overrun the patches of damselfish. Male and female look alike; the young, all yellow, are not shown. The usual length in
+     * the wild, speeds and shoal size are estimates.
+     */
+    public static final FishBiology ATLANTIC_BLUE_TANG = new FishBiology("Acanthurus coeruleus", 25.0, 22.0, 10.0, 39.0, 0.0257, 2.96, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.119, 0.205, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs, seagrass and rock from New York and Bermuda to Brazil, 2 to 50 m deep and mostly above 18. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_BLUE_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.9, 0.7, 1.5, 200, 2, 1.0, 25.0, 4, 14)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes ATLANTIC_BLUE_TANG_NOTES = new FieldNotes(2, 50, Food.PLANTS);
+
+    /**
+     * Lengths and length-weight relationship from FishBase, species 188: commonly 40 cm, up to 86.3, mature at 24. It stays well above the bottom in
+     * loose shoals and feeds mainly at night on plankton and small animals of the bottom, fish among them, so ours does not hunt.
+     * Usual longest length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology YELLOWTAIL_SNAPPER = new FishBiology("Ocyurus chrysurus", 40.0, 36.0, 14.0, 65.0, 0.01514, 2.95, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.15, FishBiology.ONE_COLOUR, null).withGiants(86.3);
+
+    /** Coasts and reefs from Massachusetts and Bermuda to Brazil, most common in the Bahamas, off Florida and in the Caribbean, 0 to 180 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOWTAIL_SNAPPER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8), 0.85, 0.7, 1.5, 250, 4, 1.0, 40.0, 4, 10)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes YELLOWTAIL_SNAPPER_NOTES = new FieldNotes(0, 180, Food.PLANKTON, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Lengths and length-weight relationship from FishBase, species 18: up to 122 cm and 25 kg, mature at 48. Commonly 30 to 60 cm (Florida Museum).
+     * It ambushes what comes near; over half of its food is fish, a quarter crabs. It lives alone, mainly by day, and gathers only to spawn, which ours do
+     * not. Males and females look alike. Prey sizes, daily ration, the share of strikes that hit and the speeds are estimates.
+     */
+    public static final FishBiology NASSAU_GROUPER = new FishBiology("Epinephelus striatus", 60.0, 52.0, 20.0, 95.0, 0.01148, 3.05, 0.5, 5.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.164, 0.149, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 0.8, 0.6)).withGiants(122.0);
+
+    /** Reefs from Bermuda and Florida to Brazil, 1 to 90 m deep, close to caves. Critically endangered, so there are few; how few is an estimate. */
+    public static final Habitat NASSAU_GROUPER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.6), 0.55, 0.9, 1.5, 300, 4, 2.0, 50.0, 1, 1)
+        .nativeTo(Realm.WESTERN_ATLANTIC).withAtMost(0.4);
+
+    public static final FieldNotes NASSAU_GROUPER_NOTES = new FieldNotes(1, 90, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 7546: commonly 150 cm, up to 250 and 29 kg. It lives alone, spends the day in holes and hunts at
+     * night for fish, crustaceans and octopus. Its bites are dangerous, but it bites only who bothers it. Males and females look alike. Usual
+     * longest length, speeds, prey sizes, daily ration and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology GREEN_MORAY = new FishBiology("Gymnothorax funebris", 150.0, 140.0, 50.0, 200.0, 0.00062, 3.27, 0.5, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.065, 0.045, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.25, 0.01, 0.5, 0.6)).withDefence(Defence.BITES).withGiants(250.0);
+
+    /**
+     * Rocky shores, reefs and mangroves from New Jersey and Bermuda to Brazil, 1 to 50 m deep, mostly above 30. FishBase also has records from the eastern Atlantic and Pacific, which we leave out.
+     */
+    public static final Habitat GREEN_MORAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.7), 0.7, 0.7, 1.5, 300, 3, 1.5, 40.0, 1, 1)
+        .nativeTo(Realm.WESTERN_ATLANTIC).withAtMost(0.2);
+
+    public static final FieldNotes GREEN_MORAY_NOTES = new FieldNotes(1, 50, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * All lengths are widths of the disc. Commonly 90 cm (FishBase, species 1247). Females reach 150, males 67; FishBase also gives 200, which others contradict, so ours end at 150.
+     * Mature at 51 (males) and 75 to 80 cm (females); born with 20 to 34. By day it lies buried, at night it digs for food (FishBase; Corcoran and others 2013).
+     * It stings only who steps on it or handles it. Male and female look alike but for size and claspers. We found no published relation of weight to the width of the disc: ours is an
+     * estimate that keeps the heaviest known, 135.6 kg, above our widest. Usual longest width, speeds and the seconds of poison are estimates.
+     */
+    public static final FishBiology SOUTHERN_STINGRAY = new FishBiology("Hypanus americanus", 90.0, 80.0, 25.0, 125.0, 0.03, 3.0, 0.5, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 1.0, 0.005, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.RAY).withGiants(150.0);
+
+    /** Sand, seagrass and lagoons from New Jersey to Brazil, 0 to 53 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat SOUTHERN_STINGRAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.7, 1.5, 300, 2, 1.0, 40.0, 1, 1)
+        .nativeTo(Realm.WESTERN_ATLANTIC).withAtMost(0.2);
+
+    public static final FieldNotes SOUTHERN_STINGRAY_NOTES = new FieldNotes(0, 53, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS);
+
     private Species()
     {}
 
