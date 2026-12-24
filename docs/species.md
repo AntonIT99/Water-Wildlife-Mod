@@ -426,6 +426,18 @@
 | Black rockcod, *Notothenia coriiceps* | Coasts and seas of icy and cold oceans around Antarctica | 12–62 cm, mostly around 42 | Alone; lies on the bottom, day and night |
 | Antarctic spiny plunderfish, *Harpagifer antarcticus* | Coasts and, rarely, seas of icy and cold oceans around Antarctica | 3–9.5 cm, mostly around 7 | Alone or in twos; lies on the bottom, day and night |
 | Antarctic sea star, *Odontaster validus* | Coasts and seas of icy and cold oceans around Antarctica | 2–10 cm across, mostly around 7 | Groups of 2–4; creeps over the bottom. Nothing hunts it and nothing frightens it |
+| Ide, *Leuciscus idus* | Large rivers and lakes of cold and temperate climates | 12–60 cm, rarely to 85, mostly around 36 | The young shoal, large ones live alone |
+| Spined loach, *Cobitis taenia* | Slow rivers and lakes of temperate climates, over sand | 4–12 cm, rarely to 13.5, mostly around 9 | Alone; rests on the ground by day |
+| Sunbleak, *Leucaspius delineatus* | Ponds, swamps and slow rivers of temperate climates | 2.5–8 cm, rarely to 9, mostly around 5.5 | Shoals near the surface |
+| Schneider, *Alburnoides bipunctatus* | Rivers of temperate climates, over stones | 4–13 cm, mostly around 9 | Shoals |
+| Allis shad, *Alosa alosa* | Temperate coasts and seas, and in spring the rivers | 28–70 cm, rarely to 83, mostly around 50 | Small shoals |
+| Great crested newt, *Triturus cristatus* | Ponds, lakes and swamps of cold and temperate climates | 10–16 cm, rarely to 18, mostly around 14; the small ones are males | Alone or in twos; walks over the bottom, comes up for air, and goes ashore on rainy nights. Drops nothing and does not take the hook |
+| European flounder, *Platichthys flesus* | Coasts, river mouths, seas and rivers of cold and temperate climates | 8–50 cm, rarely to 60, mostly around 30 | Alone or in twos; rests on the ground by day |
+| European pilchard, *Sardina pilchardus* | Temperate and lukewarm coasts and seas | 8–25 cm, rarely to 27.5, mostly around 19 | Large shoals |
+| Common dragonet, *Callionymus lyra* | Temperate coasts and seas, over sand | 6–28 cm, rarely to 30.5, mostly around 16; the large ones are males | Alone or in twos; rests on the ground |
+| Common pandora, *Pagellus erythrinus* | Lukewarm seas and coasts, near the ground | 10–45 cm, rarely to 60, mostly around 25 | Small shoals, large ones alone |
+| Atlantic stargazer, *Uranoscopus scaber* | Lukewarm seas and coasts, over sand | 10–36 cm, rarely to 56, mostly around 22 | Alone; lies in wait on the ground, hunts at night. Its spines sting |
+| Harbour porpoise, *Phocoena phocoena* | Cold and temperate coasts and seas | 115–180 cm, rarely to 200, mostly around 155 | Alone or in twos and threes; hunts fish and comes up for air |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -900,6 +900,30 @@ public final class Broods
         estimated(broods, "antarctic_spiny_plunderfish", SpawningPlace.ROCK, 4.00);
         // Sheds its eggs into the water; it grows slowly, and the age is an estimate.
         estimated(broods, "antarctic_sea_star", SpawningPlace.OPEN_WATER, 5.00);
+        // Mature at 3 to 5 years; spawns over gravel or plants.
+        published(broods, "ide", SpawningPlace.BOTTOM, 4.00);
+        // Lays its eggs among plants and on gravel; its age at maturity is estimated from a life of up to five years.
+        estimated(broods, "spined_loach", SpawningPlace.PLANTS, 2.00);
+        // Strings of eggs round the stems of plants, which the male guards; mature at one year.
+        published(broods, "sunbleak", SpawningPlace.PLANTS, 1.00);
+        // Eggs deep in gravel under a swift current; its age at maturity is an estimate.
+        estimated(broods, "schneider", SpawningPlace.BOTTOM, 2.00);
+        // Spawns over the gravel of rivers; mature at 3 to 7 years.
+        published(broods, "allis_shad", SpawningPlace.BOTTOM, 5.00);
+        // Folds each egg into a leaf; half of the females are mature at 3 years, of the males at 2 (Orchard and others 2018).
+        published(broods, "great_crested_newt", SpawningPlace.PLANTS, 3.00);
+        // Spawns in deeper water of the sea; its age at maturity is estimated from the 22 cm at which it is mature.
+        estimated(broods, "european_flounder", SpawningPlace.OPEN_WATER, 3.00);
+        // Eggs drift in the open water; its age at maturity is estimated from the 14.8 cm at which it is mature.
+        estimated(broods, "european_pilchard", SpawningPlace.OPEN_WATER, 2.00);
+        // Pairs rise together and release drifting eggs; its age at maturity is an estimate.
+        estimated(broods, "common_dragonet", SpawningPlace.OPEN_WATER, 2.00);
+        // Seabreams spawn in open water; it is mature at 14 cm, and females become males in their third year.
+        estimated(broods, "common_pandora", SpawningPlace.OPEN_WATER, 2.00);
+        // Its eggs drift; its age at maturity is estimated from the 16 cm at which it is mature.
+        estimated(broods, "atlantic_stargazer", SpawningPlace.OPEN_WATER, 3.00);
+        // Bears live young; mature at 3 to 4 years.
+        guessed(broods, "harbour_porpoise", SpawningPlace.OPEN_WATER, 3.50);
         return Map.copyOf(broods);
     }
 }

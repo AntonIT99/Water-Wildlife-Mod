@@ -34,6 +34,9 @@
     "alligator_gar": {
       "trigger": "minecraft:impossible"
     },
+    "allis_shad": {
+      "trigger": "minecraft:impossible"
+    },
     "alpine_newt": {
       "trigger": "minecraft:impossible"
     },
@@ -101,6 +104,9 @@
       "trigger": "minecraft:impossible"
     },
     "atlantic_salmon": {
+      "trigger": "minecraft:impossible"
+    },
+    "atlantic_stargazer": {
       "trigger": "minecraft:impossible"
     },
     "atlantic_tarpon": {
@@ -343,6 +349,9 @@
     "common_dentex": {
       "trigger": "minecraft:impossible"
     },
+    "common_dragonet": {
+      "trigger": "minecraft:impossible"
+    },
     "common_galaxias": {
       "trigger": "minecraft:impossible"
     },
@@ -353,6 +362,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_octopus": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_pandora": {
       "trigger": "minecraft:impossible"
     },
     "common_prawn": {
@@ -481,6 +493,9 @@
     "european_eel": {
       "trigger": "minecraft:impossible"
     },
+    "european_flounder": {
+      "trigger": "minecraft:impossible"
+    },
     "european_grayling": {
       "trigger": "minecraft:impossible"
     },
@@ -488,6 +503,9 @@
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_pilchard": {
       "trigger": "minecraft:impossible"
     },
     "european_plaice": {
@@ -589,6 +607,9 @@
     "great_barracuda": {
       "trigger": "minecraft:impossible"
     },
+    "great_crested_newt": {
+      "trigger": "minecraft:impossible"
+    },
     "great_hammerhead": {
       "trigger": "minecraft:impossible"
     },
@@ -628,6 +649,9 @@
     "haddock": {
       "trigger": "minecraft:impossible"
     },
+    "harbour_porpoise": {
+      "trigger": "minecraft:impossible"
+    },
     "harlequin_rasbora": {
       "trigger": "minecraft:impossible"
     },
@@ -653,6 +677,9 @@
       "trigger": "minecraft:impossible"
     },
     "humphead_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "ide": {
       "trigger": "minecraft:impossible"
     },
     "indian_ocean_crocodilefish": {
@@ -1021,6 +1048,9 @@
     "sardine_cichlid": {
       "trigger": "minecraft:impossible"
     },
+    "schneider": {
+      "trigger": "minecraft:impossible"
+    },
     "sea_goldie": {
       "trigger": "minecraft:impossible"
     },
@@ -1111,6 +1141,9 @@
     "sperm_whale": {
       "trigger": "minecraft:impossible"
     },
+    "spined_loach": {
+      "trigger": "minecraft:impossible"
+    },
     "spiny_dogfish": {
       "trigger": "minecraft:impossible"
     },
@@ -1145,6 +1178,9 @@
       "trigger": "minecraft:impossible"
     },
     "sucker_head": {
+      "trigger": "minecraft:impossible"
+    },
+    "sunbleak": {
       "trigger": "minecraft:impossible"
     },
     "swallowtail_seaperch": {

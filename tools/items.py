@@ -39,11 +39,11 @@ LARGE = 512
 MALE = "_male"
 YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
-FLATFISH = ["atlantic_halibut", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
+FLATFISH = ["atlantic_halibut", "european_flounder", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
+FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -56,7 +56,7 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 CRABS = ["dungeness_crab", "edible_crab", "shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle"]
-NEWTS = ["alpine_newt"]
+NEWTS = ["alpine_newt", "great_crested_newt"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
@@ -65,7 +65,7 @@ SQUIDS = ["european_squid"]
 LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn", "antarctic_krill"]
 STARFISHES = ["red_starfish", "antarctic_sea_star"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
-GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "humpback_whale", "narwhal", "orca", "sperm_whale", "whale_shark"]
+GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "harbour_porpoise", "humpback_whale", "narwhal", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 

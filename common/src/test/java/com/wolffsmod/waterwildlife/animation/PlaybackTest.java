@@ -23,7 +23,7 @@ class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
-    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "noble_crayfish");
+    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */

@@ -439,6 +439,18 @@ machines: just vanilla waters that feel alive.
 | Black rockcod, *Notothenia coriiceps* | Icy coasts around Antarctica, on the bottom | 12–62 cm |
 | Antarctic spiny plunderfish, *Harpagifer antarcticus* | Icy coasts around Antarctica, under stones | 3–9.5 cm |
 | Antarctic sea star, *Odontaster validus* | Icy coasts and seas around Antarctica, on the bottom | 2–10 cm across |
+| Ide, *Leuciscus idus* | Large rivers and lakes of cold and temperate climates | 12–60 cm |
+| Spined loach, *Cobitis taenia* | Slow rivers and lakes of temperate climates, over sand, at night | 4–12 cm |
+| Sunbleak, *Leucaspius delineatus* | Ponds and swamps of temperate climates, near the surface | 2.5–8 cm |
+| Schneider, *Alburnoides bipunctatus* | Clear rivers of temperate climates | 4–13 cm |
+| Allis shad, *Alosa alosa* | Temperate coasts, climbs the rivers in spring | 28–70 cm |
+| Great crested newt, *Triturus cristatus* | Weedy ponds and lakes, comes up for air and ashore on rainy nights | 10–16 cm |
+| European flounder, *Platichthys flesus* | Cold and temperate coasts, river mouths and rivers, at night | 8–50 cm |
+| European pilchard, *Sardina pilchardus* | Temperate and lukewarm seas, in large shoals | 8–25 cm |
+| Common dragonet, *Callionymus lyra* | Temperate coasts and seas, on sandy ground | 6–28 cm |
+| Common pandora, *Pagellus erythrinus* | Lukewarm seas and coasts | 10–45 cm |
+| Atlantic stargazer, *Uranoscopus scaber* | Lukewarm seas and coasts, on sandy ground, stings | 10–36 cm |
+| Harbour porpoise, *Phocoena phocoena* | Cold and temperate coasts and seas, comes up for air | 115–180 cm |
 
 More are on the way.
 

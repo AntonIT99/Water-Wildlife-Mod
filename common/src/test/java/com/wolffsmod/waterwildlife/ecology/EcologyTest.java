@@ -1419,4 +1419,20 @@ class EcologyTest
         }
         assertTrue(Species.ANTARCTIC_KRILL_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000));
     }
+
+    @Test
+    void animalsOfFranceAndGermanyKeepToTheirWaters()
+    {
+        for (Habitat habitat : List.of(Species.IDE_HABITAT, Species.SPINED_LOACH_HABITAT, Species.SCHNEIDER_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && !habitat.accepts(WaterKind.RIVER, 1.25, 1000) && !habitat.accepts(WaterKind.SEA, 0.5, 1000));
+        for (Habitat habitat : List.of(Species.SUNBLEAK_HABITAT, Species.GREAT_CRESTED_NEWT_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.8, 100) && habitat.accepts(WaterKind.SWAMP, 0.8, 100) && !habitat.accepts(WaterKind.COAST, 0.5, 1000));
+        for (Habitat habitat : List.of(Species.ALLIS_SHAD_HABITAT, Species.EUROPEAN_FLOUNDER_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.COAST, 0.5, 1000) && !habitat.accepts(WaterKind.STILL, 0.8, 1000));
+        for (Habitat habitat : List.of(Species.COMMON_PANDORA_HABITAT, Species.ATLANTIC_STARGAZER_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.75, 1000) && !habitat.accepts(WaterKind.SEA, 0.5, 1000) && !habitat.accepts(WaterKind.SEA, 1.0, 1000));
+        for (Habitat habitat : List.of(Species.EUROPEAN_PILCHARD_HABITAT, Species.COMMON_DRAGONET_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.COAST, 0.75, 1000) && !habitat.accepts(WaterKind.SEA, 0.25, 1000));
+        assertTrue(Species.HARBOUR_PORPOISE_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.HARBOUR_PORPOISE_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+    }
 }

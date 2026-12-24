@@ -2086,6 +2086,182 @@ public class MoreSpecies
 
     public static final FieldNotes ANTARCTIC_SEA_STAR_NOTES = new FieldNotes(0, 900, Food.INVERTEBRATES, Food.PLANTS);
 
+    /**
+     * FishBase gives the length-weight relationship, 30 cm as common, which includes young ones, and 85 cm without the tail fin as the
+     * longest. The heaviest caught with a rod weighed 5.5 kg. The young shoal, adults live alone or in small groups. Large ones take small
+     * fish too; ours does not hunt. The usual and the usual largest length, that it is active by day and by night, from what length alone,
+     * speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology IDE = new FishBiology("Leuciscus idus", 40.0, 36.0, 12.0, 60.0, 0.00589, 3.15, 1.0, 9.0, 42.0, 10, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING,
+        0.142, 0.146, FishBiology.ONE_COLOUR, null).withGiants(85.0).withHeaviest(5.5);
+
+    /** Large lowland rivers and rich lakes from the Rhine to the Lena, also the brackish Baltic, which is left out. How plentiful it is, is an estimate. */
+    public static final Habitat IDE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.5), 0.7, 0.05, 0.85, 200, 2, 0.5, 8.0, 2, 4).nativeTo(Realm.EUROPE,
+        Realm.SIBERIA);
+
+    public static final FieldNotes IDE_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * FishBase gives the length-weight relationship and 13.5 cm as the longest. Adults mostly have 8 to 10 cm, females to 12. It is active
+     * at night and lies buried in the sand by day; ours lies on the ground. Speeds are estimates. The sexes look alike but for
+     * a longer ray in the male's pectoral fin.
+     */
+    public static final FishBiology SPINED_LOACH = new FishBiology("Cobitis taenia", 10.0, 9.0, 4.0, 12.0, 0.00417, 3.14, 1.0, 7.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING,
+        0.084, 0.033, FishBiology.ONE_COLOUR, null).withGiants(13.5);
+
+    /** Slow and still waters over fine sand, from the Loire to the Volga. How plentiful it is, is an estimate. */
+    public static final Habitat SPINED_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.7), 0.7, 0.2, 0.85, 20, 1, 0.1, 5.0, 1, 2)
+        .nativeTo(Realm.EUROPE).over(Ground.SOFT);
+
+    public static final FieldNotes SPINED_LOACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives the length-weight relationship and 9 cm without the tail fin as the longest; most have 4 to 6 cm. It shoals near the
+     * surface. Its rest at night, speeds and shoal size are estimates; real shoals are far larger. No difference in colour between the
+     * sexes is known.
+     */
+    public static final FishBiology SUNBLEAK = new FishBiology("Leucaspius delineatus", 6.0, 5.5, 2.5, 8.0, 0.00724, 3.13, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.105, 0.31, FishBiology.ONE_COLOUR, null).withGiants(9.0);
+
+    /** Ponds, oxbows and weedy still waters from the lower Rhine eastward. How plentiful it is, is an estimate. */
+    public static final Habitat SUNBLEAK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.2), 0.75, 0.25, 0.9, 12, 1, 0.1, 2.0, 6, 16)
+        .nativeTo(Realm.EUROPE).over(Ground.PLANTS);
+
+    public static final FieldNotes SUNBLEAK_NOTES = new FieldNotes(0, 1, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives the length-weight relationship and 13 cm without the tail fin as the longest; 9 cm are typical. The 18.5 cm named elsewhere
+     * come with a weight of 30 g, which a fish of 13 cm has, and are left out. That it is active by day, speeds and shoal size are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology SCHNEIDER = new FishBiology("Alburnoides bipunctatus", 10.0, 9.0, 4.0, 13.0, 0.00708, 3.14, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.106, 0.255, FishBiology.ONE_COLOUR, null);
+
+    /** Clear, flowing water over sand, gravel and stones, from France to the Black Sea. How plentiful it is, is an estimate. */
+    public static final Habitat SCHNEIDER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.75, 0.2, 0.85, 40, 1, 0.3, 4.0, 5, 12).nativeTo(Realm.EUROPE).over(Ground.ROCK);
+
+    public static final FieldNotes SCHNEIDER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase gives the length-weight relationship, 40 cm for males and 70 for females as common, 69 and 83 as the longest and 4 kg as the
+     * heaviest. The usual and the usual largest length, that it is active by day and by night, speeds and shoal size are estimates. The
+     * sexes look alike.
+     */
+    public static final FishBiology ALLIS_SHAD = new FishBiology("Alosa alosa", 50.0, 50.0, 28.0, 70.0, 0.00631, 3.09, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.109, 0.15, FishBiology.ONE_COLOUR, null).withGiants(83.0).withHeaviest(4.0);
+
+    /**
+     * Coasts from Norway to Morocco and the western Mediterranean, and in spring the large rivers. It is critically endangered. How rare it
+     * is here is an estimate, far above what is left today.
+     */
+    public static final Habitat ALLIS_SHAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.COAST, 0.4, WaterKind.SEA, 0.4), 0.6, 0.35, 0.85, 200, 2, 0.6, 30.0, 2, 5)
+        .nativeTo(Realm.EUROPE, Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.4).climbingIn(Run.SPRING);
+
+    public static final FieldNotes ALLIS_SHAD_NOTES = new FieldNotes(10, 400, Food.PLANKTON);
+
+    /**
+     * Males mostly grow to 13.5 cm, females to 16, at most 18 (Naturalis); the 20 cm named elsewhere are left out. The weight factor gives the
+     * published 6 to 10 g to usual ones. The lengths of both sexes overlap, so that small ones are males is a simplification. It is active
+     * at night. How long it stays under water, both speeds and that it goes ashore on wet nights as the alpine newt does are estimates.
+     */
+    public static final FishBiology GREAT_CRESTED_NEWT = new FishBiology("Triturus cristatus", 15.0, 14.0, 10.0, 16.0, 0.0033, 3.0, 0.8, 6.0, 0.0, 2, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.142, 0.118, 13.0, null, FishBiology.NOT_VENOMOUS, 420).withSmallMales().withBody(BodyPlan.NEWT).withAshore(Ashore.WET_NIGHTS).withGiants(18.0);
+
+    /** Ponds with many plants, from Britain and France to the Urals. How plentiful it is, is an estimate. */
+    public static final Habitat GREAT_CRESTED_NEWT_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.6), 0.65, 0.1, 0.82, 9, 1, 0.1, 4.0, 1, 2)
+        .nativeTo(Realm.EUROPE).over(Ground.PLANTS);
+
+    public static final FieldNotes GREAT_CRESTED_NEWT_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.WORMS);
+
+    /**
+     * FishBase gives the length-weight relationship, 50 cm as common and 60 as the longest; most caught are smaller. It lies half buried by
+     * day and is mainly active at night. It takes small fish too; ours does not hunt. The usual length and speeds are estimates. The sexes
+     * look alike.
+     */
+    public static final FishBiology EUROPEAN_FLOUNDER = new FishBiology("Platichthys flesus", 30.0, 30.0, 8.0, 50.0, 0.00759, 3.07, 0.6, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.57, 0.032, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.FLATFISH).withGiants(60.0);
+
+    /** Sand and mud from the White Sea to the Black Sea, most of the year in river mouths, and the lower rivers. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_FLOUNDER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.5, WaterKind.RIVER, 0.4), 0.8, 0.1, 0.8, 100, 1, 0.5, 40.0,
+        1, 2).nativeTo(Realm.EUROPE, Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).inMouths(1.0).over(Ground.SOFT);
+
+    public static final FieldNotes EUROPEAN_FLOUNDER_NOTES = new FieldNotes(1, 100, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * FishBase gives the length-weight relationship, 20 cm without the tail fin as common and 27.5 as the longest. Its schools stay at 25 to
+     * 100 m by day and rise to 10 to 35 at night. That it is active in both, speeds and shoal size are estimates; real schools are far
+     * larger. The sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_PILCHARD = new FishBiology("Sardina pilchardus", 20.0, 19.0, 8.0, 25.0, 0.00631, 3.08, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.123, 0.167, FishBiology.ONE_COLOUR, null).withGiants(27.5);
+
+    /** Seas from the North Sea to Senegal and the Mediterranean, near the coast and farther out. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_PILCHARD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 0.8, 0.4, 0.9, 200, 3, 0.8, 30.0,
+        8, 22).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes EUROPEAN_PILCHARD_NOTES = new FieldNotes(10, 100, Food.PLANKTON);
+
+    /**
+     * FishBase gives the length-weight relationship, 15 cm as common and 30.5 as the longest male, 25 as the longest female. Grown males have a tall
+     * first dorsal fin and blue stripes; from what length on is an estimate from the 17.4 cm at which the species is mature. No source tells
+     * whether it is about by day or by night, so ours is in both. Speeds are estimates.
+     */
+    public static final FishBiology COMMON_DRAGONET = new FishBiology("Callionymus lyra", 20.0, 16.0, 6.0, 28.0, 0.01072, 2.78, 0.8, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.208, 0.062, 19.0, null).withGiants(30.5);
+
+    /** Sand and mud from Iceland to Mauritania and the northern Mediterranean, mostly 5 to 30 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_DRAGONET_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8), 0.7, 0.3, 0.85, 100, 2, 1.0, 40.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes COMMON_DRAGONET_NOTES = new FieldNotes(1, 440, Food.WORMS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives the length-weight relationship, 25 cm without the tail fin as common and 60 as the longest. Females become males at
+     * about 17 cm, without a change of colour. It takes small fish too; ours does not hunt. That it rests at night, from what length alone,
+     * the usual largest length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology COMMON_PANDORA = new FishBiology("Pagellus erythrinus", 25.0, 25.0, 10.0, 45.0, 0.01, 3.01, 1.0, 8.0, 32.0, 8, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.141, 0.122, FishBiology.ONE_COLOUR, null).withGiants(60.0);
+
+    /**
+     * Rock, gravel, sand and mud of the Mediterranean and the warmer eastern Atlantic, mostly 20 to 100 m deep. Minecraft's seas are shallower,
+     * so ours begins at 4. How plentiful it is, is an estimate.
+     */
+    public static final Habitat COMMON_PANDORA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0), 0.75, 0.6, 0.9, 200, 4, 2.0, 50.0, 3, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT, Ground.ROCK);
+
+    public static final FieldNotes COMMON_PANDORA_NOTES = new FieldNotes(20, 320, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * FishBase gives the length-weight relationship, 22 cm as common, 56.4 as the longest and 0.94 kg as the heaviest. It lies in the sand by
+     * day, with only eyes and mouth outside, and is more active at night (FAO, Animal Diversity Web). Small fish are its main prey. The
+     * spines of its shoulders sting painfully. It also gives electric pulses, too weak to stun, which are left out. The usual largest length, speeds, prey
+     * sizes, daily ration, the share of strikes that hit and how long the sting lasts are estimates. The sexes look alike.
+     */
+    public static final FishBiology ATLANTIC_STARGAZER = new FishBiology("Uranoscopus scaber", 25.0, 22.0, 10.0, 36.0, 0.01175, 3.06, 0.6, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.23, 0.19, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.01, 0.5, 0.7), 8, FishBiology.BREATHES_WATER).withGiants(56.4).withHeaviest(0.94);
+
+    /** Sand and mud of the Mediterranean and the warmer eastern Atlantic, from 15 m down; Minecraft's seas are shallower. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_STARGAZER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.7, 0.6, 0.9, 200, 3, 1.5, 50.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes ATLANTIC_STARGAZER_NOTES = new FieldNotes(15, 400, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Adults have 130 to 200 cm, most below 180, and 45 to 91 kg; the weight factor fits 60 kg at 160 cm. Females are slightly larger, else both look
+     * alike. It flees at about 23 km/h, eats about a tenth of its weight a day and lives alone or in twos and threes. That it is active by day and by night,
+     * its cruising speed, how long it stays down, the height of its faint blow, prey sizes and the share of strikes that hit are estimates.
+     */
+    public static final FishBiology HARBOUR_PORPOISE = new FishBiology("Phocoena phocoena", 160.0, 155.0, 115.0, 180.0, 0.0147, 3.0, 0.8, 4.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.2, 0.086, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.17, 0.1, 0.6, 0.7), FishBiology.NOT_VENOMOUS, 120).withBlow(new Blow(0.392, 0.191, 0.3, false)).withGiants(200.0)
+        .withHeaviest(91.0);
+
+    /** Cold and temperate coasts and shelf seas of the northern hemisphere, with the Black Sea. How rare it is, is an estimate. */
+    public static final Habitat HARBOUR_PORPOISE_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.6, 0.1, 0.65, 500, 4, 0.8, 25.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC, Realm.ARCTIC).withAtMost(0.25);
+
+    public static final FieldNotes HARBOUR_PORPOISE_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS);
+
     MoreSpecies()
     {}
 }

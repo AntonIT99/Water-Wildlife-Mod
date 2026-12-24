@@ -1216,6 +1216,38 @@ public final class WildlifeItems
     public static final Supplier<Item> ANTARCTIC_SEA_STAR_SPAWN_EGG = ItemRegistry.spawnEgg("antarctic_sea_star_spawn_egg", WildlifeEntities.ANTARCTIC_SEA_STAR,
         Species.ANTARCTIC_SEA_STAR.scientificName(), 0xB5273C, 0xF0B7A8);
 
+    public static final Supplier<Item> IDE_SPAWN_EGG = ItemRegistry.spawnEgg("ide_spawn_egg", WildlifeEntities.IDE, Species.IDE.scientificName(), 0xB9B79C, 0xC8443A);
+
+    public static final Supplier<Item> SPINED_LOACH_SPAWN_EGG = ItemRegistry.spawnEgg("spined_loach_spawn_egg", WildlifeEntities.SPINED_LOACH, Species.SPINED_LOACH.scientificName(), 0xD2B06E,
+        0x4A382A);
+
+    public static final Supplier<Item> SUNBLEAK_SPAWN_EGG = ItemRegistry.spawnEgg("sunbleak_spawn_egg", WildlifeEntities.SUNBLEAK, Species.SUNBLEAK.scientificName(), 0xC9D6DC, 0x5E93DC);
+
+    public static final Supplier<Item> SCHNEIDER_SPAWN_EGG = ItemRegistry.spawnEgg("schneider_spawn_egg", WildlifeEntities.SCHNEIDER, Species.SCHNEIDER.scientificName(), 0xA8995C, 0x4A4152);
+
+    public static final Supplier<Item> ALLIS_SHAD_SPAWN_EGG = ItemRegistry.spawnEgg("allis_shad_spawn_egg", WildlifeEntities.ALLIS_SHAD, Species.ALLIS_SHAD.scientificName(), 0xC9D6DC, 0x1E5F70);
+
+    public static final Supplier<Item> GREAT_CRESTED_NEWT_SPAWN_EGG = ItemRegistry.spawnEgg("great_crested_newt_spawn_egg", WildlifeEntities.GREAT_CRESTED_NEWT,
+        Species.GREAT_CRESTED_NEWT.scientificName(), 0x4A3A32, 0xFF9E20);
+
+    public static final Supplier<Item> EUROPEAN_FLOUNDER_SPAWN_EGG = ItemRegistry.spawnEgg("european_flounder_spawn_egg", WildlifeEntities.EUROPEAN_FLOUNDER,
+        Species.EUROPEAN_FLOUNDER.scientificName(), 0x70654A, 0x3F3828);
+
+    public static final Supplier<Item> EUROPEAN_PILCHARD_SPAWN_EGG = ItemRegistry.spawnEgg("european_pilchard_spawn_egg", WildlifeEntities.EUROPEAN_PILCHARD,
+        Species.EUROPEAN_PILCHARD.scientificName(), 0x2A6FA8, 0xE6EFE0);
+
+    public static final Supplier<Item> COMMON_DRAGONET_SPAWN_EGG = ItemRegistry.spawnEgg("common_dragonet_spawn_egg", WildlifeEntities.COMMON_DRAGONET, Species.COMMON_DRAGONET.scientificName(),
+        0xC08A4A, 0x5FB4E8);
+
+    public static final Supplier<Item> COMMON_PANDORA_SPAWN_EGG = ItemRegistry.spawnEgg("common_pandora_spawn_egg", WildlifeEntities.COMMON_PANDORA, Species.COMMON_PANDORA.scientificName(), 0xDC8C9C,
+        0x34A4FA);
+
+    public static final Supplier<Item> ATLANTIC_STARGAZER_SPAWN_EGG = ItemRegistry.spawnEgg("atlantic_stargazer_spawn_egg", WildlifeEntities.ATLANTIC_STARGAZER,
+        Species.ATLANTIC_STARGAZER.scientificName(), 0xA08864, 0x54422F);
+
+    public static final Supplier<Item> HARBOUR_PORPOISE_SPAWN_EGG = ItemRegistry.spawnEgg("harbour_porpoise_spawn_egg", WildlifeEntities.HARBOUR_PORPOISE, Species.HARBOUR_PORPOISE.scientificName(),
+        0x484D56, 0xC2C6CA);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1403,6 +1435,8 @@ public final class WildlifeItems
             OLIVE_FLOUNDER_SPAWN_EGG, THREADSAIL_FILEFISH_SPAWN_EGG, DEVILS_HOLE_PUPFISH_SPAWN_EGG, IPORANGA_BLIND_CATFISH_SPAWN_EGG, SOMALI_CAVEFISH_SPAWN_EGG, BLIND_GUDGEON_SPAWN_EGG,
             RIPON_BARBEL_SPAWN_EGG, NINGU_SPAWN_EGG, SOUTHERN_MOUTHBROODER_SPAWN_EGG, SMALLMOUTH_YELLOWFISH_SPAWN_EGG, ORANGE_RIVER_MUDFISH_SPAWN_EGG, ROCK_CATFISH_SPAWN_EGG, SNOW_TROUT_SPAWN_EGG,
             SUCKER_HEAD_SPAWN_EGG, DWARF_SNAKEHEAD_SPAWN_EGG, PEJERREY_SPAWN_EGG, STREAKED_PROCHILOD_SPAWN_EGG, SPOTTED_SORUBIM_SPAWN_EGG, CHANCHITO_SPAWN_EGG, ANTARCTIC_KRILL_SPAWN_EGG,
-            BLACK_ROCKCOD_SPAWN_EGG, ANTARCTIC_SPINY_PLUNDERFISH_SPAWN_EGG, ANTARCTIC_SEA_STAR_SPAWN_EGG);
+            BLACK_ROCKCOD_SPAWN_EGG, ANTARCTIC_SPINY_PLUNDERFISH_SPAWN_EGG, ANTARCTIC_SEA_STAR_SPAWN_EGG, IDE_SPAWN_EGG, SPINED_LOACH_SPAWN_EGG, SUNBLEAK_SPAWN_EGG, SCHNEIDER_SPAWN_EGG,
+            ALLIS_SHAD_SPAWN_EGG, GREAT_CRESTED_NEWT_SPAWN_EGG, EUROPEAN_FLOUNDER_SPAWN_EGG, EUROPEAN_PILCHARD_SPAWN_EGG, COMMON_DRAGONET_SPAWN_EGG, COMMON_PANDORA_SPAWN_EGG,
+            ATLANTIC_STARGAZER_SPAWN_EGG, HARBOUR_PORPOISE_SPAWN_EGG);
     }
 }

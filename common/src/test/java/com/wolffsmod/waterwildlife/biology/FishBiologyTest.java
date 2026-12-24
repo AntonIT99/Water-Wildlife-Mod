@@ -1144,4 +1144,26 @@ class FishBiologyTest
     {
         assertTrue(Species.ANTARCTIC_KRILL.body().isCrustacean() && Species.ANTARCTIC_KRILL.body().fleesBackwards());
     }
+
+    /** Published weights: the relationships and the heaviest ones of FishBase, newts and porpoises. */
+    @Test
+    void animalsOfFranceAndGermanyWeighWhatTheyShould()
+    {
+        assertEquals(0.65, Species.IDE.massKilograms(40.0), 0.03);
+        assertEquals(0.263, Species.EUROPEAN_FLOUNDER.massKilograms(30.0), 0.01);
+        assertEquals(0.0641, Species.EUROPEAN_PILCHARD.massKilograms(20.0), 0.002);
+        assertEquals(0.161, Species.COMMON_PANDORA.massKilograms(25.0), 0.005);
+        assertEquals(0.008, Species.GREAT_CRESTED_NEWT.massKilograms(13.5), 0.002);
+        assertEquals(60.0, Species.HARBOUR_PORPOISE.massKilograms(160.0), 1.0);
+        assertTrue(Species.IDE.massKilograms(85.0) < 5.51 && Species.ALLIS_SHAD.massKilograms(83.0) < 4.01);
+        assertTrue(Species.EUROPEAN_FLOUNDER.massKilograms(60.0) < 2.91 && Species.COMMON_PANDORA.massKilograms(60.0) < 3.21);
+        assertTrue(Species.ATLANTIC_STARGAZER.massKilograms(56.4) < 0.941);
+    }
+
+    @Test
+    void crestedNewtsAndDragonetsShowTheirSex()
+    {
+        assertTrue(Species.GREAT_CRESTED_NEWT.isMale(12.0) && !Species.GREAT_CRESTED_NEWT.isMale(15.0));
+        assertTrue(Species.COMMON_DRAGONET.isMale(25.0) && !Species.COMMON_DRAGONET.isMale(15.0));
+    }
 }

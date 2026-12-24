@@ -473,6 +473,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.BLACK_ROCKCOD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_rockcod")));
         sink.register(WildlifeEntities.ANTARCTIC_SPINY_PLUNDERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("antarctic_spiny_plunderfish")));
         sink.register(WildlifeEntities.ANTARCTIC_SEA_STAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("antarctic_sea_star")));
+        sink.register(WildlifeEntities.IDE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ide")));
+        sink.register(WildlifeEntities.SPINED_LOACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spined_loach")));
+        sink.register(WildlifeEntities.SUNBLEAK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sunbleak")));
+        sink.register(WildlifeEntities.SCHNEIDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("schneider")));
+        sink.register(WildlifeEntities.ALLIS_SHAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("allis_shad")));
+        sink.register(WildlifeEntities.GREAT_CRESTED_NEWT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_crested_newt")));
+        sink.register(WildlifeEntities.EUROPEAN_FLOUNDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_flounder")));
+        sink.register(WildlifeEntities.EUROPEAN_PILCHARD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_pilchard")));
+        sink.register(WildlifeEntities.COMMON_DRAGONET.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_dragonet")));
+        sink.register(WildlifeEntities.COMMON_PANDORA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_pandora")));
+        sink.register(WildlifeEntities.ATLANTIC_STARGAZER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_stargazer")));
+        sink.register(WildlifeEntities.HARBOUR_PORPOISE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("harbour_porpoise")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */
