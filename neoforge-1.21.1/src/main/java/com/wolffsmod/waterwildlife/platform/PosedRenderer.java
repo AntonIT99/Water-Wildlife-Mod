@@ -9,6 +9,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 /**
@@ -42,7 +43,9 @@ public abstract class PosedRenderer<T extends Entity & GeoEntity> extends GeoEnt
     @Override
     protected void applyRotations(T entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick, float nativeScale)
     {
-        super.applyRotations(entity, poseStack, ageInTicks, rotationYaw, partialTick, nativeScale);
+        // GeckoLib turns a passenger as its vehicle is turned, but a lamprey stands off the flank.
+        float yaw = entity.isPassenger() ? Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot()) : rotationYaw;
+        super.applyRotations(entity, poseStack, ageInTicks, yaw, partialTick, nativeScale);
         pose(entity, poseStack, partialTick);
     }
 }

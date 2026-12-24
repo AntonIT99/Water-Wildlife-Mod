@@ -37,6 +37,8 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
         boolean isFood = body.isCrustacean()
             ? this.notes.food().contains(Food.CRUSTACEANS)
             : body == BodyPlan.NEWT ? this.notes.food().contains(Food.FROGS) : body != BodyPlan.STARFISH && this.biology.body() != BodyPlan.TURTLE;
-        return this.biology.hunting() != null && isFood && !prey.biology.isJellyfish() && !prey.biology.cleans() && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
+        // Sharks leave their sharksuckers alone.
+        boolean isSpared = prey.biology.isJellyfish() || prey.biology.cleans() || prey.biology.cling() != null && !prey.biology.cling().feeds();
+        return this.biology.hunting() != null && isFood && !isSpared && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

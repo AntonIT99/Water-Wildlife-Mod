@@ -35,6 +35,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -702,20 +703,58 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     protected boolean isImmobile()
     {
-        return isCaught() || isStunned() || super.isImmobile();
+        return isCaught() || isStunned() || isHoldingOn() || super.isImmobile();
+    }
+
+    // ---- those that hold on to it, see Grip
+
+    /** Whether it lets a larger animal carry it. */
+    public boolean isHoldingOn()
+    {
+        return getVehicle() instanceof WildAnimal;
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity guest)
+    {
+        return guest instanceof WildFish fish && fish.grip() != null ? Grip.hasPlaceFor(this, fish) : super.canAddPassenger(guest);
+    }
+
+    /** Nobody steers it. The game would take the first of them for its rider and stop its own swimming. */
+    @Nullable
+    @Override
+    public LivingEntity getControllingPassenger()
+    {
+        return null;
+    }
+
+    @Override
+    protected void positionRider(Entity guest, Entity.MoveFunction move)
+    {
+        if (guest instanceof WildFish fish && fish.grip() != null)
+            fish.grip().follow(move, this);
+        else
+            super.positionRider(guest, move);
+    }
+
+    /** The game would put it on its back. */
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity guest)
+    {
+        return guest instanceof WildFish && !level().noCollision(guest) ? position() : guest.position();
     }
 
     @Override
     public boolean isPushable()
     {
-        return !isCaught() && !posture().isFixed() && posture() != Posture.LEAPING && super.isPushable();
+        return !isCaught() && !isHoldingOn() && !posture().isFixed() && posture() != Posture.LEAPING && super.isPushable();
     }
 
     /** Else prey and hunter would push each other away as long as the one is in the other's mouth. */
     @Override
     protected void pushEntities()
     {
-        if (!isCaught() && posture() != Posture.LEAPING)
+        if (!isCaught() && !isHoldingOn() && posture() != Posture.LEAPING)
             super.pushEntities();
     }
 

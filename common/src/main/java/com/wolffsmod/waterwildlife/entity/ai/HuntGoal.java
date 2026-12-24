@@ -99,7 +99,7 @@ public class HuntGoal extends Goal
     private boolean isPrey(WildAnimal other)
     {
         // Kept fish are the player's own, and a hunter in the next pond must not take them unless the player wants it so.
-        return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught() && !other.isHidden()
+        return other != this.fish && other.isAlive() && (other.isWild() || WildlifeConfig.huntersEatKeptFish()) && other.isInWater() && !other.isCaught() && !other.isHidden() && !other.isHoldingOn()
             && this.fish.species().eats(this.fish.length(), other.species(), other.length());
     }
 

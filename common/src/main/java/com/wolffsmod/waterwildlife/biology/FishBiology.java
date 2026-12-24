@@ -88,12 +88,14 @@ import java.util.List;
  *            how it shoots at insects above the water, or null if it does not
  * @param cleans
  *            whether it picks parasites off larger fish, which come to it for that and leave it alone
+ * @param cling
+ *            how it holds on to larger animals, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
     @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest, Ashore ashore, @Nullable Stun stun, @Nullable Spit spit,
-    boolean cleans)
+    boolean cleans, @Nullable Cling cling)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -131,7 +133,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
             bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null, Double.POSITIVE_INFINITY,
-            Ashore.NEVER, null, null, false);
+            Ashore.NEVER, null, null, false, null);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -206,39 +208,46 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest, this.ashore, this.stun, this.spit, this.cleans);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest, this.ashore, this.stun, this.spit, this.cleans,
+            this.cling);
     }
 
     /** The same animal, but none is heavier than this in kg. The largest are often leaner than those that were measured for the length-weight relationship. */
     public FishBiology withHeaviest(double heaviest)
     {
-        return with(heaviest, this.stun, this.spit, this.cleans);
+        return with(heaviest, this.stun, this.spit, this.cleans, this.cling);
     }
 
     /** The same animal, but one that stuns its prey. One that does it with a shock also defends itself with it. */
     public FishBiology withStun(Stun stun)
     {
-        return with(this.heaviest, stun, this.spit, this.cleans);
+        return with(this.heaviest, stun, this.spit, this.cleans, this.cling);
     }
 
     /** The same animal, but one that shoots insects off plants, from at most so many metres away. */
     public FishBiology withSpit(double range)
     {
-        return with(this.heaviest, this.stun, new Spit(range), this.cleans);
+        return with(this.heaviest, this.stun, new Spit(range), this.cleans, this.cling);
     }
 
     /** The same animal, but one that cleans larger fish. No hunter eats it. */
     public FishBiology withCleaning()
     {
-        return with(this.heaviest, this.stun, this.spit, true);
+        return with(this.heaviest, this.stun, this.spit, true, this.cling);
     }
 
-    private FishBiology with(double heaviest, @Nullable Stun stun, @Nullable Spit spit, boolean cleans)
+    /** The same animal, but one that holds on to larger ones. */
+    public FishBiology withCling(Cling cling)
+    {
+        return with(this.heaviest, this.stun, this.spit, this.cleans, cling);
+    }
+
+    private FishBiology with(double heaviest, @Nullable Stun stun, @Nullable Spit spit, boolean cleans, @Nullable Cling cling)
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
             this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, heaviest, this.ashore, stun, spit,
-            cleans);
+            cleans, cling);
     }
 
     /** The same animal, but one that now and then comes out of the water. */
@@ -247,7 +256,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
             this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, this.heaviest, ashore, this.stun,
-            this.spit, this.cleans);
+            this.spit, this.cleans, this.cling);
     }
 
     /** The same facts for a whale. */

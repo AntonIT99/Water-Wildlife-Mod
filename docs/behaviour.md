@@ -26,6 +26,21 @@ and calls it (`entity/ai/CleanGoal`). The other comes, holds still for 10 to 25 
 (`entity/ai/PoseGoal`). Hunters come too, and hunt nothing meanwhile. No hunter eats a cleaner. Fish that cannot stop, lie on the bottom or live
 in a burrow do not come, and neither do giants.
 
+## Holding on
+
+`withCling` in `FishBiology` lets a species hold on to a larger animal with its sucker (`biology/Cling`, `entity/Grip`,
+`entity/ai/ClingGoal`). Every five seconds a free one looks for a host within ten blocks, swims there and is carried along until its time is up. It
+is a passenger of the host, as in vanilla, so the host carries it without searching and the client gets its place for nothing. Nobody hunts it
+there, and it does not swim, eat or sleep. The species needs an animation `hold`, in which the sucker stays still.
+
+- `Cling.ride`: below the belly of large fish, rays, turtles and whales, with the sucker on top of the head. It does no harm, and no hunter
+  eats it.
+- `Cling.feed`: at the flank of fish, with the sucker around the mouth. It takes blood as it lets go, never below half the health of its
+  host, and leaves kept fish alone. In rivers it does not feed: lampreys that climb to spawn no longer eat.
+
+Neither holds on to players, to animals that lie, creep or drift, or to one of its own kind. It lets go when it is hurt, or when its host leaves
+the water or dies. Whether they do it at all, how many share a host and how much blood they take is in the config, `holdingOn`.
+
 ## Leaping
 
 `withLeap` in `FishBiology` makes a species leap out of the water when startled (`biology/Leap`, `entity/Leaping`): by a player, by a blow, or by

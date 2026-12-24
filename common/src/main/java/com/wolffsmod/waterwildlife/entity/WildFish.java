@@ -13,6 +13,7 @@ import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CleanGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ClimbGoal;
+import com.wolffsmod.waterwildlife.entity.ai.ClingGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
@@ -103,6 +104,9 @@ public abstract class WildFish extends WildAnimal
     /** Null for a species that does not leap. */
     @Nullable
     private final Leaping leaping;
+    /** Null for a species that holds on to nothing. */
+    @Nullable
+    private final Grip grip;
     /** The bait it has come to look at. */
     @Nullable
     private Bait bait;
@@ -116,6 +120,7 @@ public abstract class WildFish extends WildAnimal
         super(type, level);
         this.moveControl = new FishMoveControl(this);
         this.leaping = biology().leap() == null && biology().climb() == null ? null : new Leaping(this, biology().leap());
+        this.grip = biology().cling() == null ? null : new Grip(this, biology().cling());
         // A fish looks where it swims. Vanilla's look control would level its pitch every tick.
         this.lookControl = new LookControl(this)
         {
@@ -155,6 +160,9 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(3, new CleanGoal(this));
         else if (hasUseForCleaners())
             this.goalSelector.addGoal(3, new PoseGoal(this));
+        // Goals are made before the fields of this class are set.
+        if (biology().cling() != null)
+            this.goalSelector.addGoal(3, new ClingGoal(this));
         if (biology().climb() != null)
             this.goalSelector.addGoal(3, new ClimbGoal(this, biology().climb()));
         // Garden eels court from burrow to burrow, without leaving them.
@@ -360,6 +368,13 @@ public abstract class WildFish extends WildAnimal
         return this.tickCount < this.cleanUntil;
     }
 
+    /** Its hold on larger animals, or null for a species that has none. */
+    @Nullable
+    public Grip grip()
+    {
+        return this.grip;
+    }
+
     // ---- movement
 
     @Override
@@ -403,7 +418,7 @@ public abstract class WildFish extends WildAnimal
     @Override
     public void travel(Vec3 input)
     {
-        if (posture().isFixed())
+        if (posture().isFixed() || isHoldingOn())
         {
             // Neither a current nor a blow moves it from there.
             this.momentum = Vec3.ZERO;
@@ -461,6 +476,8 @@ public abstract class WildFish extends WildAnimal
             setPosture(Posture.FREE);
         if (this.leaping != null && isEffectiveAi())
             this.leaping.tick();
+        if (this.grip != null && !level().isClientSide())
+            this.grip.tick();
         if (!biology().body().isLimpOnLand() && !biology().isHuge() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -501,6 +518,8 @@ public abstract class WildFish extends WildAnimal
             movement = "dart";
         else if (!isInWater())
             movement = !biology().body().walksOnLand() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
+        else if (isHoldingOn())
+            movement = "hold";
         else if (posture() != Posture.FREE)
             movement = switch (posture())
             {

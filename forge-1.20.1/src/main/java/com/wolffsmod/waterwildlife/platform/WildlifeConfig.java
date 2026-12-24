@@ -38,6 +38,10 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.BooleanValue ANIMALS_BITE;
     private static final ForgeConfigSpec.DoubleValue BITE_STRENGTH;
 
+    private static final ForgeConfigSpec.BooleanValue ANIMALS_HOLD_ON;
+    private static final ForgeConfigSpec.DoubleValue HOST_HARM;
+    private static final ForgeConfigSpec.IntValue MOST_PER_ANIMAL;
+
     private static final ForgeConfigSpec.BooleanValue SHOW_REGION;
     private static final ForgeConfigSpec.BooleanValue CALM_TANKS;
     private static final ForgeConfigSpec.IntValue LARGEST_TANK;
@@ -129,6 +133,12 @@ public final class WildlifeConfig
         BITE_STRENGTH = builder
             .comment("How strong bites and electric shocks are: 2 is twice as strong. At 1 a shark of 130 kg takes four hearts of a player without armour, and most others far less.")
             .defineInRange("biteStrength", 1.0, 0.0, 10.0);
+        builder.pop();
+        builder.comment("Sharksuckers ride on sharks, rays, turtles and whales, and lampreys suck the blood of larger fish. Neither touches players.").push("holdingOn");
+        ANIMALS_HOLD_ON = builder.comment("If false, they only swim about.").define("enabled", true);
+        HOST_HARM = builder.comment("What a lamprey's meal costs the fish, in half hearts. It never takes a fish below half of its health, and leaves kept ones alone.").defineInRange("lampreyHarm", 1.0,
+            0.0, 20.0);
+        MOST_PER_ANIMAL = builder.comment("How many hold on to one animal at the same time.").defineInRange("mostPerAnimal", 2, 1, 3);
         builder.pop();
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
@@ -265,6 +275,22 @@ public final class WildlifeConfig
     public static double biteStrength()
     {
         return BITE_STRENGTH.get();
+    }
+
+    public static boolean animalsHoldOn()
+    {
+        return ANIMALS_HOLD_ON.get();
+    }
+
+    /** What a lamprey's meal costs its host, in half hearts. */
+    public static double hostHarm()
+    {
+        return HOST_HARM.get();
+    }
+
+    public static int mostPerAnimal()
+    {
+        return MOST_PER_ANIMAL.get();
     }
 
     public static boolean showRegion()
