@@ -1556,4 +1556,19 @@ class EcologyTest
         for (Habitat deep : List.of(Species.BLOBFISH_HABITAT, Species.PACIFIC_BARRELEYE_HABITAT))
             assertTrue(deep.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !deep.accepts(WaterKind.SEA, 0.5, 1000) && !deep.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
     }
+
+    @Test
+    void animalsOfTheOpenSeaKeepToTheirOceans()
+    {
+        for (Habitat cold : List.of(Species.COLOSSAL_SQUID_HABITAT, Species.SEA_ANGEL_HABITAT))
+            assertTrue(cold.accepts(WaterKind.DEEP_SEA, 0.0, 2000) && !cold.accepts(WaterKind.DEEP_SEA, 0.5, 2000));
+        for (Habitat deep : List.of(Species.GIANT_SQUID_HABITAT, Species.VAMPIRE_SQUID_HABITAT, Species.DUMBO_OCTOPUS_HABITAT))
+            assertTrue(deep.accepts(WaterKind.DEEP_SEA, 0.5, 2000) && !deep.accepts(WaterKind.SEA, 0.5, 2000) && !deep.accepts(WaterKind.COAST, 0.5, 2000));
+        for (Habitat warm : List.of(Species.GREATER_ARGONAUT_HABITAT, Species.CHAMBERED_NAUTILUS_HABITAT, Species.BLUE_SEA_DRAGON_HABITAT, Species.PYROSOME_HABITAT, Species.HUMBOLDT_SQUID_HABITAT))
+            assertTrue(warm.accepts(WaterKind.DEEP_SEA, 1.0, 2000) && !warm.accepts(WaterKind.DEEP_SEA, 0.25, 2000));
+        assertTrue(Species.LEATHERBACK_TURTLE_HABITAT.accepts(WaterKind.SEA, 0.25, 2000) && Species.LEATHERBACK_TURTLE_HABITAT.accepts(WaterKind.SEA, 1.0, 2000));
+        assertTrue(Species.MELON_COMB_JELLY_HABITAT.accepts(WaterKind.SEA, 0.5, 2000) && !Species.MELON_COMB_JELLY_HABITAT.accepts(WaterKind.SEA, 0.75, 2000));
+        assertEquals(Set.of(Realm.SOUTHERN_OCEAN), Species.COLOSSAL_SQUID_HABITAT.realms());
+        assertEquals(Set.of(Realm.EASTERN_PACIFIC), Species.HUMBOLDT_SQUID_HABITAT.realms());
+    }
 }

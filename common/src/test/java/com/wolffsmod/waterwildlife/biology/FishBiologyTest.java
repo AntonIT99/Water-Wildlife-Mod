@@ -1266,4 +1266,39 @@ class FishBiologyTest
         assertTrue(Species.AMAZON_RIVER_DOLPHIN.isMale(232.0) && !Species.AMAZON_RIVER_DOLPHIN.isMale(200.0));
         assertTrue(Species.ARRAU_TURTLE.isMale(45.0) && !Species.ARRAU_TURTLE.isMale(67.0) && !Species.ARRAU_TURTLE.hasDwarfMales());
     }
+
+    /** Published weights: the squids of the Gulf of California, turtles nesting in French Guiana and the largest ones on record. */
+    @Test
+    void animalsOfTheOpenSeaWeighWhatTheyShould()
+    {
+        assertEquals(12.1, Species.HUMBOLDT_SQUID.massKilograms(70.0), 0.3);
+        assertEquals(65.0, Species.HUMBOLDT_SQUID.massKilograms(120.0), 1.0E-6);
+        assertEquals(275.0, Species.GIANT_SQUID.massKilograms(225.0), 3.0);
+        assertEquals(495.0, Species.COLOSSAL_SQUID.massKilograms(250.0), 5.0);
+        assertEquals(339.3, Species.LEATHERBACK_TURTLE.massKilograms(154.0), 5.0);
+        assertEquals(650.0, Species.LEATHERBACK_TURTLE.massKilograms(213.0), 1.0E-6);
+        assertEquals(1.7, Species.CHAMBERED_NAUTILUS.massKilograms(22.2), 0.05);
+    }
+
+    @Test
+    void bodiesOfTheOpenSeaDifferInInkAndFlight()
+    {
+        for (FishBiology inked : List.of(Species.GIANT_SQUID, Species.HUMBOLDT_SQUID, Species.COLOSSAL_SQUID, Species.GREATER_ARGONAUT))
+            assertTrue(inked.body().hasInk() && inked.body().fleesBackwards(), inked.scientificName());
+        assertTrue(Species.CHAMBERED_NAUTILUS.body().fleesBackwards() && !Species.CHAMBERED_NAUTILUS.body().hasInk());
+        for (FishBiology rower : List.of(Species.VAMPIRE_SQUID, Species.DUMBO_OCTOPUS))
+            assertTrue(rower.body().isCephalopod() && !rower.body().hasInk() && !rower.body().fleesBackwards(), rower.scientificName());
+        for (FishBiology jelly : List.of(Species.MELON_COMB_JELLY, Species.SEA_ANGEL, Species.PYROSOME))
+            assertTrue(jelly.body().isJelly() && jelly.tentacles() == null, jelly.scientificName());
+        assertEquals(Sting.PAINFUL, Species.BLUE_SEA_DRAGON.tentacles().sting());
+        assertTrue(Species.BLUE_SEA_DRAGON.body().drifts() && !Species.BLUE_SEA_DRAGON.body().isJelly());
+    }
+
+    /** Only the dwarfs among argonauts are males. */
+    @Test
+    void argonautMalesAreDwarfs()
+    {
+        assertTrue(Species.GREATER_ARGONAUT.isMale(2.0) && !Species.GREATER_ARGONAUT.isMale(12.0));
+        assertTrue(Species.GREATER_ARGONAUT.isMale(Species.GREATER_ARGONAUT.maleExample()) && !Species.GREATER_ARGONAUT.isMale(Species.GREATER_ARGONAUT.femaleExample()));
+    }
 }

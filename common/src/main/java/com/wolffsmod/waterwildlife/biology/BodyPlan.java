@@ -65,7 +65,7 @@ public enum BodyPlan
      * Its length is the diameter of its shell, and head and tentacles reach out of it. It swims slowly with the head ahead and jets away with the
      * shell ahead, but it has no ink.
      */
-    NAUTILUS(1.35, 0.6),
+    NAUTILUS(1.35, 0.35),
     /** Its length is that of the thin shell that females carry. It flees like a squid, shell first and behind ink. Males have no shell. */
     ARGONAUT(1.4, 0.6),
     /**

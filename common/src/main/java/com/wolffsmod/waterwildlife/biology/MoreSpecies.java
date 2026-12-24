@@ -2951,6 +2951,174 @@ public class MoreSpecies
 
     public static final FieldNotes ARRAU_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES);
 
+    /**
+     * Its length is the diameter of the shell, at most 22.2 cm and 1.7 kg (SeaLifeBase), which the weight here goes through. Grown ones differ from place to place: on Osprey Reef
+     * males measure 13 cm and females 12 (Dunstan et al. 2011), elsewhere 17 to 20. Males are a little larger and else look the same. It scavenges and picks up crustaceans, so it
+     * is no hunter here. Usual length, both speeds and that it lives alone or in small groups are estimates.
+     */
+    public static final FishBiology CHAMBERED_NAUTILUS = new FishBiology("Nautilus pompilius", 18.0, 16.0, 8.0, 20.0, 0.1554, 3.0, 0.4, 1.8, 0.0, 3, Activity.NIGHT, SwimLevel.DEEP_BY_DAY,
+        SwimStyle.CRUISING, 0.49, 0.31, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.NAUTILUS).withGiants(22.2);
+
+    /** Steep slopes of coral reefs, mostly 60 to 240 m deep and higher at night; the shell gives way below 750. How plentiful it is, is an estimate. */
+    public static final Habitat CHAMBERED_NAUTILUS_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 1.0), 0.6, 0.7, 1.5, 400, 12, 9.0, 80.0, 1, 3)
+        .nativeTo(Realm.INDO_PACIFIC).withAtMost(0.25);
+
+    public static final FieldNotes CHAMBERED_NAUTILUS_NOTES = new FieldNotes(0, 750, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * All lengths are those of the mantle, which has not been found longer than 225 cm in more than 130 animals (O'Shea and Bolstad, tonmo.com); with arms and tentacles that makes
+     * up to 13 m, and longer ones were stretched or never measured. No length-weight relationship is published. This one goes through the 275 kg estimated for the largest
+     * females. These grow larger than males and else look the same. Usual and smallest length, speeds, prey sizes, daily ration and success are estimates.
+     */
+    public static final FishBiology GIANT_SQUID = new FishBiology("Architeuthis dux", 170.0, 150.0, 50.0, 200.0, 0.02414, 3.0, 0.15, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.CRUISING, 0.22, 0.11, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.5, 0.01, 1.5, 0.6)).withBody(BodyPlan.SQUID).withGiants(225.0);
+
+    /** The deep of all oceans but the polar ones, mostly 300 to 1000 m; rare in the tropics. How plentiful it is, is an estimate: a great rarity. */
+    public static final Habitat GIANT_SQUID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.4), 0.4, 0.2, 0.9, 1500, 24, 18.0, 120.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.08);
+
+    public static final FieldNotes GIANT_SQUID_NOTES = new FieldNotes(300, 1000, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * All lengths are those of the mantle: at most 120 cm and 65 kg (Nigmatullin et al. 2001; FAO); 1.5 and 2 m are given without a source and left out. Weight after squid from the
+     * Gulf of California, W = 0.0151 * L^3.2 (Journal of Shellfish Research, 2014). It reaches 24 km/h and gathers in shoals of up to 1200; ours are smaller. Females grow
+     * larger and else look the same. Its flashes of red and white are left out. Usual length, unhurried speed, prey sizes, daily ration and success are estimates.
+     */
+    public static final FishBiology HUMBOLDT_SQUID = new FishBiology("Dosidicus gigas", 70.0, 60.0, 20.0, 100.0, 0.0151, 3.2, 0.7, 9.5, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
+        SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.27, 0.13, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.04, 1.0, 0.6)).withBody(BodyPlan.SQUID).withGiants(120.0).withHeaviest(65.0);
+
+    /** The eastern Pacific from Chile to California, at 200 to 700 m by day and near the surface at night. How plentiful it is, is an estimate. */
+    public static final Habitat HUMBOLDT_SQUID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.7, 0.4, 1.2, 800, 16, 12.0, 120.0, 4, 8).nativeTo(Realm.EASTERN_PACIFIC)
+        .withAtMost(0.5);
+
+    public static final FieldNotes HUMBOLDT_SQUID_NOTES = new FieldNotes(0, 700, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * All lengths are those of the mantle. The heaviest one weighed, a female of 495 kg, had 2.5 m, and 4.2 m in all (Guinness World Records). No length-weight relationship is
+     * published, and this one goes through her. It is slow and waits for prey: calculations give it 30 g of food a day at half a ton, with which one would hardly ever see it
+     * hunt, so ours eats more. No difference between the sexes is described but the size. Usual and smallest length, speeds, prey sizes and success are estimates.
+     */
+    public static final FishBiology COLOSSAL_SQUID = new FishBiology("Mesonychoteuthis hamiltoni", 200.0, 170.0, 60.0, 230.0, 0.03168, 3.0, 0.08, 1.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.LURKING, 0.44, 0.2, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.6, 0.005, 1.0, 0.7)).withBody(BodyPlan.SQUID).withGiants(250.0);
+
+    /** The Southern Ocean around Antarctica; grown ones below 200 m and down to 4000. How plentiful it is, is an estimate: a great rarity to us, though not to sperm whales. */
+    public static final Habitat COLOSSAL_SQUID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.5), 0.5, -0.5, 0.35, 1500, 24, 18.0, 120.0, 1, 1).nativeTo(Realm.SOUTHERN_OCEAN)
+        .withAtMost(0.1);
+
+    public static final FieldNotes COLOSSAL_SQUID_NOTES = new FieldNotes(200, 4000, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Its length is that of the shell along its curve, the only one usually measured: 1 to 1.75 m. The weight goes through the 339 kg at 154 cm on average in French Guiana (Girondot and
+     * Fretey 1996); the largest verified had 213 cm and 650 kg, while the 916 kg of Harlech are disputed. It travels at 0.5 to 2.8 m per second, and 3 to 8 minutes are a usual
+     * dive. It lives on jellyfish and eats up to 73 % of its own weight a day (Heaslip et al. 2012), which others hold for too much; half of that here. Males have a longer
+     * tail, and else both look the same. The share of strikes that hit is an estimate.
+     */
+    public static final FishBiology LEATHERBACK_TURTLE = new FishBiology("Dermochelys coriacea", 150.0, 145.0, 100.0, 175.0, 0.2543, 2.8, 0.45, 1.9, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.55, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.7, 0.37, 0.4, 0.9), FishBiology.NOT_VENOMOUS, 300).withBody(BodyPlan.TURTLE).withGiants(213.0).withHeaviest(650.0);
+
+    /** All open oceans, into cold water too, for it keeps itself warm; it follows the jellyfish to the coasts. How plentiful it is, is an estimate. */
+    public static final Habitat LEATHERBACK_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.5), 0.5, 0.2, 1.5, 1000, 5, 0.5, 60.0,
+        1, 1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA)
+        .withAtMost(0.15);
+
+    public static final FieldNotes LEATHERBACK_TURTLE_NOTES = new FieldNotes(0, 1280, Food.JELLYFISH);
+
+    /**
+     * Its length is that from the tip of the mantle to the arms, up to 30 cm (MBARI). Females are larger and else look the same. It is neither squid nor octopus, has no ink, and drags a
+     * sticky thread to collect the remains that sink from above (Hoving and Robison 2012), so it hunts nothing. In haste it does two lengths per second. That it turns
+     * itself inside out when touched is left out. Weight, usual and smallest length and the unhurried speed are estimates.
+     */
+    public static final FishBiology VAMPIRE_SQUID = new FishBiology("Vampyroteuthis infernalis", 25.0, 20.0, 8.0, 27.0, 0.02, 3.0, 0.2, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.LURKING, 0.3, 0.22, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CIRRATE).withGiants(30.0);
+
+    /** The dark of all temperate and warm oceans, mostly at 600 to 900 m, where the water holds the least oxygen. How plentiful it is, is an estimate. */
+    public static final Habitat VAMPIRE_SQUID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.DEEP_SEA, 0.6), 0.6, 0.4, 1.5, 600, 22, 16.0, 120.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.2);
+
+    public static final FieldNotes VAMPIRE_SQUID_NOTES = new FieldNotes(600, 900, Food.PLANKTON);
+
+    /**
+     * One of some fifteen species of its genus, which are hard to tell apart; this one has the most measured animals. Its length is that from the mantle to the arm tips, 21 cm at most
+     * (SeaLifeBase; the 37 cm given elsewhere are those of a relative). Males only have a few larger suckers. It swallows small animals whole, and has no ink. Weight,
+     * usual and smallest length and both speeds are estimates. Its colours are those of living relatives, as no photo of a living one could be found.
+     */
+    public static final FishBiology DUMBO_OCTOPUS = new FishBiology("Grimpoteuthis discoveryi", 16.0, 15.0, 6.0, 21.0, 0.03, 3.0, 0.4, 1.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.33, 0.17, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CIRRATE);
+
+    /** The bottom of the north-eastern Atlantic, 2600 to 4870 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat DUMBO_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.DEEP_SEA, 0.6), 0.6, 0.1, 0.8, 600, 24, 20.0, 120.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC)
+        .withAtMost(0.25);
+
+    public static final FieldNotes DUMBO_OCTOPUS_NOTES = new FieldNotes(2600, 4870, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * Its length is that of the shell that females make for their eggs, 30 cm at most. Males have none and measure 1.5 to 2 cm; ours reach 2.5 (SeaLifeBase). It eats sea butterflies and other
+     * drifting snails, small fish and crustaceans, all of them too small to be hunted here.
+     * Weight, usual length and both speeds are estimates.
+     */
+    public static final FishBiology GREATER_ARGONAUT = new FishBiology("Argonauta argo", 15.0, 9.0, 1.5, 25.0, 0.05, 3.0, 0.6, 5.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.4, 0.77, 2.5, null).withBody(BodyPlan.ARGONAUT).withSmallMales().withGiants(30.0);
+
+    /** The upper 200 m of all warm and temperate oceans and the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat GREATER_ARGONAUT_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 1.0), 0.5, 0.6, 1.5, 400, 8, 0.5, 20.0, 1,
+        3).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA)
+        .withAtMost(0.2);
+
+    public static final FieldNotes GREATER_ARGONAUT_NOTES = new FieldNotes(0, 200, Food.MOLLUSCS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Up to 15 cm high (MarLIN). It is no jellyfish, stings nobody and swims mouth first with eight rows of tiny combs, which break the light into colours and glow in the dark. It
+     * lives on other comb jellies. One animal is both male and female. Weight, for water in the shape of a melon, both speeds and the usual length are estimates.
+     */
+    public static final FishBiology MELON_COMB_JELLY = new FishBiology("Beroe cucumis", 10.0, 8.0, 2.0, 15.0, 0.1, 3.0, 0.3, 0.5, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.DRIFTING, 0.55, 0.95, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PLANKTON);
+
+    /** The northern Atlantic with the North Sea and the Arctic Ocean, now and then the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat MELON_COMB_JELLY_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.7), 0.6, -0.5, 0.65, 200, 4, 0.5, 40.0, 1,
+        4).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC).withAtMost(0.5);
+
+    public static final FieldNotes MELON_COMB_JELLY_NOTES = new FieldNotes(0, 880, Food.JELLYFISH);
+
+    /**
+     * Mature from 3 cm and up to 8.5 long (SeaLifeBase; Wikipedia); the large ones live in the far north. It flies slowly with two wings and only hastens after the one snail
+     * it eats, the sea butterfly Limacina. One animal is both male and female. Weight, usual length and speeds are estimates.
+     */
+    public static final FishBiology SEA_ANGEL = new FishBiology("Clione limacina", 4.0, 3.5, 1.0, 7.0, 0.03, 3.0, 0.8, 3.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.DRIFTING, 0.33, 0.9, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PLANKTON).withGiants(8.5);
+
+    /** The Arctic Ocean and the cold northern Atlantic, down to 600 m. Its relatives in the Pacific are species of their own by now. How plentiful it is, is an estimate. */
+    public static final Habitat SEA_ANGEL_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.8, -0.5, 0.35, 200, 4, 0.5, 40.0, 2, 6)
+        .nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes SEA_ANGEL_NOTES = new FieldNotes(0, 600, Food.MOLLUSCS);
+
+    /**
+     * Mostly 3 cm and up to 4 (Wikipedia, BOEM). A bubble of air in its stomach carries it, back down, under the surface. It eats men o' war and their relatives and keeps the strongest of
+     * their stinging cells for itself, so that whoever touches it is stung. One animal is both male and female. Weight, speed and group size are estimates.
+     */
+    public static final FishBiology BLUE_SEA_DRAGON = new FishBiology("Glaucus atlanticus", 3.0, 2.8, 1.0, 4.0, 0.02, 3.0, 0.3, 0.3, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.FLOATING, 1.0, 0.06, FishBiology.ONE_COLOUR, null).withTentacles(0.0, Sting.PAINFUL).withBody(BodyPlan.SEA_SLUG);
+
+    /** The surface of temperate and warm oceans, where wind and current carry it together with its prey. How plentiful it is, is an estimate. */
+    public static final Habitat BLUE_SEA_DRAGON_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.5, 0.6, 1.2, 300, 4, 0.0, 1.0, 1, 5)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.4);
+
+    public static final FieldNotes BLUE_SEA_DRAGON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.JELLYFISH);
+
+    /**
+     * A colony of hundreds of tunicates, each some millimetres long, which together make a tube of up to 60 cm, mostly much less (Scripps zooplankton guide). All of them draw water in and
+     * drive it out through the open end. By day it stays as deep as 750 m and at night it comes to the surface. Each animal is both male and female. Weight, usual length, both
+     * speeds and the size of the swarms, which are far larger in truth, are estimates.
+     */
+    public static final FishBiology PYROSOME = new FishBiology("Pyrosoma atlanticum", 25.0, 18.0, 4.0, 45.0, 0.016, 3.0, 0.2, 0.4, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.DEEP_BY_DAY, SwimStyle.DRIFTING, 0.2, 0.01, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PLANKTON).withGiants(60.0);
+
+    /** Open water of all temperate and warm oceans and of the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat PYROSOME_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 1.0), 0.6, 0.45, 1.5, 300, 12, 9.0, 100.0, 2, 6)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.6);
+
+    public static final FieldNotes PYROSOME_NOTES = new FieldNotes(0, 750, Food.PLANKTON);
+
     MoreSpecies()
     {}
 }

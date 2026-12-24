@@ -57,6 +57,8 @@ final class Portrait
     private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8);
     /** The span of a crab whose legs reach out much further than those of others, as a multiple of the width of its shell. */
     private static final Map<String, Double> LONG_LEGS = Map.of("Chionoecetes opilio", 5.3);
+    /** How far the longer arms of a squid put its two ends beyond those of other squids, as a share of its mantle's length. The model turns about its middle, so both ends move. */
+    private static final Map<String, Double> LONG_ARMS = Map.of("Architeuthis dux", 0.33);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
@@ -253,7 +255,7 @@ final class Portrait
             return PRAWN_FEELERS * fish.lengthInBlocks();
         double tusk = fish.isMale() ? TUSKS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
         double antennae = ANTENNAE.getOrDefault(fish.biology().scientificName(), 0.0);
-        return across(fish) / 2.0 + (tusk + antennae) * fish.lengthInBlocks();
+        return halfLength(fish) + (tusk + antennae) * fish.lengthInBlocks();
     }
 
     /** How far it reaches behind that point. */
@@ -261,13 +263,18 @@ final class Portrait
     {
         if (fish.biology().body() == BodyPlan.HORSESHOE_CRAB)
             return HORSESHOE_CRAB_TAIL * fish.lengthInBlocks();
-        return isRay(fish) ? rayTail(fish) * fish.lengthInBlocks() : across(fish) / 2.0;
+        return isRay(fish) ? rayTail(fish) * fish.lengthInBlocks() : halfLength(fish);
     }
 
     private static double across(WildAnimal fish)
     {
         Double legs = LONG_LEGS.get(fish.biology().scientificName());
         return legs == null ? fish.bodyLength() : legs * fish.lengthInBlocks();
+    }
+
+    private static double halfLength(WildAnimal fish)
+    {
+        return across(fish) / 2.0 + LONG_ARMS.getOrDefault(fish.biology().scientificName(), 0.0) * fish.lengthInBlocks();
     }
 
     private static boolean isRay(WildAnimal fish)

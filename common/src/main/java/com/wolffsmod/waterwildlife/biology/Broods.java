@@ -1020,6 +1020,30 @@ public final class Broods
         published(broods, "pig_nosed_turtle", SpawningPlace.LAND, 17.00);
         // Breeds from four to eight years on; nests on sandy beaches in large numbers.
         published(broods, "arrau_turtle", SpawningPlace.LAND, 6.00);
+        // Dunstan et al. 2011: about 15.5 years. The female glues single eggs to rock.
+        published(broods, "chambered_nautilus", SpawningPlace.ROCK, 15.50);
+        // Eggs drift in a mass of jelly. It is thought to live a few years; the age at maturity is an estimate.
+        estimated(broods, "giant_squid", SpawningPlace.OPEN_WATER, 2.00);
+        // Lives one to two years and spawns once; a drifting mass of jelly with up to a million eggs or more.
+        published(broods, "humboldt_squid", SpawningPlace.OPEN_WATER, 1.00);
+        // Nobody has seen its eggs. Both are estimates after other squid of the open sea.
+        guessed(broods, "colossal_squid", SpawningPlace.OPEN_WATER, 3.00);
+        // Digs its nest on tropical beaches. Estimates of the age at maturity run from 9 to 29 years.
+        estimated(broods, "leatherback_turtle", SpawningPlace.LAND, 16.00);
+        // It spawns many times, single eggs into deep water. The age at maturity is an estimate.
+        guessed(broods, "vampire_squid", SpawningPlace.OPEN_WATER, 3.00);
+        // Its relatives lay single eggs on deep-sea corals all year round. The age at maturity is an estimate.
+        guessed(broods, "dumbo_octopus", SpawningPlace.ROCK, 3.00);
+        // The mother carries the eggs in her shell. She grows fast and matures early; the age is an estimate.
+        guessed(broods, "greater_argonaut", SpawningPlace.OPEN_WATER, 0.50);
+        // Sheds eggs and sperm into open water. It lives less than a year; the age at maturity is estimated from that.
+        estimated(broods, "melon_comb_jelly", SpawningPlace.OPEN_WATER, 0.25);
+        // Sheds a drifting ribbon of eggs in spring. The age at maturity is an estimate.
+        estimated(broods, "sea_angel", SpawningPlace.OPEN_WATER, 1.00);
+        // Lays strings of eggs on the remains of its prey and on what else drifts. The age at maturity is an estimate.
+        estimated(broods, "blue_sea_dragon", SpawningPlace.OPEN_WATER, 0.25);
+        // Grows by budding and sets young colonies of four free. The age at maturity is an estimate.
+        estimated(broods, "pyrosome", SpawningPlace.OPEN_WATER, 0.25);
         return Map.copyOf(broods);
     }
 }

@@ -533,6 +533,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.ALLIGATOR_SNAPPING_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alligator_snapping_turtle")));
         sink.register(WildlifeEntities.PIG_NOSED_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pig_nosed_turtle")));
         sink.register(WildlifeEntities.ARRAU_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arrau_turtle")));
+        sink.register(WildlifeEntities.CHAMBERED_NAUTILUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chambered_nautilus")));
+        sink.register(WildlifeEntities.GIANT_SQUID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_squid")));
+        sink.register(WildlifeEntities.HUMBOLDT_SQUID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("humboldt_squid")));
+        sink.register(WildlifeEntities.COLOSSAL_SQUID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("colossal_squid")));
+        sink.register(WildlifeEntities.LEATHERBACK_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("leatherback_turtle")));
+        sink.register(WildlifeEntities.VAMPIRE_SQUID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("vampire_squid")));
+        sink.register(WildlifeEntities.DUMBO_OCTOPUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("dumbo_octopus")));
+        sink.register(WildlifeEntities.GREATER_ARGONAUT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("greater_argonaut")));
+        sink.register(WildlifeEntities.MELON_COMB_JELLY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("melon_comb_jelly")));
+        sink.register(WildlifeEntities.SEA_ANGEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sea_angel")));
+        sink.register(WildlifeEntities.BLUE_SEA_DRAGON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_sea_dragon")));
+        sink.register(WildlifeEntities.PYROSOME.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pyrosome")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

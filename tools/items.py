@@ -43,9 +43,11 @@ FLATFISH = ["atlantic_halibut", "common_sole", "european_flounder", "european_pl
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
+FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
     "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20}
+# Those whose wings nobody would see from the side.
+FROM_THE_FRONT = ["sea_angel"]
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -57,21 +59,25 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["dungeness_crab", "edible_crab", "shore_crab", "snow_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
+TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
 NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
-SQUIDS = ["european_squid"]
+SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid"]
+# Two that carry their shell upright, and two that row with fins.
+SHELLED = ["chambered_nautilus", "greater_argonaut"]
+CIRRATES = ["vampire_squid", "dumbo_octopus"]
+SEA_SLUGS = ["blue_sea_dragon"]
 LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "noble_crayfish", "common_prawn", "antarctic_krill"]
 CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
 SCALLOPS = ["great_scallop"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
-# These give no meat, are drawn upright and are translucent.
-JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
+# These give no meat, are drawn upright and are translucent. The last three are none, but drift like them.
+JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel"]
 
 
 class Version:
@@ -159,18 +165,18 @@ def in_bucket(name, look=""):
 
 
 def jellyfish(name, size, below):
-    """A jellyfish upright and a little from above, so that the marks of its bell show, with as much of what hangs from it as
+    """A jellyfish upright and a little from above, so that the marks of its bell show, or all of one without a bell, with as much of what hangs from it as
     `below` tells, as a share of the width of the bell."""
     pitch = 25
     model = preview.Model(name)
-    bell = [matrix[:3, :3] @ point + matrix[:3, 3] for bone, matrix in model.pose(None, 0).items() if bone == "bell" or bone.startswith("lobe_") for points, _ in model.bones[bone].polys for point in points]
+    bell = [matrix[:3, :3] @ point + matrix[:3, 3] for bone, matrix in model.pose(None, 0).items() if bone == "bell" or bone.startswith("lobe_") or "bell" not in model.bones for points, _ in model.bones[bone].polys for point in points]
     low, high = np.min(bell, axis=0), np.max(bell, axis=0)
     width = max(high[0] - low[0], high[2] - low[2])
     upwards = np.array([point[1] * np.cos(np.radians(pitch)) + abs(point[0]) * np.sin(np.radians(pitch)) * side for point in bell for side in (-1, 1)])
     bottom, top = min(upwards.min(), low[1] - below * width), upwards.max()
     centre = np.array([0, (bottom + top) / 2 / np.cos(np.radians(pitch)), (low[2] + high[2]) / 2])
     scale = 0.96 * LARGE / max(width, top - bottom)
-    black, white = (np.asarray(preview.render(model, 0, pitch, scale=scale, size=(LARGE, LARGE), centre=centre, background=(shade,) * 3, heading=90)).astype(float) for shade in (0, 255))
+    black, white = (np.asarray(preview.render(model, 90 if name in FROM_THE_FRONT else 0, pitch, scale=scale, size=(LARGE, LARGE), centre=centre, background=(shade,) * 3, heading=0 if name in FROM_THE_FRONT else 90)).astype(float) for shade in (0, 255))
     # What lies behind shows how much it covers. In a slot nobody would see jelly as clear as in the sea.
     cover = 1 - (white - black).mean(axis=2, keepdims=True) / 255
     colour = black / np.maximum(cover, 0.02)
@@ -400,7 +406,7 @@ def animal_pictures(name):
             icon.save(folder / f"{name}_bucket{look}.png")
         return
     for look in looks(name):
-        fish(name, SIZE, -35, look).save(folder / f"{name}{look}.png")
+        fish(name, SIZE, 0 if name in SHELLED else -35, look).save(folder / f"{name}{look}.png")
         in_bucket(name, look).save(folder / f"{name}_bucket{look}.png")
 
 
@@ -465,7 +471,7 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + SHELLED + CIRRATES + SEA_SLUGS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})

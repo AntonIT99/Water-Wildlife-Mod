@@ -23,8 +23,9 @@ class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
-    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish",
-        "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm", "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle");
+    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "alpine_newt", "great_crested_newt",
+        "noble_crayfish", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm", "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle",
+        "arrau_turtle");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
     /** They have no other movement than to feel about, with arms, spines or feelers. */
@@ -172,7 +173,9 @@ class PlaybackTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",
         "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "european_lobster,jet", "european_spiny_lobster,jet", "common_hermit_crab,hide",
         "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book",
-        "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book"})
+        "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book",
+        "giant_squid,jet", "humboldt_squid,jet", "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet", "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book",
+        "pyrosome,book"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

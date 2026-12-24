@@ -499,6 +499,18 @@ machines: just vanilla waters that feel alive.
 | Alligator snapping turtle, *Macrochelys temminckii* | Rivers and swamps of the southern United States, lies in wait on the bottom | Shell 18–80 cm |
 | Pig-nosed turtle, *Carettochelys insculpta* | Rivers and lakes of New Guinea and northern Australia | Shell 14–57 cm |
 | Arrau turtle, *Podocnemis expansa* | Large jungle rivers and lakes of South America, basks on the bank | Shell 38–109 cm |
+| Chambered nautilus, *Nautilus pompilius* | Warm Indo-Pacific, deep by day and higher at night | Shell 8–22 cm |
+| Giant squid, *Architeuthis dux* | Deep cool to lukewarm oceans, very rare; prey of sperm whales | 50–225 cm without its arms |
+| Humboldt squid, *Dosidicus gigas* | Temperate to warm eastern Pacific, in shoals, near the surface at night | 20–120 cm without its arms |
+| Colossal squid, *Mesonychoteuthis hamiltoni* | Deep icy oceans around Antarctica, very rare; prey of sperm whales | 60–250 cm without its arms |
+| Leatherback turtle, *Dermochelys coriacea* | Cold to warm seas, eats jellyfish, comes up for air | Shell 100–213 cm |
+| Vampire squid, *Vampyroteuthis infernalis* | Deep temperate to warm oceans; glows | 8–30 cm |
+| Dumbo octopus, *Grimpoteuthis discoveryi* | Bottom of the deep eastern Atlantic | 6–21 cm |
+| Greater argonaut, *Argonauta argo* | Lukewarm and warm seas, near the surface; tiny males without a shell | Shell to 30 cm, males 1.5–2.5 cm |
+| Melon comb jelly, *Beroe cucumis* | Icy to temperate northern seas; harmless, glows | 2–15 cm |
+| Sea angel, *Clione limacina* | Icy and cold northern seas, in small swarms | 1–8.5 cm |
+| Blue sea dragon, *Glaucus atlanticus* | Surface of lukewarm and warm seas; painful sting | 1–4 cm |
+| Pyrosome, *Pyrosoma atlanticum* | Temperate to warm deep seas; near the surface at night, glows | 4–60 cm |
 
 More are on the way.
 

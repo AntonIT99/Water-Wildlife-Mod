@@ -247,6 +247,9 @@
     "blue_green_chromis": {
       "trigger": "minecraft:impossible"
     },
+    "blue_sea_dragon": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_shark": {
       "trigger": "minecraft:impossible"
     },
@@ -319,6 +322,9 @@
     "cardinalfish": {
       "trigger": "minecraft:impossible"
     },
+    "chambered_nautilus": {
+      "trigger": "minecraft:impossible"
+    },
     "chanchito": {
       "trigger": "minecraft:impossible"
     },
@@ -362,6 +368,9 @@
       "trigger": "minecraft:impossible"
     },
     "colorado_pikeminnow": {
+      "trigger": "minecraft:impossible"
+    },
+    "colossal_squid": {
       "trigger": "minecraft:impossible"
     },
     "common_barbel": {
@@ -473,6 +482,9 @@
       "trigger": "minecraft:impossible"
     },
     "devils_hole_pupfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "dumbo_octopus": {
       "trigger": "minecraft:impossible"
     },
     "dungeness_crab": {
@@ -643,6 +655,9 @@
     "giant_snakehead": {
       "trigger": "minecraft:impossible"
     },
+    "giant_squid": {
+      "trigger": "minecraft:impossible"
+    },
     "giant_trevally": {
       "trigger": "minecraft:impossible"
     },
@@ -697,6 +712,9 @@
     "greater_amberjack": {
       "trigger": "minecraft:impossible"
     },
+    "greater_argonaut": {
+      "trigger": "minecraft:impossible"
+    },
     "greater_blue_ringed_octopus": {
       "trigger": "minecraft:impossible"
     },
@@ -746,6 +764,9 @@
       "trigger": "minecraft:impossible"
     },
     "huchen": {
+      "trigger": "minecraft:impossible"
+    },
+    "humboldt_squid": {
       "trigger": "minecraft:impossible"
     },
     "humpback_anglerfish": {
@@ -821,6 +842,9 @@
       "trigger": "minecraft:impossible"
     },
     "leafy_seadragon": {
+      "trigger": "minecraft:impossible"
+    },
+    "leatherback_turtle": {
       "trigger": "minecraft:impossible"
     },
     "leopard_grouper": {
@@ -902,6 +926,9 @@
       "trigger": "minecraft:impossible"
     },
     "mekong_giant_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "melon_comb_jelly": {
       "trigger": "minecraft:impossible"
     },
     "mexican_hogfish": {
@@ -1078,6 +1105,9 @@
     "purple_spotted_gudgeon": {
       "trigger": "minecraft:impossible"
     },
+    "pyrosome": {
+      "trigger": "minecraft:impossible"
+    },
     "queen_angelfish": {
       "trigger": "minecraft:impossible"
     },
@@ -1175,6 +1205,9 @@
       "trigger": "minecraft:impossible"
     },
     "schneider": {
+      "trigger": "minecraft:impossible"
+    },
+    "sea_angel": {
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
@@ -1373,6 +1406,9 @@
       "trigger": "minecraft:impossible"
     },
     "upside_down_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "vampire_squid": {
       "trigger": "minecraft:impossible"
     },
     "veiled_anglemouth": {

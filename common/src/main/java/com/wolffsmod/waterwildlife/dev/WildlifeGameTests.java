@@ -1256,6 +1256,27 @@ public final class WildlifeGameTests
         helper.succeedWhen(() -> helper.assertTrue(whale.catches() > 0, "It has caught nothing after " + whale.strikes() + " strikes"));
     }
 
+    /** Jellyfish drift and never flee, but only what lives on them takes them. Squid are for sperm whales, which leave fish alone. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aLeatherbackCatchesAJellyfish(GameTestHelper helper)
+    {
+        WildSpecies leatherback = species("leatherback_turtle");
+        WildSpecies whale = species("sperm_whale");
+        helper.assertTrue(!leatherback.eats(150.0, species("atlantic_herring"), 30.0), "A leatherback hunts fish");
+        helper.assertTrue(!leatherback.eats(150.0, species("blue_sea_dragon"), 4.5), "A leatherback eats sea slugs");
+        helper.assertTrue(!species("european_seabass").eats(70.0, species("moon_jellyfish"), 10.0), "A seabass eats jellyfish");
+        helper.assertTrue(whale.eats(1100.0, species("giant_squid"), 170.0) && whale.eats(1100.0, species("colossal_squid"), 200.0), "A sperm whale leaves the great squids alone");
+        helper.assertTrue(!whale.eats(1100.0, species("atlantic_bluefin_tuna"), 200.0), "A sperm whale hunts tuna");
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        WildAnimal turtle = add(level, leatherback, helper.absoluteVec(new Vec3(5.5, 3.0, 10.5)), 110.0);
+        turtle.breathe();
+        for (int i = 0; i < 6; i++)
+            add(level, species("moon_jellyfish"), helper.absoluteVec(new Vec3(14.5, 3.5, 8.0 + i)), 20.0);
+        helper.onEachTick(() -> level.getEntitiesOfClass(WildAnimal.class, bounds(helper)).forEach(animal -> animal.setNoActionTime(0)));
+        helper.succeedWhen(() -> helper.assertTrue(turtle.catches() > 0, "It has caught nothing after " + turtle.strikes() + " strikes"));
+    }
+
     /** From leaves two blocks above the water, by day. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void anArcherfishShootsInsectsOffLeaves(GameTestHelper helper)

@@ -1381,6 +1381,39 @@ public final class WildlifeItems
     public static final Supplier<Item> ARRAU_TURTLE_SPAWN_EGG = ItemRegistry.spawnEgg("arrau_turtle_spawn_egg", WildlifeEntities.ARRAU_TURTLE, Species.ARRAU_TURTLE.scientificName(), 0x55503F,
         0xD9B84A);
 
+    public static final Supplier<Item> CHAMBERED_NAUTILUS_SPAWN_EGG = ItemRegistry.spawnEgg("chambered_nautilus_spawn_egg", WildlifeEntities.CHAMBERED_NAUTILUS,
+        Species.CHAMBERED_NAUTILUS.scientificName(), 0xF1E8D8, 0x9C4424);
+
+    public static final Supplier<Item> GIANT_SQUID_SPAWN_EGG = ItemRegistry.spawnEgg("giant_squid_spawn_egg", WildlifeEntities.GIANT_SQUID, Species.GIANT_SQUID.scientificName(), 0x9E3A2C, 0xD9A79A);
+
+    public static final Supplier<Item> HUMBOLDT_SQUID_SPAWN_EGG = ItemRegistry.spawnEgg("humboldt_squid_spawn_egg", WildlifeEntities.HUMBOLDT_SQUID, Species.HUMBOLDT_SQUID.scientificName(), 0x8E2A22,
+        0xE0B8A8);
+
+    public static final Supplier<Item> COLOSSAL_SQUID_SPAWN_EGG = ItemRegistry.spawnEgg("colossal_squid_spawn_egg", WildlifeEntities.COLOSSAL_SQUID, Species.COLOSSAL_SQUID.scientificName(), 0xA6483C,
+        0xE7C7B4);
+
+    public static final Supplier<Item> LEATHERBACK_TURTLE_SPAWN_EGG = ItemRegistry.spawnEgg("leatherback_turtle_spawn_egg", WildlifeEntities.LEATHERBACK_TURTLE,
+        Species.LEATHERBACK_TURTLE.scientificName(), 0x23282E, 0xC9CBC8);
+
+    public static final Supplier<Item> VAMPIRE_SQUID_SPAWN_EGG = ItemRegistry.spawnEgg("vampire_squid_spawn_egg", WildlifeEntities.VAMPIRE_SQUID, Species.VAMPIRE_SQUID.scientificName(), 0x4A1512,
+        0x6FB6E8);
+
+    public static final Supplier<Item> DUMBO_OCTOPUS_SPAWN_EGG = ItemRegistry.spawnEgg("dumbo_octopus_spawn_egg", WildlifeEntities.DUMBO_OCTOPUS, Species.DUMBO_OCTOPUS.scientificName(), 0xD8CBD6,
+        0x7D5569);
+
+    public static final Supplier<Item> GREATER_ARGONAUT_SPAWN_EGG = ItemRegistry.spawnEgg("greater_argonaut_spawn_egg", WildlifeEntities.GREATER_ARGONAUT, Species.GREATER_ARGONAUT.scientificName(),
+        0xF3EDE0, 0xB5533F);
+
+    public static final Supplier<Item> MELON_COMB_JELLY_SPAWN_EGG = ItemRegistry.spawnEgg("melon_comb_jelly_spawn_egg", WildlifeEntities.MELON_COMB_JELLY, Species.MELON_COMB_JELLY.scientificName(),
+        0xE8C4CE, 0x7FE0D0);
+
+    public static final Supplier<Item> SEA_ANGEL_SPAWN_EGG = ItemRegistry.spawnEgg("sea_angel_spawn_egg", WildlifeEntities.SEA_ANGEL, Species.SEA_ANGEL.scientificName(), 0xDCE9EE, 0xF08A3C);
+
+    public static final Supplier<Item> BLUE_SEA_DRAGON_SPAWN_EGG = ItemRegistry.spawnEgg("blue_sea_dragon_spawn_egg", WildlifeEntities.BLUE_SEA_DRAGON, Species.BLUE_SEA_DRAGON.scientificName(),
+        0x2F5FC4, 0xDDE6EE);
+
+    public static final Supplier<Item> PYROSOME_SPAWN_EGG = ItemRegistry.spawnEgg("pyrosome_spawn_egg", WildlifeEntities.PYROSOME, Species.PYROSOME.scientificName(), 0xE3A9A4, 0x4FE3D2);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1577,6 +1610,8 @@ public final class WildlifeItems
             GREAT_SCALLOP_SPAWN_EGG, COMMON_CARP_SPAWN_EGG, ATLANTIC_BLUE_MARLIN_SPAWN_EGG, BLOBFISH_SPAWN_EGG, PACIFIC_BARRELEYE_SPAWN_EGG, COMMON_SOLE_SPAWN_EGG, OCEANIC_WHITETIP_SHARK_SPAWN_EGG,
             SAND_TIGER_SHARK_SPAWN_EGG, ZEBRA_SHARK_SPAWN_EGG, TROPICAL_TWO_WING_FLYINGFISH_SPAWN_EGG, PILOT_FISH_SPAWN_EGG, NORTHERN_RED_SNAPPER_SPAWN_EGG, COMMON_PLECO_SPAWN_EGG,
             WEST_INDIAN_MANATEE_SPAWN_EGG, AMAZON_RIVER_DOLPHIN_SPAWN_EGG, GANGES_RIVER_DOLPHIN_SPAWN_EGG, CHINESE_GIANT_SALAMANDER_SPAWN_EGG, HELLBENDER_SPAWN_EGG, OLM_SPAWN_EGG,
-            CHINESE_SOFTSHELL_TURTLE_SPAWN_EGG, AFRICAN_SOFTSHELL_TURTLE_SPAWN_EGG, ALLIGATOR_SNAPPING_TURTLE_SPAWN_EGG, PIG_NOSED_TURTLE_SPAWN_EGG, ARRAU_TURTLE_SPAWN_EGG);
+            CHINESE_SOFTSHELL_TURTLE_SPAWN_EGG, AFRICAN_SOFTSHELL_TURTLE_SPAWN_EGG, ALLIGATOR_SNAPPING_TURTLE_SPAWN_EGG, PIG_NOSED_TURTLE_SPAWN_EGG, ARRAU_TURTLE_SPAWN_EGG,
+            CHAMBERED_NAUTILUS_SPAWN_EGG, GIANT_SQUID_SPAWN_EGG, HUMBOLDT_SQUID_SPAWN_EGG, COLOSSAL_SQUID_SPAWN_EGG, LEATHERBACK_TURTLE_SPAWN_EGG, VAMPIRE_SQUID_SPAWN_EGG, DUMBO_OCTOPUS_SPAWN_EGG,
+            GREATER_ARGONAUT_SPAWN_EGG, MELON_COMB_JELLY_SPAWN_EGG, SEA_ANGEL_SPAWN_EGG, BLUE_SEA_DRAGON_SPAWN_EGG, PYROSOME_SPAWN_EGG);
     }
 }
