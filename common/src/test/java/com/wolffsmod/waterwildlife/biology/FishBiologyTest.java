@@ -1089,4 +1089,32 @@ class FishBiologyTest
             assertTrue(crustacean.body().isCrustacean() && crustacean.body().fleesBackwards());
         assertTrue(Species.NOBLE_CRAYFISH.body().walksOnLand() && !Species.COMMON_PRAWN.body().walksOnLand());
     }
+
+    /** Weights follow the length-weight relationships of FishBase. */
+    @Test
+    void animalsOfTheCoolCoastsWeighWhatTheyShould()
+    {
+        assertEquals(0.1479, Species.SOUTHERN_BLUE_DEVIL.massKilograms(26.0), 0.003);
+        assertEquals(0.06395, Species.SENATOR_WRASSE.massKilograms(17.0), 0.0013);
+        assertEquals(15.33, Species.SPOTTED_WOBBEGONG.massKilograms(130.0), 0.31);
+        assertEquals(0.2755, Species.KING_GEORGE_WHITING.massKilograms(35.0), 0.0055);
+        assertEquals(0.08364, Species.MADO.massKilograms(16.0), 0.0017);
+        assertEquals(0.04497, Species.PINECONEFISH.massKilograms(13.0), 0.0009);
+        assertEquals(0.9647, Species.BARRED_KNIFEJAW.massKilograms(36.0), 0.019);
+        assertEquals(0.09902, Species.PACIFIC_SAURY.massKilograms(29.0), 0.002);
+        assertEquals(1.305, Species.OLIVE_FLOUNDER.massKilograms(50.0), 0.026);
+        assertEquals(0.132, Species.THREADSAIL_FILEFISH.massKilograms(18.0), 0.0026);
+        assertTrue(Species.KING_GEORGE_WHITING.massKilograms(72.0) < 4.81);
+        assertTrue(Species.BARRED_KNIFEJAW.massKilograms(80.0) < 6.41);
+        assertTrue(Species.PACIFIC_SAURY.massKilograms(40.0) < 0.181);
+        assertTrue(Species.OLIVE_FLOUNDER.massKilograms(103.0) < 9.11);
+    }
+
+    @Test
+    void grownMalesOfTheCoolCoastsLookDifferent()
+    {
+        assertTrue(Species.SENATOR_WRASSE.isMale(24.0) && !Species.SENATOR_WRASSE.isMale(17.0));
+        assertTrue(Species.BARRED_KNIFEJAW.isMale(60.0) && !Species.BARRED_KNIFEJAW.isMale(36.0));
+        assertTrue(Species.THREADSAIL_FILEFISH.isMale(25.0) && !Species.THREADSAIL_FILEFISH.isMale(18.0));
+    }
 }

@@ -408,6 +408,16 @@ machines: just vanilla waters that feel alive.
 | Alpine newt, *Ichthyosaura alpestris* | Clear ponds and lakes, comes up for air and ashore on rainy nights | 7–12 cm |
 | European pond turtle, *Emys orbicularis* | Temperate ponds and swamps, basks on the bank | Shell 7–20 cm |
 | Red starfish, *Echinaster sepositus* | Lukewarm coasts and seas, on the bottom | 6–30 cm across |
+| Southern blue devil, *Paraplesiops meleagris* | Temperate rocky reefs of southern Australia | 10–33 cm |
+| Senator wrasse, *Pictilabrus laticlavius* | Temperate weedy reefs of southern Australia | 6–30 cm |
+| Spotted wobbegong, *Orectolobus maculatus* | Bottom of temperate seas in southern Australia, at night | 35–170 cm |
+| King George whiting, *Sillaginodes punctatus* | Temperate coasts of southern Australia, near the bottom | 12–60 cm |
+| Mado, *Atypichthys strigatus* | Temperate reefs and harbours of southern Australia | 5–25 cm |
+| Pineconefish, *Monocentris japonica* | Temperate and lukewarm reefs of Japan and the Indo-Pacific | 4–17 cm |
+| Barred knifejaw, *Oplegnathus fasciatus* | Temperate rocky coasts of Japan and Korea | 8–65 cm |
+| Pacific saury, *Cololabis saira* | Open cold to temperate North Pacific, near the surface | 10–36 cm |
+| Olive flounder, *Paralichthys olivaceus* | Sandy bottoms of temperate seas around Japan and Korea | 15–85 cm |
+| Threadsail filefish, *Stephanolepis cirrhifer* | Temperate coasts of Japan and Korea, near the bottom | 5–30 cm |
 
 More are on the way.
 

@@ -395,6 +395,16 @@
 | Alpine newt, *Ichthyosaura alpestris* | Ponds, lakes and swamps of cold and temperate climates, also high up | 7–12 cm, mostly around 9; the small ones are males | Alone or in twos and threes; walks over the bottom, comes up for air, and goes ashore on rainy nights. Drops nothing and does not take the hook |
 | European pond turtle, *Emys orbicularis* | Ponds, swamps and slow rivers of temperate climates | Shell 7–20 cm, mostly around 14 | Alone or in pairs; comes up for air, basks on the bank by day in fair weather, and crawls back into the water when someone approaches. Drops nothing and does not take the hook |
 | Red starfish, *Echinaster sepositus* | Coasts and seas of lukewarm oceans | 6–20 cm across, rarely to 30, mostly around 15 | Alone or in twos; creeps over the bottom at a few centimetres a minute. Nothing hunts it and nothing frightens it |
+| Southern blue devil, *Paraplesiops meleagris* | Rocky reefs and caves of temperate seas in southern Australia | 10–33 cm, rarely to 36, mostly around 26 | Alone, hovering in cover |
+| Senator wrasse, *Pictilabrus laticlavius* | Weedy reefs of temperate seas in southern Australia | 6–30 cm, mostly around 17 | Alone or in twos and threes; males green with a purple stripe |
+| Spotted wobbegong, *Orectolobus maculatus* | Bottom of temperate seas in southern Australia | 35–170 cm, mostly around 130 | Alone; lies in wait for fish, active at night, bites if provoked |
+| King George whiting, *Sillaginodes punctatus* | Seagrass and sand of temperate coasts in southern Australia | 12–60 cm, rarely to 72, mostly around 35 | In small shoals near the bottom |
+| Mado, *Atypichthys strigatus* | Reefs and harbours of temperate seas in southern Australia | 5–25 cm, mostly around 16 | In shoals |
+| Pineconefish, *Monocentris japonica* | Rocky reefs of temperate and lukewarm seas, Japan and the Indo-Pacific | 4–17 cm, mostly around 13 | In small groups, hovering in cover; its jaw glows |
+| Barred knifejaw, *Oplegnathus fasciatus* | Rocky coasts of temperate seas around Japan | 8–65 cm, rarely to 80, mostly around 36 | In small groups, large ones alone; old males lose their bars |
+| Pacific saury, *Cololabis saira* | Open cold to temperate North Pacific, near the surface | 10–36 cm, rarely to 40, mostly around 29 | In large shoals; leaps out of the water in fright |
+| Olive flounder, *Paralichthys olivaceus* | Sandy bottoms of temperate seas around Japan | 15–85 cm, rarely to 103, mostly around 50 | Alone; lies in wait for fish |
+| Threadsail filefish, *Stephanolepis cirrhifer* | Coasts of temperate seas around Japan | 5–30 cm, mostly around 18 | In small groups near the bottom |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -136,6 +136,9 @@
     "barramundi": {
       "trigger": "minecraft:impossible"
     },
+    "barred_knifejaw": {
+      "trigger": "minecraft:impossible"
+    },
     "barrel_jellyfish": {
       "trigger": "minecraft:impossible"
     },
@@ -652,6 +655,9 @@
     "kelp_greenling": {
       "trigger": "minecraft:impossible"
     },
+    "king_george_whiting": {
+      "trigger": "minecraft:impossible"
+    },
     "klunzingers_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -713,6 +719,9 @@
       "trigger": "minecraft:impossible"
     },
     "mackerel_icefish": {
+      "trigger": "minecraft:impossible"
+    },
+    "mado": {
       "trigger": "minecraft:impossible"
     },
     "mahi_mahi": {
@@ -808,6 +817,9 @@
     "old_wife": {
       "trigger": "minecraft:impossible"
     },
+    "olive_flounder": {
+      "trigger": "minecraft:impossible"
+    },
     "orca": {
       "trigger": "minecraft:impossible"
     },
@@ -832,6 +844,9 @@
     "pacific_sardine": {
       "trigger": "minecraft:impossible"
     },
+    "pacific_saury": {
+      "trigger": "minecraft:impossible"
+    },
     "painted_comber": {
       "trigger": "minecraft:impossible"
     },
@@ -845,6 +860,9 @@
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
+      "trigger": "minecraft:impossible"
+    },
+    "pineconefish": {
       "trigger": "minecraft:impossible"
     },
     "pink_salmon": {
@@ -964,6 +982,9 @@
     "sea_goldie": {
       "trigger": "minecraft:impossible"
     },
+    "senator_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
     "sergeant_major": {
       "trigger": "minecraft:impossible"
     },
@@ -1024,6 +1045,9 @@
     "sooty_grunter": {
       "trigger": "minecraft:impossible"
     },
+    "southern_blue_devil": {
+      "trigger": "minecraft:impossible"
+    },
     "southern_stingray": {
       "trigger": "minecraft:impossible"
     },
@@ -1046,6 +1070,9 @@
       "trigger": "minecraft:impossible"
     },
     "spotted_saratoga": {
+      "trigger": "minecraft:impossible"
+    },
+    "spotted_wobbegong": {
       "trigger": "minecraft:impossible"
     },
     "stoplight_parrotfish": {
@@ -1073,6 +1100,9 @@
       "trigger": "minecraft:impossible"
     },
     "thornback_ray": {
+      "trigger": "minecraft:impossible"
+    },
+    "threadsail_filefish": {
       "trigger": "minecraft:impossible"
     },
     "three_spined_stickleback": {

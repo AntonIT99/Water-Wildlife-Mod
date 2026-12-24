@@ -1215,4 +1215,23 @@ class EcologyTest
             assertTrue(salt.suits(WaterKind.SEA, 0.7) && !salt.suits(WaterKind.RIVER, 0.7) && !salt.suits(WaterKind.SEA, 0.0));
         assertTrue(Species.ALPINE_NEWT_HABITAT.suits(WaterKind.STILL, 0.0) && !Species.EUROPEAN_POND_TURTLE_HABITAT.suits(WaterKind.STILL, 0.0));
     }
+
+    @Test
+    void moreAnimalsOfTheCoolCoastsKeepToTheirSeas()
+    {
+        for (Habitat habitat : List.of(Species.SOUTHERN_BLUE_DEVIL_HABITAT, Species.SENATOR_WRASSE_HABITAT, Species.KING_GEORGE_WHITING_HABITAT, Species.MADO_HABITAT, Species.BARRED_KNIFEJAW_HABITAT,
+            Species.OLIVE_FLOUNDER_HABITAT, Species.THREADSAIL_FILEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+        }
+        for (Habitat habitat : List.of(Species.SPOTTED_WOBBEGONG_HABITAT, Species.PINECONEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+        assertTrue(Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) || Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertTrue(Species.MADO_HABITAT.isNativeTo(Set.of(Realm.SOUTHERN_AUSTRALIA)) && !Species.MADO_HABITAT.isNativeTo(Set.of(Realm.NORTHWEST_PACIFIC)));
+    }
 }

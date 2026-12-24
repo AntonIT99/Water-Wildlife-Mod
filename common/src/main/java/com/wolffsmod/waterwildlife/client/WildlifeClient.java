@@ -442,6 +442,16 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.ALPINE_NEWT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alpine_newt")));
         sink.register(WildlifeEntities.EUROPEAN_POND_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_pond_turtle")));
         sink.register(WildlifeEntities.RED_STARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_starfish")));
+        sink.register(WildlifeEntities.SOUTHERN_BLUE_DEVIL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("southern_blue_devil")));
+        sink.register(WildlifeEntities.SENATOR_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("senator_wrasse")));
+        sink.register(WildlifeEntities.SPOTTED_WOBBEGONG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spotted_wobbegong")));
+        sink.register(WildlifeEntities.KING_GEORGE_WHITING.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("king_george_whiting")));
+        sink.register(WildlifeEntities.MADO.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mado")));
+        sink.register(WildlifeEntities.PINECONEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pineconefish")));
+        sink.register(WildlifeEntities.BARRED_KNIFEJAW.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("barred_knifejaw")));
+        sink.register(WildlifeEntities.PACIFIC_SAURY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_saury")));
+        sink.register(WildlifeEntities.OLIVE_FLOUNDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("olive_flounder")));
+        sink.register(WildlifeEntities.THREADSAIL_FILEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("threadsail_filefish")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

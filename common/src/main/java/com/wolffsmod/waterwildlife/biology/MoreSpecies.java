@@ -1659,6 +1659,150 @@ public class MoreSpecies
 
     public static final FieldNotes RED_STARFISH_NOTES = new FieldNotes(0, 250, Food.INVERTEBRATES);
 
+    /**
+     * FishBase, species 14591: 33 cm; a monitoring programme in South Australia (AMSA 2024) names 36. Length-weight relationship is FishBase's from
+     * related species. It lives for up to 59 years (Saunders et al. 2010) on some 33 m of reef (Bryars 2011). By day it shelters in caves. A species that is active at
+     * night lies on the bottom by day, which this one does not, so ours hovers in its cover always. Usual and smallest length, speeds and that it lives alone are estimates. The sexes
+     * look alike.
+     */
+    public static final FishBiology SOUTHERN_BLUE_DEVIL = new FishBiology("Paraplesiops meleagris", 28.0, 26.0, 10.0, 33.0, 0.00468, 3.18, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.19, 0.23, FishBiology.ONE_COLOUR, null).withGiants(36.0);
+
+    /** Caves and ledges of rocky reefs in southern Australia. How plentiful it is, is an estimate. */
+    public static final Habitat SOUTHERN_BLUE_DEVIL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.35), 0.75, 0.35, 0.65, 200, 3, 2.0, 45.0, 1, 1)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes SOUTHERN_BLUE_DEVIL_NOTES = new FieldNotes(3, 40, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Fishes of Australia, Australian Museum: up to 30 cm; FishBase's length-weight relationship, from related species. All mature as females in their first year and turn
+     * into males in their second to fifth (Fishes of Australia). It names no length for that, so ours is an estimate, as are usual and smallest length, that it is active by day
+     * as other wrasses are, speeds and group size.
+     */
+    public static final FishBiology SENATOR_WRASSE = new FishBiology("Pictilabrus laticlavius", 20.0, 17.0, 6.0, 30.0, 0.01230, 3.02, 0.8, 7.0, 20.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.13, 0.2, 20.0, null);
+
+    /** Weedy rocky reefs of southern Australia, down to 40 m. How plentiful it is, is an estimate. */
+    public static final Habitat SENATOR_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.6), 0.9, 0.35, 0.65, 150, 2, 1.0, 40.0, 1, 3)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes SENATOR_WRASSE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, 40, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * The Australian conservation advice counts lengths up to 170 cm as reliable and reports of 300 as unverified, so ours ends at 170, not at the 320 of FishBase, species 758.
+     * Born at 21 cm, mature at about 125 (Huveneers 2007). Length-weight relationship is FishBase's from related species. Eats mostly bony fish, and octopuses and small sharks and rays
+     * (Huveneers et al. 2007). Active by night. It bites people who step on it or provoke it. Usual and smallest length, speeds and all numbers of the hunt are estimates.
+     * The sexes look alike.
+     */
+    public static final FishBiology SPOTTED_WOBBEGONG = new FishBiology("Orectolobus maculatus", 150.0, 130.0, 35.0, 170.0, 0.00389, 3.12, 0.4, 2.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.18, 0.03, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.006, 0.3, 0.7)).withDefence(Defence.BITES);
+
+    /** Reefs, piers and sand of southern Australia, from tide pools to 248 m. How plentiful it is, is an estimate. */
+    public static final Habitat SPOTTED_WOBBEGONG_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.2), 0.7, 0.35, 0.8, 300, 2, 1.0,
+        60.0, 1, 1).nativeTo(Realm.SOUTHERN_AUSTRALIA).withAtMost(0.25);
+
+    public static final FieldNotes SPOTTED_WOBBEGONG_NOTES = new FieldNotes(0, 248, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * FishBase, species 8489: 35 cm common, 72 the longest, 4.8 kg, mature at 34, up to 15 years old; the length-weight relationship is its estimate from related
+     * species. Those above 60 are rare here. That it is active by day, smallest length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology KING_GEORGE_WHITING = new FishBiology("Sillaginodes punctatus", 40.0, 35.0, 12.0, 60.0, 0.00501, 3.07, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.106, FishBiology.ONE_COLOUR, null).withGiants(72.0);
+
+    /** Seagrass, sand and beaches of southern Australia, 2 to 200 m deep, mostly above 18. How plentiful it is, is an estimate. */
+    public static final Habitat KING_GEORGE_WHITING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.9, 0.35, 0.65, 150, 2, 1.0, 40.0, 2, 8)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes KING_GEORGE_WHITING_NOTES = new FieldNotes(2, 200, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
+
+    /**
+     * FishBase, species 52460: 18 cm common, 25 the longest; the length-weight relationship is its estimate from related species. Lives in schools and takes mainly plankton, but
+     * also what others stir up from the ground (Wikipedia after Glasby and Kingsford 1994). That it is active by day, smallest length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology MADO = new FishBiology("Atypichthys strigatus", 18.0, 16.0, 5.0, 25.0, 0.02042, 3.00, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.14, 0.227, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs, harbours and jetties of south-eastern Australia. How plentiful it is, is an estimate. */
+    public static final Habitat MADO_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.95, 0.35, 0.65, 100, 2, 0.8, 30.0, 4, 14)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes MADO_NOTES = new FieldNotes(0, 55, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase, species 8183: 17 cm the longest, 12 without the tail fin common; the length-weight relationship is its estimate from related species. By day it keeps to caves and ledges, by
+     * night it feeds, in schools. A species that is active at night lies on the bottom by day, which this one does not, so ours hovers always. Smallest length, speeds
+     * and group size are estimates. The sexes look alike.
+     */
+    public static final FishBiology PINECONEFISH = new FishBiology("Monocentris japonica", 13.0, 13.0, 4.0, 17.0, 0.01995, 3.01, 0.4, 4.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.32, 0.22, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * Ledges and caves of rocky reefs, grown ones 20 to 200 m deep. Since it was divided in 2022, some of the fish of southern waters may be another species, so ours
+     * keeps to the warm Indo-Pacific and Japan. How plentiful it is, is an estimate.
+     */
+    public static final Habitat PINECONEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.25, WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.3), 0.75, 0.4, 0.85, 200, 5, 4.0, 80.0, 3,
+        8).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.INDO_PACIFIC);
+
+    public static final FieldNotes PINECONEFISH_NOTES = new FieldNotes(1, 300, Food.PLANKTON);
+
+    /**
+     * FishBase, species 6532: 80 cm and 6.4 kg; the length-weight relationship is its estimate from related species. Japanese anglers' guides (Honda, ANA) call 60 cm
+     * grown. Young and females have seven black bars. Males lose them with age and end silver grey with a black mouth, for which no source names a length, so ours is an estimate, as are usual and
+     * smallest
+     * length, that it is active by day, speeds and shoal size.
+     */
+    public static final FishBiology BARRED_KNIFEJAW = new FishBiology("Oplegnathus fasciatus", 40.0, 36.0, 8.0, 65.0, 0.01995, 3.01, 0.8, 7.0, 45.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.146, 0.22, 48.0, null).withGiants(80.0).withHeaviest(6.4);
+
+    /** Rocky reefs from Japan and Korea to Taiwan. How plentiful it is, is an estimate. */
+    public static final Habitat BARRED_KNIFEJAW_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.35, 0.65, 200, 3, 1.0, 30.0, 1, 5)
+        .nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes BARRED_KNIFEJAW_NOTES = new FieldNotes(1, 10, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 303: 40 cm and 180 g the largest, mature at 24 to 28; the length-weight relationship is its estimate from related species. The North Pacific Fisheries Commission gives it
+     * a life of two years at most. FishBase: it may glide above the surface when it flees. How many leap and how high, usual and smallest length, that it is active day and night, speeds and shoal
+     * size are estimates. The sexes look alike.
+     */
+    public static final FishBiology PACIFIC_SAURY = new FishBiology("Cololabis saira", 30.0, 29.0, 10.0, 36.0, 0.00245, 3.15, 1.6, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.083, 0.098, FishBiology.ONE_COLOUR, null).withGiants(40.0).withHeaviest(0.18).withLeap(0.4, 0.8);
+
+    /** The open North Pacific from Japan to Mexico, near the surface. How plentiful it is, is an estimate. */
+    public static final Habitat PACIFIC_SAURY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.95, 0.2, 0.7, 300, 4, 0.3, 4.0, 8, 20)
+        .nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes PACIFIC_SAURY_NOTES = new FieldNotes(0, 230, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 1351: 103 cm and 9.1 kg; the length-weight relationship is its estimate from related species. Half of the males are mature at 36.5 cm, of the females at 49.4 (West Sea of
+     * Korea).
+     * Tagged ones in the Seto Inland Sea spent 3 to 7 % of their time above the bottom and swam by day and by night. Usual and smallest length, speeds and all numbers of the hunt are estimates.
+     * Females grow larger, but look the same.
+     */
+    public static final FishBiology OLIVE_FLOUNDER = new FishBiology("Paralichthys olivaceus", 55.0, 50.0, 15.0, 85.0, 0.00794, 3.07, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.4, 0.048, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.015, 0.8, 0.6)).withBody(BodyPlan.FLATFISH).withGiants(103.0).withHeaviest(9.1);
+
+    /** Sand and mud from Sakhalin to the South China Sea, 10 to 200 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat OLIVE_FLOUNDER_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.85, 0.3, 0.65, 250, 3, 2.0, 60.0, 1,
+        1).nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes OLIVE_FLOUNDER_NOTES = new FieldNotes(10, 200, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 531: 30 cm; the length-weight relationship is its estimate from related species. One of the soft rays on the back of males is drawn out into a long thread, which they wave
+     * at females (Daiwa). No source names a length for it, so ours is an estimate, as are usual and smallest length, that it is active by day, speeds and group size.
+     */
+    public static final FishBiology THREADSAIL_FILEFISH = new FishBiology("Stephanolepis cirrhifer", 20.0, 18.0, 5.0, 30.0, 0.02692, 2.94, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.133, 0.344, 21.0, null);
+
+    /** Sand and stones beside rocky reefs from Hokkaido to the East China Sea, down to 100 m. How plentiful it is, is an estimate. */
+    public static final Habitat THREADSAIL_FILEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.65, 150, 2, 1.0, 50.0, 2, 4)
+        .nativeTo(Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes THREADSAIL_FILEFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, 100, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS);
+
     MoreSpecies()
     {}
 }

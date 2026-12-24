@@ -39,11 +39,11 @@ LARGE = 512
 MALE = "_male"
 YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
-FLATFISH = ["atlantic_halibut", "european_plaice", "pacific_halibut", "turbot", "wide_eyed_flounder"]
+FLATFISH = ["atlantic_halibut", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
-# From the side nobody would see its hammer: seen by so many degrees from above.
-FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50}
+# From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
+FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}

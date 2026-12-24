@@ -838,6 +838,26 @@ public final class Broods
         published(broods, "european_pond_turtle", SpawningPlace.LAND, 5.50);
         // Sheds its eggs into the water; the age is an estimate.
         estimated(broods, "red_starfish", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase, Australian Museum: eggs on the ground, guarded by the male. The age is an estimate.
+        estimated(broods, "southern_blue_devil", SpawningPlace.ROCK, 5.00);
+        // Fishes of Australia: mature as females in their first year. We found no source for the place, so it is that of related wrasses.
+        guessed(broods, "senator_wrasse", SpawningPlace.OPEN_WATER, 1.00);
+        // Bears live young, up to 37 at a time, so that the guide must not say that it spawns somewhere. The age is an estimate.
+        guessed(broods, "spotted_wobbegong", SpawningPlace.OPEN_WATER, 10.00);
+        // Wikipedia: mature at 3 to 4 years; FishBase: spawns offshore from late summer to winter.
+        published(broods, "king_george_whiting", SpawningPlace.OPEN_WATER, 3.50);
+        // Neither place nor age found; both follow related fish.
+        guessed(broods, "mado", SpawningPlace.OPEN_WATER, 2.00);
+        // Neither place nor age found.
+        guessed(broods, "pineconefish", SpawningPlace.OPEN_WATER, 2.00);
+        // The young live below drifting seaweed (FishBase). Place and age are estimates.
+        guessed(broods, "barred_knifejaw", SpawningPlace.OPEN_WATER, 3.00);
+        // NPFC: spawns from 8 months after hatching; Hokkaido University: eggs on drifting brown algae.
+        published(broods, "pacific_saury", SpawningPlace.PLANTS, 0.70);
+        // Spawns from March to June in shallow water (West Sea of Korea). The age is an estimate from its length at maturity.
+        estimated(broods, "olive_flounder", SpawningPlace.OPEN_WATER, 3.00);
+        // Prefectures of Nagasaki and Oita, Honda: sticky eggs laid in a nest on sand. The age is an estimate.
+        estimated(broods, "threadsail_filefish", SpawningPlace.BOTTOM, 1.50);
         return Map.copyOf(broods);
     }
 }

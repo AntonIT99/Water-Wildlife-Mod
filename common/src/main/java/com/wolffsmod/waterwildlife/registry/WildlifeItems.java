@@ -1129,6 +1129,35 @@ public final class WildlifeItems
     public static final Supplier<Item> RED_STARFISH_SPAWN_EGG = ItemRegistry.spawnEgg("red_starfish_spawn_egg", WildlifeEntities.RED_STARFISH, Species.RED_STARFISH.scientificName(), 0xD9361A,
         0x7E1410);
 
+    public static final Supplier<Item> SOUTHERN_BLUE_DEVIL_SPAWN_EGG = ItemRegistry.spawnEgg("southern_blue_devil_spawn_egg", WildlifeEntities.SOUTHERN_BLUE_DEVIL,
+        Species.SOUTHERN_BLUE_DEVIL.scientificName(), 0x24409E, 0x7FB4F2);
+
+    public static final Supplier<Item> SENATOR_WRASSE_SPAWN_EGG = ItemRegistry.spawnEgg("senator_wrasse_spawn_egg", WildlifeEntities.SENATOR_WRASSE, Species.SENATOR_WRASSE.scientificName(), 0x8A4A35,
+        0x74B52E);
+
+    public static final Supplier<Item> SPOTTED_WOBBEGONG_SPAWN_EGG = ItemRegistry.spawnEgg("spotted_wobbegong_spawn_egg", WildlifeEntities.SPOTTED_WOBBEGONG,
+        Species.SPOTTED_WOBBEGONG.scientificName(), 0x7A6A3C, 0xD8CFA6);
+
+    public static final Supplier<Item> KING_GEORGE_WHITING_SPAWN_EGG = ItemRegistry.spawnEgg("king_george_whiting_spawn_egg", WildlifeEntities.KING_GEORGE_WHITING,
+        Species.KING_GEORGE_WHITING.scientificName(), 0xC9B68A, 0x7A4A2C);
+
+    public static final Supplier<Item> MADO_SPAWN_EGG = ItemRegistry.spawnEgg("mado_spawn_egg", WildlifeEntities.MADO, Species.MADO.scientificName(), 0xE9E4CC, 0x5A3E28);
+
+    public static final Supplier<Item> PINECONEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("pineconefish_spawn_egg", WildlifeEntities.PINECONEFISH, Species.PINECONEFISH.scientificName(), 0xE8C23A,
+        0x241C14);
+
+    public static final Supplier<Item> BARRED_KNIFEJAW_SPAWN_EGG = ItemRegistry.spawnEgg("barred_knifejaw_spawn_egg", WildlifeEntities.BARRED_KNIFEJAW, Species.BARRED_KNIFEJAW.scientificName(),
+        0xC8CCD0, 0x1E1E22);
+
+    public static final Supplier<Item> PACIFIC_SAURY_SPAWN_EGG = ItemRegistry.spawnEgg("pacific_saury_spawn_egg", WildlifeEntities.PACIFIC_SAURY, Species.PACIFIC_SAURY.scientificName(), 0x2E5C7E,
+        0xD9E4EA);
+
+    public static final Supplier<Item> OLIVE_FLOUNDER_SPAWN_EGG = ItemRegistry.spawnEgg("olive_flounder_spawn_egg", WildlifeEntities.OLIVE_FLOUNDER, Species.OLIVE_FLOUNDER.scientificName(), 0x5E5230,
+        0xE4DEC4);
+
+    public static final Supplier<Item> THREADSAIL_FILEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("threadsail_filefish_spawn_egg", WildlifeEntities.THREADSAIL_FILEFISH,
+        Species.THREADSAIL_FILEFISH.scientificName(), 0x9A8A62, 0x4A3A26);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1311,6 +1340,8 @@ public final class WildlifeItems
             CUCKOO_CATFISH_SPAWN_EGG, PRINCESS_CICHLID_SPAWN_EGG, WHITE_SPOTTED_CICHLID_SPAWN_EGG, SARDINE_CICHLID_SPAWN_EGG, AUSTRALIAN_BASS_SPAWN_EGG, SILVER_PERCH_SPAWN_EGG,
             SPANGLED_PERCH_SPAWN_EGG, BOESEMANS_RAINBOWFISH_SPAWN_EGG, PURPLE_SPOTTED_GUDGEON_SPAWN_EGG, COHO_SALMON_SPAWN_EGG, PINK_SALMON_SPAWN_EGG, HUMPBACK_CHUB_SPAWN_EGG, GOLDEN_TROUT_SPAWN_EGG,
             SACRAMENTO_PERCH_SPAWN_EGG, CHINESE_SUCKER_SPAWN_EGG, PARADISE_FISH_SPAWN_EGG, WHITE_CLOUD_MOUNTAIN_MINNOW_SPAWN_EGG, YELLOWCHEEK_SPAWN_EGG, YELLOW_CATFISH_SPAWN_EGG,
-            NOBLE_CRAYFISH_SPAWN_EGG, COMMON_PRAWN_SPAWN_EGG, EUROPEAN_SQUID_SPAWN_EGG, ALPINE_NEWT_SPAWN_EGG, EUROPEAN_POND_TURTLE_SPAWN_EGG, RED_STARFISH_SPAWN_EGG);
+            NOBLE_CRAYFISH_SPAWN_EGG, COMMON_PRAWN_SPAWN_EGG, EUROPEAN_SQUID_SPAWN_EGG, ALPINE_NEWT_SPAWN_EGG, EUROPEAN_POND_TURTLE_SPAWN_EGG, RED_STARFISH_SPAWN_EGG, SOUTHERN_BLUE_DEVIL_SPAWN_EGG,
+            SENATOR_WRASSE_SPAWN_EGG, SPOTTED_WOBBEGONG_SPAWN_EGG, KING_GEORGE_WHITING_SPAWN_EGG, MADO_SPAWN_EGG, PINECONEFISH_SPAWN_EGG, BARRED_KNIFEJAW_SPAWN_EGG, PACIFIC_SAURY_SPAWN_EGG,
+            OLIVE_FLOUNDER_SPAWN_EGG, THREADSAIL_FILEFISH_SPAWN_EGG);
     }
 }
