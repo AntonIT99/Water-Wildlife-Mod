@@ -27,6 +27,7 @@ NAME = "giant_pacific_octopus"
 WIDTH, HEIGHT = 512, 512
 DENSITY = 22        # texels per unit: a texel is about 3 mm of octopus
 HEAD_DENSITY = 20
+MANTLE_DENSITY = 20
 EYE_DENSITY = 46
 
 
@@ -46,8 +47,9 @@ CROWN = np.array([0.0, 0.0, -1.3])   # the mouth, seen from above
 ROOT = 1.7                           # distance of the first joint of an arm from the mouth
 ARM = 18.1                           # length of an arm from there
 JOINTS = (0.0, 6.6, 11.2, 14.6)      # where the four bones of an arm begin
-PIECES = ((0.0, 4.2, 6.6), (6.6, 9.0, 11.2), (11.2, 13.0, 14.6), (14.6, 15.6, 16.5, 17.3, 18.1))
-THREE_SIDED = 11.2                   # from here on an arm has a back of two sides and an underside, no flanks
+# Close together where an arm curls, or the bend would show corners.
+PIECES = ((0.0, 4.2, 6.6), (6.6, 7.8, 9.0, 10.1, 11.2), (11.2, 12.3, 13.4, 14.6), (14.6, 15.7, 16.8, 18.1))
+THREE_SIDED = 7.8                    # from here on an arm has a back of two sides and an underside, no flanks
 HALF_WIDTH = ((0.0, 2.0, 5.8, 10.8, 14.6, 16.8, 18.1), (0.95, 1.14, 1.02, 0.67, 0.33, 0.15, 0.03))
 
 # The resting pose. For each arm its heading at the distances HEADING_AT, the first being the azimuth of its root,
@@ -72,7 +74,9 @@ def section(s):
     the underside, and back up the left. It is widest at the edge of the flat underside, where the suckers stand."""
     w = np.interp(s, *HALF_WIDTH)
     h = w * 0.80
-    return w, np.array([(0, h), (0.74 * w, 0.48 * h), (w, -0.78 * h), (-w, -0.78 * h), (-0.74 * w, 0.48 * h)])
+    # Without flanks the shoulder lies on the straight line, so that no gap opens where the flanks end.
+    x, y = (0.5, 0.11) if s >= THREE_SIDED else (0.74, 0.48)
+    return w, np.array([(0, h), (x * w, y * h), (w, -0.78 * h), (-w, -0.78 * h), (-x * w, y * h)])
 
 
 FINE = np.linspace(0, ARM, 175)
@@ -167,7 +171,7 @@ def add_piece(mesh, name, number, variant, mirrored, first_use):
         if thin:
             right0, right1, left0, left1 = ([row_[0], row_[2]] for row_ in (right0, right1, left0, left1))
         for kind, row0, row1, picks in ((0, right0, right1, ((0, 2),) if thin else ((0, 1), (1, 2))), (0, left0, left1, ((0, 3),) if thin else ((0, 4), (4, 3))),
-                                        (1, belly0, belly1, ((2, 3),))):
+                                        (1, belly0, belly1, () if hidden else ((2, 3),))):
             for k, (a, b) in enumerate(picks):
                 ends = [corner(s0, kind, *row0[k], w0), corner(s1, kind, *row1[k], w1), corner(s1, kind, *row1[k + 1], w1), corner(s0, kind, *row0[k + 1], w0)]
                 mesh.add([r0[a], r1[a], r1[b], r0[b]], [uv for uv, _ in ends], inside=middle, island=f"arm_{variant}",
@@ -272,7 +276,10 @@ def mantle_rings():
         deep = (0.5, 1, 1, 1, 1, 0.4)[i]
         points = ring(y, z, turn, w, u, d, MANTLE_POINTS)
         fold = np.array([CREST if k % 2 else FURROW for k in range(13)])
-        points[[4, 8], 0] *= 1 + 0.16 * deep  # it sags
+        # It sags like a sack and is widest near its base: the game gives light only to flanks that look up a little.
+        points[[4, 8], 0] *= 1 + 0.46 * deep
+        points[[4, 8], 1] -= 0.22 * d * deep
+        points[[5, 7], 0] *= 1 + 0.55 * deep
         rings.append((0, y, z) + (points - (0, y, z)) * (1 + deep * (fold - 1))[:, None])
     along = np.concatenate([[0], np.cumsum([np.linalg.norm(b[[0, 3, 9]].mean(axis=0) - a[[0, 3, 9]].mean(axis=0)) for a, b in zip(rings, rings[1:])])])
     return rings, along
@@ -282,7 +289,7 @@ def add_mantle(mesh, far=False):
     rings, along = mantle_rings()
     # start the walk round each ring at the belly, so that the seam lies there
     rings = [np.concatenate([r[6:12], r[:7]]) for r in rings]
-    flat = [[(MANTLE_CORNER[0] + (a - arcs(r)[6]) * DENSITY, MANTLE_CORNER[1] + v * DENSITY) for a in arcs(r)] for r, v in zip(rings, along)]
+    flat = [[(MANTLE_CORNER[0] + (a - arcs(r)[6]) * MANTLE_DENSITY, MANTLE_CORNER[1] + v * MANTLE_DENSITY) for a in arcs(r)] for r, v in zip(rings, along)]
     steps = ((0, 2), (2, 4), (4, 5)) if far else [(i, i + 1) for i in range(len(rings) - 1)]
     points = [0, 1, 3, 5, 7, 9, 11, 12] if far else list(range(13))
     for i, j in steps:
@@ -577,12 +584,14 @@ def lamellae(along, across, spacing, seed):
 def paint_mantle(attrs):
     v, arc, back, k = (attrs[..., i] for i in range(4))
     crest = 1 - np.abs(((k / 2) % 1) - 0.5) * 2  # 1 on a fold, 0 in the furrow
-    colour = skin(v, arc, 83, 0.40 * step(0.25, -0.10, back) + 0.22 * (crest - 0.5))  # the game leaves what looks down dark
+    colour = skin(v, arc, 83, 0.30 * step(0.35, -0.30, back) + 0.22 * (crest - 0.5))  # the game leaves what looks down dark
     under = step(-0.55, -0.95, back)
     edge, shadow = lamellae(v, arc, 0.62, 87)
     colour = mix(colour, colour * 0.64, 0.75 * shadow * (1 - under))
-    colour = mix(colour, OCHRE, 0.58 * edge * (1 - 0.7 * under))
-    pale = mix(skin(v, arc, 83, 0.30), (226, 150, 118), 0.6)
+    low = step(0.35, -0.30, back)
+    colour = mix(colour, OCHRE, 0.58 * edge * (1 - 0.7 * under) * (1 - 0.45 * low))
+    colour = mix(colour, np.clip(colour * (1.22, 0.92, 0.80), 0, 255), low)  # pale skin in the shade would look brown
+    pale = mix(skin(v, arc, 83, 0.40), (244, 128, 88), 0.6)
     colour = mix(colour, pale, 0.85 * under)
     return mix(colour, OCHRE, 0.35 * step(0.14, 0.05, v))
 
