@@ -127,7 +127,7 @@ A `SEA_SNAKE` is spared, breathes air and does not suffocate on land, but lies h
 
 A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
 `SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
-A `SAND_PRAWN` is a prawn that rests dug into soft ground, as a cuttlefish does (movement `buried`).
+A `SAND_PRAWN` is a prawn that rests dug into soft ground, as a cuttlefish does (movement `buried`). `withDigging` gives a fish the same habit.
 
 A `SWIMMING_CRAB` is no walker either, but a `WildFish` measured by the width of its shell. It goes with one side ahead: its movements `crawl`, `swim` and `dart` turn the
 model, so the code knows nothing of it. With `Defence.WARNS` it raises its claws first.

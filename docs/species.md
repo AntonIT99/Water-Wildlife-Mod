@@ -521,6 +521,38 @@
 | Triton's trumpet, *Charonia tritonis* | Coral reefs of the Indo-Pacific and the Red Sea | 12–45 cm of shell, rarely to 50, mostly around 33 | Alone, at night |
 | Queen conch, *Aliger gigas* | Warm and lukewarm coasts and seas of the western Atlantic, over seagrass and sand | 15–31 cm of shell, rarely to 35.2, mostly around 22 | One to three |
 | Common whelk, *Buccinum undatum* | Coasts and seas of icy to temperate climates on both sides of the North Atlantic | 3.5–10.2 cm of shell, mostly around 7.5 | One to three |
+| Annular seabream, *Diplodus annularis* | Coasts and shallow seas of lukewarm oceans, above all over seagrass | 7–22 cm, rarely to 28, mostly around 13 | Shoals of 3–10 near the bottom by day, large ones alone; rests at night |
+| Blotched picarel, *Spicara maena* | Seas and coasts of lukewarm oceans, over seagrass and sand | 8–24 cm, mostly around 15 | Shoals of 8–20 in open water by day; males from 18 cm in blue-lined dress |
+| Sand steenbras, *Lithognathus mormyrus* | Coasts, river mouths and shallow seas of lukewarm oceans, over sand | 11–42 cm, rarely to 55, mostly around 27 | Shoals of 3–10 near the bottom by day; rests at night |
+| Zebra seabream, *Diplodus cervinus* | Coasts and seas of lukewarm oceans, at rocks; scarce | 14–48 cm, rarely to 55, mostly around 32 | Alone or in groups of up to 4 near the bottom by day; rests at night |
+| Red porgy, *Pagrus pagrus* | Seas of lukewarm oceans, seldom coasts, from 4 m of depth | 14–60 cm, rarely to 91, mostly around 36 | Alone or in groups of up to 4 near the bottom by day; rests at night |
+| Axillary seabream, *Pagellus acarne* | Seas and coasts of lukewarm oceans, from 4 m of depth, over sand and seagrass | 10–36 cm, mostly around 22 | Shoals of 6–16 near the bottom by day; rests at night |
+| Blackspot seabream, *Pagellus bogaraveo* | Seas of temperate and lukewarm oceans, mostly deep ones, from 8 m of depth | 14–55 cm, rarely to 70, mostly around 34 | Shoals of 3–10 near the bottom by day; rests at night |
+| Ocellated wrasse, *Symphodus ocellatus* | Coasts of lukewarm oceans, at rocks with algae and over seagrass | 4–11.5 cm, rarely to 18.5, mostly around 8 | Groups of 3–8 near the bottom by day, males from 9 cm alone in bright dress; rests at night |
+| Five-spotted wrasse, *Symphodus roissali* | Coasts of lukewarm oceans, at rocks with algae and over seagrass | 5–17 cm, rarely to 21, mostly around 11 | Alone near the bottom by day; males from 13 cm in dress of their own; rests at night |
+| Grey wrasse, *Symphodus cinereus* | Coasts and river mouths of lukewarm oceans, over seagrass and sand | 4–14 cm, rarely to 16, mostly around 9 | Groups of 2–6 near the bottom by day, males from 10 cm alone in golden dress; rests at night |
+| Green wrasse, *Labrus viridis* | Coasts and shallow seas of lukewarm oceans, over seagrass and rocks; scarce | 14–47 cm, mostly around 34 | Alone or in pairs near the bottom by day, one in four red; rests at night |
+| Brown wrasse, *Labrus merula* | Coasts and shallow seas of lukewarm oceans, at rocks and over seagrass | 13–45 cm, mostly around 33 | Alone or in pairs near the bottom by day; rests at night; eats small urchins |
+| Pearly razorfish, *Xyrichtys novacula* | Coasts and shallow seas of lukewarm to warm oceans, over sand | 7–24 cm, rarely to 38, mostly around 15 | Groups of 2–5 near the bottom by day, males from 17 cm alone; sleeps buried in the sand |
+| Tompot blenny, *Parablennius gattorugine* | Coasts of temperate and lukewarm oceans, at rocks, down to 32 blocks | 6–24 cm, rarely to 30, mostly around 15 | Alone or in pairs, lying in holes; about at dusk and dawn; males from 17 cm chocolate brown |
+| Sphinx blenny, *Aidablennius sphynx* | Coasts of lukewarm oceans, on rocks in the uppermost 4 blocks | 2.5–8 cm, mostly around 5 | One to three, lying on the rock by day; males from 6 cm with a high fin and a blue spot; rests at night |
+| Red-mouthed goby, *Gobius cruentatus* | Lukewarm oceans and their coasts, on rock, sand and seagrass, 3 to 40 blocks deep | 5–18 cm, mostly around 12 | Alone or in pairs, lying on the bottom; rests at night |
+| Giant goby, *Gobius cobitis* | Coasts of temperate and lukewarm oceans, on rocks in the uppermost 10 blocks | 6–24 cm, rarely to 27, mostly around 17 | Alone, lying on the bottom; rests at night |
+| Incognito goby, *Gobius incognitus* | Coasts of lukewarm oceans, on sand, rock and seagrass in the uppermost 12 blocks | 3–10 cm, mostly around 7 | One to three, lying on the bottom; rests at night |
+| Broadnosed pipefish, *Syngnathus typhle* | Coasts of temperate and lukewarm oceans, over seagrass and algae | 9–28 cm, rarely to 35, mostly around 19 | Alone or in pairs, hanging still between plants; rests at night |
+| Comber, *Serranus cabrilla* | Temperate and lukewarm oceans and their coasts, at rocks, seagrass and sand, 3 to 50 blocks deep | 8–32 cm, rarely to 40, mostly around 20 | Alone, hovering near the bottom; rests at night |
+| Black scorpionfish, *Scorpaena porcus* | Coasts of temperate and lukewarm oceans, among rocks and algae, 1 to 40 blocks deep | 7–30 cm, rarely to 40, mostly around 16 | Alone, lying in wait for small fish; venomous spines |
+| Forkbeard, *Phycis phycis* | Temperate and lukewarm oceans, at rocks 8 to 60 blocks deep | 12–52 cm, rarely to 65, mostly around 32 | Alone; hides by day and hunts small fish at night |
+| Grey triggerfish, *Balistes capriscus* | Lukewarm and warm oceans and their coasts, at rocks and sand, down to 55 blocks | 14–54 cm, rarely to 66, mostly around 34 | Alone or in small groups; rests at night; eats urchins |
+| Wreckfish, *Polyprion americanus* | Temperate and lukewarm oceans, mostly deep ones, 15 to 60 blocks deep | 45–150 cm, rarely to 210, mostly around 85 | Alone, hovering near the bottom; hunts fish |
+| Marbled electric ray, *Torpedo marmorata* | Coasts and seas of temperate and lukewarm oceans, on sand and in seagrass, 2 to 60 blocks deep | 10–42 cm across, rarely to 62, mostly around 29 | Alone; buried by day, stuns small fish at night with a shock |
+| Common eagle ray, *Myliobatis aquila* | Coasts and seas of temperate and lukewarm oceans, over sand, down to 50 blocks | 28–100 cm across, rarely to 150, mostly around 65 | Alone or in small groups; venomous tail spine; scarce |
+| Flying gurnard, *Dactylopterus volitans* | Coasts and seas of lukewarm and warm oceans, on sand, down to 50 blocks | 10–42 cm, rarely to 50, mostly around 28 | Alone, lying on the sand with folded wings |
+| Angelshark, *Squatina squatina* | Coasts and seas of temperate and lukewarm oceans, on sand, 3 to 60 blocks deep | 35–180 cm, rarely to 244, mostly around 130 | Alone and very rare; buried by day, hunts at night; bites when hurt |
+| Thicklip grey mullet, *Chelon labrosus* | Coasts of cool to lukewarm oceans and mouths of rivers, down to 15 blocks | 14–60 cm, rarely to 75, mostly around 38 | Schools; rests at night |
+| Golden grey mullet, *Chelon auratus* | Coasts of temperate and lukewarm oceans, down to 20 blocks | 12–48 cm, rarely to 61, mostly around 30 | Schools; rests at night |
+| Leerfish, *Lichia amia* | Coasts and seas of lukewarm oceans, down to 40 blocks | 35–145 cm, rarely to 200, mostly around 90 | Alone or in small groups; hunts fish |
+| Little tunny, *Euthynnus alletteratus* | Lukewarm and warm oceans, near the coast too, down to 40 blocks | 32–100 cm, rarely to 122, mostly around 70 | Schools that never stop; hunt small fish |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

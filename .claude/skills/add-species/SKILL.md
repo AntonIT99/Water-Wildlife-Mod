@@ -171,6 +171,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.SEA_SNAKE`: `flop` on land. `BodyPlan.SEA_KRAIT`: `crawl` (for 0.55 lengths per second) and `rest` instead, and the name in `ON_LEGS`. Both go into
   `SEA_SNAKES`, whose icons lie in bends: the script counts on the bones `trunk`, `rear` and `tail`, each with `_2` to `_4`, and `caudal_fin`.
   With `withDefence`, their `venom` comes with the bite and not from touching them.
+- `withDigging`, for a fish that rests in the sand: `buried` (y = 0 is the ground, the body sunk below it with little more than the eyes out).
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
 - `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
   hammerhead, which lies on its side.
@@ -186,7 +187,7 @@ prints one. What belongs where, with `<name>` such as `saddled_seabream`:
    `biology/Broods`: a line with a comment on the source. `published` if place and age are known, `estimated` if only the
    place is, `guessed` if neither is. Without it the species fails `BroodsTest`.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.
-3. `registry/WildlifeEntities`: entity type with its box at model length, `SPECIES` entry, attributes,
+3. `registry/WildlifeEntities`: entity type with its box at model length, `SPECIES` entry,
    spawn placement. This square box is the one the fish moves with: about 0.65 × the length in blocks, and
    1.1 × the height of the body's upper edge without fins. The perch of 25 cm has 0.16 × 0.09. What can be
    hit is a second box that turns with the fish; `bodyWidth` in `FishBiology` gives its width.

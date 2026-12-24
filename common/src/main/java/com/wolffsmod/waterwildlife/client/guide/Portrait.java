@@ -51,7 +51,7 @@ final class Portrait
     private static final double RAY_SNOUT = 0.7;
     private static final double RAY_TAIL = 1.2;
     /** Those with a longer tail, by their Latin names. */
-    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6);
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6);
     /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
     private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
     /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
@@ -74,6 +74,8 @@ final class Portrait
     /** For what is flat but not so flat that it had to be seen from above, and how high it is then, in body lengths. */
     private static final float TIP_OF_FLAT = 45.0F;
     private static final double FLAT_HEIGHT = 0.7;
+    /** Fish as broad as a ray that swim like others: from the side nobody would see their shape. Again with how high they look, in body lengths. */
+    private static final Map<String, Double> BROAD_FISH = Map.of("Squatina squatina", 0.5);
     private static final double URCHIN_HEIGHT = 1.6;
     private static final double HERMIT_CRAB_HEIGHT = 2.2;
     /** The tail spine of a horseshoe crab reaches beyond the shell that its extent covers, in body lengths. */
@@ -245,7 +247,7 @@ final class Portrait
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
             case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
             case PRAWN, SAND_PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
-            default -> fish.getBbHeight() + hanging(fish) + rising(fish);
+            default -> Math.max(fish.getBbHeight() + hanging(fish) + rising(fish), BROAD_FISH.getOrDefault(fish.biology().scientificName(), 0.0) * fish.lengthInBlocks());
         };
         return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
     }
@@ -316,7 +318,7 @@ final class Portrait
             case CUTTLEFISH, SQUID -> TIP_OF_CUTTLEFISH;
             case CRAYFISH -> TIP_OF_CRAYFISH;
             case NEWT -> TIP_OF_NEWT;
-            default -> 0.0F;
+            default -> BROAD_FISH.containsKey(fish.biology().scientificName()) ? TIP_OF_FLAT : 0.0F;
         };
     }
 

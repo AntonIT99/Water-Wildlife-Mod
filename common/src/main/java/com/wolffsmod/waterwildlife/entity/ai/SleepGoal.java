@@ -13,7 +13,7 @@ import java.util.EnumSet;
 
 /**
  * Goes down to the bottom when its time to rest comes, after dark for most, and stays there until it is over. One
- * that digs, as a cuttlefish does, looks for soft ground and buries itself.
+ * that digs, as a cuttlefish or a razorfish does, looks for soft ground and buries itself.
  */
 public class SleepGoal extends Goal
 {
@@ -32,7 +32,7 @@ public class SleepGoal extends Goal
     {
         this.fish = fish;
         this.landing = new Landing(fish);
-        this.digs = fish.biology().body().digs();
+        this.digs = fish.biology().digs() || fish.biology().body().digs();
         setFlags(EnumSet.of(Flag.MOVE));
     }
 

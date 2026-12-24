@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/green_wrasse"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:red": 1
+      },
+      "model": "waterwildlife:item/green_wrasse_red"
+    }
+  ]
+}

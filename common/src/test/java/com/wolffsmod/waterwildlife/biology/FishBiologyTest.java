@@ -1371,4 +1371,82 @@ class FishBiologyTest
             assertTrue(!fish.hasYoungColours() || getClass().getResource(texture + "_young.png") != null, field.getName());
         }
     }
+
+    /** What FishBase's relationships give at the usual lengths. */
+    @Test
+    void moreMediterraneanSeabreamsWeighWhatFishBaseSays()
+    {
+        assertEquals(0.0315, Species.ANNULAR_SEABREAM.massKilograms(13.0), 0.0006);
+        assertEquals(0.0390, Species.BLOTCHED_PICAREL.massKilograms(15.0), 0.0008);
+        assertEquals(0.3396, Species.SAND_STEENBRAS.massKilograms(30.0), 0.0068);
+        assertEquals(0.5175, Species.ZEBRA_SEABREAM.massKilograms(35.0), 0.0104);
+        assertEquals(0.6067, Species.RED_PORGY.massKilograms(35.0), 0.0121);
+        assertEquals(0.2059, Species.AXILLARY_SEABREAM.massKilograms(25.0), 0.0041);
+        assertEquals(0.3355, Species.BLACKSPOT_SEABREAM.massKilograms(30.0), 0.0067);
+        assertTrue(Species.BLOTCHED_PICAREL.isMale(20.0) && !Species.BLOTCHED_PICAREL.isMale(15.0));
+    }
+
+    @Test
+    void moreMediterraneanWrassesWeighWhatWasPublished()
+    {
+        assertEquals(0.00758, Species.OCELLATED_WRASSE.massKilograms(8.0), 0.00015);
+        assertEquals(0.01901, Species.FIVE_SPOTTED_WRASSE.massKilograms(12.0), 0.00038);
+        assertEquals(0.01412, Species.GREY_WRASSE.massKilograms(10.0), 0.00028);
+        assertEquals(0.45842, Species.GREEN_WRASSE.massKilograms(35.0), 0.00917);
+        assertEquals(0.45842, Species.BROWN_WRASSE.massKilograms(35.0), 0.00917);
+        assertEquals(0.06622, Species.PEARLY_RAZORFISH.massKilograms(18.0), 0.00132);
+        for (FishBiology nesting : List.of(Species.OCELLATED_WRASSE, Species.FIVE_SPOTTED_WRASSE, Species.GREY_WRASSE))
+        {
+            assertTrue(nesting.isMale(nesting.maleLength()) && !nesting.isMale(nesting.typicalLength()));
+        }
+        // It sleeps in the sand, although it is built like any other fish.
+        assertTrue(Species.PEARLY_RAZORFISH.digs() && !Species.PEARLY_RAZORFISH.body().digs() && !Species.GREEN_WRASSE.digs());
+    }
+
+    @Test
+    void smallMediterraneanBottomFishWeighWhatWasPublished()
+    {
+        assertEquals(0.04419, Species.TOMPOT_BLENNY.massKilograms(15.0), 0.00088);
+        assertEquals(0.00095, Species.SPHINX_BLENNY.massKilograms(5.0), 0.00002);
+        assertEquals(0.01672, Species.RED_MOUTHED_GOBY.massKilograms(12.0), 0.00033);
+        assertEquals(0.06119, Species.GIANT_GOBY.massKilograms(17.0), 0.00122);
+        assertEquals(0.00326, Species.INCOGNITO_GOBY.massKilograms(7.0), 0.00007);
+        assertEquals(0.00309, Species.BROADNOSED_PIPEFISH.massKilograms(19.0), 0.00006);
+        for (FishBiology nesting : List.of(Species.TOMPOT_BLENNY, Species.SPHINX_BLENNY))
+        {
+            assertTrue(nesting.isMale(nesting.maleLength()) && !nesting.isMale(nesting.typicalLength()));
+        }
+    }
+
+    @Test
+    void fishOfMediterraneanRocksWeighWhatWasPublished()
+    {
+        assertEquals(0.06872, Species.COMBER.massKilograms(20.0), 0.00137);
+        assertEquals(0.05841, Species.BLACK_SCORPIONFISH.massKilograms(16.0), 0.00117);
+        assertEquals(0.34774, Species.FORKBEARD.massKilograms(32.0), 0.00695);
+        assertEquals(0.57639, Species.GREY_TRIGGERFISH.massKilograms(34.0), 0.01153);
+        assertEquals(8.09417, Species.WRECKFISH.massKilograms(85.0), 0.16188);
+    }
+
+    @Test
+    void raysAndFishOfMediterraneanSandWeighWhatWasPublished()
+    {
+        assertEquals(1.41086, Species.MARBLED_ELECTRIC_RAY.massKilograms(29.0), 0.02822);
+        assertEquals(4.34639, Species.COMMON_EAGLE_RAY.massKilograms(65.0), 0.08693);
+        assertEquals(0.20850, Species.FLYING_GURNARD.massKilograms(28.0), 0.00417);
+        assertEquals(23.31581, Species.ANGELSHARK.massKilograms(130.0), 0.46632);
+        // The smallest grown females of Languedoc were 73 cm wide and weighed 6.1 kg.
+        assertEquals(6.1, Species.COMMON_EAGLE_RAY.massKilograms(73.0), 0.15);
+        // Both lie in the sand by day, although only one is built like a ray.
+        assertTrue(Species.MARBLED_ELECTRIC_RAY.digs() && Species.ANGELSHARK.digs());
+    }
+
+    @Test
+    void mulletsAndCoastalHuntersWeighWhatWasPublished()
+    {
+        assertEquals(0.59274, Species.THICKLIP_GREY_MULLET.massKilograms(38.0), 0.01185);
+        assertEquals(0.23301, Species.GOLDEN_GREY_MULLET.massKilograms(30.0), 0.00466);
+        assertEquals(7.51749, Species.LEERFISH.massKilograms(90.0), 0.15035);
+        assertEquals(4.42588, Species.LITTLE_TUNNY.massKilograms(70.0), 0.08852);
+    }
 }

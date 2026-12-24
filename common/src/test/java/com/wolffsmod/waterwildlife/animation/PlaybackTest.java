@@ -178,14 +178,15 @@ class PlaybackTest
     /** What an animal does with its body besides swimming. */
     @ParameterizedTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",
-        "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "european_lobster,jet", "european_spiny_lobster,jet", "common_hermit_crab,hide",
-        "peacock_mantis_shrimp,jet", "peacock_mantis_shrimp,crawl", "peacock_mantis_shrimp,rest", "skunk_cleaner_shrimp,jet", "skunk_cleaner_shrimp,crawl", "skunk_cleaner_shrimp,rest",
-        "banded_coral_shrimp,jet", "banded_coral_shrimp,crawl", "banded_coral_shrimp,rest", "harlequin_shrimp,jet", "harlequin_shrimp,crawl", "harlequin_shrimp,rest", "giant_tiger_prawn,jet",
-        "giant_tiger_prawn,crawl", "giant_tiger_prawn,rest", "brown_shrimp,jet", "brown_shrimp,crawl", "brown_shrimp,rest", "giant_tiger_prawn,buried", "brown_shrimp,buried",
-        "peacock_mantis_shrimp,gape", "blue_crab,crawl", "blue_crab,rest", "norway_lobster,jet", "mediterranean_slipper_lobster,jet", "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest",
-        "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book",
-        "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book", "giant_squid,jet", "humboldt_squid,jet",
-        "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet", "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book", "pyrosome,book"})
+        "common_cuttlefish,buried", "pearly_razorfish,buried", "marbled_electric_ray,buried", "angelshark,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet",
+        "european_lobster,jet", "european_spiny_lobster,jet", "common_hermit_crab,hide", "peacock_mantis_shrimp,jet", "peacock_mantis_shrimp,crawl", "peacock_mantis_shrimp,rest",
+        "skunk_cleaner_shrimp,jet", "skunk_cleaner_shrimp,crawl", "skunk_cleaner_shrimp,rest", "banded_coral_shrimp,jet", "banded_coral_shrimp,crawl", "banded_coral_shrimp,rest",
+        "harlequin_shrimp,jet", "harlequin_shrimp,crawl", "harlequin_shrimp,rest", "giant_tiger_prawn,jet", "giant_tiger_prawn,crawl", "giant_tiger_prawn,rest", "brown_shrimp,jet",
+        "brown_shrimp,crawl", "brown_shrimp,rest", "giant_tiger_prawn,buried", "brown_shrimp,buried", "peacock_mantis_shrimp,gape", "blue_crab,crawl", "blue_crab,rest", "norway_lobster,jet",
+        "mediterranean_slipper_lobster,jet", "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest",
+        "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book",
+        "australian_box_jellyfish,book", "portuguese_man_o_war,book", "giant_squid,jet", "humboldt_squid,jet", "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet",
+        "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book", "pyrosome,book"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

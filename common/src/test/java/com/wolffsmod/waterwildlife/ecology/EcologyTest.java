@@ -1614,4 +1614,68 @@ class EcologyTest
         assertTrue(Species.BLUE_CRAB_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.BLUE_CRAB_HABITAT.accepts(WaterKind.COAST, 0.0, 1000));
         assertTrue(Species.GIANT_ANTARCTIC_SEA_SPIDER_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000) && !Species.GIANT_ANTARCTIC_SEA_SPIDER_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
     }
+
+    /** The blackspot seabream lives on the slope and as far north as Norway, the red porgy on both sides of the Atlantic. */
+    @Test
+    void moreSeabreamsKeepToLukewarmSeas()
+    {
+        for (Habitat habitat : List.of(Species.ANNULAR_SEABREAM_HABITAT, Species.BLOTCHED_PICAREL_HABITAT, Species.SAND_STEENBRAS_HABITAT, Species.ZEBRA_SEABREAM_HABITAT, Species.RED_PORGY_HABITAT,
+            Species.AXILLARY_SEABREAM_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        }
+        Habitat blackspot = Species.BLACKSPOT_SEABREAM_HABITAT;
+        assertTrue(blackspot.accepts(WaterKind.DEEP_SEA, 0.75, 1000) && blackspot.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(blackspot.accepts(WaterKind.COAST, 0.75, 1000) || blackspot.accepts(WaterKind.SEA, 0.25, 1000) || blackspot.accepts(WaterKind.SEA, 1.0, 1000));
+    }
+
+    @Test
+    void moreWrassesKeepToLukewarmCoasts()
+    {
+        for (Habitat habitat : List.of(Species.OCELLATED_WRASSE_HABITAT, Species.FIVE_SPOTTED_WRASSE_HABITAT, Species.GREY_WRASSE_HABITAT, Species.GREEN_WRASSE_HABITAT, Species.BROWN_WRASSE_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        }
+        Habitat razorfish = Species.PEARLY_RAZORFISH_HABITAT;
+        assertTrue(razorfish.accepts(WaterKind.COAST, 0.75, 1000) && razorfish.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(razorfish.accepts(WaterKind.COAST, 0.5, 1000) || razorfish.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+    }
+
+    /** Blennies, gobies and the fish of rocks and sand along the French Mediterranean coast. */
+    @Test
+    void smallFishOfTheMediterraneanBottomKeepToTheirCoasts()
+    {
+        for (Habitat habitat : List.of(Species.TOMPOT_BLENNY_HABITAT, Species.SPHINX_BLENNY_HABITAT, Species.RED_MOUTHED_GOBY_HABITAT, Species.GIANT_GOBY_HABITAT, Species.INCOGNITO_GOBY_HABITAT,
+            Species.BROADNOSED_PIPEFISH_HABITAT, Species.COMBER_HABITAT, Species.BLACK_SCORPIONFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        }
+    }
+
+    @Test
+    void largerFishOfTheMediterraneanKeepToTheirWaters()
+    {
+        for (Habitat deep : List.of(Species.FORKBEARD_HABITAT, Species.WRECKFISH_HABITAT))
+        {
+            assertTrue(deep.accepts(WaterKind.DEEP_SEA, 0.75, 1000) && deep.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(deep.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        }
+        for (Habitat sand : List.of(Species.MARBLED_ELECTRIC_RAY_HABITAT, Species.COMMON_EAGLE_RAY_HABITAT, Species.ANGELSHARK_HABITAT))
+        {
+            assertTrue(sand.accepts(WaterKind.COAST, 0.75, 1000) && sand.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(sand.accepts(WaterKind.SEA, 1.0, 1000) || sand.accepts(WaterKind.SEA, 0.25, 1000));
+        }
+        for (Habitat warm : List.of(Species.GREY_TRIGGERFISH_HABITAT, Species.FLYING_GURNARD_HABITAT, Species.LITTLE_TUNNY_HABITAT))
+        {
+            assertTrue(warm.accepts(WaterKind.COAST, 0.75, 1000) && warm.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(warm.accepts(WaterKind.SEA, 0.5, 1000));
+        }
+        assertTrue(Species.THICKLIP_GREY_MULLET_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) && Species.THICKLIP_GREY_MULLET_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertFalse(Species.GOLDEN_GREY_MULLET_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) || Species.GOLDEN_GREY_MULLET_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertTrue(Species.LEERFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
+        assertFalse(Species.LEERFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+    }
 }

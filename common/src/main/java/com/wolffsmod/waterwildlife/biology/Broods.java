@@ -1090,6 +1090,70 @@ public final class Broods
         published(broods, "queen_conch", SpawningPlace.BOTTOM, 3.75);
         // MarLIN: mature at 6 to 10 years; egg masses on stones and shells.
         published(broods, "common_whelk", SpawningPlace.ROCK, 8.00);
+        // Mature at 9.7 cm and 2 years in the Gulf of Tunis; the eggs drift.
+        published(broods, "annular_seabream", SpawningPlace.OPEN_WATER, 2.00);
+        // Females mature at two years; males dig a nest in the ground and the eggs stick there.
+        published(broods, "blotched_picarel", SpawningPlace.BOTTOM, 2.00);
+        // Males mature at two years; the eggs drift.
+        published(broods, "sand_steenbras", SpawningPlace.OPEN_WATER, 2.00);
+        // Females mature at four years, males at five; the eggs drift.
+        published(broods, "zebra_seabream", SpawningPlace.OPEN_WATER, 4.50);
+        // FishBase: first mature at three years; the eggs drift.
+        published(broods, "red_porgy", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: first mature at 15 cm; the eggs drift. The age is an estimate.
+        estimated(broods, "axillary_seabream", SpawningPlace.OPEN_WATER, 2.00);
+        // Mature at four to five years; the eggs drift.
+        published(broods, "blackspot_seabream", SpawningPlace.OPEN_WATER, 4.50);
+        // Large males build a nest of algae and guard the eggs. They breed in their first years; the exact age is an estimate.
+        estimated(broods, "ocellated_wrasse", SpawningPlace.PLANTS, 1.00);
+        // Mature at one year; the male builds a nest of algae, where one or two females spawn.
+        published(broods, "five_spotted_wrasse", SpawningPlace.PLANTS, 1.00);
+        // The male builds a nest of plants and guards the eggs; the age is an estimate.
+        estimated(broods, "grey_wrasse", SpawningPlace.PLANTS, 1.00);
+        // Wikipedia: mature probably at three years. A pair makes a dish-shaped nest among plants, and the male guards the eggs.
+        published(broods, "green_wrasse", SpawningPlace.PLANTS, 3.00);
+        // Mature at two years; eggs are laid among rocks and seagrass in a dish-shaped nest that the male guards.
+        published(broods, "brown_wrasse", SpawningPlace.PLANTS, 2.00);
+        // Neither place nor age is confirmed; its eggs probably drift, as those of its relatives do.
+        guessed(broods, "pearly_razorfish", SpawningPlace.OPEN_WATER, 1.50);
+        // Males guard the eggs of several females in a crevice for about a month (FishBase); the age is an estimate.
+        estimated(broods, "tompot_blenny", SpawningPlace.ROCK, 2.00);
+        // Males guard the eggs of several females in a hole in the rock (Zander 1986); the age is an estimate.
+        estimated(broods, "sphinx_blenny", SpawningPlace.ROCK, 1.00);
+        // Gobies of its genus stick their eggs under stones, where the male guards them; the age is an estimate.
+        estimated(broods, "red_mouthed_goby", SpawningPlace.ROCK, 2.00);
+        // Mature at two to three years, eggs under boulders guarded by the male (Marine Life Information Network).
+        published(broods, "giant_goby", SpawningPlace.ROCK, 2.00);
+        // Gobies of its genus stick their eggs under stones, where the male guards them; the age is an estimate.
+        estimated(broods, "incognito_goby", SpawningPlace.ROCK, 1.00);
+        // The male carries the eggs in a pouch and gives birth to the young, so it spawns nowhere; the age is a guess.
+        guessed(broods, "broadnosed_pipefish", SpawningPlace.OPEN_WATER, 1.00);
+        // Spawns from May to July (FishBase); that its eggs drift, as those of other sea basses do, and the age are estimates.
+        estimated(broods, "comber", SpawningPlace.OPEN_WATER, 2.00);
+        // Lays its eggs in a drifting clump of slime in July and August (FishBase); the age is an estimate.
+        estimated(broods, "black_scorpionfish", SpawningPlace.OPEN_WATER, 2.00);
+        // Spawns from January to May (Wikipedia); that its eggs drift and the age are estimates.
+        guessed(broods, "forkbeard", SpawningPlace.OPEN_WATER, 3.00);
+        // Nests in hollows in the sand, which are guarded (FishBase); the age is an estimate.
+        estimated(broods, "grey_triggerfish", SpawningPlace.BOTTOM, 2.00);
+        // Its young drift in the open sea (FishBase); that its eggs do so too and the age are estimates.
+        guessed(broods, "wreckfish", SpawningPlace.OPEN_WATER, 10.00);
+        // Bears 3 to 32 live young (Wikipedia); the age is an estimate.
+        guessed(broods, "marbled_electric_ray", SpawningPlace.OPEN_WATER, 5.00);
+        // Bears 3 to 7 live young (Wikipedia); the age is an estimate.
+        guessed(broods, "common_eagle_ray", SpawningPlace.OPEN_WATER, 5.00);
+        // We found no source on its spawning; place and age are estimates.
+        guessed(broods, "flying_gurnard", SpawningPlace.OPEN_WATER, 2.00);
+        // Bears 7 to 25 live young (Wikipedia); the age is an estimate.
+        guessed(broods, "angelshark", SpawningPlace.OPEN_WATER, 8.00);
+        // Spawns at sea in winter (FishBase); the age is an estimate.
+        estimated(broods, "thicklip_grey_mullet", SpawningPlace.OPEN_WATER, 4.00);
+        // Spawns at sea from July to November, and its eggs drift (FishBase); the age is an estimate.
+        estimated(broods, "golden_grey_mullet", SpawningPlace.OPEN_WATER, 3.00);
+        // Its eggs drift (FishBase); the age is an estimate.
+        estimated(broods, "leerfish", SpawningPlace.OPEN_WATER, 4.00);
+        // Spawns when the water is warmest, and its eggs drift (FishBase); the age is an estimate.
+        estimated(broods, "little_tunny", SpawningPlace.OPEN_WATER, 3.00);
         return Map.copyOf(broods);
     }
 }

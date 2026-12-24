@@ -42,9 +42,9 @@ YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["atlantic_halibut", "common_sole", "european_flounder", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
+RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_eagle_ray", "common_stingray", "giant_freshwater_stingray", "marbled_electric_ray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
+FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "flying_gurnard": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60, "angelshark": 75,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
     "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20, "rough_skinned_newt": 40, "yellow_bellied_sea_snake": 35, "yellow_lipped_sea_krait": 60}
 # Those whose wings nobody would see from the side.
@@ -75,6 +75,8 @@ SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid"]
 SHELLED = ["chambered_nautilus", "greater_argonaut"]
 CIRRATES = ["vampire_squid", "dumbo_octopus"]
 SEA_SLUGS = ["blue_sea_dragon"]
+# The end of a tail like a whip is cut off, or the animal itself would be tiny: the share of the picture that stays.
+WHIP_TAILS = {"common_eagle_ray": 0.58}
 LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "mediterranean_slipper_lobster", "noble_crayfish", "norway_lobster", "common_prawn", "antarctic_krill",
     "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp"]
 CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
@@ -166,6 +168,9 @@ def fish(name, size, angle, look=""):
     left, top, right, bottom = image.getbbox()
     half = max(right - left, bottom - top) // 2 + 1
     x, y = (left + right) // 2, (top + bottom) // 2
+    if name in WHIP_TAILS:
+        corner_x, corner_y, half = x - half, y - half, round(half * WHIP_TAILS[name])
+        x, y = corner_x + half, corner_y + half
     return shrink(image.crop((x - half, y - half, x + half, y + half)).resize((size * 16, size * 16), Image.NEAREST), size, THIN.get(name, COVERED))
 
 

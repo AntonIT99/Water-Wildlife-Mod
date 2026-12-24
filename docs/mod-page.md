@@ -534,6 +534,38 @@ machines: just vanilla waters that feel alive.
 | Triton's trumpet, *Charonia tritonis* | Tropical coral reefs, at night | 12–50 cm of shell |
 | Queen conch, *Aliger gigas* | Seagrass and sand of the Caribbean | 15–35.2 cm of shell |
 | Common whelk, *Buccinum undatum* | Cold coasts and seas of the North Atlantic | 3.5–10.2 cm of shell |
+| Annular seabream, *Diplodus annularis* | Lukewarm coasts, over seagrass | 7–28 cm |
+| Blotched picarel, *Spicara maena* | Lukewarm seas and coasts, in shoals | 8–24 cm |
+| Sand steenbras, *Lithognathus mormyrus* | Lukewarm coasts, over sand | 11–55 cm |
+| Zebra seabream, *Diplodus cervinus* | Lukewarm rocky coasts, scarce | 14–55 cm |
+| Red porgy, *Pagrus pagrus* | Lukewarm seas on both sides of the Atlantic | 14–91 cm |
+| Axillary seabream, *Pagellus acarne* | Lukewarm seas, in shoals over sand | 10–36 cm |
+| Blackspot seabream, *Pagellus bogaraveo* | Temperate and lukewarm seas, mostly deep ones | 14–70 cm |
+| Ocellated wrasse, *Symphodus ocellatus* | Lukewarm rocky coasts and seagrass | 4–18 cm |
+| Five-spotted wrasse, *Symphodus roissali* | Lukewarm rocky coasts and seagrass | 5–21 cm |
+| Grey wrasse, *Symphodus cinereus* | Lukewarm coasts and lagoons, over seagrass | 4–16 cm |
+| Green wrasse, *Labrus viridis* | Lukewarm coasts, over seagrass and rocks | 14–47 cm |
+| Brown wrasse, *Labrus merula* | Lukewarm rocky coasts and seagrass | 13–45 cm |
+| Pearly razorfish, *Xyrichtys novacula* | Lukewarm to warm coasts, over sand | 7–38 cm |
+| Tompot blenny, *Parablennius gattorugine* | Temperate and lukewarm rocky coasts | 6–30 cm |
+| Sphinx blenny, *Aidablennius sphynx* | Lukewarm rocky shores | 2.5–8 cm |
+| Red-mouthed goby, *Gobius cruentatus* | Lukewarm coasts and seas | 5–18 cm |
+| Giant goby, *Gobius cobitis* | Temperate and lukewarm rocky shores | 6–27 cm |
+| Incognito goby, *Gobius incognitus* | Lukewarm coasts | 3–10 cm |
+| Broadnosed pipefish, *Syngnathus typhle* | Temperate and lukewarm coasts with seagrass | 9–35 cm |
+| Comber, *Serranus cabrilla* | Temperate and lukewarm coasts and seas | 8–40 cm |
+| Black scorpionfish, *Scorpaena porcus* | Temperate and lukewarm rocky coasts | 7–40 cm |
+| Forkbeard, *Phycis phycis* | Temperate and lukewarm seas, at rocks | 12–65 cm |
+| Grey triggerfish, *Balistes capriscus* | Lukewarm and warm coasts and seas | 14–66 cm |
+| Wreckfish, *Polyprion americanus* | Deep temperate and lukewarm seas | 45–210 cm |
+| Marbled electric ray, *Torpedo marmorata* | Temperate and lukewarm coasts and seas | 10–62 cm across |
+| Common eagle ray, *Myliobatis aquila* | Temperate and lukewarm coasts and seas | 28–150 cm across |
+| Flying gurnard, *Dactylopterus volitans* | Lukewarm and warm coasts and seas | 10–50 cm |
+| Angelshark, *Squatina squatina* | Temperate and lukewarm seas, very rare | 35–244 cm |
+| Thicklip grey mullet, *Chelon labrosus* | Cool to lukewarm coasts, river mouths | 14–75 cm |
+| Golden grey mullet, *Chelon auratus* | Temperate and lukewarm coasts | 12–61 cm |
+| Leerfish, *Lichia amia* | Lukewarm coasts and seas | 35–200 cm |
+| Little tunny, *Euthynnus alletteratus* | Lukewarm and warm coasts and seas | 32–122 cm |
 
 More are on the way.
 
