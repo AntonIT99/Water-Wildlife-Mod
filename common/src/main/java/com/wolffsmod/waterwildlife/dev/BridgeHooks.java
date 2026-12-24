@@ -187,7 +187,7 @@ public final class BridgeHooks
         Journal journal = new Journal();
         if (length > 0.0)
             journal.land(id, length, 12L);
-        Minecraft.getInstance().setScreen(new GuideScreen(journal, species));
+        Minecraft.getInstance().setScreen(new GuideScreen(journal, Map.of(), species));
     }
 
     /** Shows the open screen as if the pointer were at a place, without moving the real one. */

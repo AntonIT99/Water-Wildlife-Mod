@@ -44,8 +44,8 @@ them. No fish starves or dies in a small tank; it only stops growing and does no
 | Warmth | The climate of its `Habitat`. Each magma block, lava or campfire within two blocks of the water warms it by 0.25, ice and snow cool it as much, up to 1.5 (tags `warms_tank`, `cools_tank`) |
 | Food | Something thrown into the water within the last two days: seeds, bread and water plants for those that eat plants, raw meat and fish for the others (item tags `fish_food/plant`, `fish_food/animal`) |
 
-A pair then swims circles around each other above the place, and half a day later two or more young appear there. Using the
-field guide on a kept fish tells which needs are met (`guide/TankReport`); sneaking opens the book instead.
+A pair then swims circles around each other above the place, and half a day later two or more young appear there. Sneaking
+and using the field guide on a kept fish tells which needs are met (`guide/TankReport`).
 
 **Growing.** Young start at 15 % of the usual length and are grown up at 70 %, after 2 to 10 days: three times the root of the
 years the species takes in nature. Fish keep growing slowly afterwards, as long as the tank has room for it. Days pass
@@ -112,6 +112,9 @@ The guide need not be carried for this. A fish that was set free from a bucket c
 The book opens at a table of contents: each region with the number of species seen there leads to its chapter, a list
 with a small map. `client/guide/Chapters` makes one for every `Realm` that has species. A species native to several is
 in each of their chapters and counts there, but has its own pages only once.
+
+Used on an animal within six blocks, the book opens at the pages of its species, a dark outline if it was not watched yet.
+The arrow in the upper left corner leads back through the pages that were open before, one by one, until the book is closed.
 
 Below the regions, the contents name the one that each kind of water around the reader belongs to. Whoever holds the book
 also reads it above the hotbar, for the nearest water, when taking it in hand and on entering another region

@@ -15,11 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +25,6 @@ import java.util.Set;
 public final class TankReport
 {
     private static final String KEY = "message.waterwildlife.tank.";
-    private static final double REACH = 6.0;
-    /** Many of them are thinner than a finger. */
-    private static final float AIM = 0.15F;
 
     private TankReport()
     {}
@@ -41,12 +33,7 @@ public final class TankReport
     @Nullable
     public static WildAnimal lookedAt(ServerPlayer player)
     {
-        Vec3 eye = player.getEyePosition();
-        Vec3 end = eye.add(player.getLookAngle().scale(REACH));
-        end = player.level().clip(new ClipContext(eye, end, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getLocation();
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(player.level(), player, eye, end, new AABB(eye, end).inflate(1.0),
-            entity -> entity instanceof WildAnimal fish && fish.isAlive() && !fish.isSettled(), AIM);
-        return hit != null && hit.getEntity() instanceof WildAnimal fish ? fish : null;
+        return Watching.lookedAt(player, fish -> !fish.isSettled());
     }
 
     public static List<Component> of(WildAnimal fish)

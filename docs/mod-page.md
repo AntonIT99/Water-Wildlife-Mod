@@ -318,14 +318,14 @@ water. Junk and treasure stay as you know them.
 
 Make a **field guide** from a book and an ink sac. Every species starts as a dark outline. Watch one for a moment, with a
 spyglass if it is shy, and its pages fill in: how to recognise it, where it lives, on a map where in the world it is native, how big it gets, what it eats. Catch one, and your
-longest is noted too. The guide has a chapter for each part of the world, and its first page leads you there and tells which part the waters around you belong to. Hold the book as you travel, and it tells you when you enter another. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
+longest is noted too. Right-click an animal with the guide to open its page. The guide has a chapter for each part of the world, and its first page leads you there and tells which part the waters around you belong to. Hold the book as you travel, and it tells you when you enter another. What you know is yours, even if the book is lost. A few advancements lead you to new waters.
 
 ## Take them home
 
 - Scoop up a fish of up to 40 cm with a water bucket. Set free in your pond, it stays there, at the length it had.
 - Build a tank, and they live calmly in it: they keep off the glass, pause, and do not mind you watching.
 - Give them room, company, a place to spawn, the right warmth and food, and they raise young. Tiny at first, these grow up
-  within days. The field guide, used on a fish in a tank, tells what is still missing.
+  within days. Sneak and use the field guide on a fish in a tank, and it tells what is still missing.
 - Every fish item shows its length and weight, so you can compare your best catches.
 - Cut a fish into fillets on the crafting grid. A pike of 110 cm gives nine, a small roach one. An octopus gives
   its arms.

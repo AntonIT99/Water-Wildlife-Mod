@@ -1171,6 +1171,36 @@ public final class WildlifeGameTests
         });
     }
 
+    /** The guide opens at what this finds. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void theGuideKnowsWhichAnimalIsPointedAt(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = player(helper, helper.absoluteVec(new Vec3(10.5, 3.0, 10.5)));
+        WildAnimal perch = add(helper.getLevel(), species("european_perch"), helper.absoluteVec(new Vec3(10.5, 4.0, 14.0)), 25.0);
+        perch.setNoAi(true);
+        WildAnimal whale = add(helper.getLevel(), species("sperm_whale"), helper.absoluteVec(new Vec3(10.5, 3.0, 6.0)), 1100.0);
+        whale.setNoAi(true);
+        // The parts of the whale take their places in its first tick.
+        helper.runAfterDelay(2, () ->
+        {
+            Entity head = whale.getParts()[whale.getParts().length - 1];
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, perch.getBoundingBox().getCenter());
+            WildAnimal first = Watching.lookedAt(player, animal -> true);
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition().add(0.0, 5.0, 0.0));
+            WildAnimal none = Watching.lookedAt(player, animal -> true);
+            Vec3 middle = head.getBoundingBox().getCenter();
+            player.setPos(middle.x, middle.y - player.getEyeHeight(), middle.z + 0.5 * head.getBbWidth() + 2.0);
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, middle);
+            WildAnimal last = Watching.lookedAt(player, animal -> true);
+            player.discard();
+            helper.assertTrue(first == perch, "Instead of the perch it finds " + first);
+            helper.assertTrue(none == null, "Above the player it finds " + none);
+            helper.assertTrue(last == whale, "At the head of the whale it finds " + last);
+            helper.succeed();
+        });
+    }
+
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
     public static void aSpyglassReachesFarther(GameTestHelper helper)
     {

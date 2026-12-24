@@ -356,10 +356,11 @@ public final class WildlifeClient
             screen.show(news);
     }
 
-    /** Called when the server sends what this player knows, and which waters are around. */
+    /** Called when the server sends what this player knows, which waters are around, and at which species to open the book. */
     public static void openGuide(CompoundTag contents)
     {
-        Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(contents.getCompound(FieldGuide.PAGES)), LocalWaters.load(contents.getCompound(FieldGuide.WATERS))));
+        Minecraft.getInstance().setScreen(new GuideScreen(Journal.load(contents.getCompound(FieldGuide.PAGES)), LocalWaters.load(contents.getCompound(FieldGuide.WATERS)),
+            WildlifeEntities.species().stream().filter(species -> species.id().equals(contents.getString(FieldGuide.SPECIES))).findAny().orElse(null)));
     }
 
     /** The shape of both loaders' registration of windows. */

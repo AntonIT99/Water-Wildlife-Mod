@@ -13,7 +13,7 @@ final class Print
 {
     static final int INK = 0x3B2A1A;
     static final int FADED_INK = 0x8C7657;
-    private static final int HEADING_INK = 0x2F5D62;
+    static final int HEADING_INK = 0x2F5D62;
     private static final int LINE = 9;
     /** Below it are the arrows that turn the page. */
     private static final int PRINT_HEIGHT = 175;

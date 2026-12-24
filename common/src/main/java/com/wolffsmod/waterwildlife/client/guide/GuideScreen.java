@@ -22,7 +22,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 
@@ -58,10 +60,13 @@ public final class GuideScreen extends Screen
     private final int listSpreads;
     /** Which two pages are open. */
     private int spread;
+    /** What was open before, the latest first. */
+    private final Deque<Integer> earlier = new ArrayDeque<>();
     @Nullable
     private Portrait portrait;
 
-    public GuideScreen(Journal journal, Map<Waters, Realm> here)
+    /** Opens at the pages of one species, or at the table of contents without one. */
+    public GuideScreen(Journal journal, Map<Waters, Realm> here, @Nullable WildSpecies species)
     {
         super(Component.translatable("item.waterwildlife.field_guide"));
         this.journal = journal;
@@ -69,13 +74,7 @@ public final class GuideScreen extends Screen
         this.chapters = new Chapters<>(WildlifeEntities.species(), (FOOT - LIST_TOP_BELOW_MAP) / SpeciesRow.HEIGHT, (FOOT - LIST_TOP) / SpeciesRow.HEIGHT);
         this.species = this.chapters.species();
         this.listSpreads = 1 + (this.chapters.pages().size() + 1) / 2;
-    }
-
-    /** Opens at the pages of one species instead of the lists. */
-    public GuideScreen(Journal journal, WildSpecies species)
-    {
-        this(journal, Map.of());
-        this.spread = this.listSpreads + this.species.indexOf(species);
+        this.spread = species == null ? 0 : spreadOf(species);
     }
 
     // ---- turning pages
@@ -93,6 +92,8 @@ public final class GuideScreen extends Screen
         Button contents = Button.builder(Component.translatable("guide.waterwildlife.contents"), button -> turnTo(0)).bounds(this.width / 2 - 122, y + BOOK_HEIGHT + 4, 120, 20).build();
         contents.active = this.spread > 0;
         addRenderableWidget(contents);
+        if (!this.earlier.isEmpty())
+            addRenderableWidget(new BackButton(x + 7, y + 3, button -> goBack()));
 
         WildSpecies shown = shown();
         if (shown == null)
@@ -148,14 +149,30 @@ public final class GuideScreen extends Screen
         for (int i = 0; i < page.rows().size(); i++)
         {
             WildSpecies one = page.rows().get(i);
-            addRenderableWidget(new SpeciesRow(x, top + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()) != null, button -> turnTo(this.listSpreads + this.species.indexOf(one))));
+            addRenderableWidget(new SpeciesRow(x, top + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()) != null, button -> turnTo(spreadOf(one))));
         }
     }
 
     private void turnTo(int next)
     {
-        this.spread = Math.max(0, Math.min(lastSpread(), next));
+        int target = Math.max(0, Math.min(lastSpread(), next));
+        // The keys also turn at either end of the book, where nothing changes.
+        if (target == this.spread)
+            return;
+        this.earlier.push(this.spread);
+        this.spread = target;
         rebuildWidgets();
+    }
+
+    private void goBack()
+    {
+        this.spread = this.earlier.pop();
+        rebuildWidgets();
+    }
+
+    private int spreadOf(WildSpecies one)
+    {
+        return this.listSpreads + this.species.indexOf(one);
     }
 
     private int lastSpread()

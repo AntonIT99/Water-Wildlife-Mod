@@ -9,6 +9,7 @@ import com.wolffsmod.waterwildlife.platform.Network;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -23,9 +24,11 @@ import net.minecraft.world.level.Level;
 public final class FieldGuide
 {
     private static final String JOURNAL = WaterWildlife.MOD_ID + ":journal";
-    /** The two parts of what is sent to the player's game. */
+    /** The parts of what is sent to the player's game. */
     public static final String PAGES = "pages";
     public static final String WATERS = "waters";
+    /** Where the book opens. Missing for the table of contents. */
+    public static final String SPECIES = "species";
     private static final String REVEALED = WaterWildlife.MOD_ID + ":guide_revealed";
     /** Part of the greatest usual length of a species, giants aside, from which a catch counts as a big one. */
     private static final double BIG = 0.8;
@@ -70,11 +73,13 @@ public final class FieldGuide
         return pages;
     }
 
-    public static void open(ServerPlayer player)
+    private static void open(ServerPlayer player, @Nullable WildAnimal animal)
     {
         CompoundTag contents = new CompoundTag();
         contents.put(PAGES, pagesFor(player).save());
         contents.put(WATERS, LocalWaters.save(LocalWaters.around(player)));
+        if (animal != null)
+            contents.putString(SPECIES, animal.species().id());
         Network.openGuide(player, contents);
     }
 
@@ -151,14 +156,19 @@ public final class FieldGuide
                 Advancements.award(keeper, "the_nursery", "raised");
     }
 
-    /** Opens the book, or tells about the kept fish that the player looks at. */
+    /** Opens the book at the animal that the player looks at. Sneaking tells how that one fares instead if it is a kept one. */
     public static void consult(ServerPlayer player)
     {
-        WildAnimal fish = player.isShiftKeyDown() ? null : TankReport.lookedAt(player);
-        if (fish == null)
-            open(player);
+        if (!player.isShiftKeyDown())
+        {
+            open(player, Watching.lookedAt(player, animal -> !animal.isHidden()));
+            return;
+        }
+        WildAnimal kept = TankReport.lookedAt(player);
+        if (kept == null)
+            open(player, null);
         else
-            TankReport.of(fish).forEach(line -> player.displayClientMessage(line, false));
+            TankReport.of(kept).forEach(line -> player.displayClientMessage(line, false));
     }
 
     /** The day that vanilla's debug screen shows. */
