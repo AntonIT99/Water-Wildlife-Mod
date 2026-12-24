@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-/** Walks from place to place on the ground, with long stops in cover. After dark or in the rain it now and then goes ashore for a while. */
+/** Walks from place to place on the ground, with long stops in cover. After dark or in the rain a crab of the shore now and then leaves the water for a while. */
 public class StrollGoal extends Goal
 {
     private static final int SHORTEST_STOP = 100;
@@ -147,6 +147,6 @@ public class StrollGoal extends Goal
     private boolean isGoodAshore()
     {
         Level level = this.walker.level();
-        return !this.walker.isStarfish() && (level.isNight() || level.isRaining());
+        return this.walker.species().goesAshore() && (level.isNight() || level.isRaining());
     }
 }

@@ -22,7 +22,9 @@ public enum Posture
     /** Lies in soft ground with little more than its eyes out. */
     BURIED,
     /** Has its tail round a plant. */
-    HOLDING;
+    HOLDING,
+    /** Has drawn back into the shell it carries. */
+    WITHDRAWN;
 
     public boolean isInBurrow()
     {

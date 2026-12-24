@@ -579,11 +579,11 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         if (biology().stun() != null && getBoundingBox().intersects(player.getBoundingBox()))
             shock(player);
         if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox())
-            && (biology().body() != BodyPlan.RAY || isUnderFoot(player)))
+            && (biology().body() != BodyPlan.RAY && !biology().body().creeps() || isUnderFoot(player)))
             prick(player);
     }
 
-    /** A ray lets itself be touched. It strikes with its tail at what comes down on its back. */
+    /** A ray lets itself be touched. It strikes with its tail at what comes down on its back. The spines of a starfish only stand upwards. */
     private boolean isUnderFoot(Player player)
     {
         return player.getY() >= getY() + 0.5 * getBbHeight();

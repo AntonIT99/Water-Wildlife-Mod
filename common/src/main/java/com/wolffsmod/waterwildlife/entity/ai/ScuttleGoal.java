@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildWalker;
 import com.wolffsmod.waterwildlife.world.Tank;
@@ -13,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-/** Runs from danger, from land back into the water. One that cannot shake it off turns round and raises its claws, which is all it does. */
+/** Runs from danger, from land back into the water. A crab that cannot shake it off turns round and raises its claws, which is all it does. */
 public class ScuttleGoal extends Goal
 {
     private static final int LOOK_INTERVAL = 10;
@@ -29,6 +30,7 @@ public class ScuttleGoal extends Goal
 
     private final WildWalker walker;
     private final Wariness wariness;
+    private final boolean hasClaws;
     private int untilLook;
     private int untilTurn;
     private int run;
@@ -38,6 +40,7 @@ public class ScuttleGoal extends Goal
     {
         this.walker = walker;
         this.wariness = new Wariness(walker, 1.0);
+        this.hasClaws = walker.biology().body() == BodyPlan.CRAB;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -95,7 +98,7 @@ public class ScuttleGoal extends Goal
         }
         if (threat == null)
             return;
-        if (this.run++ > LONGEST_RUN && threat.distanceTo(this.walker.position()) < CORNERED)
+        if (this.hasClaws && this.run++ > LONGEST_RUN && threat.distanceTo(this.walker.position()) < CORNERED)
         {
             this.run = 0;
             this.walker.halt();

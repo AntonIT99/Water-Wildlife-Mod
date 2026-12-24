@@ -823,6 +823,11 @@ def animations():
     fold(flop, DORSAL_BONES, top, 0.60)
     fold(flop, ANAL_BONES, bot, 0.60)
     clips["flop"] = flop
+    # Held open to crack an urchin or a crab.
+    gape = animkit.Clip(1.0, 4)
+    gape.hold("jaw", "rotation", (28, 0, 0))
+    clips["gape"] = gape
+
     return clips
 
 

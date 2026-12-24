@@ -158,7 +158,10 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
   `tools/items.py`. Tell the agent that the length is that of the shell alone. A `NEWT` needs the same (`NEWTS`), as does a `CRAYFISH`, with `jet` besides and
   without `gape` (`LONG_TAILED_CRUSTACEANS`). `withAshore` says when one leaves the water by itself.
 - `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
-- `BodyPlan.STARFISH`, with `base = "WildWalker"`: only `idle` (`STARFISHES`).
+- `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`).
+- `BodyPlan.HORSESHOE_CRAB`, `ISOPOD` and `HERMIT_CRAB`, with `base = "WildWalker"`: `idle`, `walk` (head first, for exactly 1.0 lengths per second) and
+  `flop`; a hermit crab also `hide`, drawn back into its shell (`CRAWLERS`). `BodyPlan` says what counts as their length and what they turn about.
+- `BodyPlan.SCALLOP` with `SwimStyle.RESTING`: `idle` on the bottom, `swim` and `dart` clapping, `flop` lying still (`SCALLOPS`).
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
 - `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
   hammerhead, which lies on its side.

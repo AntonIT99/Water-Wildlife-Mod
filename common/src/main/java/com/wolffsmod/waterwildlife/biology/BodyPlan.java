@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.biology;
 
+import org.jetbrains.annotations.Nullable;
+
 /** What kind of body an animal has, as far as that decides how it moves, sounds, defends itself and is shown. */
 public enum BodyPlan
 {
@@ -55,7 +57,25 @@ public enum BodyPlan
     /** Walks on four legs, under water and on land, and breathes air. Killing one yields nothing and no angler gets one, because newts are protected. */
     NEWT(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
-    STARFISH(1.0, 0.0);
+    STARFISH(1.0, 0.0),
+    /** Its length is the width of its shell without the spines, as urchins are measured. It creeps as a starfish does, and few know how to open it. */
+    URCHIN(1.5, 0.0),
+    /** A soft sausage that creeps with its mouth ahead over the ground it eats. Nothing frightens it, and nothing has a taste for it. */
+    SEA_CUCUMBER(1.0, 0.46),
+    /**
+     * Its length counts to the tip of its tail spine, but it turns about the middle of its shell, and the extent covers that alone. The mouth lies
+     * below, between the legs. It has no claws to threaten with.
+     */
+    HORSESHOE_CRAB(0.62, 0.1),
+    /**
+     * Its length is that of its carapace, as hermit crabs are measured, while the shell it carries is by far larger and what can be hit. In fright it
+     * does not run but draws back into that.
+     */
+    HERMIT_CRAB(3.0, 1.0),
+    /** Armoured and flat, on seven pairs of legs, with its head ahead. */
+    ISOPOD(1.0, BodyPlan.NEAR_THE_FRONT),
+    /** Lies on the bottom with its valves ajar, and swims off by clapping them together. Out of water it can do nothing. */
+    SCALLOP(1.0, BodyPlan.NEAR_THE_FRONT);
 
     private static final double NEAR_THE_FRONT = 0.42;
 
@@ -95,7 +115,51 @@ public enum BodyPlan
     /** Whether it has a shell to be cracked, and only what eats crustaceans takes it. */
     public boolean isCrustacean()
     {
-        return this == CRAB || this == CRAYFISH || this == PRAWN;
+        return this == CRAB || this == CRAYFISH || this == PRAWN || this == HORSESHOE_CRAB || this == HERMIT_CRAB || this == ISOPOD;
+    }
+
+    /** Whether it creeps on tube feet, so slowly that one hardly sees it. It has no eyes for what comes near, and could not get away. */
+    public boolean creeps()
+    {
+        return this == STARFISH || this == URCHIN || this == SEA_CUCUMBER;
+    }
+
+    /** Only asked about animals that walk. */
+    public Gait gait()
+    {
+        return switch (this)
+        {
+            case STARFISH, URCHIN -> Gait.ANY;
+            case SEA_CUCUMBER, HORSESHOE_CRAB, HERMIT_CRAB, ISOPOD -> Gait.AHEAD;
+            default -> Gait.SIDEWAYS;
+        };
+    }
+
+    /** Whether there is meat in it that is worth cutting out. */
+    public boolean hasMeat()
+    {
+        return !isCrustacean() && !creeps() && this != CUTTLEFISH && this != SQUID && this != JELLYFISH && this != SCALLOP;
+    }
+
+    /** What a hunter has to live on to take it. None if anything with jaws does. */
+    @Nullable
+    public Food foodClass()
+    {
+        if (isCrustacean())
+            return Food.CRUSTACEANS;
+        return switch (this)
+        {
+            case URCHIN -> Food.SEA_URCHINS;
+            case SCALLOP -> Food.MOLLUSCS;
+            case NEWT -> Food.FROGS;
+            default -> null;
+        };
+    }
+
+    /** Whether nothing eats it: starfish and sea cucumbers taste of poison. */
+    public boolean isDistasteful()
+    {
+        return this == STARFISH || this == SEA_CUCUMBER;
     }
 
     /** Whether it shoots away with its hind end ahead when something frightens it. */
@@ -119,12 +183,12 @@ public enum BodyPlan
     /** Whether it lies where it stranded, where a fish leaps about. */
     public boolean isLimpOnLand()
     {
-        return isCephalopod() || walksOnLand() || this == SEAHORSE;
+        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP;
     }
 
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */
     public boolean isMeasuredInPart()
     {
-        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH || this == SQUID;
+        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH || this == SQUID || this == URCHIN || this == HORSESHOE_CRAB || this == HERMIT_CRAB;
     }
 }

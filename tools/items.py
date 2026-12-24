@@ -43,7 +43,9 @@ FLATFISH = ["atlantic_halibut", "european_flounder", "european_plaice", "olive_f
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
+FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
+    "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
+    "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -53,7 +55,7 @@ OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_oct
 # Skin, its light and its edge, for the drawn picture of an octopus.
 OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["dungeness_crab", "edible_crab", "shore_crab"]
+CRABS = ["dungeness_crab", "edible_crab", "shore_crab", "snow_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle"]
 NEWTS = ["alpine_newt", "great_crested_newt"]
@@ -62,8 +64,10 @@ SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
 SQUIDS = ["european_squid"]
-LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn", "antarctic_krill"]
-STARFISHES = ["red_starfish", "antarctic_sea_star"]
+LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "noble_crayfish", "common_prawn", "antarctic_krill"]
+CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
+CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
+SCALLOPS = ["great_scallop"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
@@ -458,7 +462,7 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + LONG_TAILED_CRUSTACEANS + NEWTS + STARFISHES]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})

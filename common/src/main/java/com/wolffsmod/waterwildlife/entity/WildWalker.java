@@ -1,11 +1,13 @@
 package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.biology.Gait;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.MateGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ScuttleGoal;
 import com.wolffsmod.waterwildlife.entity.ai.StrollGoal;
 import com.wolffsmod.waterwildlife.entity.ai.WalkControl;
+import com.wolffsmod.waterwildlife.entity.ai.WithdrawGoal;
 import com.wolffsmod.waterwildlife.world.Tank;
 
 import net.minecraft.core.BlockPos;
@@ -25,7 +27,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * An animal that walks over the ground on legs, sideways like a crab, in the water as well as a short way out of it. It
  * goes straight to where it wants and climbs what is in between, so it needs no paths. Its length is the width of its shell.
- * A starfish does the same on its tube feet, only so slowly that one hardly sees it, in any direction and never ashore.
+ * Others go head first ({@link com.wolffsmod.waterwildlife.biology.Gait}). Starfish, urchins and sea cucumbers do the same on their tube
+ * feet, only so slowly that one hardly sees it. Of all these, only crabs of the shore ever leave the water.
  */
 public abstract class WildWalker extends WildAnimal
 {
@@ -70,8 +73,9 @@ public abstract class WildWalker extends WildAnimal
     @Override
     protected void registerGoals()
     {
-        // It has no eyes for what comes near, and could not get away.
-        if (!isStarfish())
+        if (biology().body() == BodyPlan.HERMIT_CRAB)
+            this.goalSelector.addGoal(0, new WithdrawGoal(this));
+        else if (!creeps())
             this.goalSelector.addGoal(0, new ScuttleGoal(this));
         this.goalSelector.addGoal(1, new FeedGoal(this));
         this.goalSelector.addGoal(2, new MateGoal(this));
@@ -93,9 +97,14 @@ public abstract class WildWalker extends WildAnimal
         };
     }
 
-    public boolean isStarfish()
+    private boolean creeps()
     {
-        return biology().body() == BodyPlan.STARFISH;
+        return biology().body().creeps();
+    }
+
+    public Gait gait()
+    {
+        return biology().body().gait();
     }
 
     // ---- breath
@@ -104,7 +113,7 @@ public abstract class WildWalker extends WildAnimal
     @Override
     protected void handleAirSupply(int air)
     {
-        if (isStarfish())
+        if (creeps())
             super.handleAirSupply(air);
         else
             setAirSupply(getMaxAirSupply());
@@ -240,11 +249,11 @@ public abstract class WildWalker extends WildAnimal
         this.steps += isWalking() ? Mth.clamp(visibleSpeed() / DRAWN_SPEED, 0.5F, FASTEST_STEPS) : 1.0F;
     }
 
-    /** As wide in all directions, because its legs reach as far to the sides as it is long with its claws. */
+    /** A crab or a starfish is as wide in all directions, because its legs reach as far to the sides as it is long with its claws. */
     @Override
     protected AABB outline()
     {
-        return getDimensions(getPose()).makeBoundingBox(position());
+        return gait() == Gait.AHEAD ? super.outline() : getDimensions(getPose()).makeBoundingBox(position());
     }
 
     // ---- animation
@@ -264,14 +273,16 @@ public abstract class WildWalker extends WildAnimal
     public String currentAnimation()
     {
         String movement;
-        if (isInBook() || isStarfish())
+        if (isInBook() || creeps())
             movement = "idle";
+        else if (posture() == Posture.WITHDRAWN)
+            movement = "hide";
         else if (posture() == Posture.THREATENING)
             movement = "threat";
         else if (posture() == Posture.STRUGGLING)
             movement = "flop";
         else if (isWalking())
-            movement = this.rightLeads > 0.0F ? "walk_right" : "walk_left";
+            movement = gait() == Gait.AHEAD ? "walk" : this.rightLeads > 0.0F ? "walk_right" : "walk_left";
         else
             movement = "idle";
         return animationPrefix() + movement;
@@ -279,16 +290,21 @@ public abstract class WildWalker extends WildAnimal
 
     // ---- sound: a shell that cracks
 
+    private boolean isSoft()
+    {
+        return creeps() && biology().body() != BodyPlan.URCHIN;
+    }
+
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return isStarfish() ? SoundEvents.SLIME_HURT_SMALL : SoundEvents.TURTLE_EGG_CRACK;
+        return isSoft() ? SoundEvents.SLIME_HURT_SMALL : SoundEvents.TURTLE_EGG_CRACK;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return isStarfish() ? SoundEvents.SLIME_DEATH_SMALL : SoundEvents.TURTLE_EGG_BREAK;
+        return isSoft() ? SoundEvents.SLIME_DEATH_SMALL : SoundEvents.TURTLE_EGG_BREAK;
     }
 
     @Override

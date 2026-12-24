@@ -792,10 +792,10 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and the greatest length, 91 cm, follow FishBase, which has the relationship only from
      * related species. Every one begins as a female and becomes a male, at 30 cm by FishBase and about 45 by others, as
      * different places have it. Fish that large have become rare. The young, with a white stripe and black spots, change at
-     * about 10 cm (SIMoN). It is active by day. The usual length, speeds, group size and the share of young are estimates.
+     * about 10 cm (SIMoN). It is active by day and known for cracking urchins; how large and how often are estimates. The usual length, speeds, group size and the share of young are estimates.
      */
     public static final FishBiology CALIFORNIA_SHEEPHEAD = new FishBiology("Bodianus pulcher", 45.0, 36.0, 18.0, 85.0, 0.01047, 3.09, 0.7, 7.0, 45.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.16, 0.15, 45.0, null).withGiants(91.0).withYoungColours(10.0, 4.0, 8);
+        SwimStyle.CRUISING, 0.16, 0.15, 45.0, new Hunting(0.04, 0.4, 0.03, 0.3, 0.9)).withGiants(91.0).withYoungColours(10.0, 4.0, 8);
 
     /** Rocks and kelp forests of California and Mexico, mostly 3 to 30 m deep. How plentiful it is, is an estimate. */
     public static final Habitat CALIFORNIA_SHEEPHEAD_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 300, 3, 2.0, 40.0, 1, 3)
@@ -3689,10 +3689,10 @@ public final class Species extends MoreSpecies
      * weigh 135 kg, so the factor here is ours: with the published exponent, a fish of 240 cm has those 18.4 kg. Females are brownish, males grey with a swollen
      * head and thick lips; no source gives sizes, so that ours are the longer ones is an estimate.
      * The young are orange; one of some 45 cm was seen just turning orange, so 60 cm as the end of it is an estimate, as are the usual length, both speeds and
-     * that it is active by day and by night. Gentle, but its bite hurts. It takes some fish too; ours does not hunt.
+     * that it is active by day and by night. Gentle, but its bite hurts. It cracks urchins and crabs and takes some fish too; how large and how often are estimates.
      */
     public static final FishBiology WOLF_EEL = new FishBiology("Anarrhichthys ocellatus", 150.0, 135.0, 70.0, 200.0, 0.000554, 3.16, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.08, 0.04, 145.0, null).withGiants(240.0).withDefence(Defence.BITES).withYoungColours(60.0, 45.0, 6);
+        SwimStyle.RESTING, 0.08, 0.04, 145.0, new Hunting(0.03, 0.3, 0.01, 0.2, 0.8)).withGiants(240.0).withDefence(Defence.BITES).withYoungColours(60.0, 45.0, 6);
 
     /**
      * Rocky ground from the Sea of Japan over Alaska to southern California, 1 to 226 m deep. Minecraft's seas are shallower, so ours begins at 4. How plentiful it is, is
@@ -3927,10 +3927,11 @@ public final class Species extends MoreSpecies
     /**
      * Length-weight relationship and lengths follow FishBase: up to 150 cm, mature from 50 to 60. In the North Sea it
      * keeps to one place at 60 to 150 m and 3 to 12 degrees. The usual length and speeds are estimates, and so is that it is
-     * active by day and by night. It is known to bite when it is handled, not to attack.
+     * active by day and by night. It is known to bite when it is handled, not to attack. It lives on
+     * crabs, sea urchins and scallops (NOAA Fisheries); how large and how often are estimates.
      */
     public static final FishBiology ATLANTIC_WOLFFISH = new FishBiology("Anarhichas lupus", 80.0, 70.0, 25.0, 125.0, 0.00417, 3.19, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, null).withGiants(150.0).withDefence(Defence.BITES);
+        SwimStyle.RESTING, 0.18, 0.09, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.4, 0.01, 0.25, 0.8)).withGiants(150.0).withDefence(Defence.BITES);
 
     /**
      * Rocky bottoms from Spitsbergen to the Bay of Biscay, 1 to 600 m deep and mostly 18 to 110. Minecraft's seas are

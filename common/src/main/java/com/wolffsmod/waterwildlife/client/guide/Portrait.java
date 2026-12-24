@@ -62,6 +62,13 @@ final class Portrait
     private static final float TIP_OF_CRAYFISH = 45.0F;
     private static final double CRAYFISH_HEIGHT = 0.6;
     private static final float TIP_OF_NEWT = 20.0F;
+    /** For what is flat but not so flat that it had to be seen from above, and how high it is then, in body lengths. */
+    private static final float TIP_OF_FLAT = 45.0F;
+    private static final double FLAT_HEIGHT = 0.7;
+    private static final double URCHIN_HEIGHT = 1.6;
+    private static final double HERMIT_CRAB_HEIGHT = 2.2;
+    /** The tail spine of a horseshoe crab reaches beyond the shell that its extent covers, in body lengths. */
+    private static final double HORSESHOE_CRAB_TAIL = 0.69;
     private static final double NEWT_HEIGHT = 0.3;
     /** The feelers of a prawn reach far ahead of its body and above it, again as shares of its length. */
     private static final double PRAWN_FEELERS = 0.75;
@@ -222,6 +229,9 @@ final class Portrait
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             case CUTTLEFISH, SQUID -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
             case STARFISH -> fish.lengthInBlocks();
+            case URCHIN -> URCHIN_HEIGHT * fish.lengthInBlocks();
+            case HORSESHOE_CRAB, ISOPOD, SCALLOP -> FLAT_HEIGHT * fish.lengthInBlocks();
+            case HERMIT_CRAB -> HERMIT_CRAB_HEIGHT * fish.lengthInBlocks();
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
             case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
             case PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
@@ -244,6 +254,8 @@ final class Portrait
     /** How far it reaches behind that point. */
     private static double behind(WildAnimal fish)
     {
+        if (fish.biology().body() == BodyPlan.HORSESHOE_CRAB)
+            return HORSESHOE_CRAB_TAIL * fish.lengthInBlocks();
         return isRay(fish) ? rayTail(fish) * fish.lengthInBlocks() : fish.bodyLength() / 2.0;
     }
 
@@ -276,6 +288,8 @@ final class Portrait
         {
             case FLATFISH, RAY, STARFISH -> TIP;
             case CRAB -> TIP_OF_CRAB;
+            case HORSESHOE_CRAB, ISOPOD, SCALLOP, URCHIN -> TIP_OF_FLAT;
+            case SEA_CUCUMBER, HERMIT_CRAB -> TIP_OF_NEWT;
             case TURTLE -> TIP_OF_TURTLE;
             case CUTTLEFISH, SQUID -> TIP_OF_CUTTLEFISH;
             case CRAYFISH -> TIP_OF_CRAYFISH;

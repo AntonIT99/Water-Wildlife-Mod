@@ -91,13 +91,13 @@ final class SpeciesPages
         page.heading(Component.translatable(KEY + "way_of_life"));
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
-        page.fact(Component.translatable(KEY + "level." + level(biology)));
+        page.fact(Component.translatable(KEY + "level." + level(species)));
         if (biology.ashore() != Ashore.NEVER)
             page.fact(Component.translatable(KEY + "ashore." + name(biology.ashore())));
         if (biology.tentacles() != null)
             page.fact(Component.translatable(KEY + "sting." + name(biology.tentacles().sting())));
         // Where fish are but a part of the food, their name among the rest tells enough.
-        if (biology.hunting() != null && biology.body() != BodyPlan.TURTLE && notes.food().indexOf(Food.FISH) <= 0)
+        if (species.huntsFish() && notes.food().indexOf(Food.FISH) <= 0)
             page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         // Of some rare species, nobody has found out yet.
         if (!notes.food().isEmpty())
@@ -143,20 +143,23 @@ final class SpeciesPages
             case RAY -> "size.disc";
             case CUTTLEFISH, SQUID -> "size.mantle";
             case STARFISH -> "size.span";
+            case URCHIN -> "size.without_spines";
+            case HERMIT_CRAB -> "size.carapace";
             case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";
             default -> "size";
         };
     }
 
-    private static String level(FishBiology biology)
+    private static String level(WildSpecies species)
     {
+        FishBiology biology = species.biology();
         return switch (biology.swimStyle())
         {
             case RESTING -> "on_bottom";
             case CRAWLING -> "crawling";
             case BURROWING -> "burrowing";
-            // A starfish never leaves the water.
-            case WALKING -> biology.body() == BodyPlan.STARFISH ? "crawling" : "walking";
+            // Only crabs of the shore leave the water.
+            case WALKING -> species.goesAshore() ? "walking" : "crawling";
             case FLOATING -> "floating";
             case HOLDING -> "holding";
             default -> name(biology.swimLevel());
