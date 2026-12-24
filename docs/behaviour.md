@@ -1,0 +1,133 @@
+# Special abilities and ways of life
+
+## Venom
+
+`venom` in `FishBiology` says for how many seconds a prick by a species' spines poisons a player. Such a fish never attacks: it
+pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
+A ray lets itself be touched and stings only who steps on its back or hits it with a bare hand.
+
+## Leaping
+
+`withLeap` in `FishBiology` makes a species leap out of the water when startled (`biology/Leap`, `entity/Leaping`): by a player, by a blow, or by
+the oars of a boat within five blocks, which other fish do not mind. It says what part of them leaps and how high at most. The rest follows from the
+length and the greatest speed, for a fish leaves the water no faster than it swims. It leaps only where the arc is free and ends in water, never
+in a tank, and neither hurts nor pushes anyone.
+
+`withClimb` lets a species leap up waterfalls (`biology/Climb`, `entity/ai/ClimbGoal`, `entity/ai/Waterfall`): so many times its length and
+so many metres high at most, as measured. Now and then it looks for falling water within eight blocks that ends in water and comes over an edge
+it can reach, swims there and tries up to six times. A step of one block is easy for all four species, one of two blocks for most sockeye salmon
+and larger trout, one of three only for large rainbow trout, and brook trout stay below two. There has to be a block of air above
+the upper water. Kept fish do it too if both waters are one tank.
+
+## The deep
+
+`swimLevel` says where between surface and bottom a species swims. `DEEP` ones stay as far below the surface as `highest` in their
+`Habitat` says, `DEEP_BY_DAY` ones too, but at night they rise into the upper nine blocks (`entity/ai/CruiseGoal`). Minecraft's deep
+oceans have some 30 blocks of water where nature has thousands of metres, so the lower half of that is their deep sea.
+
+Where `withSmallMales()` meets a `maleLength` below the size at which others are grown up, the males are dwarfs, as in the anglerfish:
+every other animal is one, and nothing is of a length in between.
+
+## Jellyfish
+
+A `DRIFTING` animal goes where the water goes (`entity/ai/Currents`), only holds its depth and never sleeps. A `FLOATING` one lies
+on the surface. Neither flees, takes a bait or gives meat. Hunters leave them alone.
+
+`entity/WildJellyfish` is their base. They are a guild of their own, `DRIFTER`, and take their places from the small fish. The
+dangerous ones are kept few with `withAtMost`.
+
+`withTentacles` in `FishBiology` says how far arms and tentacles hang below the bell, as a share of its width, and how badly they sting.
+They sting along that whole length, though only the bell can be hit. Armour helps, a weapon does not, and the harm goes by `Sting`:
+
+| Sting | Touch | Afterwards |
+| --- | --- | --- |
+| `HARMLESS` | nothing | |
+| `MILD` | half a heart | |
+| `PAINFUL` | half a heart | poison for 6 seconds |
+| `SEVERE` | 1½ hearts | poison for 15 seconds, nausea for 10, weakness for a minute |
+| `DEADLY` | 3 hearts | wither II for 10 seconds, slowness for 15: a healthy player barely survives one touch, but not two |
+
+## Lying, crawling and shelter
+
+`swimStyle` says how a species spends its active hours. What lies or creeps on the bottom sinks onto it (`entity/ai/Landing`),
+as all do for their rest. `CRAWLING` moves over the ground from place to place, seldom up or down by more than two blocks, and
+swims only to flee. Species that are active at night compare twelve places before they rest and take the one with the most walls and roof
+around it.
+
+`BURROWING` animals live in a hole in sand, gravel, clay or dirt (`entity/ai/BurrowGoal`). The hole is no block; the model has the
+movements `burrow` and `hide`, in which y = 0 is the ground. The front part stands out and faces the current, which turns once
+around in 40 minutes. They withdraw when hurt, at their time of rest, and from players: at 3.5 blocks if they live in a colony, else at
+1.8, and less than half of that if the player sneaks. Hidden ones cannot be hit, hunted or noted in the field guide. Without such
+ground they swim about. They do not come to a bait. The `Posture` of an animal tells the clients about all this.
+
+`body` in `FishBiology` says what kind of animal it is. An `OCTOPUS` counts its length to the tip of a stretched arm but takes up only
+three fifths of that, leaves ink when frightened, at most every 30 seconds, does not leap on land, does not come up to a bait and is
+cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened (movement `puffed`), hardly moves meanwhile, and
+is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
+shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
+no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
+The length of a `RAY` is the width of its disc; the tail comes on top of that. Hunters judge it by its weight, as they do crabs.
+
+## Walking
+
+Every animal extends `entity/WildAnimal`: what it is, how it fares, what a player can do with it. Those that swim add `WildFish`, those that
+walk `WildWalker`. The length of a `CRAB` is the width of its shell. `WALKING` animals go straight to a place with the nearer side ahead and
+climb what is in between (`entity/ai/WalkControl`), without looking for a path. At night or in the rain wild ones walk up to four blocks
+ashore for one to three minutes (`StrollGoal`), never out of a tank. They run from players, back into the water if they are on land, and
+raise their claws at one who stays close (`ScuttleGoal`). They need no air and do not come to a bait. A hunter takes a crab only if its
+`FieldNotes` name crustaceans, and by weight: 5 cm of shell count as a fish of 16 cm.
+
+## Breathing air
+
+`breathInterval` in `FishBiology` says how many seconds a species that needs air stays under between two breaths, three times as
+long at its time of rest. It then
+rises until its mouth is out of the water, gulps and goes down again (`entity/ai/AirGoal`). Under ice or a roof it tries
+again every ten seconds, but it does not drown: a player's building should not kill animals unseen.
+
+A whale (`BodyPlan.WHALE`, set by `withBlow`) breathes through the hole on its head instead: it rises while it swims on, blows three to five times and
+dives (`BlowGoal`). `biology/Blow` says where the hole is, how high the blow rises and whether it leans forwards and to the left.
+
+## Giants
+
+A species that is usually 5 m long or more (`FishBiology.isHuge`) needs rules of its own, because the game only looks at the small box in an
+animal's middle:
+
+- **Being hit:** `platform/BodyPart` lines three to eight parts up along the body. What hits one hits the animal. Its own box cannot be hit.
+- **Finding a way:** no paths from block to block. `entity/ai/OpenWater` looks at the water along the whole body, on the way there and beyond, and
+  `RoamGoal` strings such ways together. It swims in curves that are wider the longer it is, and never steeply.
+- **Settling:** it appears 64 to 96 blocks away, only where it fits into the water from snout to tail, and goes beyond 128, or at the simulation distance if that is less. That is
+  wider than a region, so it comes in any of the regions around the player that suits it, and all that have not gone yet are counted.
+- **Players:** it does not flee from divers and boats, only when hurt. It leaves nothing, and no angler catches it (`isSpared`).
+
+`withSieve` is for those that filter their food: now and then they swim with an open mouth (`SieveGoal`).
+
+Large sharks (`ROVING`) breathe by swimming, so they never stop, not even at night or in a tank. `entity/ai/RoveGoal` strings long ways through
+clear water together, each begun before the last one ends, and `FishMoveControl` lets them swim curves that are wider the longer they are. A
+player who is only near does not frighten them. Now and then one passes a diver at arm's length to have a look, up to three times, and
+then loses interest for some minutes. The `swim` of the great hammerhead lies on its side, and the field guide shows its upright `idle`.
+
+## Defence
+
+No animal goes after players. `defence` in `FishBiology` says what one does to somebody who hurts it from within four body lengths or 6 blocks, or
+keeps close to it for two seconds while it flees: with `BITES` it bites once and makes off, with `WARNS` it warns whoever
+corners it first, and bites at once only when it is hurt (`entity/ai/DefendGoal`). It also warns a player who rushes at it faster than one swims without sprinting, within 4 blocks, or 7 if
+it has no way out. Its movement is then `threat`; after two seconds it bites whoever is still within 2 blocks. Whoever backs off is left alone. After a bite it
+only flees for half a minute. How strong a bite is follows from its mass (`FishBiology.bite`), and the game adds the difficulty. Give a species a
+defence only if a source tells of it.
+
+## Hunting
+
+A species with `Hunting` in its `FishBiology` eats other fish of this mod that fit its mouth, its own kind included.
+Only a hungry one looks for prey, within 10 blocks or, if it lies on the bottom, 2.5, and it tries another place more
+often than a sated one. It swims up, creeps the last stretch, strikes from about its own length away, a lionfish or gar
+from a third of it, holds the catch crosswise, turns it round and swallows it head first. In 2 to 5 of 10 strikes,
+as `Hunting` says for each species, the prey notices in time and darts aside; then the hunter waits for half a minute.
+Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
+away from its leader.
+
+How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
+60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
+starts as one that has eaten within the last day.
+
+Named fish and those with `PersistenceRequired` are never prey. Players and vanilla fish are not either, and
+eaten fish leave no drops.

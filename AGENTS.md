@@ -1,6 +1,7 @@
 # Agent instructions
 
-Read `README.md` first for layout, build and model workflow. This file holds the rules.
+Read `README.md` first for layout and build. It links the pages in `docs/`, one for each topic: read those that your task touches.
+This file holds the rules. New explanations go into the page of their topic, not into `README.md`.
 
 ## Scope
 
@@ -64,7 +65,7 @@ How:
 - Depth and food in the field guide are `FieldNotes`: published values only, never estimates.
 - Every species names the realms it is native to (`Habitat.nativeTo`), without introduced populations. Spawning keeps to
   them, and the field guide shows them on its world map.
-- Where it lives is its `Habitat`, never a vanilla spawn list or biome modifier. `README.md` explains the
+- Where it lives is its `Habitat`, never a vanilla spawn list or biome modifier. `docs/spawning.md` explains the
   spawner. Keep `ecology` free of Minecraft and test its rules there.
 - Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.
 
@@ -102,7 +103,7 @@ Testing is there to find faults, not to be repeated. It may not take longer than
   transformers, data or metadata of one module, or drawing and screens. Then look at just that part on Forge too.
   Behaviour, habitats, balance and pictures are shared code and need one version.
 - Look at the game in English only. `TranslationTest` and `pages.py`, which `check.py` runs, cover German and French.
-- Use `runClientBridge` and the ports in `README.md`. Check that `/health` answers for *this* project's
+- Use `runClientBridge` and the ports in `docs/testing.md`. Check that `/health` answers for *this* project's
   client, for example by its `waterwildlife` source: another project's client may hold a port.
 - Do not rebuild while a driven client is running; quit it through `/quit` first.
 - `runGameTestServer` starts a dedicated server without a player, in a flat world with a fixed seed. Gradle reports

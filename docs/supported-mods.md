@@ -1,8 +1,8 @@
 # Supported mods
 
 Mods whose biomes get the right animals. None of them is required. Support comes from the biome tags the
-mods ship, and from this mod's own tags where a biome needs correcting (see *Spawning* in the
-[README](../README.md#spawning)).
+mods ship, and from this mod's own tags where a biome needs correcting (see
+[Spawning](spawning.md)).
 
 **Status**
 
@@ -38,5 +38,5 @@ Update it in the same change that adds or corrects a mod's biomes in
 `common/src/main/resources/data/waterwildlife/tags/worldgen/biome`, and set a version to *Tested* only after a
 check in the game, naming the mod version tried.
 
-`python tools/biomes/survey.py` lists how we see each biome, and `runClientBiomes` opens a world with them, see *Playing with
-other mods' biomes* in the [README](../README.md). The versions are pinned as `biome_mods` in each module's `gradle.properties`.
+`python tools/biomes/survey.py` lists how we see each biome, and `runClientBiomes` opens a world with them, see
+[Playing with other mods' biomes](spawning.md#playing-with-other-mods-biomes). The versions are pinned as `biome_mods` in each module's `gradle.properties`.

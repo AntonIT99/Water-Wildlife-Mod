@@ -126,7 +126,7 @@ forward. If others landed meanwhile, the result is only built, with its unit tes
 
 - It stops at what needs a decision, such as a sentence both sides changed or code both built. Settle that, `git add` it
   and run it again.
-- Read the diff of `changelogs/` and `README.md` for sentences that count or list species.
+- Read the diff of `changelogs/`, `docs/` and `README.md` for sentences that count or list species.
 - **Do not start the game again**, and do not take pictures again, because others have landed. The only reason is a
   conflict in code for spawning, behaviour or the guide that you settled by hand: then look at just that.
 - A unit test that fails only after the rebase: look for what the other batch brought.

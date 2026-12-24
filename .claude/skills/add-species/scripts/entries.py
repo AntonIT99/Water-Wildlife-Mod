@@ -181,7 +181,7 @@ def main():
             entries.update(names(one, language))
         write(path, json.dumps(dict(sorted(entries.items())), indent=2, ensure_ascii=False) + ('\n' if text.endswith('\n') else ''))
 
-    for path, heading, key in ((ROOT / 'README.md', '| Species | Lives in', 'readme'), (ROOT / 'docs/mod-page.md', '| Species | Where', 'modpage')):
+    for path, heading, key in ((ROOT / 'docs/species.md', '| Species | Lives in', 'readme'), (ROOT / 'docs/mod-page.md', '| Species | Where', 'modpage')):
         after_table(path, heading, ''.join(f"| {one['about'].split(',')[0]}, *{one['latin']}* | {one[key]} |\n" for one in species))
     print(f'{len(species)} species entered. Still yours: tests, changelogs/, then Spotless and the build.')
 

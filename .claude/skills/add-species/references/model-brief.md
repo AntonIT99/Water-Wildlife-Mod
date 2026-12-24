@@ -10,7 +10,7 @@ Create the 3D model, texture and animations of a `<common name>` (`<Latin name>`
 user studies fish and will notice anatomical mistakes. The European perch is approved and is the quality
 bar.
 
-PROJECT: `<absolute path>`. Read README.md ("Models and textures"), AGENTS.md and tools/species/:
+PROJECT: `<absolute path>`. Read docs/models.md, AGENTS.md and tools/species/:
 european_perch.py is the approved example `<and name the existing species closest in shape>`, the other
 modules are shared helpers. Model this species from its own proportions; it must not be a recoloured perch.
 

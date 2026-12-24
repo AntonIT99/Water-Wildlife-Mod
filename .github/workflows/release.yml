@@ -3,7 +3,7 @@ name: Release
 # Releases mod_version of gradle.properties for both Minecraft versions: always on GitHub, and on CurseForge and
 # Modrinth if ticked. Manual only, and a dry run unless unticked. If the version is on GitHub already, only the uploads
 # that are still missing are made, with the jars of that release.
-# "Releasing" in README.md explains the setup and what to do after a failure; tools/release.py does the work.
+# docs/releasing.md explains the setup and what to do after a failure; tools/release.py does the work.
 
 on:
   workflow_dispatch:

@@ -6,7 +6,7 @@ description: Adds a real aquatic species to the Water Wildlife mod, from researc
 # Add a species
 
 The goal is an animal someone who studies fish recognises at once, living where it really lives. Read
-`AGENTS.md` for the rules and the README sections "Models and textures", "Species" and "Spawning" for how
+`AGENTS.md` for the rules and `docs/models.md`, `docs/species.md`, `docs/behaviour.md` and `docs/spawning.md` for how
 things work; this file is the order of work and what experience added to it.
 
 Unless the user asked for several, make one species, show it and wait: feedback on it improves the next.
@@ -70,8 +70,8 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. The usual length has to be below `maleLength`, for the guide draws it as the female. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
-| Whether the young have quite other colours, and until what length | `.withYoungColours(until, shortest, oneIn)`, with a texture `<name>_young.png`; see README |
-| Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
+| Whether the young have quite other colours, and until what length | `.withYoungColours(until, shortest, oneIn)`, with a texture `<name>_young.png`; see `docs/models.md` |
+| Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see `docs/models.md` |
 | Swims about, never stops because it breathes by swimming (`ROVING`, for large sharks), hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
 | What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published ; of one that bears live young, use `guessed` with `OPEN_WATER`, or the guide says that it spawns there |
@@ -140,13 +140,13 @@ page of the guide. Its texture may have clear pixels, so look at it against open
 
 A whale is `.withBlow(new Blow(…))`, which also sets `BodyPlan.WHALE`. Its tail beats up and down, `gape` opens the lower jaw, and `flop` is a slow
 heave on land. Ask the agent where the blowhole is, ahead of the middle and above the origin, as shares of the length. Every species from 5 m on is a giant
-by itself; "Giants" in the README says what that changes. In `WildlifeEntities` it is registered with `giant(…)`, its box is as wide and high as the
+by itself; "Giants" in `docs/behaviour.md` says what that changes. In `WildlifeEntities` it is registered with `giant(…)`, its box is as wide and high as the
 body, not 0.65 × the length, and `GIANTS` in `tools/items.py` lists it. `highest` in its `Habitat` has to exceed the height of its body, and
 `withAtMost` keeps it rare. Look for it in the game in deep water that is really wide.
 
 Some animals need movements beyond the usual ones, which `WildFish` plays by the `Posture`. Ask for them in the brief:
 
-- Males that are built differently (`body_male`) and light organs (`lure_glow`): "Models and textures" in the README says how the
+- Males that are built differently (`body_male`) and light organs (`lure_glow`): `docs/models.md` says how the
   bones are named. Ask for a preview of the male and one in the dark (`--male`, `--light dark`).
 - `SwimStyle.BURROWING`: `burrow` (front part out, y = 0 is the ground, the body crosses it at the origin) and `hide` (all of it
   below y = 0). Ask how high it stands out as a share of its length; the box that can be hit takes 0.3.
@@ -186,7 +186,7 @@ prints one. What belongs where, with `<name>` such as `saddled_seabream`:
    special about it. Only published facts.
    The rest of its pages follows from `FishBiology` and `Habitat`, so do not repeat it. `--names` reports a missing
    text, and `tools/items.py` adds the species to the advancement for the complete guide.
-9. README and `docs/mod-page.md`: a row in the species table; the current file in `changelogs/`: only if the species brings something new to the mod, see "Version and changelog" in `AGENTS.md`.
+9. `docs/species.md` and `docs/mod-page.md`: a row in the species table; the current file in `changelogs/`: only if the species brings something new to the mod, see "Version and changelog" in `AGENTS.md`.
 10. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
    lives in and the nearest one it does not.
 
