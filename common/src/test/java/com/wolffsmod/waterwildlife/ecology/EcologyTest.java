@@ -878,6 +878,25 @@ class EcologyTest
     }
 
     @Test
+    void pondFishAndRiverFishOfEuropeKeepToTheirWaters()
+    {
+        for (Habitat pond : List.of(Species.CRUCIAN_CARP_HABITAT, Species.EUROPEAN_BITTERLING_HABITAT, Species.EUROPEAN_WEATHERFISH_HABITAT))
+        {
+            // A pond is enough, but the jungle is too warm.
+            assertTrue(pond.accepts(WaterKind.STILL, 0.8, 40) && pond.accepts(WaterKind.SWAMP, 0.8, 1000));
+            assertFalse(pond.accepts(WaterKind.STILL, 0.95, 1000) || pond.accepts(WaterKind.COAST, 0.5, 1000));
+            assertTrue(pond.abundanceIn(WaterKind.STILL) > pond.abundanceIn(WaterKind.RIVER));
+        }
+        assertTrue(Species.COMMON_BARBEL_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertFalse(Species.COMMON_BARBEL_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) || Species.COMMON_BARBEL_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000));
+        for (Habitat cool : List.of(Species.EURASIAN_MINNOW_HABITAT, Species.BURBOT_HABITAT))
+        {
+            assertTrue(cool.accepts(WaterKind.RIVER, 0.25, 1000) && cool.accepts(WaterKind.STILL, 0.7, 1000));
+            assertFalse(cool.accepts(WaterKind.RIVER, 0.95, 1000) || cool.accepts(WaterKind.SWAMP, 0.7, 1000));
+        }
+    }
+
+    @Test
     void giantsNeedAWideSea()
     {
         for (Habitat whale : List.of(Species.BLUE_WHALE_HABITAT, Species.SPERM_WHALE_HABITAT))

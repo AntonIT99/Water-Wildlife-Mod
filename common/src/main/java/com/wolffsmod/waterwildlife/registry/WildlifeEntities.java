@@ -45,6 +45,7 @@ import com.wolffsmod.waterwildlife.entity.BrownTrout;
 import com.wolffsmod.waterwildlife.entity.BullShark;
 import com.wolffsmod.waterwildlife.entity.BullTrout;
 import com.wolffsmod.waterwildlife.entity.BulletheadParrotfish;
+import com.wolffsmod.waterwildlife.entity.Burbot;
 import com.wolffsmod.waterwildlife.entity.CaliforniaSheephead;
 import com.wolffsmod.waterwildlife.entity.Capelin;
 import com.wolffsmod.waterwildlife.entity.Cardinalfish;
@@ -53,6 +54,7 @@ import com.wolffsmod.waterwildlife.entity.ChinesePerch;
 import com.wolffsmod.waterwildlife.entity.ChubbyheadBarb;
 import com.wolffsmod.waterwildlife.entity.ClownLoach;
 import com.wolffsmod.waterwildlife.entity.ColoradoPikeminnow;
+import com.wolffsmod.waterwildlife.entity.CommonBarbel;
 import com.wolffsmod.waterwildlife.entity.CommonBleak;
 import com.wolffsmod.waterwildlife.entity.CommonBluestripeSnapper;
 import com.wolffsmod.waterwildlife.entity.CommonBream;
@@ -69,6 +71,7 @@ import com.wolffsmod.waterwildlife.entity.CongoTetra;
 import com.wolffsmod.waterwildlife.entity.CopperRockfish;
 import com.wolffsmod.waterwildlife.entity.CoralHind;
 import com.wolffsmod.waterwildlife.entity.CreolePerch;
+import com.wolffsmod.waterwildlife.entity.CrucianCarp;
 import com.wolffsmod.waterwildlife.entity.CuckooWrasse;
 import com.wolffsmod.waterwildlife.entity.DashAndDotGoatfish;
 import com.wolffsmod.waterwildlife.entity.DesertPupfish;
@@ -82,11 +85,14 @@ import com.wolffsmod.waterwildlife.entity.ElectricYellowCichlid;
 import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmeraldRockcod;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
+import com.wolffsmod.waterwildlife.entity.EurasianMinnow;
+import com.wolffsmod.waterwildlife.entity.EuropeanBitterling;
 import com.wolffsmod.waterwildlife.entity.EuropeanCaveLoach;
 import com.wolffsmod.waterwildlife.entity.EuropeanChub;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
+import com.wolffsmod.waterwildlife.entity.EuropeanWeatherfish;
 import com.wolffsmod.waterwildlife.entity.FlatheadGreyMullet;
 import com.wolffsmod.waterwildlife.entity.FrenchAngelfish;
 import com.wolffsmod.waterwildlife.entity.FreshwaterAngelfish;
@@ -516,6 +522,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<BlacktipReefShark>> BLACKTIP_REEF_SHARK = fish("blacktip_reef_shark", BlacktipReefShark::new, 0.36F, 0.22F);
     public static final Supplier<EntityType<NurseShark>> NURSE_SHARK = fish("nurse_shark", NurseShark::new, 1.56F, 0.36F);
     public static final Supplier<EntityType<ShortfinMako>> SHORTFIN_MAKO = fish("shortfin_mako", ShortfinMako::new, 1.82F, 0.52F);
+    public static final Supplier<EntityType<CrucianCarp>> CRUCIAN_CARP = fish("crucian_carp", CrucianCarp::new, 0.13F, 0.10F);
+    public static final Supplier<EntityType<EuropeanBitterling>> EUROPEAN_BITTERLING = fish("european_bitterling", EuropeanBitterling::new, 0.04F, 0.03F);
+    public static final Supplier<EntityType<EuropeanWeatherfish>> EUROPEAN_WEATHERFISH = fish("european_weatherfish", EuropeanWeatherfish::new, 0.13F, 0.03F);
+    public static final Supplier<EntityType<CommonBarbel>> COMMON_BARBEL = fish("common_barbel", CommonBarbel::new, 0.33F, 0.12F);
+    public static final Supplier<EntityType<EurasianMinnow>> EURASIAN_MINNOW = fish("eurasian_minnow", EurasianMinnow::new, 0.05F, 0.03F);
+    public static final Supplier<EntityType<Burbot>> BURBOT = fish("burbot", Burbot::new, 0.33F, 0.10F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -762,7 +774,13 @@ public final class WildlifeEntities
         new WildSpecies("ocellate_river_stingray", OCELLATE_RIVER_STINGRAY, Species.OCELLATE_RIVER_STINGRAY, Species.OCELLATE_RIVER_STINGRAY_HABITAT, Species.OCELLATE_RIVER_STINGRAY_NOTES),
         new WildSpecies("blacktip_reef_shark", BLACKTIP_REEF_SHARK, Species.BLACKTIP_REEF_SHARK, Species.BLACKTIP_REEF_SHARK_HABITAT, Species.BLACKTIP_REEF_SHARK_NOTES),
         new WildSpecies("nurse_shark", NURSE_SHARK, Species.NURSE_SHARK, Species.NURSE_SHARK_HABITAT, Species.NURSE_SHARK_NOTES),
-        new WildSpecies("shortfin_mako", SHORTFIN_MAKO, Species.SHORTFIN_MAKO, Species.SHORTFIN_MAKO_HABITAT, Species.SHORTFIN_MAKO_NOTES));
+        new WildSpecies("shortfin_mako", SHORTFIN_MAKO, Species.SHORTFIN_MAKO, Species.SHORTFIN_MAKO_HABITAT, Species.SHORTFIN_MAKO_NOTES),
+        new WildSpecies("crucian_carp", CRUCIAN_CARP, Species.CRUCIAN_CARP, Species.CRUCIAN_CARP_HABITAT, Species.CRUCIAN_CARP_NOTES),
+        new WildSpecies("european_bitterling", EUROPEAN_BITTERLING, Species.EUROPEAN_BITTERLING, Species.EUROPEAN_BITTERLING_HABITAT, Species.EUROPEAN_BITTERLING_NOTES),
+        new WildSpecies("european_weatherfish", EUROPEAN_WEATHERFISH, Species.EUROPEAN_WEATHERFISH, Species.EUROPEAN_WEATHERFISH_HABITAT, Species.EUROPEAN_WEATHERFISH_NOTES),
+        new WildSpecies("common_barbel", COMMON_BARBEL, Species.COMMON_BARBEL, Species.COMMON_BARBEL_HABITAT, Species.COMMON_BARBEL_NOTES),
+        new WildSpecies("eurasian_minnow", EURASIAN_MINNOW, Species.EURASIAN_MINNOW, Species.EURASIAN_MINNOW_HABITAT, Species.EURASIAN_MINNOW_NOTES),
+        new WildSpecies("burbot", BURBOT, Species.BURBOT, Species.BURBOT_HABITAT, Species.BURBOT_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1037,6 +1055,12 @@ public final class WildlifeEntities
         sink.accept(BLACKTIP_REEF_SHARK.get(), WildAnimal.createAttributes().build());
         sink.accept(NURSE_SHARK.get(), WildAnimal.createAttributes().build());
         sink.accept(SHORTFIN_MAKO.get(), WildAnimal.createAttributes().build());
+        sink.accept(CRUCIAN_CARP.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_BITTERLING.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_WEATHERFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(COMMON_BARBEL.get(), WildAnimal.createAttributes().build());
+        sink.accept(EURASIAN_MINNOW.get(), WildAnimal.createAttributes().build());
+        sink.accept(BURBOT.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1280,6 +1304,12 @@ public final class WildlifeEntities
         sink.register(BLACKTIP_REEF_SHARK.get(), OpenWater::canSpawn);
         sink.register(NURSE_SHARK.get(), OpenWater::canSpawn);
         sink.register(SHORTFIN_MAKO.get(), OpenWater::canSpawn);
+        sink.register(CRUCIAN_CARP.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_BITTERLING.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_WEATHERFISH.get(), OpenWater::canSpawn);
+        sink.register(COMMON_BARBEL.get(), OpenWater::canSpawn);
+        sink.register(EURASIAN_MINNOW.get(), OpenWater::canSpawn);
+        sink.register(BURBOT.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

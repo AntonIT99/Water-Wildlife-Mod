@@ -530,6 +530,18 @@ public final class Broods
         guessed(broods, "nurse_shark", SpawningPlace.OPEN_WATER, 15.00);
         // Bears live young, which no place to breed says. Natanson et al. 2006: males 8, females 18.
         guessed(broods, "shortfin_mako", SpawningPlace.OPEN_WATER, 13.00);
+        // FishBase: in dense submerged plants. The age is an estimate from its size.
+        estimated(broods, "crucian_carp", SpawningPlace.PLANTS, 3.00);
+        // It lays into living mussels, for which there is no place here, so the guide leaves it to its text; the mussels sit in soft ground. Mature after a year.
+        guessed(broods, "european_bitterling", SpawningPlace.BOTTOM, 1.00);
+        // FishBase: in dense vegetation. No age found; mature from about 11 cm on.
+        estimated(broods, "european_weatherfish", SpawningPlace.PLANTS, 2.00);
+        // FishBase: in shallow, fast riffles. Females mature later than males; the age is an estimate.
+        estimated(broods, "common_barbel", SpawningPlace.BOTTOM, 4.00);
+        // FishBase: over clean gravel; 1.5 years in Lake Konnevesi, 5.5 in the far north.
+        published(broods, "eurasian_minnow", SpawningPlace.BOTTOM, 1.50);
+        // FishBase: in a rolling ball of fish on the bottom, in winter; in Central Europe males at 2, females at 3.
+        published(broods, "burbot", SpawningPlace.BOTTOM, 2.50);
         return Map.copyOf(broods);
     }
 }

@@ -3352,6 +3352,89 @@ public final class Species
 
     public static final FieldNotes SHORTFIN_MAKO_NOTES = new FieldNotes(0, 888, Food.FISH, Food.CEPHALOPODS);
 
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 270: 15 cm as common, 64 as the longest. It feeds all day but mainly at
+     * night, and in an experiment became the more nocturnal the longer it lasted (Pettersson and others 2001), so ours rests by day. The
+     * sexes look alike. Usual and usual largest length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology CRUCIAN_CARP = new FishBiology("Carassius carassius", 20.0, 17.0, 6.0, 45.0, 0.01349, 3.04, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 8, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.17, 0.24, FishBiology.ONE_COLOUR, null).withGiants(64.0);
+
+    /** Small, weedy ponds, swamps and backwaters, where few other fish last; seldom in a current. How plentiful it is, is an estimate. */
+    public static final Habitat CRUCIAN_CARP_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.15), 0.7, 0.0, 0.9, 20, 1, 0.4, 6.0, 3, 7)
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
+
+    public static final FieldNotes CRUCIAN_CARP_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase, species 4483, gives the length-weight relationship, 5 cm as common and 11.2 as the longest; it seldom passes 7 cm without the
+     * tail fin. Breeding males are violet and red. They are said to be the larger sex, but the lengths of both overlap, so that all large ones
+     * are males is a simplification. It is active by day and lives in small groups. The usual largest length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology EUROPEAN_BITTERLING = new FishBiology("Rhodeus amarus", 6.0, 5.5, 3.0, 9.0, 0.01047, 3.09, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.24, 6.0, null).withGiants(11.2);
+
+    /** Weedy ponds, backwaters and slow rivers with a soft ground, where mussels live. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_BITTERLING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 0.5, WaterKind.SWAMP, 0.4), 0.7, 0.3, 0.9, 30, 1, 0.3, 4.0, 5,
+        12).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes EUROPEAN_BITTERLING_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 4790, gives 15 cm as common, 30.7 as the longest and a length-weight relationship from this and related species. The
+     * 45 cm of some anglers are not confirmed. It is active at night and lies buried by day; ours lies on the ground. It can breathe air with
+     * its gut; that ours takes a breath every 4 minutes is an estimate, as for the pond loach, and so are its speeds. The sexes differ little.
+     */
+    public static final FishBiology EUROPEAN_WEATHERFISH = new FishBiology("Misgurnus fossilis", 20.0, 17.0, 9.0, 28.0, 0.00407, 3.10, 1.0, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.09, 0.04, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240).withGiants(30.7);
+
+    /** Muddy ponds, ditches, swamps and the slow lower reaches of rivers. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_WEATHERFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.8, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.6, 0.3, 0.9, 20, 1, 0.5,
+        6.0, 1, 1).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes EUROPEAN_WEATHERFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 4472, gives the length-weight relationship, 30 cm as common, which are mostly young ones, and 120 as the longest.
+     * It is most active at dusk and dawn (telemetry in the Ourthe and the Nidd), and adults hide in shoals by day. The sexes look alike, though
+     * females grow larger. Usual and usual largest length, speeds and shoal size are estimates.
+     */
+    public static final FishBiology COMMON_BARBEL = new FishBiology("Barbus barbus", 50.0, 42.0, 15.0, 90.0, 0.00912, 2.97, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 8, Activity.TWILIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.13, 0.09, FishBiology.ONE_COLOUR, null).withGiants(120.0);
+
+    /** Clear, fast rivers over gravel, from the foothills down; hardly ever a lake. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_BARBEL_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0), 0.75, 0.3, 0.9, 120, 2, 1.0, 12.0, 3, 6).nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes COMMON_BARBEL_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 4661: 7 cm as common, 14 as the longest. Breeding males are dark with a red
+     * belly. The lengths of both sexes overlap, so that small ones are males is a simplification. That it is active by day, speeds, shoal size
+     * and the usual largest length are estimates.
+     */
+    public static final FishBiology EURASIAN_MINNOW = new FishBiology("Phoxinus phoxinus", 8.0, 7.0, 3.0, 11.0, 0.00708, 3.14, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.24, 6.5, null).withSmallMales().withGiants(14.0);
+
+    /** Cool, clear streams beside trout, and lakes up to the mountains. How plentiful it is, is an estimate. */
+    public static final Habitat EURASIAN_MINNOW_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, -0.4, 0.85, 20, 1, 0.3, 5.0, 8, 18)
+        .nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes EURASIAN_MINNOW_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.MOLLUSCS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 310: 40 cm as common, 152 as the longest. It is about at dusk and at night
+     * and hides under stones and roots by day. Small ones eat invertebrates, those over 40 cm almost only fish (Lake Superior). The sexes look
+     * alike. The usual largest length, speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology BURBOT = new FishBiology("Lota lota", 50.0, 42.0, 18.0, 100.0, 0.00537, 3.04, 0.5, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14,
+        0.08, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.01, 0.5, 0.6)).withGiants(152.0);
+
+    /** Cool rivers and deep lakes around the whole Arctic, down to the Rhône, the Po and the Danube. How plentiful it is, is an estimate. */
+    public static final Habitat BURBOT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.8), 0.5, -0.5, 0.82, 120, 2, 1.5, 40.0, 1, 1).nativeTo(Realm.EUROPE,
+        Realm.SIBERIA, Realm.EAST_ASIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes BURBOT_NOTES = new FieldNotes(1, 700, Food.FISH, Food.CRUSTACEANS);
+
     private Species()
     {}
 

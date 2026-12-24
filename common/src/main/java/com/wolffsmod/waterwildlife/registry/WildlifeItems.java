@@ -705,6 +705,23 @@ public final class WildlifeItems
     public static final Supplier<Item> SHORTFIN_MAKO_SPAWN_EGG = ItemRegistry.spawnEgg("shortfin_mako_spawn_egg", WildlifeEntities.SHORTFIN_MAKO, Species.SHORTFIN_MAKO.scientificName(), 0x2F4A78,
         0xEEF1F2);
 
+    public static final Supplier<Item> CRUCIAN_CARP_SPAWN_EGG = ItemRegistry.spawnEgg("crucian_carp_spawn_egg", WildlifeEntities.CRUCIAN_CARP, Species.CRUCIAN_CARP.scientificName(), 0xA9852F,
+        0xC4622D);
+
+    public static final Supplier<Item> EUROPEAN_BITTERLING_SPAWN_EGG = ItemRegistry.spawnEgg("european_bitterling_spawn_egg", WildlifeEntities.EUROPEAN_BITTERLING,
+        Species.EUROPEAN_BITTERLING.scientificName(), 0xB9C2BE, 0x3FA79B);
+
+    public static final Supplier<Item> EUROPEAN_WEATHERFISH_SPAWN_EGG = ItemRegistry.spawnEgg("european_weatherfish_spawn_egg", WildlifeEntities.EUROPEAN_WEATHERFISH,
+        Species.EUROPEAN_WEATHERFISH.scientificName(), 0x4A3420, 0xC79A45);
+
+    public static final Supplier<Item> COMMON_BARBEL_SPAWN_EGG = ItemRegistry.spawnEgg("common_barbel_spawn_egg", WildlifeEntities.COMMON_BARBEL, Species.COMMON_BARBEL.scientificName(), 0x8A7340,
+        0xD2703A);
+
+    public static final Supplier<Item> EURASIAN_MINNOW_SPAWN_EGG = ItemRegistry.spawnEgg("eurasian_minnow_spawn_egg", WildlifeEntities.EURASIAN_MINNOW, Species.EURASIAN_MINNOW.scientificName(),
+        0x6E6A3C, 0xC23B2E);
+
+    public static final Supplier<Item> BURBOT_SPAWN_EGG = ItemRegistry.spawnEgg("burbot_spawn_egg", WildlifeEntities.BURBOT, Species.BURBOT.scientificName(), 0x7A6534, 0x2E2415);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -865,6 +882,6 @@ public final class WildlifeItems
             SAILFIN_MOLLY_SPAWN_EGG, ALLIGATOR_GAR_SPAWN_EGG, MARBLED_LUNGFISH_SPAWN_EGG, CAPELIN_SPAWN_EGG, PACIFIC_COD_SPAWN_EGG, SKINNYCHEEK_LANTERNFISH_SPAWN_EGG, COMMON_JACK_MACKEREL_SPAWN_EGG,
             FRENCH_ANGELFISH_SPAWN_EGG, STOPLIGHT_PARROTFISH_SPAWN_EGG, ATLANTIC_BLUE_TANG_SPAWN_EGG, YELLOWTAIL_SNAPPER_SPAWN_EGG, NASSAU_GROUPER_SPAWN_EGG, GREEN_MORAY_SPAWN_EGG,
             SOUTHERN_STINGRAY_SPAWN_EGG, COMMON_STINGRAY_SPAWN_EGG, BLUESPOTTED_RIBBONTAIL_RAY_SPAWN_EGG, OCELLATE_RIVER_STINGRAY_SPAWN_EGG, BLACKTIP_REEF_SHARK_SPAWN_EGG, NURSE_SHARK_SPAWN_EGG,
-            SHORTFIN_MAKO_SPAWN_EGG);
+            SHORTFIN_MAKO_SPAWN_EGG, CRUCIAN_CARP_SPAWN_EGG, EUROPEAN_BITTERLING_SPAWN_EGG, EUROPEAN_WEATHERFISH_SPAWN_EGG, COMMON_BARBEL_SPAWN_EGG, EURASIAN_MINNOW_SPAWN_EGG, BURBOT_SPAWN_EGG);
     }
 }

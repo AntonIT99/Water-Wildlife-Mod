@@ -254,6 +254,12 @@ machines: just vanilla waters that feel alive.
 | Blacktip reef shark, *Carcharhinus melanopterus* | Warm lagoons and reefs of the Indo-Pacific and the Red Sea | 55–180 cm |
 | Nurse shark, *Ginglymostoma cirratum* | Lukewarm and warm coasts of the Atlantic, on the bottom, at night | 80–308 cm |
 | Shortfin mako, *Isurus oxyrinchus* | Open and deep seas, temperate to warm, of all oceans | 100–445 cm |
+| Crucian carp, *Carassius carassius* | Cold to temperate ponds and swamps, near the bottom, at night | 6–45 cm |
+| European bitterling, *Rhodeus amarus* | Temperate ponds, slow rivers and swamps, in open water | 3–9 cm |
+| European weatherfish, *Misgurnus fossilis* | Temperate ponds, swamps and slow rivers, on the bottom, at night | 9–28 cm |
+| Common barbel, *Barbus barbus* | Temperate rivers, near the bottom, at dusk and dawn | 15–90 cm |
+| Eurasian minnow, *Phoxinus phoxinus* | Cold and temperate rivers and lakes, in open water | 3–11 cm |
+| Burbot, *Lota lota* | Cold and temperate rivers and lakes, near the bottom, at night | 18–100 cm |
 
 More are on the way.
 

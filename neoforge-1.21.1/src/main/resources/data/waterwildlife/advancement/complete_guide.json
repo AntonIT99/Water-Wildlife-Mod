@@ -145,6 +145,9 @@
     "bullethead_parrotfish": {
       "trigger": "minecraft:impossible"
     },
+    "burbot": {
+      "trigger": "minecraft:impossible"
+    },
     "california_sheephead": {
       "trigger": "minecraft:impossible"
     },
@@ -167,6 +170,9 @@
       "trigger": "minecraft:impossible"
     },
     "colorado_pikeminnow": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_barbel": {
       "trigger": "minecraft:impossible"
     },
     "common_bleak": {
@@ -217,6 +223,9 @@
     "creole_perch": {
       "trigger": "minecraft:impossible"
     },
+    "crucian_carp": {
+      "trigger": "minecraft:impossible"
+    },
     "cuckoo_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -256,6 +265,12 @@
     "emperor_angelfish": {
       "trigger": "minecraft:impossible"
     },
+    "eurasian_minnow": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_bitterling": {
+      "trigger": "minecraft:impossible"
+    },
     "european_cave_loach": {
       "trigger": "minecraft:impossible"
     },
@@ -269,6 +284,9 @@
       "trigger": "minecraft:impossible"
     },
     "european_seabass": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_weatherfish": {
       "trigger": "minecraft:impossible"
     },
     "flathead_grey_mullet": {

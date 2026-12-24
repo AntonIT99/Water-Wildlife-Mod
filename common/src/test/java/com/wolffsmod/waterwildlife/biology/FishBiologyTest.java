@@ -376,6 +376,17 @@ class FishBiologyTest
         assertTrue(Species.LAKE_CHAR.massKilograms(70.0) < 5.0);
     }
 
+    /** The heaviest barbel on record weighed 12 kg, the heaviest crucian carp 3 and the heaviest burbot 34. */
+    @Test
+    void pondAndRiverFishOfEuropeWeighWhatIsPublished()
+    {
+        assertEquals(12.0, Species.COMMON_BARBEL.massKilograms(120.0), 2.0);
+        assertTrue(Species.CRUCIAN_CARP.massKilograms(55.0) < 3.0);
+        assertTrue(Species.BURBOT.massKilograms(152.0) < 34.0);
+        for (FishBiology fish : List.of(Species.EUROPEAN_BITTERLING, Species.EURASIAN_MINNOW))
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+    }
+
     @Test
     void northSeaFishWeighWhatIsPublished()
     {

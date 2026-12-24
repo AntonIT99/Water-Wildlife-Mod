@@ -375,6 +375,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Blacktip reef shark, *Carcharhinus melanopterus* | Warm coasts and shallow seas of the Red Sea, the Indian and the Pacific Ocean | 55–160 cm, rarely to 180, mostly around 120 | Alone or in small groups, day and night; shy. Hunts fish up to 30 % of its own length |
 | Nurse shark, *Ginglymostoma cirratum* | Coasts and seas of the lukewarm and warm Atlantic | 80–265 cm, rarely to 308, mostly around 220 | Alone near the bottom at night; rests on it by day. Bites whoever hurts or corners it |
 | Shortfin mako, *Isurus oxyrinchus* | Open and deep seas, temperate to warm, of all oceans | 100–380 cm, rarely to 445, mostly around 250 | Alone; hunts fish and squid. Never stops swimming; warns with an open mouth |
+| Crucian carp, *Carassius carassius* | Ponds, lakes and swamps of cold and temperate climates, seldom rivers | 6–45 cm, rarely to 64, mostly around 17 | Groups of 3–7 near the bottom at night; rests by day |
+| European bitterling, *Rhodeus amarus* | Ponds, lakes, slow rivers and swamps of temperate climates | 3–9 cm, rarely to 11.2, mostly around 5.5; from 6 cm on males in violet and red | Groups of 5–12 in open water by day; rests at night |
+| European weatherfish, *Misgurnus fossilis* | Ponds, lakes, swamps and slow rivers of temperate climates | 9–28 cm, rarely to 30.7, mostly around 17 | Alone; lies on the bottom, active at night. Comes up for air about every four minutes |
+| Common barbel, *Barbus barbus* | Rivers of temperate climates | 15–90 cm, rarely to 120, mostly around 42 | Groups of 3–6 near the bottom at dusk and dawn; rests in between |
+| Eurasian minnow, *Phoxinus phoxinus* | Rivers and lakes of cold and temperate climates | 3–11 cm, rarely to 14, mostly around 7; below 6.5 cm males with red bellies | Shoals of 8–18 in open water by day; rests at night |
+| Burbot, *Lota lota* | Rivers and lakes of cold and temperate climates | 18–100 cm, rarely to 152, mostly around 42 | Alone near the bottom; hunts fish at night, rests by day |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
