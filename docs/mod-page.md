@@ -38,7 +38,7 @@ machines: just vanilla waters that feel alive.
 | Emperor angelfish, *Pomacanthus imperator* | Warm coasts, near the bottom | 12–40 cm |
 | Bullethead parrotfish, *Chlorurus spilurus* | Warm coasts, near the bottom | 10–40 cm |
 | Red lionfish, *Pterois volitans* | Warm coasts, near the bottom | 12–45 cm |
-| Largemouth bass, *Micropterus nigricans* | Temperate lakes, swamps and rivers | 15–65 cm |
+| Largemouth bass, *Micropterus nigricans* | Temperate and warm lakes, swamps and rivers | 15–65 cm |
 | Pumpkinseed, *Lepomis gibbosus* | Temperate lakes, swamps and rivers, near the bottom | 5–25 cm |
 | Channel catfish, *Ictalurus punctatus* | Temperate rivers, lakes and swamps, near the bottom | 20–100 cm |
 | Rainbow trout, *Oncorhynchus mykiss* | Cold rivers and lakes | 12–65 cm |
@@ -70,7 +70,7 @@ machines: just vanilla waters that feel alive.
 | Ayu, *Plecoglossus altivelis* | Temperate rivers, near the bottom | 8–30 cm |
 | Pond loach, *Misgurnus anguillicaudatus* | Lakes, swamps and rivers, cold to temperate, on the bottom | 8–28 cm |
 | Amur carp, *Cyprinus rubrofuscus* | Lakes, swamps and rivers, cold to temperate, near the bottom | 15–80 cm |
-| Chinese perch, *Siniperca chuatsi* | Rivers, lakes and swamps, cold to temperate, near the bottom | 15–70 cm |
+| Chinese perch, *Siniperca chuatsi* | Rivers, lakes and swamps, cold to warm, near the bottom | 15–70 cm |
 | Zebrafish, *Danio rerio* | Jungle lakes, swamps and rivers | 2–5 cm |
 | Golden mahseer, *Tor putitora* | Jungle rivers and lakes | 25–150 cm |
 | Brown trout, *Salmo trutta* | Cold and mild rivers and lakes, near the bottom | 12–70 cm |
@@ -104,7 +104,7 @@ machines: just vanilla waters that feel alive.
 | Eel-tailed catfish, *Tandanus tandanus* | Fresh water, temperate to jungle, near the bottom | 15–70 cm |
 | Barramundi, *Lates calcarifer* | Hot rivers, lakes and swamps, and warm coasts | 25–140 cm |
 | Brook trout, *Salvelinus fontinalis* | Cold rivers and lakes, near the bottom | 10–60 cm |
-| Topmouth gudgeon, *Pseudorasbora parva* | Cold and temperate lakes, swamps and rivers | 3–12 cm |
+| Topmouth gudgeon, *Pseudorasbora parva* | Cold to warm lakes, swamps and rivers | 3–12 cm |
 | Lake Constance whitefish, *Coregonus wartmanni* | Deep lakes of cold and mild climates, in open water | 15–50 cm |
 | European chub, *Squalius cephalus* | Cold and temperate rivers, sometimes lakes, in open water | 12–65 cm |
 | Common dace, *Leuciscus leuciscus* | Cold and temperate rivers, in open water | 8–30 cm |
@@ -143,7 +143,7 @@ machines: just vanilla waters that feel alive.
 | Old wife, *Enoplosus armatus* | Temperate seas of southern Australia, near the bottom | 6–25 cm |
 | Eastern blue groper, *Achoerodus viridis* | Temperate seas of southern Australia, near the bottom | 15–83 cm |
 | Port Jackson shark, *Heterodontus portusjacksoni* | Temperate seas of southern Australia, on the bottom, at night | 25–140 cm |
-| Australian salmon or kahawai, *Arripis trutta* | Temperate seas of southern Australia, in open water | 18–75 cm |
+| Australian salmon or kahawai, *Arripis trutta* | Cold and temperate seas of southern Australia, in open water | 18–75 cm |
 | Spotted lanternfish, *Myctophum punctatum* | Deep Atlantic and Mediterranean seas, rises at night | 3–11 cm |
 | Sloane's viperfish, *Chauliodus sloani* | Deep temperate and warm seas, hangs still in the dark | 8–35 cm |
 | Humpback anglerfish, *Melanocetus johnsonii* | Deep temperate and warm seas, hangs still in the dark | females 3–18 cm, males 2–3 cm |
@@ -168,8 +168,8 @@ machines: just vanilla waters that feel alive.
 | Skipjack tuna, *Katsuwonus pelamis* | Lukewarm and warm open seas, near the surface | 32–110 cm |
 | Flathead grey mullet, *Mugil cephalus* | Temperate to warm coasts, also rivers and swamps | 15–100 cm |
 | Largehead hairtail, *Trichiurus lepturus* | Temperate to warm seas | 35–234 cm |
-| Three-spined stickleback, *Gasterosteus aculeatus* | Cold and temperate streams, ponds and coasts | 3–11 cm |
-| Western mosquitofish, *Gambusia affinis* | Temperate ponds and swamps, near the surface | 2–7 cm |
+| Three-spined stickleback, *Gasterosteus aculeatus* | Frozen to temperate streams, ponds and coasts | 3–11 cm |
+| Western mosquitofish, *Gambusia affinis* | Temperate and warm ponds and swamps, near the surface | 2–7 cm |
 | Grass carp, *Ctenopharyngodon idella* | Temperate lakes and large rivers | 20–150 cm |
 | Silver carp, *Hypophthalmichthys molitrix* | Temperate lakes and large rivers, near the surface | 18–120 cm |
 | Common bleak, *Alburnus alburnus* | Cold and temperate lakes and rivers, near the surface | 5–25 cm |
@@ -211,7 +211,7 @@ machines: just vanilla waters that feel alive.
 | Bloodfin tetra, *Aphyocharax anisitsi* | Temperate, warm and hot waters of South America | 2–5.5 cm |
 | Short-finned eel, *Anguilla australis* | Cold and temperate waters of Oceania, at night | 20–100 cm |
 | Eastern rainbowfish, *Melanotaenia splendida* | Warm and hot waters of Oceania | 3.5–14 cm |
-| Desert pupfish, *Cyprinodon macularius* | Ponds and rivers of the deserts of western North America | 1.5–7.2 cm |
+| Desert pupfish, *Cyprinodon macularius* | Warm ponds, swamps and deserts of western North America | 1.5–7.2 cm |
 | Colorado pikeminnow, *Ptychocheilus lucius* | Temperate and hot rivers of western North America | 20–100 cm |
 | Razorback sucker, *Xyrauchen texanus* | Temperate and hot rivers and lakes of western North America | 18–75 cm |
 | Goliath tigerfish, *Hydrocynus goliath* | Jungle rivers of Africa | 30–120 cm |
@@ -230,6 +230,17 @@ machines: just vanilla waters that feel alive.
 | Great hammerhead, *Sphyrna mokarran* | Lukewarm and warm coasts and seas of all oceans | 150–610 cm |
 | Bull shark, *Carcharhinus leucas* | Warm coasts, and rivers of warm lands | 100–400 cm |
 | Blue shark, *Prionace glauca* | Open and deep seas, cold to lukewarm, of all oceans | 100–380 cm |
+| Arabian killifish, *Aphaniops stoliczkanus* | Desert waters from Mesopotamia to India | 1.8–4.5 cm |
+| Mangar or pike barbel, *Luciobarbus esocinus* | Hot rivers and lakes of Mesopotamia | 40–150 cm, rarely to 230 |
+| Medaka or Japanese rice fish, *Oryzias latipes* | Ponds, swamps and slow rivers of East Asia | 1.5–4 cm |
+| Blotched snakehead, *Channa maculata* | Warm ponds, swamps and rivers of East Asia | 9–33 cm |
+| Sailfin molly, *Poecilia latipinna* | Warm swamps and ponds of North America | 2–10 cm, rarely to 15 |
+| Alligator gar, *Atractosteus spatula* | Warm rivers and swamps of North America | 60–200 cm, rarely to 257 |
+| Marbled lungfish, *Protopterus aethiopicus* | Hot swamps, rivers and lakes of Africa | 45–160 cm, rarely to 200 |
+| Capelin, *Mallotus villosus* | Cold and frozen northern seas | 7–20 cm, rarely to 25 |
+| Pacific cod, *Gadus macrocephalus* | Cold and frozen North Pacific | 22–100 cm, rarely to 119 |
+| Skinnycheek lanternfish, *Benthosema pterotum* | Deep Red Sea and Indo-Pacific | 2–7 cm |
+| Common jack mackerel, *Trachurus declivis* | Cool seas of southern Australia | 12–47 cm, rarely to 64 |
 
 More are on the way.
 

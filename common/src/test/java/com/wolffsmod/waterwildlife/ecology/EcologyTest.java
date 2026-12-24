@@ -346,7 +346,7 @@ class EcologyTest
     @Test
     void fishOfJapanAndChinaKeepToTemperateFreshWater()
     {
-        for (Habitat habitat : List.of(Species.AYU_HABITAT, Species.POND_LOACH_HABITAT, Species.AMUR_CARP_HABITAT, Species.CHINESE_PERCH_HABITAT))
+        for (Habitat habitat : List.of(Species.AYU_HABITAT, Species.POND_LOACH_HABITAT, Species.AMUR_CARP_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.8, 1000));
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000) || habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.COAST, 0.5, 1000));
@@ -513,8 +513,7 @@ class EcologyTest
     void fishOfJapanAndSouthernAustraliaLiveInTemperateSeas()
     {
         for (Habitat habitat : List.of(Species.JAPANESE_HORSE_MACKEREL_HABITAT, Species.RED_SEABREAM_HABITAT, Species.JAPANESE_AMBERJACK_HABITAT, Species.ASIAN_SHEEPSHEAD_WRASSE_HABITAT,
-            Species.TIGER_PUFFERFISH_HABITAT, Species.PACIFIC_SARDINE_HABITAT, Species.OLD_WIFE_HABITAT, Species.EASTERN_BLUE_GROPER_HABITAT, Species.PORT_JACKSON_SHARK_HABITAT,
-            Species.AUSTRALIAN_SALMON_HABITAT))
+            Species.TIGER_PUFFERFISH_HABITAT, Species.PACIFIC_SARDINE_HABITAT, Species.OLD_WIFE_HABITAT, Species.EASTERN_BLUE_GROPER_HABITAT, Species.PORT_JACKSON_SHARK_HABITAT))
         {
             assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
             assertFalse(habitat.accepts(WaterKind.SEA, 0.25, 1000) || habitat.accepts(WaterKind.SEA, 0.75, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000)
@@ -651,11 +650,38 @@ class EcologyTest
     }
 
     @Test
+    void fishOfTheWarmSouthReachTheJungleButNotTheTaiga()
+    {
+        for (Habitat habitat : List.of(Species.CHINESE_PERCH_HABITAT, Species.TOPMOUTH_GUDGEON_HABITAT, Species.MEDAKA_HABITAT, Species.BLOTCHED_SNAKEHEAD_HABITAT, Species.LARGEMOUTH_BASS_HABITAT,
+            Species.WESTERN_MOSQUITOFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.8, 1000) && habitat.accepts(WaterKind.STILL, 0.95, 1000) && !habitat.accepts(WaterKind.STILL, 2.0, 1000));
+        for (Habitat habitat : List.of(Species.MEDAKA_HABITAT, Species.BLOTCHED_SNAKEHEAD_HABITAT, Species.LARGEMOUTH_BASS_HABITAT, Species.SAILFIN_MOLLY_HABITAT, Species.ALLIGATOR_GAR_HABITAT))
+            assertFalse(habitat.accepts(WaterKind.STILL, 0.25, 1000));
+    }
+
+    @Test
+    void fishOfHotSwampsStayOutOfTheJungleOfOthers()
+    {
+        // Neither Mesopotamia nor the Nile has a rainforest.
+        for (Habitat habitat : List.of(Species.ARABIAN_KILLIFISH_HABITAT, Species.MANGAR_HABITAT, Species.MARBLED_LUNGFISH_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SWAMP, 2.0, 1000) && habitat.accepts(WaterKind.RIVER, 2.0, 1000) && !habitat.accepts(WaterKind.RIVER, 0.95, 1000));
+    }
+
+    @Test
+    void capelinAndPacificCodBearIcySeas()
+    {
+        for (Habitat habitat : List.of(Species.CAPELIN_HABITAT, Species.PACIFIC_COD_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.0, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && !habitat.accepts(WaterKind.SEA, 0.75, 1000));
+    }
+
+    @Test
     void desertFishBearTheHeat()
     {
         for (Habitat habitat : List.of(Species.DESERT_PUPFISH_HABITAT, Species.COLORADO_PIKEMINNOW_HABITAT, Species.RAZORBACK_SUCKER_HABITAT, Species.EASTERN_RAINBOWFISH_HABITAT))
             assertTrue(habitat.accepts(WaterKind.RIVER, 2.0, 1000) && !habitat.accepts(WaterKind.RIVER, 0.5, 1000));
-        assertFalse(Species.DESERT_PUPFISH_HABITAT.accepts(WaterKind.STILL, 1.2, 1000) || Species.EASTERN_RAINBOWFISH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000));
+        // Its springs and backwaters are warm, never cool.
+        assertTrue(Species.DESERT_PUPFISH_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+        assertFalse(Species.DESERT_PUPFISH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) || Species.EASTERN_RAINBOWFISH_HABITAT.accepts(WaterKind.STILL, 0.8, 1000));
     }
 
     @Test
@@ -711,7 +737,7 @@ class EcologyTest
     @Test
     void northAmericanFishKeepToTemperateFreshWater()
     {
-        for (Habitat habitat : List.of(Species.LARGEMOUTH_BASS_HABITAT, Species.PUMPKINSEED_HABITAT, Species.CHANNEL_CATFISH_HABITAT, Species.LONGNOSE_GAR_HABITAT, Species.GOLDEN_SHINER_HABITAT))
+        for (Habitat habitat : List.of(Species.PUMPKINSEED_HABITAT, Species.CHANNEL_CATFISH_HABITAT, Species.LONGNOSE_GAR_HABITAT, Species.GOLDEN_SHINER_HABITAT))
         {
             for (WaterKind kind : new WaterKind[]{WaterKind.STILL, WaterKind.SWAMP, WaterKind.RIVER})
             {
@@ -828,7 +854,7 @@ class EcologyTest
             assertFalse(habitat.accepts(WaterKind.STILL, 0.25, 100));
         }
         assertTrue(Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.BROOK_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
-        assertTrue(Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && !Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+        assertTrue(Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && !Species.TOPMOUTH_GUDGEON_HABITAT.accepts(WaterKind.RIVER, 2.0, 1000));
     }
 
     @Test

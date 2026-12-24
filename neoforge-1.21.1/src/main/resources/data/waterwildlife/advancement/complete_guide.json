@@ -28,6 +28,9 @@
     "alaska_pollock": {
       "trigger": "minecraft:impossible"
     },
+    "alligator_gar": {
+      "trigger": "minecraft:impossible"
+    },
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
@@ -35,6 +38,9 @@
       "trigger": "minecraft:impossible"
     },
     "antarctic_toothfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "arabian_killifish": {
       "trigger": "minecraft:impossible"
     },
     "arapaima": {
@@ -97,6 +103,9 @@
     "bloodfin_tetra": {
       "trigger": "minecraft:impossible"
     },
+    "blotched_snakehead": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_discus": {
       "trigger": "minecraft:impossible"
     },
@@ -130,6 +139,9 @@
     "california_sheephead": {
       "trigger": "minecraft:impossible"
     },
+    "capelin": {
+      "trigger": "minecraft:impossible"
+    },
     "cardinalfish": {
       "trigger": "minecraft:impossible"
     },
@@ -161,6 +173,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_galaxias": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_jack_mackerel": {
       "trigger": "minecraft:impossible"
     },
     "common_octopus": {
@@ -385,7 +400,16 @@
     "mahi_mahi": {
       "trigger": "minecraft:impossible"
     },
+    "mangar": {
+      "trigger": "minecraft:impossible"
+    },
+    "marbled_lungfish": {
+      "trigger": "minecraft:impossible"
+    },
     "mauve_stinger": {
+      "trigger": "minecraft:impossible"
+    },
+    "medaka": {
       "trigger": "minecraft:impossible"
     },
     "mediterranean_damselfish": {
@@ -437,6 +461,9 @@
       "trigger": "minecraft:impossible"
     },
     "ornate_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "pacific_cod": {
       "trigger": "minecraft:impossible"
     },
     "pacific_halibut": {
@@ -526,6 +553,9 @@
     "saddled_seabream": {
       "trigger": "minecraft:impossible"
     },
+    "sailfin_molly": {
+      "trigger": "minecraft:impossible"
+    },
     "salema": {
       "trigger": "minecraft:impossible"
     },
@@ -554,6 +584,9 @@
       "trigger": "minecraft:impossible"
     },
     "silver_carp": {
+      "trigger": "minecraft:impossible"
+    },
+    "skinnycheek_lanternfish": {
       "trigger": "minecraft:impossible"
     },
     "skipjack_tuna": {

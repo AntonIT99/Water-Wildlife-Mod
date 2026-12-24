@@ -482,6 +482,28 @@ public final class Broods
         guessed(broods, "bull_shark", SpawningPlace.OPEN_WATER, 15.00);
         // Wikipedia: females at 5 to 6 years, males at 4 to 5. It bears live young, so no place is told.
         guessed(broods, "blue_shark", SpawningPlace.OPEN_WATER, 5.50);
+        // Zenodo 17978736: mature within five months; Seriously Fish on Aphaniops dispar: eggs in the substrate.
+        published(broods, "arabian_killifish", SpawningPlace.BOTTOM, 0.40);
+        // Neither found; related barbels spawn over gravel, and its size suggests a late maturity.
+        guessed(broods, "mangar", SpawningPlace.BOTTOM, 6.00);
+        // Wikipedia: the female carries the eggs and then sheds them on plants; it lives about two years.
+        estimated(broods, "medaka", SpawningPlace.PLANTS, 0.40);
+        // Seriously Fish: eggs float, both parents guard them; age from related species.
+        estimated(broods, "blotched_snakehead", SpawningPlace.OPEN_WATER, 1.50);
+        // Bears live young, which hide among plants; Wikipedia: mature in less than a year.
+        published(broods, "sailfin_molly", SpawningPlace.PLANTS, 0.80);
+        // Texas Parks and Wildlife: about 10 years; spawns in flooded vegetation.
+        published(broods, "alligator_gar", SpawningPlace.PLANTS, 10.00);
+        // Females at about 3 years, a review of African lungfish; Wikipedia: the male guards a nest pit for eight weeks.
+        published(broods, "marbled_lungfish", SpawningPlace.BOTTOM, 3.00);
+        // Alaska Department of Fish and Game: around 3 years; spawns on sand and gravel, also on beaches.
+        published(broods, "capelin", SpawningPlace.BOTTOM, 3.00);
+        // Its eggs lie on the sea bed, unlike those of Atlantic cod; age from its length at maturity.
+        estimated(broods, "pacific_cod", SpawningPlace.BOTTOM, 4.50);
+        // Not found; lanternfish shed drifting eggs, and small tropical ones live about a year.
+        guessed(broods, "skinnycheek_lanternfish", SpawningPlace.OPEN_WATER, 0.50);
+        // Australian Museum: mature at 3-4 years.
+        published(broods, "common_jack_mackerel", SpawningPlace.OPEN_WATER, 3.50);
         return Map.copyOf(broods);
     }
 }

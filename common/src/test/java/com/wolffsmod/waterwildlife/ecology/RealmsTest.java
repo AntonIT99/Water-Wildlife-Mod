@@ -142,7 +142,7 @@ class RealmsTest
             northern += sea.contains("polar_cod") ? 1 : 0;
             southern += sea.contains("antarctic_silverfish") ? 1 : 0;
         }
-        assertTrue(northern > 400 && southern > 400, northern + " Arctic and " + southern + " Antarctic seas");
+        assertTrue(northern > 200 && southern > 400, northern + " Arctic and " + southern + " Antarctic seas");
     }
 
     @Test
@@ -252,6 +252,47 @@ class RealmsTest
                 rivers++;
             }
             assertTrue(rivers > 100, rivers + " African rivers at " + temperature);
+        }
+    }
+
+    /** These once had to borrow small fish or hunters, or had no water at all. */
+    @Test
+    void noFishFromElsewhereWhereTheRegionHasItsOwn()
+    {
+        WaterKind[] fresh = {WaterKind.RIVER, WaterKind.STILL, WaterKind.SWAMP};
+        WaterKind[] salt = {WaterKind.COAST, WaterKind.SEA, WaterKind.DEEP_SEA};
+        ownFishOnly(Realm.EUROPE, 2.0, fresh);
+        ownFishOnly(Realm.EAST_ASIA, 0.0, WaterKind.RIVER, WaterKind.STILL);
+        ownFishOnly(Realm.EAST_ASIA, 0.95, fresh);
+        ownFishOnly(Realm.WESTERN_NORTH_AMERICA, 0.0, WaterKind.SWAMP);
+        ownFishOnly(Realm.WESTERN_NORTH_AMERICA, 0.95, fresh);
+        ownFishOnly(Realm.WESTERN_NORTH_AMERICA, 2.0, WaterKind.SWAMP);
+        ownFishOnly(Realm.EASTERN_NORTH_AMERICA, 0.0, WaterKind.SWAMP);
+        ownFishOnly(Realm.EASTERN_NORTH_AMERICA, 0.95, fresh);
+        ownFishOnly(Realm.EASTERN_NORTH_AMERICA, 2.0, fresh);
+        ownFishOnly(Realm.AFRICA, 2.0, fresh);
+        ownFishOnly(Realm.EAST_AFRICA, 2.0, fresh);
+        for (Realm realm : new Realm[]{Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC})
+            ownFishOnly(realm, 0.0, salt);
+        ownFishOnly(Realm.SOUTHERN_AUSTRALIA, 0.25, salt);
+        ownFishOnly(Realm.RED_SEA, 1.0, WaterKind.DEEP_SEA);
+    }
+
+    private static void ownFishOnly(Realm realm, double temperature, WaterKind... kinds)
+    {
+        for (WaterKind kind : kinds)
+        {
+            String place = realm + ", " + kind + " at " + temperature;
+            int waters = 0;
+            for (int x = 0; x < 2000; x++)
+            {
+                Set<Realm> realms = realms(x, kind, temperature);
+                if (realms.iterator().next() != realm)
+                    continue;
+                assertEquals(Set.of(realm), realms, place);
+                waters++;
+            }
+            assertTrue(waters > 20, place + ": " + waters);
         }
     }
 

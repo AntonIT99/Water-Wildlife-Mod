@@ -264,6 +264,17 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GREAT_HAMMERHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_hammerhead")));
         sink.register(WildlifeEntities.BULL_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bull_shark")));
         sink.register(WildlifeEntities.BLUE_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_shark")));
+        sink.register(WildlifeEntities.ARABIAN_KILLIFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("arabian_killifish")));
+        sink.register(WildlifeEntities.MANGAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mangar")));
+        sink.register(WildlifeEntities.MEDAKA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("medaka")));
+        sink.register(WildlifeEntities.BLOTCHED_SNAKEHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blotched_snakehead")));
+        sink.register(WildlifeEntities.SAILFIN_MOLLY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sailfin_molly")));
+        sink.register(WildlifeEntities.ALLIGATOR_GAR.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alligator_gar")));
+        sink.register(WildlifeEntities.MARBLED_LUNGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("marbled_lungfish")));
+        sink.register(WildlifeEntities.CAPELIN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("capelin")));
+        sink.register(WildlifeEntities.PACIFIC_COD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pacific_cod")));
+        sink.register(WildlifeEntities.SKINNYCHEEK_LANTERNFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("skinnycheek_lanternfish")));
+        sink.register(WildlifeEntities.COMMON_JACK_MACKEREL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_jack_mackerel")));
     }
 
     /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */

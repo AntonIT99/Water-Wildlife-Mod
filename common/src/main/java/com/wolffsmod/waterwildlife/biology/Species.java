@@ -389,8 +389,8 @@ public final class Species
     public static final FishBiology LARGEMOUTH_BASS = new FishBiology("Micropterus nigricans", 40.0, 35.0, 15.0, 65.0, 0.01047, 3.08, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
         SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.02, 1.0, 0.6)).withGiants(97.0).withLeap(0.3, 0.6);
 
-    /** Weedy, quiet and warm water, seldom below 6 m. How plentiful it is, is an estimate. */
-    public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 0.9, 200, 1, 0.5, 6.0, 1, 1)
+    /** Weedy, quiet and warm water, seldom below 6 m, from the Great Lakes to southern Florida and northern Mexico. How plentiful it is, is an estimate. */
+    public static final Habitat LARGEMOUTH_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.5), 0.6, 0.5, 1.25, 200, 1, 0.5, 6.0, 1, 1)
         .nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes LARGEMOUTH_BASS_NOTES = new FieldNotes(0, 6, Food.FISH, Food.CRUSTACEANS, Food.FROGS);
@@ -897,8 +897,8 @@ public final class Species
     public static final FishBiology CHINESE_PERCH = new FishBiology("Siniperca chuatsi", 40.0, 35.0, 15.0, 70.0, 0.01413, 3.0, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
         SwimStyle.LURKING, 0.16, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.02, 1.0, 0.6));
 
-    /** Rivers and lakes with dense plants from the Amur to the Pearl River. How plentiful it is, is an estimate. */
-    public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 0.9, 150, 2, 1.0, 10.0, 1, 1)
+    /** Rivers and lakes with dense plants from the Amur to the warm Pearl River. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_PERCH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.3), 0.5, 0.15, 1.0, 150, 2, 1.0, 10.0, 1, 1)
         .nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes CHINESE_PERCH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
@@ -1232,8 +1232,8 @@ public final class Species
     public static final FishBiology TOPMOUTH_GUDGEON = new FishBiology("Pseudorasbora parva", 8.0, 7.0, 3.0, 12.0, 0.00776, 3.13, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.25, 8.5, null).withGiants(12.5);
 
-    /** Weedy ponds, small lakes and channels from the Amur to the Pearl River. Europe has it only since the 1960s. How plentiful it is, is an estimate. */
-    public static final Habitat TOPMOUTH_GUDGEON_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.4), 0.8, 0.15, 0.9, 40, 1, 0.3, 4.0, 8,
+    /** Weedy ponds, small lakes and channels from the Amur to the warm Pearl River. Europe has it only since the 1960s. How plentiful it is, is an estimate. */
+    public static final Habitat TOPMOUTH_GUDGEON_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.4), 0.8, 0.15, 1.0, 40, 1, 0.3, 4.0, 8,
         16).nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes TOPMOUTH_GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
@@ -1716,9 +1716,9 @@ public final class Species
     public static final FishBiology AUSTRALIAN_SALMON = new FishBiology("Arripis trutta", 47.0, 47.0, 18.0, 75.0, 0.00955, 3.01, 1.2, 8.5, FishBiology.NEVER_SOLITARY, 10, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.143, 0.135, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 0.8, 0.5)).withGiants(89.0).withLeap(0.3, 1.0);
 
-    /** Beaches, bays and open coasts of south-eastern Australia and New Zealand. How plentiful it is, is an estimate. */
-    public static final Habitat AUSTRALIAN_SALMON_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.9, 0.35, 0.65, 300, 3, 1.0, 30.0,
-        3, 8).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+    /** Beaches, bays and open coasts of south-eastern Australia, Tasmania and New Zealand. How plentiful it is, is an estimate. */
+    public static final Habitat AUSTRALIAN_SALMON_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.9, 0.2, 0.65, 300, 3, 1.0, 30.0, 3,
+        8).nativeTo(Realm.SOUTHERN_AUSTRALIA);
 
     public static final FieldNotes AUSTRALIAN_SALMON_NOTES = new FieldNotes(0, 39, Food.FISH, Food.CRUSTACEANS);
 
@@ -1995,7 +1995,7 @@ public final class Species
      * never missing; how plentiful it is beside the lanternfish is an estimate.
      */
     public static final Habitat VEILED_ANGLEMOUTH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 1.5, 400, 20, 15.0, 120.0, 8, 20).nativeTo(Realm.EASTERN_ATLANTIC,
-        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC);
+        Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
 
     public static final FieldNotes VEILED_ANGLEMOUTH_NOTES = new FieldNotes(200, 5301, Food.CRUSTACEANS);
 
@@ -2093,10 +2093,10 @@ public final class Species
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.11, 5.2, null).withSmallMales().withGiants(11.0);
 
     /**
-     * Streams, ponds, lakes and sheltered coasts of the whole north, at 4 to 20 °C, among plants. How plentiful it is, is an estimate.
+     * Streams, ponds, lakes and sheltered coasts of the whole north, among plants, as far as Iceland and the Bering Strait. How plentiful it is, is an estimate.
      */
     public static final Habitat THREE_SPINED_STICKLEBACK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4, WaterKind.COAST, 0.4), 0.8,
-        0.1, 0.85, 20, 1, 0.2, 5.0, 5, 14).nativeTo(Realm.EUROPE, Realm.EAST_ASIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC,
+        -0.1, 0.85, 20, 1, 0.2, 5.0, 5, 14).nativeTo(Realm.EUROPE, Realm.EAST_ASIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC,
             Realm.ARCTIC, Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes THREE_SPINED_STICKLEBACK_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS, Food.WORMS, Food.INVERTEBRATES);
@@ -2110,10 +2110,10 @@ public final class Species
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.13, 0.21, 3.4, null).withSmallMales();
 
     /**
-     * Weedy ponds, lakes, swamps and quiet stretches of streams from Illinois to Mexico, at 12 to 29 °C. Where people released it on the
+     * Weedy ponds, lakes, swamps and quiet stretches of streams from Illinois to southern Mexico. It survives 8 to 40 °C. Where people released it on the
      * other continents does not count. How plentiful it is, is an estimate.
      */
-    public static final Habitat WESTERN_MOSQUITOFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.8, 0.6, 0.9, 20, 1, 0.2, 2.0,
+    public static final Habitat WESTERN_MOSQUITOFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.8, 0.6, 1.25, 20, 1, 0.2, 2.0,
         5, 14).nativeTo(Realm.EASTERN_NORTH_AMERICA);
 
     public static final FieldNotes WESTERN_MOSQUITOFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
@@ -2723,8 +2723,8 @@ public final class Species
     public static final FishBiology DESERT_PUPFISH = new FishBiology("Cyprinodon macularius", 5.0, 4.5, 1.5, 7.2, 0.01380, 3.14, 1.8, 10.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.175, 0.196, 4.6, null);
 
-    /** Springs, marshes and shallow pools of the deserts of the lower Colorado, up to 42 °C and more. How plentiful it is, is an estimate. */
-    public static final Habitat DESERT_PUPFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 1.0, 1.3, 2.5, 12, 1, 0.2, 3.0, 6, 16)
+    /** Springs, marshes, backwaters and shallow pools along the lower Colorado and in its deserts, up to 42 °C and more. How plentiful it is, is an estimate. */
+    public static final Habitat DESERT_PUPFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 1.0, 0.9, 2.5, 12, 1, 0.2, 3.0, 6, 16)
         .nativeTo(Realm.WESTERN_NORTH_AMERICA);
 
     public static final FieldNotes DESERT_PUPFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS);
@@ -2737,9 +2737,9 @@ public final class Species
     public static final FishBiology COLORADO_PIKEMINNOW = new FishBiology("Ptychocheilus lucius", 70.0, 62.0, 20.0, 100.0, 0.00389, 3.12, 0.7, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT,
         SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.132, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 1.0, 0.5)).withGiants(180.0);
 
-    /** Pools of the large, warm and muddy rivers of the Colorado basin. How plentiful it is, is an estimate. */
-    public static final Habitat COLORADO_PIKEMINNOW_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, 0.7, 2.5, 200, 2, 0.8, 15.0, 1, 1)
-        .nativeTo(Realm.WESTERN_NORTH_AMERICA);
+    /** Pools of the large, warm and muddy rivers of the Colorado basin, and their flooded plains and backwaters. How plentiful it is, is an estimate. */
+    public static final Habitat COLORADO_PIKEMINNOW_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.2), 0.8, 0.7, 2.5, 200, 2, 0.8, 15.0, 1,
+        1).nativeTo(Realm.WESTERN_NORTH_AMERICA);
 
     public static final FieldNotes COLORADO_PIKEMINNOW_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
 
@@ -2997,6 +2997,166 @@ public final class Species
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.2);
 
     public static final FieldNotes BLUE_SHARK_NOTES = new FieldNotes(0, 1082, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Longest length and length-weight relationship from FishBase, 4.5 cm without the tail fin. Males grow larger, mature within five months
+     * according to a species account on Zenodo, record 17978736. The usual length, the length from which males show their colours, both speeds
+     * and the shoal size are estimates.
+     */
+    public static final FishBiology ARABIAN_KILLIFISH = new FishBiology("Aphaniops stoliczkanus", 5.0, 3.5, 1.8, 4.5, 0.00955, 3.22, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.156, 0.198, 3.7, null);
+
+    /**
+     * Springs, streams, marshes and salt pools from Mesopotamia over Iran and Arabia to Gujarat. Its close relative endures 4 to 40 °C, but its
+     * home is hot. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ARABIAN_KILLIFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.8), 1.0, 1.1, 2.5, 12, 1, 0.2, 3.0, 6,
+        16).nativeTo(Realm.EUROPE, Realm.AFRICA, Realm.SOUTH_ASIA);
+
+    public static final FieldNotes ARABIAN_KILLIFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Longest length, usual lengths of 1 to 1.5 m and length-weight relationship from FishBase and Wikipedia. The shortest length and both speeds
+     * are estimates. Fish are about half of its food.
+     */
+    public static final FishBiology MANGAR = new FishBiology("Luciobarbus esocinus", 120.0, 100.0, 40.0, 150.0, 0.00708, 2.93, 0.7, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.14, 0.113, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 1.0, 0.5)).withGiants(230.0);
+
+    /**
+     * Large rivers and lakes of the Tigris and Euphrates. Surveys of 2006 and 2007 found it in the marshes of southern Iraq too, where it is
+     * scarce. How plentiful it is, is an estimate.
+     */
+    public static final Habitat MANGAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.2), 0.7, 1.1, 2.5, 200, 2, 0.8, 20.0, 1, 1)
+        .nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes MANGAR_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Longest length, 4 cm without the tail fin, and length-weight relationship from FishBase, species 4669. The sexes differ only in a notch of
+     * the dorsal fin and the shape of the anal fin, too little to see at this size. The usual length, both speeds and the shoal size are
+     * estimates.
+     */
+    public static final FishBiology MEDAKA = new FishBiology("Oryzias latipes", 3.5, 3.2, 1.5, 4.0, 0.00437, 3.11, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.135, 0.185, FishBiology.ONE_COLOUR, null);
+
+    /** Rice paddies, marshes, ponds and slow streams of Japan, Korea, China and northern Vietnam. It survives 0 to 42 °C. How plentiful it is, is an estimate. */
+    public static final Habitat MEDAKA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.9, 0.4, 1.25, 12, 1, 0.1, 2.0, 8, 20)
+        .nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes MEDAKA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Usual lengths of 20 to 30 cm from Wikipedia, whose longest confirmed one is 33. Length-weight relationship from FishBase, species 8701. It
+     * has to breathe air; every five minutes, the shortest length and both speeds are estimates.
+     */
+    public static final FishBiology BLOTCHED_SNAKEHEAD = new FishBiology("Channa maculata", 25.0, 24.0, 9.0, 33.0, 0.00813, 2.98, 0.7, 8.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.166, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.45, 0.02, 0.7, 0.6), FishBiology.NOT_VENOMOUS, 300);
+
+    /** Weedy bottoms of rivers, ponds, lakes and marshes from the Yangtze to northern Vietnam. How plentiful it is, is an estimate. */
+    public static final Habitat BLOTCHED_SNAKEHEAD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.6), 0.8, 0.7, 1.25, 40, 1, 0.3, 5.0, 1,
+        1).nativeTo(Realm.EAST_ASIA);
+
+    public static final FieldNotes BLOTCHED_SNAKEHEAD_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.FROGS, Food.INVERTEBRATES);
+
+    /**
+     * Longest length, that of a male, and length-weight relationship from FishBase, species 3226; females reach 10 cm. The usual length, the length
+     * from which males show their sail, both speeds and the shoal size are estimates: in truth small males have short fins.
+     */
+    public static final FishBiology SAILFIN_MOLLY = new FishBiology("Poecilia latipinna", 7.0, 5.0, 2.0, 10.0, 0.01288, 3.06, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.136, 0.18, 5.5, null).withGiants(15.0);
+
+    /** Marshes, ponds, swamps and slow streams from North Carolina to Veracruz, at 6 to 40 °C. How plentiful it is, is an estimate. */
+    public static final Habitat SAILFIN_MOLLY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.9, WaterKind.RIVER, 0.5), 0.9, 0.75, 2.5, 15, 1, 0.2, 3.0, 5, 16)
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes SAILFIN_MOLLY_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Longest length: the fish of 257 cm caught in Mississippi in 2011, the largest ever documented. Older reports of 3 m are unconfirmed.
+     * Length-weight relationship from FishBase, species 1073. It can breathe air but has no need to in good water. The usual and shortest
+     * lengths and both speeds are estimates.
+     */
+    public static final FishBiology ALLIGATOR_GAR = new FishBiology("Atractosteus spatula", 180.0, 150.0, 60.0, 200.0, 0.00229, 3.19, 0.4, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.LURKING, 0.138, 0.162, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.5, 0.6)).withGiants(257.0);
+
+    /** Slow rivers, backwaters, lakes and bayous from the Mississippi along the Gulf to Veracruz. How plentiful it is, is an estimate. */
+    public static final Habitat ALLIGATOR_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.7), 0.5, 0.75, 2.5, 300, 2, 0.4, 8.0, 1, 1)
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA);
+
+    public static final FieldNotes ALLIGATOR_GAR_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Longest length and length-weight relationship from FishBase, species 8734: commonly 130 cm, mature at 73. It has to breathe air; every five
+     * minutes, the shortest length and both speeds are estimates. Studies disagree on its food: mostly fish according to Curry-Lindahl (1956) and
+     * Mlewa and Green (2004), mostly molluscs according to FishBase and Omondi et al. (2013). It is active by day and by night.
+     */
+    public static final FishBiology MARBLED_LUNGFISH = new FishBiology("Protopterus aethiopicus", 120.0, 115.0, 45.0, 160.0, 0.00380, 3.10, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.097, 0.051, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.8, 0.4), FishBiology.NOT_VENOMOUS, 300).withGiants(200.0);
+
+    /** Swamps, floodplains, rivers and the edges of lakes from the Nile to Lake Tanganyika, at 25 to 30 °C. How plentiful it is, is an estimate. */
+    public static final Habitat MARBLED_LUNGFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5, WaterKind.STILL, 0.6), 0.7, 1.3, 2.5, 150, 1, 0.5, 60.0, 1, 1)
+        .nativeTo(Realm.AFRICA, Realm.EAST_AFRICA);
+
+    public static final FieldNotes MARBLED_LUNGFISH_NOTES = new FieldNotes(0, 60, Food.MOLLUSCS, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Longest length and length-weight relationship from FishBase, species 252, commonly 15 cm. According to Fisheries and Oceans Canada males are
+     * the larger sex at maturity; when they spawn, they are darker, with ridges along the flanks and a large anal fin. The length from which ours
+     * look so, both speeds and the shoal size are estimates.
+     */
+    public static final FishBiology CAPELIN = new FishBiology("Mallotus villosus", 16.0, 15.0, 7.0, 20.0, 0.00363, 3.21, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.096, 0.143, 16.5, null).withGiants(25.2);
+
+    /** Cold and icy seas all around the Arctic, at about 0 to 7 °C; it comes to beaches to spawn. How plentiful it is, is an estimate. */
+    public static final Habitat CAPELIN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 60.0, 8, 24)
+        .nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes CAPELIN_NOTES = new FieldNotes(0, 725, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Longest length, length at maturity of 67 cm and length-weight relationship from FishBase, species 308. The usual and shortest lengths, both
+     * speeds and the size of its groups are estimates.
+     */
+    public static final FishBiology PACIFIC_COD = new FishBiology("Gadus macrocephalus", 75.0, 65.0, 22.0, 100.0, 0.00724, 3.10, 0.8, 5.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.15, 0.133, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 0.6, 0.5)).withGiants(119.0);
+
+    /**
+     * From the Bering Strait to the Yellow Sea and to California. The cod of Greenland and the icy Arctic counts as the same species. How
+     * plentiful it is, is an estimate.
+     */
+    public static final Habitat PACIFIC_COD_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.8, -0.1, 0.5, 300, 4, 2.0, 60.0, 2, 4)
+        .nativeTo(Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes PACIFIC_COD_NOTES = new FieldNotes(10, 1280, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Longest length, depth and length-weight relationship from FishBase, species 10238. The usual and shortest lengths, both speeds and the shoal
+     * size are estimates.
+     */
+    public static final FishBiology SKINNYCHEEK_LANTERNFISH = new FishBiology("Benthosema pterotum", 5.0, 4.5, 2.0, 7.0, 0.00646, 2.95, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 20,
+        Activity.DAY_AND_NIGHT, SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.11, 0.135, FishBiology.ONE_COLOUR, null);
+
+    /**
+     * It rules the twilight zone of the Red Sea and the Arabian Sea and lives east to the Pacific. By day 100 to 300 m down, for which Minecraft's
+     * deep seas have to do. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SKINNYCHEEK_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.7, 1.5, 400, 20, 10.0, 120.0, 8, 20).nativeTo(Realm.RED_SEA,
+        Realm.INDO_PACIFIC);
+
+    public static final FieldNotes SKINNYCHEEK_LANTERNFISH_NOTES = new FieldNotes(10, 300, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Longest length, 64 cm without the tail fin, usual length and length-weight relationship from FishBase, species 372. Both speeds, the
+     * shortest length and the shoal size are estimates.
+     */
+    public static final FishBiology COMMON_JACK_MACKEREL = new FishBiology("Trachurus declivis", 35.0, 35.0, 12.0, 47.0, 0.01230, 2.97, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 20,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.129, 0.144, FishBiology.ONE_COLOUR, null).withGiants(64.0);
+
+    /** Shelf and slope of southern Australia, Tasmania and New Zealand, down to 500 m. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_JACK_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.2, 0.65, 200, 3, 1.0,
+        60.0, 8, 20).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes COMMON_JACK_MACKEREL_NOTES = new FieldNotes(0, 500, Food.PLANKTON, Food.CRUSTACEANS);
 
     private Species()
     {}

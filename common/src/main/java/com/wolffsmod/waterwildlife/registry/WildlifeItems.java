@@ -639,6 +639,35 @@ public final class WildlifeItems
 
     public static final Supplier<Item> BLUE_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("blue_shark_spawn_egg", WildlifeEntities.BLUE_SHARK, Species.BLUE_SHARK.scientificName(), 0x2C4E9E, 0xE8EDF1);
 
+    public static final Supplier<Item> ARABIAN_KILLIFISH_SPAWN_EGG = ItemRegistry.spawnEgg("arabian_killifish_spawn_egg", WildlifeEntities.ARABIAN_KILLIFISH,
+        Species.ARABIAN_KILLIFISH.scientificName(), 0x8FA6A8, 0x2E2E34);
+
+    public static final Supplier<Item> MANGAR_SPAWN_EGG = ItemRegistry.spawnEgg("mangar_spawn_egg", WildlifeEntities.MANGAR, Species.MANGAR.scientificName(), 0xA9A88C, 0xD08A3E);
+
+    public static final Supplier<Item> MEDAKA_SPAWN_EGG = ItemRegistry.spawnEgg("medaka_spawn_egg", WildlifeEntities.MEDAKA, Species.MEDAKA.scientificName(), 0xA59A6A, 0xE8ECE4);
+
+    public static final Supplier<Item> BLOTCHED_SNAKEHEAD_SPAWN_EGG = ItemRegistry.spawnEgg("blotched_snakehead_spawn_egg", WildlifeEntities.BLOTCHED_SNAKEHEAD,
+        Species.BLOTCHED_SNAKEHEAD.scientificName(), 0x7A6A3E, 0x1F1C18);
+
+    public static final Supplier<Item> SAILFIN_MOLLY_SPAWN_EGG = ItemRegistry.spawnEgg("sailfin_molly_spawn_egg", WildlifeEntities.SAILFIN_MOLLY, Species.SAILFIN_MOLLY.scientificName(), 0x7E9A8E,
+        0xE07B2A);
+
+    public static final Supplier<Item> ALLIGATOR_GAR_SPAWN_EGG = ItemRegistry.spawnEgg("alligator_gar_spawn_egg", WildlifeEntities.ALLIGATOR_GAR, Species.ALLIGATOR_GAR.scientificName(), 0x4E4A34,
+        0xC9BE94);
+
+    public static final Supplier<Item> MARBLED_LUNGFISH_SPAWN_EGG = ItemRegistry.spawnEgg("marbled_lungfish_spawn_egg", WildlifeEntities.MARBLED_LUNGFISH, Species.MARBLED_LUNGFISH.scientificName(),
+        0x5E5E5A, 0xB9AE8E);
+
+    public static final Supplier<Item> CAPELIN_SPAWN_EGG = ItemRegistry.spawnEgg("capelin_spawn_egg", WildlifeEntities.CAPELIN, Species.CAPELIN.scientificName(), 0x5F7F78, 0xDDE6E8);
+
+    public static final Supplier<Item> PACIFIC_COD_SPAWN_EGG = ItemRegistry.spawnEgg("pacific_cod_spawn_egg", WildlifeEntities.PACIFIC_COD, Species.PACIFIC_COD.scientificName(), 0x8A7358, 0xE6DDCC);
+
+    public static final Supplier<Item> SKINNYCHEEK_LANTERNFISH_SPAWN_EGG = ItemRegistry.spawnEgg("skinnycheek_lanternfish_spawn_egg", WildlifeEntities.SKINNYCHEEK_LANTERNFISH,
+        Species.SKINNYCHEEK_LANTERNFISH.scientificName(), 0x9A8078, 0xBFE4F2);
+
+    public static final Supplier<Item> COMMON_JACK_MACKEREL_SPAWN_EGG = ItemRegistry.spawnEgg("common_jack_mackerel_spawn_egg", WildlifeEntities.COMMON_JACK_MACKEREL,
+        Species.COMMON_JACK_MACKEREL.scientificName(), 0x5C7A78, 0xE3E6DA);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -795,6 +824,7 @@ public final class WildlifeItems
             TRAHIRA_SPAWN_EGG, GOLDEN_DORADO_SPAWN_EGG, BLOODFIN_TETRA_SPAWN_EGG, SHORT_FINNED_EEL_SPAWN_EGG, EASTERN_RAINBOWFISH_SPAWN_EGG, DESERT_PUPFISH_SPAWN_EGG, COLORADO_PIKEMINNOW_SPAWN_EGG,
             RAZORBACK_SUCKER_SPAWN_EGG, GOLIATH_TIGERFISH_SPAWN_EGG, LARGEMOUTH_YELLOWFISH_SPAWN_EGG, VUNDU_SPAWN_EGG, ROSY_BARB_SPAWN_EGG, GOONCH_SPAWN_EGG, CONGO_TETRA_SPAWN_EGG,
             UPSIDE_DOWN_CATFISH_SPAWN_EGG, CHUBBYHEAD_BARB_SPAWN_EGG, BLUE_WHALE_SPAWN_EGG, SPERM_WHALE_SPAWN_EGG, WHALE_SHARK_SPAWN_EGG, GREAT_WHITE_SHARK_SPAWN_EGG, TIGER_SHARK_SPAWN_EGG,
-            GREAT_HAMMERHEAD_SPAWN_EGG, BULL_SHARK_SPAWN_EGG, BLUE_SHARK_SPAWN_EGG);
+            GREAT_HAMMERHEAD_SPAWN_EGG, BULL_SHARK_SPAWN_EGG, BLUE_SHARK_SPAWN_EGG, ARABIAN_KILLIFISH_SPAWN_EGG, MANGAR_SPAWN_EGG, MEDAKA_SPAWN_EGG, BLOTCHED_SNAKEHEAD_SPAWN_EGG,
+            SAILFIN_MOLLY_SPAWN_EGG, ALLIGATOR_GAR_SPAWN_EGG, MARBLED_LUNGFISH_SPAWN_EGG, CAPELIN_SPAWN_EGG, PACIFIC_COD_SPAWN_EGG, SKINNYCHEEK_LANTERNFISH_SPAWN_EGG, COMMON_JACK_MACKEREL_SPAWN_EGG);
     }
 }
