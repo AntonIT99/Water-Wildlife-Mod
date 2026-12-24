@@ -566,6 +566,18 @@ public final class Broods
         published(broods, "tautog", SpawningPlace.OPEN_WATER, 3.50);
         // ICES: 3-5 years in the eastern stock, later in the western one.
         published(broods, "atlantic_bluefin_tuna", SpawningPlace.OPEN_WATER, 4.00);
+        // Animal Diversity Web: mature at 3-5 years; the eggs hang from the ceiling of the den.
+        published(broods, "giant_pacific_octopus", SpawningPlace.ROCK, 4.00);
+        // Washington Department of Fish and Wildlife: 4-7 years; both parents coil around the eggs in their den.
+        published(broods, "wolf_eel", SpawningPlace.ROCK, 5.50);
+        // Bears live young, 4 to 29 at a time; females mature at about 10 years (central California).
+        guessed(broods, "leopard_shark", SpawningPlace.OPEN_WATER, 10.00);
+        // Oregon stock assessment 2015: half of the females mature at 29.3 cm, which its growth curve reaches at 2 years; nests on rock and kelp.
+        published(broods, "kelp_greenling", SpawningPlace.ROCK, 2.00);
+        // Love and others 1996: males 2-4 years, females 2-5; spawns in groups in open water.
+        published(broods, "kelp_bass", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: eggs on the bottom, guarded by the male; the age is that of the Mediterranean damselfish.
+        estimated(broods, "blacksmith", SpawningPlace.ROCK, 2.00);
         return Map.copyOf(broods);
     }
 }

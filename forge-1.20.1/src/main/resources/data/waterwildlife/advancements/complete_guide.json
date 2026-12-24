@@ -109,6 +109,9 @@
     "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
+    "blacksmith": {
+      "trigger": "minecraft:impossible"
+    },
     "blacktip_reef_shark": {
       "trigger": "minecraft:impossible"
     },
@@ -331,6 +334,9 @@
     "garibaldi": {
       "trigger": "minecraft:impossible"
     },
+    "giant_pacific_octopus": {
+      "trigger": "minecraft:impossible"
+    },
     "giant_trevally": {
       "trigger": "minecraft:impossible"
     },
@@ -418,6 +424,12 @@
     "john_dory": {
       "trigger": "minecraft:impossible"
     },
+    "kelp_bass": {
+      "trigger": "minecraft:impossible"
+    },
+    "kelp_greenling": {
+      "trigger": "minecraft:impossible"
+    },
     "klunzingers_wrasse": {
       "trigger": "minecraft:impossible"
     },
@@ -437,6 +449,9 @@
       "trigger": "minecraft:impossible"
     },
     "leopard_grouper": {
+      "trigger": "minecraft:impossible"
+    },
+    "leopard_shark": {
       "trigger": "minecraft:impossible"
     },
     "lesser_sand_eel": {
@@ -764,6 +779,9 @@
       "trigger": "minecraft:impossible"
     },
     "wide_eyed_flounder": {
+      "trigger": "minecraft:impossible"
+    },
+    "wolf_eel": {
       "trigger": "minecraft:impossible"
     },
     "yellowfin_tuna": {

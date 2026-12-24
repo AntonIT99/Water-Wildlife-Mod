@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/wolf_eel"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/wolf_eel_male"
+    },
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/wolf_eel_young"
+    }
+  ]
+}

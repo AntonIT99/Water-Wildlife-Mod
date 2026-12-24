@@ -49,7 +49,9 @@ COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
-OCTOPUSES = ["common_octopus"]
+OCTOPUSES = ["common_octopus", "giant_pacific_octopus"]
+# Skin, its light and its edge, for the drawn picture of an octopus.
+OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24))}
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
@@ -229,11 +231,11 @@ def arm(skin, sucker, edge):
     return shrink(Image.fromarray(pixels, "RGBA"), SIZE)
 
 
-def octopus():
+def octopus(name):
     """An octopus from the front. Its model has too many thin arms to stay recognisable in so few pixels, so this one is drawn."""
     n = SIZE * 16
     y, x = np.mgrid[0:n, 0:n] / n
-    skin, pale, dark = (np.array(colour, float) for colour in ((158, 104, 64), (206, 160, 108), (76, 48, 36)))
+    skin, pale, dark = (np.array(colour, float) for colour in OCTOPUS_COLOURS[name])
     colour = np.zeros((n, n, 3))
     inside = np.zeros((n, n), bool)
 
@@ -284,10 +286,10 @@ def octopus():
     return shrink(Image.fromarray(np.dstack([colour, inside * 255]).astype(np.uint8), "RGBA"), SIZE)
 
 
-def octopus_in_bucket():
+def octopus_in_bucket(name):
     """Mantle and eyes above the rim of the bucket."""
     icon = Image.new("RGBA", (SIZE, SIZE))
-    whole = octopus().crop((8, 0, 24, 22)).resize((9, 12), Image.NEAREST)
+    whole = octopus(name).crop((8, 0, 24, 22)).resize((9, 12), Image.NEAREST)
     icon.alpha_composite(whole.crop((0, 0, 9, 11)), (12, 1))
     return icon
 
@@ -356,8 +358,8 @@ def animal_pictures(name):
     """A species as an item and in the bucket."""
     folder = ASSETS / "textures/item"
     if name in OCTOPUSES:
-        octopus().save(folder / f"{name}.png")
-        octopus_in_bucket().save(folder / f"{name}_bucket.png")
+        octopus(name).save(folder / f"{name}.png")
+        octopus_in_bucket(name).save(folder / f"{name}_bucket.png")
         return
     if name in CRABS:
         fish(name, SIZE, 0).save(folder / f"{name}.png")

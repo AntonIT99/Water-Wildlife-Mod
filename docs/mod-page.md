@@ -272,6 +272,12 @@ machines: just vanilla waters that feel alive.
 | Black sea bass, *Centropristis striata* | Temperate and lukewarm coasts of eastern North America, near the bottom | 13–55 cm |
 | Tautog, *Tautoga onitis* | Temperate coasts of eastern North America, near the bottom | 13–70 cm |
 | Atlantic bluefin tuna, *Thunnus thynnus* | Cold and temperate open seas of the Atlantic and the Mediterranean | 70–270 cm |
+| Giant Pacific octopus, *Enteroctopus dofleini* | Cold and temperate North Pacific, on the bottom, at night | 60–250 cm |
+| Wolf-eel, *Anarrhichthys ocellatus* | Cold and temperate North Pacific, on the bottom | 45–200 cm |
+| Leopard shark, *Triakis semifasciata* | Temperate coasts of the eastern Pacific, near the bottom | 45–160 cm |
+| Kelp greenling, *Hexagrammos decagrammus* | Cold and temperate coasts of the eastern Pacific, near the bottom | 18–50 cm |
+| Kelp bass or calico bass, *Paralabrax clathratus* | Temperate coasts of the eastern Pacific, among kelp | 15–60 cm |
+| Blacksmith, *Chromis punctipinnis* | Temperate coasts of the eastern Pacific | 3.5–25 cm |
 
 More are on the way.
 

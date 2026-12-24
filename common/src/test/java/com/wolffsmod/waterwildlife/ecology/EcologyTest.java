@@ -482,6 +482,22 @@ class EcologyTest
     }
 
     @Test
+    void theKelpForestHasItsOwnFishInTheSouthAndInTheNorth()
+    {
+        for (Habitat northern : List.of(Species.GIANT_PACIFIC_OCTOPUS_HABITAT, Species.WOLF_EEL_HABITAT, Species.KELP_GREENLING_HABITAT))
+        {
+            assertTrue(northern.accepts(WaterKind.COAST, 0.25, 1000) && northern.accepts(WaterKind.COAST, 0.5, 1000));
+            assertFalse(northern.accepts(WaterKind.COAST, 0.0, 1000) || northern.accepts(WaterKind.COAST, 0.75, 1000) || northern.accepts(WaterKind.STILL, 0.5, 1000));
+        }
+        for (Habitat californian : List.of(Species.LEOPARD_SHARK_HABITAT, Species.KELP_BASS_HABITAT, Species.BLACKSMITH_HABITAT))
+        {
+            assertTrue(californian.accepts(WaterKind.COAST, 0.5, 1000));
+            assertFalse(californian.accepts(WaterKind.COAST, 0.25, 1000) || californian.accepts(WaterKind.COAST, 0.75, 1000) || californian.accepts(WaterKind.STILL, 0.5, 1000));
+        }
+        assertTrue(Species.WOLF_EEL_HABITAT.isNativeTo(Set.of(Realm.NORTHWEST_PACIFIC)) && !Species.KELP_BASS_HABITAT.isNativeTo(Set.of(Realm.NORTHWEST_PACIFIC)));
+    }
+
+    @Test
     void tunaAndMahiMahiRoamOpenWarmWater()
     {
         for (Habitat habitat : List.of(Species.YELLOWFIN_TUNA_HABITAT, Species.MAHI_MAHI_HABITAT))

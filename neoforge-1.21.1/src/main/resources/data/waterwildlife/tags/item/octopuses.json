@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "waterwildlife:common_octopus"
+    "waterwildlife:common_octopus",
+    "waterwildlife:giant_pacific_octopus"
   ]
 }

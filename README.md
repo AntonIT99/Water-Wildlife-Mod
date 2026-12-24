@@ -393,6 +393,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Black sea bass, *Centropristis striata* | Coasts and shallow seas of temperate and lukewarm oceans | 13–55 cm, rarely to 66, mostly around 30; pale young with a dark stripe from 6 cm on | One to four near the bottom by day; from 36 cm males with a blue hump; rests at night |
 | Tautog, *Tautoga onitis* | Coasts and shallow seas of temperate oceans | 13–70 cm, rarely to 91, mostly around 36; green young from 5 cm on | One to three near the bottom by day; from 45 cm dark males with a white chin; rests at night |
 | Atlantic bluefin tuna, *Thunnus thynnus* | Seas of cold and temperate oceans, also deep ones, from 10 m of depth | 70–270 cm, rarely to 330, mostly around 180 | Schools of 3–5 in open water, day and night. Hunts fish up to 25 % of its own length; some leap when startled |
+| Giant Pacific octopus, *Enteroctopus dofleini* | Coasts, seas and deep seas of cold and temperate oceans | 60–250 cm with its arms, rarely to 300, mostly around 180 | Alone; creeps over the bottom at night |
+| Wolf-eel, *Anarrhichthys ocellatus* | Coasts, seas and deep seas of cold and temperate oceans | 70–200 cm, rarely to 240, mostly around 145; orange young from 45 | Alone or in pairs; lies on the bottom, day and night |
+| Leopard shark, *Triakis semifasciata* | Coasts and seas of temperate oceans | 45–160 cm, rarely to 198, mostly around 125 | Groups of 2 to 5, near the bottom |
+| Kelp greenling, *Hexagrammos decagrammus* | Coasts and seas of cold and temperate oceans | 18–50 cm, rarely to 61, mostly around 35 | Alone, near the bottom, by day |
+| Kelp bass or calico bass, *Paralabrax clathratus* | Coasts and seas of temperate oceans | 15–60 cm, rarely to 72, mostly around 35 | Alone or up to three, by day |
+| Blacksmith, *Chromis punctipinnis* | Coasts and seas of temperate oceans | 9–25 cm, rarely to 30, mostly around 18; two-coloured young from 3.5 | Shoals of 8 to 24, by day |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -755,6 +755,15 @@ class FishBiologyTest
     }
 
     @Test
+    void animalsOfTheKelpForestWeighWhatIsPublished()
+    {
+        assertEquals(71.0, Species.GIANT_PACIFIC_OCTOPUS.massKilograms(300.0), 1.0);
+        // The heaviest one known; the relationship on FishBase would make it seven times as heavy.
+        assertEquals(18.4, Species.WOLF_EEL.massKilograms(240.0), 0.4);
+        assertEquals(6.81e-6 * Math.pow(40.0, 3.211), Species.KELP_GREENLING.massKilograms(40.0), 0.01);
+    }
+
+    @Test
     void theLargestAnimalsWeighWhatIsPublished()
     {
         assertEquals(88700.0, Species.BLUE_WHALE.massKilograms(2400.0), 900.0);

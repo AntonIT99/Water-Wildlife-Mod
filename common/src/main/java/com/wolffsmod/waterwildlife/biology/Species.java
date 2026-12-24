@@ -3641,6 +3641,103 @@ public final class Species
 
     public static final FieldNotes ATLANTIC_BLUEFIN_TUNA_NOTES = new FieldNotes(0, 985, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
+    /**
+     * SeaLifeBase gives 300 cm as the longest; the heaviest ever weighed had 71 kg. The 272 kg and 9.6 m that are often told are a fisherman's word, so
+     * they are left out. No length-weight relationship is published: ours, with the exponent 3, gives a 300 cm animal those 71 kg, one of 250 cm the
+     * 41 kg of large males (45 at the Alaska SeaLife Center) and one of 180 cm the usual 15. It spends nearly all its time hidden and is most active from
+     * midnight to early morning. The sexes look alike but for the tip of one arm. Typical length, speeds, prey sizes, daily ration and the share of
+     * strikes that hit are estimates.
+     */
+    public static final FishBiology GIANT_PACIFIC_OCTOPUS = new FishBiology("Enteroctopus dofleini", 180.0, 180.0, 60.0, 250.0, 0.00263, 3.0, 0.2, 2.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.02, 0.5, 0.5)).withBody(BodyPlan.OCTOPUS).withGiants(300.0);
+
+    /**
+     * Rocks and kelp from Baja California over Alaska to Japan and Korea, from the shore to 1,500 m, in water of 7 to 12 degrees. How plentiful it is, is
+     * an estimate.
+     */
+    public static final Habitat GIANT_PACIFIC_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 0.5), 0.75, 0.1, 0.6, 300, 4,
+        3.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC).withAtMost(0.3);
+
+    public static final FieldNotes GIANT_PACIFIC_OCTOPUS_NOTES = new FieldNotes(0, 1500, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * FishBase gives 240 cm for the longest and 18.4 kg for the heaviest. Its length-weight relationship is only modelled, and would make that longest fish
+     * weigh 135 kg, so the factor here is ours: with the published exponent, a fish of 240 cm has those 18.4 kg. Females are brownish, males grey with a swollen
+     * head and thick lips; no source gives sizes, so that ours are the longer ones is an estimate.
+     * The young are orange; one of some 45 cm was seen just turning orange, so 60 cm as the end of it is an estimate, as are the usual length, both speeds and
+     * that it is active by day and by night. Gentle, but its bite hurts. It takes some fish too; ours does not hunt.
+     */
+    public static final FishBiology WOLF_EEL = new FishBiology("Anarrhichthys ocellatus", 150.0, 135.0, 70.0, 200.0, 0.000554, 3.16, 0.3, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.08, 0.04, 145.0, null).withGiants(240.0).withDefence(Defence.BITES).withYoungColours(60.0, 45.0, 6);
+
+    /**
+     * Rocky ground from the Sea of Japan over Alaska to southern California, 1 to 226 m deep. Minecraft's seas are shallower, so ours begins at 4. How plentiful it is, is
+     * an estimate.
+     */
+    public static final Habitat WOLF_EEL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.7, 0.1, 0.6, 300, 4, 3.0, 60.0, 1, 2)
+        .nativeTo(Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC);
+
+    public static final FieldNotes WOLF_EEL_NOTES = new FieldNotes(1, 226, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 2543, which has the relationship only from this and related species: at most 198 cm, mature from 100 to
+     * 129. The usual length is the 120 to 150 cm of the Florida Museum. An exceptional 210 cm is told without a source and left out. It forms large schools, mixed with
+     * smoothhounds, swims by day and more so at night, and is harmless. It takes small fish too; ours does not hunt. Both speeds and the size of a group are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology LEOPARD_SHARK = new FishBiology("Triakis semifasciata", 130.0, 125.0, 45.0, 160.0, 0.00234, 3.12, 0.5, 4.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.11, 0.02, FishBiology.ONE_COLOUR, null).withGiants(198.0);
+
+    /**
+     * Muddy bays, sand and kelp from Oregon to the Gulf of California, mostly in less than 6 m of water and at most 156 m deep. How plentiful it is, is an estimate.
+     */
+    public static final Habitat LEOPARD_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.3), 0.75, 0.35, 0.65, 300, 3, 1.5, 30.0, 2, 5)
+        .nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes LEOPARD_SHARK_NOTES = new FieldNotes(0, 156, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS, Food.FISH);
+
+    /**
+     * Length-weight relationship is that of the females in the Oregon stock assessment of 2015, by the length to the fork, which the hardly notched tail makes nearly the total length. Females
+     * are mature at 29 cm, few exceed 50, and FishBase gives 61 for the longest. Females grow only slightly longer than males (38.3 against 37.2 cm on
+     * average in the end), so telling the sexes apart by length is a simplification. It is active by day and has no swim bladder. Speeds are estimates.
+     */
+    public static final FishBiology KELP_GREENLING = new FishBiology("Hexagrammos decagrammus", 36.0, 35.0, 18.0, 50.0, 0.00681, 3.211, 0.6, 7.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.14, 0.12, 35.0, null).withSmallMales().withGiants(61.0);
+
+    /** Rocks and kelp from the Aleutians to southern California, down to 46 m. How plentiful it is, is an estimate. */
+    public static final Habitat KELP_GREENLING_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.85, 0.1, 0.6, 250, 3, 1.5, 45.0, 1, 1)
+        .nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes KELP_GREENLING_NOTES = new FieldNotes(0, 46, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship and the greatest length follow FishBase, species 3335, which has the relationship only from related species. Half of them are mature at 22 cm, between 2 and
+     * 5 years old, and they live for up to 34 (Love and others, 1996). Young ones eat crustaceans, adults fish and cephalopods. It is active by day. Males
+     * have an orange chin while they spawn, which is left out. The usual length, group size, speeds and all numbers of the hunt are estimates.
+     */
+    public static final FishBiology KELP_BASS = new FishBiology("Paralabrax clathratus", 40.0, 35.0, 15.0, 60.0, 0.00933, 3.05, 0.7, 7.0, 40.0, 3, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.CRUISING,
+        0.13, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.35, 0.015, 0.8, 0.5)).withGiants(72.0);
+
+    /** Kelp forests and reefs, mostly 3 to 25 m deep, from Washington to Baja California. How plentiful it is, is an estimate. */
+    public static final Habitat KELP_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.85, 0.35, 0.65, 250, 3, 1.5, 30.0, 1, 3)
+        .nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes KELP_BASS_NOTES = new FieldNotes(1, 61, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and the greatest length, 25 cm without the tail fin, follow FishBase, species 3646, which has the relationship only from related species. That is about 30 cm
+     * in total, as aquariums give it too. It picks plankton in shoals by day and hides in holes at night. The young are blue-grey in front and orange
+     * behind until about 5 cm. Guarding males turn pale for that time, which is left out. The usual length, shoal size and speeds are estimates.
+     */
+    public static final FishBiology BLACKSMITH = new FishBiology("Chromis punctipinnis", 20.0, 18.0, 9.0, 25.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.18, FishBiology.ONE_COLOUR, null).withGiants(30.0).withYoungColours(5.5, 3.5, 8);
+
+    /** Rocks, steep banks and kelp from Monterey to Baja California, 2 to 46 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat BLACKSMITH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.65, 200, 3, 1.5, 35.0, 8, 24)
+        .nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes BLACKSMITH_NOTES = new FieldNotes(2, 46, Food.PLANKTON);
+
     private Species()
     {}
 
