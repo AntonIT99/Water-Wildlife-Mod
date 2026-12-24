@@ -79,9 +79,11 @@ jobs:
         if: steps.check.outputs.build == 'true'
         uses: gradle/actions/setup-gradle@v5
 
+      # Where CI is set, ModDevGradle takes a Minecraft it has not recompiled, with parameters that are all named "o".
+      # Anonymous subclasses then fail to compile, and it would not be the Minecraft the mod is tested with.
       - name: Build and run the unit tests
         if: steps.check.outputs.build == 'true'
-        run: ./gradlew build --stacktrace --console=plain
+        run: env -u CI ./gradlew build --stacktrace --console=plain
 
       - name: Keep the jars
         if: steps.check.outputs.build == 'true'
