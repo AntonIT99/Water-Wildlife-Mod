@@ -684,6 +684,32 @@ public final class WildlifeGameTests
         });
     }
 
+    /** It creeps too slowly to flee, so it hides in its shell. A cone snail stings from any side. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 300)
+    public static void aSnailWithdrawsAndAConeSnailStings(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal whelk = add(helper.getLevel(), species("common_whelk"), helper.absoluteVec(new Vec3(4.5, 2.0, 4.5)), 8.0);
+        boolean[] withdrew = new boolean[1];
+        helper.onEachTick(() -> withdrew[0] |= whelk.posture() == Posture.WITHDRAWN);
+        whelk.startle(whelk.position().add(1.0, 0.0, 0.0));
+        Vec3 place = helper.absoluteVec(new Vec3(10.5, 2.0, 10.5));
+        ServerPlayer player = player(helper, place.add(0.0, 0.0, 6.0));
+        player.getAbilities().invulnerable = false;
+        // Nothing hurts a player in the first three seconds.
+        helper.runAfterDelay(80, () ->
+        {
+            Vec3 beside = place.add(0.0, 0.0, 0.32);
+            boolean stung = isPoisoned(helper, player, "geographic_cone_snail", place, beside, null);
+            boolean harmless = isPoisoned(helper, player, "queen_conch", place, beside, null);
+            player.discard();
+            helper.assertTrue(withdrew[0], "The whelk is " + whelk.posture());
+            helper.assertTrue(stung, "The cone snail can be touched");
+            helper.assertTrue(!harmless, "A conch is venomous");
+            helper.succeed();
+        });
+    }
+
     /** Each by what it does to a player among its tentacles, well below the bell. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
     public static void jellyfishStingAsBadlyAsTheyReallyDo(GameTestHelper helper)
@@ -1414,6 +1440,19 @@ public final class WildlifeGameTests
             helper.assertTrue(own.isAlive() && own.getHealth() < own.getMaxHealth(), "The starfish has " + own.getHealth() + " of " + own.getMaxHealth());
             helper.assertTrue(strange.getHealth() == strange.getMaxHealth(), "It fed on a starfish of another sea");
         });
+    }
+
+    /** One no longer than its shell is a single meal. It creeps so slowly that it starts beside it. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aTritonsTrumpetEatsAStarfish(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal triton = add(helper.getLevel(), species("tritons_trumpet"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 33.0);
+        WildAnimal starfish = add(helper.getLevel(), species("crown_of_thorns_starfish"), helper.absoluteVec(new Vec3(11.1, 2.0, 10.5)), 30.0);
+        starfish.goalSelector.removeAllGoals(goal -> true);
+        triton.fill(0);
+        helper.onEachTick(() -> triton.setNoActionTime(0));
+        helper.succeedWhen(() -> helper.assertTrue(!starfish.isAlive() && !triton.isHungry(), "The triton is " + triton.distanceTo(starfish) + " blocks away"));
     }
 
     /** It finds the shark by itself and is carried by it. The shark is one that never rests, for there is no room below one on the ground. */

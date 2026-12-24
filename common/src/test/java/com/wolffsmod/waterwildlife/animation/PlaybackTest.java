@@ -28,6 +28,8 @@ class PlaybackTest
         "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
+    /** They glide without steps, but draw back into their shell. */
+    private static final Set<String> SNAILS = Set.of("common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet");
     /** They have no other movement than to feel about, with arms, spines or feelers. */
     private static final Set<String> CREEPERS = Set.of("red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "antarctic_sea_urchin",
         "tubular_sea_cucumber");
@@ -134,6 +136,8 @@ class PlaybackTest
         // Nothing hunts it, so that it never struggles.
         if (species.equals("giant_antarctic_sea_spider"))
             return List.of("idle", "walk");
+        if (SNAILS.contains(species))
+            return List.of("idle", "hide");
         if (CRAWLERS.contains(species))
             return List.of("idle", "walk", "flop");
         if (WALKERS.contains(species))

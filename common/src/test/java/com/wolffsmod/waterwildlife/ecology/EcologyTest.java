@@ -1393,6 +1393,20 @@ class EcologyTest
     }
 
     @Test
+    void snailsKeepToTheirSeas()
+    {
+        for (Habitat reef : List.of(Species.GEOGRAPHIC_CONE_SNAIL_HABITAT, Species.TRITONS_TRUMPET_HABITAT))
+        {
+            assertTrue(reef.accepts(WaterKind.COAST, 1.0, 1000) && !reef.accepts(WaterKind.COAST, 0.75, 1000) && !reef.accepts(WaterKind.RIVER, 1.0, 1000));
+            assertEquals(Set.of(Realm.INDO_PACIFIC, Realm.RED_SEA), reef.realms());
+        }
+        assertTrue(Species.QUEEN_CONCH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) && !Species.QUEEN_CONCH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertEquals(Set.of(Realm.WESTERN_ATLANTIC), Species.QUEEN_CONCH_HABITAT.realms());
+        assertTrue(Species.COMMON_WHELK_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.COMMON_WHELK_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(Species.COMMON_WHELK_HABITAT.isNativeTo(Set.of(Realm.NORTHWEST_PACIFIC)));
+    }
+
+    @Test
     void dangerousAnimalsKeepToTheirWaters()
     {
         for (Habitat salt : List.of(Species.YELLOW_BELLIED_SEA_SNAKE_HABITAT, Species.YELLOW_LIPPED_SEA_KRAIT_HABITAT, Species.STRIPED_EEL_CATFISH_HABITAT, Species.SILVER_CHEEKED_TOADFISH_HABITAT,

@@ -1470,6 +1470,17 @@ public final class WildlifeItems
     public static final Supplier<Item> GIANT_ANTARCTIC_SEA_SPIDER_SPAWN_EGG = ItemRegistry.spawnEgg("giant_antarctic_sea_spider_spawn_egg", WildlifeEntities.GIANT_ANTARCTIC_SEA_SPIDER,
         Species.GIANT_ANTARCTIC_SEA_SPIDER.scientificName(), 0xD8803A, 0x8C3F1E);
 
+    public static final Supplier<Item> GEOGRAPHIC_CONE_SNAIL_SPAWN_EGG = ItemRegistry.spawnEgg("geographic_cone_snail_spawn_egg", WildlifeEntities.GEOGRAPHIC_CONE_SNAIL,
+        Species.GEOGRAPHIC_CONE_SNAIL.scientificName(), 0xE3C9B8, 0x7A3B1E);
+
+    public static final Supplier<Item> TRITONS_TRUMPET_SPAWN_EGG = ItemRegistry.spawnEgg("tritons_trumpet_spawn_egg", WildlifeEntities.TRITONS_TRUMPET, Species.TRITONS_TRUMPET.scientificName(),
+        0xE8CFA6, 0x5A2D18);
+
+    public static final Supplier<Item> QUEEN_CONCH_SPAWN_EGG = ItemRegistry.spawnEgg("queen_conch_spawn_egg", WildlifeEntities.QUEEN_CONCH, Species.QUEEN_CONCH.scientificName(), 0xD9B78C, 0xF08C8C);
+
+    public static final Supplier<Item> COMMON_WHELK_SPAWN_EGG = ItemRegistry.spawnEgg("common_whelk_spawn_egg", WildlifeEntities.COMMON_WHELK, Species.COMMON_WHELK.scientificName(), 0xB79A6B,
+        0xF1EDE0);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1672,6 +1683,6 @@ public final class WildlifeItems
             YELLOW_LIPPED_SEA_KRAIT_SPAWN_EGG, STRIPED_EEL_CATFISH_SPAWN_EGG, ASIAN_STINGING_CATFISH_SPAWN_EGG, ROUGH_SKINNED_NEWT_SPAWN_EGG, SILVER_CHEEKED_TOADFISH_SPAWN_EGG,
             IRUKANDJI_JELLYFISH_SPAWN_EGG, PEACOCK_MANTIS_SHRIMP_SPAWN_EGG, SKUNK_CLEANER_SHRIMP_SPAWN_EGG, BANDED_CORAL_SHRIMP_SPAWN_EGG, HARLEQUIN_SHRIMP_SPAWN_EGG, GIANT_TIGER_PRAWN_SPAWN_EGG,
             BROWN_SHRIMP_SPAWN_EGG, NORWAY_LOBSTER_SPAWN_EGG, MEDITERRANEAN_SLIPPER_LOBSTER_SPAWN_EGG, JAPANESE_SPIDER_CRAB_SPAWN_EGG, RED_KING_CRAB_SPAWN_EGG, BLUE_CRAB_SPAWN_EGG,
-            GIANT_ANTARCTIC_SEA_SPIDER_SPAWN_EGG);
+            GIANT_ANTARCTIC_SEA_SPIDER_SPAWN_EGG, GEOGRAPHIC_CONE_SNAIL_SPAWN_EGG, TRITONS_TRUMPET_SPAWN_EGG, QUEEN_CONCH_SPAWN_EGG, COMMON_WHELK_SPAWN_EGG);
     }
 }

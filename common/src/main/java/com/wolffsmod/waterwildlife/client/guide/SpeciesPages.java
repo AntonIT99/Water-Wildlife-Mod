@@ -142,6 +142,7 @@ final class SpeciesPages
             case RAY -> "size.disc";
             case CUTTLEFISH, SQUID -> "size.mantle";
             case NAUTILUS, ARGONAUT -> "size.shell";
+            case SEA_SNAIL -> "size.snail_shell";
             case STARFISH -> "size.span";
             case SEA_SPIDER -> "size.leg_span";
             case URCHIN -> "size.without_spines";

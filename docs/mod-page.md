@@ -530,6 +530,10 @@ machines: just vanilla waters that feel alive.
 | Red king crab, *Paralithodes camtschaticus* | Cold northern Pacific, on mud and sand | 7–28 cm of width |
 | Blue crab, *Callinectes sapidus* | Bays and river mouths of the western Atlantic | 6–27 cm of width |
 | Giant Antarctic sea spider, *Colossendeis megalonyx* | Southern Ocean, from the shallows to the deep sea | 6–25 cm of leg span |
+| Geographic cone snail, *Conus geographus* | Tropical coral reefs, at night. Its sting is dangerous | 5–16.6 cm of shell |
+| Triton's trumpet, *Charonia tritonis* | Tropical coral reefs, at night | 12–50 cm of shell |
+| Queen conch, *Aliger gigas* | Seagrass and sand of the Caribbean | 15–35.2 cm of shell |
+| Common whelk, *Buccinum undatum* | Cold coasts and seas of the North Atlantic | 3.5–10.2 cm of shell |
 
 More are on the way.
 

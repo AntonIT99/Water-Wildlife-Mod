@@ -517,6 +517,10 @@
 | Red king crab, *Paralithodes camtschaticus* | Soft ground of icy and cold seas of the northern Pacific | 7–22 cm of width, rarely to 28, mostly around 15 | Alone or up to four |
 | Blue crab, *Callinectes sapidus* | Coasts and river mouths of the western Atlantic | 6–21 cm of width, rarely to 27, mostly around 14 | Alone or in twos |
 | Giant Antarctic sea spider, *Colossendeis megalonyx* | All ground of the Southern Ocean | 6–25 cm across the legs, mostly around 15 | Alone or in twos; walks on eight long legs, 2 mm in a second |
+| Geographic cone snail, *Conus geographus* | Coral reefs of the Indo-Pacific and the Red Sea | 5–15 cm of shell, rarely to 16.6, mostly around 10 | Alone, at night |
+| Triton's trumpet, *Charonia tritonis* | Coral reefs of the Indo-Pacific and the Red Sea | 12–45 cm of shell, rarely to 50, mostly around 33 | Alone, at night |
+| Queen conch, *Aliger gigas* | Warm and lukewarm coasts and seas of the western Atlantic, over seagrass and sand | 15–31 cm of shell, rarely to 35.2, mostly around 22 | One to three |
+| Common whelk, *Buccinum undatum* | Coasts and seas of icy to temperate climates on both sides of the North Atlantic | 3.5–10.2 cm of shell, mostly around 7.5 | One to three |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

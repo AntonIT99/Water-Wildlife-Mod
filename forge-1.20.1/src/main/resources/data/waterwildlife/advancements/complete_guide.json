@@ -451,6 +451,9 @@
     "common_thresher": {
       "trigger": "minecraft:impossible"
     },
+    "common_whelk": {
+      "trigger": "minecraft:impossible"
+    },
     "compass_jellyfish": {
       "trigger": "minecraft:impossible"
     },
@@ -641,6 +644,9 @@
       "trigger": "minecraft:impossible"
     },
     "garibaldi": {
+      "trigger": "minecraft:impossible"
+    },
+    "geographic_cone_snail": {
       "trigger": "minecraft:impossible"
     },
     "giant_antarctic_sea_spider": {
@@ -1147,6 +1153,9 @@
     "queen_angelfish": {
       "trigger": "minecraft:impossible"
     },
+    "queen_conch": {
+      "trigger": "minecraft:impossible"
+    },
     "queen_triggerfish": {
       "trigger": "minecraft:impossible"
     },
@@ -1439,6 +1448,9 @@
       "trigger": "minecraft:impossible"
     },
     "tripodfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "tritons_trumpet": {
       "trigger": "minecraft:impossible"
     },
     "tropical_two_wing_flyingfish": {

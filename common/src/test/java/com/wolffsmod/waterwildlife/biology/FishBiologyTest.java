@@ -1111,6 +1111,20 @@ class FishBiologyTest
             assertTrue(walker.body().isCrustacean() && walker.body().gait() == Gait.AHEAD);
     }
 
+    /** Published weights, and what sets snails apart from others that creep. */
+    @Test
+    void snailsCarryTheirShell()
+    {
+        assertEquals(0.0388, Species.GEOGRAPHIC_CONE_SNAIL.massKilograms(10.5), 0.001);
+        assertEquals(0.228, Species.QUEEN_CONCH.massKilograms(22.0), 0.005);
+        for (FishBiology snail : List.of(Species.GEOGRAPHIC_CONE_SNAIL, Species.TRITONS_TRUMPET, Species.QUEEN_CONCH, Species.COMMON_WHELK))
+        {
+            assertTrue(snail.body().creeps() && snail.body().withdraws() && snail.body().gait() == Gait.AHEAD);
+            assertTrue(snail.body().foodClass() == Food.MOLLUSCS && !snail.body().isDistasteful() && !snail.body().hasMeat());
+        }
+        assertTrue(Species.GEOGRAPHIC_CONE_SNAIL.venom() > Species.CROWN_OF_THORNS_STARFISH.venom() && Species.TRITONS_TRUMPET.venom() == FishBiology.NOT_VENOMOUS);
+    }
+
     @Test
     void dangerousAnimalsAreAsHeavyAndAsDangerousAsTheyShouldBe()
     {

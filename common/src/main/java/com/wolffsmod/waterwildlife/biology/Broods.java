@@ -1082,6 +1082,14 @@ public final class Broods
         estimated(broods, "blue_crab", SpawningPlace.BOTTOM, 1.20);
         // Ecology 2024, on a relative: the father glues the eggs to the rock. The age is an estimate.
         guessed(broods, "giant_antarctic_sea_spider", SpawningPlace.ROCK, 3.00);
+        // Animal Diversity Web: 6-12 months; egg capsules on hard, smooth surfaces.
+        published(broods, "geographic_cone_snail", SpawningPlace.ROCK, 0.75);
+        // Its relatives lay clusters of capsules on rock (Wikipedia, Charonia); no age published, estimate from its size.
+        estimated(broods, "tritons_trumpet", SpawningPlace.ROCK, 4.00);
+        // NOAA: mature at 3.5 to 4 years; egg masses on bare sand.
+        published(broods, "queen_conch", SpawningPlace.BOTTOM, 3.75);
+        // MarLIN: mature at 6 to 10 years; egg masses on stones and shells.
+        published(broods, "common_whelk", SpawningPlace.ROCK, 8.00);
         return Map.copyOf(broods);
     }
 }

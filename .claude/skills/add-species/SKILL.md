@@ -165,6 +165,8 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`). A `SEA_SPIDER`, measured by the span of its legs, needs `walk` too, drawn for its cruise speed.
 - `BodyPlan.HORSESHOE_CRAB`, `ISOPOD` and `HERMIT_CRAB`, with `base = "WildWalker"`: `idle`, `walk` (head first, for exactly 1.0 lengths per second) and
   `flop`; a hermit crab also `hide`, drawn back into its shell (`CRAWLERS`). `BodyPlan` says what counts as their length and what they turn about.
+- `BodyPlan.SEA_SNAIL`, with `base = "WildWalker"`: `idle`, which is also its creeping, and `hide`, drawn back into the shell, which lies on the ground (`SNAILS`).
+  Its length is that of the shell. Nearly all are wound to the right: seen from above, the outer lip is on the right of the creeping animal.
 - `BodyPlan.SCALLOP` with `SwimStyle.RESTING`: `idle` on the bottom, `swim` and `dart` clapping, `flop` lying still (`SCALLOPS`).
 - `BodyPlan.SEA_SNAKE`: `flop` on land. `BodyPlan.SEA_KRAIT`: `crawl` (for 0.55 lengths per second) and `rest` instead, and the name in `ON_LEGS`. Both go into
   `SEA_SNAKES`, whose icons lie in bends: the script counts on the bones `trunk`, `rear` and `tail`, each with `_2` to `_4`, and `caudal_fin`.

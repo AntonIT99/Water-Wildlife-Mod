@@ -3383,6 +3383,59 @@ public class MoreSpecies
 
     public static final FieldNotes GIANT_ANTARCTIC_SEA_SPIDER_NOTES = new FieldNotes(3, 5000, Food.INVERTEBRATES);
 
+    /**
+     * All lengths are those of the shell: 7 to 15 cm (Animal Diversity Web, which also gives 38.8 g on average, the night and the depth), adults of 4.3 to 16.6 (Wikipedia). It has
+     * killed about 36 people in 300 years, so its sting poisons longer than any other here. It hunts sleeping fish with a harpoon, which it does not do in the game. Exponent, usual size
+     * and both speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology GEOGRAPHIC_CONE_SNAIL = new FishBiology("Conus geographus", 11.0, 10.5, 5.0, 15.0, 0.0335, 3.0, 0.02, 0.03, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.6, 0.08, FishBiology.ONE_COLOUR, null, 25, FishBiology.BREATHES_WATER).withBody(BodyPlan.SEA_SNAIL).withGiants(16.6);
+
+    /** Sand and rubble of coral reefs from the Red Sea to Polynesia, but not Hawaii. How plentiful it is, is an estimate. */
+    public static final Habitat GEOGRAPHIC_CONE_SNAIL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.3), 0.4, 0.85, 1.5, 150, 2, 0.3, 40.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).over(Ground.CORAL, Ground.SOFT);
+
+    public static final FieldNotes GEOGRAPHIC_CONE_SNAIL_NOTES = new FieldNotes(0, 200, Food.FISH);
+
+    /**
+     * All lengths are those of the shell, at most 50 cm (SeaLifeBase); the 60 some articles give are not confirmed. Active at night, when it follows starfish by their smell
+     * (Great Barrier Reef Foundation). The weight counts the soft body without the shell and is an estimate, as are usual and smallest size and both speeds. The sexes look alike.
+     */
+    public static final FishBiology TRITONS_TRUMPET = new FishBiology("Charonia tritonis", 35.0, 33.0, 12.0, 45.0, 0.0093, 3.0, 0.02, 0.03, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.45, 0.1, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SNAIL).withGiants(50.0);
+
+    /** Coral reefs from the Red Sea to the central Pacific. How plentiful it is, is an estimate: it has become rare. */
+    public static final Habitat TRITONS_TRUMPET_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.4), 0.4, 0.85, 1.5, 150, 2, 0.3, 40.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).over(Ground.CORAL);
+
+    public static final FieldNotes TRITONS_TRUMPET_NOTES = new FieldNotes(1, 40, Food.STARFISH, Food.SEA_URCHINS);
+
+    /**
+     * All lengths are those of the shell: grown ones have 15 to 31 cm, the longest 35.2 (Wikipedia). The weight is that of the soft body without the shell, log W = -2.286 + 3.459 log L
+     * (Appeldoorn, Puerto Rico). It goes some 11 to 100 m a day (Doerr and Hill), in small leaps. Usual size, hours and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology QUEEN_CONCH = new FishBiology("Aliger gigas", 22.0, 22.0, 15.0, 31.0, 0.005176, 3.459, 0.015, 0.03, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.8, 0.03, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SNAIL).withGiants(35.2);
+
+    /** Seagrass and sand from Bermuda and Florida to the Caribbean, down to about 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat QUEEN_CONCH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.75, 0.7, 1.5, 100, 1, 0.3, 30.0, 1, 3)
+        .nativeTo(Realm.WESTERN_ATLANTIC).over(Ground.PLANTS, Ground.SOFT);
+
+    public static final FieldNotes QUEEN_CONCH_NOTES = new FieldNotes(0, 35, Food.PLANTS);
+
+    /**
+     * All lengths are those of the shell: to about 10 cm (MarLIN), at most 10.2 and mature at 5 to 7.2 (SeaLifeBase). The weight counts the soft body without the shell and is an estimate,
+     * as are usual and smallest size, hours and both speeds. The sexes look alike.
+     */
+    public static final FishBiology COMMON_WHELK = new FishBiology("Buccinum undatum", 8.0, 7.5, 3.5, 10.2, 0.045, 3.0, 0.025, 0.04, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.55, 0.07, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SNAIL);
+
+    /** Sand, mud and stones of both sides of the cold North Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_WHELK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0), 0.8, 0.0, 0.6, 60, 1, 0.3, 80.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC).over(Ground.SOFT, Ground.ROCK);
+
+    public static final FieldNotes COMMON_WHELK_NOTES = new FieldNotes(0, 1200, Food.MOLLUSCS, Food.WORMS);
+
     MoreSpecies()
     {}
 }

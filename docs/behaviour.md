@@ -160,11 +160,13 @@ direction without turning. Only a `CRAB` whose habitat has a `COAST` goes ashore
   speed, so `SPEED` in its generator has to be the same as in its `FishBiology`. `WildWalker` takes the average speed of its feet, turning included, for each step is tiny.
 - `HORSESHOE_CRAB` and `ISOPOD` run from players as crabs do, but have no claws to raise.
 - A `HERMIT_CRAB` stays where it is and draws back into its shell (`WithdrawGoal`, movement `hide`). It looks out again three to ten seconds after the danger is over.
+- A `SEA_SNAIL` creeps as a starfish does, but head first, and withdraws like a hermit crab. It stays in its shell out of the water and in the grip of a hunter, too.
+  Its length is that of the shell, its weight that of the soft body. With `venom` it stings whoever touches it, from any side.
 
 A `SCALLOP` is no walker but a `WildFish` with `SwimStyle.RESTING`: it lies on the bottom and claps its valves to swim off.
 
 `BodyPlan.foodClass` says which `Food` has to be among the `FieldNotes` of a hunter that takes such an animal: crustaceans for all that have legs and a shell,
-sea urchins for urchins, molluscs for scallops. A hunter whose notes name neither fish nor cephalopods takes nothing else (`WildSpecies.huntsFish`), as wolffish,
+sea urchins for urchins, molluscs for scallops and snails. A hunter whose notes name neither fish nor cephalopods takes nothing else (`WildSpecies.huntsFish`), as wolffish,
 triggerfish, seabreams and most wrasses. An urchin counts by its weight (`lengthAsPrey`): one of 4 cm is as large a bite as a fish of 14 cm.
 What creeps cannot notice a strike, so `HuntGoal` lets the hunter pick it up without a dash. It bends down to all that sits on the bottom.
 Nothing pushes what creeps out of its place: tube feet hold on to the rock.
@@ -233,9 +235,9 @@ How long a meal lasts follows from both weights and the daily ration: a roach of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
 starts as one that has eaten within the last day. No meal lasts less than two minutes, or a school of dolphins would empty the sea around a player.
 
-A species without `Hunting` whose `FieldNotes` name `STARFISH`, so far the harlequin shrimp, feeds on starfish that share a realm with it (`entity/ai/StarfishGoal`). A hungry
-one walks up to a starfish within 6 blocks and stays at it for a minute, in which the starfish keeps still. That costs the starfish a third of its health, which does not heal, so that it dies of the third
-meal. Others of its kind within 2 blocks share it. A shrimp feeds every three days at most and leaves kept starfish alone. Whoever drives it off saves the starfish. `feeding.shrimpsEatStarfish` in the config turns it off.
+A species without `Hunting` whose `FieldNotes` name `STARFISH`, so far the harlequin shrimp and Triton's trumpet, feeds on starfish that share a realm with it (`entity/ai/StarfishGoal`). A hungry
+one walks up to a starfish within 6 blocks and stays at it for a minute, in which the starfish keeps still. That costs the starfish as much of its
+health, which does not heal, as the eater has of its length, but at least a third. So a triton eats up one no longer than its shell, and a large one dies of the third meal at the latest. Others of its kind within 2 blocks share it. Each feeds every three days at most and leaves kept starfish alone. Whoever drives it off saves the starfish. `feeding.animalsEatStarfish` in the config turns it off.
 
 Named fish and those with `PersistenceRequired` are never prey. Players and vanilla fish are not either, and
 eaten fish leave no drops.

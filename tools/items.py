@@ -80,6 +80,7 @@ LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "medite
 CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
 SCALLOPS = ["great_scallop"]
+SNAILS = ["common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
 # These give no meat, are drawn upright and are translucent. The last three are none, but drift like them.
@@ -487,7 +488,7 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + SHELLED + CIRRATES + SEA_SLUGS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS + SEA_SNAKES + POISONOUS]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + SHELLED + CIRRATES + SEA_SLUGS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS + SNAILS + SEA_SNAKES + POISONOUS]
 
     for name in species:
         version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS + SEA_SNAKES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})

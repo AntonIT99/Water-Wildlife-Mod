@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.biology.Gait;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.MateGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ScuttleGoal;
+import com.wolffsmod.waterwildlife.entity.ai.StarfishGoal;
 import com.wolffsmod.waterwildlife.entity.ai.StrollGoal;
 import com.wolffsmod.waterwildlife.entity.ai.WalkControl;
 import com.wolffsmod.waterwildlife.entity.ai.WithdrawGoal;
@@ -28,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  * An animal that walks over the ground on legs, sideways like a crab, in the water as well as a short way out of it. It
  * goes straight to where it wants and climbs what is in between, so it needs no paths. Its length is the width of its shell.
  * Others go head first ({@link com.wolffsmod.waterwildlife.biology.Gait}). Starfish, urchins and sea cucumbers do the same on their tube
- * feet, and sea spiders on long legs, only so slowly that one hardly sees it. Of all these, only crabs of the shore ever leave the water.
+ * feet, snails on their one foot and sea spiders on long legs, only so slowly that one hardly sees it. Of all these, only crabs of the shore ever leave the water.
  */
 public abstract class WildWalker extends WildAnimal
 {
@@ -85,12 +86,15 @@ public abstract class WildWalker extends WildAnimal
     @Override
     protected void registerGoals()
     {
-        if (biology().body() == BodyPlan.HERMIT_CRAB)
+        if (biology().body().withdraws())
             this.goalSelector.addGoal(0, new WithdrawGoal(this));
         else if (!creeps())
             this.goalSelector.addGoal(0, new ScuttleGoal(this));
         this.goalSelector.addGoal(1, new FeedGoal(this));
         this.goalSelector.addGoal(2, new MateGoal(this));
+        // Before its strolls, which never end by themselves.
+        if (species().feedsOnStarfish())
+            this.goalSelector.addGoal(2, new StarfishGoal(this));
         this.goalSelector.addGoal(3, new StrollGoal(this));
     }
 
@@ -274,9 +278,21 @@ public abstract class WildWalker extends WildAnimal
 
     // ---- animation
 
+    /** A snail also stays in there as long as it is out of the water or in somebody's grip. */
+    private boolean isInShell()
+    {
+        return posture() == Posture.WITHDRAWN || biology().body() == BodyPlan.SEA_SNAIL && (posture() == Posture.STRUGGLING || !isInWater());
+    }
+
+    /** Tube feet are too small to be seen, and a snail glides on its foot. */
+    private boolean hasSteps()
+    {
+        return !biology().body().hasTubeFeet() && biology().body() != BodyPlan.SEA_SNAIL;
+    }
+
     private boolean isWalking()
     {
-        return !biology().body().hasTubeFeet() && speedOfFeet() > (creeps() ? STANDING_OF_CREEPING * drawnSpeed() : STANDING);
+        return hasSteps() && speedOfFeet() > (creeps() ? STANDING_OF_CREEPING * drawnSpeed() : STANDING);
     }
 
     private float speedOfFeet()
@@ -300,10 +316,10 @@ public abstract class WildWalker extends WildAnimal
     public String currentAnimation()
     {
         String movement;
-        if (isInBook() || biology().body().hasTubeFeet())
-            movement = "idle";
-        else if (posture() == Posture.WITHDRAWN)
+        if (!isInBook() && isInShell())
             movement = "hide";
+        else if (isInBook() || !hasSteps())
+            movement = "idle";
         else if (posture() == Posture.THREATENING)
             movement = "threat";
         else if (posture() == Posture.STRUGGLING)
@@ -319,7 +335,7 @@ public abstract class WildWalker extends WildAnimal
 
     private boolean isSoft()
     {
-        return creeps() && biology().body() != BodyPlan.URCHIN && biology().body() != BodyPlan.SEA_SPIDER;
+        return creeps() && biology().body() != BodyPlan.URCHIN && biology().body() != BodyPlan.SEA_SPIDER && biology().body() != BodyPlan.SEA_SNAIL;
     }
 
     @Override

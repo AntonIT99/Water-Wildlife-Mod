@@ -311,7 +311,7 @@ final class Portrait
             case FLATFISH, RAY, STARFISH, SEA_SLUG -> TIP;
             case CRAB, SWIMMING_CRAB, SEA_SPIDER -> TIP_OF_CRAB;
             case HORSESHOE_CRAB, ISOPOD, SCALLOP, URCHIN -> TIP_OF_FLAT;
-            case SEA_CUCUMBER, HERMIT_CRAB -> TIP_OF_NEWT;
+            case SEA_CUCUMBER, HERMIT_CRAB, SEA_SNAIL -> TIP_OF_NEWT;
             case TURTLE -> TIP_OF_TURTLE;
             case CUTTLEFISH, SQUID -> TIP_OF_CUTTLEFISH;
             case CRAYFISH -> TIP_OF_CRAYFISH;

@@ -105,6 +105,11 @@ public enum BodyPlan
      * does not run but draws back into that.
      */
     HERMIT_CRAB(3.0, 1.0),
+    /**
+     * Its length is that of its shell. It creeps head first on one broad foot, so slowly that it cannot flee: in fright it draws back into the shell. If it is
+     * venomous, it stings whoever touches it.
+     */
+    SEA_SNAIL(1.2, 0.55),
     /** Armoured and flat, on seven pairs of legs, with its head ahead. */
     ISOPOD(1.0, BodyPlan.NEAR_THE_FRONT),
     /** Lies on the bottom with its valves ajar, and swims off by clapping them together. Out of water it can do nothing. */
@@ -188,10 +193,10 @@ public enum BodyPlan
         return this == PRAWN || this == SAND_PRAWN;
     }
 
-    /** Whether it moves so slowly that one hardly sees it, most on tube feet. It has no eyes for what comes near, and could not get away. */
+    /** Whether it moves so slowly that one hardly sees it, most on tube feet. It could not get away from what comes near, and only a snail notices that. */
     public boolean creeps()
     {
-        return hasTubeFeet() || this == SEA_SPIDER;
+        return hasTubeFeet() || this == SEA_SPIDER || this == SEA_SNAIL;
     }
 
     /** Whether its feet are too small for its steps to be seen. */
@@ -206,13 +211,19 @@ public enum BodyPlan
         return this == URCHIN;
     }
 
+    /** Whether it carries a shell that it draws back into when something frightens it. */
+    public boolean withdraws()
+    {
+        return this == HERMIT_CRAB || this == SEA_SNAIL;
+    }
+
     /** Only asked about animals that walk. */
     public Gait gait()
     {
         return switch (this)
         {
             case STARFISH, URCHIN -> Gait.ANY;
-            case SEA_CUCUMBER, SEA_SPIDER, HORSESHOE_CRAB, HERMIT_CRAB, ISOPOD -> Gait.AHEAD;
+            case SEA_CUCUMBER, SEA_SPIDER, HORSESHOE_CRAB, HERMIT_CRAB, SEA_SNAIL, ISOPOD -> Gait.AHEAD;
             default -> Gait.SIDEWAYS;
         };
     }
@@ -234,7 +245,7 @@ public enum BodyPlan
         return switch (this)
         {
             case URCHIN -> Food.SEA_URCHINS;
-            case SCALLOP -> Food.MOLLUSCS;
+            case SCALLOP, SEA_SNAIL -> Food.MOLLUSCS;
             case NEWT -> Food.FROGS;
             default -> null;
         };
@@ -287,7 +298,7 @@ public enum BodyPlan
     {
         return switch (this)
         {
-            case CRAB, SWIMMING_CRAB, TURTLE, RAY, CUTTLEFISH, SQUID, NAUTILUS, ARGONAUT, URCHIN, HORSESHOE_CRAB, HERMIT_CRAB -> true;
+            case CRAB, SWIMMING_CRAB, TURTLE, RAY, CUTTLEFISH, SQUID, NAUTILUS, ARGONAUT, URCHIN, HORSESHOE_CRAB, HERMIT_CRAB, SEA_SNAIL -> true;
             default -> false;
         };
     }

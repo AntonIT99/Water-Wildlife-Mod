@@ -43,7 +43,7 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.BooleanValue ANIMALS_ESCORT;
     private static final ForgeConfigSpec.DoubleValue HOST_HARM;
     private static final ForgeConfigSpec.IntValue MOST_PER_ANIMAL;
-    private static final ForgeConfigSpec.BooleanValue SHRIMPS_EAT_STARFISH;
+    private static final ForgeConfigSpec.BooleanValue ANIMALS_EAT_STARFISH;
 
     private static final ForgeConfigSpec.BooleanValue SHOW_REGION;
     private static final ForgeConfigSpec.BooleanValue CALM_TANKS;
@@ -149,7 +149,8 @@ public final class WildlifeConfig
         ANIMALS_ESCORT = builder.comment("If false, they only swim about in their shoals.").define("enabled", true);
         builder.pop();
         builder.push("feeding");
-        SHRIMPS_EAT_STARFISH = builder.comment("Let harlequin shrimps feed on wild starfish of their reefs now and then. A starfish dies only after several meals.").define("shrimpsEatStarfish", true);
+        ANIMALS_EAT_STARFISH = builder.comment("Let harlequin shrimps and Triton's trumpets feed on wild starfish of their reefs now and then. A large starfish dies only after several meals.")
+            .define("animalsEatStarfish", true);
         builder.pop();
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
@@ -314,9 +315,9 @@ public final class WildlifeConfig
         return MOST_PER_ANIMAL.get();
     }
 
-    public static boolean shrimpsEatStarfish()
+    public static boolean animalsEatStarfish()
     {
-        return SHRIMPS_EAT_STARFISH.get();
+        return ANIMALS_EAT_STARFISH.get();
     }
 
     public static boolean showRegion()
