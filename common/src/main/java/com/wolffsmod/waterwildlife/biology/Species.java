@@ -2183,7 +2183,7 @@ public final class Species
         SwimStyle.CRUISING, 0.8, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.4, 0.8), FishBiology.NOT_VENOMOUS, 180).withBody(BodyPlan.TURTLE);
 
     /**
-     * Shelf seas of 13 to 28 °C, mostly down to 40 m, and the open ocean between them. How plentiful it is, is an estimate: about two
+     * Shelf seas of 13 to 28 °C, mostly down to 40 m, and the open ocean between them. How plentiful it is, is an estimate: about three
      * around one player.
      */
     public static final Habitat LOGGERHEAD_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.2), 0.6, 0.45, 1.5, 600, 4, 0.5, 40.0,
@@ -3599,10 +3599,9 @@ public final class Species
     /**
      * Coasts and open water of temperate to subtropical seas down to 200 m, on both sides of the Atlantic, in the Mediterranean, the Indian Ocean
      * and around Australia, but not in the eastern and northern Pacific. It hunts, but its schools would take the few places of the
-     * lone predators, so it counts among the large fish. It lives in lukewarm seas too, but the large fish of the eastern Atlantic
-     * have no place left there. How plentiful it is, is an estimate.
+     * lone predators, so it counts among the large fish. How plentiful it is, is an estimate.
      */
-    public static final Habitat BLUEFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.3), 0.75, 0.4, 0.65, 300, 4, 1.0, 30.0, 4, 8)
+    public static final Habitat BLUEFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.3), 0.75, 0.4, 0.9, 300, 4, 1.0, 30.0, 4, 8)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
 
     public static final FieldNotes BLUEFISH_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
@@ -3649,11 +3648,10 @@ public final class Species
 
     /**
      * Open water from Norway and Newfoundland to the Canaries and Brazil, and the Mediterranean, at 3 to 30 degrees; mostly in the upper
-     * 100 m. Lukewarm and warm seas are left to the yellowfin and the skipjack, because the large
-     * fish have no place left there. It hunts, but its schools would take the few places of the lone predators, so
+     * 100 m. It hunts, but its schools would take the few places of the lone predators, so
      * it counts among the large fish. How plentiful it is, is an estimate.
      */
-    public static final Habitat ATLANTIC_BLUEFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 0.8), 0.7, 0.2, 0.65, 600, 10, 2.0, 60.0, 3, 5)
+    public static final Habitat ATLANTIC_BLUEFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 0.8), 0.7, 0.2, 1.1, 600, 10, 2.0, 60.0, 3, 5)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC).withAtMost(0.5);
 
     public static final FieldNotes ATLANTIC_BLUEFIN_TUNA_NOTES = new FieldNotes(0, 985, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
@@ -3809,10 +3807,10 @@ public final class Species
 
     /**
      * Open water near the coasts of both sides of the Atlantic at 12 to 27 °C, with the Mediterranean and the Black Sea. It hunts, but its
-     * schools would take the few places of the lone predators. In the lukewarm sea tunas take its place. How plentiful it is, is an estimate.
+     * schools would take the few places of the lone predators. How plentiful it is, is an estimate.
      */
-    public static final Habitat ATLANTIC_BONITO_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.8, 0.45, 0.65, 400, 5, 1.0, 40.0,
-        3, 6).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
+    public static final Habitat ATLANTIC_BONITO_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.8, 0.45, 0.9, 400, 5, 1.0, 40.0, 3,
+        6).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
 
     /** FishBase begins at 80 m, but calls it a fish of the uppermost water, which goes down to 200. */
     public static final FieldNotes ATLANTIC_BONITO_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
@@ -3827,11 +3825,10 @@ public final class Species
         SwimStyle.RESTING, 0.56, 0.045, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.01, 0.7, 0.6)).withBody(BodyPlan.FLATFISH).withGiants(100.0);
 
     /**
-     * Sand, gravel and rock from the Arctic Circle to Morocco, with the Baltic, the Mediterranean and the Black Sea, mostly 20 to 70 m deep. Adults live mainly on fish. It likes cool water, and
-     * in the lukewarm sea groupers take its place among the hunters. How plentiful it is, is an
+     * Sand, gravel and rock from the Arctic Circle to Morocco, with the Baltic, the Mediterranean and the Black Sea, mostly 20 to 70 m deep. Adults live mainly on fish. How plentiful it is, is an
      * estimate.
      */
-    public static final Habitat TURBOT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.7, 0.4, 0.55, 250, 3, 2.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+    public static final Habitat TURBOT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.7, 0.35, 0.8, 250, 3, 2.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
         Realm.MEDITERRANEAN);
 
     public static final FieldNotes TURBOT_NOTES = new FieldNotes(20, 70, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
@@ -3864,7 +3861,7 @@ public final class Species
      * Shelf seas of cold and temperate climates all round the world except the North Pacific, whose dogfish is a species of its own. It hunts, but its
      * schools would take the few places of the lone predators. How plentiful it is, is an estimate.
      */
-    public static final Habitat SPINY_DOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.55, 400, 6, 3.0, 80.0, 2,
+    public static final Habitat SPINY_DOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.65, 400, 6, 3.0, 80.0, 2,
         5).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC);
 
     public static final FieldNotes SPINY_DOGFISH_NOTES = new FieldNotes(0, 1978, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);

@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.ToIntFunction;
 
 /** How many animals of each species a region holds. */
 public final class Stock
@@ -80,15 +81,12 @@ public final class Stock
      * gives up the same part, but none its last animal: rounded away, it would be missing at this place for
      * good. Only a guild with more species than places loses its rarest ones.
      */
-    public static <S extends Inhabitant> Map<S, Integer> withinBudget(Map<S, Integer> stock, int budget)
+    public static <S extends Inhabitant> Map<S, Integer> withinLimits(Map<S, Integer> stock, ToIntFunction<Guild> limits)
     {
         Map<Guild, Map<S, Integer>> guilds = new EnumMap<>(Guild.class);
         stock.forEach((species, amount) -> guilds.computeIfAbsent(species.habitat().guild(), guild -> new LinkedHashMap<>()).put(species, amount));
         Map<S, Integer> limited = new LinkedHashMap<>(stock);
-        // Only as many as there are, so that waters without jellyfish, giants and sharks keep all their fish.
-        int onTop = guilds.entrySet().stream().filter(guild -> guild.getKey().isOnTop())
-            .mapToInt(guild -> Math.min((int) Math.round(budget * guild.getKey().share()), guild.getValue().values().stream().mapToInt(Integer::intValue).sum())).sum();
-        guilds.forEach((guild, amounts) -> limited.putAll(shareOut(amounts, (int) Math.round(budget * guild.share()) - (guild == Guild.SMALL_FISH ? onTop : 0))));
+        guilds.forEach((guild, amounts) -> limited.putAll(shareOut(amounts, limits.applyAsInt(guild))));
         return limited;
     }
 
@@ -118,19 +116,21 @@ public final class Stock
     }
 
     /**
-     * What really swims around a player. A surplus fills room that the budget leaves, but a loss counts
-     * after the budget: else a large water would hide it by sending the animals that the budget left out.
+     * What really swims around a player. A surplus fills room that the limits leave, but a loss counts
+     * after them: else a large water would hide it by sending the animals that the limits left out.
      *
      * @param stock
      *            the usual stock of all regions around the player
      * @param levels
      *            the level of each species, on average over these regions
+     * @param limits
+     *            the most animals of each guild
      */
-    public static <S extends Inhabitant> Map<S, Integer> around(Map<S, Integer> stock, Map<S, Double> levels, int budget)
+    public static <S extends Inhabitant> Map<S, Integer> around(Map<S, Integer> stock, Map<S, Double> levels, ToIntFunction<Guild> limits)
     {
         Map<S, Integer> most = new LinkedHashMap<>();
         stock.forEach((species, amount) -> most.put(species, (int) Math.round(amount * Math.max(1.0, levels.getOrDefault(species, 1.0)))));
-        Map<S, Integer> limited = withinBudget(most, budget);
+        Map<S, Integer> limited = withinLimits(most, limits);
         limited.replaceAll((species, amount) -> (int) Math.round(amount * Math.min(1.0, levels.getOrDefault(species, 1.0))));
         return limited;
     }

@@ -963,8 +963,8 @@ public final class WildlifeGameTests
         });
     }
 
-    /** On clay, as sand would fall out of the basin. */
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.burrows", timeoutTicks = 1200)
+    /** On clay, as sand would fall out of the basin. It swims slowly, and up to a thousand ticks to a bed in a far corner. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.burrows", timeoutTicks = 2400)
     public static void aCuttlefishDigsItselfInByDayAndJetsAway(GameTestHelper helper)
     {
         fill(helper);

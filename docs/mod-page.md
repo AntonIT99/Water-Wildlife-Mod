@@ -268,10 +268,10 @@ machines: just vanilla waters that feel alive.
 | Greater weever, *Trachinus draco* | Temperate and lukewarm coasts, on the bottom; venomous | 12–53 cm |
 | Atlantic menhaden, *Brevoortia tyrannus* | Temperate and lukewarm coasts of eastern North America, near the surface | 10–38 cm |
 | Striped bass, *Morone saxatilis* | Temperate coasts of eastern North America | 20–120 cm |
-| Bluefish, *Pomatomus saltatrix* | Temperate coasts and seas, in open water; bites if cornered | 18–100 cm |
+| Bluefish, *Pomatomus saltatrix* | Temperate and lukewarm coasts and seas, in open water; bites if cornered | 18–100 cm |
 | Black sea bass, *Centropristis striata* | Temperate and lukewarm coasts of eastern North America, near the bottom | 13–55 cm |
 | Tautog, *Tautoga onitis* | Temperate coasts of eastern North America, near the bottom | 13–70 cm |
-| Atlantic bluefin tuna, *Thunnus thynnus* | Cold and temperate open seas of the Atlantic and the Mediterranean | 70–270 cm |
+| Atlantic bluefin tuna, *Thunnus thynnus* | Cold to warm open seas of the Atlantic and the Mediterranean | 70–270 cm |
 | Giant Pacific octopus, *Enteroctopus dofleini* | Cold and temperate North Pacific, on the bottom, at night | 60–250 cm |
 | Wolf-eel, *Anarrhichthys ocellatus* | Cold and temperate North Pacific, on the bottom | 45–200 cm |
 | Leopard shark, *Triakis semifasciata* | Temperate coasts of the eastern Pacific, near the bottom | 45–160 cm |
@@ -281,8 +281,8 @@ machines: just vanilla waters that feel alive.
 | Long-snouted seahorse, *Hippocampus guttulatus* | Temperate and lukewarm coasts, holding on to plants | 8–21 cm |
 | Common cuttlefish, *Sepia officinalis* | Temperate and lukewarm coasts, buried in sand by day | 7–49 cm without its arms |
 | European anchovy, *Engraulis encrasicolus* | Temperate and lukewarm seas, in shoals in midwater | 6–20 cm |
-| Atlantic bonito, *Sarda sarda* | Temperate seas, near the surface; hunts in schools | 25–91 cm |
-| Turbot, *Scophthalmus maximus* | Temperate coasts and seas, on the bottom; ambushes fish | 18–100 cm |
+| Atlantic bonito, *Sarda sarda* | Temperate and lukewarm seas, near the surface; hunts in schools | 25–91 cm |
+| Turbot, *Scophthalmus maximus* | Temperate and lukewarm coasts and seas, on the bottom; ambushes fish | 18–100 cm |
 | Round goby, *Neogobius melanostomus* | Temperate and lukewarm coasts, rivers and lakes, on the bottom | 6–35 cm |
 | Spiny dogfish, *Squalus acanthias* | Cold and temperate seas, in packs near the bottom; venomous | 30–124 cm |
 | Beluga sturgeon, *Huso huso* | Temperate and lukewarm seas and large rivers; hunts fish, rare | 90–600 cm |
@@ -332,7 +332,7 @@ longest is noted too. The guide has a chapter for each part of the world, and it
 
 ## Settings
 
-`config/waterwildlife-common.toml`: how many animals settle around each player, whether vanilla's cod, salmon,
+`config/waterwildlife-common.toml`: how many animals of each group, such as small fish, predators or sharks, settle around each player, whether vanilla's cod, salmon,
 tropical fish and pufferfish still spawn, how large the regions of the world are, and what fish in tanks need. Changes apply without a restart.
 
 `/waterwildlife region` lets admins see which part of the world the waters around them belong to, and

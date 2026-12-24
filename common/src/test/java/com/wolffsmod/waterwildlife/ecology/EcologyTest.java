@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -86,7 +87,7 @@ class EcologyTest
         assertEquals(1.0, community.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToDouble(Map.Entry::getValue).sum(), 1.0E-9);
     }
 
-    /** Alone in its guild it would otherwise have all of the twelve places around a player. */
+    /** Alone in its guild it would otherwise have all of the places its guild has around a player. */
     @Test
     void aScarceSpeciesLeavesPlacesEmpty()
     {
@@ -186,41 +187,36 @@ class EcologyTest
     }
 
     @Test
-    void aTightBudgetThinsAllSpeciesOfAGuildAlike()
+    void aTightLimitThinsAllSpeciesOfAGuildAlike()
     {
-        Map<Fish, Integer> limited = Stock.withinBudget(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), 60);
-        assertEquals(Map.of(PERCH, 29, ROACH, 10, PIKE, 2), limited);
-        assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinBudget(Map.of(PERCH, 60, PIKE, 2), 0));
-        assertEquals(1.0, List.of(Guild.values()).stream().filter(guild -> !guild.isOnTop()).mapToDouble(Guild::share).sum(), 1.0E-9);
+        assertEquals(Map.of(PERCH, 30, ROACH, 10, PIKE, 2), Stock.withinLimits(Map.of(PERCH, 60, ROACH, 20, PIKE, 2), guild -> 40));
+        assertEquals(Map.of(PERCH, 0, PIKE, 0), Stock.withinLimits(Map.of(PERCH, 60, PIKE, 2), guild -> 0));
+        assertEquals(1.0, Stream.of(Guild.SMALL_FISH, Guild.LARGE_FISH, Guild.PREDATOR, Guild.BOTTOM_DWELLER).mapToDouble(Guild::share).sum(), 1.0E-9);
     }
 
-    /** Jellyfish come on top of the fish in a wide sea, but never on top of what the server may spend. */
     @Test
-    void jellyfishTakeTheirPlacesFromTheSmallFish()
+    void noGuildTakesPlacesFromAnother()
     {
         Fish jellyfish = fish("jellyfish", Guild.DRIFTER, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(ROACH, 57, jellyfish, 8), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 30), 100));
-        assertEquals(Map.of(ROACH, 63, jellyfish, 2), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 2), 100));
-        assertEquals(Map.of(ROACH, 65), Stock.withinBudget(Map.of(ROACH, 200), 100));
-        Fish shark = fish("shark", Guild.SHARK, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(ROACH, 61, jellyfish, 2, shark, 2), Stock.withinBudget(Map.of(ROACH, 200, jellyfish, 2, shark, 2), 100));
+        assertEquals(Map.of(ROACH, 65, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Guild::usualLimit));
+        assertEquals(Map.of(ROACH, 65, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
     @Test
-    void aBudgetNeverTakesTheLastOfASpecies()
+    void aLimitNeverTakesTheLastOfASpecies()
     {
         Fish catfish = fish("catfish", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
         Fish zander = fish("zander", Guild.PREDATOR, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(PIKE, 7, catfish, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1), 100));
-        assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1, zander, 1), 100));
+        assertEquals(Map.of(PIKE, 7, catfish, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1), guild -> 8));
+        assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 1), guild -> 8));
         // Two places for three species.
-        assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinBudget(Map.of(PIKE, 40, catfish, 1, zander, 2), 25));
+        assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 2), guild -> 2));
     }
 
-    /** Else the rarest would be missing wherever all of them occur. Too many need a larger share, or another guild. */
+    /** Else the rarest would be missing wherever all of them occur. Too many need a higher limit, or another guild. */
     @Test
-    void theUsualBudgetHasAPlaceForEverySpecies() throws IllegalAccessException
+    void theUsualLimitsHaveAPlaceForEverySpecies() throws IllegalAccessException
     {
         List<Fish> all = new ArrayList<>();
         for (Field field : Species.class.getFields())
@@ -234,7 +230,7 @@ class EcologyTest
                     // A player at a river mouth has all kinds of water around.
                     List<String> together = all.stream().filter(fish -> fish.habitat().guild() == guild && fish.habitat().isNativeTo(Set.of(realm)))
                         .filter(fish -> List.of(WaterKind.values()).stream().anyMatch(kind -> fish.habitat().accepts(kind, here, 4096.0))).map(Fish::id).toList();
-                    assertTrue(together.size() <= Math.round(100 * guild.share()), guild + " of " + realm + " at " + here + ": " + together);
+                    assertTrue(together.size() <= guild.usualLimit(), guild + " of " + realm + " at " + here + ": " + together);
                 }
     }
 
@@ -485,11 +481,11 @@ class EcologyTest
             assertFalse(habitat.isNativeTo(Set.of(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN)));
         }
         assertTrue(Species.BLACK_SEA_BASS_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) && !Species.TAUTOG_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
-        assertTrue(Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
-        // It takes over where the seas get too cold for the yellowfin.
+        assertTrue(Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) && !Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        // It goes into colder seas than any other tuna, and into warm ones too.
         Habitat bluefin = Species.ATLANTIC_BLUEFIN_TUNA_HABITAT;
-        assertTrue(bluefin.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && bluefin.accepts(WaterKind.SEA, 0.5, 1000));
-        assertFalse(bluefin.accepts(WaterKind.DEEP_SEA, 0.75, 1000) || bluefin.accepts(WaterKind.DEEP_SEA, 0.0, 1000) || bluefin.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(bluefin.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && bluefin.accepts(WaterKind.SEA, 1.0, 1000));
+        assertFalse(bluefin.accepts(WaterKind.DEEP_SEA, 0.0, 1000) || bluefin.accepts(WaterKind.COAST, 0.5, 1000));
     }
 
     @Test
@@ -978,10 +974,10 @@ class EcologyTest
             assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
             assertFalse(habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.SEA, 0.0, 1000));
         }
-        // Dogfish and turbot like it cool, and tunas take over from the bonito; the others go on into the lukewarm sea.
+        // The dogfish likes it cool, the others go on into the lukewarm sea.
         assertTrue(Species.SPINY_DOGFISH_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.SPINY_DOGFISH_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
-        assertFalse(Species.TURBOT_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
-        assertFalse(Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) || Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
+        assertTrue(Species.TURBOT_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertTrue(Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) && !Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
         assertTrue(Species.EUROPEAN_ANCHOVY_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) && Species.BELUGA_STURGEON_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
     }
 

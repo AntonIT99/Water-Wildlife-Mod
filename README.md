@@ -48,7 +48,7 @@ code against one version; `./gradlew build` checks both.
 | --- | --- | --- |
 | `spawning.disableAllOtherAquaticSpawns` | `false` | Stops every aquatic mob but ours from spawning naturally in the Overworld, those of other mods included: all that spawns in water, so drowned and guardians too, and turtles. The rod then catches other fish only where no fish of this mod lives. Existing mobs, spawn eggs, buckets, spawners and commands are unaffected. |
 | `spawning.disableVanilla.<mob>` | `false` | The same for one vanilla mob, in every dimension: `cod`, `salmon`, `tropical_fish`, `pufferfish`, `squid`, `glow_squid`, `dolphin`, `axolotl`, `turtle`, `drowned` or `guardian`. |
-| `spawning.maxAnimalsPerPlayer` | `100` | Most animals of this mod that settle around one player by themselves. Species share it, so a lower number makes waters emptier but not poorer in species. `0` turns their spawning off. |
+| `spawning.maxPerPlayer.<group>` | see effect | Most animals of one group that settle around one player by themselves, in an area of about 192 × 192 blocks: `small_fish` 65, `large_fish` 18, `predator` 12, `bottom_dweller` 18, `drifter` 8 (jellyfish), `giant` 5, `shark` 6. The species of a group share its number, so a lower one makes waters emptier but not poorer in species. `0` turns a group off. |
 | `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
 | `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
@@ -389,10 +389,10 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Greater weever, *Trachinus draco* | Coasts and seas of temperate and lukewarm oceans | 12–42 cm, rarely to 53, mostly around 27 | Alone; lies on the bottom, hunts at night; venomous spines |
 | Atlantic menhaden, *Brevoortia tyrannus* | Coasts and shallow seas of temperate and lukewarm oceans | 10–38 cm, rarely to 50, mostly around 26 | Shoals of 10–24 near the surface, day and night. Swims with its mouth open to filter plankton |
 | Striped bass, *Morone saxatilis* | Coasts and shallow seas of temperate oceans | 20–120 cm, rarely to 137, mostly around 65 | Groups of 2–4 in open water, day and night, alone from 90 cm. Hunts fish up to 40 % of its own length |
-| Bluefish, *Pomatomus saltatrix* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 18–100 cm, rarely to 130, mostly around 55 | Schools of 4–8 in open water, day and night. Hunts fish up to 45 % of its own length. Bites if hurt or cornered |
+| Bluefish, *Pomatomus saltatrix* | Coasts and seas of temperate and lukewarm oceans, also deep ones, from 4 m of depth | 18–100 cm, rarely to 130, mostly around 55 | Schools of 4–8 in open water, day and night. Hunts fish up to 45 % of its own length. Bites if hurt or cornered |
 | Black sea bass, *Centropristis striata* | Coasts and shallow seas of temperate and lukewarm oceans | 13–55 cm, rarely to 66, mostly around 30; pale young with a dark stripe from 6 cm on | One to four near the bottom by day; from 36 cm males with a blue hump; rests at night |
 | Tautog, *Tautoga onitis* | Coasts and shallow seas of temperate oceans | 13–70 cm, rarely to 91, mostly around 36; green young from 5 cm on | One to three near the bottom by day; from 45 cm dark males with a white chin; rests at night |
-| Atlantic bluefin tuna, *Thunnus thynnus* | Seas of cold and temperate oceans, also deep ones, from 10 m of depth | 70–270 cm, rarely to 330, mostly around 180 | Schools of 3–5 in open water, day and night. Hunts fish up to 25 % of its own length; some leap when startled |
+| Atlantic bluefin tuna, *Thunnus thynnus* | Seas of cold to warm oceans, also deep ones, from 10 m of depth | 70–270 cm, rarely to 330, mostly around 180 | Schools of 3–5 in open water, day and night. Hunts fish up to 25 % of its own length; some leap when startled |
 | Giant Pacific octopus, *Enteroctopus dofleini* | Coasts, seas and deep seas of cold and temperate oceans | 60–250 cm with its arms, rarely to 300, mostly around 180 | Alone; creeps over the bottom at night |
 | Wolf-eel, *Anarrhichthys ocellatus* | Coasts, seas and deep seas of cold and temperate oceans | 70–200 cm, rarely to 240, mostly around 145; orange young from 45 | Alone or in pairs; lies on the bottom, day and night |
 | Leopard shark, *Triakis semifasciata* | Coasts and seas of temperate oceans | 45–160 cm, rarely to 198, mostly around 125 | Groups of 2 to 5, near the bottom |
@@ -402,8 +402,8 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Long-snouted seahorse, *Hippocampus guttulatus* | Coasts and, more rarely, shallow seas of temperate and lukewarm oceans | 8–18 cm, rarely to 21, mostly around 12 | Alone or in twos; stands upright, holds on to seagrass or kelp with its tail and swims slowly to another plant nearby every few minutes. Males have a pouch. Protected: yields nothing |
 | Common cuttlefish, *Sepia officinalis* | Coasts and seas of temperate and lukewarm oceans | Mantle 7–30 cm, rarely to 49, mostly around 18; with its arms about two thirds longer | Alone; lies buried in sand, gravel or clay by day, and hovers over the bottom at night, hunting crabs and small fish with two long tentacles. Shoots away backwards behind a cloud of ink. Large males are striped |
 | European anchovy, *Engraulis encrasicolus* | Coasts, seas and deep seas of temperate and lukewarm oceans | 6–17 cm, rarely to 20, mostly around 13 | Shoals of 10–24 in midwater, day and night |
-| Atlantic bonito, *Sarda sarda* | Coasts, seas and deep seas of temperate oceans | 25–75 cm, rarely to 91, mostly around 50 | Schools of 3–6 near the surface, day and night; hunts fish |
-| Turbot, *Scophthalmus maximus* | Coasts and seas of temperate oceans | 18–80 cm, rarely to 100, mostly around 50 | Alone; lies on the bottom and ambushes fish |
+| Atlantic bonito, *Sarda sarda* | Coasts, seas and deep seas of temperate and lukewarm oceans | 25–75 cm, rarely to 91, mostly around 50 | Schools of 3–6 near the surface, day and night; hunts fish |
+| Turbot, *Scophthalmus maximus* | Coasts and seas of temperate and lukewarm oceans | 18–80 cm, rarely to 100, mostly around 50 | Alone; lies on the bottom and ambushes fish |
 | Round goby, *Neogobius melanostomus* | Coasts and seas of temperate and lukewarm oceans, rivers and lakes of temperate climates | 6–23 cm, rarely to 35, mostly around 14; from 17 cm on black males | One to three; rests on the bottom, day and night |
 | Spiny dogfish, *Squalus acanthias* | Coasts, seas and deep seas of cold and temperate oceans | 30–115 cm, rarely to 124, mostly around 90 | Packs of 2–5 near the bottom, day and night; hunts fish; venomous spines |
 | Beluga sturgeon, *Huso huso* | Coasts and seas of temperate and lukewarm oceans, large rivers of temperate climates | 90–380 cm, rarely to 600, mostly around 215 | Alone in midwater, day and night; hunts fish |
@@ -707,16 +707,15 @@ that know nothing of Minecraft and are tested without it:
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. A lake keeps its species, and the next one may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
-   and bottom dwellers have a share each, so no group crowds out another. Drifters, giants and large sharks come on top, and small fish
-   give up as many places as these take. With `withAtMost` a species stays scarce even where it is the only one of its guild. A pond too small for a whole
+   and bottom dwellers have a share each, so no group crowds out another. Drifters, giants and large sharks come on top. With `withAtMost` a species stays scarce even where it is the only one of its guild. A pond too small for a whole
    shoal has either one or none. Caves have a stock of their own, which takes nothing from the lake above, and the room
    of guilds that a cave lacks goes to those it has, because most have a single species.
    Each animal there has three times the water, for caves have little food.
-5. **Budget.** `maxAnimalsPerPlayer` cuts this down around each player, for all species of a group alike. The last
-   animal of a species always stays, unless a very low budget has fewer places than the group has species. It is spent on
+5. **Limits.** `maxPerPlayer` cuts this down around each player, for each group by itself and for all its species alike. The last
+   animal of a species always stays, unless a very low limit has fewer places than the group has species. The limits count on
    the player's side of the ground only: on caves below, on all other waters above.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
-   what the budget leaves; see below.
+   what the limits leave; see below.
 7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
    and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.platform;
 
+import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -16,7 +17,7 @@ public final class WildlifeConfig
 
     static final ForgeConfigSpec.BooleanValue DISABLE_ALL_OTHER_AQUATIC_SPAWNS;
     static final Map<VanillaAquatic, ForgeConfigSpec.BooleanValue> DISABLE_VANILLA = new EnumMap<>(VanillaAquatic.class);
-    private static final ForgeConfigSpec.IntValue MAX_ANIMALS_PER_PLAYER;
+    private static final Map<Guild, ForgeConfigSpec.IntValue> MAX_PER_PLAYER = new EnumMap<>(Guild.class);
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ForgeConfigSpec.BooleanValue NATIVE_REGIONS;
     private static final ForgeConfigSpec.IntValue NATIVE_REGION_SIZE;
@@ -61,8 +62,6 @@ public final class WildlifeConfig
                 "That is all that spawns in water, so drowned and guardians too, and turtles. The options in disableVanilla then make no difference there.",
                 "The rod then catches other fish only where no fish of this mod lives.", "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.")
             .define("disableAllOtherAquaticSpawns", false);
-        MAX_ANIMALS_PER_PLAYER = builder.comment("Most animals of this mod that settle around one player by themselves. Fewer save server time; 0 turns their spawning off.",
-            "Species share this number, so a lower one makes waters emptier but not poorer in species.").defineInRange("maxAnimalsPerPlayer", 100, 0, 400);
         ADDITIONAL_DIMENSIONS = builder
             .comment("Dimensions besides the Overworld where animals of this mod settle and bite, such as [\"twilightforest:twilight_forest\"].",
                 "Only for waters under an open sky, and where the climate suits them. Buckets and spawn eggs work in every dimension.")
@@ -73,6 +72,12 @@ public final class WildlifeConfig
             .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
                 "Changing it changes which fish live where, in existing worlds too.")
             .defineInRange("nativeRegionSize", 1500, 512, 100000);
+        builder.comment("Most animals of each group that settle around one player by themselves, in an area of about 192 by 192 blocks.",
+            "Lower numbers save server time and make waters emptier, but not poorer in species, unless a group has fewer places than species. 0 turns a group off.",
+            "drifter: jellyfish. giant: whales and other animals from about 5 m on. shark: large sharks. predator: fish that hunt alone, such as pike.").push("maxPerPlayer");
+        for (Guild guild : Guild.values())
+            MAX_PER_PLAYER.put(guild, builder.defineInRange(guild.id(), guild.usualLimit(), 0, 400));
+        builder.pop();
         builder.comment("Stop single vanilla mobs from spawning naturally, in every dimension. The rod then catches such a fish only where no fish of this mod lives.",
             "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.").push("disableVanilla");
         for (VanillaAquatic mob : VanillaAquatic.values())
@@ -148,9 +153,10 @@ public final class WildlifeConfig
         return DISABLE_VANILLA.get(mob).get();
     }
 
-    public static int maxAnimalsPerPlayer()
+    /** The most animals of a guild that settle around one player. */
+    public static int maxPerPlayer(Guild guild)
     {
-        return MAX_ANIMALS_PER_PLAYER.get();
+        return MAX_PER_PLAYER.get(guild).get();
     }
 
     public static List<? extends String> additionalDimensions()

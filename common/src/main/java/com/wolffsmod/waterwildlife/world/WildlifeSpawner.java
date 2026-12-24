@@ -3,6 +3,7 @@ package com.wolffsmod.waterwildlife.world;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Community;
+import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Realms;
@@ -34,6 +35,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -107,7 +109,8 @@ public final class WildlifeSpawner
     {
         long start = System.nanoTime();
         Census census = takeCensus(level);
-        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals() && WildlifeConfig.maxAnimalsPerPlayer() > 0 && Dimensions.haveAnimals(level))
+        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals()
+            && Arrays.stream(Guild.values()).anyMatch(guild -> WildlifeConfig.maxPerPlayer(guild) > 0) && Dimensions.haveAnimals(level))
             for (ServerPlayer player : level.players())
                 if (!player.isSpectator())
                     settle(level, player, census);
@@ -285,7 +288,7 @@ public final class WildlifeSpawner
         boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
         Map<WildSpecies, Integer> here = new LinkedHashMap<>(belongs);
         here.keySet().removeIf(species -> species.habitat().isOnlyInCaves() != below);
-        return new Surroundings(regions, present, Stock.around(here, present, WildlifeConfig.maxAnimalsPerPlayer()), counts);
+        return new Surroundings(regions, present, Stock.around(here, present, WildlifeConfig::maxPerPlayer), counts);
     }
 
     /** Adds at most one group, of the species that is furthest below what belongs here. */

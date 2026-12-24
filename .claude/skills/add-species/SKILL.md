@@ -200,8 +200,8 @@ Choosing the habitat:
   own for the sea (frozen 0, cold 0.25, temperate 0.5, lukewarm 0.75, warm 1). Values are averages of the
   surroundings, so leave a margin at both ends. A desert river averages about 1.6 and the regions beside it less
   than 1.5, not 2, so fish of the jungle stop at 1.25.
-- **Group size** has to fit the guild's share of `maxAnimalsPerPlayer`. Of the default 100, small fish get
-  65, bottom dwellers 15, large fish 12, predators 8, shared by all species of the guild.
+- **Group size** has to fit the limit of the guild, `Guild.usualLimit`, which all its species share. If a guild is full, do not cut the
+  climate of a species: raise the limit of that guild.
 - Species of one guild share its room. When adding to a guild, look at what that does to the others.
 - **A species that lives alone must not fill a water** because the seed left out the others of its guild there: one of
   the plentiful species of that climate needs a `commonness` of 1, as the herring has. One that is scarce everywhere, as a

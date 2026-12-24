@@ -118,16 +118,16 @@ class PopulationTest
         assertFalse(still.isForgotten(Map.of("roach", 0.4), 1000.0));
     }
 
-    /** Such a water has far more roach than the budget lets swim, and still has to look emptier. */
+    /** Such a water has far more roach than the limits let swim, and still has to look emptier. */
     @Test
     void lossesShowInLargeWatersToo()
     {
         Map<Animal, Integer> sea = Map.of(ROACH, 400, PIKE, 30);
-        int usual = Stock.around(sea, Map.of(), 100).get(ROACH);
+        int usual = Stock.around(sea, Map.of(), Guild::usualLimit).get(ROACH);
         assertEquals(65, usual);
-        assertEquals(Math.round(0.25 * usual), (long) Stock.around(sea, Map.of(ROACH, 0.25), 100).get(ROACH));
-        assertEquals(usual, Stock.around(sea, Map.of(ROACH, 1.3), 100).get(ROACH), "a surplus broke the budget");
-        assertEquals(16, Stock.around(STOCK, Map.of(ROACH, 1.3), 100).get(ROACH));
+        assertEquals(Math.round(0.25 * usual), (long) Stock.around(sea, Map.of(ROACH, 0.25), Guild::usualLimit).get(ROACH));
+        assertEquals(usual, Stock.around(sea, Map.of(ROACH, 1.3), Guild::usualLimit).get(ROACH), "a surplus broke the limit");
+        assertEquals(16, Stock.around(STOCK, Map.of(ROACH, 1.3), Guild::usualLimit).get(ROACH));
     }
 
     @Test
