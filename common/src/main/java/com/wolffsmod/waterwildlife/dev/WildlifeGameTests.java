@@ -1240,6 +1240,42 @@ public final class WildlifeGameTests
         helper.succeedWhen(() -> helper.assertTrue(cleaner.isAlive() && pike.isClean(), "The cleaner lives: " + cleaner.isAlive() + ", the pike has come: " + (pike.cleaner() != null)));
     }
 
+    /** It finds the shark by itself and is carried by it. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aSharksuckerRidesBelowAShark(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(NOON);
+        WildAnimal sucker = add(helper.getLevel(), species("live_sharksucker"), helper.absoluteVec(new Vec3(10.5, 3.0, 10.5)), 40.0);
+        WildAnimal shark = add(helper.getLevel(), species("nurse_shark"), helper.absoluteVec(new Vec3(14.5, 3.0, 10.5)), 180.0);
+        helper.onEachTick(() ->
+        {
+            sucker.setNoActionTime(0);
+            shark.setNoActionTime(0);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(sucker.getVehicle() == shark && shark.getHealth() == shark.getMaxHealth(), "The sharksucker holds on to: " + sucker.getVehicle()));
+    }
+
+    /** One finds a host by itself. A meal takes too long to wait for, so that of another is over at once, and its host lives. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aLampreyFeedsOnALargerFish(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(NOON);
+        WildAnimal lamprey = add(helper.getLevel(), species("sea_lamprey"), helper.absoluteVec(new Vec3(10.5, 3.0, 10.5)), 60.0);
+        WildAnimal host = add(helper.getLevel(), species("atlantic_cod"), helper.absoluteVec(new Vec3(14.5, 3.0, 10.5)), 90.0);
+        WildAnimal sated = add(helper.getLevel(), species("sea_lamprey"), helper.absoluteVec(new Vec3(10.5, 3.0, 5.5)), 60.0);
+        WildAnimal bled = add(helper.getLevel(), species("atlantic_cod"), helper.absoluteVec(new Vec3(14.5, 3.0, 5.5)), 90.0);
+        sated.startRiding(bled);
+        helper.onEachTick(() ->
+        {
+            lamprey.setNoActionTime(0);
+            host.setNoActionTime(0);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(lamprey.getVehicle() instanceof WildAnimal && sated.getVehicle() == null && bled.getHealth() < bled.getMaxHealth() && bled.isAlive(),
+            "The lamprey holds on to: " + lamprey.getVehicle() + ", the sated one to: " + sated.getVehicle() + ", health of its host: " + bled.getHealth()));
+    }
+
     /** It starts at the bottom, comes up, and stays in the upper two of four blocks of water. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void aGarfishKeepsNearTheSurface(GameTestHelper helper)

@@ -451,6 +451,19 @@ machines: just vanilla waters that feel alive.
 | Common pandora, *Pagellus erythrinus* | Lukewarm seas and coasts | 10–45 cm |
 | Atlantic stargazer, *Uranoscopus scaber* | Lukewarm seas and coasts, on sandy ground, stings | 10–36 cm |
 | Harbour porpoise, *Phocoena phocoena* | Cold and temperate coasts and seas, comes up for air | 115–180 cm |
+| Largetooth sawfish, *Pristis pristis* | Warm coasts, river mouths and rivers, on the bottom | 80–700 cm |
+| Sea lamprey, *Petromyzon marinus* | Cold to lukewarm seas and coasts, and rivers in spring; holds on to larger fish | 40–120 cm |
+| Atlantic hagfish, *Myxine glutinosa* | Icy to temperate seas, deep on soft ground | 20–80 cm |
+| Rabbit fish, *Chimaera monstrosa* | Deep cold to lukewarm seas, near the bottom | 40–150 cm |
+| Giant oarfish, *Regalecus glesne* | Deep temperate and lukewarm oceans, in open water | 150–800 cm |
+| Goblin shark, *Mitsukurina owstoni* | Deep temperate to warm oceans | 110–410 cm |
+| Frilled shark, *Chlamydoselachus anguineus* | Deep cold to lukewarm oceans | 60–200 cm |
+| Common thresher, *Alopias vulpinus* | Temperate to lukewarm seas, in open water | 150–573 cm |
+| Megamouth shark, *Megachasma pelagios* | Deep temperate to warm oceans; near the surface at night | 300–709 cm |
+| Baikal oilfish, *Comephorus baikalensis* | Deep cold lakes of Siberia, in open water | 7–21 cm |
+| Leafy seadragon, *Phycodurus eques* | Temperate coasts of southern Australia, among plants | 13–35 cm |
+| Live sharksucker, *Echeneis naucrates* | Lukewarm and warm coasts and seas; rides on larger animals | 25–110 cm |
+| Opah, *Lampris guttatus* | Deep cold to lukewarm seas, in open water | 50–163 cm |
 
 More are on the way.
 

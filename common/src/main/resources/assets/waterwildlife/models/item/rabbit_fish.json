@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/rabbit_fish"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/rabbit_fish_male"
+    }
+  ]
+}

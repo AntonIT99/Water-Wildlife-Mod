@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Cling;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
@@ -25,8 +26,10 @@ public final class Grip
     private static final float SPARED = 0.5F;
     /** Its body stands off the flank by so many degrees, and the current lays it back. */
     private static final float SLANT = 25.0F;
+    /** So far it lies on its side, because the sucker of a lamprey faces down. */
+    private static final float ROLL = 75.0F;
     /** Where its sucker is, ahead of its middle and as a share of its length: on the head, or at the tip of the snout. */
-    private static final double DISC_ON_HEAD = 0.38;
+    private static final double DISC_ON_HEAD = 0.34;
     private static final double DISC_AT_SNOUT = 0.49;
 
     private final WildFish fish;
@@ -62,7 +65,7 @@ public final class Grip
     public boolean suits(WildAnimal other)
     {
         return this.cling.suits(this.fish.length(), other.biology(), other.length()) && other.isAlive() && other.isInWater() && !other.isCaught() && !other.isStunned()
-            // Nothing feeds on the player's own fish.
+        // Nothing feeds on the player's own fish.
             && (!this.cling.feeds() || other.isWild()) && hasPlaceFor(other, this.fish);
     }
 
@@ -76,6 +79,18 @@ public final class Grip
     private static int place(Entity guest)
     {
         return Math.floorMod(guest.getId(), Cling.PLACES);
+    }
+
+    /** To the right of the other, or with -1 to its left. */
+    private static int side(int place)
+    {
+        return place == 1 ? -1 : 1;
+    }
+
+    /** By how many degrees it is drawn turned about its own length. */
+    float roll()
+    {
+        return this.cling.feeds() && host() != null ? -ROLL * side(place(this.fish)) : 0.0F;
     }
 
     public boolean takeHold(WildAnimal host)
@@ -103,7 +118,7 @@ public final class Grip
         if (--this.ticksLeft <= 0)
             letGo((int) (PAUSE * this.cling.seconds() * TICKS_PER_SECOND), host);
         else if (this.fish.threat() != null || !host.isAlive() || host.isCaught() || !host.isInWater() || !WildlifeConfig.animalsHoldOn()
-            // The other has come so close to the ground or a wall that there is no room for it.
+        // The other has come so close to the ground or a wall that there is no room for it.
             || this.fish.tickCount % LOOK_INTERVAL == 0 && !this.fish.level().noCollision(this.fish, this.fish.getBoundingBox().deflate(0.1 * this.fish.getBbHeight())))
             letGo(SHORT_PAUSE, null);
     }
@@ -146,24 +161,27 @@ public final class Grip
         if (this.cling.feeds())
         {
             // Behind the head and at either side, where the skin hardly moves.
-            int side = place == 1 ? -1 : 1;
+            int side = side(place);
             Vec3 skin = point(host, host.getYRot(), pitch, (place == 2 ? -0.08 : 0.1) * host.bodyLength(), 0.92 * side * halfWidth, 0.45 * host.getBbHeight());
             float yaw = Mth.wrapDegrees(host.getYRot() - side * SLANT);
             return new Spot(skin.subtract(point(this.fish, yaw, pitch, DISC_AT_SNOUT * length, 0.0, this.cling.disc() * length).subtract(this.fish.position())), yaw, pitch);
         }
+        // No further back, where the belly rises to the tail.
         double along = switch (place)
         {
-            case 0 -> 0.12;
-            case 1 -> 0.0;
-            default -> -0.1;
+            case 0 -> 0.16;
+            case 1 -> 0.05;
+            default -> 0.0;
         };
         double across = switch (place)
         {
             case 0 -> 0.0;
-            case 1 -> 0.4;
-            default -> -0.4;
+            case 1 -> 0.5;
+            default -> -0.5;
         };
-        Vec3 skin = point(host, host.getYRot(), pitch, along * host.bodyLength(), across * halfWidth, 0.03 * host.getBbHeight());
+        // The wings of a ray hang below its belly and are no place to hold on to.
+        boolean ray = host.biology().body() == BodyPlan.RAY;
+        Vec3 skin = point(host, host.getYRot(), pitch, along * host.bodyLength(), (ray ? 0.4 * across : across) * halfWidth, (ray ? 0.28 : 0.03) * host.getBbHeight());
         return new Spot(skin.subtract(point(this.fish, host.getYRot(), pitch, DISC_ON_HEAD * length, 0.0, this.cling.disc() * length).subtract(this.fish.position())), host.getYRot(), pitch);
     }
 

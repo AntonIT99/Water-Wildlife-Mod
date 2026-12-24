@@ -924,6 +924,32 @@ public final class Broods
         estimated(broods, "atlantic_stargazer", SpawningPlace.OPEN_WATER, 3.00);
         // Bears live young; mature at 3 to 4 years.
         guessed(broods, "harbour_porpoise", SpawningPlace.OPEN_WATER, 3.50);
+        // FishBase: mature at 8-10 years. It bears live young, in mouths of rivers.
+        guessed(broods, "largetooth_sawfish", SpawningPlace.OPEN_WATER, 9.00);
+        // Nests in gravel; some five years as a larva and one to two at sea (FishBase: at most 11 years).
+        published(broods, "sea_lamprey", SpawningPlace.BOTTOM, 7.00);
+        // Lays 20 to 30 large eggs with hooks on the ground; its age is unknown.
+        estimated(broods, "atlantic_hagfish", SpawningPlace.BOTTOM, 5.00);
+        // Lays egg cases of 17 cm; the age is about that found off Ireland, and the ground it lays on an estimate.
+        estimated(broods, "rabbit_fish", SpawningPlace.BOTTOM, 11.00);
+        // Eggs and larvae drift; its age is unknown.
+        estimated(broods, "giant_oarfish", SpawningPlace.OPEN_WATER, 4.00);
+        // Nobody has seen a pregnant one; the age is an estimate.
+        guessed(broods, "goblin_shark", SpawningPlace.OPEN_WATER, 16.00);
+        // Bears live young, perhaps after more than three years; the age is an estimate.
+        guessed(broods, "frilled_shark", SpawningPlace.OPEN_WATER, 12.00);
+        // Bears two to four live young; ages of maturity from three to thirteen years are published.
+        guessed(broods, "common_thresher", SpawningPlace.OPEN_WATER, 5.00);
+        // Nobody has seen a pregnant one; the age is an estimate.
+        guessed(broods, "megamouth_shark", SpawningPlace.OPEN_WATER, 13.00);
+        // Bears up to 3000 live larvae; the age is an estimate.
+        guessed(broods, "baikal_oilfish", SpawningPlace.OPEN_WATER, 4.00);
+        // The male carries some 250 eggs under his tail.
+        guessed(broods, "leafy_seadragon", SpawningPlace.OPEN_WATER, 2.00);
+        // Its eggs drift; the age is an estimate.
+        estimated(broods, "live_sharksucker", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: probably spawns in spring; the age is an estimate.
+        estimated(broods, "opah", SpawningPlace.OPEN_WATER, 4.00);
         return Map.copyOf(broods);
     }
 }

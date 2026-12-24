@@ -136,8 +136,8 @@ public final class WildlifeConfig
         builder.pop();
         builder.comment("Sharksuckers ride on sharks, rays, turtles and whales, and lampreys suck the blood of larger fish. Neither touches players.").push("holdingOn");
         ANIMALS_HOLD_ON = builder.comment("If false, they only swim about.").define("enabled", true);
-        HOST_HARM = builder.comment("What a lamprey's meal costs the fish, in half hearts. It never takes a fish below half of its health, and leaves kept ones alone.").defineInRange("lampreyHarm", 1.0,
-            0.0, 20.0);
+        HOST_HARM = builder.comment("What a lamprey's meal costs the fish, in half hearts. It never takes a fish below half of its health, and leaves kept ones alone.").defineInRange("lampreyHarm",
+            1.0, 0.0, 20.0);
         MOST_PER_ANIMAL = builder.comment("How many hold on to one animal at the same time.").defineInRange("mostPerAnimal", 2, 1, 3);
         builder.pop();
         builder.push("fieldGuide");

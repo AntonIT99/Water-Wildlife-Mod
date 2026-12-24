@@ -2262,6 +2262,203 @@ public class MoreSpecies
 
     public static final FieldNotes HARBOUR_PORPOISE_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS);
 
+    /**
+     * Length-weight relationship and 250 cm as common follow FishBase. Its 750 cm are in no other source; the longest that is confirmed measured 700 in
+     * West Africa. The young are born at 72 to 90 cm and live up to 400 km inland for their first three to five years; ours of all lengths
+     * live in both waters. With its saw it stuns fish and digs for prey (Wueringer et al. 2012). Tracked young ones were busiest in the dark. Peaceful, but it strikes with
+     * the saw when it is held. Speeds, the usual longest, all numbers of the hunt and of the blow are estimates. The sexes look alike.
+     */
+    public static final FishBiology LARGETOOTH_SAWFISH = new FishBiology("Pristis pristis", 300.0, 250.0, 80.0, 450.0, 0.00501, 3.05, 0.3, 2.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.162, 0.003, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.01, 0.6, 0.6)).withGiants(700.0).withStun(Stun.saw(0.3, 6.0)).withDefence(Defence.BITES);
+
+    /**
+     * Muddy and sandy bottoms of all warm coasts, mostly less than 10 m deep, river mouths and large rivers. Critically endangered and gone from most
+     * countries; ours lives where it lived before, but not in the Mediterranean, where the last was seen in 1959. How rare it is, is an estimate.
+     */
+    public static final Habitat LARGETOOTH_SAWFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.RIVER, 0.4), 0.5, 0.85, 2.05, 300, 3, 1.0, 20.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.SOUTH_AMERICA, Realm.AFRICA, Realm.EAST_AFRICA, Realm.SOUTH_ASIA, Realm.OCEANIA)
+        .over(Ground.SOFT).withAtMost(0.12);
+
+    public static final FieldNotes LARGETOOTH_SAWFISH_NOTES = new FieldNotes(0, 25, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 60 cm is common, 120 the longest, 2.5 kg the heaviest. In tanks it took the larger of two hosts and
+     * avoided those under 60 cm when it could, and 43 to 64 % of the hosts died (Swink); ours kills none. A meal takes days, here a minute or two. It climbs mostly at
+     * night; that it is active at all hours here, the least size of the host, both speeds and the usual longest are estimates. Breeding males have
+     * a ridge on the back that is not shown. For a jawless fish, `mouthHeight` is the middle of the sucker.
+     */
+    public static final FishBiology SEA_LAMPREY = new FishBiology("Petromyzon marinus", 70.0, 65.0, 40.0, 90.0, 0.00107, 3.03, 0.8, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.076, 0.046, FishBiology.ONE_COLOUR, null).withGiants(120.0).withHeaviest(2.5).withCling(Cling.feed(0.8, 0.046, 90));
+
+    /**
+     * Both sides of the North Atlantic and the western Mediterranean at 1 to 20 degrees, from the coast to the deep sea. It climbs gravelly rivers in spring to
+     * spawn and die; the larvae in their mud are not shown. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SEA_LAMPREY_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 0.4, WaterKind.COAST, 0.5, WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 0.4), 0.7, 0.15, 0.85,
+        150, 2, 1.0, 60.0, 1, 2).nativeTo(Realm.EUROPE, Realm.EASTERN_NORTH_AMERICA, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN).climbingIn(Run.SPRING);
+
+    public static final FieldNotes SEA_LAMPREY_NOTES = new FieldNotes(1, 4099, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 30 cm as common, 40 for females, and 95 as the longest. Other sources end at 76 to 80, so ours do.
+     * It eats dead animals and digs for worms and shrimps. Speeds and the usual longest are estimates. Its slime, which chokes the gills of whoever bites it,
+     * is not shown. The sexes look alike.
+     */
+    public static final FishBiology ATLANTIC_HAGFISH = new FishBiology("Myxine glutinosa", 35.0, 35.0, 20.0, 55.0, 0.00115, 3.03, 0.7, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.066, 0.045, FishBiology.ONE_COLOUR, null).withGiants(80.0);
+
+    /** Mud of the North Atlantic from 20 m down, at 2 to 13 degrees, and rarely the western Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_HAGFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.4, WaterKind.DEEP_SEA, 1.0), 0.85, -0.5, 0.55, 200, 15, 10.0, 120.0, 2, 5)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes ATLANTIC_HAGFISH_NOTES = new FieldNotes(20, 1200, Food.WORMS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship, 150 cm as the longest and 2.5 kg as the heaviest follow FishBase; the longest have their whole tail thread. Its spine is mildly venomous and leaves a painful wound.
+     * Males are smaller and have claspers and a hook on the forehead. That length tells the sexes apart is a simplification. The usual lengths, both
+     * speeds and the seconds of poison are estimates.
+     */
+    public static final FishBiology RABBIT_FISH = new FishBiology("Chimaera monstrosa", 90.0, 85.0, 40.0, 115.0, 0.00257, 3.01, 0.4, 2.5, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.088, 0.018, 80.0, null, 5, FishBiology.BREATHES_WATER).withSmallMales().withGiants(150.0).withHeaviest(2.5);
+
+    /** The slopes of the northeast Atlantic and the Mediterranean, mostly 300 to 500 m deep, in summer also at 40 to 100 in the north. How plentiful it is, is an estimate. */
+    public static final Habitat RABBIT_FISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.15, WaterKind.DEEP_SEA, 1.0), 0.8, 0.0, 0.8, 300, 16, 10.0, 120.0, 2, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes RABBIT_FISH_NOTES = new FieldNotes(40, 1400, Food.CRUSTACEANS, Food.MOLLUSCS, Food.SEA_URCHINS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 300 cm is common, 800 the longest (Roberts 2012), 272 kg the heaviest; 11 and 17 m are tales. Living ones hung
+     * upright and swam with waves of the dorsal fin alone, the body straight (Benfield et al. 2013). Ours swims level. Speeds, the
+     * usual shortest and longest and that it is always active are estimates. The sexes look alike.
+     */
+    public static final FishBiology GIANT_OARFISH = new FishBiology("Regalecus glesne", 300.0, 300.0, 150.0, 500.0, 0.00102, 3.06, 0.2, 1.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.022, 0.1, FishBiology.ONE_COLOUR, null).withGiants(800.0).withHeaviest(272.0);
+
+    /** The open ocean outside the tropics, mostly 20 to 200 m deep. It is seen so seldom that nobody knows how many there are; ours is rare. */
+    public static final Habitat GIANT_OARFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.DEEP_SEA, 0.5), 0.5, 0.35, 0.95, 800, 20, 8.0, 100.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.08);
+
+    public static final FieldNotes GIANT_OARFISH_NOTES = new FieldNotes(20, 1000, Food.PLANKTON, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and 200 cm as common follow FishBase. Its 617 cm were estimated from a photo; the longest that was measured is one of 410 (Kukuev 1982). The jaws shoot forward by 8.6
+     * to
+     * 9.4 % of its length at 3.1 m per second, faster than those of any other fish measured (Nakaya et al. 2016). Its flabby body tells of a slow swimmer, but
+     * both speeds, the usual lengths, prey sizes, daily ration and the share of strikes that hit are estimates. The sexes look alike.
+     */
+    public static final FishBiology GOBLIN_SHARK = new FishBiology("Mitsukurina owstoni", 300.0, 240.0, 110.0, 370.0, 0.00389, 3.12, 0.2, 1.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.CRUISING, 0.1, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.2, 0.005, 0.15, 0.7)).withGiants(410.0);
+
+    /** The upper slopes of all oceans, mostly 270 to 960 m deep. How rare it is, is an estimate. */
+    public static final Habitat GOBLIN_SHARK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.4), 0.55, 0.35, 1.5, 600, 20, 15.0, 120.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.15);
+
+    public static final FieldNotes GOBLIN_SHARK_NOTES = new FieldNotes(30, 1300, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and 200 cm as the longest follow FishBase. The young are born at 40 to 60 cm. It eats mostly squid, but one of 1.6 m had swallowed another
+     * shark whole (Ebert and Compagno 2009). Both speeds, the usual lengths and the numbers of the hunt are estimates. Females grow larger, but look the
+     * same.
+     */
+    public static final FishBiology FRILLED_SHARK = new FishBiology("Chlamydoselachus anguineus", 150.0, 145.0, 60.0, 180.0, 0.00389, 3.12, 0.3, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.CRUISING, 0.084, 0.054, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.005, 0.4, 0.6)).withGiants(200.0);
+
+    /** Shelves and upper slopes of the Atlantic and the Pacific in scattered places, mostly 120 to 1280 m deep. How rare it is, is an estimate. */
+    public static final Habitat FRILLED_SHARK_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.4), 0.55, 0.2, 1.0, 500, 20, 15.0, 120.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.15);
+
+    public static final FieldNotes FRILLED_SHARK_NOTES = new FieldNotes(0, 1570, Food.CEPHALOPODS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 450 cm is common, 573 the longest, 348 kg the heaviest. Our usual length is shorter, as many are not grown up, and an estimate. Half of
+     * that is the tail, with which it bunches up and stuns its prey; off California it hooked bait by the tail (Aalbers et al. 2010), and
+     * a blow of its relative killed several sardines at once (Oliver et al. 2013). That relative swam 4 km an hour, from which its cruising follows. Its haste and all numbers of the hunt and the blow
+     * are estimates.
+     * It leaps, as often seen; how many do in fright and how high are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_THRESHER = new FishBiology("Alopias vulpinus", 400.0, 380.0, 150.0, 500.0, 0.00832, 2.86, 0.3, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.ROVING, 0.093, 0.064, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.15, 0.01, 0.8, 0.5)).withGiants(573.0).withHeaviest(348.0).withStun(Stun.tail(0.4, 8.0)).withLeap(0.2, 1.5);
+
+    /** All oceans from cool to warm, mostly in the upper 200 m and near land. How rare it is, is an estimate. */
+    public static final Habitat COMMON_THRESHER_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 0.15, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.5, 0.3, 1.0, 700, 10, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.15);
+
+    public static final FieldNotes COMMON_THRESHER_NOTES = new FieldNotes(0, 650, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship follows FishBase, which gives 709 cm as the longest. Of the 820 in a later study, no measured animal is
+     * described there, so it is not used. Males mature at some 425 cm, females near 600. One of 4.9 m that was followed for two days swam 1.5 km an hour, at 120 to 166 m by day and 12 to 25 by night
+     * (Nelson et al. 1997). The usual length, the shortest and its haste are estimates. The sexes look alike.
+     */
+    public static final FishBiology MEGAMOUTH_SHARK = new FishBiology("Megachasma pelagios", 500.0, 500.0, 300.0, 620.0, 0.00389, 3.12, 0.09, 0.5, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.165, 0.0985, FishBiology.ONE_COLOUR, null).withSieve().withGiants(709.0);
+
+    /** The open sea of all oceans between 40 degrees north and south. One of the giants, and the rarest: fewer than 300 have ever been seen. */
+    public static final Habitat MEGAMOUTH_SHARK_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.DEEP_SEA, 0.8), 0.35, 0.45, 1.5, 1600, 20, 10.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.04);
+
+    public static final FieldNotes MEGAMOUTH_SHARK_NOTES = new FieldNotes(5, 600, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and 21 cm as the longest follow FishBase. Males stay shorter, but look the same. It bears live young. By day it hangs in the depths and
+     * rises at night after its main food, an amphipod. It forms no shoals. The usual lengths and both speeds are estimates.
+     */
+    public static final FishBiology BAIKAL_OILFISH = new FishBiology("Comephorus baikalensis", 16.0, 15.0, 7.0, 19.0, 0.00562, 3.14, 0.6, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP_BY_DAY,
+        SwimStyle.CRUISING, 0.127, 0.18, FishBiology.ONE_COLOUR, null).withGiants(21.0);
+
+    /**
+     * Only Lake Baikal, from the surface to 1600 m; most of all fish there are of its family. Our lakes are far shallower, so it takes the deepest ones of cold lands. How plentiful it is there, is an
+     * estimate.
+     */
+    public static final Habitat BAIKAL_OILFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 0.9, -0.5, 0.65, 150, 6, 4.0, 120.0, 2, 5).nativeTo(Realm.SIBERIA);
+
+    public static final FieldNotes BAIKAL_OILFISH_NOTES = new FieldNotes(0, 1600, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship, 35 cm as the longest, depth and food follow FishBase. The curve gives the length along the body. Usual lengths and speeds are
+     * estimates; it drives itself on with small see-through fins on its neck and back, and its leaves are of no use for that. Males carry the eggs under
+     * the tail; otherwise the sexes look much alike.
+     */
+    public static final FishBiology LEAFY_SEADRAGON = new FishBiology("Phycodurus eques", 28.0, 27.0, 13.0, 32.0, 0.00447, 3.0, 0.2, 1.5, 0.0, 2, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.08, 0.19, FishBiology.ONE_COLOUR, null).withGiants(35.0);
+
+    /** Kelp and sea grass of southern Australia, 4 to 30 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat LEAFY_SEADRAGON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.6), 0.6, 0.35, 0.75, 150, 4, 2.0, 30.0, 1, 2)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA).over(Ground.PLANTS);
+
+    public static final FieldNotes LEAFY_SEADRAGON_NOTES = new FieldNotes(4, 30, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 66 cm without the tail fin is common, 110 the longest, 2.3 kg the heaviest. It holds on to sharks, rays, large fish, turtles, whales,
+     * dolphins
+     * and ships for a while, and also swims alone. It eats their parasites and scraps of their meals. Divers have had one on the leg, but ours leaves
+     * them alone. How long it stays, the least size of its host, both speeds and the usual lengths are estimates. The sexes look alike.
+     */
+    public static final FishBiology LIVE_SHARKSUCKER = new FishBiology("Echeneis naucrates", 60.0, 60.0, 25.0, 90.0, 0.00263, 3.17, 1.0, 7.0, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.12, 0.137, FishBiology.ONE_COLOUR, null).withGiants(110.0).withHeaviest(2.3).withCling(Cling.ride(1.5, 0.165, 180));
+
+    /** All warm seas, near the coast and far from it, 1 to 85 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat LIVE_SHARKSUCKER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.4), 0.8, 0.65, 1.5, 300, 4, 1.0, 40.0,
+        1, 2).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC).withAtMost(0.25);
+
+    public static final FieldNotes LIVE_SHARKSUCKER_NOTES = new FieldNotes(1, 85, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship follows FishBase. Its 270 kg are poorly documented; the longest that was checked has 163 cm to the fork of the tail and some 89 kg
+     * (Hawn and Collette 2012). That was before the species was divided into four (Underkoffler et al. 2018), so ours of the Atlantic may end lower. It swims by beating its pectoral fins, and its
+     * whole body is warmer than
+     * the water (Wegner et al. 2015, on a sister species). The usual lengths, both speeds and all numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology OPAH = new FishBiology("Lampris guttatus", 110.0, 95.0, 50.0, 125.0, 0.01995, 3.01, 0.7, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.18, 0.37, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.03, 0.8, 0.5)).withGiants(163.0);
+
+    /** Open water of the northeast Atlantic and the Mediterranean, down to 200 m. It hunts, but mostly squid, so it counts among the large fish. How rare it is, is an estimate. */
+    public static final Habitat OPAH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.2, WaterKind.DEEP_SEA, 0.8), 0.55, 0.2, 0.9, 700, 16, 6.0, 80.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.15);
+
+    public static final FieldNotes OPAH_NOTES = new FieldNotes(0, 200, Food.CEPHALOPODS, Food.FISH);
+
     MoreSpecies()
     {}
 }

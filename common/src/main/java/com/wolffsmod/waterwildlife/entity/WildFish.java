@@ -375,6 +375,12 @@ public abstract class WildFish extends WildAnimal
         return this.grip;
     }
 
+    @Override
+    public float roll()
+    {
+        return this.grip == null ? 0.0F : this.grip.roll();
+    }
+
     // ---- movement
 
     @Override

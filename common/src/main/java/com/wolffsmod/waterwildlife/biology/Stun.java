@@ -19,7 +19,7 @@ public record Stun(Means means, double reach, double seconds, int volts)
 
     public enum Means
     {
-        SHOCK, TAIL
+        SHOCK, BLOW
     }
 
     public static Stun shock(int volts, double reach, double seconds)
@@ -29,7 +29,12 @@ public record Stun(Means means, double reach, double seconds, int volts)
 
     public static Stun tail(double reach, double seconds)
     {
-        return new Stun(Means.TAIL, reach, seconds, 0);
+        return new Stun(Means.BLOW, reach, seconds, 0);
+    }
+
+    public static Stun saw(double reach, double seconds)
+    {
+        return new Stun(Means.BLOW, reach, seconds, 0);
     }
 
     /**

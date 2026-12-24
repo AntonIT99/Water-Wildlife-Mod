@@ -1435,4 +1435,51 @@ class EcologyTest
             assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 1000) && habitat.accepts(WaterKind.COAST, 0.75, 1000) && !habitat.accepts(WaterKind.SEA, 0.25, 1000));
         assertTrue(Species.HARBOUR_PORPOISE_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.HARBOUR_PORPOISE_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
     }
+
+    @Test
+    void theSawfishLivesInWarmRiversAndOnWarmCoasts()
+    {
+        Habitat habitat = Species.LARGETOOTH_SAWFISH_HABITAT;
+        assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && habitat.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(habitat.accepts(WaterKind.RIVER, 0.5, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        assertFalse(habitat.realms().contains(Realm.MEDITERRANEAN));
+    }
+
+    @Test
+    void theLampreyClimbsColdRiversInSpring()
+    {
+        Habitat habitat = Species.SEA_LAMPREY_HABITAT;
+        assertTrue(habitat.accepts(WaterKind.RIVER, 0.5, 1000) && habitat.accepts(WaterKind.DEEP_SEA, 0.25, 1000));
+        assertFalse(habitat.accepts(WaterKind.STILL, 0.5, 1000) || habitat.accepts(WaterKind.RIVER, 1.1, 1000));
+        assertEquals(Run.SPRING, habitat.run());
+    }
+
+    @Test
+    void strangeFishOfTheDepthsStayOutOfTheShallows()
+    {
+        for (Habitat habitat : List.of(Species.GIANT_OARFISH_HABITAT, Species.GOBLIN_SHARK_HABITAT, Species.FRILLED_SHARK_HABITAT, Species.MEGAMOUTH_SHARK_HABITAT, Species.RABBIT_FISH_HABITAT,
+            Species.OPAH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.DEEP_SEA, 0.5, 5000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.5, 5000) || habitat.accepts(WaterKind.DEEP_SEA, 2.0, 5000));
+        }
+        assertTrue(Species.ATLANTIC_HAGFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000) && !Species.ATLANTIC_HAGFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+    }
+
+    @Test
+    void theOilfishLivesInColdSiberianLakesAlone()
+    {
+        Habitat habitat = Species.BAIKAL_OILFISH_HABITAT;
+        assertEquals(Set.of(Realm.SIBERIA), habitat.realms());
+        assertTrue(habitat.accepts(WaterKind.STILL, 0.0, 1000));
+        assertFalse(habitat.accepts(WaterKind.RIVER, 0.0, 1000) || habitat.accepts(WaterKind.STILL, 0.8, 1000));
+    }
+
+    @Test
+    void sharksuckersKeepToWarmSeasAndLeafySeadragonsToTemperateOnes()
+    {
+        assertTrue(Species.LIVE_SHARKSUCKER_HABITAT.accepts(WaterKind.SEA, 1.0, 1000) && !Species.LIVE_SHARKSUCKER_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+        assertTrue(Species.LEAFY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.LEAFY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertTrue(Species.COMMON_THRESHER_HABITAT.accepts(WaterKind.SEA, 0.5, 1000) && !Species.COMMON_THRESHER_HABITAT.accepts(WaterKind.SEA, 0.0, 1000));
+    }
 }

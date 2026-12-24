@@ -1166,4 +1166,30 @@ class FishBiologyTest
         assertTrue(Species.GREAT_CRESTED_NEWT.isMale(12.0) && !Species.GREAT_CRESTED_NEWT.isMale(15.0));
         assertTrue(Species.COMMON_DRAGONET.isMale(25.0) && !Species.COMMON_DRAGONET.isMale(15.0));
     }
+
+    /** Greatest weights of FishBase, and the weight of the greatest opah that was checked. */
+    @Test
+    void strangeFishWeighWhatTheyShould()
+    {
+        assertEquals(89.0, Species.OPAH.massKilograms(163.0), 6.0);
+        assertEquals(0.055, Species.ATLANTIC_HAGFISH.massKilograms(35.0), 0.003);
+        assertTrue(Species.SEA_LAMPREY.massKilograms(120.0) < 2.51);
+        assertTrue(Species.RABBIT_FISH.massKilograms(150.0) < 2.51);
+        assertTrue(Species.LIVE_SHARKSUCKER.massKilograms(110.0) < 2.31);
+        assertTrue(Species.GIANT_OARFISH.massKilograms(800.0) < 272.1);
+        assertTrue(Species.COMMON_THRESHER.massKilograms(573.0) < 348.1);
+    }
+
+    @Test
+    void grownMalesOfTheRabbitFishAreTheSmallerOnes()
+    {
+        assertTrue(Species.RABBIT_FISH.isMale(70.0) && !Species.RABBIT_FISH.isMale(100.0));
+    }
+
+    @Test
+    void theMegamouthIsAGiantThatNobodyCarriesHome()
+    {
+        assertTrue(Species.MEGAMOUTH_SHARK.isHuge() && Species.MEGAMOUTH_SHARK.isSpared());
+        assertFalse(Species.COMMON_THRESHER.isHuge() || Species.GIANT_OARFISH.isHuge());
+    }
 }

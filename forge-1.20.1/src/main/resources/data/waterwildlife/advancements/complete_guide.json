@@ -91,6 +91,9 @@
     "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_hagfish": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_halibut": {
       "trigger": "minecraft:impossible"
     },
@@ -131,6 +134,9 @@
       "trigger": "minecraft:impossible"
     },
     "ayu": {
+      "trigger": "minecraft:impossible"
+    },
+    "baikal_oilfish": {
       "trigger": "minecraft:impossible"
     },
     "bala_shark": {
@@ -379,6 +385,9 @@
     "common_stingray": {
       "trigger": "minecraft:impossible"
     },
+    "common_thresher": {
+      "trigger": "minecraft:impossible"
+    },
     "compass_jellyfish": {
       "trigger": "minecraft:impossible"
     },
@@ -544,6 +553,9 @@
     "fried_egg_jellyfish": {
       "trigger": "minecraft:impossible"
     },
+    "frilled_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "frontosa_cichlid": {
       "trigger": "minecraft:impossible"
     },
@@ -565,6 +577,9 @@
     "giant_moray": {
       "trigger": "minecraft:impossible"
     },
+    "giant_oarfish": {
+      "trigger": "minecraft:impossible"
+    },
     "giant_pacific_octopus": {
       "trigger": "minecraft:impossible"
     },
@@ -575,6 +590,9 @@
       "trigger": "minecraft:impossible"
     },
     "gilthead_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "goblin_shark": {
       "trigger": "minecraft:impossible"
     },
     "golden_dorado": {
@@ -736,6 +754,12 @@
     "largemouth_yellowfish": {
       "trigger": "minecraft:impossible"
     },
+    "largetooth_sawfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "leafy_seadragon": {
+      "trigger": "minecraft:impossible"
+    },
     "leopard_grouper": {
       "trigger": "minecraft:impossible"
     },
@@ -749,6 +773,9 @@
       "trigger": "minecraft:impossible"
     },
     "lions_mane_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "live_sharksucker": {
       "trigger": "minecraft:impossible"
     },
     "loggerhead_turtle": {
@@ -806,6 +833,9 @@
       "trigger": "minecraft:impossible"
     },
     "mediterranean_rainbow_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "megamouth_shark": {
       "trigger": "minecraft:impossible"
     },
     "mekong_giant_catfish": {
@@ -875,6 +905,9 @@
       "trigger": "minecraft:impossible"
     },
     "olive_flounder": {
+      "trigger": "minecraft:impossible"
+    },
+    "opah": {
       "trigger": "minecraft:impossible"
     },
     "orange_river_mudfish": {
@@ -967,6 +1000,9 @@
     "queen_triggerfish": {
       "trigger": "minecraft:impossible"
     },
+    "rabbit_fish": {
+      "trigger": "minecraft:impossible"
+    },
     "rainbow_trout": {
       "trigger": "minecraft:impossible"
     },
@@ -1052,6 +1088,9 @@
       "trigger": "minecraft:impossible"
     },
     "sea_goldie": {
+      "trigger": "minecraft:impossible"
+    },
+    "sea_lamprey": {
       "trigger": "minecraft:impossible"
     },
     "senator_wrasse": {

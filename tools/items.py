@@ -65,7 +65,7 @@ SQUIDS = ["european_squid"]
 LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn", "antarctic_krill"]
 STARFISHES = ["red_starfish", "antarctic_sea_star"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
-GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "harbour_porpoise", "humpback_whale", "narwhal", "orca", "sperm_whale", "whale_shark"]
+GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 

@@ -708,6 +708,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
 
     // ---- those that hold on to it, see Grip
 
+    /** By how many degrees it lies on its side, for drawing. */
+    public float roll()
+    {
+        return 0.0F;
+    }
+
     /** Whether it lets a larger animal carry it. */
     public boolean isHoldingOn()
     {

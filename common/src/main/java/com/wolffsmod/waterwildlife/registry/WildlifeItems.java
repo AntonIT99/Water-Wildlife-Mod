@@ -1248,6 +1248,42 @@ public final class WildlifeItems
     public static final Supplier<Item> HARBOUR_PORPOISE_SPAWN_EGG = ItemRegistry.spawnEgg("harbour_porpoise_spawn_egg", WildlifeEntities.HARBOUR_PORPOISE, Species.HARBOUR_PORPOISE.scientificName(),
         0x484D56, 0xC2C6CA);
 
+    public static final Supplier<Item> LARGETOOTH_SAWFISH_SPAWN_EGG = ItemRegistry.spawnEgg("largetooth_sawfish_spawn_egg", WildlifeEntities.LARGETOOTH_SAWFISH,
+        Species.LARGETOOTH_SAWFISH.scientificName(), 0x7C6F4A, 0xD9B75E);
+
+    public static final Supplier<Item> SEA_LAMPREY_SPAWN_EGG = ItemRegistry.spawnEgg("sea_lamprey_spawn_egg", WildlifeEntities.SEA_LAMPREY, Species.SEA_LAMPREY.scientificName(), 0x4A3D27, 0xC2A865);
+
+    public static final Supplier<Item> ATLANTIC_HAGFISH_SPAWN_EGG = ItemRegistry.spawnEgg("atlantic_hagfish_spawn_egg", WildlifeEntities.ATLANTIC_HAGFISH, Species.ATLANTIC_HAGFISH.scientificName(),
+        0x9C7F8C, 0xE8C4BE);
+
+    public static final Supplier<Item> RABBIT_FISH_SPAWN_EGG = ItemRegistry.spawnEgg("rabbit_fish_spawn_egg", WildlifeEntities.RABBIT_FISH, Species.RABBIT_FISH.scientificName(), 0xC9B89A, 0x5F4630);
+
+    public static final Supplier<Item> GIANT_OARFISH_SPAWN_EGG = ItemRegistry.spawnEgg("giant_oarfish_spawn_egg", WildlifeEntities.GIANT_OARFISH, Species.GIANT_OARFISH.scientificName(), 0xC9D3DC,
+        0xC4242E);
+
+    public static final Supplier<Item> GOBLIN_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("goblin_shark_spawn_egg", WildlifeEntities.GOBLIN_SHARK, Species.GOBLIN_SHARK.scientificName(), 0xD9A5A0,
+        0x8C7F92);
+
+    public static final Supplier<Item> FRILLED_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("frilled_shark_spawn_egg", WildlifeEntities.FRILLED_SHARK, Species.FRILLED_SHARK.scientificName(), 0x54453E,
+        0xA85A50);
+
+    public static final Supplier<Item> COMMON_THRESHER_SPAWN_EGG = ItemRegistry.spawnEgg("common_thresher_spawn_egg", WildlifeEntities.COMMON_THRESHER, Species.COMMON_THRESHER.scientificName(),
+        0x4B5A73, 0xE4E6E8);
+
+    public static final Supplier<Item> MEGAMOUTH_SHARK_SPAWN_EGG = ItemRegistry.spawnEgg("megamouth_shark_spawn_egg", WildlifeEntities.MEGAMOUTH_SHARK, Species.MEGAMOUTH_SHARK.scientificName(),
+        0x3A3D45, 0xD8D5D0);
+
+    public static final Supplier<Item> BAIKAL_OILFISH_SPAWN_EGG = ItemRegistry.spawnEgg("baikal_oilfish_spawn_egg", WildlifeEntities.BAIKAL_OILFISH, Species.BAIKAL_OILFISH.scientificName(), 0xF0D9D6,
+        0xE3A78C);
+
+    public static final Supplier<Item> LEAFY_SEADRAGON_SPAWN_EGG = ItemRegistry.spawnEgg("leafy_seadragon_spawn_egg", WildlifeEntities.LEAFY_SEADRAGON, Species.LEAFY_SEADRAGON.scientificName(),
+        0xC9A53A, 0x7D8A3C);
+
+    public static final Supplier<Item> LIVE_SHARKSUCKER_SPAWN_EGG = ItemRegistry.spawnEgg("live_sharksucker_spawn_egg", WildlifeEntities.LIVE_SHARKSUCKER, Species.LIVE_SHARKSUCKER.scientificName(),
+        0x4E5358, 0xE2E4E2);
+
+    public static final Supplier<Item> OPAH_SPAWN_EGG = ItemRegistry.spawnEgg("opah_spawn_egg", WildlifeEntities.OPAH, Species.OPAH.scientificName(), 0x8C8FB5, 0xD8362A);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1437,6 +1473,8 @@ public final class WildlifeItems
             SUCKER_HEAD_SPAWN_EGG, DWARF_SNAKEHEAD_SPAWN_EGG, PEJERREY_SPAWN_EGG, STREAKED_PROCHILOD_SPAWN_EGG, SPOTTED_SORUBIM_SPAWN_EGG, CHANCHITO_SPAWN_EGG, ANTARCTIC_KRILL_SPAWN_EGG,
             BLACK_ROCKCOD_SPAWN_EGG, ANTARCTIC_SPINY_PLUNDERFISH_SPAWN_EGG, ANTARCTIC_SEA_STAR_SPAWN_EGG, IDE_SPAWN_EGG, SPINED_LOACH_SPAWN_EGG, SUNBLEAK_SPAWN_EGG, SCHNEIDER_SPAWN_EGG,
             ALLIS_SHAD_SPAWN_EGG, GREAT_CRESTED_NEWT_SPAWN_EGG, EUROPEAN_FLOUNDER_SPAWN_EGG, EUROPEAN_PILCHARD_SPAWN_EGG, COMMON_DRAGONET_SPAWN_EGG, COMMON_PANDORA_SPAWN_EGG,
-            ATLANTIC_STARGAZER_SPAWN_EGG, HARBOUR_PORPOISE_SPAWN_EGG);
+            ATLANTIC_STARGAZER_SPAWN_EGG, HARBOUR_PORPOISE_SPAWN_EGG, LARGETOOTH_SAWFISH_SPAWN_EGG, SEA_LAMPREY_SPAWN_EGG, ATLANTIC_HAGFISH_SPAWN_EGG, RABBIT_FISH_SPAWN_EGG, GIANT_OARFISH_SPAWN_EGG,
+            GOBLIN_SHARK_SPAWN_EGG, FRILLED_SHARK_SPAWN_EGG, COMMON_THRESHER_SPAWN_EGG, MEGAMOUTH_SHARK_SPAWN_EGG, BAIKAL_OILFISH_SPAWN_EGG, LEAFY_SEADRAGON_SPAWN_EGG, LIVE_SHARKSUCKER_SPAWN_EGG,
+            OPAH_SPAWN_EGG);
     }
 }

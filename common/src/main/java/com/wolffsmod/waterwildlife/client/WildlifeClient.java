@@ -485,6 +485,19 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.COMMON_PANDORA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_pandora")));
         sink.register(WildlifeEntities.ATLANTIC_STARGAZER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_stargazer")));
         sink.register(WildlifeEntities.HARBOUR_PORPOISE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("harbour_porpoise")));
+        sink.register(WildlifeEntities.LARGETOOTH_SAWFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("largetooth_sawfish")));
+        sink.register(WildlifeEntities.SEA_LAMPREY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sea_lamprey")));
+        sink.register(WildlifeEntities.ATLANTIC_HAGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_hagfish")));
+        sink.register(WildlifeEntities.RABBIT_FISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rabbit_fish")));
+        sink.register(WildlifeEntities.GIANT_OARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_oarfish")));
+        sink.register(WildlifeEntities.GOBLIN_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("goblin_shark")));
+        sink.register(WildlifeEntities.FRILLED_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("frilled_shark")));
+        sink.register(WildlifeEntities.COMMON_THRESHER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_thresher")));
+        sink.register(WildlifeEntities.MEGAMOUTH_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("megamouth_shark")));
+        sink.register(WildlifeEntities.BAIKAL_OILFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("baikal_oilfish")));
+        sink.register(WildlifeEntities.LEAFY_SEADRAGON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("leafy_seadragon")));
+        sink.register(WildlifeEntities.LIVE_SHARKSUCKER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("live_sharksucker")));
+        sink.register(WildlifeEntities.OPAH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("opah")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

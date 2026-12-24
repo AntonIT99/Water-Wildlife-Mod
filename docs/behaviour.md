@@ -171,7 +171,8 @@ as `Hunting` says for each species, the prey notices in time and darts aside; th
 Everything it could eat nearby flees. One of a shoal lets its prey go when that would take it more than 11 blocks
 away from its leader.
 
-A species with a `Stun` stuns its prey before it takes it, with a shock or, as the orca, with a slap of its tail. Those close to
+A species with a `Stun` stuns its prey before it takes it, with a shock, with its tail as the orca and the common
+thresher, or with its saw as the largetooth sawfish. Those close to
 the prey are hit too. None of them can dart aside or flee until it is over. A giant only hunts where the way to its prey is clear for its whole body, and
 lets it go when that takes it more than three body lengths from its leader.
 

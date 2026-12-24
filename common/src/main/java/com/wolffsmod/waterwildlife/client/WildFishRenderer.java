@@ -103,6 +103,7 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
         float middle = fish.getBbHeight() / 2.0F;
         poseStack.translate(0.0F, middle, 0.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(-Mth.lerp(partialTick, fish.xRotO, fish.getXRot())));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(fish.roll()));
         poseStack.translate(0.0F, -middle, 0.0F);
         poseStack.scale(fish.sizeScale(), fish.sizeScale(), fish.sizeScale());
         poseStack.translate(0.0F, -RAISED, 0.0F);
