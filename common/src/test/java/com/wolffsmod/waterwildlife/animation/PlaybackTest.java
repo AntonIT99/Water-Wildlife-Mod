@@ -23,8 +23,8 @@ class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
-    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish", "european_lobster",
-        "european_spiny_lobster");
+    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "great_crested_newt", "noble_crayfish",
+        "european_lobster", "european_spiny_lobster");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
     /** They have no other movement than to feel about, with arms, spines or feelers. */

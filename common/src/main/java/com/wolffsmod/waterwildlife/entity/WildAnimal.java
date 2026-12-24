@@ -900,8 +900,9 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     protected AABB makeBoundingBox()
     {
+        // Vanilla's has the size at hand. To ask for it anew three times a tick was a tenth of what an animal costs.
         // A very long one always keeps the small box: its parts are hit in its place, and the game looks at every block of water inside the box.
-        return this.moving || biology().isHuge() ? getDimensions(getPose()).makeBoundingBox(position()) : outline();
+        return this.moving || biology().isHuge() ? super.makeBoundingBox() : outline();
     }
 
     /**
