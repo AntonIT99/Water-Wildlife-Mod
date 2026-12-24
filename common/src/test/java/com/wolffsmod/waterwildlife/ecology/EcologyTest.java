@@ -1498,4 +1498,25 @@ class EcologyTest
         assertTrue(Species.LEAFY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.LEAFY_SEADRAGON_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
         assertTrue(Species.COMMON_THRESHER_HABITAT.accepts(WaterKind.SEA, 0.5, 1000) && !Species.COMMON_THRESHER_HABITAT.accepts(WaterKind.SEA, 0.0, 1000));
     }
+
+    @Test
+    void famousFishLiveWhereTheyBelong()
+    {
+        Habitat carp = Species.COMMON_CARP_HABITAT;
+        assertTrue(carp.accepts(WaterKind.STILL, 0.8, 1000) && carp.accepts(WaterKind.RIVER, 0.8, 1000) && !carp.accepts(WaterKind.RIVER, 0.25, 1000));
+        Habitat pleco = Species.COMMON_PLECO_HABITAT;
+        assertTrue(pleco.accepts(WaterKind.RIVER, 0.95, 1000) && !pleco.accepts(WaterKind.RIVER, 0.8, 1000) && !pleco.accepts(WaterKind.COAST, 1.0, 1000));
+        Habitat sole = Species.COMMON_SOLE_HABITAT;
+        assertTrue(sole.accepts(WaterKind.COAST, 0.5, 1000) && sole.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(sole.accepts(WaterKind.SEA, 1.0, 1000) || sole.accepts(WaterKind.SEA, 0.25, 1000));
+        Habitat ragged = Species.SAND_TIGER_SHARK_HABITAT;
+        assertTrue(ragged.accepts(WaterKind.COAST, 0.5, 1000) && ragged.accepts(WaterKind.SEA, 1.0, 1000) && !ragged.accepts(WaterKind.SEA, 0.25, 1000));
+        for (Habitat reef : List.of(Species.ZEBRA_SHARK_HABITAT, Species.NORTHERN_RED_SNAPPER_HABITAT))
+            assertTrue(reef.accepts(WaterKind.SEA, 1.0, 1000) && !reef.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(Species.ZEBRA_SHARK_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        for (Habitat ocean : List.of(Species.OCEANIC_WHITETIP_SHARK_HABITAT, Species.ATLANTIC_BLUE_MARLIN_HABITAT, Species.TROPICAL_TWO_WING_FLYINGFISH_HABITAT, Species.PILOT_FISH_HABITAT))
+            assertTrue(ocean.accepts(WaterKind.DEEP_SEA, 1.0, 1000) && ocean.accepts(WaterKind.SEA, 0.75, 1000) && !ocean.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        for (Habitat deep : List.of(Species.BLOBFISH_HABITAT, Species.PACIFIC_BARRELEYE_HABITAT))
+            assertTrue(deep.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !deep.accepts(WaterKind.SEA, 0.5, 1000) && !deep.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+    }
 }

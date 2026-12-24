@@ -2616,6 +2616,175 @@ public class MoreSpecies
 
     public static final FieldNotes GREAT_SCALLOP_NOTES = new FieldNotes(0, 125, Food.PLANKTON);
 
+    /**
+     * FishBase, species 1450: mature at 25 to 36 cm, 129 cm and 40.1 kg the largest, most active at dusk and dawn; the length-weight
+     * relationship is that of the species. Wikipedia: in groups of five or more. Usual and usual longest length, that it moves about at any
+     * hour, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_CARP = new FishBiology("Cyprinus carpio", 50.0, 45.0, 15.0, 90.0, 0.01778, 2.95, 0.7, 6.0, 70.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.175, 0.14, FishBiology.ONE_COLOUR, null).withGiants(129.0).withHeaviest(40.1);
+
+    /** Warm, slow rivers and overgrown lakes. Wild ones are native only to the basins of the Black Sea, the Caspian Sea and the Aral Sea. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_CARP_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.7, WaterKind.SWAMP, 0.8), 0.6, 0.4, 1.25, 200, 2, 0.5, 10.0, 2, 5)
+        .nativeTo(Realm.EUROPE, Realm.SIBERIA);
+
+    public static final FieldNotes COMMON_CARP_NOTES = new FieldNotes(0, 29, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * Lengths include the spear. FishBase, species 216: commonly 290 cm, up to 500, females far larger than males; its length-weight
+     * relationship draws on related species. The greatest weight, 818 kg, is from Wikipedia, which also says that it mostly swims slower than
+     * 1.25 m per second. Usual and smallest length, fleeing speed, leaps and hunting are estimates. The sexes differ in size alone.
+     */
+    public static final FishBiology ATLANTIC_BLUE_MARLIN = new FishBiology("Makaira nigricans", 300.0, 270.0, 130.0, 400.0, 0.00427, 3.12, 0.4, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.09, 0.155, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.25, 0.015, 1.1, 0.5)).withGiants(500.0).withHeaviest(818.0).withLeap(0.3, 2.0);
+
+    /** The warm open Atlantic, far from the coast. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_BLUE_MARLIN_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 1.0), 0.5, 0.65, 1.5, 800, 10, 1.5, 40.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC).withAtMost(0.2);
+
+    public static final FieldNotes ATLANTIC_BLUE_MARLIN_NOTES = new FieldNotes(0, 1000, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * FishBase, species 14347: 30 cm the longest; its length-weight relationship is that of fish of this shape. Wikipedia: 600 to 1200 m
+     * deep, little muscle, a body slightly lighter than water, and it eats what drifts by. The famous photograph shows a relative that had burst
+     * on its way up; ours looks as it does in the deep. Usual and smallest length and speeds are estimates. No difference between the
+     * sexes is known.
+     */
+    public static final FishBiology BLOBFISH = new FishBiology("Psychrolutes marcidus", 26.0, 24.0, 8.0, 30.0, 0.00389, 3.12, 0.15, 1.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.33, 0.12, FishBiology.ONE_COLOUR, null);
+
+    /** The deep sea floor off south-eastern Australia and Tasmania. How plentiful it is, is an estimate. */
+    public static final Habitat BLOBFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.DEEP_SEA, 1.0), 0.8, 0.3, 0.7, 400, 20, 15.0, 120.0, 1, 1).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes BLOBFISH_NOTES = new FieldNotes(600, 1200, Food.CRUSTACEANS);
+
+    /**
+     * FishBase: 15 cm the longest, 16 to 1267 m deep; its length-weight relationship is that of fish of this shape. MBARI:
+     * hangs motionless at 600 to 800 m, its tube eyes turn inside a clear shield full of fluid, and it eats zooplankton, crustaceans and
+     * siphonophores among them. Usual and smallest length and speeds are estimates. No difference between the sexes is known.
+     */
+    public static final FishBiology PACIFIC_BARRELEYE = new FishBiology("Macropinna microstoma", 15.0, 12.0, 4.0, 15.0, 0.01122, 3.04, 0.3, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.DEEP,
+        SwimStyle.LURKING, 0.226, 0.186, FishBiology.ONE_COLOUR, null);
+
+    /** The deep open North Pacific, from the Bering Sea to Japan and Baja California. How plentiful it is, is an estimate. */
+    public static final Habitat PACIFIC_BARRELEYE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.6, 0.2, 0.75, 400, 20, 15.0, 120.0, 1, 1)
+        .nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.1);
+
+    public static final FieldNotes PACIFIC_BARRELEYE_NOTES = new FieldNotes(16, 1267, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 525: mature at 30 cm, commonly 35 and at most 70 without the tail fin, 3 kg the heaviest; usually alone, dug into sand
+     * or mud, and feeds at night. The length-weight relationship is that of the species. Usual and usual longest length and speeds are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_SOLE = new FishBiology("Solea solea", 35.0, 32.0, 10.0, 55.0, 0.00661, 3.08, 0.5, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING,
+        0.37, 0.025, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.FLATFISH).withGiants(70.0).withHeaviest(3.0);
+
+    /** Sand and mud from Trondheim to Senegal and in the Mediterranean, at 8 to 24 degrees, mostly 10 to 60 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_SOLE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0), 0.85, 0.35, 0.9, 200, 3, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes COMMON_SOLE_NOTES = new FieldNotes(0, 150, Food.WORMS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 875: mature at 180 to 226 cm, commonly 270, at most 400, 167.4 kg the heaviest, born at 60 to 65 cm. Cruises at
+     * 0.6 to 0.7 m per second (Papastamatiou et al. 2018). Alone, slow and bold, active day and night; it has bitten people, so ours warns as the
+     * other large sharks do. Usual and usual longest length, fleeing speed and hunting are estimates. The sexes look alike.
+     */
+    public static final FishBiology OCEANIC_WHITETIP_SHARK = new FishBiology("Carcharhinus longimanus", 220.0, 210.0, 90.0, 300.0, 0.00562, 3.06, 0.3, 2.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.ROVING, 0.142, 0.108, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.6, 0.5)).withGiants(400.0).withHeaviest(167.4).withDefence(Defence.WARNS);
+
+    /** The open ocean from 18 degrees up, near the surface, seldom near land. How plentiful it is, is an estimate. */
+    public static final Habitat OCEANIC_WHITETIP_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 1.0), 0.6, 0.7, 1.5, 600, 10, 1.0, 40.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.15);
+
+    public static final FieldNotes OCEANIC_WHITETIP_SHARK_NOTES = new FieldNotes(0, 1082, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * FishBase, species 747: mature at 220 to 230 cm, commonly 250, at most 330, 158.8 kg the heaviest; its length-weight relationship is that
+     * of the family. Wikipedia: born at 1 m, feeds at night on fish, a quarter to half its own length, and is slow and placid; no death is known,
+     * but bites of the provoked are. Usual longest length and speeds are estimates. It can hover on swallowed air, which ours does not. The sexes look alike.
+     */
+    public static final FishBiology SAND_TIGER_SHARK = new FishBiology("Carcharias taurus", 240.0, 230.0, 100.0, 300.0, 0.00741, 2.99, 0.2, 1.6, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.ROVING, 0.132, 0.083, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.4, 0.01, 0.5, 0.5)).withGiants(330.0).withHeaviest(158.8).withDefence(Defence.BITES);
+
+    /** Sandy coasts, rocks and reefs of temperate and warm seas, usually 15 to 25 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat SAND_TIGER_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.5, 0.45, 1.1, 400, 4, 1.5, 60.0, 1, 3)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.15);
+
+    public static final FieldNotes SAND_TIGER_SHARK_NOTES = new FieldNotes(1, 191, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Longest 246 cm; the 354 cm FishBase, species 5374, gives as possible were never confirmed. Hatched at 20 to 26 cm, females mature from
+     * 170. FishBase: its length-weight relationship is that of fish of this shape; sluggish by day, probably nocturnal, may bite when provoked.
+     * The dark young with pale stripes turn spotted between 50 and 90 cm (Florida Museum). Usual length, speeds and the share of the young are
+     * estimates. It eats small fish too, but ours does not hunt. The sexes look alike.
+     */
+    public static final FishBiology ZEBRA_SHARK = new FishBiology("Stegostoma tigrinum", 200.0, 185.0, 80.0, 246.0, 0.00389, 3.12, 0.3, 1.8, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.132, 0.019, FishBiology.ONE_COLOUR, null).withDefence(Defence.BITES).withYoungColours(70.0, 25.0, 6);
+
+    /** Sand, rubble and coral from the Red Sea and East Africa to Fiji, usually 5 to 30 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat ZEBRA_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8), 0.6, 0.8, 1.5, 400, 3, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).withAtMost(0.12).over(Ground.CORAL, Ground.SOFT);
+
+    public static final FieldNotes ZEBRA_SHARK_NOTES = new FieldNotes(0, 90, Food.MOLLUSCS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase, species 1032: commonly 20 cm, at most 30; its length-weight relationship is that of the family. Lives in schools at the
+     * surface, eats plankton, and swordfish and tunas eat it. Flying fish glide at 10 to 20 m per second for up to 400 m (Davenport 1994); ours
+     * only leaps. How many leap and how high, smallest length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology TROPICAL_TWO_WING_FLYINGFISH = new FishBiology("Exocoetus volitans", 20.0, 20.0, 8.0, 30.0, 0.00646, 3.04, 1.5, 12.0, FishBiology.NEVER_SOLITARY, 20,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.128, 0.152, FishBiology.ONE_COLOUR, null).withLeap(0.8, 1.5);
+
+    /** The surface of all warm oceans, near the coast and far from it, and of the western Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat TROPICAL_TWO_WING_FLYINGFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.9, 0.65, 1.5, 300, 4,
+        0.3, 4.0, 6, 16).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes TROPICAL_TWO_WING_FLYINGFISH_NOTES = new FieldNotes(0, 20, Food.PLANKTON, Food.CRUSTACEANS);
+
+    /**
+     * Wikipedia: 60 to 70 cm at most. FishBase, species 998: the length-weight relationship draws on its family; it follows sharks, rays and
+     * turtles and eats their scraps and parasites, small fish and invertebrates. Ours does not follow anybody yet. Usual and usual longest
+     * length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology PILOT_FISH = new FishBiology("Naucrates ductor", 35.0, 32.0, 12.0, 60.0, 0.01413, 2.93, 1.2, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.146, 0.132, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+
+    /** The surface of all warm and lukewarm oceans. How plentiful it is, is an estimate. */
+    public static final Habitat PILOT_FISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 1.0), 0.7, 0.6, 1.5, 400, 6, 0.5, 20.0, 3, 6)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes PILOT_FISH_NOTES = new FieldNotes(0, 300, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 1423: mature at 39 cm, commonly 60, at most 100, 22.8 kg the heaviest; the length-weight relationship is that of
+     * the species. It eats fish, shrimps, crabs, worms and squid, so ours does not hunt. Young ones have a dark spot on the flank up to about 35 cm,
+     * which ours lack. Usual and usual longest length, that it is active day and night, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology NORTHERN_RED_SNAPPER = new FishBiology("Lutjanus campechanus", 50.0, 48.0, 18.0, 85.0, 0.01479, 2.96, 0.7, 6.5, 70.0, 6, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.137, FishBiology.ONE_COLOUR, null).withGiants(100.0).withHeaviest(22.8);
+
+    /** Rocky bottoms and reefs of the Gulf of Mexico and the coast of the United States, usually 30 to 130 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat NORTHERN_RED_SNAPPER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.8, 0.7, 1.5, 300, 6, 3.0,
+        60.0, 2, 5).nativeTo(Realm.WESTERN_ATLANTIC).over(Ground.ROCK, Ground.CORAL);
+
+    public static final FieldNotes NORTHERN_RED_SNAPPER_NOTES = new FieldNotes(10, 190, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * FishBase, species 3057: 28 cm in total length, 25 without the tail fin; the 50 cm others give contradict it.
+     * The length-weight relationship is that of the species. It can breathe air, but does not have to, so ours does not. Smithsonian's National
+     * Zoo: active mainly at night. Usual and smallest length and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_PLECO = new FishBiology("Hypostomus plecostomus", 28.0, 22.0, 8.0, 28.0, 0.01905, 2.95, 0.5, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.215, 0.015, FishBiology.ONE_COLOUR, null);
+
+    /** Quiet lower rivers with muddy ground, and swamps, from the Oyapock to the Essequibo. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_PLECO_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8), 0.8, 0.9, 1.7, 60, 1, 0.5, 8.0, 1, 2)
+        .nativeTo(Realm.SOUTH_AMERICA);
+
+    public static final FieldNotes COMMON_PLECO_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.CRUSTACEANS);
+
     MoreSpecies()
     {}
 }

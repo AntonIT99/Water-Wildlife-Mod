@@ -82,6 +82,9 @@
     "asp": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_blue_marlin": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_blue_tang": {
       "trigger": "minecraft:impossible"
     },
@@ -215,6 +218,9 @@
       "trigger": "minecraft:impossible"
     },
     "blind_gudgeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "blobfish": {
       "trigger": "minecraft:impossible"
     },
     "bloodfin_tetra": {
@@ -352,6 +358,9 @@
     "common_bream": {
       "trigger": "minecraft:impossible"
     },
+    "common_carp": {
+      "trigger": "minecraft:impossible"
+    },
     "common_cuttlefish": {
       "trigger": "minecraft:impossible"
     },
@@ -382,6 +391,9 @@
     "common_pandora": {
       "trigger": "minecraft:impossible"
     },
+    "common_pleco": {
+      "trigger": "minecraft:impossible"
+    },
     "common_prawn": {
       "trigger": "minecraft:impossible"
     },
@@ -389,6 +401,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_rudd": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_sole": {
       "trigger": "minecraft:impossible"
     },
     "common_stingray": {
@@ -913,10 +928,16 @@
     "northern_pike": {
       "trigger": "minecraft:impossible"
     },
+    "northern_red_snapper": {
+      "trigger": "minecraft:impossible"
+    },
     "nurse_shark": {
       "trigger": "minecraft:impossible"
     },
     "ocean_sunfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "oceanic_whitetip_shark": {
       "trigger": "minecraft:impossible"
     },
     "ocellaris_clownfish": {
@@ -947,6 +968,9 @@
       "trigger": "minecraft:impossible"
     },
     "oscar": {
+      "trigger": "minecraft:impossible"
+    },
+    "pacific_barreleye": {
       "trigger": "minecraft:impossible"
     },
     "pacific_cod": {
@@ -980,6 +1004,9 @@
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
+      "trigger": "minecraft:impossible"
+    },
+    "pilot_fish": {
       "trigger": "minecraft:impossible"
     },
     "pineconefish": {
@@ -1109,6 +1136,9 @@
       "trigger": "minecraft:impossible"
     },
     "salema": {
+      "trigger": "minecraft:impossible"
+    },
+    "sand_tiger_shark": {
       "trigger": "minecraft:impossible"
     },
     "sardine_cichlid": {
@@ -1297,6 +1327,9 @@
     "tripodfish": {
       "trigger": "minecraft:impossible"
     },
+    "tropical_two_wing_flyingfish": {
+      "trigger": "minecraft:impossible"
+    },
     "tub_gurnard": {
       "trigger": "minecraft:impossible"
     },
@@ -1391,6 +1424,9 @@
       "trigger": "minecraft:impossible"
     },
     "zebra_mbuna": {
+      "trigger": "minecraft:impossible"
+    },
+    "zebra_shark": {
       "trigger": "minecraft:impossible"
     },
     "zebrafish": {

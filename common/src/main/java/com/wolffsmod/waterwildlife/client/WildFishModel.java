@@ -36,14 +36,16 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
     private final ResourceLocation youngTexture;
     private final Map<ColourVariant, ResourceLocation> variantTextures = new HashMap<>();
     private final ResourceLocation id;
+    private final boolean clearSkin;
     private final ClipSet clips;
     private final float[] pose;
     /** The bones of the clips. GeckoLib may not have loaded them yet when this is built. */
     private GeoBone @Nullable [] bones;
 
-    WildFishModel(ResourceLocation id, ResourceManager resources)
+    WildFishModel(ResourceLocation id, ResourceManager resources, boolean clearSkin)
     {
         super(id);
+        this.clearSkin = clearSkin;
         this.id = id;
         this.maleTexture = buildFormattedTexturePath(id.withSuffix("_male"));
         this.youngTexture = buildFormattedTexturePath(id.withSuffix("_young"));
@@ -75,11 +77,11 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
     }
 
-    /** One can see through a jellyfish. Blending costs more than cutting out, so all others do without. */
+    /** One can see through a jellyfish and through some skins. Blending costs more than cutting out, so all others do without. */
     @Override
     public RenderType getRenderType(T fish, ResourceLocation texture)
     {
-        return fish.biology().isJellyfish() ? RenderType.entityTranslucent(texture) : super.getRenderType(fish, texture);
+        return this.clearSkin || fish.biology().isJellyfish() ? RenderType.entityTranslucent(texture) : super.getRenderType(fish, texture);
     }
 
     @Override

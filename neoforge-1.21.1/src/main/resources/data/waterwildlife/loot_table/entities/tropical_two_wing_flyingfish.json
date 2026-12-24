@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "waterwildlife:tropical_two_wing_flyingfish"
+        }
+      ]
+    }
+  ]
+}

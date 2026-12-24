@@ -1211,4 +1211,21 @@ class FishBiologyTest
         assertTrue(Species.MEGAMOUTH_SHARK.isHuge() && Species.MEGAMOUTH_SHARK.isSpared());
         assertFalse(Species.COMMON_THRESHER.isHuge() || Species.GIANT_OARFISH.isHuge());
     }
+
+    /** Weights follow the length-weight relationships of FishBase, and none exceeds the heaviest on record. */
+    @Test
+    void famousFishWeighWhatTheyShould()
+    {
+        assertEquals(1.83, Species.COMMON_CARP.massKilograms(50.0), 0.05);
+        assertEquals(0.376, Species.COMMON_SOLE.massKilograms(35.0), 0.01);
+        assertEquals(2.71, Species.NORTHERN_RED_SNAPPER.massKilograms(60.0), 0.06);
+        assertEquals(61.8, Species.OCEANIC_WHITETIP_SHARK.massKilograms(200.0), 1.5);
+        // Grown ones mostly weigh 91 to 159 kg.
+        assertEquals(109.5, Species.SAND_TIGER_SHARK.massKilograms(250.0), 3.0);
+        assertTrue(Species.COMMON_CARP.massKilograms(129.0) < 40.2);
+        assertTrue(Species.COMMON_SOLE.massKilograms(70.0) < 3.1);
+        assertTrue(Species.ATLANTIC_BLUE_MARLIN.massKilograms(500.0) < 819.0);
+        assertTrue(Species.OCEANIC_WHITETIP_SHARK.massKilograms(400.0) < 168.0);
+        assertTrue(Species.NORTHERN_RED_SNAPPER.massKilograms(100.0) < 22.9);
+    }
 }

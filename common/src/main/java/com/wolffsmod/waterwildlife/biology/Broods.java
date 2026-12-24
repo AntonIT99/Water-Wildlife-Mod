@@ -974,6 +974,30 @@ public final class Broods
         estimated(broods, "giant_isopod", SpawningPlace.BOTTOM, 5.00);
         // Sheds eggs and sperm into the water. The age is an estimate.
         estimated(broods, "great_scallop", SpawningPlace.OPEN_WATER, 2.50);
+        // FishBase tm=1-3; spawns in shallow, weedy margins.
+        published(broods, "common_carp", SpawningPlace.PLANTS, 2.00);
+        // FishBase tells neither; it spawns in the open sea, and the age is an estimate.
+        guessed(broods, "atlantic_blue_marlin", SpawningPlace.OPEN_WATER, 3.00);
+        // Nothing is published for it; relatives guard their eggs on the deep sea floor.
+        guessed(broods, "blobfish", SpawningPlace.BOTTOM, 5.00);
+        // FishBase: lays eggs; the larvae drift. Its age is an estimate.
+        estimated(broods, "pacific_barreleye", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: mature after 3 to 5 years, spawns in shallow coastal water, and the larvae drift.
+        published(broods, "common_sole", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase tm=7. It bears live young, so no place is told.
+        guessed(broods, "oceanic_whitetip_shark", SpawningPlace.OPEN_WATER, 7.00);
+        // Wikipedia: males at 5 to 7 years, females at 7 to 10. It bears live young, so no place is told.
+        guessed(broods, "sand_tiger_shark", SpawningPlace.OPEN_WATER, 7.00);
+        // FishBase: lays large egg cases, which end up on the bottom. Its age is an estimate.
+        estimated(broods, "zebra_shark", SpawningPlace.BOTTOM, 7.00);
+        // FishBase: planktonic eggs, resilience under 15 months. Its age is an estimate.
+        estimated(broods, "tropical_two_wing_flyingfish", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: pelagic eggs, resilience under 15 months. Its age is an estimate.
+        estimated(broods, "pilot_fish", SpawningPlace.OPEN_WATER, 1.00);
+        // Florida Museum: mature at 2 years; FishBase tm=2-4.5. The eggs drift.
+        published(broods, "northern_red_snapper", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: eggs on smooth rocks, guarded. Its age is an estimate.
+        estimated(broods, "common_pleco", SpawningPlace.ROCK, 2.00);
         return Map.copyOf(broods);
     }
 }

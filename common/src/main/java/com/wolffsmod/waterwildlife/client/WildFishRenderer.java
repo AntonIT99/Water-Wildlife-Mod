@@ -40,7 +40,16 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
 
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id)
     {
-        super(context, new WildFishModel<>(id, context.getResourceManager()));
+        this(context, id, false);
+    }
+
+    /**
+     * @param clearSkin
+     *            whether its texture has pixels one can see through, as the head of the barreleye does
+     */
+    public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id, boolean clearSkin)
+    {
+        super(context, new WildFishModel<>(id, context.getResourceManager(), clearSkin));
         this.shadowRadius = SHADOW_RADIUS;
     }
 

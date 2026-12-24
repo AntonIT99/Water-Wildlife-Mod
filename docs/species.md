@@ -463,6 +463,18 @@
 | Snow crab, *Chionoecetes opilio* | Soft ground of icy and cold northern seas | 4–14 cm of width, rarely to 16.5, mostly around 9 | Alone or in twos and threes |
 | Giant isopod, *Bathynomus giganteus* | Floor of the deep sea in warm climates of the western Atlantic | 12–36 cm, rarely to 50, mostly around 27 | Alone or in twos |
 | Great scallop, *Pecten maximus* | Sandy coasts and seas of cold to lukewarm climates in Europe | 6–15 cm, rarely to 17, mostly around 11 | In groups of up to four |
+| Common carp, *Cyprinus carpio* | Lakes, swamps and slow rivers of temperate and warm climates, from 2 m of depth | 15–90 cm, rarely to 129, mostly around 45 | Groups of 2–5 near the bottom, day and night |
+| Atlantic blue marlin, *Makaira nigricans* | Warm open and deep sea of the Atlantic | 130–400 cm, rarely to 500, mostly around 270, with the spear | Alone near the surface by day; hunts fish and squid, and leaps |
+| Blobfish, *Psychrolutes marcidus* | Floor of the deep sea off southern Australia | 8–30 cm, mostly around 24 | Alone on the bottom, hardly moves |
+| Pacific barreleye, *Macropinna microstoma* | Deep sea of the North Pacific | 4–15 cm, mostly around 12 | Alone, hangs still far below the surface |
+| Common sole, *Solea solea* | Coasts and seas of temperate and lukewarm oceans | 10–55 cm, rarely to 70, mostly around 32 | Alone; a flatfish that lies on the bottom by day and is active at night |
+| Oceanic whitetip shark, *Carcharhinus longimanus* | Warm open and deep sea of all oceans | 90–300 cm, rarely to 400, mostly around 210 | Alone near the surface; hunts fish and squid. Never stops swimming; warns like the great white shark |
+| Sand tiger shark, *Carcharias taurus* | Coasts and seas, temperate to warm | 100–300 cm, rarely to 330, mostly around 230 | Alone or in twos and threes near the bottom; hunts fish. Never stops swimming; bites if hurt |
+| Zebra shark, *Stegostoma tigrinum* | Warm coasts and reefs of the Indo-Pacific and the Red Sea | 80–246 cm, mostly around 185; now and then a striped young one from 25 cm | Alone near the bottom, active at night; bites if hurt |
+| Tropical two-wing flyingfish, *Exocoetus volitans* | Lukewarm and warm seas of all oceans | 8–30 cm, mostly around 20 | Shoals just below the surface; most leap out of the water when startled |
+| Pilot fish, *Naucrates ductor* | Lukewarm and warm open and deep seas of all oceans | 12–60 cm, rarely to 70, mostly around 32 | Small groups near the surface |
+| Northern red snapper, *Lutjanus campechanus* | Lukewarm and warm sea of the western Atlantic, over rock and reefs | 18–85 cm, rarely to 100, mostly around 48 | Groups of 2–5 near the bottom; the largest alone |
+| Common pleco, *Hypostomus plecostomus* | Rivers and swamps of tropical South America | 8–28 cm, mostly around 22 | Alone or in twos on the bottom, active at night |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

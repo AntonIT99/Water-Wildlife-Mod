@@ -8,7 +8,8 @@ build converts the mesh to the form GeckoLib reads, and `MeshModelFactory` turns
 - Model at real size, 16 units to the block: a 25 cm perch is 4 units long. The game scales it for
   smaller and larger individuals, so state the length it was built at in the species' `FishBiology`.
 - Detail comes from the texture, not from scaling. A texture may have any resolution, whatever the size
-  of the model. Pixels are either opaque or fully transparent. Only jellyfish (`BodyPlan.JELLYFISH`) may have clear ones.
+  of the model. Pixels are either opaque or fully transparent. Only jellyfish (`BodyPlan.JELLYFISH`) and species whose renderer is
+  registered with `clearSkin` in `WildlifeClient`, as the head of the barreleye, may have clear ones (alpha 26 to 249).
 - A mesh belongs directly in the bone that moves it.
 - Every face is shaded flat, as on Minecraft's own models.
 - A fish shorter than 32 pixels on the screen is drawn with a simpler skin of about a third of the faces.

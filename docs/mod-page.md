@@ -476,6 +476,18 @@ machines: just vanilla waters that feel alive.
 | Snow crab, *Chionoecetes opilio* | Cold northern seas, on mud and sand | 4–16.5 cm of width |
 | Giant isopod, *Bathynomus giganteus* | Deep western Atlantic | 12–50 cm |
 | Great scallop, *Pecten maximus* | Sandy ground of the eastern Atlantic | 6–17 cm |
+| Common carp, *Cyprinus carpio* | Lakes, swamps and slow rivers, temperate to warm, near the bottom | 15–129 cm |
+| Atlantic blue marlin, *Makaira nigricans* | Warm open and deep sea of the Atlantic, near the surface | 130–500 cm |
+| Blobfish, *Psychrolutes marcidus* | Deep sea off southern Australia, on the bottom | 8–30 cm |
+| Pacific barreleye, *Macropinna microstoma* | Deep sea of the North Pacific | 4–15 cm |
+| Common sole, *Solea solea* | Temperate and lukewarm coasts and seas, on the bottom, at night | 10–70 cm |
+| Oceanic whitetip shark, *Carcharhinus longimanus* | Warm open and deep sea of all oceans | 90–400 cm |
+| Sand tiger shark, *Carcharias taurus* | Temperate to warm coasts and seas, near the bottom | 100–330 cm |
+| Zebra shark, *Stegostoma tigrinum* | Warm coasts and reefs of the Indo-Pacific, near the bottom, at night | 25–246 cm |
+| Tropical two-wing flyingfish, *Exocoetus volitans* | Lukewarm and warm seas of all oceans, at the surface | 8–30 cm |
+| Pilot fish, *Naucrates ductor* | Lukewarm and warm open seas of all oceans | 12–70 cm |
+| Northern red snapper, *Lutjanus campechanus* | Lukewarm and warm western Atlantic, over rock and reefs | 18–100 cm |
+| Common pleco, *Hypostomus plecostomus* | Warm rivers and swamps of South America, on the bottom, at night | 8–28 cm |
 
 More are on the way.
 
