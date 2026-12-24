@@ -175,7 +175,7 @@ public abstract class WildFish extends WildAnimal
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
         {
             // One that finds no ground to dig in has to swim on.
-            case CRUISING, BURROWING -> biology().isHuge() ? new RoamGoal(this) : new CruiseGoal(this);
+            case CRUISING, BURROWING -> needsOpenWater() ? new RoamGoal(this) : new CruiseGoal(this);
             case ROVING -> new RoveGoal(this);
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
@@ -205,6 +205,12 @@ public abstract class WildFish extends WildAnimal
     private boolean isWhale()
     {
         return biology().body() == BodyPlan.WHALE;
+    }
+
+    /** A manatee squeaks, which among the voices of the game comes closest to a dolphin's. */
+    private boolean isMammal()
+    {
+        return isWhale() || biology().body() == BodyPlan.MANATEE;
     }
 
     // ---- shoaling
@@ -465,7 +471,7 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected void handleAirSupply(int air)
     {
-        if (biology().body().walksOnLand() || isWhale())
+        if (biology().body().walksOnLand() || biology().body().hasLungs())
             setAirSupply(getMaxAirSupply());
         else
             super.handleAirSupply(air);
@@ -561,7 +567,7 @@ public abstract class WildFish extends WildAnimal
             return SoundEvents.TURTLE_EGG_CRACK;
         if (biology().body() == BodyPlan.NEWT)
             return SoundEvents.FROG_HURT;
-        return biology().body().isCephalopod() ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isWhale() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
+        return biology().body().isCephalopod() ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isMammal() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
@@ -571,7 +577,7 @@ public abstract class WildFish extends WildAnimal
             return SoundEvents.TURTLE_EGG_BREAK;
         if (biology().body() == BodyPlan.NEWT)
             return SoundEvents.FROG_DEATH;
-        return biology().body().isCephalopod() ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isWhale() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
+        return biology().body().isCephalopod() ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isMammal() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
     }
 
     /** A dolphin's voice for a whale, but as deep as the game allows. */

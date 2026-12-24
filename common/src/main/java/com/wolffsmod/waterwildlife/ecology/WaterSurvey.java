@@ -4,7 +4,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -113,6 +116,41 @@ public record WaterSurvey(List<Column> columns, double landTemperature, double s
     {
         return this.columns.stream().filter(column -> Math.abs(column.x() - x) <= NEAR && Math.abs(column.z() - z) <= NEAR && y <= column.surface() + 1 && y >= column.surface() - column.depth() - 1)
             .min(Comparator.comparingInt(column -> Math.abs(column.x() - x) + Math.abs(column.z() - z))).orElse(null);
+    }
+
+    /** The columns that are deep enough for a species, and wide enough around if it needs that. */
+    public List<Column> suitable(Habitat habitat)
+    {
+        List<Column> deep = this.columns.stream().filter(column -> column.depth() >= habitat.minWaterDepth()).toList();
+        int side = (habitat.room() + STEP - 1) / STEP;
+        if (side <= 1)
+            return deep;
+        // A stream that only touches this region counts as narrow. The next one has the rest of it, and looks for itself.
+        Map<Place, Column> open = new HashMap<>();
+        for (Column column : deep)
+            if (column.kind() != WaterKind.CAVE)
+                open.put(new Place(column.x(), column.z()), column);
+        Set<Column> wide = new LinkedHashSet<>();
+        for (Column corner : deep)
+        {
+            List<Column> square = new ArrayList<>(side * side);
+            for (int i = 0; i < side * side; i++)
+            {
+                Column column = open.get(new Place(corner.x() + i % side * STEP, corner.z() + i / side * STEP));
+                if (column == null || column.surface() != corner.surface())
+                    break;
+                square.add(column);
+            }
+            if (square.size() == side * side)
+                wide.addAll(square);
+        }
+        return List.copyOf(wide);
+    }
+
+    /** Whether one that needs room finds it in this kind of water. Others are not asked: they come from next door if it is too shallow. */
+    public boolean hasRoom(Habitat habitat, WaterKind kind)
+    {
+        return habitat.room() == 0 || suitable(habitat).stream().anyMatch(column -> column.kind() == kind);
     }
 
     /** Surface in blocks. */

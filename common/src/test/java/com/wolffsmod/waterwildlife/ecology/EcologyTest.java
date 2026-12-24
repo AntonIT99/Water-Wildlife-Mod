@@ -301,6 +301,25 @@ class EcologyTest
     }
 
     @Test
+    void aLongAnimalOfRiversIsOnlyWhereTheyAreWideAndDeep()
+    {
+        Fish dolphin = new Fish("dolphin", new Habitat(Guild.GIANT, Map.of(WaterKind.RIVER, 1.0, WaterKind.COAST, 1.0), 1.0, 0.0, 1.0, 100, 3, 0.5, 8.0, 1, 1).inWaterAsWideAs(12));
+        WaterSurvey stream = filled(0, 0, 4, 6, WaterKind.RIVER, 63);
+        WaterSurvey river = filled(0, 0, 4, 7, WaterKind.RIVER, 63);
+        assertEquals(List.of(), stream.suitable(dolphin.habitat()));
+        assertEquals(stream.columns().size(), stream.suitable(PIKE.habitat()).size(), "a pike gets along in a stream");
+        assertEquals(Set.copyOf(river.columns()), Set.copyOf(river.suitable(dolphin.habitat())));
+
+        List<WaterSurvey.Column> withShallowBank = new ArrayList<>(river.columns());
+        filled(0, 0, 7, 12, WaterKind.RIVER, 63).columns().forEach(column -> withShallowBank.add(new WaterSurvey.Column(column.x(), column.z(), 63, 2, WaterKind.RIVER)));
+        assertEquals(river.columns().size(), new WaterSurvey(withShallowBank, 0.8, 0.5).suitable(dolphin.habitat()).size());
+
+        List<Fish> all = List.of(PERCH, dolphin);
+        assertEquals(Set.of(PERCH), Stock.of(1L, 0, 0, stream, Realms.MIXED, all).keySet());
+        assertEquals(Set.of(PERCH, dolphin), Stock.of(1L, 0, 0, river, Realms.MIXED, all).keySet());
+    }
+
+    @Test
     void aRiverMixesWithTheSeaOnlyAtItsMouth()
     {
         List<WaterSurvey.Column> all = new ArrayList<>();

@@ -41,9 +41,12 @@ import java.util.Set;
  *            what it prefers below or around it, any of them. Empty if it does not care
  * @param run
  *            when it climbs rivers to spawn
+ * @param room
+ *            how wide open water of its least depth has to be in both directions, in blocks. 0 for all that get along in a narrow
+ *            stream. An animal with a claim to room also looks for clear water with its whole body when it swims
  */
 public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
-    int minGroup, int maxGroup, Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run)
+    int minGroup, int maxGroup, Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run, int room)
 {
     /** How plentiful a species that lives in rivers and on coasts is where they meet, compared with either. An estimate, as is the next. */
     private static final double AT_HOME_IN_MOUTHS = 1.5;
@@ -62,36 +65,42 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
     public Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
         int minGroup, int maxGroup)
     {
-        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0, Set.of(), Run.NONE);
+        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0, Set.of(), Run.NONE, 0);
     }
 
-    private Habitat with(Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run)
+    private Habitat with(Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run, int room)
     {
         return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
-            this.maxGroup, realms, largestShare, grounds, run);
+            this.maxGroup, realms, largestShare, grounds, run, room);
     }
 
     public Habitat nativeTo(Realm... realms)
     {
-        return with(Set.of(realms), this.largestShare, this.grounds, this.run);
+        return with(Set.of(realms), this.largestShare, this.grounds, this.run, this.room);
     }
 
     /** The same habitat, but it never makes up more than this part of its guild. */
     public Habitat withAtMost(double share)
     {
-        return with(this.realms, share, this.grounds, this.run);
+        return with(this.realms, share, this.grounds, this.run, this.room);
     }
 
     /** The same habitat, preferably over such ground. It still lives elsewhere, but fewer do. */
     public Habitat over(Ground... grounds)
     {
-        return with(this.realms, this.largestShare, Set.of(grounds), this.run);
+        return with(this.realms, this.largestShare, Set.of(grounds), this.run, this.room);
     }
 
     /** The same habitat, but most are in fresh water only during their run. */
     public Habitat climbingIn(Run run)
     {
-        return with(this.realms, this.largestShare, this.grounds, run);
+        return with(this.realms, this.largestShare, this.grounds, run, this.room);
+    }
+
+    /** The same habitat, but only where deep water is at least this wide, for long animals that rivers have. */
+    public Habitat inWaterAsWideAs(int blocks)
+    {
+        return with(this.realms, this.largestShare, this.grounds, this.run, blocks);
     }
 
     /** The same habitat, but it is also known to live where rivers meet the sea. One of rivers and coasts need not say so. */
@@ -101,7 +110,7 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
         waters.putAll(this.abundance);
         waters.put(WaterKind.ESTUARY, abundance);
         return new Habitat(this.guild, waters, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup, this.maxGroup,
-            this.realms, this.largestShare, this.grounds, this.run);
+            this.realms, this.largestShare, this.grounds, this.run, this.room);
     }
 
     public boolean likes(Set<Ground> ground)

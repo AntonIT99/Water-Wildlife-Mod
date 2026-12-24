@@ -453,8 +453,7 @@ public final class WildlifeSpawner
     {
         Habitat habitat = species.habitat();
         // Chosen among those where it lives: beside a lake, a small cave would hardly ever be drawn.
-        List<WaterSurvey.Column> columns = region.survey.columns().stream()
-            .filter(column -> column.depth() >= habitat.minWaterDepth() && region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species)).toList();
+        List<WaterSurvey.Column> columns = region.survey.suitable(habitat).stream().filter(column -> region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species)).toList();
         if (columns.isEmpty())
             return null;
         RandomSource random = level.random;
@@ -535,7 +534,7 @@ public final class WildlifeSpawner
             BlockPos pos = fish.blockPosition();
             if (!level.isPositionEntityTicking(pos) || !level.getFluidState(pos).is(FluidTags.WATER) || !level.noCollision(fish))
                 continue;
-            if (species.biology().isHuge() && !findCourse(fish, random))
+            if (fish.needsOpenWater() && !findCourse(fish, random))
                 continue;
             group = NaturalSpawn.prepare(fish, level, group);
             // The place was measured for a fish of the length the model has. A giant may not fit into it.

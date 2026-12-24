@@ -190,6 +190,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         return length() / CENTIMETRES;
     }
 
+    /** Whether it swims only where the water has room for its whole body, and not just for the box in its middle. */
+    public boolean needsOpenWater()
+    {
+        return biology().isHuge() || species().habitat().room() > 0;
+    }
+
     /** How much room it takes up from front to back, in blocks. */
     public double bodyLength()
     {

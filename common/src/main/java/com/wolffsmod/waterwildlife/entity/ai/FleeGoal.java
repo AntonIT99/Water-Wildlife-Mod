@@ -86,7 +86,7 @@ public class FleeGoal extends Goal
         // After every search, not only a failed one: in a tight pond the way found may end where it began.
         this.untilSearch = adjustedTickDelay(SEARCH_INTERVAL + this.fish.getRandom().nextInt(SEARCH_INTERVAL));
         Tank tank = this.fish.tank();
-        if (tank == null && this.fish.biology().isHuge())
+        if (tank == null && this.fish.needsOpenWater())
         {
             this.untilSearch = adjustedTickDelay(SEARCH_INTERVAL_OF_HUGE);
             Vec3 way = OpenWater.findWay(this.fish, threat);

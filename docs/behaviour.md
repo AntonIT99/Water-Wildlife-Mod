@@ -102,6 +102,8 @@ is itself again five seconds after the danger is over. That keeps no hunter off 
 shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
 no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
 A `NEWT` is spared too, breathes air and walks on land in the same way.
+A `MANATEE` is spared as well, beats its paddle up and down and breathes through the nostrils on its snout with `AirGoal`, like a turtle. On land it lies
+helpless without suffocating.
 
 A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
 `SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
@@ -143,6 +145,12 @@ again every ten seconds, but it does not drown: a player's building should not k
 
 A whale (`BodyPlan.WHALE`, set by `withBlow`) breathes through the hole on its head instead: it rises while it swims on, blows three to five times and
 dives (`BlowGoal`). `biology/Blow` says where the hole is, how high the blow rises and whether it leans forwards and to the left.
+
+## Long animals in rivers
+
+River dolphins and manatees are not huge, but too long for a brook. `Habitat.inWaterAsWideAs` says how wide deep water has to be in both directions. The
+spawner sets them down only there, turned so that they lie in the water from snout to tail, and a region without such water has none. They swim as giants do
+(`WildAnimal.needsOpenWater`): to places that their whole body reaches, without looking for a path.
 
 ## Giants
 

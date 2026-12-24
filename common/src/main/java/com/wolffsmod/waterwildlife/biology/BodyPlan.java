@@ -30,6 +30,11 @@ public enum BodyPlan
      */
     WHALE(1.0, BodyPlan.NEAR_THE_FRONT),
     /**
+     * A manatee: beats a flat paddle up and down, raises its snout into the air to breathe through the nostrils on it, and lies helpless but does not
+     * suffocate on land. Killing one yields nothing and no angler gets one, because manatees are protected.
+     */
+    MANATEE(1.0, BodyPlan.NEAR_THE_FRONT),
+    /**
      * Its length is the width of its disc, as rays are measured. It turns about a point near the hind edge of the disc. The extent covers the disc and
      * the thick part of the tail, for nobody hits the thin whip behind it. A sting on the tail is `venom`, for whoever steps on it.
      */
@@ -103,7 +108,7 @@ public enum BodyPlan
     /** Whether players get nothing for its death, and a rod does not catch it. */
     public boolean isSpared()
     {
-        return this == TURTLE || this == WHALE || this == SEAHORSE || this == NEWT;
+        return this == TURTLE || this == WHALE || this == MANATEE || this == SEAHORSE || this == NEWT;
     }
 
     /** Whether it has ink and arms, and is no fish for a cook. */
@@ -174,6 +179,12 @@ public enum BodyPlan
         return this == TURTLE || this == NEWT || this == CRAYFISH;
     }
 
+    /** Whether it breathes out and in with lungs, where a fish that needs air swallows a bubble. */
+    public boolean hasLungs()
+    {
+        return this == TURTLE || this == NEWT || this == WHALE || this == MANATEE;
+    }
+
     /** Whether it has movements of its own for walking over the ground and for resting on it. */
     public boolean hasLegs()
     {
@@ -183,7 +194,7 @@ public enum BodyPlan
     /** Whether it lies where it stranded, where a fish leaps about. */
     public boolean isLimpOnLand()
     {
-        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP;
+        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP || this == MANATEE;
     }
 
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */

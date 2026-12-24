@@ -33,9 +33,18 @@ public final class Community
      */
     public static <S extends Inhabitant> Map<S, Double> of(long seed, int cellX, int cellZ, WaterKind kind, double temperature, double area, Realms realms, Collection<S> all)
     {
+        return of(seed, cellX, cellZ, kind, temperature, area, realms, all, all);
+    }
+
+    /**
+     * @param fitting
+     *            those of all species that find room there
+     */
+    private static <S extends Inhabitant> Map<S, Double> of(long seed, int cellX, int cellZ, WaterKind kind, double temperature, double area, Realms realms, Collection<S> all, Collection<S> fitting)
+    {
         Set<Realm> from = realms.at(cellX, cellZ, kind, temperature, all);
         Map<S, Double> suited = new LinkedHashMap<>();
-        for (S species : all)
+        for (S species : fitting)
             if (species.habitat().accepts(kind, temperature, area) && species.habitat().isNativeTo(from))
                 suited.put(species, species.habitat().abundanceIn(kind));
         return settle(seed, cellX, cellZ, kind, suited);
@@ -46,14 +55,15 @@ public final class Community
     {
         int cellX = body.cellX(kind);
         int cellZ = body.cellZ(kind);
+        List<S> fitting = all.stream().filter(species -> survey.hasRoom(species.habitat(), kind)).toList();
         if (kind != WaterKind.ESTUARY)
-            return of(seed, cellX, cellZ, kind, survey.temperature(kind), body.area(kind), realms, all);
+            return of(seed, cellX, cellZ, kind, survey.temperature(kind), body.area(kind), realms, all, fitting);
         Set<Realm> inland = realms.at(cellX, cellZ, WaterKind.RIVER, survey.landTemperature(), all);
         Set<Realm> sea = realms.at(cellX, cellZ, WaterKind.COAST, survey.seaTemperature(), all);
         // Neither the river nor the sea ends here, so only their meeting counts for no more than it is.
         double area = body.area(WaterKind.ESTUARY) + body.area(WaterKind.RIVER) + body.area(WaterKind.COAST);
         Map<S, Double> suited = new LinkedHashMap<>();
-        for (S species : all)
+        for (S species : fitting)
         {
             double abundance = species.habitat().abundanceInMouth(survey.landTemperature(), survey.seaTemperature(), inland, sea);
             if (abundance > 0.0 && area >= species.habitat().minArea())
