@@ -96,15 +96,18 @@ One client, NeoForge, one check after the other, because they all use the same w
 
 ```
 python .claude/skills/add-species/scripts/clients.py start
-python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region indo_pacific --biomes lukewarm_ocean --at 3000,3032 --at 291,10798
-python .claude/skills/add-species/scripts/look.py 9896 <name>,<name>,<name> <scratch>/shots
+python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region indo_pacific --at 3000,3032 --at 291,10798
+python .claude/skills/add-species/scripts/look.py 9896 <name>,<name>,<name> <scratch>/shots --only single,hitboxes,guide
+python .claude/skills/add-species/scripts/look.py 9896 <unusual name> <scratch>/shots --only sizes,shoal,land
 python .claude/skills/add-species/scripts/clients.py stop
 ```
 
 - Write down before the start what has to be seen, for all species, so that nothing needs a second start: right and
   wrong waters, night, shoals, hunting, special behaviour, hitboxes, names, pictures, pages of the field guide in English.
-- In the right water, look at the community as a whole: does every species turn up, in the intended proportion, with
-  room left for the residents and for vanilla fish? A rare species may need a second place.
+- Section 4 of `SKILL.md` says how much to look at: one right and one wrong water, three kinds of pictures, contact sheets. A
+  batch of 32 species once took 256 pictures and four worlds, and half of that would have found the same faults.
+- In the right water, look at the community as a whole: do several of the new species turn up, with room left for the residents
+  and for vanilla fish? In a large batch the seed always leaves some out. Do not search other worlds for them.
 - Do not stop at the first fault. Finish the list, then correct everything together, rebuild once and look again only
   at what changed, with `look.py … --only`.
 - Pass the port that `sessions.py join` gave you instead of 9896. Two sessions on one port once drove the same client, and

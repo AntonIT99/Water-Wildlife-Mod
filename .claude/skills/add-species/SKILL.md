@@ -256,19 +256,31 @@ If you have joined, `sessions.py list` names your port: write it instead of 9896
 
 ```
 python .claude/skills/add-species/scripts/clients.py start --stand-in
-python .claude/skills/add-species/scripts/habitat.py 9896 <name>[,<name>...] --region eastern_atlantic --biomes ocean,lukewarm_ocean --at 3000,3032 --at=-3840,2852
-python .claude/skills/add-species/scripts/look.py 9896 <name> <scratch>/shots
+python .claude/skills/add-species/scripts/habitat.py 9896 <name>[,<name>...] --region eastern_atlantic --biomes ocean --at 3000,3032
+python .claude/skills/add-species/scripts/look.py 9896 <name>[,<name>...] <scratch>/shots --only single,hitboxes,guide
 python .claude/skills/add-species/scripts/clients.py stop
 ```
 
 Starting takes half a minute, pictures about 20 seconds a species, a visit about 10 seconds a place. Several species with commas share one world. After a
 correction, `look.py … --only single,guide` takes just the pictures concerned.
 
+**The game shows only what no test can.** The last batch lost most of its time to visits and pictures that proved nothing new. So:
+
+- **One right water and the nearest wrong one**, for all species together. That spawning works at all has to be seen once. Which species
+  the seed leaves out of a water is a rule without Minecraft: `RealmsTest.everySpeciesLivesSomewhere` finds each of them a water in
+  seconds. Do not visit more worlds until every species has turned up; name those not seen in the report.
+- **The right water last**, because the night line is taken there. In the wrong one it says nothing.
+- **Three kinds of pictures for a usual fish:** `single`, `hitboxes`, `guide`. Take `sizes`, `shoal` and `land` only where they can show something
+  new: another body plan, unusual fins, large differences between small and large ones, or a new movement on land.
+- **Look at pictures together:** put the same view of all species into one contact sheet, and open a single picture only where the sheet
+  leaves a doubt.
+- **Collect all faults, then restart once,** and look only at what was corrected.
+
 `--stand-in` lets a species without a model borrow the perch's, in the build folder only, so spawning can
 be tested while the model is being made. Stop the clients before every rebuild: a client that keeps
 running shows the old build, and that has cost hours.
 
-- **Habitat:** visit waters where it belongs and the nearest ones where it does not. `--biomes` finds seas
+- **Habitat:** visit a water where it belongs and the nearest one where it does not, more only if its habitat is unusual. `--biomes` finds seas
   and swamps; rivers and lakes need `--at`, because no biome says "lake" and a river biome says nothing
   about its climate. Write negative ones as `--at=-32,10976`. Known places in seed 1: temperate river 3000,3032; river and lake -3840,2852; cold
   river -484,-740; desert river -32,10976; jungle river 6184,744; lukewarm coast with a river mouth 6800,800;
@@ -285,10 +297,10 @@ running shows the old build, and that has cost hours.
   Expect the count to reach the limit within about ten seconds in the right water and 0 in the wrong one,
   with vanilla fish and the other species still there.
 - **Region:** `--region` gives the waters visited one of the species' own realms; without it, most places belong to others and
-  show 0. Look at one place without it, to see that the seed still brings the species somewhere.
+  show 0. That the seed brings the species somewhere without it is the matter of `RealmsTest`.
 - **Reading a 0:** "0 of 0" in a suitable water can mean that the seed left the species out there, as
-  `commonness` says; only small fish are always present. See whether `community` lists it, and try another
-  place. "0 of 12" with a small `area` means the chunks were still loading. At a border between two
+  `commonness` says; only small fish are always present. See whether `community` lists it. If the unit tests pass, that
+  is no fault and needs no other place. "0 of 12" with a small `area` means the chunks were still loading. At a border between two
   climates a few strays are normal.
 - **Behaviour:** the night line, taken at the last place, shows whether it rests or stays active. Shoals
   should stay together.
