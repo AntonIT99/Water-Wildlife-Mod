@@ -594,6 +594,54 @@ public final class Broods
         guessed(broods, "spiny_dogfish", SpawningPlace.OPEN_WATER, 15.00);
         // Males mature at 12-16 years, females at 16-22; FishBase: on stone or gravel in large rivers.
         published(broods, "beluga_sturgeon", SpawningPlace.BOTTOM, 16.50);
+        // FishBase: spawns in the depths of the Sargasso Sea; the age is an estimate.
+        estimated(broods, "european_eel", SpawningPlace.OPEN_WATER, 10.00);
+        // FishBase: spawns over clean gravel in shallow, moderate current; the age is an estimate.
+        estimated(broods, "european_grayling", SpawningPlace.BOTTOM, 3.00);
+        // FishBase: spawns in fast water on gravel or plants; the age is an estimate.
+        estimated(broods, "asp", SpawningPlace.BOTTOM, 4.00);
+        // FishBase: migrates to spawning places, shallow gravel in current; the age is an estimate.
+        estimated(broods, "common_nase", SpawningPlace.BOTTOM, 4.00);
+        // FishBase: clumps of eggs under large stones, guarded by the male; the age is an estimate.
+        estimated(broods, "european_bullhead", SpawningPlace.ROCK, 2.00);
+        // FishBase: migrates short distances upstream to spawn; gravel and the age from related salmonids.
+        estimated(broods, "huchen", SpawningPlace.BOTTOM, 5.00);
+        // FishBase: males guard the eggs in nests on the ground for about 7 days; the age is an estimate.
+        estimated(broods, "bluegill", SpawningPlace.BOTTOM, 2.00);
+        // FishBase: the male builds a nest on sand, gravel or rock; the age is an estimate.
+        estimated(broods, "smallmouth_bass", SpawningPlace.BOTTOM, 4.00);
+        // FishBase: spawns mostly over plants, not only there; the age is an estimate.
+        estimated(broods, "yellow_perch", SpawningPlace.PLANTS, 3.00);
+        // Known to spawn over rock and gravel; place and age are not from FishBase's summary, the age is an estimate.
+        estimated(broods, "walleye", SpawningPlace.ROCK, 4.00);
+        // FishBase: spawns in spring as the ice melts; weedy shallows as in the pike, the age is an estimate.
+        estimated(broods, "muskellunge", SpawningPlace.PLANTS, 4.00);
+        // Known to guard a nest among plants; the age is an estimate.
+        estimated(broods, "bowfin", SpawningPlace.PLANTS, 3.00);
+        // Known to spawn over gravel in the current of spring floods; the age is an estimate.
+        estimated(broods, "american_paddlefish", SpawningPlace.BOTTOM, 8.00);
+        // FishBase: spawns in streams; gravel as in other trout, the age is an estimate.
+        estimated(broods, "cutthroat_trout", SpawningPlace.BOTTOM, 3.00);
+        // Nest of foam in quiet water, guarded by the male; no published age.
+        guessed(broods, "electric_eel", SpawningPlace.PLANTS, 3.00);
+        // FishBase: both clean a flat rock and guard the eggs; the age is an estimate.
+        estimated(broods, "oscar", SpawningPlace.ROCK, 1.50);
+        // FishBase: the male broods the eggs in his mouth; no published place, the age is an estimate.
+        guessed(broods, "silver_arowana", SpawningPlace.OPEN_WATER, 2.50);
+        // Nothing published.
+        guessed(broods, "payara", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: eggs fall on the ground or on plants; the age is an estimate.
+        estimated(broods, "marbled_hatchetfish", SpawningPlace.PLANTS, 0.80);
+        // Nothing published.
+        guessed(broods, "banded_archerfish", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase: spawns in small streams with dense plants; the age is an estimate.
+        estimated(broods, "giant_snakehead", SpawningPlace.PLANTS, 2.00);
+        // FishBase: migrates to spawn, little is known; place and age are estimates.
+        guessed(broods, "mekong_giant_catfish", SpawningPlace.BOTTOM, 15.00);
+        // FishBase: the male guards a nest of bubbles; among plants, the age is an estimate.
+        estimated(broods, "pearl_gourami", SpawningPlace.PLANTS, 0.80);
+        // FishBase: spawns in caves, pairs bond; the age is an estimate.
+        estimated(broods, "kribensis", SpawningPlace.ROCK, 0.80);
         return Map.copyOf(broods);
     }
 }

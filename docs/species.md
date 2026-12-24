@@ -273,6 +273,30 @@
 | Round goby, *Neogobius melanostomus* | Coasts and seas of temperate and lukewarm oceans, rivers and lakes of temperate climates | 6–23 cm, rarely to 35, mostly around 14; from 17 cm on black males | One to three; rests on the bottom, day and night |
 | Spiny dogfish, *Squalus acanthias* | Coasts, seas and deep seas of cold and temperate oceans | 30–115 cm, rarely to 124, mostly around 90 | Packs of 2–5 near the bottom, day and night; hunts fish; venomous spines |
 | Beluga sturgeon, *Huso huso* | Coasts and seas of temperate and lukewarm oceans, large rivers of temperate climates | 90–380 cm, rarely to 600, mostly around 215 | Alone in midwater, day and night; hunts fish |
+| European eel, *Anguilla anguilla* | Rivers, lakes, ponds and swamps of cold and temperate climates | 20–100 cm, rarely to 133, mostly around 48 | Alone near the bottom at night; rests by day. Hunts fish up to 25 % of its own length |
+| European grayling, *Thymallus thymallus* | Rivers of cold and temperate climates, some lakes | 12–50 cm, rarely to 60, mostly around 30 | Shoals of up to 10 by day |
+| Asp, *Leuciscus aspius* | Large rivers and lakes of temperate climates | 20–80 cm, rarely to 120, mostly around 50 | Below the surface by day; young ones in small groups, large ones alone. Hunts fish up to 25 % of its own length |
+| Common nase, *Chondrostoma nasus* | Rivers of temperate climates | 10–42 cm, rarely to 50, mostly around 27 | Shoals of up to 16 near the bottom by day |
+| European bullhead, *Cottus gobio* | Rivers and clear lakes of cold and temperate climates | 4–14 cm, rarely to 18, mostly around 9 | Alone on the ground, active at night |
+| Huchen, *Hucho hucho* | Large rivers of cold and temperate climates | 30–120 cm, rarely to 150, mostly around 72 | Alone near the bottom by day. Hunts fish up to 40 % of its own length |
+| Bluegill, *Lepomis macrochirus* | Lakes, ponds, swamps and slow rivers of temperate and warm climates | 5–28 cm, rarely to 41, mostly around 15 | Shoals of up to 10 by day |
+| Smallmouth bass, *Micropterus dolomieu* | Rivers and lakes of temperate climates | 14–55 cm, rarely to 69, mostly around 32 | Lurks alone near the bottom by day. Hunts fish up to 35 % of its own length |
+| Yellow perch, *Perca flavescens* | Lakes, ponds and rivers of cold and temperate climates | 8–34 cm, rarely to 50, mostly around 19 | Shoals of up to 14 near the bottom by day |
+| Walleye, *Sander vitreus* | Lakes and large rivers of cold and temperate climates | 20–80 cm, rarely to 107, mostly around 48 | Alone near the bottom at night. Hunts fish up to 40 % of its own length |
+| Muskellunge, *Esox masquinongy* | Large lakes and rivers of cold and temperate climates | 35–135 cm, rarely to 183, mostly around 90 | Lurks alone by day. Hunts fish up to 45 % of its own length |
+| Bowfin, *Amia calva* | Swamps, lakes and slow rivers of temperate and warm climates | 22–80 cm, rarely to 109, mostly around 56 | Lurks alone at night. Hunts fish up to 35 % of its own length; breathes air |
+| American paddlefish, *Polyodon spathula* | Large rivers and lakes of temperate climates | 45–170 cm, rarely to 221, mostly around 120 | Alone or in twos by day and by night. Filters plankton with its mouth wide open |
+| Cutthroat trout, *Oncorhynchus clarkii* | Rivers and lakes of cold and temperate climates | 11–50 cm, rarely to 99, mostly around 27 | Young ones in small groups, large ones alone, by day |
+| Electric eel, *Electrophorus electricus* | Swamps, lakes and slow rivers of tropical climates | 45–200 cm, rarely to 250, mostly around 120 | Alone at night. Hunts fish up to 20 % of its own length; has to breathe air |
+| Oscar, *Astronotus ocellatus* | Lakes, swamps and slow rivers of tropical climates | 8–35 cm, rarely to 45, mostly around 22 | Alone or in pairs by day |
+| Silver arowana, *Osteoglossum bicirrhosum* | Lakes, swamps and slow rivers of tropical climates | 20–80 cm, rarely to 90, mostly around 60 | Alone or in twos below the surface by day. Hunts fish up to 25 % of its own length; leaps |
+| Payara, *Hydrolycus scomberoides* | Rivers and lakes of tropical climates | 15–51 cm, mostly around 36 | Alone or in small groups by day. Hunts fish up to 45 % of its own length |
+| Marbled hatchetfish, *Carnegiella strigata* | Swamps, ponds and streams of tropical climates | 1.5–3.5 cm, mostly around 3 | Shoals of up to 14 below the surface by day; leaps |
+| Banded archerfish, *Toxotes jaculatrix* | Mangroves, swamps, rivers and coasts of tropical climates | 5–25 cm, rarely to 30, mostly around 16 | Groups of up to 6 below the surface by day |
+| Giant snakehead, *Channa micropeltes* | Lakes, swamps and rivers of tropical climates | 12–100 cm, rarely to 130, mostly around 58 | Lurks alone by day. Hunts fish up to 40 % of its own length; has to breathe air |
+| Mekong giant catfish, *Pangasianodon gigas* | Large rivers and lakes of tropical climates | 60–230 cm, rarely to 270, mostly around 160 | Alone near the bottom by day and by night. Grazes on algae |
+| Pearl gourami, *Trichopodus leerii* | Swamps, ponds and streams of tropical climates | 3.5–12 cm, mostly around 8.5 | Groups of up to 5 by day; has to breathe air |
+| Kribensis, *Pelvicachromis pulcher* | Swamps, streams and ponds of tropical climates | 2.5–11 cm, mostly around 6.5 | Pairs and small groups near the bottom by day |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

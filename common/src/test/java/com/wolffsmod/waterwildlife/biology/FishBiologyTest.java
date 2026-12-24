@@ -836,4 +836,52 @@ class FishBiologyTest
         assertTrue(Species.ROUND_GOBY.isMale(20.0));
         assertFalse(Species.ROUND_GOBY.isMale(12.0));
     }
+
+    /** FishBase's curves at the usual length. */
+    @Test
+    void fishOfRiversAndLakesOfTheWorldWeighWhatFishBaseSays()
+    {
+        assertEquals(0.000505, Species.MARBLED_HATCHETFISH.massKilograms(3.0), 0.0000101);
+        assertEquals(0.203, Species.EUROPEAN_EEL.massKilograms(48.0), 0.0041);
+        assertEquals(0.212, Species.COMMON_NASE.massKilograms(27.0), 0.0042);
+        assertEquals(0.404, Species.SMALLMOUTH_BASS.massKilograms(32.0), 0.0081);
+        assertEquals(0.0680, Species.BANDED_ARCHERFISH.massKilograms(16.0), 0.00136);
+        assertEquals(0.187, Species.CUTTHROAT_TROUT.massKilograms(27.0), 0.0037);
+        assertEquals(0.00845, Species.EUROPEAN_BULLHEAD.massKilograms(9.0), 0.000169);
+        assertEquals(1.01, Species.ASP.massKilograms(50.0), 0.020);
+        assertEquals(1.36, Species.SILVER_AROWANA.massKilograms(60.0), 0.027);
+        assertEquals(0.00996, Species.PEARL_GOURAMI.massKilograms(8.5), 0.000199);
+        assertEquals(4.68, Species.HUCHEN.massKilograms(72.0), 0.094);
+        assertEquals(0.0955, Species.YELLOW_PERCH.massKilograms(19.0), 0.00191);
+        assertEquals(1.33, Species.GIANT_SNAKEHEAD.massKilograms(58.0), 0.027);
+        assertEquals(5.12, Species.MUSKELLUNGE.massKilograms(90.0), 0.102);
+        assertEquals(0.00389, Species.KRIBENSIS.massKilograms(6.5), 0.000078);
+        assertEquals(0.254, Species.EUROPEAN_GRAYLING.massKilograms(30.0), 0.0051);
+        assertEquals(11.94, Species.ELECTRIC_EEL.massKilograms(120.0), 0.239);
+        assertEquals(0.0662, Species.BLUEGILL.massKilograms(15.0), 0.00132);
+        assertEquals(0.358, Species.OSCAR.massKilograms(22.0), 0.0072);
+        assertEquals(1.25, Species.WALLEYE.massKilograms(48.0), 0.025);
+        assertEquals(0.631, Species.PAYARA.massKilograms(36.0), 0.0126);
+        assertEquals(1.24, Species.BOWFIN.massKilograms(56.0), 0.025);
+        assertEquals(17.18, Species.AMERICAN_PADDLEFISH.massKilograms(120.0), 0.344);
+        assertEquals(64.68, Species.MEKONG_GIANT_CATFISH.massKilograms(160.0), 1.294);
+    }
+
+    /** The published curve makes too much of the longest ones, so they stop at the heaviest on record. */
+    @Test
+    void theLargestOfRiversAndLakesStayWithinTheHeaviestOnRecord()
+    {
+        assertTrue(Species.MUSKELLUNGE.massKilograms(183.0) < 31.9);
+        assertTrue(Species.AMERICAN_PADDLEFISH.massKilograms(221.0) < 90.8);
+        assertTrue(Species.ELECTRIC_EEL.massKilograms(250.0) < 20.1);
+        assertFalse(Species.MEKONG_GIANT_CATFISH.isHuge());
+    }
+
+    @Test
+    void smallBowfinsAndLargeCichlidsAreMales()
+    {
+        assertTrue(Species.BOWFIN.isMale(45.0) && !Species.BOWFIN.isMale(70.0));
+        assertTrue(Species.KRIBENSIS.isMale(9.0) && !Species.KRIBENSIS.isMale(6.5));
+        assertTrue(Species.EUROPEAN_GRAYLING.isMale(40.0) && !Species.EUROPEAN_GRAYLING.isMale(30.0));
+    }
 }

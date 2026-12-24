@@ -31,6 +31,9 @@
     "alligator_gar": {
       "trigger": "minecraft:impossible"
     },
+    "american_paddlefish": {
+      "trigger": "minecraft:impossible"
+    },
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
@@ -50,6 +53,9 @@
       "trigger": "minecraft:impossible"
     },
     "asian_sheepshead_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "asp": {
       "trigger": "minecraft:impossible"
     },
     "atlantic_blue_tang": {
@@ -89,6 +95,9 @@
       "trigger": "minecraft:impossible"
     },
     "ayu": {
+      "trigger": "minecraft:impossible"
+    },
+    "banded_archerfish": {
       "trigger": "minecraft:impossible"
     },
     "barberfish": {
@@ -145,10 +154,16 @@
     "bluefish": {
       "trigger": "minecraft:impossible"
     },
+    "bluegill": {
+      "trigger": "minecraft:impossible"
+    },
     "bluespotted_ribbontail_ray": {
       "trigger": "minecraft:impossible"
     },
     "bogue": {
+      "trigger": "minecraft:impossible"
+    },
+    "bowfin": {
       "trigger": "minecraft:impossible"
     },
     "bronze_corydoras": {
@@ -226,6 +241,9 @@
     "common_jack_mackerel": {
       "trigger": "minecraft:impossible"
     },
+    "common_nase": {
+      "trigger": "minecraft:impossible"
+    },
     "common_octopus": {
       "trigger": "minecraft:impossible"
     },
@@ -262,6 +280,9 @@
     "cuckoo_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "cutthroat_trout": {
+      "trigger": "minecraft:impossible"
+    },
     "dash_and_dot_goatfish": {
       "trigger": "minecraft:impossible"
     },
@@ -286,6 +307,9 @@
     "eel_tailed_catfish": {
       "trigger": "minecraft:impossible"
     },
+    "electric_eel": {
+      "trigger": "minecraft:impossible"
+    },
     "electric_yellow_cichlid": {
       "trigger": "minecraft:impossible"
     },
@@ -307,10 +331,19 @@
     "european_bitterling": {
       "trigger": "minecraft:impossible"
     },
+    "european_bullhead": {
+      "trigger": "minecraft:impossible"
+    },
     "european_cave_loach": {
       "trigger": "minecraft:impossible"
     },
     "european_chub": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_grayling": {
       "trigger": "minecraft:impossible"
     },
     "european_perch": {
@@ -347,6 +380,9 @@
       "trigger": "minecraft:impossible"
     },
     "giant_pacific_octopus": {
+      "trigger": "minecraft:impossible"
+    },
+    "giant_snakehead": {
       "trigger": "minecraft:impossible"
     },
     "giant_trevally": {
@@ -418,6 +454,9 @@
     "horned_golden_line_barbel": {
       "trigger": "minecraft:impossible"
     },
+    "huchen": {
+      "trigger": "minecraft:impossible"
+    },
     "humpback_anglerfish": {
       "trigger": "minecraft:impossible"
     },
@@ -443,6 +482,9 @@
       "trigger": "minecraft:impossible"
     },
     "klunzingers_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
+    "kribensis": {
       "trigger": "minecraft:impossible"
     },
     "lake_char": {
@@ -496,6 +538,9 @@
     "mangar": {
       "trigger": "minecraft:impossible"
     },
+    "marbled_hatchetfish": {
+      "trigger": "minecraft:impossible"
+    },
     "marbled_lungfish": {
       "trigger": "minecraft:impossible"
     },
@@ -514,6 +559,9 @@
     "mediterranean_rainbow_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "mekong_giant_catfish": {
+      "trigger": "minecraft:impossible"
+    },
     "mexican_hogfish": {
       "trigger": "minecraft:impossible"
     },
@@ -527,6 +575,9 @@
       "trigger": "minecraft:impossible"
     },
     "murray_river_rainbowfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "muskellunge": {
       "trigger": "minecraft:impossible"
     },
     "nassau_grouper": {
@@ -565,6 +616,9 @@
     "ornate_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "oscar": {
+      "trigger": "minecraft:impossible"
+    },
     "pacific_cod": {
       "trigger": "minecraft:impossible"
     },
@@ -578,6 +632,12 @@
       "trigger": "minecraft:impossible"
     },
     "painted_comber": {
+      "trigger": "minecraft:impossible"
+    },
+    "payara": {
+      "trigger": "minecraft:impossible"
+    },
+    "pearl_gourami": {
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
@@ -691,6 +751,9 @@
     "siberian_taimen": {
       "trigger": "minecraft:impossible"
     },
+    "silver_arowana": {
+      "trigger": "minecraft:impossible"
+    },
     "silver_carp": {
       "trigger": "minecraft:impossible"
     },
@@ -704,6 +767,9 @@
       "trigger": "minecraft:impossible"
     },
     "small_spotted_catshark": {
+      "trigger": "minecraft:impossible"
+    },
+    "smallmouth_bass": {
       "trigger": "minecraft:impossible"
     },
     "sockeye_salmon": {
@@ -787,6 +853,9 @@
     "vundu": {
       "trigger": "minecraft:impossible"
     },
+    "walleye": {
+      "trigger": "minecraft:impossible"
+    },
     "wels_catfish": {
       "trigger": "minecraft:impossible"
     },
@@ -806,6 +875,9 @@
       "trigger": "minecraft:impossible"
     },
     "wolf_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "yellow_perch": {
       "trigger": "minecraft:impossible"
     },
     "yellowfin_tuna": {

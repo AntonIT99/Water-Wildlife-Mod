@@ -991,4 +991,50 @@ class EcologyTest
         }
         assertFalse(Species.TURBOT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) || Species.EUROPEAN_ANCHOVY_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
     }
+
+    @Test
+    void moreFishOfEuropeKeepToItsRivers()
+    {
+        for (Habitat river : List.of(Species.COMMON_NASE_HABITAT, Species.HUCHEN_HABITAT, Species.ASP_HABITAT, Species.EUROPEAN_GRAYLING_HABITAT, Species.EUROPEAN_BULLHEAD_HABITAT))
+        {
+            assertTrue(river.accepts(WaterKind.RIVER, 0.7, 1000) && river.isNativeTo(Set.of(Realm.EUROPE)));
+            assertFalse(river.accepts(WaterKind.RIVER, 0.95, 1000) || river.accepts(WaterKind.COAST, 0.5, 1000));
+        }
+        // Grayling and bullhead need it cool, nase and huchen running water.
+        assertFalse(Species.EUROPEAN_GRAYLING_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertFalse(Species.COMMON_NASE_HABITAT.accepts(WaterKind.STILL, 0.7, 1000) || Species.HUCHEN_HABITAT.accepts(WaterKind.STILL, 0.7, 1000));
+        assertTrue(Species.EUROPEAN_EEL_HABITAT.accepts(WaterKind.STILL, 0.25, 60) && Species.EUROPEAN_EEL_HABITAT.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertFalse(Species.EUROPEAN_EEL_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+    }
+
+    @Test
+    void moreFishOfNorthAmericaKeepToTemperateFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.BLUEGILL_HABITAT, Species.SMALLMOUTH_BASS_HABITAT, Species.YELLOW_PERCH_HABITAT, Species.WALLEYE_HABITAT, Species.MUSKELLUNGE_HABITAT,
+            Species.BOWFIN_HABITAT, Species.AMERICAN_PADDLEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.STILL, 0.8, 1000) && habitat.accepts(WaterKind.RIVER, 0.8, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 1.6, 1000) || habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.isNativeTo(Set.of(Realm.WESTERN_NORTH_AMERICA, Realm.EUROPE)));
+        }
+        // Bluegill and bowfin go on into the warm south, perch and walleye into the cold north.
+        assertTrue(Species.BLUEGILL_HABITAT.accepts(WaterKind.SWAMP, 0.95, 1000) && Species.BOWFIN_HABITAT.accepts(WaterKind.SWAMP, 0.95, 1000));
+        assertTrue(Species.YELLOW_PERCH_HABITAT.accepts(WaterKind.STILL, 0.25, 1000) && Species.WALLEYE_HABITAT.accepts(WaterKind.STILL, 0.25, 1000));
+        assertFalse(Species.WALLEYE_HABITAT.accepts(WaterKind.STILL, 0.95, 1000) || Species.BLUEGILL_HABITAT.accepts(WaterKind.STILL, 0.25, 1000));
+        assertTrue(Species.CUTTHROAT_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000) && !Species.CUTTHROAT_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+    }
+
+    @Test
+    void moreFishOfTheTropicsKeepToWarmFreshWater()
+    {
+        for (Habitat habitat : List.of(Species.ELECTRIC_EEL_HABITAT, Species.OSCAR_HABITAT, Species.SILVER_AROWANA_HABITAT, Species.PAYARA_HABITAT, Species.MARBLED_HATCHETFISH_HABITAT,
+            Species.GIANT_SNAKEHEAD_HABITAT, Species.MEKONG_GIANT_CATFISH_HABITAT, Species.PEARL_GOURAMI_HABITAT, Species.KRIBENSIS_HABITAT, Species.BANDED_ARCHERFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000) || habitat.accepts(WaterKind.RIVER, 1.6, 1000) || habitat.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+        // Only the archerfish also stands between the roots at the coast.
+        assertTrue(Species.BANDED_ARCHERFISH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(Species.PEARL_GOURAMI_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+    }
 }

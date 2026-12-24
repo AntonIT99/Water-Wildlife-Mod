@@ -286,6 +286,30 @@ machines: just vanilla waters that feel alive.
 | Round goby, *Neogobius melanostomus* | Temperate and lukewarm coasts, rivers and lakes, on the bottom | 6–35 cm |
 | Spiny dogfish, *Squalus acanthias* | Cold and temperate seas, in packs near the bottom; venomous | 30–124 cm |
 | Beluga sturgeon, *Huso huso* | Temperate and lukewarm seas and large rivers; hunts fish, rare | 90–600 cm |
+| European eel, *Anguilla anguilla* | Rivers, lakes and swamps of Europe, at night | 20–100 cm |
+| European grayling, *Thymallus thymallus* | Cold, fast rivers of Europe | 12–50 cm |
+| Asp, *Leuciscus aspius* | Large rivers and lakes of Europe, near the surface | 20–80 cm |
+| Common nase, *Chondrostoma nasus* | Rivers of Europe, over gravel | 10–42 cm |
+| European bullhead, *Cottus gobio* | Cold brooks, rivers and lakes of Europe | 4–14 cm |
+| Huchen, *Hucho hucho* | Fast rivers of Europe | 30–120 cm |
+| Bluegill, *Lepomis macrochirus* | Lakes, ponds and swamps of eastern North America | 5–28 cm |
+| Smallmouth bass, *Micropterus dolomieu* | Clear rivers and lakes of eastern North America | 14–55 cm |
+| Yellow perch, *Perca flavescens* | Lakes and rivers of eastern North America | 8–34 cm |
+| Walleye, *Sander vitreus* | Large lakes and rivers of eastern North America, at night | 20–80 cm |
+| Muskellunge, *Esox masquinongy* | Weedy lakes and rivers of eastern North America | 35–135 cm |
+| Bowfin, *Amia calva* | Swamps and lakes of eastern North America | 22–80 cm |
+| American paddlefish, *Polyodon spathula* | Large rivers and lakes of eastern North America | 45–170 cm |
+| Cutthroat trout, *Oncorhynchus clarkii* | Cold streams and lakes of western North America | 11–50 cm |
+| Electric eel, *Electrophorus electricus* | Swamps and slow rivers of South America | 45–200 cm |
+| Oscar, *Astronotus ocellatus* | Lakes and swamps of South America | 8–35 cm |
+| Silver arowana, *Osteoglossum bicirrhosum* | Lakes and flooded forests of South America | 20–80 cm |
+| Payara, *Hydrolycus scomberoides* | Large rivers of South America | 15–51 cm |
+| Marbled hatchetfish, *Carnegiella strigata* | Swamps and forest streams of South America | 1.5–3.5 cm |
+| Banded archerfish, *Toxotes jaculatrix* | Mangroves, swamps and rivers of southern Asia and Oceania | 5–25 cm |
+| Giant snakehead, *Channa micropeltes* | Lakes, swamps and rivers of southern Asia | 12–100 cm |
+| Mekong giant catfish, *Pangasianodon gigas* | Large rivers of southern Asia | 60–230 cm |
+| Pearl gourami, *Trichopodus leerii* | Swamps and streams of southern Asia | 3.5–12 cm |
+| Kribensis, *Pelvicachromis pulcher* | Swamps and streams of Africa | 2.5–11 cm |
 
 More are on the way.
 
