@@ -554,6 +554,18 @@ public final class Broods
         published(broods, "john_dory", SpawningPlace.OPEN_WATER, 4.00);
         // Ak and Genc 2013, Black Sea: 1 year; FishBase: floating eggs.
         published(broods, "greater_weever", SpawningPlace.OPEN_WATER, 1.00);
+        // Wikipedia: mature at the end of the second year; FishBase: pelagic eggs over the shelf.
+        published(broods, "atlantic_menhaden", SpawningPlace.OPEN_WATER, 2.00);
+        // VIMS: males 2, females 4-6; spawns in rivers, where the eggs drift.
+        published(broods, "striped_bass", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: serial spawner of open water, mature at 30 cm; the age is an estimate.
+        estimated(broods, "bluefish", SpawningPlace.OPEN_WATER, 2.00);
+        // VIMS: females in their second year; NOAA: 1-3; the eggs float.
+        published(broods, "black_sea_bass", SpawningPlace.OPEN_WATER, 2.00);
+        // Massachusetts DMF: 3-4 years; the eggs float.
+        published(broods, "tautog", SpawningPlace.OPEN_WATER, 3.50);
+        // ICES: 3-5 years in the eastern stock, later in the western one.
+        published(broods, "atlantic_bluefin_tuna", SpawningPlace.OPEN_WATER, 4.00);
         return Map.copyOf(broods);
     }
 }

@@ -464,6 +464,24 @@ class EcologyTest
     }
 
     @Test
+    void fishOfTheAmericanAtlanticCoastKeepToTheirClimate()
+    {
+        for (Habitat habitat : List.of(Species.ATLANTIC_MENHADEN_HABITAT, Species.STRIPED_BASS_HABITAT, Species.BLACK_SEA_BASS_HABITAT, Species.TAUTOG_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            // Neither the coral reefs of the Caribbean nor the cold seas of Newfoundland.
+            assertFalse(habitat.accepts(WaterKind.COAST, 1.0, 1000) || habitat.accepts(WaterKind.COAST, 0.25, 1000) || habitat.accepts(WaterKind.RIVER, 0.5, 1000));
+            assertFalse(habitat.isNativeTo(Set.of(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN)));
+        }
+        assertTrue(Species.BLACK_SEA_BASS_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) && !Species.TAUTOG_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
+        assertTrue(Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.BLUEFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
+        // It takes over where the seas get too cold for the yellowfin.
+        Habitat bluefin = Species.ATLANTIC_BLUEFIN_TUNA_HABITAT;
+        assertTrue(bluefin.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && bluefin.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(bluefin.accepts(WaterKind.DEEP_SEA, 0.75, 1000) || bluefin.accepts(WaterKind.DEEP_SEA, 0.0, 1000) || bluefin.accepts(WaterKind.COAST, 0.5, 1000));
+    }
+
+    @Test
     void tunaAndMahiMahiRoamOpenWarmWater()
     {
         for (Habitat habitat : List.of(Species.YELLOWFIN_TUNA_HABITAT, Species.MAHI_MAHI_HABITAT))

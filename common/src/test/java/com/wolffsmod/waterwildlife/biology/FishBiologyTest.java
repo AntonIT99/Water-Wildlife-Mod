@@ -249,6 +249,20 @@ class FishBiologyTest
     }
 
     @Test
+    void fishOfTheAmericanAtlanticCoastWeighWhatIsPublished()
+    {
+        assertEquals(0.4454, Species.ATLANTIC_MENHADEN.massKilograms(30.0), 0.0045);
+        // The record of the IGFA: 37.14 kg at 137 cm. A fish that heavy is a stout one.
+        assertEquals(37.14, Species.STRIPED_BASS.massKilograms(137.0), 7.5);
+        assertEquals(2.048, Species.BLUEFISH.massKilograms(60.0), 0.02);
+        // The heaviest on record, 4.3 and 11.3 kg, were nearly as long as the longest, 66 and 91 cm.
+        assertEquals(4.3, Species.BLACK_SEA_BASS.massKilograms(66.0), 0.6);
+        assertEquals(11.3, Species.TAUTOG.massKilograms(91.0), 1.0);
+        // The heaviest one on record weighed 684 kg.
+        assertTrue(Species.ATLANTIC_BLUEFIN_TUNA.massKilograms(330.0) < 684.0);
+    }
+
+    @Test
     void deepSeaFishWeighWhatFishBaseSays()
     {
         assertEquals(0.00495, Species.SPOTTED_LANTERNFISH.massKilograms(8.0), 0.00005);

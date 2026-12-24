@@ -15,9 +15,11 @@ import com.wolffsmod.waterwildlife.entity.Arapaima;
 import com.wolffsmod.waterwildlife.entity.ArcticGrayling;
 import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
 import com.wolffsmod.waterwildlife.entity.AtlanticBlueTang;
+import com.wolffsmod.waterwildlife.entity.AtlanticBluefinTuna;
 import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
+import com.wolffsmod.waterwildlife.entity.AtlanticMenhaden;
 import com.wolffsmod.waterwildlife.entity.AtlanticTarpon;
 import com.wolffsmod.waterwildlife.entity.AtlanticWolffish;
 import com.wolffsmod.waterwildlife.entity.AustralianBoxJellyfish;
@@ -29,6 +31,7 @@ import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
 import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
 import com.wolffsmod.waterwildlife.entity.BlackFacedBlenny;
+import com.wolffsmod.waterwildlife.entity.BlackSeaBass;
 import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
 import com.wolffsmod.waterwildlife.entity.BlacktipReefShark;
 import com.wolffsmod.waterwildlife.entity.BlindCaveTetra;
@@ -38,6 +41,7 @@ import com.wolffsmod.waterwildlife.entity.BlueDiscus;
 import com.wolffsmod.waterwildlife.entity.BlueShark;
 import com.wolffsmod.waterwildlife.entity.BlueWhale;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
+import com.wolffsmod.waterwildlife.entity.Bluefish;
 import com.wolffsmod.waterwildlife.entity.BluespottedRibbontailRay;
 import com.wolffsmod.waterwildlife.entity.Bogue;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
@@ -224,9 +228,11 @@ import com.wolffsmod.waterwildlife.entity.SpermWhale;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
 import com.wolffsmod.waterwildlife.entity.StoplightParrotfish;
+import com.wolffsmod.waterwildlife.entity.StripedBass;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SwallowtailSeaperch;
 import com.wolffsmod.waterwildlife.entity.Tambaqui;
+import com.wolffsmod.waterwildlife.entity.Tautog;
 import com.wolffsmod.waterwildlife.entity.Tench;
 import com.wolffsmod.waterwildlife.entity.ThreeSpinedStickleback;
 import com.wolffsmod.waterwildlife.entity.TigerBarb;
@@ -540,6 +546,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<CommonDentex>> COMMON_DENTEX = fish("common_dentex", CommonDentex::new, 0.39F, 0.21F);
     public static final Supplier<EntityType<JohnDory>> JOHN_DORY = fish("john_dory", JohnDory::new, 0.26F, 0.26F);
     public static final Supplier<EntityType<GreaterWeever>> GREATER_WEEVER = fish("greater_weever", GreaterWeever::new, 0.20F, 0.05F);
+    public static final Supplier<EntityType<AtlanticMenhaden>> ATLANTIC_MENHADEN = fish("atlantic_menhaden", AtlanticMenhaden::new, 0.18F, 0.10F);
+    public static final Supplier<EntityType<StripedBass>> STRIPED_BASS = fish("striped_bass", StripedBass::new, 0.46F, 0.18F);
+    public static final Supplier<EntityType<Bluefish>> BLUEFISH = fish("bluefish", Bluefish::new, 0.39F, 0.17F);
+    public static final Supplier<EntityType<BlackSeaBass>> BLACK_SEA_BASS = fish("black_sea_bass", BlackSeaBass::new, 0.21F, 0.12F);
+    public static final Supplier<EntityType<Tautog>> TAUTOG = fish("tautog", Tautog::new, 0.26F, 0.16F);
+    public static final Supplier<EntityType<AtlanticBluefinTuna>> ATLANTIC_BLUEFIN_TUNA = fish("atlantic_bluefin_tuna", AtlanticBluefinTuna::new, 1.30F, 0.65F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -798,7 +810,13 @@ public final class WildlifeEntities
         new WildSpecies("brown_meagre", BROWN_MEAGRE, Species.BROWN_MEAGRE, Species.BROWN_MEAGRE_HABITAT, Species.BROWN_MEAGRE_NOTES),
         new WildSpecies("common_dentex", COMMON_DENTEX, Species.COMMON_DENTEX, Species.COMMON_DENTEX_HABITAT, Species.COMMON_DENTEX_NOTES),
         new WildSpecies("john_dory", JOHN_DORY, Species.JOHN_DORY, Species.JOHN_DORY_HABITAT, Species.JOHN_DORY_NOTES),
-        new WildSpecies("greater_weever", GREATER_WEEVER, Species.GREATER_WEEVER, Species.GREATER_WEEVER_HABITAT, Species.GREATER_WEEVER_NOTES));
+        new WildSpecies("greater_weever", GREATER_WEEVER, Species.GREATER_WEEVER, Species.GREATER_WEEVER_HABITAT, Species.GREATER_WEEVER_NOTES),
+        new WildSpecies("atlantic_menhaden", ATLANTIC_MENHADEN, Species.ATLANTIC_MENHADEN, Species.ATLANTIC_MENHADEN_HABITAT, Species.ATLANTIC_MENHADEN_NOTES),
+        new WildSpecies("striped_bass", STRIPED_BASS, Species.STRIPED_BASS, Species.STRIPED_BASS_HABITAT, Species.STRIPED_BASS_NOTES),
+        new WildSpecies("bluefish", BLUEFISH, Species.BLUEFISH, Species.BLUEFISH_HABITAT, Species.BLUEFISH_NOTES),
+        new WildSpecies("black_sea_bass", BLACK_SEA_BASS, Species.BLACK_SEA_BASS, Species.BLACK_SEA_BASS_HABITAT, Species.BLACK_SEA_BASS_NOTES),
+        new WildSpecies("tautog", TAUTOG, Species.TAUTOG, Species.TAUTOG_HABITAT, Species.TAUTOG_NOTES),
+        new WildSpecies("atlantic_bluefin_tuna", ATLANTIC_BLUEFIN_TUNA, Species.ATLANTIC_BLUEFIN_TUNA, Species.ATLANTIC_BLUEFIN_TUNA_HABITAT, Species.ATLANTIC_BLUEFIN_TUNA_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1085,6 +1103,12 @@ public final class WildlifeEntities
         sink.accept(COMMON_DENTEX.get(), WildAnimal.createAttributes().build());
         sink.accept(JOHN_DORY.get(), WildAnimal.createAttributes().build());
         sink.accept(GREATER_WEEVER.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_MENHADEN.get(), WildAnimal.createAttributes().build());
+        sink.accept(STRIPED_BASS.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLUEFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLACK_SEA_BASS.get(), WildAnimal.createAttributes().build());
+        sink.accept(TAUTOG.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_BLUEFIN_TUNA.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1340,6 +1364,12 @@ public final class WildlifeEntities
         sink.register(COMMON_DENTEX.get(), OpenWater::canSpawn);
         sink.register(JOHN_DORY.get(), OpenWater::canSpawn);
         sink.register(GREATER_WEEVER.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_MENHADEN.get(), OpenWater::canSpawn);
+        sink.register(STRIPED_BASS.get(), OpenWater::canSpawn);
+        sink.register(BLUEFISH.get(), OpenWater::canSpawn);
+        sink.register(BLACK_SEA_BASS.get(), OpenWater::canSpawn);
+        sink.register(TAUTOG.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_BLUEFIN_TUNA.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

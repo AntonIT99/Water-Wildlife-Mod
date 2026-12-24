@@ -387,6 +387,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Common dentex, *Dentex dentex* | Coasts and seas of lukewarm oceans, from 5 blocks of water on | 20–84 cm, rarely to 100, mostly around 50 | Alone or in twos by day; hunts fish; rests at night |
 | John Dory, *Zeus faber* | Seas and deep seas of temperate and lukewarm oceans, from 8 blocks of water on | 15–66 cm, rarely to 90, mostly around 38 | Alone; hangs near the bottom and stalks fish |
 | Greater weever, *Trachinus draco* | Coasts and seas of temperate and lukewarm oceans | 12–42 cm, rarely to 53, mostly around 27 | Alone; lies on the bottom, hunts at night; venomous spines |
+| Atlantic menhaden, *Brevoortia tyrannus* | Coasts and shallow seas of temperate and lukewarm oceans | 10–38 cm, rarely to 50, mostly around 26 | Shoals of 10–24 near the surface, day and night. Swims with its mouth open to filter plankton |
+| Striped bass, *Morone saxatilis* | Coasts and shallow seas of temperate oceans | 20–120 cm, rarely to 137, mostly around 65 | Groups of 2–4 in open water, day and night, alone from 90 cm. Hunts fish up to 40 % of its own length |
+| Bluefish, *Pomatomus saltatrix* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 18–100 cm, rarely to 130, mostly around 55 | Schools of 4–8 in open water, day and night. Hunts fish up to 45 % of its own length. Bites if hurt or cornered |
+| Black sea bass, *Centropristis striata* | Coasts and shallow seas of temperate and lukewarm oceans | 13–55 cm, rarely to 66, mostly around 30; pale young with a dark stripe from 6 cm on | One to four near the bottom by day; from 36 cm males with a blue hump; rests at night |
+| Tautog, *Tautoga onitis* | Coasts and shallow seas of temperate oceans | 13–70 cm, rarely to 91, mostly around 36; green young from 5 cm on | One to three near the bottom by day; from 45 cm dark males with a white chin; rests at night |
+| Atlantic bluefin tuna, *Thunnus thynnus* | Seas of cold and temperate oceans, also deep ones, from 10 m of depth | 70–270 cm, rarely to 330, mostly around 180 | Schools of 3–5 in open water, day and night. Hunts fish up to 25 % of its own length; some leap when startled |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -55,6 +55,9 @@
     "atlantic_blue_tang": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_bluefin_tuna": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
@@ -62,6 +65,9 @@
       "trigger": "minecraft:impossible"
     },
     "atlantic_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
+    "atlantic_menhaden": {
       "trigger": "minecraft:impossible"
     },
     "atlantic_tarpon": {
@@ -97,6 +103,9 @@
     "black_faced_blenny": {
       "trigger": "minecraft:impossible"
     },
+    "black_sea_bass": {
+      "trigger": "minecraft:impossible"
+    },
     "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
@@ -122,6 +131,9 @@
       "trigger": "minecraft:impossible"
     },
     "bluecheek_butterflyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "bluefish": {
       "trigger": "minecraft:impossible"
     },
     "bluespotted_ribbontail_ray": {
@@ -682,6 +694,9 @@
     "stoplight_parrotfish": {
       "trigger": "minecraft:impossible"
     },
+    "striped_bass": {
+      "trigger": "minecraft:impossible"
+    },
     "striped_red_mullet": {
       "trigger": "minecraft:impossible"
     },
@@ -689,6 +704,9 @@
       "trigger": "minecraft:impossible"
     },
     "tambaqui": {
+      "trigger": "minecraft:impossible"
+    },
+    "tautog": {
       "trigger": "minecraft:impossible"
     },
     "tench": {

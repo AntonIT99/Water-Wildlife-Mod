@@ -3533,6 +3533,114 @@ public final class Species
 
     public static final FieldNotes GREATER_WEEVER_NOTES = new FieldNotes(1, 150, Food.CRUSTACEANS, Food.FISH);
 
+    // The temperate coast of North America, from Cape Cod to the Carolinas.
+
+    /**
+     * Length-weight relationship and the 50 cm of the longest follow FishBase, which gives maturity at 18 to 32 cm. It swims with
+     * its mouth wide open and filters plankton, always in large, dense schools. The usual lengths, speeds, the size of
+     * its shoals and that it is active by day and by night are estimates.
+     */
+    public static final FishBiology ATLANTIC_MENHADEN = new FishBiology("Brevoortia tyrannus", 28.0, 26.0, 10.0, 38.0, 0.01023, 3.14, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.14, 0.18, FishBiology.ONE_COLOUR, null).withSieve().withGiants(50.0);
+
+    /**
+     * Coasts and shelf from Nova Scotia to Florida, down to 50 m and mostly near the surface beside large estuaries. Its young grow up
+     * in brackish water; ours stay in the sea. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ATLANTIC_MENHADEN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.8, 200, 3, 0.5, 12.0, 10, 24)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes ATLANTIC_MENHADEN_NOTES = new FieldNotes(0, 50, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase. The 200 cm given there does not fit its own heaviest fish of 57 kg, so our longest is
+     * the one of 137 cm and 37.1 kg that holds the record of the IGFA. Females grow larger than males but look the same. Large
+     * ones are less sociable. The usual length, from what length alone, speeds and all numbers of the hunt are estimates, and so is
+     * that it is active by day and by night.
+     */
+    public static final FishBiology STRIPED_BASS = new FishBiology("Morone saxatilis", 70.0, 65.0, 20.0, 120.0, 0.00933, 3.05, 0.8, 7.0, 90.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.14, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.012, 1.0, 0.5)).withGiants(137.0);
+
+    /**
+     * Shores and bays from the Saint Lawrence to Florida, seldom far out. It enters rivers in spring to spawn, and some live in
+     * lakes; ours stay in the sea. How plentiful it is, is an estimate.
+     */
+    public static final Habitat STRIPED_BASS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.85, 0.35, 0.65, 300, 3, 1.0, 25.0, 2, 4)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes STRIPED_BASS_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 60 cm as common and 130 as the longest. Loose groups attack
+     * shoals and kill more than they eat. It is reported to bite when it is handled. In a tank it swam faster by day but
+     * went on all night (Olla and Studholme 1972). Speeds, the size of its schools and all numbers of the hunt are estimates; young ones ate
+     * 4 to 12 % of their weight a day (Buckel), large ones need less.
+     */
+    public static final FishBiology BLUEFISH = new FishBiology("Pomatomus saltatrix", 60.0, 55.0, 18.0, 100.0, 0.01072, 2.97, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.04, 1.0, 0.6)).withGiants(130.0).withDefence(Defence.BITES);
+
+    /**
+     * Coasts and open water of temperate to subtropical seas down to 200 m, on both sides of the Atlantic, in the Mediterranean, the Indian Ocean
+     * and around Australia, but not in the eastern and northern Pacific. It hunts, but its schools would take the few places of the
+     * lone predators, so it counts among the large fish. It lives in lukewarm seas too, but the large fish of the eastern Atlantic
+     * have no place left there. How plentiful it is, is an estimate.
+     */
+    public static final Habitat BLUEFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.3), 0.75, 0.4, 0.65, 300, 4, 1.0, 30.0, 4, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes BLUEFISH_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, which gives 30 cm as common and 66 as the longest. Females turn into males,
+     * half of them by 35.5 cm (Provost et al. 2017); large males grow a hump on the nape that turns bright blue when they
+     * spawn. Here length tells the sexes apart, though some small ones are males too. The young are pale with a dark
+     * stripe; until what length, and how many are young, are estimates. It keeps still at night (Secor et al. 2021). Its speeds are estimates, and that
+     * it takes some fish beside its crabs is left out.
+     */
+    public static final FishBiology BLACK_SEA_BASS = new FishBiology("Centropristis striata", 32.0, 30.0, 13.0, 55.0, 0.01148, 3.04, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.18, 36.0, null).withGiants(66.0).withYoungColours(12.0, 6.0, 8);
+
+    /** Rocks, jetties and wrecks from Maine to Florida and in the eastern Gulf of Mexico. How plentiful it is, is an estimate. */
+    public static final Habitat BLACK_SEA_BASS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.4), 0.8, 0.4, 0.8, 200, 3, 2.0, 50.0, 1, 4)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes BLACK_SEA_BASS_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and the 91 cm of the longest follow FishBase, which gives maturity at 18 to 26.5 cm. It is active by day and
+     * rests in crevices at night, back at the same place (Olla et al. 1974). Large males are dark with a white chin; from what length is
+     * an estimate, for the sexes do not change and small males look like females. The young are green; until what length, the usual lengths and
+     * speeds are estimates.
+     */
+    public static final FishBiology TAUTOG = new FishBiology("Tautoga onitis", 40.0, 36.0, 13.0, 70.0, 0.01259, 3.05, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.15, 0.18, 45.0, null).withGiants(91.0).withYoungColours(12.0, 5.0, 8);
+
+    /** Rocks, wrecks and mussel beds from Nova Scotia to South Carolina, 1 to 75 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat TAUTOG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.2), 0.8, 0.35, 0.65, 200, 3, 2.0, 40.0, 1, 3)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes TAUTOG_NOTES = new FieldNotes(1, 75, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and 200 cm as common follow FishBase. Of its 458 cm there is no trace elsewhere: in the books of fisheries from
+     * 1605 to 2011 the longest measured 330 (Cort et al. 2013), which ours takes. Those lengths go to the fork of the tail. Giants cruised at 0.7 to
+     * 1.2 lengths per second (Gleiss et al. 2019). It schools with others of its size. The usual length, fleeing speed, the size of its schools and
+     * all numbers of the hunt are estimates. It leaps when it hunts; how many leap in fright and how high are estimates.
+     */
+    public static final FishBiology ATLANTIC_BLUEFIN_TUNA = new FishBiology("Thunnus thynnus", 200.0, 180.0, 70.0, 270.0, 0.01202, 3.03, 0.9, 6.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.20, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.03, 1.0, 0.5)).withGiants(330.0).withLeap(0.15, 1.5);
+
+    /**
+     * Open water from Norway and Newfoundland to the Canaries and Brazil, and the Mediterranean, at 3 to 30 degrees; mostly in the upper
+     * 100 m. Lukewarm and warm seas are left to the yellowfin and the skipjack, because the large
+     * fish have no place left there. It hunts, but its schools would take the few places of the lone predators, so
+     * it counts among the large fish. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ATLANTIC_BLUEFIN_TUNA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 0.8), 0.7, 0.2, 0.65, 600, 10, 2.0, 60.0, 3, 5)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC).withAtMost(0.5);
+
+    public static final FieldNotes ATLANTIC_BLUEFIN_TUNA_NOTES = new FieldNotes(0, 985, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
     private Species()
     {}
 

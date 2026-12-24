@@ -39,10 +39,10 @@ def main():
                    f'fill {-wide} -61 {-back} {wide} -61 {back} minecraft:sand', 'fill -8 -60 8 8 -60 10 minecraft:seagrass replace minecraft:water')
     bridge.wait(60)
     for species, of in every.items():
-        look(bridge, species, of, options.folder, wanted, top)
+        look(bridge, species, of, options.folder, wanted, top, back)
 
 
-def look(bridge, species, of, folder, wanted, top=-53):
+def look(bridge, species, of, folder, wanted, top=-53, back=14):
     latin, model, smallest, largest, shoal, mouth, hanging, young = of
     kind = 'waterwildlife:' + species
 
@@ -144,7 +144,8 @@ def look(bridge, species, of, folder, wanted, top=-53):
         bridge.command('gamerule sendCommandFeedback false')
         fish = bridge.state()['fish']
         centre = [median(one['position'][axis] for one in fish) for axis in range(3)]
-        photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, centre[2] - (6 + hanging) * size, 0, 5)
+        # For a fish of two metres that distance would lie beyond the wall.
+        photo('shoal' if shoal > 1 else 'swimming', centre[0], centre[1] + 0.2, max(centre[2] - (6 + hanging) * size, 0.5 - back), 0, 5)
         clear()
 
     if 'land' in wanted:

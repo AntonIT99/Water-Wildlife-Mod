@@ -266,6 +266,12 @@ machines: just vanilla waters that feel alive.
 | Common dentex, *Dentex dentex* | Lukewarm coasts and seas, hunts fish by day | 20–100 cm |
 | John Dory, *Zeus faber* | Temperate and lukewarm seas, stalks fish near the bottom | 15–90 cm |
 | Greater weever, *Trachinus draco* | Temperate and lukewarm coasts, on the bottom; venomous | 12–53 cm |
+| Atlantic menhaden, *Brevoortia tyrannus* | Temperate and lukewarm coasts of eastern North America, near the surface | 10–38 cm |
+| Striped bass, *Morone saxatilis* | Temperate coasts of eastern North America | 20–120 cm |
+| Bluefish, *Pomatomus saltatrix* | Temperate coasts and seas, in open water; bites if cornered | 18–100 cm |
+| Black sea bass, *Centropristis striata* | Temperate and lukewarm coasts of eastern North America, near the bottom | 13–55 cm |
+| Tautog, *Tautoga onitis* | Temperate coasts of eastern North America, near the bottom | 13–70 cm |
+| Atlantic bluefin tuna, *Thunnus thynnus* | Cold and temperate open seas of the Atlantic and the Mediterranean | 70–270 cm |
 
 More are on the way.
 
