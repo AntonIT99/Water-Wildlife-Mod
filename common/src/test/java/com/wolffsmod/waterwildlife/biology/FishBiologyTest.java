@@ -55,6 +55,14 @@ class FishBiologyTest
         assertTrue(1.5 * Species.GREAT_WHITE_SHARK.bite(602.0) < 20.0);
     }
 
+    /** The width of the disc is their length. */
+    @Test
+    void stingraysWeighByTheirWidth()
+    {
+        assertEquals(3.0, Species.COMMON_STINGRAY.massKilograms(45.0), 0.1);
+        assertEquals(10.0, Species.OCELLATE_RIVER_STINGRAY.massKilograms(50.0), 0.2);
+    }
+
     /** Curves of Kohler et al. (1996) and others at lengths that many sharks reach. */
     @Test
     void largeSharksWeighWhatTheirCurvesSay()
@@ -64,6 +72,9 @@ class FishBiologyTest
         assertEquals(129.0, Species.GREAT_HAMMERHEAD.massKilograms(300.0), 4.0);
         assertEquals(122.0, Species.BULL_SHARK.massKilograms(250.0), 4.0);
         assertEquals(59.0, Species.BLUE_SHARK.massKilograms(250.0), 2.0);
+        assertEquals(176.0, Species.SHORTFIN_MAKO.massKilograms(270.0), 4.0);
+        assertEquals(121.0, Species.NURSE_SHARK.massKilograms(265.0), 4.0);
+        assertEquals(11.9, Species.BLACKTIP_REEF_SHARK.massKilograms(130.0), 0.4);
     }
 
     @Test

@@ -809,6 +809,21 @@ class EcologyTest
     }
 
     @Test
+    void stingraysAndReefSharksKeepToTheirClimates()
+    {
+        Habitat stingray = Species.COMMON_STINGRAY_HABITAT;
+        assertTrue(stingray.accepts(WaterKind.COAST, 0.5, 1000) && stingray.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(stingray.accepts(WaterKind.SEA, 0.25, 1000) || stingray.accepts(WaterKind.SEA, 1.0, 1000));
+        for (Habitat habitat : List.of(Species.BLUESPOTTED_RIBBONTAIL_RAY_HABITAT, Species.BLACKTIP_REEF_SHARK_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.COAST, 1.0, 1000) && !habitat.accepts(WaterKind.COAST, 0.75, 1000) && !habitat.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        Habitat nurse = Species.NURSE_SHARK_HABITAT;
+        assertTrue(nurse.accepts(WaterKind.COAST, 1.0, 1000) && nurse.accepts(WaterKind.SEA, 0.75, 1000) && !nurse.accepts(WaterKind.SEA, 0.5, 1000));
+        Habitat river = Species.OCELLATE_RIVER_STINGRAY_HABITAT;
+        assertTrue(river.accepts(WaterKind.RIVER, 0.95, 1000) && river.accepts(WaterKind.SWAMP, 0.8, 1000));
+        assertFalse(river.accepts(WaterKind.RIVER, 0.5, 1000) || river.accepts(WaterKind.RIVER, 1.6, 1000) || river.accepts(WaterKind.COAST, 1.0, 1000));
+    }
+
+    @Test
     void largeSharksKeepToTheirSeasAndOnlyTheBullSharkEntersRivers()
     {
         Habitat white = Species.GREAT_WHITE_SHARK_HABITAT;
@@ -820,7 +835,10 @@ class EcologyTest
         assertTrue(blue.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !blue.accepts(WaterKind.COAST, 0.5, 1000));
         Habitat bull = Species.BULL_SHARK_HABITAT;
         assertTrue(bull.accepts(WaterKind.RIVER, 0.95, 1000) && bull.accepts(WaterKind.COAST, 1.0, 1000) && !bull.accepts(WaterKind.RIVER, 0.5, 1000));
-        for (Habitat habitat : List.of(white, Species.TIGER_SHARK_HABITAT, Species.GREAT_HAMMERHEAD_HABITAT, blue))
+        Habitat mako = Species.SHORTFIN_MAKO_HABITAT;
+        assertTrue(mako.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && mako.accepts(WaterKind.SEA, 1.0, 1000));
+        assertFalse(mako.accepts(WaterKind.SEA, 0.25, 1000) || mako.accepts(WaterKind.COAST, 0.75, 1000));
+        for (Habitat habitat : List.of(white, Species.TIGER_SHARK_HABITAT, Species.GREAT_HAMMERHEAD_HABITAT, blue, mako))
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.8, 1000));
     }
 

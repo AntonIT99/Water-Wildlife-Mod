@@ -365,6 +365,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Nassau grouper, *Epinephelus striatus* | Coasts and shallow seas of warm oceans | 20–95 cm, rarely to 122, mostly around 52 | Alone; lies in wait near the bottom by day. Hunts fish up to 35 % of its own length |
 | Green moray, *Gymnothorax funebris* | Coasts and shallow seas of lukewarm and warm oceans | 50–200 cm, rarely to 250, mostly around 140 | Alone near the bottom at night; hides by day. Hunts fish up to 25 % of its own length. Bites whoever hurts or corners it |
 | Southern stingray, *Hypanus americanus* | Coasts and shallow seas of lukewarm and warm oceans | Disc 25–125 cm wide, rarely to 150, mostly around 80 | Alone; glides over the bottom at night and lies on it by day. Stings whoever steps on it or hits it with a bare hand |
+| Common stingray, *Dasyatis pastinaca* | Coasts and shallow seas of temperate and lukewarm oceans | Disc 20–70 cm wide, rarely to 140, mostly around 45 | Alone; glides over the bottom at night and lies on it by day. Stings whoever steps on it or hits it with a bare hand |
+| Bluespotted ribbontail ray, *Taeniura lymma* | Coasts and shallow seas of the warm Indo-Pacific and the Red Sea | Disc 12–35 cm wide, mostly around 23 | Alone; glides over the bottom at night and lies on it by day. Stings whoever steps on it or hits it with a bare hand |
+| Ocellate river stingray, *Potamotrygon motoro* | Rivers, lakes and swamps of hot climates in South America | Disc 15–50 cm wide, mostly around 35 | Alone; lies on the bottom, day and night. Stings whoever steps on it or hits it with a bare hand |
+| Blacktip reef shark, *Carcharhinus melanopterus* | Warm coasts and shallow seas of the Red Sea, the Indian and the Pacific Ocean | 55–160 cm, rarely to 180, mostly around 120 | Alone or in small groups, day and night; shy. Hunts fish up to 30 % of its own length |
+| Nurse shark, *Ginglymostoma cirratum* | Coasts and seas of the lukewarm and warm Atlantic | 80–265 cm, rarely to 308, mostly around 220 | Alone near the bottom at night; rests on it by day. Bites whoever hurts or corners it |
+| Shortfin mako, *Isurus oxyrinchus* | Open and deep seas, temperate to warm, of all oceans | 100–380 cm, rarely to 445, mostly around 250 | Alone; hunts fish and squid. Never stops swimming; warns with an open mouth |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

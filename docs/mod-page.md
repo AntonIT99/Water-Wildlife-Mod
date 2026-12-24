@@ -248,6 +248,12 @@ machines: just vanilla waters that feel alive.
 | Nassau grouper, *Epinephelus striatus* | Warm reefs of the western Atlantic, near the bottom | 20–95 cm |
 | Green moray, *Gymnothorax funebris* | Lukewarm and warm reefs of the western Atlantic, near the bottom, at night | 50–200 cm |
 | Southern stingray, *Hypanus americanus* | Lukewarm and warm coasts of the western Atlantic, on the bottom | Disc 25–125 cm wide |
+| Common stingray, *Dasyatis pastinaca* | Temperate and lukewarm coasts of Europe, on the bottom | Disc 20–140 cm wide |
+| Bluespotted ribbontail ray, *Taeniura lymma* | Warm reefs of the Indo-Pacific and the Red Sea, on the bottom | Disc 12–35 cm wide |
+| Ocellate river stingray, *Potamotrygon motoro* | Warm rivers, lakes and swamps of South America, on the bottom | Disc 15–50 cm wide |
+| Blacktip reef shark, *Carcharhinus melanopterus* | Warm lagoons and reefs of the Indo-Pacific and the Red Sea | 55–180 cm |
+| Nurse shark, *Ginglymostoma cirratum* | Lukewarm and warm coasts of the Atlantic, on the bottom, at night | 80–308 cm |
+| Shortfin mako, *Isurus oxyrinchus* | Open and deep seas, temperate to warm, of all oceans | 100–445 cm |
 
 More are on the way.
 

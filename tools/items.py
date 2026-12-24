@@ -40,7 +40,7 @@ MALE = "_male"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["european_plaice"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["southern_stingray"]
+RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
 FROM_ABOVE = {"great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.

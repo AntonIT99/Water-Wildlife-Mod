@@ -100,6 +100,9 @@
     "blackfin_icefish": {
       "trigger": "minecraft:impossible"
     },
+    "blacktip_reef_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "blind_cave_tetra": {
       "trigger": "minecraft:impossible"
     },
@@ -119,6 +122,9 @@
       "trigger": "minecraft:impossible"
     },
     "bluecheek_butterflyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "bluespotted_ribbontail_ray": {
       "trigger": "minecraft:impossible"
     },
     "bronze_corydoras": {
@@ -188,6 +194,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_rudd": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_stingray": {
       "trigger": "minecraft:impossible"
     },
     "compass_jellyfish": {
@@ -463,7 +472,13 @@
     "northern_pike": {
       "trigger": "minecraft:impossible"
     },
+    "nurse_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "ocellaris_clownfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "ocellate_river_stingray": {
       "trigger": "minecraft:impossible"
     },
     "old_wife": {
@@ -581,6 +596,9 @@
       "trigger": "minecraft:impossible"
     },
     "short_finned_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "shortfin_mako": {
       "trigger": "minecraft:impossible"
     },
     "shorthorn_sculpin": {

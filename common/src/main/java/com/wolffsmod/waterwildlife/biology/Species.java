@@ -3258,6 +3258,99 @@ public final class Species
 
     public static final FieldNotes SOUTHERN_STINGRAY_NOTES = new FieldNotes(0, 53, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS);
 
+    /**
+     * All lengths are widths of the disc. Weight by width from 391 rays of the Gulf of Antalya (2015), W = 0.037 * DW^2.97. Typically 45 cm, reported up to 140
+     * (Serena 2005). The 221 cm of a ray from Izmir (2016) stand alone and far above all others, so ours end at 140. Females mature at 24 to 38 cm, males at 22 to 32. By day it
+     * tends to bury itself and may be more active at night. It is not aggressive, but its sting is venomous. The sexes look alike but for claspers.
+     * Usual longest and smallest width, speeds and the seconds of poison are estimates.
+     */
+    public static final FishBiology COMMON_STINGRAY = new FishBiology("Dasyatis pastinaca", 50.0, 45.0, 20.0, 70.0, 0.037, 2.97, 0.5, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 1.0, 0.005, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.RAY).withGiants(140.0);
+
+    /** Sand and mud from southern Norway to the Canary Islands, in the Mediterranean and the Black Sea, from the shore to 200 m, mostly above 60. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_STINGRAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.4, 0.9, 250, 2, 1.0, 40.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.2);
+
+    public static final FieldNotes COMMON_STINGRAY_NOTES = new FieldNotes(0, 200, Food.CRUSTACEANS, Food.WORMS, Food.CEPHALOPODS);
+
+    /**
+     * All lengths are widths of the disc. Up to 35 cm (FishBase, FRDC 2023); 24 rays of the central Red Sea were 21.7 cm wide on average, and 51.6 long with the tail. Males mature
+     * at 20 to 21 cm. By day it hides alone below corals, at night small groups follow the tide to the flats, which ours do not. It flees rather than stings; its sting is venomous.
+     * The sexes look alike but for claspers. We found no published relation of weight to width, so ours is an estimate. So are smallest width, speeds and the seconds of poison.
+     */
+    public static final FishBiology BLUESPOTTED_RIBBONTAIL_RAY = new FishBiology("Taeniura lymma", 25.0, 23.0, 12.0, 35.0, 0.045, 3.0, 0.7, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 1.0, 0.005, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.RAY);
+
+    /** Sand beside coral reefs from the Red Sea and South Africa to the Solomon Islands, 0 to 30 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat BLUESPOTTED_RIBBONTAIL_RAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.8), 0.8, 0.9, 1.5, 150, 2, 0.8, 30.0, 1, 1)
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).withAtMost(0.25);
+
+    public static final FieldNotes BLUESPOTTED_RIBBONTAIL_RAY_NOTES = new FieldNotes(0, 30, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS);
+
+    /**
+     * All lengths are widths of the disc. Up to 50 cm (FishBase), some 1 m long with the tail. Maturity is given between 20 and 44 cm, at 20 months to 7.5 years. Larger ones
+     * weigh about 10 kg (FishBase); the 34.2 kg it also names are doubtful beside the angling record of 12.6. We found no relation of weight to width, so ours is an estimate
+     * that gives those 10 kg at 50 cm. Its sting is venomous and feared. The sexes look alike but for claspers. We found no source on when it is active. Typical and smallest width, speeds,
+     * that it moves about by day and by night, and the seconds of poison are estimates. Adults also take small fish; ours do not hunt.
+     */
+    public static final FishBiology OCELLATE_RIVER_STINGRAY = new FishBiology("Potamotrygon motoro", 40.0, 35.0, 15.0, 50.0, 0.08, 3.0, 0.5, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 1.0, 0.005, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.RAY);
+
+    /** Sandy and muddy bottoms of the Orinoco, the Amazon, the Mearim and the Río de la Plata basin. How plentiful it is, is an estimate. */
+    public static final Habitat OCELLATE_RIVER_STINGRAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.6, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.3), 0.7, 0.75, 1.25, 120, 2,
+        0.8, 20.0, 1, 1).nativeTo(Realm.SOUTH_AMERICA).withAtMost(0.25);
+
+    public static final FieldNotes OCELLATE_RIVER_STINGRAY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Length-weight relationship from FishBase (estimated from its relatives). Most stay below 160 cm, few reach 180; the 200 of FishBase is only called possible elsewhere, so
+     * ours end at 180. Mature at 91 to 120 cm. 268 sharks of Moorea were 48 to 157 cm long (Mourier et al.). Alone or in small groups along the edge of the reef, shy of swimmers, so it does
+     * not defend itself. Usual length, both speeds and the numbers of the hunt are estimates. The sexes look alike, but females grow larger.
+     */
+    public static final FishBiology BLACKTIP_REEF_SHARK = new FishBiology("Carcharhinus melanopterus", 130.0, 120.0, 55.0, 160.0, 0.00468, 3.03, 0.5, 5.0, FishBiology.NEVER_SOLITARY, 4,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.125, 0.037, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.01, 0.8, 0.5)).withGiants(180.0);
+
+    /**
+     * Lagoons, reef flats and ledges from the Red Sea and South Africa to Polynesia, mostly in a few metres, at most 75. Those in the Mediterranean came through the Suez Canal. It counts among the
+     * large fish because the predators of these reefs have no place left. How plentiful it is, is an estimate.
+     */
+    public static final Habitat BLACKTIP_REEF_SHARK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.65, 0.9, 1.5, 250, 3, 0.7, 25.0, 1, 3)
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).withAtMost(0.5);
+
+    public static final FieldNotes BLACKTIP_REEF_SHARK_NOTES = new FieldNotes(0, 75, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship from FishBase (estimated from its relatives). Castro (2000) measured none above 265 cm and calls larger ones exaggerated; 308 is the longest
+     * documented, and the 430 of FishBase is refuted by both. Males mature at about 214 cm and 10 to 15 years, females at 223 to 231 and 15 to 20. Whitney et al. (2016) found it
+     * cheapest to swim at 0.33 to 0.44 lengths per second. Hunts alone at night, rests in groups by day, which ours do not. It bites people who provoke it (Florida Museum). It
+     * sucks in small fish too; ours does not hunt. Typical and smallest length and fleeing speed are estimates. The sexes look alike.
+     */
+    public static final FishBiology NURSE_SHARK = new FishBiology("Ginglymostoma cirratum", 240.0, 220.0, 80.0, 265.0, 0.00417, 3.08, 0.33, 2.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.164, 0.031, FishBiology.ONE_COLOUR, null).withGiants(308.0).withDefence(Defence.BITES);
+
+    /**
+     * Reefs, seagrass and mangroves from Rhode Island to Brazil and from Cape Verde to Gabon. Those of the eastern Pacific count as a species of their own by now. How plentiful it is, is an estimate.
+     */
+    public static final Habitat NURSE_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8), 0.6, 0.7, 1.5, 400, 3, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.WESTERN_ATLANTIC, Realm.EASTERN_ATLANTIC).withAtMost(0.12);
+
+    public static final FieldNotes NURSE_SHARK_NOTES = new FieldNotes(0, 130, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship for total length, converted from the fork lengths of Kohler et al. (1996). Commonly 270 cm (FishBase); 445 is the longest verified, from
+     * France in 1973, and the 6 m of one seen on photos are an estimate. Waller et al. (2023) measured 0.9 m per second for cruising and 5.02 in a burst on sharks of about 2 m; the
+     * 70 km/h often told were never measured. Half the males are mature at 8 years, the females at 18 (Natanson et al. 2006). Before it attacks it swims figures of eight and comes
+     * with its mouth open, which is how ours warns. Usual longest and smallest length and the numbers of the hunt are estimates. The sexes look alike, but females grow larger.
+     */
+    public static final FishBiology SHORTFIN_MAKO = new FishBiology("Isurus oxyrinchus", 280.0, 250.0, 100.0, 380.0, 0.003528, 3.1658, 0.45, 2.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.ROVING, 0.147, 0.042, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.35, 0.02, 0.6, 0.6)).withGiants(445.0).withDefence(Defence.WARNS);
+
+    /** The open ocean of all temperate and warm seas, seldom below 16 °C and seldom near land. How rare it is, is an estimate. */
+    public static final Habitat SHORTFIN_MAKO_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.8), 0.45, 0.45, 1.5, 700, 10, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.1);
+
+    public static final FieldNotes SHORTFIN_MAKO_NOTES = new FieldNotes(0, 888, Food.FISH, Food.CEPHALOPODS);
+
     private Species()
     {}
 

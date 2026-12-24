@@ -30,6 +30,7 @@ import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
 import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
 import com.wolffsmod.waterwildlife.entity.BlackFacedBlenny;
 import com.wolffsmod.waterwildlife.entity.BlackfinIcefish;
+import com.wolffsmod.waterwildlife.entity.BlacktipReefShark;
 import com.wolffsmod.waterwildlife.entity.BlindCaveTetra;
 import com.wolffsmod.waterwildlife.entity.BloodfinTetra;
 import com.wolffsmod.waterwildlife.entity.BlotchedSnakehead;
@@ -37,6 +38,7 @@ import com.wolffsmod.waterwildlife.entity.BlueDiscus;
 import com.wolffsmod.waterwildlife.entity.BlueShark;
 import com.wolffsmod.waterwildlife.entity.BlueWhale;
 import com.wolffsmod.waterwildlife.entity.BluecheekButterflyfish;
+import com.wolffsmod.waterwildlife.entity.BluespottedRibbontailRay;
 import com.wolffsmod.waterwildlife.entity.BronzeCorydoras;
 import com.wolffsmod.waterwildlife.entity.BrookTrout;
 import com.wolffsmod.waterwildlife.entity.BrownTrout;
@@ -60,6 +62,7 @@ import com.wolffsmod.waterwildlife.entity.CommonJackMackerel;
 import com.wolffsmod.waterwildlife.entity.CommonOctopus;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.CommonRudd;
+import com.wolffsmod.waterwildlife.entity.CommonStingray;
 import com.wolffsmod.waterwildlife.entity.CompassJellyfish;
 import com.wolffsmod.waterwildlife.entity.CongoBlindBarb;
 import com.wolffsmod.waterwildlife.entity.CongoTetra;
@@ -151,7 +154,9 @@ import com.wolffsmod.waterwildlife.entity.NilePerch;
 import com.wolffsmod.waterwildlife.entity.NileTilapia;
 import com.wolffsmod.waterwildlife.entity.NorthernCavefish;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
+import com.wolffsmod.waterwildlife.entity.NurseShark;
 import com.wolffsmod.waterwildlife.entity.OcellarisClownfish;
+import com.wolffsmod.waterwildlife.entity.OcellateRiverStingray;
 import com.wolffsmod.waterwildlife.entity.OldWife;
 import com.wolffsmod.waterwildlife.entity.OrientalSweetlips;
 import com.wolffsmod.waterwildlife.entity.OrnateWrasse;
@@ -191,6 +196,7 @@ import com.wolffsmod.waterwildlife.entity.SeaGoldie;
 import com.wolffsmod.waterwildlife.entity.SergeantMajor;
 import com.wolffsmod.waterwildlife.entity.ShoreCrab;
 import com.wolffsmod.waterwildlife.entity.ShortFinnedEel;
+import com.wolffsmod.waterwildlife.entity.ShortfinMako;
 import com.wolffsmod.waterwildlife.entity.ShorthornSculpin;
 import com.wolffsmod.waterwildlife.entity.SiameseFightingFish;
 import com.wolffsmod.waterwildlife.entity.SiberianSturgeon;
@@ -504,6 +510,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<NassauGrouper>> NASSAU_GROUPER = fish("nassau_grouper", NassauGrouper::new, 0.39F, 0.22F);
     public static final Supplier<EntityType<GreenMoray>> GREEN_MORAY = fish("green_moray", GreenMoray::new, 0.55F, 0.16F);
     public static final Supplier<EntityType<SouthernStingray>> SOUTHERN_STINGRAY = fish("southern_stingray", SouthernStingray::new, 0.75F, 0.14F);
+    public static final Supplier<EntityType<CommonStingray>> COMMON_STINGRAY = fish("common_stingray", CommonStingray::new, 0.42F, 0.08F);
+    public static final Supplier<EntityType<BluespottedRibbontailRay>> BLUESPOTTED_RIBBONTAIL_RAY = fish("bluespotted_ribbontail_ray", BluespottedRibbontailRay::new, 0.21F, 0.05F);
+    public static final Supplier<EntityType<OcellateRiverStingray>> OCELLATE_RIVER_STINGRAY = fish("ocellate_river_stingray", OcellateRiverStingray::new, 0.34F, 0.07F);
+    public static final Supplier<EntityType<BlacktipReefShark>> BLACKTIP_REEF_SHARK = fish("blacktip_reef_shark", BlacktipReefShark::new, 0.36F, 0.22F);
+    public static final Supplier<EntityType<NurseShark>> NURSE_SHARK = fish("nurse_shark", NurseShark::new, 1.56F, 0.36F);
+    public static final Supplier<EntityType<ShortfinMako>> SHORTFIN_MAKO = fish("shortfin_mako", ShortfinMako::new, 1.82F, 0.52F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -743,7 +755,14 @@ public final class WildlifeEntities
         new WildSpecies("yellowtail_snapper", YELLOWTAIL_SNAPPER, Species.YELLOWTAIL_SNAPPER, Species.YELLOWTAIL_SNAPPER_HABITAT, Species.YELLOWTAIL_SNAPPER_NOTES),
         new WildSpecies("nassau_grouper", NASSAU_GROUPER, Species.NASSAU_GROUPER, Species.NASSAU_GROUPER_HABITAT, Species.NASSAU_GROUPER_NOTES),
         new WildSpecies("green_moray", GREEN_MORAY, Species.GREEN_MORAY, Species.GREEN_MORAY_HABITAT, Species.GREEN_MORAY_NOTES),
-        new WildSpecies("southern_stingray", SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY_HABITAT, Species.SOUTHERN_STINGRAY_NOTES));
+        new WildSpecies("southern_stingray", SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY, Species.SOUTHERN_STINGRAY_HABITAT, Species.SOUTHERN_STINGRAY_NOTES),
+        new WildSpecies("common_stingray", COMMON_STINGRAY, Species.COMMON_STINGRAY, Species.COMMON_STINGRAY_HABITAT, Species.COMMON_STINGRAY_NOTES),
+        new WildSpecies("bluespotted_ribbontail_ray", BLUESPOTTED_RIBBONTAIL_RAY, Species.BLUESPOTTED_RIBBONTAIL_RAY, Species.BLUESPOTTED_RIBBONTAIL_RAY_HABITAT,
+            Species.BLUESPOTTED_RIBBONTAIL_RAY_NOTES),
+        new WildSpecies("ocellate_river_stingray", OCELLATE_RIVER_STINGRAY, Species.OCELLATE_RIVER_STINGRAY, Species.OCELLATE_RIVER_STINGRAY_HABITAT, Species.OCELLATE_RIVER_STINGRAY_NOTES),
+        new WildSpecies("blacktip_reef_shark", BLACKTIP_REEF_SHARK, Species.BLACKTIP_REEF_SHARK, Species.BLACKTIP_REEF_SHARK_HABITAT, Species.BLACKTIP_REEF_SHARK_NOTES),
+        new WildSpecies("nurse_shark", NURSE_SHARK, Species.NURSE_SHARK, Species.NURSE_SHARK_HABITAT, Species.NURSE_SHARK_NOTES),
+        new WildSpecies("shortfin_mako", SHORTFIN_MAKO, Species.SHORTFIN_MAKO, Species.SHORTFIN_MAKO_HABITAT, Species.SHORTFIN_MAKO_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1012,6 +1031,12 @@ public final class WildlifeEntities
         sink.accept(NASSAU_GROUPER.get(), WildAnimal.createAttributes().build());
         sink.accept(GREEN_MORAY.get(), WildAnimal.createAttributes().build());
         sink.accept(SOUTHERN_STINGRAY.get(), WildAnimal.createAttributes().build());
+        sink.accept(COMMON_STINGRAY.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLUESPOTTED_RIBBONTAIL_RAY.get(), WildAnimal.createAttributes().build());
+        sink.accept(OCELLATE_RIVER_STINGRAY.get(), WildAnimal.createAttributes().build());
+        sink.accept(BLACKTIP_REEF_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(NURSE_SHARK.get(), WildAnimal.createAttributes().build());
+        sink.accept(SHORTFIN_MAKO.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1249,6 +1274,12 @@ public final class WildlifeEntities
         sink.register(NASSAU_GROUPER.get(), OpenWater::canSpawn);
         sink.register(GREEN_MORAY.get(), OpenWater::canSpawn);
         sink.register(SOUTHERN_STINGRAY.get(), OpenWater::canSpawn);
+        sink.register(COMMON_STINGRAY.get(), OpenWater::canSpawn);
+        sink.register(BLUESPOTTED_RIBBONTAIL_RAY.get(), OpenWater::canSpawn);
+        sink.register(OCELLATE_RIVER_STINGRAY.get(), OpenWater::canSpawn);
+        sink.register(BLACKTIP_REEF_SHARK.get(), OpenWater::canSpawn);
+        sink.register(NURSE_SHARK.get(), OpenWater::canSpawn);
+        sink.register(SHORTFIN_MAKO.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

@@ -518,6 +518,18 @@ public final class Broods
         guessed(broods, "green_moray", SpawningPlace.OPEN_WATER, 6.00);
         // Bears three or four live young, which no place to breed says. The age is an estimate.
         guessed(broods, "southern_stingray", SpawningPlace.OPEN_WATER, 5.00);
+        // Bears live young, which no place to breed says. Only widths at maturity are published; the age is an estimate.
+        guessed(broods, "common_stingray", SpawningPlace.OPEN_WATER, 5.00);
+        // Bears live young, which no place to breed says. No age at maturity is known; ours is an estimate.
+        guessed(broods, "bluespotted_ribbontail_ray", SpawningPlace.OPEN_WATER, 4.00);
+        // Bears live young, which no place to breed says. Animal Diversity Web: 20 months to 7.5 years; ours lies between.
+        guessed(broods, "ocellate_river_stingray", SpawningPlace.OPEN_WATER, 4.00);
+        // Bears live young, which no place to breed says. Only lengths at maturity were found; the age is an estimate.
+        guessed(broods, "blacktip_reef_shark", SpawningPlace.OPEN_WATER, 6.00);
+        // Bears live young, which no place to breed says. Florida Museum: males 10-15, females 15-20.
+        guessed(broods, "nurse_shark", SpawningPlace.OPEN_WATER, 15.00);
+        // Bears live young, which no place to breed says. Natanson et al. 2006: males 8, females 18.
+        guessed(broods, "shortfin_mako", SpawningPlace.OPEN_WATER, 13.00);
         return Map.copyOf(broods);
     }
 }

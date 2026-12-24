@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** A living picture of a species, both sexes if they look different, or else its rare colours beside the usual one: the real model, swimming on the spot, or no more than its outline. */
 final class Portrait
@@ -40,9 +41,11 @@ final class Portrait
     /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
     private static final float TIP_OF_TURTLE = 30.0F;
     private static final double TURTLE_HEIGHT = 0.95;
-    /** From the snout of a ray to the tip of its tail, as a multiple of the width of its disc, and how far the middle of that lies behind the middle it turns about. */
-    private static final double RAY_LENGTH = 1.85;
-    private static final double RAY_MIDDLE = 0.225;
+    /** How far the snout of a ray lies ahead of the point it turns about, and the tip of its tail behind it, as a multiple of the width of its disc. */
+    private static final double RAY_SNOUT = 0.7;
+    private static final double RAY_TAIL = 1.2;
+    /** Those with a longer tail, by their Latin names. */
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     private static final double IN_FRONT_OF_PAGE = 100.0;
@@ -154,13 +157,18 @@ final class Portrait
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
-        double longest = isRay(fish) ? RAY_LENGTH * fish.lengthInBlocks() : fish.bodyLength();
+        double longest = isRay(fish) ? (RAY_SNOUT + rayTail(fish)) * fish.lengthInBlocks() : fish.bodyLength();
         return Math.min(width / (1.05 * longest), height / (1.3 * tall));
     }
 
     private static boolean isRay(WildAnimal fish)
     {
         return fish.biology().body() == BodyPlan.RAY;
+    }
+
+    private static double rayTail(WildAnimal fish)
+    {
+        return LONG_TAILS.getOrDefault(fish.biology().scientificName(), RAY_TAIL);
     }
 
     /** What of the picture hangs below the body itself, in blocks. */
@@ -195,7 +203,7 @@ final class Portrait
         pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
         if (isRay(fish))
         {
-            Vec3 ahead = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale(RAY_MIDDLE * fish.lengthInBlocks());
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((rayTail(fish) - RAY_SNOUT) / 2.0 * fish.lengthInBlocks());
             pose.translate(ahead.x, 0.0, ahead.z);
         }
         pose.translate(0.0, (hanging(fish) - fish.getBbHeight()) / 2.0, 0.0);
