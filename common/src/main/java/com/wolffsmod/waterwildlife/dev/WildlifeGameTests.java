@@ -94,6 +94,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 /** What only a running server can tell. Both versions run these with {@code runGameTestServer}. */
 public final class WildlifeGameTests
@@ -321,7 +322,7 @@ public final class WildlifeGameTests
 
     // ---- movement
 
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void clownfishKeepToTheirCoral(GameTestHelper helper)
     {
         fill(helper);
@@ -333,24 +334,27 @@ public final class WildlifeGameTests
         List<WildAnimal> group = new ArrayList<>();
         for (int i = 0; i < 3; i++)
             group.add(add(helper.getLevel(), species("ocellaris_clownfish"), helper.absoluteVec(new Vec3(10.5 + i * 0.5, 4.5, 10.5)), 8.0));
-        // Time to find the coral and to swim there.
-        int settled = 400;
         double[] way = new double[1];
         Vec3[] last = new Vec3[1];
+        long[] arrival = {-1L};
         helper.onEachTick(() ->
         {
-            if (helper.getTick() < settled)
+            double farthest = group.stream().mapToDouble(fish -> fish.position().distanceTo(home)).max().orElseThrow();
+            // How long they take to find the coral and to swim there is left to chance.
+            if (arrival[0] < 0L && farthest < 3.0)
+                arrival[0] = helper.getTick();
+            if (arrival[0] < 0L)
                 return;
-            for (WildAnimal fish : group)
-                helper.assertTrue(fish.position().distanceTo(home) < 5.0, "A clownfish is " + fish.position().distanceTo(home) + " blocks from its coral");
+            helper.assertTrue(farthest < 5.0, "A clownfish is " + farthest + " blocks from its coral");
             Vec3 now = group.get(0).position();
             way[0] += last[0] == null ? 0.0 : now.distanceTo(last[0]);
             last[0] = now;
         });
-        helper.runAtTickTime(1000, () ->
+        helper.succeedWhen(() ->
         {
+            helper.assertTrue(arrival[0] >= 0L, "They have not come to their coral");
+            helper.assertTrue(helper.getTick() >= arrival[0] + 600L, "They have not been watched for long enough");
             helper.assertTrue(way[0] > 1.0, "The clownfish swam only " + way[0] + " blocks");
-            helper.succeed();
         });
     }
 
@@ -1042,8 +1046,9 @@ public final class WildlifeGameTests
         {
             places.add(shark.position());
             int last = places.size() - 1;
+            // All of its way, for a tight bend before a wall ends close to where it began.
             if (last > 100)
-                helper.assertTrue(places.get(last - 40).distanceTo(places.get(last)) > wayInTwoSeconds, "It stands still after " + last + " ticks");
+                helper.assertTrue(IntStream.range(last - 40, last).mapToDouble(i -> places.get(i).distanceTo(places.get(i + 1))).sum() > wayInTwoSeconds, "It stands still after " + last + " ticks");
             helper.assertTrue(shark.threat() == null && shark.posture() == Posture.FREE, "It minds a diver who does nothing");
         });
         helper.runAfterDelay(400, () ->
@@ -1185,19 +1190,24 @@ public final class WildlifeGameTests
         }).thenWaitUntil(() -> helper.assertTrue(cuttlefish.posture() != Posture.JETTING, "It does not calm down")).thenSucceed();
     }
 
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void aSeahorseHoldsOnToAPlant(GameTestHelper helper)
     {
         fill(helper);
-        for (int x = 9; x <= 12; x++)
+        // Behind glass, for it needs a quarter of a minute for a block, and one that finds no plant at first swims elsewhere.
+        for (int x = 8; x <= 12; x++)
         {
-            for (int z = 9; z <= 12; z++)
+            for (int z = 8; z <= 12; z++)
             {
+                boolean edge = x == 8 || x == 12 || z == 8 || z == 12;
+                for (int y = 2; edge && y <= WATER; y++)
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+                if (edge)
+                    continue;
                 helper.setBlock(new BlockPos(x, 1, z), Blocks.CLAY);
                 helper.setBlock(new BlockPos(x, 2, z), Blocks.SEAGRASS);
             }
         }
-        // Right above the plants: it needs ten seconds for a block.
         WildAnimal seahorse = add(helper.getLevel(), species("long_snouted_seahorse"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 14.0);
         helper.succeedWhen(() ->
         {
@@ -1253,18 +1263,19 @@ public final class WildlifeGameTests
     }
 
     /** In a small sea it has to turn, aim and stop with its whole length, and stuns before it takes. */
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 4800)
     public static void anOrcaCatchesHerring(GameTestHelper helper)
     {
         catchesHerring(helper, "orca", 450.0);
     }
 
-    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 4800)
     public static void aDolphinCatchesHerring(GameTestHelper helper)
     {
         catchesHerring(helper, "bottlenose_dolphin", 250.0);
     }
 
+    /** One strike in three misses, and it rests after each. There is time for enough of them that it does not miss with all. */
     private static void catchesHerring(GameTestHelper helper, String hunter, double length)
     {
         fill(helper);

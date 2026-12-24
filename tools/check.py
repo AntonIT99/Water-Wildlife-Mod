@@ -44,8 +44,9 @@ TESTS = JAVA + 'dev/WildlifeGameTests.java'
 SELECTION = JAVA + 'dev/GameTestSelection.java'
 # In several parts, for a class has room for some 350 species only.
 FACTS = re.compile(re.escape(JAVA) + r'biology/\w*Species\.java$')
-# The lists to which each species adds. Its own small class is in entity/, beside WildFish, which is shared code.
-LISTS = re.compile(re.escape(JAVA) + r'(biology/\w*Species|registry/Wildlife(Entities|Items)|entity/(?!WildFish)\w+)\.java$')
+# The lists to which each species adds. Its own small class is in entity/, beside shared code such as WildAnimal and Posture.
+LISTS = re.compile(re.escape(JAVA) + r'(biology/\w*Species|registry/Wildlife(Entities|Items))\.java$')
+ENTITY = re.compile(re.escape(JAVA) + r'entity/(\w+)\.java$')
 # A dedicated server never loads these.
 UNTESTED = re.compile(re.escape(JAVA) + r'(client/|dev/BridgeHooks\.java)')
 BUILD = re.compile(r'(gradle\.properties|gradle/shared\.gradle|gradle/wrapper/.*\.properties)$')
@@ -155,7 +156,8 @@ def keys(commit=None):
     def those(choose):
         return '\n'.join(f'{name} ' + (hashlib.sha256(' '.join(code_of(name).split()).encode()).hexdigest() if name.endswith('.java') else content) for name, content in sorted(files.items()) if choose(name))
 
-    lists = [name for name in files if LISTS.match(name)]
+    classes = {one.title().replace('_', '') for one in species}
+    lists = [name for name in files if LISTS.match(name) or (found := ENTITY.match(name)) and found[1] in classes]
     shared = those(lambda name: name.startswith(JAVA) and name not in lists and name not in (TESTS, SELECTION) and not UNTESTED.match(name))
     # The class of a single species is an entry as a whole.
     shared += ''.join(without_species(name, species) for name in sorted(lists) if '/entity/' not in name)
