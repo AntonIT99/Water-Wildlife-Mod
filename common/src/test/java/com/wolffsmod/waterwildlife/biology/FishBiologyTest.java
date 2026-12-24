@@ -1081,6 +1081,7 @@ class FishBiologyTest
     void smallAnimalsThatAreNoFish()
     {
         assertEquals(0.270, Species.NOBLE_CRAYFISH.massKilograms(17.0), 0.01);
+        assertTrue(Species.NOBLE_CRAYFISH.isMale(16.0) && !Species.NOBLE_CRAYFISH.isMale(11.0));
         assertEquals(0.749, Species.EUROPEAN_POND_TURTLE.massKilograms(15.5), 0.02);
         assertEquals(0.0030, Species.ALPINE_NEWT.massKilograms(9.0), 0.0003);
         assertEquals(0.231, Species.EUROPEAN_SQUID.massKilograms(20.0), 0.01);

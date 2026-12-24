@@ -10,6 +10,10 @@ All measures below are shares of that length: x to the side, y up, and z from th
 turns them into units of the model. As in the shore crab, limbs are chains of stiff pieces: the animations say where the
 feet are, and `Leg.solve` finds the joints. The rings of the tail overlap like roof tiles and are hinged just under the
 back, so that they stay closed there when the tail curls under the body.
+
+The sexes differ in claws and tail. In the Balkana Lake (Roljić, Nikolić and Savić 2020) the claw measured 42 % of the body in
+males and 33 % in females. That the tail of females is broader is known, but how much is an estimate. The usual bones hold the
+female, those ending in `_male` the male. Both share joints, animations and texture.
 """
 import argparse
 
@@ -195,6 +199,7 @@ RINGS = np.array([(0.487, 0.103, 0.222), (0.547, 0.108, 0.219), (0.604, 0.109, 0
 OVERLAP, TUCKED = 0.020, 0.93
 RING_CORNER, RING_STEP, UNDER_CORNER = (108, 3), 15.8, (108, 50)
 PLATE = 0.128               # how far the side plates hang below the back
+FEMALE_TAIL = 1.13          # her rings are broader, to shelter the eggs
 
 
 def ring_points(i, front):
@@ -210,20 +215,20 @@ def tail_uv(ring, t, s):
     return RING_CORNER[0] + ring * RING_STEP + t * 13.4, RING_CORNER[1] + s * DENSITY
 
 
-def add_ring(mesh, first, last, points=(0, 1, 2, 3), far=False):
+def add_ring(mesh, first, last, points=(0, 1, 2, 3), far=False, broad=1.0):
     front, back = ring_points(first, True), ring_points(last, False)
     for k, m in zip(points, points[1:]):
         # the picture runs evenly round the ring, so that the borders between its stripes stay level
         s = 0.5 * (arcs(front) + arcs(back))
         attrs = [(first, 0, s[k]), (last - 1, 1, s[k]), (last - 1, 1, s[m]), (first, 0, s[m])]
         middle = (front.mean(axis=0) + back.mean(axis=0)) / 2 * (0, 1, 1)
-        add_pair(mesh, "tail", [front[k], back[k], back[m], front[m]], [tail_uv(*a) for a in attrs], attrs, inside=middle, far=far)
+        add_pair(mesh, "tail", [p * (broad, 1, 1) for p in (front[k], back[k], back[m], front[m])], [tail_uv(*a) for a in attrs], attrs, inside=middle, far=far)
 
 
-def add_under(mesh, first, last, far=False):
+def add_under(mesh, first, last, broad=1.0):
     ends = [RINGS[first], RINGS[last]]
     points = [(0, ends[0][2] - 0.105, ends[0][0] - 0.01), (0, ends[1][2] - 0.095, ends[1][0]), (0.93 * ends[1][1], ends[1][2] - 0.085, ends[1][0]), (0.90 * ends[0][1], ends[0][2] - 0.09, ends[0][0] - 0.01)]
-    add_pair(mesh, "under", points, [(UNDER_CORNER[0] + (z - 0.47) * DENSITY, UNDER_CORNER[1] + x * DENSITY) for x, _, z in points], [(z, x) for x, _, z in points], outward=(0, -1, 0), far=far)
+    add_pair(mesh, "under", [np.array(p) * (broad, 1, 1) for p in points], [(UNDER_CORNER[0] + (z - 0.47) * DENSITY, UNDER_CORNER[1] + x * DENSITY) for x, _, z in points], [(z, x) for x, _, z in points], outward=(0, -1, 0))
 
 
 # Plates of the fan, each from its root to its end: corner on the texture, corners of the plate in space, and their
@@ -350,13 +355,14 @@ FIXED_TIP = (0.362, -0.016)
 MOVING = [(0.148, 0.071, 0.014, 0.030), (0.252, 0.063, 0.012, 0.023)]
 MOVING_TIP = (0.348, 0.008)
 FINGER_PIVOT = (0.158, 0.045)
+FEMALE_HAND, MALE_HAND = 0.89, 1.12     # the hand as drawn above is 37 % of the body, between the two
 
 
 class Claw:
-    def __init__(self, side):
+    def __init__(self, side, hand=1.0):
         self.side = side
         self.shoulder, self.elbow, self.wrist = (place(*p) for p in (SHOULDER, ELBOW, WRIST))
-        self.size = LENGTH * (1.0 if side > 0 else 0.93)  # one is always a little stronger
+        self.size = LENGTH * hand * (1.0 if side > 0 else 0.93)  # one is always a little stronger
         self.along = HAND_ALONG
         self.inner = unit(np.array(HAND_INNER) - HAND_ALONG * np.dot(HAND_INNER, HAND_ALONG))
         self.over = np.cross(self.inner, self.along)
@@ -387,6 +393,14 @@ def add_claw(model, claw):
              section(claw.wrist + 0.006 * s * b, b, up, 0.026 * s, 0.027 * s)]
     rings = [np.array([flipped(p, side) for p in r]) for r in rings]
     add_tube(arm, "arm", rings, ARM_SPOTS, ARM_CORNER, ARM_BREADTH, own)
+    add_tube(model.far.setdefault(claw.name, Mesh()), "arm", [rings[0], rings[3], rings[4]], (0.0, 0.245, 0.285), ARM_CORNER, ARM_BREADTH, False, far=True)
+    far_hand, far_finger = (model.far.setdefault(f"{claw.name}_{part}", Mesh()) for part in ("hand", "finger"))
+    add_hand(Claw(side, FEMALE_HAND), hand, finger, far_hand, far_finger)
+    add_hand(Claw(side, MALE_HAND), *(model.male.setdefault(f"{claw.name}_{part}", Mesh()) for part in ("hand", "finger")))
+
+
+def add_hand(claw, hand, finger, far_hand=None, far_finger=None):
+    own, side = claw.side > 0, claw.side
 
     def hexagon(at, inner, outer, thick):
         mid, half = (inner + outer) / 2, (inner - outer) / 2
@@ -420,8 +434,8 @@ def add_claw(model, claw):
     skin(hand, [diamond(*p) for p in FIXED] + [[(*FIXED_TIP, 0)] * 4])
     skin(finger, [diamond(*p) for p in MOVING] + [[(*MOVING_TIP, 0)] * 4], moving=True)
 
-    far_arm, far_hand, far_finger = (model.far.setdefault(bone, Mesh()) for bone in (claw.name, f"{claw.name}_hand", f"{claw.name}_finger"))
-    add_tube(far_arm, "arm", [rings[0], rings[3], rings[4]], (0.0, 0.245, 0.285), ARM_CORNER, ARM_BREADTH, False, far=True)
+    if far_hand is None:
+        return
     skin(far_hand, [diamond(*p) for p in (PALM[0], (0.110, 0.070, -0.071, 0.044))] + [diamond(0.175, 0.040, -0.074, 0.036), [(*FIXED_TIP, 0)] * 4], far=True)
     for thick in (0.034, -0.034):
         space, uvs, island = show([(0.10, 0.071, 0), (0.252, 0.063, 0), (*MOVING_TIP, 0), (0.15, 0.014, thick)])
@@ -442,10 +456,11 @@ def build():
     add_shell(model.far["body"], (0, 2, 4, 5), (0, 1, 2, 4), far=True)
     for bone, parent, first, last in (("tail_1", "body", 0, 3), ("tail_2", "tail_1", 3, 6)):
         mesh, far = model.bone(bone, parent, place(*HINGES[bone])), model.far.setdefault(bone, Mesh())
-        for i in range(first, last):
-            add_ring(mesh, i, i + 1)
-        add_under(mesh, first, last)
-        add_ring(far, first, last, (0, 1, 3), far=True)
+        for skin, broad in ((mesh, FEMALE_TAIL), (model.male.setdefault(bone, Mesh()), 1.0)):
+            for i in range(first, last):
+                add_ring(skin, i, i + 1, broad=broad)
+            add_under(skin, first, last, broad)
+        add_ring(far, first, last, (0, 1, 3), far=True, broad=FEMALE_TAIL)
     add_fan(model.bone("tail_fan", "tail_2", place(*HINGES["tail_fan"])))
     add_fan(model.far.setdefault("tail_fan", Mesh()), far=True)
     for name, side in SIDES:
@@ -933,8 +948,10 @@ if __name__ == "__main__":
     parser.add_argument("--layout", action="store_true", help="write a picture of the layout instead of the painted texture")
     args = parser.parse_args()
     crayfish = build()
-    print(f"{len(crayfish.faces())} faces, {crayfish.far_faces()} from afar")
+    print(f"{len(crayfish.faces())} faces, {crayfish.far_faces()} from afar, of a male {sum(len(crayfish.male.get(n, crayfish.far.get(n, b.mesh)).faces) for n, b in crayfish.bones.items())}")
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", crayfish.json(bounds=(0.4, 0.3, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
-    paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(crayfish) if args.layout else paint(crayfish)))
+    picture = layout_picture(crayfish) if args.layout else paint(crayfish)
+    for look in ("", "_male"):  # no source tells of different colours, but the game looks for a texture of each sex
+        paintkit.save(ASSETS / f"textures/entity/{NAME}{look}.png", *picture)
     check_layout(crayfish)

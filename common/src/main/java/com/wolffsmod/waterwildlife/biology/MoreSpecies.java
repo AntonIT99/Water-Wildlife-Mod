@@ -1576,10 +1576,12 @@ public class MoreSpecies
     /**
      * SeaLifeBase gives 25 cm as the longest, without its claws; most stay below 15. The weight goes through the 270 g reported at 17 cm by the
      * US Fish and Wildlife Service, with an exponent as that of the narrow-clawed crayfish, so it is an estimate. By day it hides under stones and roots.
-     * Its speeds, the usual largest length and that groups do not form are estimates. The sexes differ in the size of the claws only.
+     * Its speeds, the usual largest length and that groups do not form are estimates.
+     * In the Balkana Lake the claws of males measured 42 % of the body and those of females 33 % (Bulletin of Natural Sciences Research 2020); females also have the
+     * broader tail. Fully grown females are given as 12 cm and males as 16 (Add-my-Pet database), so those from 12 cm on are males here, which is our choice.
      */
     public static final FishBiology NOBLE_CRAYFISH = new FishBiology("Astacus astacus", 12.0, 11.0, 5.0, 17.0, 0.0235, 3.3, 0.35, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRAWLING, 0.26, 0.11, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH).withGiants(25.0);
+        SwimStyle.CRAWLING, 0.26, 0.11, 12.0, null).withBody(BodyPlan.CRAYFISH).withGiants(25.0);
 
     /** Clean streams, rivers and lakes that hold oxygen in summer, with stones or banks to hide in. How plentiful it is, is an estimate; the crayfish plague has made it rare. */
     public static final Habitat NOBLE_CRAYFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.6, 0.0, 0.8, 40, 1, 0.3, 10.0, 1, 2)
