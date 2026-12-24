@@ -68,6 +68,14 @@ How:
   spawner. Keep `ecology` free of Minecraft and test its rules there.
 - Check a change to spawning in the game: in rivers, still water and a wrong climate, beside vanilla fish.
 
+## Version and changelog
+
+- Raise `mod_version` only once the current version has been released, that is, has a tag `v<version>`. Never raise it for a
+  finished feature or batch of species.
+- `CHANGELOG.md` has one section per release. Until the version is released, all changes go into its section.
+- Keep it short: what a player would tell a friend, one line per topic. No lists of species; the mod page has them. Something
+  that is new in this version gets no separate line for its fixes and changes.
+
 ## Testing
 
 Testing is there to find faults, not to be repeated. It may not take longer than the work it checks.
