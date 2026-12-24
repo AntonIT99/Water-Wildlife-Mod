@@ -934,4 +934,33 @@ class FishBiologyTest
         assertTrue(Species.MANDARINFISH.isMale(6.5) && !Species.MANDARINFISH.isMale(5.0));
         assertTrue(Species.BLUE_GREEN_CHROMIS.isMale(9.0) && !Species.BLUE_GREEN_CHROMIS.isMale(6.5));
     }
+
+    @Test
+    void moreAnimalsOfCoolAndOpenSeasWeighWhatTheirCurvesSay()
+    {
+        assertEquals(0.554, Species.EDIBLE_CRAB.massKilograms(15.0), 0.0111);
+        assertEquals(60.75, Species.HAWKSBILL_TURTLE.massKilograms(78.0), 1.215);
+        assertEquals(0.223, Species.MACKEREL_ICEFISH.massKilograms(33.0), 0.0045);
+        assertEquals(0.813, Species.EUROPEAN_HAKE.massKilograms(47.0), 0.0163);
+        assertEquals(10.12, Species.GREATER_AMBERJACK.massKilograms(95.0), 0.202);
+        assertEquals(0.537, Species.BALLAN_WRASSE.massKilograms(35.0), 0.0107);
+        assertEquals(0.151, Species.WHITING.massKilograms(27.0), 0.0030);
+        assertEquals(7.20, Species.ROOSTERFISH.massKilograms(85.0), 0.144);
+        assertEquals(0.282, Species.TUB_GURNARD.massKilograms(32.0), 0.0056);
+        assertEquals(4.60, Species.EUROPEAN_CONGER.massKilograms(140.0), 0.092);
+        assertEquals(0.761, Species.BLACK_ROCKFISH.massKilograms(38.0), 0.0152);
+        assertEquals(0.267, Species.BLACK_SEABREAM.massKilograms(27.0), 0.0053);
+        assertEquals(113.15, Species.SWORDFISH.massKilograms(240.0), 2.263);
+        assertEquals(4.72, Species.ATLANTIC_SALMON.massKilograms(74.0), 0.094);
+        assertEquals(1.76, Species.GIANT_CUTTLEFISH.massKilograms(28.0), 0.035);
+        assertEquals(24.41, Species.ATLANTIC_HALIBUT.massKilograms(125.0), 0.488);
+        assertEquals(1.50, Species.AUSTRALASIAN_SNAPPER.massKilograms(42.0), 0.030);
+        assertEquals(237.22, Species.OCEAN_SUNFISH.massKilograms(170.0), 4.744);
+        assertEquals(2.08, Species.THORNBACK_RAY.massKilograms(48.0), 0.042);
+        assertEquals(23.40, Species.INDO_PACIFIC_SAILFISH.massKilograms(230.0), 0.468);
+        assertEquals(3001.64, Species.ORCA.massKilograms(600.0), 60.033);
+        assertEquals(6.89, Species.CHINOOK_SALMON.massKilograms(82.0), 0.138);
+        assertEquals(6.82, Species.MONKFISH.massKilograms(85.0), 0.136);
+        assertEquals(3197.62, Species.BASKING_SHARK.massKilograms(720.0), 63.952);
+    }
 }

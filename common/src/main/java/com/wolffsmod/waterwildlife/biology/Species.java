@@ -4526,6 +4526,330 @@ public final class Species
 
     public static final FieldNotes GIANT_MANTA_RAY_NOTES = new FieldNotes(0, 1000, Food.PLANKTON);
 
+    /**
+     * Lengths, weights, depth and food are FishBase values. Males stay below a metre, females reach 300 cm; so no different look, only the
+     * usual length lies between. Speeds and hunting are estimates.
+     */
+    public static final FishBiology EUROPEAN_CONGER = new FishBiology("Conger conger", 150.0, 140.0, 60.0, 230.0, 0.00042, 3.28, 0.4, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.074, 0.030, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.25, 0.01, 0.5, 0.6)).withGiants(300.0);
+
+    /** Rocks and wrecks from Norway to Senegal and in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_CONGER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.7, 0.2, 0.9, 300, 3, 2.0, 60.0,
+        1, 1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.25);
+
+    public static final FieldNotes EUROPEAN_CONGER_NOTES = new FieldNotes(0, 1171, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The curve belongs to total length; the greatest of 65.9 cm is one. All are
+     * born female and change sex later without a clear change of colour, so one look serves both. The usual length and the speeds are
+     * estimates.
+     */
+    public static final FishBiology BALLAN_WRASSE = new FishBiology("Labrus bergylta", 35.0, 35.0, 15.0, 55.0, 0.00977, 3.07, 0.7, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.136, 0.138, FishBiology.ONE_COLOUR, null).withGiants(65.9);
+
+    /** Rocks and kelp from Norway to Morocco. How plentiful it is, is an estimate. */
+    public static final Habitat BALLAN_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.3), 0.8, 0.25, 0.7, 200, 2, 1.0, 45.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes BALLAN_WRASSE_NOTES = new FieldNotes(1, 50, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 24.7 cm. Speeds are estimates. Both sexes look alike.
+     */
+    public static final FishBiology TUB_GURNARD = new FishBiology("Chelidonichthys lucerna", 35.0, 32.0, 14.0, 60.0, 0.00724, 3.05, 0.5, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.16, 0.06, FishBiology.ONE_COLOUR, null).withGiants(82.8);
+
+    /** Sand and mud from Norway to Africa and in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat TUB_GURNARD_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.8, 0.3, 0.9, 200, 3, 2.0, 60.0, 1,
+        1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes TUB_GURNARD_NOTES = new FieldNotes(20, 318, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest published weight of 57.7 kg is the limit. Smallest and usual
+     * length, speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology MONKFISH = new FishBiology("Lophius piscatorius", 90.0, 85.0, 35.0, 140.0, 0.01585, 2.92, 0.25, 3.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.47, 0.08, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.5, 0.008, 0.5, 0.8)).withGiants(200.0).withHeaviest(57.7);
+
+    /** Sand and mud from the Barents Sea to Africa and in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat MONKFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.7, 0.15, 0.8, 300, 6, 5.0, 80.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.25);
+
+    public static final FieldNotes MONKFISH_NOTES = new FieldNotes(20, 1000, Food.FISH);
+
+    /**
+     * All lengths are widths of the disc. Weights by W = 0.009 DW^3.19, measured in the Black Sea; discs of 30.7 to 64.2 cm were measured
+     * in the northern Aegean (Cabbar and Yiğin 2021). Depth and food are FishBase values. Speeds and smallest size are estimates. Males
+     * only have more pointed wings, so one look serves both.
+     */
+    public static final FishBiology THORNBACK_RAY = new FishBiology("Raja clavata", 60.0, 48.0, 22.0, 64.0, 0.009, 3.19, 0.5, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.996, 0.003, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.RAY);
+
+    /** Sand, mud and gravel from Iceland to Africa, in the Mediterranean and the Black Sea, mostly at 10 to 60 m. How plentiful it is, is an estimate. */
+    public static final Habitat THORNBACK_RAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.8, 0.2, 0.85, 250, 3, 2.0, 60.0,
+        1, 1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes THORNBACK_RAY_NOTES = new FieldNotes(5, 1020, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. FishBase names 1520 cm; the longest that is well documented measured 1227 cm,
+     * and that is the greatest here. Mature from about 895 cm. The published weight of 4 t fits only smaller ones, so it sets no limit.
+     * Speeds are estimates. Both sexes look alike.
+     */
+    public static final FishBiology BASKING_SHARK = new FishBiology("Cetorhinus maximus", 700.0, 720.0, 350.0, 1000.0, 0.00389, 3.12, 0.12, 0.6, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.124, 0.07, FishBiology.ONE_COLOUR, null).withSieve().withGiants(1227.0);
+
+    /** Cool and temperate seas of both hemispheres. One of the giants, so it is rare. */
+    public static final Habitat BASKING_SHARK_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 0.4, 0.2, 0.65, 1600, 10, 2.5, 14.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.04);
+
+    public static final FieldNotes BASKING_SHARK_NOTES = new FieldNotes(0, 2000, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Speeds and shoal size are estimates. Both sexes look alike.
+     */
+    public static final FishBiology WHITING = new FishBiology("Merlangius merlangus", 28.0, 27.0, 12.0, 55.0, 0.00631, 3.06, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.13, 0.11, FishBiology.ONE_COLOUR, null).withGiants(91.5);
+
+    /** Mud, sand and gravel from Iceland and Norway to Portugal and in the Black Sea. How plentiful it is, is an estimate. */
+    public static final Habitat WHITING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.5), 0.9, 0.15, 0.65, 250, 5, 3.0, 60.0, 4, 10)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes WHITING_NOTES = new FieldNotes(10, 200, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest published weight of 15 kg is the limit. Stays near the bottom by
+     * day and hunts above it at night. Speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_HAKE = new FishBiology("Merluccius merluccius", 50.0, 47.0, 20.0, 100.0, 0.00513, 3.11, 0.7, 6.5, FishBiology.NEVER_SOLITARY, 4, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.122, 0.115, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.015, 0.9, 0.5)).withGiants(140.0).withHeaviest(15.0);
+
+    /** Mostly 70 to 400 m deep, from Norway to Mauritania and in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_HAKE_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.75, 0.25, 0.85, 300, 10, 6.0, 80.0, 2, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes EUROPEAN_HAKE_NOTES = new FieldNotes(18, 1075, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest published weight of 80.6 kg is the limit. Mature from 90.8 cm.
+     * Speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology GREATER_AMBERJACK = new FishBiology("Seriola dumerili", 100.0, 95.0, 40.0, 150.0, 0.01778, 2.91, 0.9, 6.5, 130.0, 5, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.149, 0.136, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.3, 0.02, 1.0, 0.5)).withGiants(190.0).withHeaviest(80.6);
+
+    /** Deep reefs and open water of warm and lukewarm seas. How plentiful it is, is an estimate. */
+    public static final Habitat GREATER_AMBERJACK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.6), 0.6, 0.7, 1.5, 400, 6, 2.0, 60.0,
+        2, 4).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC).withAtMost(0.5);
+
+    public static final FieldNotes GREATER_AMBERJACK_NOTES = new FieldNotes(1, 385, Food.FISH, Food.INVERTEBRATES);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Greatest length 60 cm without the tail fin, used as it stands. Mature from
+     * 19.7 cm. Breeding males are dark; from which length the game shows it is an estimate, as are the speeds.
+     */
+    public static final FishBiology BLACK_SEABREAM = new FishBiology("Spondyliosoma cantharus", 30.0, 27.0, 12.0, 45.0, 0.0123, 3.03, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.138, 0.180, 32.0, null).withGiants(60.0);
+
+    /** Sea grass, rock and sand from Norway to Angola and in the Mediterranean. How plentiful it is, is an estimate. */
+    public static final Habitat BLACK_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.7), 0.8, 0.4, 0.9, 200, 3, 1.0, 50.0, 4, 10)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BLACK_SEABREAM_NOTES = new FieldNotes(5, 300, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The 2300 kg that FishBase names belonged to another species, Mola alexandrini
+     * (Sawai and others 2018), and longer ones are not confirmed for this one. So the greatest length here is a modest 250 cm. Speeds are
+     * estimates. Both sexes look alike.
+     */
+    public static final FishBiology OCEAN_SUNFISH = new FishBiology("Mola mola", 180.0, 170.0, 80.0, 250.0, 0.03548, 3.06, 0.35, 1.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.24, 0.70, FishBiology.ONE_COLOUR, null);
+
+    /** The open sea in all temperate and warm oceans, mostly at 30 to 70 m. Scarce everywhere. */
+    public static final Habitat OCEAN_SUNFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.6, 0.35, 1.1, 800, 10, 3.0, 30.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.12);
+
+    public static final FieldNotes OCEAN_SUNFISH_NOTES = new FieldNotes(30, 1515, Food.INVERTEBRATES, Food.PLANKTON, Food.FISH);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Males reach 150 cm, females 120. Mature from 73.1 cm. The greatest height of a
+     * leap, 3.65 m, is the one often published for this species. The fish of the game are on their way to the spawning grounds. Speeds are
+     * estimates.
+     */
+    public static final FishBiology ATLANTIC_SALMON = new FishBiology("Salmo salar", 75.0, 74.0, 45.0, 115.0, 0.01023, 3.03, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.105, 0.11, 78.0, null).withLeap(0.2, 1.2).withClimb(4.0, 3.65).withGiants(150.0).withHeaviest(46.8);
+
+    /** Cool rivers on both sides of the North Atlantic. Not in the sea, where its spawning dress would be wrong, as with the sockeye salmon. How plentiful it is, is an estimate. */
+    public static final Habitat ATLANTIC_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.2), 0.75, -0.1, 0.75, 150, 2, 0.6, 15.0, 2, 4)
+        .nativeTo(Realm.EUROPE, Realm.EASTERN_NORTH_AMERICA).withAtMost(0.6);
+
+    public static final FieldNotes ATLANTIC_SALMON_NOTES = new FieldNotes(0, 210, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 82.2 cm. The 2.4 m of its highest leap are an estimate within
+     * the 0.8 to over 3 m that Bjornn and Reiser (1991) name for salmon and trout. The fish of the game are on their way to the spawning
+     * grounds, and from which length males show their dress is an estimate, as are the speeds.
+     */
+    public static final FishBiology CHINOOK_SALMON = new FishBiology("Oncorhynchus tshawytscha", 85.0, 82.0, 50.0, 125.0, 0.01047, 3.04, 0.9, 8.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.129, 0.15, 86.0, null).withLeap(0.2, 1.0).withClimb(4.0, 2.4).withGiants(150.0).withHeaviest(61.4);
+
+    /** Cool rivers around the North Pacific. Not in the sea, where its spawning dress would be wrong. How plentiful it is, is an estimate. */
+    public static final Habitat CHINOOK_SALMON_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.2), 0.7, -0.1, 0.8, 200, 2, 0.8, 15.0, 2, 4)
+        .nativeTo(Realm.WESTERN_NORTH_AMERICA, Realm.SIBERIA).withAtMost(0.5);
+
+    public static final FieldNotes CHINOOK_SALMON_NOTES = new FieldNotes(0, 375, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 40.3 cm. Speeds and shoal size are estimates. Both sexes look
+     * alike.
+     */
+    public static final FishBiology BLACK_ROCKFISH = new FishBiology("Sebastes melanops", 40.0, 38.0, 18.0, 55.0, 0.01, 3.09, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.162, 0.146, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.8, 0.5)).withGiants(63.0);
+
+    /** Kelp and rocky reefs from Alaska to California. How plentiful it is, is an estimate. */
+    public static final Habitat BLACK_ROCKFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 0.2), 0.8, 0.15, 0.65, 250, 4, 2.0, 45.0, 6,
+        12).nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes BLACK_ROCKFISH_NOTES = new FieldNotes(0, 366, Food.FISH, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The usual length lies above that of FishBase, 40 cm. The greatest published
+     * weight of 20 kg is the limit. Old males often have a hump on the head; it is no sure mark, so one look serves both. Speeds are
+     * estimates.
+     */
+    public static final FishBiology AUSTRALASIAN_SNAPPER = new FishBiology("Pagrus auratus", 45.0, 42.0, 18.0, 90.0, 0.02188, 2.98, 0.8, 6.5, 70.0, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.162, 0.117, FishBiology.ONE_COLOUR, null).withGiants(130.0).withHeaviest(20.0);
+
+    /** Reefs, sand and bays of southern Australia and New Zealand. How plentiful it is, is an estimate. */
+    public static final Habitat AUSTRALASIAN_SNAPPER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.9, 0.35, 0.85, 250, 3, 1.5, 60.0, 3, 6)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes AUSTRALASIAN_SNAPPER_NOTES = new FieldNotes(0, 200, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Speeds are estimates. Both sexes look alike.
+     */
+    public static final FishBiology MACKEREL_ICEFISH = new FishBiology("Champsocephalus gunnari", 35.0, 33.0, 15.0, 55.0, 0.0012, 3.47, 0.6, 5.0, FishBiology.NEVER_SOLITARY, 10,
+        Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.119, 0.117, FishBiology.ONE_COLOUR, null).withGiants(66.0);
+
+    /** Shelves of the Southern Ocean, mostly at 30 to 250 m. How plentiful it is, is an estimate. */
+    public static final Habitat MACKEREL_ICEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 0.9, -0.5, 0.35, 250, 5, 3.0, 60.0,
+        5, 10).nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes MACKEREL_ICEFISH_NOTES = new FieldNotes(0, 700, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * All lengths are widths of the shell. Weights by W = 0.38 CW^2.69, measured in South Wales; the largest on record was 26.7 cm wide
+     * (English Channel, 1980). Mainly nocturnal, eats molluscs and crustaceans, from the shore to 100 m (MarLIN). Smallest size and speeds
+     * are estimates. Females have a narrower claw and a domed shell, too little to show.
+     */
+    public static final FishBiology EDIBLE_CRAB = new FishBiology("Cancer pagurus", 17.0, 15.0, 7.0, 23.0, 0.38, 2.69, 0.8, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 1.55,
+        0.20, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAB).withGiants(26.7);
+
+    /** Rock and coarse ground from Norway to Morocco. How plentiful it is, is an estimate. */
+    public static final Habitat EDIBLE_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.9), 0.85, 0.15, 0.65, 150, 2, 1.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes EDIBLE_CRAB_NOTES = new FieldNotes(0, 100, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Lengths include the sword. FishBase counts 455 cm without the tail fin as the
+     * greatest and 300 cm as usual; the greatest published weight of 650 kg is the limit. Mature from 212 cm. Speeds and hunting are
+     * estimates. Both sexes look alike.
+     */
+    public static final FishBiology SWORDFISH = new FishBiology("Xiphias gladius", 250.0, 240.0, 120.0, 360.0, 0.0038, 3.14, 0.6, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.119, 0.123, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.22, 0.015, 1.1, 0.5)).withGiants(455.0).withHeaviest(650.0).withLeap(0.15, 1.5);
+
+    /** The open sea in all temperate and warm oceans, down to 550 m and more. Scarce everywhere. */
+    public static final Habitat SWORDFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.3, WaterKind.DEEP_SEA, 1.0), 0.5, 0.4, 1.5, 800, 10, 3.0, 80.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA).withAtMost(0.2);
+
+    public static final FieldNotes SWORDFISH_NOTES = new FieldNotes(0, 2878, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Lengths include the bill. Depth, food, greatest length and weight are FishBase values. The curve is that of ICCAT, converted to
+     * total length with a lower jaw fork length of 0.75 of it, which is an estimate. Speeds and hunting are estimates. Both sexes look
+     * alike.
+     */
+    public static final FishBiology INDO_PACIFIC_SAILFISH = new FishBiology("Istiophorus platypterus", 230.0, 230.0, 120.0, 300.0, 0.000447, 3.2683, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.071, 0.16, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.18, 0.02, 1.1, 0.5)).withGiants(348.0).withHeaviest(100.2)
+        .withLeap(0.25, 2.0);
+
+    /** The warm open sea of the Indian and Pacific Ocean. How plentiful it is, is an estimate. */
+    public static final Habitat INDO_PACIFIC_SAILFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.6, 0.7, 1.5, 700, 8, 1.5, 25.0, 2, 4)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.4);
+
+    public static final FieldNotes INDO_PACIFIC_SAILFISH_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. FishBase names 470 cm, but its own greatest weight of 320 kg fits about 280
+     * cm; the greatest here is the 300 cm of the longest female, and that weight is the limit. Mature from 122 cm. Speeds and hunting are
+     * estimates. Both sexes look alike.
+     */
+    public static final FishBiology ATLANTIC_HALIBUT = new FishBiology("Hippoglossus hippoglossus", 130.0, 125.0, 50.0, 220.0, 0.0055, 3.17, 0.5, 4.5, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.334, 0.035, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.008, 0.7, 0.5)).withBody(BodyPlan.FLATFISH).withGiants(300.0).withHeaviest(320.0);
+
+    /** The cold bottom on both sides of the North Atlantic. Scarce, as it is endangered. */
+    public static final Habitat ATLANTIC_HALIBUT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.55, -0.1, 0.5, 400, 8, 6.0, 80.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC).withAtMost(0.25);
+
+    public static final FieldNotes ATLANTIC_HALIBUT_NOTES = new FieldNotes(50, 2000, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Lengths and weights are those of SeaLifeBase: males to 980 cm, females to 850, 10 t at most. The curve follows Bigg and Wolman 1975.
+     * In the North Pacific adult males average 8.2 m, females 7 m (Alaska Department of Fish and Game). From which length on one is drawn
+     * as a male, speeds and the time under water are estimates. It hunts nothing in the game, as no giant does so far.
+     */
+    public static final FishBiology ORCA = new FishBiology("Orcinus orca", 600.0, 600.0, 400.0, 850.0, 0.208, 2.577, 0.25, 1.3, FishBiology.NEVER_SOLITARY, 5, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.197, 0.128, 680.0, null, FishBiology.NOT_VENOMOUS, 200).withBlow(new Blow(0.395, 0.19, 2.0, false)).withGiants(980.0).withHeaviest(10000.0);
+
+    /** All oceans, most plentiful in cold ones. One of the giants, so it is rare. A single pod, even where no other giant lives. */
+    public static final Habitat ORCA_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.4, -0.5, 1.5, 1600, 10, 2.5, 40.0, 2, 4).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.ARCTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA, Realm.SOUTHERN_OCEAN).withAtMost(0.15);
+
+    public static final FieldNotes ORCA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * All lengths are those of the mantle. Grows to 50 cm and 10 kg, on record 52 cm and 12 kg; lives to 100 m and eats fish, crabs and
+     * other crustaceans (New South Wales Department of Primary Industries). The curve is an estimate through these. From which length
+     * males show their dress, smallest and usual length, speeds and hunting are estimates.
+     */
+    public static final FishBiology GIANT_CUTTLEFISH = new FishBiology("Sepia apama", 40.0, 28.0, 12.0, 45.0, 0.08, 3.0, 0.8, 4.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.50, 0.15, 32.0, new Hunting(0.1, 0.5, 0.04, 1.2, 0.7)).withBody(BodyPlan.CUTTLEFISH).withGiants(52.0);
+
+    /** Rocky reefs, sea grass and sand of southern Australia. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_CUTTLEFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.7), 0.8, 0.35, 0.85, 200, 2, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes GIANT_CUTTLEFISH_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest published weight of 51.7 kg is the limit. Usual and smallest
+     * length, speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology ROOSTERFISH = new FishBiology("Nematistius pectoralis", 90.0, 85.0, 40.0, 140.0, 0.01072, 3.02, 0.9, 8.0, 110.0, 5, Activity.DAY, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 0.133, 0.156, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.3, 0.02, 1.0, 0.5)).withGiants(191.0).withHeaviest(51.7);
+
+    /** Surf and sandy shores from California to Peru. How plentiful it is, is an estimate. */
+    public static final Habitat ROOSTERFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.3), 0.8, 0.7, 1.5, 300, 2, 0.6, 40.0, 1, 4)
+        .nativeTo(Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes ROOSTERFISH_NOTES = new FieldNotes(0, 62, Food.FISH);
+
+    /**
+     * All lengths are those of the shell: 65 to 100 cm (National Park Service), 45 to 90 kg. Mostly shallower than 20 m (US Fish and
+     * Wildlife Service), eats mainly sponges. The curve is an estimate through 65 kg at 80 cm; smallest length, speeds and the time under
+     * water are estimates. Male and female differ only in the length of the tail.
+     */
+    public static final FishBiology HAWKSBILL_TURTLE = new FishBiology("Eretmochelys imbricata", 75.0, 78.0, 40.0, 100.0, 0.473, 2.7, 0.5, 2.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.76, 0.14, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 200).withBody(BodyPlan.TURTLE);
+
+    /** Coral reefs of all warm seas, scarce everywhere, as it is critically endangered. */
+    public static final Habitat HAWKSBILL_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.6), 0.5, 0.9, 1.5, 400, 3, 0.5, 30.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.15);
+
+    public static final FieldNotes HAWKSBILL_TURTLE_NOTES = new FieldNotes(0, 20, Food.INVERTEBRATES);
+
     private Species()
     {}
 

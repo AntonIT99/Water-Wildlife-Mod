@@ -321,6 +321,30 @@
 | Hogfish, *Lachnolaimus maximus* | Reefs of the warm western Atlantic | 16–70 cm, rarely to 91, mostly around 35 | Small groups by day |
 | French grunt, *Haemulon flavolineatum* | Reefs of the warm western Atlantic | 7–30 cm, mostly around 17 | Large schools |
 | Giant manta ray, *Mobula birostris* | Warm oceans | disc 250–600 cm wide, rarely to 700, mostly around 430 | Alone near the surface, filters plankton |
+| European conger, *Conger conger* | Cool and temperate seas | 60–230 cm, rarely to 300, mostly around 140 | Alone near the bottom, hunts by night |
+| Ballan wrasse, *Labrus bergylta* | Temperate eastern Atlantic | 15–55 cm, rarely to 66, mostly around 35 | Alone near the bottom by day |
+| Tub gurnard, *Chelidonichthys lucerna* | Temperate eastern Atlantic and Mediterranean | 14–60 cm, rarely to 83, mostly around 32 | Rests on the bottom |
+| Monkfish or angler, *Lophius piscatorius* | Cool and temperate eastern Atlantic, Mediterranean | 35–140 cm, rarely to 200, mostly around 85 | Lies in wait on the bottom |
+| Thornback ray, *Raja clavata* | Cool and temperate eastern Atlantic, Mediterranean | disc 22–64 cm wide, mostly around 48 | Alone on the bottom, active by night |
+| Basking shark, *Cetorhinus maximus* | Cool and temperate oceans | 350–1000 cm, rarely to 1227, mostly around 720 | Alone near the surface, strains plankton |
+| Whiting, *Merlangius merlangus* | Cool and temperate eastern Atlantic, Black Sea | 12–55 cm, rarely to 92, mostly around 27 | Shoals near the bottom |
+| European hake, *Merluccius merluccius* | Temperate eastern Atlantic and Mediterranean | 20–100 cm, rarely to 140, mostly around 47 | Small groups, hunts by night |
+| Greater amberjack, *Seriola dumerili* | Warm seas | 40–150 cm, rarely to 190, mostly around 95 | Small groups in open water |
+| Black seabream, *Spondyliosoma cantharus* | Temperate eastern Atlantic and Mediterranean | 12–45 cm, rarely to 60, mostly around 27 | Shoals by day |
+| Ocean sunfish, *Mola mola* | Temperate and warm oceans | 80–250 cm, mostly around 170 | Drifts slowly alone in open water |
+| Atlantic salmon, *Salmo salar* | Cool rivers of Europe and eastern North America | 45–115 cm, rarely to 150, mostly around 74 | Small groups, leaps up waterfalls |
+| Chinook salmon, *Oncorhynchus tshawytscha* | Cool rivers around the North Pacific | 50–125 cm, rarely to 150, mostly around 82 | Small groups, leaps up waterfalls |
+| Black rockfish, *Sebastes melanops* | Cool and temperate eastern Pacific | 18–55 cm, rarely to 63, mostly around 38 | Shoals in open water by day |
+| Australasian snapper, *Pagrus auratus* | Temperate seas of southern Australia and New Zealand | 18–90 cm, rarely to 130, mostly around 42 | Groups by day, large ones alone |
+| Mackerel icefish, *Champsocephalus gunnari* | Icy Southern Ocean | 15–55 cm, rarely to 66, mostly around 33 | Shoals in open water |
+| Edible crab, *Cancer pagurus* | Cool and temperate eastern Atlantic | shell 7–23 cm wide, rarely to 27, mostly around 15 | Walks on the bottom by night |
+| Swordfish, *Xiphias gladius* | Temperate and warm oceans | 120–360 cm, rarely to 455, mostly around 240 | Hunts alone in the open sea |
+| Indo-Pacific sailfish, *Istiophorus platypterus* | Warm Indian and Pacific Ocean | 120–300 cm, rarely to 348, mostly around 230 | Small groups near the surface by day |
+| Atlantic halibut, *Hippoglossus hippoglossus* | Cold North Atlantic | 50–220 cm, rarely to 300, mostly around 125 | Alone on the bottom |
+| Orca or killer whale, *Orcinus orca* | All oceans | 400–850 cm, rarely to 980, mostly around 600 | Family groups near the surface, comes up to breathe |
+| Giant cuttlefish, *Sepia apama* | Temperate southern Australia | mantle 12–45 cm, rarely to 52, mostly around 28 | Alone near the bottom by day |
+| Roosterfish, *Nematistius pectoralis* | Warm coasts of the eastern Pacific | 40–140 cm, rarely to 191, mostly around 85 | Small groups near the shore by day |
+| Hawksbill turtle, *Eretmochelys imbricata* | Reefs of all warm seas | shell 40–100 cm, mostly around 78 | Alone by day |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

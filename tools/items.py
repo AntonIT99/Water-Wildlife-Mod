@@ -39,11 +39,11 @@ LARGE = 512
 MALE = "_male"
 YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
-FLATFISH = ["european_plaice", "pacific_halibut", "turbot", "wide_eyed_flounder"]
+FLATFISH = ["atlantic_halibut", "european_plaice", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray"]
+RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
-FROM_ABOVE = {"common_cuttlefish": 45, "great_hammerhead": 50}
+FROM_ABOVE = {"common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -53,15 +53,15 @@ OCTOPUSES = ["common_octopus", "giant_pacific_octopus"]
 # Skin, its light and its edge, for the drawn picture of an octopus.
 OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["shore_crab"]
+CRABS = ["edible_crab", "shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["loggerhead_turtle", "green_sea_turtle"]
+TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
-CUTTLEFISHES = ["common_cuttlefish"]
+CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
-GIANTS = ["blue_whale", "sperm_whale", "whale_shark"]
+GIANTS = ["basking_shark", "blue_whale", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war"]
 

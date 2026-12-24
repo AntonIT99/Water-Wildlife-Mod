@@ -1074,4 +1074,42 @@ class EcologyTest
         assertTrue(Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
         assertFalse(Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.SEA, 1.0, 1000) || Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
     }
+
+    @Test
+    void moreAnimalsOfCoolSeasLeaveTheWarmOne()
+    {
+        for (Habitat habitat : List.of(Species.EUROPEAN_CONGER_HABITAT, Species.BALLAN_WRASSE_HABITAT, Species.TUB_GURNARD_HABITAT, Species.MONKFISH_HABITAT, Species.THORNBACK_RAY_HABITAT,
+            Species.BASKING_SHARK_HABITAT, Species.WHITING_HABITAT, Species.EUROPEAN_HAKE_HABITAT, Species.BLACK_SEABREAM_HABITAT, Species.BLACK_ROCKFISH_HABITAT, Species.AUSTRALASIAN_SNAPPER_HABITAT,
+            Species.EDIBLE_CRAB_HABITAT, Species.GIANT_CUTTLEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.5, 2000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 1.0, 2000) || habitat.accepts(WaterKind.SEA, 0.0, 2000) || habitat.accepts(WaterKind.RIVER, 0.8, 2000));
+        }
+        assertTrue(Species.ATLANTIC_HALIBUT_HABITAT.accepts(WaterKind.SEA, 0.25, 2000) && !Species.ATLANTIC_HALIBUT_HABITAT.accepts(WaterKind.SEA, 0.75, 2000));
+        assertTrue(Species.MACKEREL_ICEFISH_HABITAT.accepts(WaterKind.SEA, 0.0, 2000) && !Species.MACKEREL_ICEFISH_HABITAT.accepts(WaterKind.SEA, 0.5, 2000));
+    }
+
+    @Test
+    void wanderersOfTheOpenSeaKeepToTheirClimate()
+    {
+        for (Habitat habitat : List.of(Species.GREATER_AMBERJACK_HABITAT, Species.INDO_PACIFIC_SAILFISH_HABITAT, Species.ROOSTERFISH_HABITAT, Species.HAWKSBILL_TURTLE_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 1.0, 2000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 2000));
+        }
+        assertTrue(Species.SWORDFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 2000) && Species.SWORDFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 2000));
+        assertTrue(Species.OCEAN_SUNFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 2000) && !Species.OCEAN_SUNFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 2000));
+        assertTrue(Species.ORCA_HABITAT.accepts(WaterKind.SEA, 0.0, 2000) && Species.ORCA_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 2000));
+    }
+
+    @Test
+    void moreSalmonClimbCoolRiversOnly()
+    {
+        for (Habitat habitat : List.of(Species.ATLANTIC_SALMON_HABITAT, Species.CHINOOK_SALMON_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.25, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.95, 1000) || habitat.accepts(WaterKind.SEA, 0.5, 1000));
+        }
+        assertTrue(Species.ATLANTIC_SALMON_HABITAT.isNativeTo(Set.of(Realm.EUROPE)) && !Species.CHINOOK_SALMON_HABITAT.isNativeTo(Set.of(Realm.EUROPE)));
+    }
 }

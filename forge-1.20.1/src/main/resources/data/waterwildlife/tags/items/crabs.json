@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:edible_crab",
     "waterwildlife:shore_crab"
   ]
 }

@@ -334,6 +334,30 @@ machines: just vanilla waters that feel alive.
 | Hogfish, *Lachnolaimus maximus* | Reefs of the western Atlantic | 16–70 cm |
 | French grunt, *Haemulon flavolineatum* | Reefs of the western Atlantic | 7–30 cm |
 | Giant manta ray, *Mobula birostris* | All warm oceans | disc 250–600 cm |
+| European conger, *Conger conger* | European Atlantic and Mediterranean | 60–230 cm |
+| Ballan wrasse, *Labrus bergylta* | European Atlantic | 15–55 cm |
+| Tub gurnard, *Chelidonichthys lucerna* | European Atlantic and Mediterranean | 14–60 cm |
+| Monkfish or angler, *Lophius piscatorius* | European Atlantic and Mediterranean | 35–140 cm |
+| Thornback ray, *Raja clavata* | European Atlantic and Mediterranean | disc 22–64 cm |
+| Basking shark, *Cetorhinus maximus* | Temperate oceans | 350–1000 cm |
+| Whiting, *Merlangius merlangus* | European Atlantic | 12–55 cm |
+| European hake, *Merluccius merluccius* | European Atlantic and Mediterranean | 20–100 cm |
+| Greater amberjack, *Seriola dumerili* | Warm Atlantic, Mediterranean and Indo-Pacific | 40–150 cm |
+| Black seabream, *Spondyliosoma cantharus* | European Atlantic and Mediterranean | 12–45 cm |
+| Ocean sunfish, *Mola mola* | All temperate and warm oceans | 80–250 cm |
+| Atlantic salmon, *Salmo salar* | Rivers of Europe and eastern North America | 45–115 cm |
+| Chinook salmon, *Oncorhynchus tshawytscha* | Rivers around the North Pacific | 50–125 cm |
+| Black rockfish, *Sebastes melanops* | Eastern Pacific | 18–55 cm |
+| Australasian snapper, *Pagrus auratus* | Southern Australia and New Zealand | 18–90 cm |
+| Mackerel icefish, *Champsocephalus gunnari* | Southern Ocean | 15–55 cm |
+| Edible crab, *Cancer pagurus* | European Atlantic | shell 7–23 cm |
+| Swordfish, *Xiphias gladius* | All temperate and warm oceans | 120–360 cm |
+| Indo-Pacific sailfish, *Istiophorus platypterus* | Warm Indian and Pacific Ocean | 120–300 cm |
+| Atlantic halibut, *Hippoglossus hippoglossus* | North Atlantic | 50–220 cm |
+| Orca or killer whale, *Orcinus orca* | All oceans | 400–850 cm |
+| Giant cuttlefish, *Sepia apama* | Southern Australia | mantle 12–45 cm |
+| Roosterfish, *Nematistius pectoralis* | Eastern Pacific | 40–140 cm |
+| Hawksbill turtle, *Eretmochelys imbricata* | Reefs of all warm seas | shell 40–100 cm |
 
 More are on the way.
 
