@@ -134,6 +134,7 @@ final class SpeciesPages
         {
             case CRAB -> "size.shell_width";
             case TURTLE -> "size.shell_length";
+            case RAY -> "size.disc";
             case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";
             default -> "size";
         };

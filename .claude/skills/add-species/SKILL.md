@@ -114,11 +114,15 @@ Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do
 the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
 
 The brief assumes the body plan of a typical fish. A flatfish lying on its side is
-`.withBody(BodyPlan.FLATFISH)`. A ray, eel or seahorse needs other
+`.withBody(BodyPlan.FLATFISH)`. A seahorse needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
 species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
 takes up for its length, its meat, and in `tools/items.py` that it is no fish. Its brief names the bones and says how
 each movement goes.
+
+A ray is `.withBody(BodyPlan.RAY)`, and all its lengths are widths of the disc, W, also in the length-weight relationship. `southern_stingray.py` is the
+example, and `RAYS` in `tools/items.py` lists it. The guide relies on where its model lies: snout at z = -0.70 W, tail tip at 1.15 W. Another tail needs other
+numbers in `client/guide/Portrait`. `idle` lies on the ground, `swim` runs waves along the wings, `flop` stays on the belly. `bodyWidth` is 1. Its sting is `venom`.
 
 A jellyfish is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.DRIFTING` or `FLOATING`, `Guild.DRIFTER` and lengths that
 count the width of its bell. `tools/species/jellykit.py` builds bells, arms and tentacles, `moon_jellyfish.py` is the example, and

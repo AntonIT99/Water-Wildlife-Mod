@@ -554,8 +554,15 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void playerTouch(Player player)
     {
         super.playerTouch(player);
-        if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox()))
+        if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox())
+            && (biology().body() != BodyPlan.RAY || isUnderFoot(player)))
             prick(player);
+    }
+
+    /** A ray lets itself be touched. It strikes with its tail at what comes down on its back. */
+    private boolean isUnderFoot(Player player)
+    {
+        return player.getY() >= getY() + 0.5 * getBbHeight();
     }
 
     private void prick(Player player)

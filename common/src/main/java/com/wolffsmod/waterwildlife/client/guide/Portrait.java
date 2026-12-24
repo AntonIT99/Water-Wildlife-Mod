@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,9 @@ final class Portrait
     /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
     private static final float TIP_OF_TURTLE = 30.0F;
     private static final double TURTLE_HEIGHT = 0.95;
+    /** From the snout of a ray to the tip of its tail, as a multiple of the width of its disc, and how far the middle of that lies behind the middle it turns about. */
+    private static final double RAY_LENGTH = 1.85;
+    private static final double RAY_MIDDLE = 0.225;
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     private static final double IN_FRONT_OF_PAGE = 100.0;
@@ -145,12 +149,18 @@ final class Portrait
     {
         double tall = switch (fish.biology().body())
         {
-            case FLATFISH -> fish.biology().bodyWidth() * fish.lengthInBlocks();
+            case FLATFISH, RAY -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
-        return Math.min(width / (1.05 * fish.bodyLength()), height / (1.3 * tall));
+        double longest = isRay(fish) ? RAY_LENGTH * fish.lengthInBlocks() : fish.bodyLength();
+        return Math.min(width / (1.05 * longest), height / (1.3 * tall));
+    }
+
+    private static boolean isRay(WildAnimal fish)
+    {
+        return fish.biology().body() == BodyPlan.RAY;
     }
 
     /** What of the picture hangs below the body itself, in blocks. */
@@ -163,7 +173,7 @@ final class Portrait
     {
         return switch (fish.biology().body())
         {
-            case FLATFISH -> TIP;
+            case FLATFISH, RAY -> TIP;
             case CRAB -> TIP_OF_CRAB;
             case TURTLE -> TIP_OF_TURTLE;
             default -> 0.0F;
@@ -183,6 +193,11 @@ final class Portrait
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
+        if (isRay(fish))
+        {
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale(RAY_MIDDLE * fish.lengthInBlocks());
+            pose.translate(ahead.x, 0.0, ahead.z);
+        }
         pose.translate(0.0, (hanging(fish) - fish.getBbHeight()) / 2.0, 0.0);
 
         graphics.flush();

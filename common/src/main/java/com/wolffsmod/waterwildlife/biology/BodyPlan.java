@@ -26,7 +26,12 @@ public enum BodyPlan
      * Beats its tail up and down, breathes air through a blowhole and does not suffocate on land, where it lies helpless. Killing one yields nothing
      * and no angler gets one, because whales are protected.
      */
-    WHALE(1.0, BodyPlan.NEAR_THE_FRONT);
+    WHALE(1.0, BodyPlan.NEAR_THE_FRONT),
+    /**
+     * Its length is the width of its disc, as rays are measured. It turns about a point near the hind edge of the disc. The extent covers the disc and
+     * the thick part of the tail, for nobody hits the thin whip behind it. A sting on the tail is `venom`, for whoever steps on it.
+     */
+    RAY(1.5, 0.55);
 
     private static final double NEAR_THE_FRONT = 0.42;
 

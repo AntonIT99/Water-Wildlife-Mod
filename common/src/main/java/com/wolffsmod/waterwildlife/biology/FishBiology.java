@@ -274,12 +274,12 @@ public record FishBiology(String scientificName, double modelLength, double typi
     }
 
     /**
-     * How large it is for a hunter: the length of a fish of the same weight. Crabs and turtles are measured by their shell, which
+     * How large it is for a hunter: the length of a fish of the same weight. Crabs and turtles are measured by their shell and rays by their disc, which
      * says little about what is to be swallowed. The fish is one of ordinary build, W = 0.01 * L^3.
      */
     public double lengthAsPrey(double length)
     {
-        return this.body == BodyPlan.CRAB || this.body == BodyPlan.TURTLE ? Math.cbrt(massKilograms(length) * 1000.0 / 0.01) : length;
+        return this.body == BodyPlan.CRAB || this.body == BodyPlan.TURTLE || this.body == BodyPlan.RAY ? Math.cbrt(massKilograms(length) * 1000.0 / 0.01) : length;
     }
 
     /**

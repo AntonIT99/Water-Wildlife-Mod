@@ -531,6 +531,7 @@
   "guide.waterwildlife.size": "Taille",
   "guide.waterwildlife.size.bell": "Largeur de l'ombrelle",
   "guide.waterwildlife.size.common": "courant : %s",
+  "guide.waterwildlife.size.disc": "Largeur du disque",
   "guide.waterwildlife.size.float": "Longueur du flotteur",
   "guide.waterwildlife.size.large": "max. : %s",
   "guide.waterwildlife.size.shell_length": "Longueur de la carapace",

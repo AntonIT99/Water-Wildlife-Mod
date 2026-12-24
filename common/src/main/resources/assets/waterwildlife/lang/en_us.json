@@ -531,6 +531,7 @@
   "guide.waterwildlife.size": "Size",
   "guide.waterwildlife.size.bell": "Width of the bell",
   "guide.waterwildlife.size.common": "common: %s",
+  "guide.waterwildlife.size.disc": "Disc width",
   "guide.waterwildlife.size.float": "Length of the float",
   "guide.waterwildlife.size.large": "at most: %s",
   "guide.waterwildlife.size.shell_length": "Shell length",
