@@ -58,7 +58,7 @@ OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_oct
 # Skin, its light and its edge, for the drawn picture of an octopus.
 OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["dungeness_crab", "edible_crab", "shore_crab", "snow_crab"]
+CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
 NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt", "rough_skinned_newt"]
@@ -75,8 +75,9 @@ SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid"]
 SHELLED = ["chambered_nautilus", "greater_argonaut"]
 CIRRATES = ["vampire_squid", "dumbo_octopus"]
 SEA_SLUGS = ["blue_sea_dragon"]
-LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "noble_crayfish", "common_prawn", "antarctic_krill"]
-CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
+LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "mediterranean_slipper_lobster", "noble_crayfish", "norway_lobster", "common_prawn", "antarctic_krill",
+    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp"]
+CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
 SCALLOPS = ["great_scallop"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.

@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -1131,6 +1132,24 @@ class FishBiologyTest
         assertEquals(Sting.SEVERE, Species.IRUKANDJI_JELLYFISH.tentacles().sting());
     }
 
+    /** Published weights, and which body plan does what. */
+    @Test
+    void crustaceansOfTheSea()
+    {
+        assertEquals(0.440, Species.GIANT_TIGER_PRAWN.massKilograms(36.3), 0.009);
+        assertEquals(1.5, Species.MEDITERRANEAN_SLIPPER_LOBSTER.massKilograms(45.0), 0.03);
+        assertEquals(19.0, Species.JAPANESE_SPIDER_CRAB.massKilograms(38.0), 0.4);
+        assertEquals(12.7, Species.RED_KING_CRAB.massKilograms(28.0), 0.25);
+        assertEquals(2.9, Species.RED_KING_CRAB.massKilograms(17.0), 0.1);
+        assertEquals(0.5, Species.BLUE_CRAB.massKilograms(27.2), 0.001);
+        for (FishBiology prawn : List.of(Species.GIANT_TIGER_PRAWN, Species.BROWN_SHRIMP))
+            assertTrue(prawn.body().isCrustacean() && prawn.body().digs() && prawn.body().fleesBackwards());
+        for (FishBiology cleaner : List.of(Species.SKUNK_CLEANER_SHRIMP, Species.BANDED_CORAL_SHRIMP))
+            assertTrue(cleaner.cleans() && !cleaner.body().digs());
+        assertTrue(Species.BLUE_CRAB.body().isCrustacean() && !Species.BLUE_CRAB.body().walksOnLand());
+        assertTrue(Species.GIANT_ANTARCTIC_SEA_SPIDER.body().creeps() && !Species.GIANT_ANTARCTIC_SEA_SPIDER.body().isCrustacean());
+    }
+
     /** Weights follow the length-weight relationships of FishBase. */
     @Test
     void animalsOfTheCoolCoastsWeighWhatTheyShould()
@@ -1321,5 +1340,19 @@ class FishBiologyTest
     {
         assertTrue(Species.GREATER_ARGONAUT.isMale(2.0) && !Species.GREATER_ARGONAUT.isMale(12.0));
         assertTrue(Species.GREATER_ARGONAUT.isMale(Species.GREATER_ARGONAUT.maleExample()) && !Species.GREATER_ARGONAUT.isMale(Species.GREATER_ARGONAUT.femaleExample()));
+    }
+
+    /** Without it the game shows them in black and purple, and so did the male of the Japanese spider crab. */
+    @Test
+    void malesAndYoungOfOtherColoursHaveTheirTexture() throws IllegalAccessException
+    {
+        for (Field field : Species.class.getFields())
+        {
+            if (!(field.get(null) instanceof FishBiology fish))
+                continue;
+            String texture = "/assets/waterwildlife/textures/entity/" + field.getName().toLowerCase(Locale.ROOT);
+            assertTrue(!fish.hasMaleColours() || getClass().getResource(texture + "_male.png") != null, field.getName());
+            assertTrue(!fish.hasYoungColours() || getClass().getResource(texture + "_young.png") != null, field.getName());
+        }
     }
 }

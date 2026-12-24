@@ -518,6 +518,18 @@ machines: just vanilla waters that feel alive.
 | Rough-skinned newt, *Taricha granulosa* | Ponds and lakes of western North America | 11–18 cm |
 | Silver-cheeked toadfish, *Lagocephalus sceleratus* | Warm sandy coasts of the Indo-Pacific and the Red Sea | 12–110 cm |
 | Irukandji jellyfish, *Carukia barnesi* | Warm coasts of north-eastern Australia, near the surface | 0.8–2.5 cm |
+| Peacock mantis shrimp, *Odontodactylus scyllarus* | Tropical Indo-Pacific reefs, on sand and rubble | 5–17 cm |
+| Skunk cleaner shrimp, *Lysmata amboinensis* | Coral reefs of the Indo-Pacific and the Red Sea | 2.5–6 cm |
+| Banded coral shrimp, *Stenopus hispidus* | Warm coral reefs, in crevices, at night | 2.5–6.2 cm |
+| Harlequin shrimp, *Hymenocera picta* | Coral reefs of the Indo-Pacific and the eastern Pacific | 2–5 cm |
+| Giant tiger prawn, *Penaeus monodon* | Warm Indo-Pacific coasts, buried in sand by day | 10–36 cm |
+| Brown shrimp, *Crangon crangon* | European sandy shallows, buried by day | 2.5–9.5 cm |
+| Norway lobster, *Nephrops norvegicus* | Cool European seas, on mud, at night | 7–25 cm |
+| Mediterranean slipper lobster, *Scyllarides latus* | Mediterranean rocks and caves, at night | 14–45 cm |
+| Japanese spider crab, *Macrocheira kaempferi* | Deep cool seas off Japan | 10–38 cm of width, to 3.7 m with its legs |
+| Red king crab, *Paralithodes camtschaticus* | Cold northern Pacific, on mud and sand | 7–28 cm of width |
+| Blue crab, *Callinectes sapidus* | Bays and river mouths of the western Atlantic | 6–27 cm of width |
+| Giant Antarctic sea spider, *Colossendeis megalonyx* | Southern Ocean, from the shallows to the deep sea | 6–25 cm of leg span |
 
 More are on the way.
 

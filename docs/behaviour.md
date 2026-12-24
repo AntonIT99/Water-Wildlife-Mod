@@ -117,11 +117,15 @@ A `SEA_SNAKE` is spared, breathes air and does not suffocate on land, but lies h
 
 A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
 `SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
+A `SAND_PRAWN` is a prawn that rests dug into soft ground, as a cuttlefish does (movement `buried`).
+
+A `SWIMMING_CRAB` is no walker either, but a `WildFish` measured by the width of its shell. It goes with one side ahead: its movements `crawl`, `swim` and `dart` turn the
+model, so the code knows nothing of it. With `Defence.WARNS` it raises its claws first.
 
 The length of a `NAUTILUS` and of an `ARGONAUT` is that of the shell. Both shoot away with the shell ahead, the argonaut behind ink. A `CIRRATE`, that is a
 vampire squid or a dumbo octopus, rows with its fins, mantle ahead, and has no ink. A hunter whose `FieldNotes` name `CEPHALOPODS` first, such as the
 sperm whale, takes nothing else.
-`BodyPlan.walksOnLand`, `hasLegs`, `hasInk`, `fleesBackwards` and `isCrustacean` say which plan does what.
+`BodyPlan.walksOnLand`, `hasLegs`, `hasInk`, `fleesBackwards`, `digs` and `isCrustacean` say which plan does what.
 
 `withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain,
 `RESTING` at any time, for about half of its life.
@@ -142,6 +146,7 @@ direction without turning. Only a `CRAB` whose habitat has a `COAST` goes ashore
 
 - `STARFISH`, `URCHIN` and `SEA_CUCUMBER` creep (`BodyPlan.creeps`): they flee from nobody. They cover less in a tick than vanilla moves anything, so
   `WildWalker.travel` saves their steps up. Nothing hunts starfish and sea cucumbers. With `venom`, a starfish pricks whoever steps on it or grabs it.
+- A `SEA_SPIDER` creeps too, on eight long legs. Its length is their span, it is hard to the touch, and nothing hunts it.
 - `HORSESHOE_CRAB` and `ISOPOD` run from players as crabs do, but have no claws to raise.
 - A `HERMIT_CRAB` stays where it is and draws back into its shell (`WithdrawGoal`, movement `hide`). It looks out again three to ten seconds after the danger is over.
 
@@ -207,8 +212,8 @@ Everything it could eat nearby flees. One of a shoal lets its prey go when that 
 away from its leader.
 
 A species with a `Stun` stuns its prey before it takes it, with a shock, with its tail as the orca and the common
-thresher, or with its saw as the largetooth sawfish. Those close to
-the prey are hit too. None of them can dart aside or flee until it is over. A giant only hunts where the way to its prey is clear for its whole body, and
+thresher, with its saw as the largetooth sawfish, or as a mantis shrimp with its clubs (`Stun.claw`). All but the clubs hit
+those close to the prey too. None of them can dart aside or flee until it is over. A giant only hunts where the way to its prey is clear for its whole body, and
 lets it go when that takes it more than three body lengths from its leader.
 
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of

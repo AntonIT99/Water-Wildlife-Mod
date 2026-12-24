@@ -1,7 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
-import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
@@ -13,8 +12,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 /**
- * Goes down to the bottom when its time to rest comes, after dark for most, and stays there until it is over. A cuttlefish
- * looks for soft ground and digs itself in.
+ * Goes down to the bottom when its time to rest comes, after dark for most, and stays there until it is over. One
+ * that digs, as a cuttlefish does, looks for soft ground and buries itself.
  */
 public class SleepGoal extends Goal
 {
@@ -33,7 +32,7 @@ public class SleepGoal extends Goal
     {
         this.fish = fish;
         this.landing = new Landing(fish);
-        this.digs = fish.biology().body() == BodyPlan.CUTTLEFISH;
+        this.digs = fish.biology().body().digs();
         setFlags(EnumSet.of(Flag.MOVE));
     }
 

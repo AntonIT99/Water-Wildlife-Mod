@@ -1,8 +1,11 @@
 {
   "replace": false,
   "values": [
+    "waterwildlife:blue_crab",
     "waterwildlife:dungeness_crab",
     "waterwildlife:edible_crab",
+    "waterwildlife:japanese_spider_crab",
+    "waterwildlife:red_king_crab",
     "waterwildlife:shore_crab",
     "waterwildlife:snow_crab"
   ]

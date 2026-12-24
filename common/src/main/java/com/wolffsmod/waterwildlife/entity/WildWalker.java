@@ -292,7 +292,7 @@ public abstract class WildWalker extends WildAnimal
 
     private boolean isSoft()
     {
-        return creeps() && biology().body() != BodyPlan.URCHIN;
+        return creeps() && biology().body() != BodyPlan.URCHIN && biology().body() != BodyPlan.SEA_SPIDER;
     }
 
     @Override

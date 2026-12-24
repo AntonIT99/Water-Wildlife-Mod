@@ -59,6 +59,13 @@ public enum BodyPlan
     CRAYFISH(1.35, BodyPlan.NEAR_THE_FRONT),
     /** Small and light, with the tail fan and the backward flight of a crayfish, but without its claws, and helpless on land. */
     PRAWN(1.0, BodyPlan.NEAR_THE_FRONT),
+    /** A prawn that digs itself into soft ground to rest, until only its eyes and feelers look out. */
+    SAND_PRAWN(1.0, BodyPlan.NEAR_THE_FRONT),
+    /**
+     * A crab with paddles for its last pair of legs. Its length is the width of its shell. It walks and swims with one side ahead, which its movements
+     * show, and looks ahead when it stands. As that turns it on the spot, the extent has to do for both.
+     */
+    SWIMMING_CRAB(1.5, 0.2),
     /** A newt or another salamander: walks on four legs, under water and on land. Killing one yields nothing and no angler gets one, because they are protected. */
     NEWT(1.0, BodyPlan.NEAR_THE_FRONT),
     /**
@@ -82,6 +89,8 @@ public enum BodyPlan
     SEA_SLUG(1.0, 0.0),
     /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
     STARFISH(1.0, 0.0),
+    /** Its length is the span of its eight legs, between which hangs next to no body. It stalks so slowly that it goes in any direction without turning, and has nothing on it to eat. */
+    SEA_SPIDER(1.0, 0.0),
     /** Its length is the width of its shell without the spines, as urchins are measured. It creeps as a starfish does, and few know how to open it. */
     URCHIN(1.5, 0.0),
     /** A soft sausage that creeps with its mouth ahead over the ground it eats. Nothing frightens it, and nothing has a taste for it. */
@@ -171,13 +180,18 @@ public enum BodyPlan
     /** Whether it has a shell to be cracked, and only what eats crustaceans takes it. */
     public boolean isCrustacean()
     {
-        return this == CRAB || this == CRAYFISH || this == PRAWN || this == HORSESHOE_CRAB || this == HERMIT_CRAB || this == ISOPOD;
+        return this == CRAB || this == SWIMMING_CRAB || this == CRAYFISH || isPrawn() || this == HORSESHOE_CRAB || this == HERMIT_CRAB || this == ISOPOD;
     }
 
-    /** Whether it creeps on tube feet, so slowly that one hardly sees it. It has no eyes for what comes near, and could not get away. */
+    public boolean isPrawn()
+    {
+        return this == PRAWN || this == SAND_PRAWN;
+    }
+
+    /** Whether it moves so slowly that one hardly sees it, most on tube feet. It has no eyes for what comes near, and could not get away. */
     public boolean creeps()
     {
-        return this == STARFISH || this == URCHIN || this == SEA_CUCUMBER;
+        return this == STARFISH || this == SEA_SPIDER || this == URCHIN || this == SEA_CUCUMBER;
     }
 
     /** Only asked about animals that walk. */
@@ -185,7 +199,7 @@ public enum BodyPlan
     {
         return switch (this)
         {
-            case STARFISH, URCHIN -> Gait.ANY;
+            case STARFISH, URCHIN, SEA_SPIDER -> Gait.ANY;
             case SEA_CUCUMBER, HORSESHOE_CRAB, HERMIT_CRAB, ISOPOD -> Gait.AHEAD;
             default -> Gait.SIDEWAYS;
         };
@@ -214,16 +228,16 @@ public enum BodyPlan
         };
     }
 
-    /** Whether nothing eats it: starfish, sea cucumbers and drifting slugs taste of poison, and most hunters shun sea snakes. */
+    /** Whether nothing eats it: starfish, sea cucumbers and drifting slugs taste of poison, a sea spider is all legs, and most hunters shun sea snakes. */
     public boolean isDistasteful()
     {
-        return this == STARFISH || this == SEA_CUCUMBER || this == SEA_SLUG || isSnake();
+        return this == STARFISH || this == SEA_SPIDER || this == SEA_CUCUMBER || this == SEA_SLUG || isSnake();
     }
 
     /** Whether it shoots away with its hind end ahead when something frightens it. */
     public boolean fleesBackwards()
     {
-        return this == CUTTLEFISH || this == SQUID || this == NAUTILUS || this == ARGONAUT || this == CRAYFISH || this == PRAWN;
+        return this == CUTTLEFISH || this == SQUID || this == NAUTILUS || this == ARGONAUT || this == CRAYFISH || isPrawn();
     }
 
     /** Whether it gets along on land and finds back to the water, where a fish lies helpless. It does not suffocate there either. */
@@ -241,13 +255,19 @@ public enum BodyPlan
     /** Whether it has movements of its own for walking or crawling over the ground and for resting on it. */
     public boolean hasLegs()
     {
-        return walksOnLand() || this == PRAWN;
+        return walksOnLand() || isPrawn() || this == SWIMMING_CRAB;
+    }
+
+    /** Whether it rests dug into soft ground. */
+    public boolean digs()
+    {
+        return this == CUTTLEFISH || this == SAND_PRAWN;
     }
 
     /** Whether it lies where it stranded, where a fish leaps about. */
     public boolean isLimpOnLand()
     {
-        return isCephalopod() || walksOnLand() || this == SEAHORSE || this == SCALLOP || this == MANATEE || this == SEA_SNAKE;
+        return isCephalopod() || walksOnLand() || this == SWIMMING_CRAB || this == SEAHORSE || this == SCALLOP || this == MANATEE || this == SEA_SNAKE;
     }
 
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */
@@ -255,7 +275,7 @@ public enum BodyPlan
     {
         return switch (this)
         {
-            case CRAB, TURTLE, RAY, CUTTLEFISH, SQUID, NAUTILUS, ARGONAUT, URCHIN, HORSESHOE_CRAB, HERMIT_CRAB -> true;
+            case CRAB, SWIMMING_CRAB, TURTLE, RAY, CUTTLEFISH, SQUID, NAUTILUS, ARGONAUT, URCHIN, HORSESHOE_CRAB, HERMIT_CRAB -> true;
             default -> false;
         };
     }

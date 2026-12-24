@@ -79,7 +79,7 @@ Search the web for what is still missing. The code needs:
 | Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | Whether it bites people who hurt or corner it, and whether it warns them; only with a source | `withDefence` |
 | For fish-eaters: size of prey against their own length, daily ration in % of body weight, how they strike | `Hunting`; all others get null |
-| Whether it stuns its prey, shoots insects off plants, cleans other fish or holds on to them | `.withStun(Stun.shock(…))`, `Stun.tail(…)` or `Stun.saw(…)`, `.withSpit(range)`, `.withCleaning()`, `.withCling(Cling.ride(…))` or `Cling.feed(…)`; see `docs/behaviour.md` |
+| Whether it stuns its prey, shoots insects off plants, cleans other fish or holds on to them | `.withStun(Stun.shock(…))`, `Stun.tail(…)`, `Stun.saw(…)` or `Stun.claw(…)`, `.withSpit(range)`, `.withCleaning()`, `.withCling(Cling.ride(…))` or `Cling.feed(…)`; see `docs/behaviour.md` |
 | River, still water, swamp, coast, open or deep sea, cave; depth; climate | `Habitat` |
 | Native range: continents, or sides of the oceans; without places people brought it to | `Habitat.nativeTo` |
 | What it eats and what eats it | `Guild`: `PREDATOR` if adults live mainly on fish, `BOTTOM_DWELLER` if it lives on or in the ground, `GIANT` from about 5 m on, `SHARK` for large sharks below that, which are few and come on top of the others, `LARGE_FISH` for other fish that mostly exceed about 40 cm and for hunters that shoal in open water, which would fill the five places of the predators, else `SMALL_FISH` |
@@ -159,8 +159,10 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `ON_LEGS` in `PlaybackTest` and to `TURTLES` in
   `tools/items.py`. Tell the agent that the length is that of the shell alone. A `NEWT` needs the same (`NEWTS`), as does a `CRAYFISH`, with `jet` besides and
   without `gape` (`LONG_TAILED_CRUSTACEANS`). `withAshore` says when one leaves the water by itself.
-- `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
-- `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`).
+- `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SAND_PRAWN`: `buried` besides (y = 0 is the ground, at some 70 % of the height of the body).
+- `BodyPlan.SWIMMING_CRAB` with `SwimStyle.CRAWLING`: a fish, not a `WildWalker`, measured by the width of its shell. `crawl`, `swim` and `dart` turn the root by 90°, so that one side
+  leads; `idle`, `rest`, `threat` and `flop` look ahead. It goes into `CRABS`. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
+- `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`). The same goes for a `SEA_SPIDER`, measured by the span of its legs.
 - `BodyPlan.HORSESHOE_CRAB`, `ISOPOD` and `HERMIT_CRAB`, with `base = "WildWalker"`: `idle`, `walk` (head first, for exactly 1.0 lengths per second) and
   `flop`; a hermit crab also `hide`, drawn back into its shell (`CRAWLERS`). `BodyPlan` says what counts as their length and what they turn about.
 - `BodyPlan.SCALLOP` with `SwimStyle.RESTING`: `idle` on the bottom, `swim` and `dart` clapping, `flop` lying still (`SCALLOPS`).

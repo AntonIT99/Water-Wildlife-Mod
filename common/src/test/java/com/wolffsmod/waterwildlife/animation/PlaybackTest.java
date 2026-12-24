@@ -21,16 +21,16 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlaybackTest
 {
-    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab");
-    private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
+    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab", "japanese_spider_crab", "red_king_crab");
+    private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako", "blue_crab");
     private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "alpine_newt", "great_crested_newt",
-        "noble_crayfish", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm", "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle",
-        "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt");
+        "noble_crayfish", "norway_lobster", "mediterranean_slipper_lobster", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm", "chinese_softshell_turtle",
+        "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
     /** They have no other movement than to feel about, with arms, spines or feelers. */
-    private static final Set<String> CREEPERS = Set.of("red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "antarctic_sea_urchin",
-        "tubular_sea_cucumber");
+    private static final Set<String> CREEPERS = Set.of("giant_antarctic_sea_spider", "red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin",
+        "antarctic_sea_urchin", "tubular_sea_cucumber");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
@@ -172,10 +172,13 @@ class PlaybackTest
     @ParameterizedTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",
         "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "european_lobster,jet", "european_spiny_lobster,jet", "common_hermit_crab,hide",
-        "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book",
-        "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book",
-        "giant_squid,jet", "humboldt_squid,jet", "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet", "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book",
-        "pyrosome,book"})
+        "peacock_mantis_shrimp,jet", "peacock_mantis_shrimp,crawl", "peacock_mantis_shrimp,rest", "skunk_cleaner_shrimp,jet", "skunk_cleaner_shrimp,crawl", "skunk_cleaner_shrimp,rest",
+        "banded_coral_shrimp,jet", "banded_coral_shrimp,crawl", "banded_coral_shrimp,rest", "harlequin_shrimp,jet", "harlequin_shrimp,crawl", "harlequin_shrimp,rest", "giant_tiger_prawn,jet",
+        "giant_tiger_prawn,crawl", "giant_tiger_prawn,rest", "brown_shrimp,jet", "brown_shrimp,crawl", "brown_shrimp,rest", "giant_tiger_prawn,buried", "brown_shrimp,buried",
+        "peacock_mantis_shrimp,gape", "blue_crab,crawl", "blue_crab,rest", "norway_lobster,jet", "mediterranean_slipper_lobster,jet", "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest",
+        "antarctic_krill,jet", "antarctic_krill,crawl", "antarctic_krill,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book",
+        "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book", "giant_squid,jet", "humboldt_squid,jet",
+        "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet", "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book", "pyrosome,book"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

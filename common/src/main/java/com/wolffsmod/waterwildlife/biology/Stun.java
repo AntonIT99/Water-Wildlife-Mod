@@ -19,7 +19,7 @@ public record Stun(Means means, double reach, double seconds, int volts)
 
     public enum Means
     {
-        SHOCK, BLOW
+        SHOCK, BLOW, CLAW
     }
 
     public static Stun shock(int volts, double reach, double seconds)
@@ -35,6 +35,12 @@ public record Stun(Means means, double reach, double seconds, int volts)
     public static Stun saw(double reach, double seconds)
     {
         return new Stun(Means.BLOW, reach, seconds, 0);
+    }
+
+    /** With the clubs of a mantis shrimp, which strike so fast that the water boils. They hit no more than what they aim at. */
+    public static Stun claw(double seconds)
+    {
+        return new Stun(Means.CLAW, 0.0, seconds, 0);
     }
 
     /**

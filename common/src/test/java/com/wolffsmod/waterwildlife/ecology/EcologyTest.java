@@ -1585,4 +1585,19 @@ class EcologyTest
         assertEquals(Set.of(Realm.SOUTHERN_OCEAN), Species.COLOSSAL_SQUID_HABITAT.realms());
         assertEquals(Set.of(Realm.EASTERN_PACIFIC), Species.HUMBOLDT_SQUID_HABITAT.realms());
     }
+
+    @Test
+    void crustaceansOfTheSeaKeepToTheirClimates()
+    {
+        for (Habitat reef : List.of(Species.PEACOCK_MANTIS_SHRIMP_HABITAT, Species.SKUNK_CLEANER_SHRIMP_HABITAT, Species.BANDED_CORAL_SHRIMP_HABITAT, Species.HARLEQUIN_SHRIMP_HABITAT))
+            assertTrue(reef.accepts(WaterKind.COAST, 1.0, 1000) && !reef.accepts(WaterKind.COAST, 0.75, 1000));
+        assertTrue(Species.GIANT_TIGER_PRAWN_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) && !Species.GIANT_TIGER_PRAWN_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(Species.BROWN_SHRIMP_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.BROWN_SHRIMP_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertTrue(Species.NORWAY_LOBSTER_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !Species.NORWAY_LOBSTER_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(Species.MEDITERRANEAN_SLIPPER_LOBSTER_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) && !Species.MEDITERRANEAN_SLIPPER_LOBSTER_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
+        assertTrue(Species.JAPANESE_SPIDER_CRAB_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000) && !Species.JAPANESE_SPIDER_CRAB_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000));
+        assertTrue(Species.RED_KING_CRAB_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.RED_KING_CRAB_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+        assertTrue(Species.BLUE_CRAB_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && !Species.BLUE_CRAB_HABITAT.accepts(WaterKind.COAST, 0.0, 1000));
+        assertTrue(Species.GIANT_ANTARCTIC_SEA_SPIDER_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000) && !Species.GIANT_ANTARCTIC_SEA_SPIDER_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+    }
 }

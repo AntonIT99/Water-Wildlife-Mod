@@ -137,12 +137,13 @@ final class SpeciesPages
     {
         return switch (biology.body())
         {
-            case CRAB -> "size.shell_width";
+            case CRAB, SWIMMING_CRAB -> "size.shell_width";
             case TURTLE -> "size.shell_length";
             case RAY -> "size.disc";
             case CUTTLEFISH, SQUID -> "size.mantle";
             case NAUTILUS, ARGONAUT -> "size.shell";
             case STARFISH -> "size.span";
+            case SEA_SPIDER -> "size.leg_span";
             case URCHIN -> "size.without_spines";
             case HERMIT_CRAB -> "size.carapace";
             case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";

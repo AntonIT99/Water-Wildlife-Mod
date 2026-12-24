@@ -1435,6 +1435,41 @@ public final class WildlifeItems
     public static final Supplier<Item> IRUKANDJI_JELLYFISH_SPAWN_EGG = ItemRegistry.spawnEgg("irukandji_jellyfish_spawn_egg", WildlifeEntities.IRUKANDJI_JELLYFISH,
         Species.IRUKANDJI_JELLYFISH.scientificName(), 0xDDE8EC, 0xC0584A);
 
+    public static final Supplier<Item> PEACOCK_MANTIS_SHRIMP_SPAWN_EGG = ItemRegistry.spawnEgg("peacock_mantis_shrimp_spawn_egg", WildlifeEntities.PEACOCK_MANTIS_SHRIMP,
+        Species.PEACOCK_MANTIS_SHRIMP.scientificName(), 0x2F8F5B, 0xE2572B);
+
+    public static final Supplier<Item> SKUNK_CLEANER_SHRIMP_SPAWN_EGG = ItemRegistry.spawnEgg("skunk_cleaner_shrimp_spawn_egg", WildlifeEntities.SKUNK_CLEANER_SHRIMP,
+        Species.SKUNK_CLEANER_SHRIMP.scientificName(), 0xC8281E, 0xF4F0E4);
+
+    public static final Supplier<Item> BANDED_CORAL_SHRIMP_SPAWN_EGG = ItemRegistry.spawnEgg("banded_coral_shrimp_spawn_egg", WildlifeEntities.BANDED_CORAL_SHRIMP,
+        Species.BANDED_CORAL_SHRIMP.scientificName(), 0xF2EEE6, 0xC4262A);
+
+    public static final Supplier<Item> HARLEQUIN_SHRIMP_SPAWN_EGG = ItemRegistry.spawnEgg("harlequin_shrimp_spawn_egg", WildlifeEntities.HARLEQUIN_SHRIMP, Species.HARLEQUIN_SHRIMP.scientificName(),
+        0xF3EDE8, 0xB5578F);
+
+    public static final Supplier<Item> GIANT_TIGER_PRAWN_SPAWN_EGG = ItemRegistry.spawnEgg("giant_tiger_prawn_spawn_egg", WildlifeEntities.GIANT_TIGER_PRAWN,
+        Species.GIANT_TIGER_PRAWN.scientificName(), 0x4B4A3C, 0xC9A24E);
+
+    public static final Supplier<Item> BROWN_SHRIMP_SPAWN_EGG = ItemRegistry.spawnEgg("brown_shrimp_spawn_egg", WildlifeEntities.BROWN_SHRIMP, Species.BROWN_SHRIMP.scientificName(), 0x9C8A6A,
+        0x5E5140);
+
+    public static final Supplier<Item> NORWAY_LOBSTER_SPAWN_EGG = ItemRegistry.spawnEgg("norway_lobster_spawn_egg", WildlifeEntities.NORWAY_LOBSTER, Species.NORWAY_LOBSTER.scientificName(), 0xE58A55,
+        0xF3D3B4);
+
+    public static final Supplier<Item> MEDITERRANEAN_SLIPPER_LOBSTER_SPAWN_EGG = ItemRegistry.spawnEgg("mediterranean_slipper_lobster_spawn_egg", WildlifeEntities.MEDITERRANEAN_SLIPPER_LOBSTER,
+        Species.MEDITERRANEAN_SLIPPER_LOBSTER.scientificName(), 0x8A5A3A, 0xD19A5A);
+
+    public static final Supplier<Item> JAPANESE_SPIDER_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("japanese_spider_crab_spawn_egg", WildlifeEntities.JAPANESE_SPIDER_CRAB,
+        Species.JAPANESE_SPIDER_CRAB.scientificName(), 0xD9662E, 0xF2DFC0);
+
+    public static final Supplier<Item> RED_KING_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("red_king_crab_spawn_egg", WildlifeEntities.RED_KING_CRAB, Species.RED_KING_CRAB.scientificName(), 0x8E2A2A,
+        0xE0B08A);
+
+    public static final Supplier<Item> BLUE_CRAB_SPAWN_EGG = ItemRegistry.spawnEgg("blue_crab_spawn_egg", WildlifeEntities.BLUE_CRAB, Species.BLUE_CRAB.scientificName(), 0x5E6B4A, 0x3F78C4);
+
+    public static final Supplier<Item> GIANT_ANTARCTIC_SEA_SPIDER_SPAWN_EGG = ItemRegistry.spawnEgg("giant_antarctic_sea_spider_spawn_egg", WildlifeEntities.GIANT_ANTARCTIC_SEA_SPIDER,
+        Species.GIANT_ANTARCTIC_SEA_SPIDER.scientificName(), 0xD8803A, 0x8C3F1E);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1635,6 +1670,8 @@ public final class WildlifeItems
             CHAMBERED_NAUTILUS_SPAWN_EGG, GIANT_SQUID_SPAWN_EGG, HUMBOLDT_SQUID_SPAWN_EGG, COLOSSAL_SQUID_SPAWN_EGG, LEATHERBACK_TURTLE_SPAWN_EGG, VAMPIRE_SQUID_SPAWN_EGG, DUMBO_OCTOPUS_SPAWN_EGG,
             GREATER_ARGONAUT_SPAWN_EGG, MELON_COMB_JELLY_SPAWN_EGG, SEA_ANGEL_SPAWN_EGG, BLUE_SEA_DRAGON_SPAWN_EGG, PYROSOME_SPAWN_EGG, YELLOW_BELLIED_SEA_SNAKE_SPAWN_EGG,
             YELLOW_LIPPED_SEA_KRAIT_SPAWN_EGG, STRIPED_EEL_CATFISH_SPAWN_EGG, ASIAN_STINGING_CATFISH_SPAWN_EGG, ROUGH_SKINNED_NEWT_SPAWN_EGG, SILVER_CHEEKED_TOADFISH_SPAWN_EGG,
-            IRUKANDJI_JELLYFISH_SPAWN_EGG);
+            IRUKANDJI_JELLYFISH_SPAWN_EGG, PEACOCK_MANTIS_SHRIMP_SPAWN_EGG, SKUNK_CLEANER_SHRIMP_SPAWN_EGG, BANDED_CORAL_SHRIMP_SPAWN_EGG, HARLEQUIN_SHRIMP_SPAWN_EGG, GIANT_TIGER_PRAWN_SPAWN_EGG,
+            BROWN_SHRIMP_SPAWN_EGG, NORWAY_LOBSTER_SPAWN_EGG, MEDITERRANEAN_SLIPPER_LOBSTER_SPAWN_EGG, JAPANESE_SPIDER_CRAB_SPAWN_EGG, RED_KING_CRAB_SPAWN_EGG, BLUE_CRAB_SPAWN_EGG,
+            GIANT_ANTARCTIC_SEA_SPIDER_SPAWN_EGG);
     }
 }

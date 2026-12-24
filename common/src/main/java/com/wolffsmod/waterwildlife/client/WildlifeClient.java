@@ -552,6 +552,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.ROUGH_SKINNED_NEWT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rough_skinned_newt")));
         sink.register(WildlifeEntities.SILVER_CHEEKED_TOADFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("silver_cheeked_toadfish")));
         sink.register(WildlifeEntities.IRUKANDJI_JELLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("irukandji_jellyfish")));
+        sink.register(WildlifeEntities.PEACOCK_MANTIS_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("peacock_mantis_shrimp")));
+        sink.register(WildlifeEntities.SKUNK_CLEANER_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("skunk_cleaner_shrimp")));
+        sink.register(WildlifeEntities.BANDED_CORAL_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("banded_coral_shrimp")));
+        sink.register(WildlifeEntities.HARLEQUIN_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("harlequin_shrimp")));
+        sink.register(WildlifeEntities.GIANT_TIGER_PRAWN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_tiger_prawn")));
+        sink.register(WildlifeEntities.BROWN_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("brown_shrimp")));
+        sink.register(WildlifeEntities.NORWAY_LOBSTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("norway_lobster")));
+        sink.register(WildlifeEntities.MEDITERRANEAN_SLIPPER_LOBSTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_slipper_lobster")));
+        sink.register(WildlifeEntities.JAPANESE_SPIDER_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("japanese_spider_crab")));
+        sink.register(WildlifeEntities.RED_KING_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_king_crab")));
+        sink.register(WildlifeEntities.BLUE_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_crab")));
+        sink.register(WildlifeEntities.GIANT_ANTARCTIC_SEA_SPIDER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_antarctic_sea_spider")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

@@ -3222,6 +3222,162 @@ public class MoreSpecies
 
     public static final FieldNotes IRUKANDJI_JELLYFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.PLANKTON);
 
+    /**
+     * At most 17 cm (SeaLifeBase), from 3 cm (Animal Diversity Web), which also names snails, bivalves and other crustaceans as its food. Mostly at 10 to 30 m.
+     * Males are more colourful. Weight, usual size, hours, speeds, hunting and the length at which the sexes differ are estimates.
+     */
+    public static final FishBiology PEACOCK_MANTIS_SHRIMP = new FishBiology("Odontodactylus scyllarus", 14.0, 12.0, 5.0, 17.0, 0.0115, 3.0, 0.4, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.24, 0.26, 13.0, new Hunting(0.1, 0.7, 0.05, 0.5, 0.7)).withBody(BodyPlan.PRAWN).withDefence(Defence.BITES).withStun(Stun.claw(3.0));
+
+    /** Gravel, sand and rubble beside coral reefs, from East Africa to Guam. How plentiful it is, is an estimate. */
+    public static final Habitat PEACOCK_MANTIS_SHRIMP_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.5), 0.7, 0.9, 1.5, 100, 2, 2.0, 40.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC).over(Ground.CORAL, Ground.SOFT);
+
+    public static final FieldNotes PEACOCK_MANTIS_SHRIMP_NOTES = new FieldNotes(3, 40, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Five to six centimetres, in pairs at cleaning stations from 5 to 40 m. Every one is male and female at once, so all look alike.
+     * Weight, smallest size, hours and speeds are estimates.
+     */
+    public static final FishBiology SKUNK_CLEANER_SHRIMP = new FishBiology("Lysmata amboinensis", 5.0, 5.0, 2.5, 6.0, 0.012, 3.0, 0.6, 12.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.18, 0.20, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PRAWN).withCleaning();
+
+    /** Caves and ledges of coral reefs, from the Red Sea to Polynesia. How plentiful it is, is an estimate. */
+    public static final Habitat SKUNK_CLEANER_SHRIMP_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.6), 0.7, 0.9, 1.5, 100, 2, 2.0, 40.0, 2, 2)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).over(Ground.CORAL);
+
+    public static final FieldNotes SKUNK_CLEANER_SHRIMP_NOTES = new FieldNotes(5, 40, Food.CRUSTACEANS);
+
+    /**
+     * At most 6.2 cm (Animal Diversity Web), from 1 to 200 m, a pair to a crevice. Active in the dark in the laboratory.
+     * Weight, smallest size and speeds are estimates. The sexes look alike but for the blue ovary of the female.
+     */
+    public static final FishBiology BANDED_CORAL_SHRIMP = new FishBiology("Stenopus hispidus", 5.0, 5.0, 2.5, 6.2, 0.012, 3.0, 0.5, 10.0, FishBiology.NEVER_SOLITARY, 2, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.45, 0.26, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PRAWN).withCleaning();
+
+    /** Crevices of coral reefs in all warm seas but the eastern Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat BANDED_CORAL_SHRIMP_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.6), 0.7, 0.9, 1.5, 100, 2, 1.0, 50.0, 2, 2)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA, Realm.WESTERN_ATLANTIC).over(Ground.CORAL);
+
+    public static final FieldNotes BANDED_CORAL_SHRIMP_NOTES = new FieldNotes(1, 200, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * At most 5 cm, in pairs from 1 to 20 m, feeding on starfish alone. Females are slightly larger, but look the same.
+     * Weight, usual and smallest size, hours and speeds are estimates.
+     */
+    public static final FishBiology HARLEQUIN_SHRIMP = new FishBiology("Hymenocera picta", 4.0, 4.0, 2.0, 5.0, 0.02, 3.0, 0.4, 8.0, FishBiology.NEVER_SOLITARY, 2, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.40, 0.32, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PRAWN);
+
+    /** Coral reefs from the Red Sea to Panama. How plentiful it is, is an estimate. */
+    public static final Habitat HARLEQUIN_SHRIMP_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.4), 0.6, 0.9, 1.5, 100, 1, 1.0, 20.0, 2, 2)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA, Realm.EASTERN_PACIFIC).over(Ground.CORAL);
+
+    public static final FieldNotes HARLEQUIN_SHRIMP_NOTES = new FieldNotes(1, 20, Food.STARFISH);
+
+    /**
+     * At most 33 cm (FAO); one of 36.3 cm and 440 g was measured in India, through which the weight goes. From 0 to 110 m. Buried by day, out at night.
+     * Females are the larger sex and look the same. Usual size, group and speeds are estimates.
+     */
+    public static final FishBiology GIANT_TIGER_PRAWN = new FishBiology("Penaeus monodon", 24.0, 22.0, 10.0, 33.0, 0.0092, 3.0, 0.3, 9.0, FishBiology.NEVER_SOLITARY, 4, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.14, 0.15, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SAND_PRAWN).withGiants(36.3);
+
+    /** Mud and sand from East Africa to Japan and Australia, the young in mangroves and river mouths. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_TIGER_PRAWN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.7, 0.8, 1.5, 100, 1, 0.5, 60.0, 1, 4)
+        .nativeTo(Realm.INDO_PACIFIC).inMouths(0.8).over(Ground.SOFT);
+
+    public static final FieldNotes GIANT_TIGER_PRAWN_NOTES = new FieldNotes(0, 110, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * At most 8.5 cm (MarLIN), females to 9.5 (FAO), males to 7.5. Buried by day. The sexes look alike.
+     * Weight, usual size, group, depth in numbers and speeds are estimates.
+     */
+    public static final FishBiology BROWN_SHRIMP = new FishBiology("Crangon crangon", 5.0, 5.0, 2.5, 8.5, 0.0085, 3.0, 0.6, 12.0, FishBiology.NEVER_SOLITARY, 8, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.17, 0.05, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SAND_PRAWN).withGiants(9.5);
+
+    /** Sandy and muddy shallows from Norway to Morocco, in the Baltic, the Mediterranean and the Black Sea, and river mouths. How plentiful it is, is an estimate. */
+    public static final Habitat BROWN_SHRIMP_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.9, 0.2, 0.75, 60, 1, 0.2, 40.0, 3, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).inMouths(1.0).over(Ground.SOFT);
+
+    public static final FieldNotes BROWN_SHRIMP_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * At most 24 cm (FAO), or 25 (MarLIN), mostly 10 to 20. The weight follows the males of the Porcupine Bank, W = 0.0002 CL^3.32, with a carapace of a third of the length.
+     * From 20 to 800 m. Out at night. Smallest size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology NORWAY_LOBSTER = new FishBiology("Nephrops norvegicus", 16.0, 15.0, 7.0, 24.0, 0.021, 3.0, 0.2, 7.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.25, 0.11, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH).withGiants(25.0);
+
+    /** Mud under cool water from Iceland to Morocco and in the Mediterranean, mostly between 200 and 600 m. How plentiful it is, is an estimate. */
+    public static final Habitat NORWAY_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 0.9), 0.8, 0.15, 0.7, 150, 6, 5.0, 80.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes NORWAY_LOBSTER_NOTES = new FieldNotes(20, 800, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
+
+    /**
+     * At most 45 cm, commonly to 36, and about 1.5 kg, through which the weight goes. From 4 to 100 m. Eats molluscs, above all limpets, at night.
+     * Smallest and usual size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology MEDITERRANEAN_SLIPPER_LOBSTER = new FishBiology("Scyllarides latus", 32.0, 32.0, 14.0, 45.0, 0.0165, 3.0, 0.1, 4.0, 0.0, 2, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.36, 0.10, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH);
+
+    /** Rocks and caves of the Mediterranean and the eastern Atlantic from Portugal to the Gambia. Fishing has made it scarce. How plentiful it is, is an estimate. */
+    public static final Habitat MEDITERRANEAN_SLIPPER_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.6), 0.5, 0.5, 1.1, 150, 3, 2.0, 60.0, 1, 2)
+        .nativeTo(Realm.MEDITERRANEAN, Realm.EASTERN_ATLANTIC).over(Ground.ROCK);
+
+    public static final FieldNotes MEDITERRANEAN_SLIPPER_LOBSTER_NOTES = new FieldNotes(4, 100, Food.MOLLUSCS);
+
+    /**
+     * Shell to 30 cm (SeaLifeBase) or 38 at most, with legs that span 3.7 m, and 19 kg, through which the weight goes. From 50 to 600 m, near 10 °C.
+     * Males are larger and have much longer claws. Usual and smallest size, the length at which the sexes differ and speeds are estimates.
+     */
+    public static final FishBiology JAPANESE_SPIDER_CRAB = new FishBiology("Macrocheira kaempferi", 30.0, 25.0, 10.0, 30.0, 0.346, 3.0, 0.4, 1.2, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 2.6, 1.22, 27.0, null).withBody(BodyPlan.CRAB).withGiants(38.0);
+
+    /** Deep slopes on the Pacific side of Japan, in spring shallower. How plentiful it is, is an estimate. */
+    public static final Habitat JAPANESE_SPIDER_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.9), 0.6, 0.2, 0.6, 200, 8, 6.0, 80.0, 1, 2)
+        .nativeTo(Realm.NORTHWEST_PACIFIC).over(Ground.ROCK, Ground.SOFT);
+
+    public static final FieldNotes JAPANESE_SPIDER_CRAB_NOTES = new FieldNotes(50, 600, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Shell rarely above 17 cm wide, at most 28 with 12.7 kg, through which the weight goes; the 2.9 kg of the usual catch at 17 cm fits it. To 461 m (SeaLifeBase), from -1.8 to 12.8 °C.
+     * Mature after five to six years. Usual and smallest size, group and speeds are estimates. The sexes look alike from above.
+     */
+    public static final FishBiology RED_KING_CRAB = new FishBiology("Paralithodes camtschaticus", 16.0, 15.0, 7.0, 22.0, 0.58, 3.0, 0.5, 1.8, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 2.6, 0.33, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAB).withGiants(28.0);
+
+    /** Soft ground of the Bering Sea, the Sea of Okhotsk and off Alaska. People released it in the Barents Sea. How plentiful it is, is an estimate. */
+    public static final Habitat RED_KING_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.6), 0.8, -0.5, 0.35, 150, 5, 3.0, 80.0, 1, 4)
+        .nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC).over(Ground.SOFT);
+
+    public static final FieldNotes RED_KING_CRAB_NOTES = new FieldNotes(0, 461, Food.MOLLUSCS, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * Shell mostly to 21 cm between the spines, at most 27.2 with 499 g (NOAA, Chesapeake Bay). The weight follows males of Galveston Bay (Pullen and Trent 1970), taken as mm and g.
+     * To 90 m, mostly above 35. The female has red tips to her claws. Smallest size, hours, the length at which the sexes differ and speeds are estimates.
+     */
+    public static final FishBiology BLUE_CRAB = new FishBiology("Callinectes sapidus", 15.0, 14.0, 6.0, 21.0, 0.108, 2.775, 0.8, 6.0, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 1.2, 0.22, 14.5, null).withBody(BodyPlan.SWIMMING_CRAB).withGiants(27.2).withHeaviest(0.5).withDefence(Defence.WARNS);
+
+    /** Bays, river mouths and seagrass from Nova Scotia to Argentina. People brought it to Europe. How plentiful it is, is an estimate. */
+    public static final Habitat BLUE_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.3), 0.9, 0.4, 1.2, 60, 1, 0.3, 35.0, 1, 2)
+        .nativeTo(Realm.WESTERN_ATLANTIC).inMouths(1.0).over(Ground.SOFT, Ground.PLANTS);
+
+    public static final FieldNotes BLUE_CRAB_NOTES = new FieldNotes(0, 90, Food.MOLLUSCS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Legs to about 25 cm across; the 51 cm some articles give are not confirmed, and 70 cm belong to another species. From 3 to 5000 m.
+     * Eats sea anemones, jellyfish and other soft animals through its snout. Weight, usual and smallest size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology GIANT_ANTARCTIC_SEA_SPIDER = new FishBiology("Colossendeis megalonyx", 20.0, 15.0, 6.0, 25.0, 0.0003, 3.0, 0.02, 0.05, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 1.0, 0.13, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SPIDER);
+
+    /** All kinds of ground around Antarctica. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_ANTARCTIC_SEA_SPIDER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 1.0), 0.8, -0.5, 0.3, 100,
+        3, 2.0, 80.0, 1, 2).nativeTo(Realm.SOUTHERN_OCEAN);
+
+    public static final FieldNotes GIANT_ANTARCTIC_SEA_SPIDER_NOTES = new FieldNotes(3, 5000, Food.INVERTEBRATES);
+
     MoreSpecies()
     {}
 }

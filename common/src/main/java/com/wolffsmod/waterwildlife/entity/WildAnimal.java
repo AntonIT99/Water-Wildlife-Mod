@@ -97,6 +97,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private static final double TAIL = 0.3;
     /** How far fins and flukes reach out beyond the body, as a share of its length. For drawing only. */
     private static final double FINS = 0.15;
+    /** How far the legs and claws of a crab reach beyond its box at most, in widths of its shell. For drawing only. */
+    private static final double LEGS_OF_CRAB = 2.5;
     /** Tells the clients that a whale breathes out. Vanilla's own numbers end well below. */
     private static final byte BLOW_EVENT = 100;
     private static final int BLOW_TICKS = 14;
@@ -647,11 +649,16 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     {
         if (biology().stun() == null || !(level() instanceof ServerLevel level))
             return;
-        boolean electric = biology().stun().means() == Stun.Means.SHOCK;
+        Stun.Means means = biology().stun().means();
+        boolean electric = means == Stun.Means.SHOCK;
         double spread = electric ? 0.25 * lengthInBlocks() : 0.1 * lengthInBlocks();
-        level.sendParticles(electric ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.BUBBLE, at.x, at.y, at.z, electric ? SPARKS : 4 * SPARKS, spread, spread, spread, 0.1);
+        // The bubbles of the game are larger than a shrimp's claw, and more than a few would hide the whole animal.
+        int amount = electric ? SPARKS : means == Stun.Means.CLAW ? SPARKS / 4 : 4 * SPARKS;
+        level.sendParticles(electric ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.BUBBLE, at.x, at.y, at.z, amount, spread, spread, spread, 0.1);
         if (electric)
             playSound(SoundEvents.REDSTONE_TORCH_BURNOUT, 0.3F, 1.8F);
+        else if (means == Stun.Means.CLAW)
+            playSound(SoundEvents.BONE_BLOCK_HIT, 0.6F, 1.8F);
         else
             playSound(SoundEvents.DOLPHIN_SPLASH, 1.0F, 0.6F);
     }
@@ -937,10 +944,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         return new AABB(getX() - halfX, getY(), getZ() - halfZ, getX() + halfX, getY() + getBbHeight(), getZ() + halfZ);
     }
 
-    /** Its own box is but the middle of a very long one, which would vanish as soon as that is off the screen. */
+    /** Its own box is but the middle of a very long one, or of a crab with long legs and claws, which would vanish as soon as that is off the screen. */
     @Override
     public AABB getBoundingBoxForCulling()
     {
+        if (biology().body() == BodyPlan.CRAB)
+            return super.getBoundingBoxForCulling().inflate(LEGS_OF_CRAB * lengthInBlocks());
         if (!biology().isHuge())
             return super.getBoundingBoxForCulling();
         double fins = FINS * lengthInBlocks();

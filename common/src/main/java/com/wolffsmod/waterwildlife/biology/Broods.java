@@ -1058,6 +1058,30 @@ public final class Broods
         guessed(broods, "silver_cheeked_toadfish", SpawningPlace.OPEN_WATER, 2.50);
         // Its polyps sit on hard ground; where it spawns and at what age is not known.
         guessed(broods, "irukandji_jellyfish", SpawningPlace.OPEN_WATER, 0.50);
+        // The female carries her eggs in her front legs. The age is an estimate.
+        guessed(broods, "peacock_mantis_shrimp", SpawningPlace.BOTTOM, 1.50);
+        // Each of a pair carries eggs under its tail in turn. The age is an estimate.
+        guessed(broods, "skunk_cleaner_shrimp", SpawningPlace.ROCK, 0.50);
+        // The female carries her eggs under the tail. The age is an estimate.
+        guessed(broods, "banded_coral_shrimp", SpawningPlace.ROCK, 0.50);
+        // The female carries her eggs under the tail. The age is an estimate.
+        guessed(broods, "harlequin_shrimp", SpawningPlace.ROCK, 0.50);
+        // Sheds its eggs into the water of the open sea. The age is an estimate.
+        guessed(broods, "giant_tiger_prawn", SpawningPlace.OPEN_WATER, 0.80);
+        // MarLIN: mature at about one year. The female carries her eggs.
+        published(broods, "brown_shrimp", SpawningPlace.BOTTOM, 1.00);
+        // The female carries her eggs in her burrow. The age is an estimate.
+        estimated(broods, "norway_lobster", SpawningPlace.BOTTOM, 3.00);
+        // The female carries her eggs under the tail. The age is an estimate.
+        guessed(broods, "mediterranean_slipper_lobster", SpawningPlace.ROCK, 5.00);
+        // The female carries her eggs. The age is an estimate.
+        guessed(broods, "japanese_spider_crab", SpawningPlace.BOTTOM, 8.00);
+        // EOL: mature at five to six years. The female carries her eggs for most of a year.
+        published(broods, "red_king_crab", SpawningPlace.BOTTOM, 5.50);
+        // The female carries her eggs to the mouth of the bay. The age is an estimate.
+        estimated(broods, "blue_crab", SpawningPlace.BOTTOM, 1.20);
+        // Ecology 2024, on a relative: the father glues the eggs to the rock. The age is an estimate.
+        guessed(broods, "giant_antarctic_sea_spider", SpawningPlace.ROCK, 3.00);
         return Map.copyOf(broods);
     }
 }

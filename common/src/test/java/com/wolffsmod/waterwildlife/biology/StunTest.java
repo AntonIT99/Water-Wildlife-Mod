@@ -24,6 +24,14 @@ class StunTest
     }
 
     @Test
+    void theClubsOfAMantisShrimpHitOnlyWhatTheyAimAt()
+    {
+        Stun clubs = Species.PEACOCK_MANTIS_SHRIMP.stun();
+        assertEquals(0.0, clubs.harm(1.0));
+        assertEquals(0.0, clubs.reach());
+    }
+
+    @Test
     void anArcherfishMissesMoreOftenFromFarAway()
     {
         Spit spit = Species.BANDED_ARCHERFISH.spit();

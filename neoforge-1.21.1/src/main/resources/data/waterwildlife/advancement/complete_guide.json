@@ -172,6 +172,9 @@
     "banded_archerfish": {
       "trigger": "minecraft:impossible"
     },
+    "banded_coral_shrimp": {
+      "trigger": "minecraft:impossible"
+    },
     "banggai_cardinalfish": {
       "trigger": "minecraft:impossible"
     },
@@ -244,6 +247,9 @@
     "blotched_snakehead": {
       "trigger": "minecraft:impossible"
     },
+    "blue_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_discus": {
       "trigger": "minecraft:impossible"
     },
@@ -293,6 +299,9 @@
       "trigger": "minecraft:impossible"
     },
     "brown_meagre": {
+      "trigger": "minecraft:impossible"
+    },
+    "brown_shrimp": {
       "trigger": "minecraft:impossible"
     },
     "brown_trout": {
@@ -634,6 +643,9 @@
     "garibaldi": {
       "trigger": "minecraft:impossible"
     },
+    "giant_antarctic_sea_spider": {
+      "trigger": "minecraft:impossible"
+    },
     "giant_cuttlefish": {
       "trigger": "minecraft:impossible"
     },
@@ -659,6 +671,9 @@
       "trigger": "minecraft:impossible"
     },
     "giant_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "giant_tiger_prawn": {
       "trigger": "minecraft:impossible"
     },
     "giant_trevally": {
@@ -754,6 +769,9 @@
     "harlequin_rasbora": {
       "trigger": "minecraft:impossible"
     },
+    "harlequin_shrimp": {
+      "trigger": "minecraft:impossible"
+    },
     "hawksbill_turtle": {
       "trigger": "minecraft:impossible"
     },
@@ -806,6 +824,9 @@
       "trigger": "minecraft:impossible"
     },
     "japanese_horse_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
+    "japanese_spider_crab": {
       "trigger": "minecraft:impossible"
     },
     "john_dory": {
@@ -928,6 +949,9 @@
     "mediterranean_rainbow_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "mediterranean_slipper_lobster": {
+      "trigger": "minecraft:impossible"
+    },
     "megamouth_shark": {
       "trigger": "minecraft:impossible"
     },
@@ -986,6 +1010,9 @@
       "trigger": "minecraft:impossible"
     },
     "northern_red_snapper": {
+      "trigger": "minecraft:impossible"
+    },
+    "norway_lobster": {
       "trigger": "minecraft:impossible"
     },
     "nurse_shark": {
@@ -1055,6 +1082,9 @@
       "trigger": "minecraft:impossible"
     },
     "payara": {
+      "trigger": "minecraft:impossible"
+    },
+    "peacock_mantis_shrimp": {
       "trigger": "minecraft:impossible"
     },
     "pearl_gourami": {
@@ -1130,6 +1160,9 @@
       "trigger": "minecraft:impossible"
     },
     "red_bellied_piranha": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_king_crab": {
       "trigger": "minecraft:impossible"
     },
     "red_lionfish": {
@@ -1271,6 +1304,9 @@
       "trigger": "minecraft:impossible"
     },
     "skipjack_tuna": {
+      "trigger": "minecraft:impossible"
+    },
+    "skunk_cleaner_shrimp": {
       "trigger": "minecraft:impossible"
     },
     "sloanes_viperfish": {

@@ -505,6 +505,18 @@
 | Rough-skinned newt, *Taricha granulosa* | Ponds, lakes, swamps and slow rivers of cold and temperate climates | 11–18 cm, mostly around 14; the large ones are males | Alone or in twos and threes; walks over the bottom, comes up for air, and goes ashore on rainy nights. Poisonous, so nothing hunts it. Drops nothing and does not take the hook |
 | Silver-cheeked toadfish, *Lagocephalus sceleratus* | Coasts and seas of lukewarm and warm oceans, over sand and mud | 12–80 cm, rarely to 110, mostly around 40 | Alone or in small groups near the bottom by day; swells up in fright and bites in defence. Poisonous, so nothing hunts it and it gives no fillets |
 | Irukandji jellyfish, *Carukia barnesi* | Coasts and seas of warm oceans | Bell 0.8–2.5 cm, mostly around 1.8, tentacles over 20 cm | Alone or in twos, adrift near the surface. The sting makes seriously ill |
+| Peacock mantis shrimp, *Odontodactylus scyllarus* | Sand and rubble beside reefs of the tropical Indo-Pacific | 5–17 cm, mostly around 12 | Alone |
+| Skunk cleaner shrimp, *Lysmata amboinensis* | Ledges of coral reefs in the Indo-Pacific and the Red Sea | 2.5–6 cm, mostly around 5 | In pairs |
+| Banded coral shrimp, *Stenopus hispidus* | Crevices of coral reefs in the Indo-Pacific, the Red Sea and the western Atlantic | 2.5–6.2 cm, mostly around 5 | In pairs |
+| Harlequin shrimp, *Hymenocera picta* | Coral reefs from the Red Sea to the eastern Pacific | 2–5 cm, mostly around 4 | In pairs |
+| Giant tiger prawn, *Penaeus monodon* | Soft ground of warm coasts and river mouths in the Indo-Pacific | 10–33 cm, rarely to 36, mostly around 22 | Alone or up to four |
+| Brown shrimp, *Crangon crangon* | Sandy shallows and river mouths of Europe | 2.5–8.5 cm, rarely to 9.5, mostly around 5 | Small groups |
+| Norway lobster, *Nephrops norvegicus* | Soft ground of cool to temperate seas of Europe | 7–24 cm, rarely to 25, mostly around 15 | Alone or in twos |
+| Mediterranean slipper lobster, *Scyllarides latus* | Rocky ground of the Mediterranean and the warmer eastern Atlantic | 14–45 cm, mostly around 32 | Alone or in twos |
+| Japanese spider crab, *Macrocheira kaempferi* | Deep cool seas off Japan | 10–30 cm of width, rarely to 38, mostly around 25, with legs up to 3.7 m across | Alone or in twos |
+| Red king crab, *Paralithodes camtschaticus* | Soft ground of icy and cold seas of the northern Pacific | 7–22 cm of width, rarely to 28, mostly around 15 | Alone or up to four |
+| Blue crab, *Callinectes sapidus* | Coasts and river mouths of the western Atlantic | 6–21 cm of width, rarely to 27, mostly around 14 | Alone or in twos |
+| Giant Antarctic sea spider, *Colossendeis megalonyx* | All ground of the Southern Ocean | 6–25 cm across the legs, mostly around 15 | Alone or in twos |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

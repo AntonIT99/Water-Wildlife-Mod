@@ -41,6 +41,9 @@ final class Portrait
     private static final float TIP_OF_CRAB = 35.0F;
     /** That then takes up so much of the page, as a multiple of the width of its shell. */
     private static final double CRAB_HEIGHT = 1.3;
+    /** The same for those that stand high on their legs, or hold very long claws ahead. */
+    private static final Map<String, Double> TALL_CRABS = Map.of("Paralithodes camtschaticus", 1.8, "Macrocheira kaempferi", 2.3);
+    private static final double SEA_SPIDER_HEIGHT = 0.72;
     /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
     private static final float TIP_OF_TURTLE = 30.0F;
     private static final double TURTLE_HEIGHT = 0.95;
@@ -54,11 +57,11 @@ final class Portrait
     /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
     private static final Map<String, Double> SAILS = Map.of("Callionymus lyra", 0.55);
     /** The same for antennae so long that they would lie over the text of the other page. */
-    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8);
+    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4);
     /** The span of a crab whose legs reach out much further than those of others, as a multiple of the width of its shell. */
     private static final Map<String, Double> LONG_LEGS = Map.of("Chionoecetes opilio", 5.3);
     /** How far the longer arms of a squid put its two ends beyond those of other squids, as a share of its mantle's length. The model turns about its middle, so both ends move. */
-    private static final Map<String, Double> LONG_ARMS = Map.of("Architeuthis dux", 0.33);
+    private static final Map<String, Double> LONG_ARMS = Map.of("Architeuthis dux", 0.33, "Paralithodes camtschaticus", 4.4, "Macrocheira kaempferi", 5.3);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
@@ -231,16 +234,17 @@ final class Portrait
         double tall = switch (fish.biology().body())
         {
             case FLATFISH, RAY, SEA_SLUG -> fish.biology().bodyWidth() * fish.lengthInBlocks();
-            case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
+            case CRAB, SWIMMING_CRAB -> TALL_CRABS.getOrDefault(fish.biology().scientificName(), CRAB_HEIGHT) * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
             case CUTTLEFISH, SQUID -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
             case STARFISH -> fish.lengthInBlocks();
+            case SEA_SPIDER -> SEA_SPIDER_HEIGHT * fish.lengthInBlocks();
             case URCHIN -> URCHIN_HEIGHT * fish.lengthInBlocks();
             case HORSESHOE_CRAB, ISOPOD, SCALLOP -> FLAT_HEIGHT * fish.lengthInBlocks();
             case HERMIT_CRAB -> HERMIT_CRAB_HEIGHT * fish.lengthInBlocks();
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
             case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
-            case PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
+            case PRAWN, SAND_PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish) + rising(fish);
         };
         return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
@@ -251,8 +255,8 @@ final class Portrait
     {
         if (isRay(fish))
             return RAY_SNOUT * fish.lengthInBlocks();
-        if (fish.biology().body() == BodyPlan.PRAWN)
-            return PRAWN_FEELERS * fish.lengthInBlocks();
+        if (fish.biology().body().isPrawn())
+            return (PRAWN_FEELERS + ANTENNAE.getOrDefault(fish.biology().scientificName(), 0.0)) * fish.lengthInBlocks();
         double tusk = fish.isMale() ? TUSKS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
         double antennae = ANTENNAE.getOrDefault(fish.biology().scientificName(), 0.0);
         return halfLength(fish) + (tusk + antennae) * fish.lengthInBlocks();
@@ -305,7 +309,7 @@ final class Portrait
         return switch (fish.biology().body())
         {
             case FLATFISH, RAY, STARFISH, SEA_SLUG -> TIP;
-            case CRAB -> TIP_OF_CRAB;
+            case CRAB, SWIMMING_CRAB, SEA_SPIDER -> TIP_OF_CRAB;
             case HORSESHOE_CRAB, ISOPOD, SCALLOP, URCHIN -> TIP_OF_FLAT;
             case SEA_CUCUMBER, HERMIT_CRAB -> TIP_OF_NEWT;
             case TURTLE -> TIP_OF_TURTLE;
@@ -318,8 +322,9 @@ final class Portrait
 
     private void draw(GuiGraphics graphics, WildAnimal fish, double x, double y, double scale, float partialTick)
     {
+        BodyPlan body = fish.biology().body();
         // A crab looks at the reader.
-        turn(fish, (fish.biology().body() == BodyPlan.CRAB ? 0.0F : SIDE) + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
+        turn(fish, (body == BodyPlan.CRAB || body == BodyPlan.SWIMMING_CRAB ? 0.0F : SIDE) + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
 
         PoseStack pose = graphics.pose();
         pose.pushPose();
