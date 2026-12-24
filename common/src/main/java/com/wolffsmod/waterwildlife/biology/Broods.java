@@ -642,6 +642,54 @@ public final class Broods
         estimated(broods, "pearl_gourami", SpawningPlace.PLANTS, 0.80);
         // FishBase: spawns in caves, pairs bond; the age is an estimate.
         estimated(broods, "kribensis", SpawningPlace.ROCK, 0.80);
+        // FishBase: pairs, eggs in open water; the age is an estimate.
+        estimated(broods, "longfin_bannerfish", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: pairs rise together to spawn; the age is an estimate.
+        estimated(broods, "mandarinfish", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: groups and pairs spawn in open water; the age is an estimate.
+        estimated(broods, "yellow_tang", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: nests on sand and rubble; the age is an estimate.
+        estimated(broods, "clown_triggerfish", SpawningPlace.BOTTOM, 2.50);
+        // FishBase: pairs, eggs in open water; the age is an estimate.
+        estimated(broods, "copperband_butterflyfish", SpawningPlace.OPEN_WATER, 1.00);
+        // No published values found.
+        guessed(broods, "foxface_rabbitfish", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase: pairs spawn in open water; the age is an estimate.
+        estimated(broods, "bluestreak_cleaner_wrasse", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: the male carries eggs and young in his mouth, so there is no spawning place.
+        guessed(broods, "banggai_cardinalfish", SpawningPlace.OPEN_WATER, 0.80);
+        // FishBase: nests on sand and rubble; the age is an estimate.
+        estimated(broods, "blue_green_chromis", SpawningPlace.BOTTOM, 1.00);
+        // FishBase: a male spawns with several females in open water; the age is an estimate.
+        estimated(broods, "yellow_boxfish", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: eggs drift in open water; the age is an estimate.
+        estimated(broods, "chinese_trumpetfish", SpawningPlace.OPEN_WATER, 2.00);
+        // No published values found.
+        guessed(broods, "giant_moray", SpawningPlace.OPEN_WATER, 6.00);
+        // No published values found.
+        guessed(broods, "longfin_batfish", SpawningPlace.OPEN_WATER, 2.00);
+        // No published values found.
+        guessed(broods, "reef_stonefish", SpawningPlace.BOTTOM, 3.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "whitetip_reef_shark", SpawningPlace.OPEN_WATER, 8.00);
+        // NOAA: nests on beaches, mature at 25 to 35 years; the youngest age is used.
+        estimated(broods, "green_sea_turtle", SpawningPlace.LAND, 25.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "west_indian_ocean_coelacanth", SpawningPlace.OPEN_WATER, 20.00);
+        // FishBase: nests on the ground; the age is an estimate.
+        estimated(broods, "queen_triggerfish", SpawningPlace.BOTTOM, 2.50);
+        // FishBase: eggs in crevices guarded by the male; the age is an estimate.
+        estimated(broods, "royal_gramma", SpawningPlace.ROCK, 1.00);
+        // FishBase: pairs, eggs in open water; the age is an estimate.
+        estimated(broods, "foureye_butterflyfish", SpawningPlace.OPEN_WATER, 1.00);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "spotted_eagle_ray", SpawningPlace.OPEN_WATER, 5.00);
+        // FishBase: a male spawns with his females in open water; the age is an estimate.
+        estimated(broods, "hogfish", SpawningPlace.OPEN_WATER, 2.00);
+        // No published values found.
+        guessed(broods, "french_grunt", SpawningPlace.OPEN_WATER, 1.50);
+        // Bears live young, so there is no spawning place.
+        guessed(broods, "giant_manta_ray", SpawningPlace.OPEN_WATER, 9.00);
         return Map.copyOf(broods);
     }
 }

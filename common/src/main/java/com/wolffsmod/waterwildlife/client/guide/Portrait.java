@@ -48,7 +48,7 @@ final class Portrait
     private static final double RAY_SNOUT = 0.7;
     private static final double RAY_TAIL = 1.2;
     /** Those with a longer tail, by their Latin names. */
-    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6);
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */

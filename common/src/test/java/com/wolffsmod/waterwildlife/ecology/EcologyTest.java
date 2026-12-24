@@ -1037,4 +1037,41 @@ class EcologyTest
         assertTrue(Species.BANDED_ARCHERFISH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
         assertFalse(Species.PEARL_GOURAMI_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
     }
+
+    @Test
+    void moreReefFishOfTheIndoPacificKeepToTheWarmSea()
+    {
+        for (Habitat reef : List.of(Species.LONGFIN_BANNERFISH_HABITAT, Species.MANDARINFISH_HABITAT, Species.YELLOW_TANG_HABITAT, Species.CLOWN_TRIGGERFISH_HABITAT,
+            Species.COPPERBAND_BUTTERFLYFISH_HABITAT, Species.FOXFACE_RABBITFISH_HABITAT, Species.BLUESTREAK_CLEANER_WRASSE_HABITAT, Species.BANGGAI_CARDINALFISH_HABITAT,
+            Species.BLUE_GREEN_CHROMIS_HABITAT, Species.YELLOW_BOXFISH_HABITAT, Species.CHINESE_TRUMPETFISH_HABITAT, Species.GIANT_MORAY_HABITAT, Species.LONGFIN_BATFISH_HABITAT,
+            Species.REEF_STONEFISH_HABITAT, Species.WHITETIP_REEF_SHARK_HABITAT))
+        {
+            assertTrue(reef.isNativeTo(Set.of(Realm.INDO_PACIFIC)) && !reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)));
+            assertTrue(reef.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(reef.accepts(WaterKind.SEA, 0.75, 1000) || reef.accepts(WaterKind.RIVER, 1.0, 1000));
+        }
+    }
+
+    @Test
+    void moreReefFishOfTheWesternAtlanticKeepToTheWarmSea()
+    {
+        for (Habitat reef : List.of(Species.QUEEN_TRIGGERFISH_HABITAT, Species.ROYAL_GRAMMA_HABITAT, Species.FOUREYE_BUTTERFLYFISH_HABITAT, Species.HOGFISH_HABITAT, Species.FRENCH_GRUNT_HABITAT))
+        {
+            assertTrue(reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)) && !reef.isNativeTo(Set.of(Realm.INDO_PACIFIC)));
+            assertTrue(reef.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(reef.accepts(WaterKind.SEA, 0.75, 1000) || reef.accepts(WaterKind.RIVER, 1.0, 1000));
+        }
+    }
+
+    @Test
+    void wanderersOfWarmSeasAlsoEnterTheLukewarmOnes()
+    {
+        for (Habitat sea : List.of(Species.GREEN_SEA_TURTLE_HABITAT, Species.SPOTTED_EAGLE_RAY_HABITAT, Species.GIANT_MANTA_RAY_HABITAT))
+        {
+            assertTrue(sea.accepts(WaterKind.SEA, 1.0, 2000) && sea.accepts(WaterKind.SEA, 0.75, 2000));
+            assertFalse(sea.accepts(WaterKind.SEA, 0.5, 2000));
+        }
+        assertTrue(Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        assertFalse(Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.SEA, 1.0, 1000) || Species.WEST_INDIAN_OCEAN_COELACANTH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+    }
 }

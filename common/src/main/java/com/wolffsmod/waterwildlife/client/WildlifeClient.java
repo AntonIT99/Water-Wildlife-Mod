@@ -344,6 +344,30 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.MEKONG_GIANT_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mekong_giant_catfish")));
         sink.register(WildlifeEntities.PEARL_GOURAMI.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pearl_gourami")));
         sink.register(WildlifeEntities.KRIBENSIS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("kribensis")));
+        sink.register(WildlifeEntities.LONGFIN_BANNERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("longfin_bannerfish")));
+        sink.register(WildlifeEntities.MANDARINFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mandarinfish")));
+        sink.register(WildlifeEntities.YELLOW_TANG.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellow_tang")));
+        sink.register(WildlifeEntities.CLOWN_TRIGGERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("clown_triggerfish")));
+        sink.register(WildlifeEntities.COPPERBAND_BUTTERFLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("copperband_butterflyfish")));
+        sink.register(WildlifeEntities.FOXFACE_RABBITFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("foxface_rabbitfish")));
+        sink.register(WildlifeEntities.BLUESTREAK_CLEANER_WRASSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bluestreak_cleaner_wrasse")));
+        sink.register(WildlifeEntities.BANGGAI_CARDINALFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("banggai_cardinalfish")));
+        sink.register(WildlifeEntities.BLUE_GREEN_CHROMIS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_green_chromis")));
+        sink.register(WildlifeEntities.YELLOW_BOXFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellow_boxfish")));
+        sink.register(WildlifeEntities.CHINESE_TRUMPETFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chinese_trumpetfish")));
+        sink.register(WildlifeEntities.GIANT_MORAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_moray")));
+        sink.register(WildlifeEntities.LONGFIN_BATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("longfin_batfish")));
+        sink.register(WildlifeEntities.REEF_STONEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("reef_stonefish")));
+        sink.register(WildlifeEntities.WHITETIP_REEF_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("whitetip_reef_shark")));
+        sink.register(WildlifeEntities.GREEN_SEA_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("green_sea_turtle")));
+        sink.register(WildlifeEntities.WEST_INDIAN_OCEAN_COELACANTH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("west_indian_ocean_coelacanth")));
+        sink.register(WildlifeEntities.QUEEN_TRIGGERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("queen_triggerfish")));
+        sink.register(WildlifeEntities.ROYAL_GRAMMA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("royal_gramma")));
+        sink.register(WildlifeEntities.FOUREYE_BUTTERFLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("foureye_butterflyfish")));
+        sink.register(WildlifeEntities.SPOTTED_EAGLE_RAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spotted_eagle_ray")));
+        sink.register(WildlifeEntities.HOGFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("hogfish")));
+        sink.register(WildlifeEntities.FRENCH_GRUNT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("french_grunt")));
+        sink.register(WildlifeEntities.GIANT_MANTA_RAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_manta_ray")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

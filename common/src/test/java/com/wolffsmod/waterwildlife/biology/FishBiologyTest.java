@@ -884,4 +884,54 @@ class FishBiologyTest
         assertTrue(Species.KRIBENSIS.isMale(9.0) && !Species.KRIBENSIS.isMale(6.5));
         assertTrue(Species.EUROPEAN_GRAYLING.isMale(40.0) && !Species.EUROPEAN_GRAYLING.isMale(30.0));
     }
+
+    /** FishBase's curves at the usual length, and for the turtle the weights that Caldwell measured. */
+    @Test
+    void animalsOfWarmReefsWeighWhatIsPublished()
+    {
+        assertEquals(1.24, Species.LONGFIN_BATFISH.massKilograms(38.0), 0.025);
+        assertEquals(89.05, Species.GREEN_SEA_TURTLE.massKilograms(95.0), 1.781);
+        assertEquals(0.0399, Species.COPPERBAND_BUTTERFLYFISH.massKilograms(14.0), 0.00080);
+        assertEquals(0.0914, Species.FOXFACE_RABBITFISH.massKilograms(18.0), 0.00183);
+        assertEquals(0.438, Species.CLOWN_TRIGGERFISH.massKilograms(28.0), 0.0088);
+        assertEquals(0.00441, Species.BANGGAI_CARDINALFISH.massKilograms(6.0), 0.000088);
+        assertEquals(0.00200, Species.ROYAL_GRAMMA.massKilograms(5.5), 0.000040);
+        assertEquals(0.00145, Species.MANDARINFISH.massKilograms(5.0), 0.000029);
+        assertEquals(0.0264, Species.FOUREYE_BUTTERFLYFISH.massKilograms(9.5), 0.00053);
+        assertEquals(0.541, Species.QUEEN_TRIGGERFISH.massKilograms(30.0), 0.0108);
+        assertEquals(0.00465, Species.BLUE_GREEN_CHROMIS.massKilograms(6.5), 0.000093);
+        assertEquals(0.00522, Species.BLUESTREAK_CLEANER_WRASSE.massKilograms(8.5), 0.000104);
+        assertEquals(15.74, Species.WHITETIP_REEF_SHARK.massKilograms(135.0), 0.315);
+        assertEquals(7.14, Species.GIANT_MORAY.massKilograms(150.0), 0.143);
+        assertEquals(0.267, Species.CHINESE_TRUMPETFISH.massKilograms(55.0), 0.0053);
+        assertEquals(42.55, Species.WEST_INDIAN_OCEAN_COELACANTH.massKilograms(145.0), 0.851);
+        assertEquals(0.0862, Species.LONGFIN_BANNERFISH.massKilograms(15.0), 0.00172);
+        assertEquals(0.814, Species.HOGFISH.massKilograms(35.0), 0.0163);
+        assertEquals(0.0508, Species.YELLOW_TANG.massKilograms(14.0), 0.00102);
+        assertEquals(1013.31, Species.GIANT_MANTA_RAY.massKilograms(430.0), 20.266);
+        assertEquals(0.0663, Species.FRENCH_GRUNT.massKilograms(17.0), 0.00133);
+        assertEquals(0.270, Species.YELLOW_BOXFISH.massKilograms(22.0), 0.0054);
+        assertEquals(0.376, Species.REEF_STONEFISH.massKilograms(27.0), 0.0075);
+        assertEquals(29.94, Species.SPOTTED_EAGLE_RAY.massKilograms(135.0), 0.599);
+        assertEquals(77.7, Species.GREEN_SEA_TURTLE.massKilograms(90.0), 1.0);
+    }
+
+    /** The published curve makes too much of the longest ones, so they stop at the heaviest on record. */
+    @Test
+    void theLargestOfWarmReefsStayWithinTheHeaviestOnRecord()
+    {
+        assertTrue(Species.GIANT_MORAY.massKilograms(300.0) < 30.1);
+        assertTrue(Species.WEST_INDIAN_OCEAN_COELACANTH.massKilograms(200.0) < 95.1);
+        assertTrue(Species.HOGFISH.massKilograms(91.0) < 11.1);
+        assertTrue(Species.GIANT_MANTA_RAY.massKilograms(700.0) < 3001.0);
+        assertFalse(Species.GIANT_MANTA_RAY.isHuge());
+    }
+
+    @Test
+    void largeHogfishAndMandarinfishAreMales()
+    {
+        assertTrue(Species.HOGFISH.isMale(60.0) && !Species.HOGFISH.isMale(35.0));
+        assertTrue(Species.MANDARINFISH.isMale(6.5) && !Species.MANDARINFISH.isMale(5.0));
+        assertTrue(Species.BLUE_GREEN_CHROMIS.isMale(9.0) && !Species.BLUE_GREEN_CHROMIS.isMale(6.5));
+    }
 }

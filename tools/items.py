@@ -41,7 +41,7 @@ YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["european_plaice", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray"]
+RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
 FROM_ABOVE = {"common_cuttlefish": 45, "great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
@@ -55,7 +55,7 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["loggerhead_turtle"]
+TURTLES = ["loggerhead_turtle", "green_sea_turtle"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.

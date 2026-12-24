@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/chinese_trumpetfish_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:yellow": 1
+      },
+      "model": "waterwildlife:item/chinese_trumpetfish_bucket_yellow"
+    }
+  ]
+}

@@ -4211,6 +4211,321 @@ public final class Species
 
     public static final FieldNotes KRIBENSIS_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.PLANTS);
 
+    /**
+     * Lengths, weights, depth and food are FishBase values. The usual length is 15 cm. Adults keep to pairs, and both sexes look alike.
+     * Speeds are estimates.
+     */
+    public static final FishBiology LONGFIN_BANNERFISH = new FishBiology("Heniochus acuminatus", 16.0, 15.0, 7.0, 25.0, 0.02291, 3.04, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.154, 0.355, FishBiology.ONE_COLOUR, null);
+
+    /** Deep lagoons and outer reefs of the warm Indo-Pacific. How plentiful it is, is an estimate. */
+    public static final Habitat LONGFIN_BANNERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.5), 0.8, 0.9, 1.5, 200, 3, 1.5, 45.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes LONGFIN_BANNERFISH_NOTES = new FieldNotes(2, 178, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Males are larger and have a long first dorsal spine; from which length on is
+     * an estimate, as are the speeds.
+     */
+    public static final FishBiology MANDARINFISH = new FishBiology("Synchiropus splendidus", 6.0, 5.0, 2.5, 7.0, 0.01122, 3.02, 0.7, 6.0, FishBiology.NEVER_SOLITARY, 3, Activity.TWILIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.193, 0.206, 5.6, null);
+
+    /** Shallow lagoons and sheltered reefs of the western Pacific. How plentiful it is, is an estimate. */
+    public static final Habitat MANDARINFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.25), 0.8, 0.9, 1.5, 100, 2, 1.0, 18.0, 2, 3)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes MANDARINFISH_NOTES = new FieldNotes(1, 18, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 6.3 cm. Both sexes look alike. Speeds are estimates.
+     */
+    public static final FishBiology YELLOW_TANG = new FishBiology("Zebrasoma flavescens", 15.0, 14.0, 6.0, 20.0, 0.0195, 2.98, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.115, 0.278, FishBiology.ONE_COLOUR, null);
+
+    /** Coral-rich lagoons and outer reefs of the Pacific. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOW_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.6), 0.8, 0.9, 1.5, 200, 2, 1.0, 40.0, 2, 6)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes YELLOW_TANG_NOTES = new FieldNotes(2, 46, Food.PLANTS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Lives alone. Both sexes look alike. The usual length and the speeds are
+     * estimates.
+     */
+    public static final FishBiology CLOWN_TRIGGERFISH = new FishBiology("Balistoides conspicillum", 30.0, 28.0, 13.0, 50.0, 0.02692, 2.91, 0.8, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.158, 0.267, FishBiology.ONE_COLOUR, null);
+
+    /** Outer reefs of the warm Indo-Pacific, scarce everywhere. How plentiful it is, is an estimate. */
+    public static final Habitat CLOWN_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.2), 0.7, 0.9, 1.5, 200, 3, 1.5, 50.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes CLOWN_TRIGGERFISH_NOTES = new FieldNotes(1, 75, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Alone or in pairs. Both sexes look alike. The usual length and the speeds are
+     * estimates.
+     */
+    public static final FishBiology COPPERBAND_BUTTERFLYFISH = new FishBiology("Chelmon rostratus", 15.0, 14.0, 7.0, 20.0, 0.01148, 3.09, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.135, 0.308, FishBiology.ONE_COLOUR, null);
+
+    /** Rocky coasts, reefs and estuaries of the western Pacific. How plentiful it is, is an estimate. */
+    public static final Habitat COPPERBAND_BUTTERFLYFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.3), 0.8, 0.9, 1.5, 150, 2, 1.0, 25.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes COPPERBAND_BUTTERFLYFISH_NOTES = new FieldNotes(1, 25, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Its fin spines can give painful stings; how long the effect lasts is an
+     * estimate, as are the speeds. Both sexes look alike.
+     */
+    public static final FishBiology FOXFACE_RABBITFISH = new FishBiology("Siganus vulpinus", 18.0, 18.0, 8.0, 25.0, 0.01318, 3.06, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.146, 0.236, FishBiology.ONE_COLOUR, null, 5, FishBiology.BREATHES_WATER);
+
+    /** Coral-rich lagoons and reefs of the western Pacific. How plentiful it is, is an estimate. */
+    public static final Habitat FOXFACE_RABBITFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.4), 0.8, 0.9, 1.5, 200, 2, 1.0, 30.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes FOXFACE_RABBITFISH_NOTES = new FieldNotes(0, 30, Food.PLANTS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Females turn into males, which look the same. The usual length and the speeds
+     * are estimates. It cleans no other fish in the game, which would be a mechanic of its own.
+     */
+    public static final FishBiology BLUESTREAK_CLEANER_WRASSE = new FishBiology("Labroides dimidiatus", 9.0, 8.5, 3.5, 14.0, 0.00603, 3.16, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 3, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.105, 0.219, FishBiology.ONE_COLOUR, null);
+
+    /** Every kind of warm reef, each group at its own cleaning station. How plentiful it is, is an estimate. */
+    public static final Habitat BLUESTREAK_CLEANER_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.6), 0.9, 0.9, 1.5, 100, 2, 1.0, 40.0, 1, 3)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA);
+
+    public static final FieldNotes BLUESTREAK_CLEANER_WRASSE_NOTES = new FieldNotes(0, 100, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 4.1 cm; groups of two to sixty hover above long-spined sea
+     * urchins. Both sexes look alike. Speeds are estimates.
+     */
+    public static final FishBiology BANGGAI_CARDINALFISH = new FishBiology("Pterapogon kauderni", 7.0, 6.0, 2.5, 8.6, 0.02399, 2.91, 0.5, 6.0, FishBiology.NEVER_SOLITARY, 10, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.126, 0.39, FishBiology.ONE_COLOUR, null);
+
+    /** Sheltered bays with sea grass, only around the Banggai Islands of Indonesia, so it is rare. */
+    public static final Habitat BANGGAI_CARDINALFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.15), 0.6, 0.9, 1.5, 100, 1, 0.5, 14.0, 4, 10)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes BANGGAI_CARDINALFISH_NOTES = new FieldNotes(0, 16, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 5.8 cm. Nesting males turn yellowish with a dark rear; the length
+     * from which on the game shows it is an estimate, as are the speeds.
+     */
+    public static final FishBiology BLUE_GREEN_CHROMIS = new FishBiology("Chromis viridis", 7.0, 6.5, 2.5, 10.0, 0.02042, 2.9, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.14, 0.36, 8.0, null);
+
+    /** Large shoals above branching corals in sheltered water. How plentiful it is, is an estimate. */
+    public static final Habitat BLUE_GREEN_CHROMIS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.9), 1.0, 0.9, 1.5, 150, 2, 1.0, 20.0, 8, 20)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA);
+
+    public static final FieldNotes BLUE_GREEN_CHROMIS_NOTES = new FieldNotes(1, 20, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Young ones are bright yellow with black dots; up to which length is an
+     * estimate, as are the usual length and the speeds. Both sexes look much alike.
+     */
+    public static final FishBiology YELLOW_BOXFISH = new FishBiology("Ostracion cubicus", 22.0, 22.0, 10.0, 45.0, 0.05495, 2.75, 0.7, 4.5, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.304, 0.178, FishBiology.ONE_COLOUR, null).withYoungColours(10.0, 2.5, 4);
+
+    /** Lagoons and sheltered reefs. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOW_BOXFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.25), 0.75, 0.9, 1.5, 200, 2, 1.0, 40.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA);
+
+    public static final FieldNotes YELLOW_BOXFISH_NOTES = new FieldNotes(1, 280, Food.PLANTS, Food.INVERTEBRATES, Food.MOLLUSCS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. A few are yellow all over; how many is an estimate, as are speeds and hunting.
+     * Both sexes look alike.
+     */
+    public static final FishBiology CHINESE_TRUMPETFISH = new FishBiology("Aulostomus chinensis", 55.0, 55.0, 25.0, 80.0, 0.00059, 3.25, 0.5, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.054, 0.080, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.18, 0.03, 0.35, 0.6)).withVariant("yellow", 15);
+
+    /** Clear shallow reefs. How plentiful it is, is an estimate. */
+    public static final Habitat CHINESE_TRUMPETFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 200, 2, 1.0, 45.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC);
+
+    public static final FieldNotes CHINESE_TRUMPETFISH_NOTES = new FieldNotes(0, 122, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The curve gives giants more than the greatest published weight of 30 kg, so
+     * that is the limit. Bites when provoked. The usual length, speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology GIANT_MORAY = new FishBiology("Gymnothorax javanicus", 150.0, 150.0, 60.0, 240.0, 0.00052, 3.28, 0.5, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.079, 0.054, FishBiology.ONE_COLOUR, new Hunting(0.06, 0.25, 0.01, 0.5, 0.6)).withDefence(Defence.BITES).withGiants(300.0).withHeaviest(30.0);
+
+    /** Lagoons and outer reefs with holes to hide in. How plentiful it is, is an estimate. */
+    public static final Habitat GIANT_MORAY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.7, 0.9, 1.5, 300, 3, 1.5, 45.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).withAtMost(0.2);
+
+    public static final FieldNotes GIANT_MORAY_NOTES = new FieldNotes(0, 50, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The usual length and the speeds are estimates. Both sexes look alike; the
+     * young, with their very high fins, are not shown.
+     */
+    public static final FishBiology LONGFIN_BATFISH = new FishBiology("Platax teira", 40.0, 38.0, 20.0, 60.0, 0.02818, 2.94, 0.7, 5.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.144, 0.39, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+
+    /** Deeper lagoons, reefs and wrecks. How plentiful it is, is an estimate. */
+    public static final Habitat LONGFIN_BATFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 4, 2.0, 25.0, 2, 5)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA);
+
+    public static final FieldNotes LONGFIN_BATFISH_NOTES = new FieldNotes(3, 25, Food.PLANTS, Food.INVERTEBRATES, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest length of 40 cm is without the tail fin and is used as it stands.
+     * The most venomous fish known, by FishBase; how long the venom works in the game is an estimate, as are speeds and hunting. Both
+     * sexes look alike.
+     */
+    public static final FishBiology REEF_STONEFISH = new FishBiology("Synanceia verrucosa", 27.0, 27.0, 14.0, 40.0, 0.01622, 3.05, 0.25, 2.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.40, 0.25, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.01, 0.35, 0.8), 15, FishBiology.BREATHES_WATER);
+
+    /** Rubble and rock of shallow reefs. How plentiful it is, is an estimate. */
+    public static final Habitat REEF_STONEFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 200, 2, 1.0, 30.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA);
+
+    public static final FieldNotes REEF_STONEFISH_NOTES = new FieldNotes(0, 30, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The published weight of 18.3 kg does not fit its own curve and greatest
+     * length, so it sets no limit here. Rests on the bottom by day. Speeds and hunting are estimates. Both sexes look alike.
+     */
+    public static final FishBiology WHITETIP_REEF_SHARK = new FishBiology("Triaenodon obesus", 140.0, 135.0, 60.0, 180.0, 0.00355, 3.12, 0.5, 4.5, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.126, 0.029, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.01, 0.6, 0.6)).withGiants(213.0);
+
+    /** Lagoons and reef slopes, mostly at 8 to 40 m. Among the large fish, as the blacktip reef shark: it is no hunter of large prey. How plentiful it is, is an estimate. */
+    public static final Habitat WHITETIP_REEF_SHARK_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.9), 0.65, 0.9, 1.5, 300, 4, 2.0, 50.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA, Realm.EASTERN_PACIFIC).withAtMost(0.4);
+
+    public static final FieldNotes WHITETIP_REEF_SHARK_NOTES = new FieldNotes(0, 330, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * All lengths are those of the shell. Adults measure 90 to 120 cm (NOAA). The curve goes through the weights that Caldwell measured in
+     * 1962, 77.7 kg at 90 cm and 101 kg at 100 cm. Smallest length, speeds and the time under water are estimates. Male and female differ
+     * only in the length of the tail.
+     */
+    public static final FishBiology GREEN_SEA_TURTLE = new FishBiology("Chelonia mydas", 95.0, 95.0, 45.0, 120.0, 0.642, 2.6, 0.5, 2.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.80, 0.15, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240).withBody(BodyPlan.TURTLE);
+
+    /** Coasts with sea grass and algae in all warm seas, scarce everywhere like the loggerhead. */
+    public static final Habitat GREEN_SEA_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 0.1), 0.6, 0.7, 1.5, 500, 3, 0.5, 40.0, 1,
+        1).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.2);
+
+    public static final FieldNotes GREEN_SEA_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Females reach 200 cm, males 168. The greatest published weight of 95 kg is the
+     * limit. Rests in caves by day and drifts over the slopes alone by night. Smallest length, speeds and hunting are estimates. Both
+     * sexes look alike.
+     */
+    public static final FishBiology WEST_INDIAN_OCEAN_COELACANTH = new FishBiology("Latimeria chalumnae", 150.0, 145.0, 90.0, 185.0, 0.01202, 3.03, 0.2, 2.5, 0.0, 1, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.168, 0.154, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.003, 0.6, 0.5)).withGiants(200.0).withHeaviest(95.0);
+
+    /** Steep slopes of the deep western Indian Ocean, one of the rarest fishes. Its depth begins at the ground of the deep sea of the game. */
+    public static final Habitat WEST_INDIAN_OCEAN_COELACANTH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.DEEP_SEA, 0.5), 0.35, 0.7, 1.5, 600, 18, 14.0, 80.0, 1, 1)
+        .nativeTo(Realm.INDO_PACIFIC).withAtMost(0.2);
+
+    public static final FieldNotes WEST_INDIAN_OCEAN_COELACANTH_NOTES = new FieldNotes(150, 700, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 23 cm. Speeds are estimates. Both sexes look alike.
+     */
+    public static final FishBiology QUEEN_TRIGGERFISH = new FishBiology("Balistes vetula", 32.0, 30.0, 15.0, 60.0, 0.02818, 2.9, 0.8, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.160, 0.260, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs and rubble on both sides of the warm Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat QUEEN_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.35), 0.8, 0.9, 1.5, 200, 3, 1.5, 50.0, 1, 1)
+        .nativeTo(Realm.WESTERN_ATLANTIC, Realm.EASTERN_ATLANTIC);
+
+    public static final FieldNotes QUEEN_TRIGGERFISH_NOTES = new FieldNotes(2, 275, Food.SEA_URCHINS, Food.INVERTEBRATES);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The usual length and the speeds are estimates. Both sexes look alike; males
+     * are only a little larger.
+     */
+    public static final FishBiology ROYAL_GRAMMA = new FishBiology("Gramma loreto", 6.0, 5.5, 2.5, 8.0, 0.01122, 3.04, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOMEBOUND, 0.138, 0.272, FishBiology.ONE_COLOUR, null);
+
+    /** Caves and overhangs of Caribbean reefs. How plentiful it is, is an estimate. */
+    public static final Habitat ROYAL_GRAMMA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.9), 0.85, 0.9, 1.5, 100, 2, 1.0, 45.0, 3, 6)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes ROYAL_GRAMMA_NOTES = new FieldNotes(1, 60, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 9.2 cm. The usual length and the speeds are estimates. Both sexes
+     * look alike.
+     */
+    public static final FishBiology FOUREYE_BUTTERFLYFISH = new FishBiology("Chaetodon capistratus", 10.0, 9.5, 4.5, 15.0, 0.02512, 3.09, 0.8, 7.5, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.156, 0.29, FishBiology.ONE_COLOUR, null);
+
+    /** Shallow reefs of the warm western Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat FOUREYE_BUTTERFLYFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.5), 0.85, 0.9, 1.5, 150, 2, 1.0, 20.0, 1, 2)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes FOUREYE_BUTTERFLYFISH_NOTES = new FieldNotes(2, 20, Food.WORMS, Food.INVERTEBRATES);
+
+    /**
+     * All lengths are widths of the disc. Lengths, weights, depth and food are FishBase values. Mature from 107 cm. Its tail spines are
+     * venomous (Florida Museum of Natural History); how long the venom works, the speeds and the height of its leaps are estimates. Both
+     * sexes look alike.
+     */
+    public static final FishBiology SPOTTED_EAGLE_RAY = new FishBiology("Aetobatus narinari", 140.0, 135.0, 55.0, 200.0, 0.01, 3.04, 0.6, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 1.0, 0.03, FishBiology.ONE_COLOUR, null, 10, FishBiology.BREATHES_WATER).withBody(BodyPlan.RAY).withLeap(0.2, 1.2).withGiants(230.0);
+
+    /** Sandy bays and reefs of the warm Atlantic. Scarce, so it leaves most places of its guild empty. */
+    public static final Habitat SPOTTED_EAGLE_RAY_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.7), 0.65, 0.7, 1.5, 400, 3, 1.0, 40.0, 1, 2)
+        .nativeTo(Realm.WESTERN_ATLANTIC, Realm.EASTERN_ATLANTIC).withAtMost(0.25);
+
+    public static final FieldNotes SPOTTED_EAGLE_RAY_NOTES = new FieldNotes(1, 80, Food.MOLLUSCS, Food.WORMS, Food.CRUSTACEANS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. The greatest published weight of 11 kg is the limit. All are born female and
+     * change sex at 30 to 40 cm fork length; males get a dark back of the head. The usual length is that of FishBase, speeds are
+     * estimates.
+     */
+    public static final FishBiology HOGFISH = new FishBiology("Lachnolaimus maximus", 35.0, 35.0, 16.0, 70.0, 0.02188, 2.96, 0.8, 6.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.140, 0.156, 45.0, null).withGiants(91.0).withHeaviest(11.0);
+
+    /** Open ground beside reefs of the warm western Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat HOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 3, 1.5, 30.0, 1, 3)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes HOGFISH_NOTES = new FieldNotes(3, 30, Food.MOLLUSCS, Food.CRUSTACEANS, Food.SEA_URCHINS);
+
+    /**
+     * Lengths, weights, depth and food are FishBase values. Mature from 16 cm. Speeds are estimates. Both sexes look alike.
+     */
+    public static final FishBiology FRENCH_GRUNT = new FishBiology("Haemulon flavolineatum", 18.0, 17.0, 7.0, 30.0, 0.01349, 3.0, 0.9, 7.5, FishBiology.NEVER_SOLITARY, 18, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.143, 0.189, FishBiology.ONE_COLOUR, null);
+
+    /** Large schools on the reefs of the warm western Atlantic. How plentiful it is, is an estimate. */
+    public static final Habitat FRENCH_GRUNT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 1.0), 0.95, 0.9, 1.5, 200, 2, 1.0, 45.0, 8, 18)
+        .nativeTo(Realm.WESTERN_ATLANTIC);
+
+    public static final FieldNotes FRENCH_GRUNT_NOTES = new FieldNotes(0, 60, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * All lengths are widths of the disc. FishBase names 910 cm, which other sources do not confirm, so the greatest here is the well
+     * documented 700 cm. Usual width 450 cm, mature from 422 cm; the greatest published weight of 3000 kg is the limit. Depth and food are
+     * FishBase values. Speeds and leaps are estimates. Both sexes look alike.
+     */
+    public static final FishBiology GIANT_MANTA_RAY = new FishBiology("Mobula birostris", 450.0, 430.0, 250.0, 600.0, 0.01, 3.04, 0.22, 1.2, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.CRUISING, 1.0, 0.059, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.RAY).withSieve().withLeap(0.1, 1.5).withGiants(700.0).withHeaviest(3000.0);
+
+    /** Open sea and outer reefs of all warm oceans. It is counted among the giants, for it filters the same water as the whale shark and is as rare. */
+    public static final Habitat GIANT_MANTA_RAY_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 0.5, 0.7, 1.5, 1200, 8, 1.5, 15.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.06);
+
+    public static final FieldNotes GIANT_MANTA_RAY_NOTES = new FieldNotes(0, 1000, Food.PLANKTON);
+
     private Species()
     {}
 

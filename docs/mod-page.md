@@ -310,6 +310,30 @@ machines: just vanilla waters that feel alive.
 | Mekong giant catfish, *Pangasianodon gigas* | Large rivers of southern Asia | 60–230 cm |
 | Pearl gourami, *Trichopodus leerii* | Swamps and streams of southern Asia | 3.5–12 cm |
 | Kribensis, *Pelvicachromis pulcher* | Swamps and streams of Africa | 2.5–11 cm |
+| Longfin bannerfish, *Heniochus acuminatus* | Reefs of the Indo-Pacific | 7–25 cm |
+| Mandarinfish, *Synchiropus splendidus* | Sheltered reefs of the western Pacific | 2.5–7 cm |
+| Yellow tang, *Zebrasoma flavescens* | Reefs of the Pacific | 6–20 cm |
+| Clown triggerfish, *Balistoides conspicillum* | Reefs of the Indo-Pacific | 13–50 cm |
+| Copperband butterflyfish, *Chelmon rostratus* | Coasts and reefs of the western Pacific | 7–20 cm |
+| Foxface rabbitfish, *Siganus vulpinus* | Reefs of the western Pacific | 8–25 cm |
+| Bluestreak cleaner wrasse, *Labroides dimidiatus* | Reefs of the Red Sea and Indo-Pacific | 3.5–14 cm |
+| Banggai cardinalfish, *Pterapogon kauderni* | Shallow bays of Indonesia | 2.5–8.6 cm |
+| Blue green chromis, *Chromis viridis* | Reefs of the Red Sea and Indo-Pacific | 2.5–10 cm |
+| Yellow boxfish, *Ostracion cubicus* | Reefs of the Red Sea and Indo-Pacific | 10–45 cm |
+| Chinese trumpetfish, *Aulostomus chinensis* | Reefs of the Indo-Pacific | 25–80 cm |
+| Giant moray, *Gymnothorax javanicus* | Reefs of the Red Sea and Indo-Pacific | 60–240 cm |
+| Longfin batfish, *Platax teira* | Reefs of the Red Sea and Indo-Pacific | 20–60 cm |
+| Reef stonefish, *Synanceia verrucosa* | Reefs of the Red Sea and Indo-Pacific | 14–40 cm |
+| Whitetip reef shark, *Triaenodon obesus* | Reefs of the Red Sea, Indian and Pacific Ocean | 60–180 cm |
+| Green sea turtle, *Chelonia mydas* | All warm seas | shell 45–120 cm |
+| West Indian Ocean coelacanth, *Latimeria chalumnae* | Deep western Indian Ocean | 90–185 cm |
+| Queen triggerfish, *Balistes vetula* | Reefs of the Atlantic | 15–60 cm |
+| Royal gramma, *Gramma loreto* | Reefs of the Caribbean | 2.5–8 cm |
+| Foureye butterflyfish, *Chaetodon capistratus* | Reefs of the western Atlantic | 4.5–15 cm |
+| Spotted eagle ray, *Aetobatus narinari* | Coasts of the warm Atlantic | disc 55–200 cm |
+| Hogfish, *Lachnolaimus maximus* | Reefs of the western Atlantic | 16–70 cm |
+| French grunt, *Haemulon flavolineatum* | Reefs of the western Atlantic | 7–30 cm |
+| Giant manta ray, *Mobula birostris* | All warm oceans | disc 250–600 cm |
 
 More are on the way.
 

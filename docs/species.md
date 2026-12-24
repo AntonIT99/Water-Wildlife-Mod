@@ -297,6 +297,30 @@
 | Mekong giant catfish, *Pangasianodon gigas* | Large rivers and lakes of tropical climates | 60–230 cm, rarely to 270, mostly around 160 | Alone near the bottom by day and by night. Grazes on algae |
 | Pearl gourami, *Trichopodus leerii* | Swamps, ponds and streams of tropical climates | 3.5–12 cm, mostly around 8.5 | Groups of up to 5 by day; has to breathe air |
 | Kribensis, *Pelvicachromis pulcher* | Swamps, streams and ponds of tropical climates | 2.5–11 cm, mostly around 6.5 | Pairs and small groups near the bottom by day |
+| Longfin bannerfish, *Heniochus acuminatus* | Reefs of the warm Indo-Pacific | 7–25 cm, mostly around 15 | Pairs above the reef by day |
+| Mandarinfish, *Synchiropus splendidus* | Reefs of the warm Indo-Pacific | 2.5–7 cm, mostly around 5 | Small groups that keep to one place, active at dusk and dawn |
+| Yellow tang, *Zebrasoma flavescens* | Reefs of the warm Pacific | 6–20 cm, mostly around 14 | Loose groups that graze by day |
+| Clown triggerfish, *Balistoides conspicillum* | Reefs of the warm Indo-Pacific | 13–50 cm, mostly around 28 | Alone by day |
+| Copperband butterflyfish, *Chelmon rostratus* | Reefs and coasts of the warm Indo-Pacific | 7–20 cm, mostly around 14 | Alone or in pairs by day |
+| Foxface rabbitfish, *Siganus vulpinus* | Reefs of the warm Pacific | 8–25 cm, mostly around 18 | Alone or in pairs by day |
+| Bluestreak cleaner wrasse, *Labroides dimidiatus* | Reefs of the Red Sea and the warm Indo-Pacific | 3.5–14 cm, mostly around 8.5 | Small groups that keep to one place by day |
+| Banggai cardinalfish, *Pterapogon kauderni* | Coasts of the warm Indo-Pacific | 2.5–8.6 cm, mostly around 6 | Groups that keep to one place by day |
+| Blue green chromis, *Chromis viridis* | Reefs of the Red Sea and the warm Indo-Pacific | 2.5–10 cm, mostly around 6.5 | Large shoals by day |
+| Yellow boxfish, *Ostracion cubicus* | Reefs of the Red Sea and the warm Indo-Pacific | 10–45 cm, mostly around 22 | Alone by day |
+| Chinese trumpetfish, *Aulostomus chinensis* | Reefs of the warm Indo-Pacific | 25–80 cm, mostly around 55 | Hangs in wait alone by day |
+| Giant moray, *Gymnothorax javanicus* | Reefs of the Red Sea and the warm Indo-Pacific | 60–240 cm, rarely to 300, mostly around 150 | Alone, hunts by night, bites when attacked |
+| Longfin batfish, *Platax teira* | Reefs of the Red Sea and the warm Indo-Pacific | 20–60 cm, rarely to 70, mostly around 38 | Small groups in open water by day |
+| Reef stonefish, *Synanceia verrucosa* | Reefs of the Red Sea and the warm Indo-Pacific | 14–40 cm, mostly around 27 | Lies in wait on the bottom |
+| Whitetip reef shark, *Triaenodon obesus* | Reefs of the Red Sea and of the warm Indo-Pacific and eastern Pacific | 60–180 cm, rarely to 213, mostly around 135 | Rests on the bottom by day, hunts by night |
+| Green sea turtle, *Chelonia mydas* | Warm coasts and seas | shell 45–120 cm, mostly around 95 | Alone by day |
+| West Indian Ocean coelacanth, *Latimeria chalumnae* | Deep warm Indian Ocean | 90–185 cm, rarely to 200, mostly around 145 | Alone near the bottom by night, very rare |
+| Queen triggerfish, *Balistes vetula* | Reefs of the warm Atlantic | 15–60 cm, mostly around 30 | Alone by day |
+| Royal gramma, *Gramma loreto* | Reefs of the warm western Atlantic | 2.5–8 cm, mostly around 5.5 | Small groups that keep to one place by day |
+| Foureye butterflyfish, *Chaetodon capistratus* | Reefs of the warm western Atlantic | 4.5–15 cm, mostly around 9.5 | Alone or in pairs by day |
+| Spotted eagle ray, *Aetobatus narinari* | Coasts and reefs of the warm Atlantic | disc 55–200 cm wide, rarely to 230, mostly around 135 | Glides through open water, leaps in fright |
+| Hogfish, *Lachnolaimus maximus* | Reefs of the warm western Atlantic | 16–70 cm, rarely to 91, mostly around 35 | Small groups by day |
+| French grunt, *Haemulon flavolineatum* | Reefs of the warm western Atlantic | 7–30 cm, mostly around 17 | Large schools |
+| Giant manta ray, *Mobula birostris* | Warm oceans | disc 250–600 cm wide, rarely to 700, mostly around 430 | Alone near the surface, filters plankton |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
