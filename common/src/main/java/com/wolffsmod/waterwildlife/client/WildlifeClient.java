@@ -294,6 +294,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.COMMON_BARBEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_barbel")));
         sink.register(WildlifeEntities.EURASIAN_MINNOW.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("eurasian_minnow")));
         sink.register(WildlifeEntities.BURBOT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("burbot")));
+        sink.register(WildlifeEntities.WHITE_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("white_seabream")));
+        sink.register(WildlifeEntities.BOGUE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bogue")));
+        sink.register(WildlifeEntities.BROWN_MEAGRE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("brown_meagre")));
+        sink.register(WildlifeEntities.COMMON_DENTEX.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_dentex")));
+        sink.register(WildlifeEntities.JOHN_DORY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("john_dory")));
+        sink.register(WildlifeEntities.GREATER_WEEVER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("greater_weever")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

@@ -752,4 +752,24 @@ class FishBiologyTest
         assertFalse(Species.GREENLAND_SHARK.isHuge() || Species.GREENLAND_SHARK.isSpared());
         assertTrue(!Species.SPERM_WHALE.isMale(1100.0) && Species.SPERM_WHALE.isMale(1600.0));
     }
+
+    /** FishBase's curves at the usual length. The longest John Dory and its heaviest, 8 kg, agree. */
+    @Test
+    void fishOfTheRivieraWeighWhatFishBaseSays()
+    {
+        assertEquals(0.145, Species.WHITE_SEABREAM.massKilograms(22.0), 0.003);
+        assertEquals(0.0805, Species.BOGUE.massKilograms(20.0), 0.001);
+        assertEquals(0.241, Species.BROWN_MEAGRE.massKilograms(28.0), 0.003);
+        assertEquals(1.52, Species.COMMON_DENTEX.massKilograms(50.0), 0.02);
+        assertEquals(8.0, Species.JOHN_DORY.massKilograms(90.0), 0.1);
+        assertEquals(0.176, Species.GREATER_WEEVER.massKilograms(30.0), 0.002);
+    }
+
+    /** Females grow larger. */
+    @Test
+    void smallWeeversAreMales()
+    {
+        assertTrue(Species.GREATER_WEEVER.isMale(18.0));
+        assertFalse(Species.GREATER_WEEVER.isMale(30.0));
+    }
 }

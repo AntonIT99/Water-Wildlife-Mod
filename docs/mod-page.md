@@ -260,6 +260,12 @@ machines: just vanilla waters that feel alive.
 | Common barbel, *Barbus barbus* | Temperate rivers, near the bottom, at dusk and dawn | 15–90 cm |
 | Eurasian minnow, *Phoxinus phoxinus* | Cold and temperate rivers and lakes, in open water | 3–11 cm |
 | Burbot, *Lota lota* | Cold and temperate rivers and lakes, near the bottom, at night | 18–100 cm |
+| White seabream, *Diplodus sargus* | Lukewarm coasts, near the bottom | 10–45 cm |
+| Bogue, *Boops boops* | Lukewarm coasts and seas, in midwater | 9–40 cm |
+| Brown meagre, *Sciaena umbra* | Lukewarm coasts and seas, hovering near the bottom | 15–70 cm |
+| Common dentex, *Dentex dentex* | Lukewarm coasts and seas, hunts fish by day | 20–100 cm |
+| John Dory, *Zeus faber* | Temperate and lukewarm seas, stalks fish near the bottom | 15–90 cm |
+| Greater weever, *Trachinus draco* | Temperate and lukewarm coasts, on the bottom; venomous | 12–53 cm |
 
 More are on the way.
 

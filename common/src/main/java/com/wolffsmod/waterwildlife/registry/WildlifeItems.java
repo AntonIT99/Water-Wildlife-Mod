@@ -722,6 +722,22 @@ public final class WildlifeItems
 
     public static final Supplier<Item> BURBOT_SPAWN_EGG = ItemRegistry.spawnEgg("burbot_spawn_egg", WildlifeEntities.BURBOT, Species.BURBOT.scientificName(), 0x7A6534, 0x2E2415);
 
+    public static final Supplier<Item> WHITE_SEABREAM_SPAWN_EGG = ItemRegistry.spawnEgg("white_seabream_spawn_egg", WildlifeEntities.WHITE_SEABREAM, Species.WHITE_SEABREAM.scientificName(), 0xC4C8C6,
+        0x26262A);
+
+    public static final Supplier<Item> BOGUE_SPAWN_EGG = ItemRegistry.spawnEgg("bogue_spawn_egg", WildlifeEntities.BOGUE, Species.BOGUE.scientificName(), 0x7F96A0, 0xD8C060);
+
+    public static final Supplier<Item> BROWN_MEAGRE_SPAWN_EGG = ItemRegistry.spawnEgg("brown_meagre_spawn_egg", WildlifeEntities.BROWN_MEAGRE, Species.BROWN_MEAGRE.scientificName(), 0x5E5238,
+        0xD2C03C);
+
+    public static final Supplier<Item> COMMON_DENTEX_SPAWN_EGG = ItemRegistry.spawnEgg("common_dentex_spawn_egg", WildlifeEntities.COMMON_DENTEX, Species.COMMON_DENTEX.scientificName(), 0x7E8CA0,
+        0x35C0D8);
+
+    public static final Supplier<Item> JOHN_DORY_SPAWN_EGG = ItemRegistry.spawnEgg("john_dory_spawn_egg", WildlifeEntities.JOHN_DORY, Species.JOHN_DORY.scientificName(), 0xA08C4C, 0x1E1C1A);
+
+    public static final Supplier<Item> GREATER_WEEVER_SPAWN_EGG = ItemRegistry.spawnEgg("greater_weever_spawn_egg", WildlifeEntities.GREATER_WEEVER, Species.GREATER_WEEVER.scientificName(), 0xB49A68,
+        0x141414);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -882,6 +898,7 @@ public final class WildlifeItems
             SAILFIN_MOLLY_SPAWN_EGG, ALLIGATOR_GAR_SPAWN_EGG, MARBLED_LUNGFISH_SPAWN_EGG, CAPELIN_SPAWN_EGG, PACIFIC_COD_SPAWN_EGG, SKINNYCHEEK_LANTERNFISH_SPAWN_EGG, COMMON_JACK_MACKEREL_SPAWN_EGG,
             FRENCH_ANGELFISH_SPAWN_EGG, STOPLIGHT_PARROTFISH_SPAWN_EGG, ATLANTIC_BLUE_TANG_SPAWN_EGG, YELLOWTAIL_SNAPPER_SPAWN_EGG, NASSAU_GROUPER_SPAWN_EGG, GREEN_MORAY_SPAWN_EGG,
             SOUTHERN_STINGRAY_SPAWN_EGG, COMMON_STINGRAY_SPAWN_EGG, BLUESPOTTED_RIBBONTAIL_RAY_SPAWN_EGG, OCELLATE_RIVER_STINGRAY_SPAWN_EGG, BLACKTIP_REEF_SHARK_SPAWN_EGG, NURSE_SHARK_SPAWN_EGG,
-            SHORTFIN_MAKO_SPAWN_EGG, CRUCIAN_CARP_SPAWN_EGG, EUROPEAN_BITTERLING_SPAWN_EGG, EUROPEAN_WEATHERFISH_SPAWN_EGG, COMMON_BARBEL_SPAWN_EGG, EURASIAN_MINNOW_SPAWN_EGG, BURBOT_SPAWN_EGG);
+            SHORTFIN_MAKO_SPAWN_EGG, CRUCIAN_CARP_SPAWN_EGG, EUROPEAN_BITTERLING_SPAWN_EGG, EUROPEAN_WEATHERFISH_SPAWN_EGG, COMMON_BARBEL_SPAWN_EGG, EURASIAN_MINNOW_SPAWN_EGG, BURBOT_SPAWN_EGG,
+            WHITE_SEABREAM_SPAWN_EGG, BOGUE_SPAWN_EGG, BROWN_MEAGRE_SPAWN_EGG, COMMON_DENTEX_SPAWN_EGG, JOHN_DORY_SPAWN_EGG, GREATER_WEEVER_SPAWN_EGG);
     }
 }

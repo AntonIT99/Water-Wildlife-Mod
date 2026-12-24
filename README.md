@@ -381,6 +381,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Common barbel, *Barbus barbus* | Rivers of temperate climates | 15–90 cm, rarely to 120, mostly around 42 | Groups of 3–6 near the bottom at dusk and dawn; rests in between |
 | Eurasian minnow, *Phoxinus phoxinus* | Rivers and lakes of cold and temperate climates | 3–11 cm, rarely to 14, mostly around 7; below 6.5 cm males with red bellies | Shoals of 8–18 in open water by day; rests at night |
 | Burbot, *Lota lota* | Rivers and lakes of cold and temperate climates | 18–100 cm, rarely to 152, mostly around 42 | Alone near the bottom; hunts fish at night, rests by day |
+| White seabream, *Diplodus sargus* | Coasts and shallow seas of lukewarm oceans, down to 25 blocks | 10–39 cm, rarely to 45, mostly around 22 | Shoals of 2–8 near the bottom by day; large ones alone; rests at night |
+| Bogue, *Boops boops* | Coasts and seas of lukewarm oceans, down to 40 blocks | 9–33 cm, rarely to 40, mostly around 20 | Shoals of 8–24 in midwater, day and night |
+| Brown meagre, *Sciaena umbra* | Coasts and seas of lukewarm oceans, from 4 blocks of water on | 15–55 cm, rarely to 70, mostly around 32 | Groups of 2–6 that hover near the bottom |
+| Common dentex, *Dentex dentex* | Coasts and seas of lukewarm oceans, from 5 blocks of water on | 20–84 cm, rarely to 100, mostly around 50 | Alone or in twos by day; hunts fish; rests at night |
+| John Dory, *Zeus faber* | Seas and deep seas of temperate and lukewarm oceans, from 8 blocks of water on | 15–66 cm, rarely to 90, mostly around 38 | Alone; hangs near the bottom and stalks fish |
+| Greater weever, *Trachinus draco* | Coasts and seas of temperate and lukewarm oceans | 12–42 cm, rarely to 53, mostly around 27 | Alone; lies on the bottom, hunts at night; venomous spines |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

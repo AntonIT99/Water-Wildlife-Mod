@@ -127,10 +127,16 @@
     "bluespotted_ribbontail_ray": {
       "trigger": "minecraft:impossible"
     },
+    "bogue": {
+      "trigger": "minecraft:impossible"
+    },
     "bronze_corydoras": {
       "trigger": "minecraft:impossible"
     },
     "brook_trout": {
+      "trigger": "minecraft:impossible"
+    },
+    "brown_meagre": {
       "trigger": "minecraft:impossible"
     },
     "brown_trout": {
@@ -185,6 +191,9 @@
       "trigger": "minecraft:impossible"
     },
     "common_dace": {
+      "trigger": "minecraft:impossible"
+    },
+    "common_dentex": {
       "trigger": "minecraft:impossible"
     },
     "common_galaxias": {
@@ -349,6 +358,9 @@
     "great_white_shark": {
       "trigger": "minecraft:impossible"
     },
+    "greater_weever": {
+      "trigger": "minecraft:impossible"
+    },
     "green_moray": {
       "trigger": "minecraft:impossible"
     },
@@ -389,6 +401,9 @@
       "trigger": "minecraft:impossible"
     },
     "japanese_horse_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
+    "john_dory": {
       "trigger": "minecraft:impossible"
     },
     "klunzingers_wrasse": {
@@ -722,6 +737,9 @@
       "trigger": "minecraft:impossible"
     },
     "whale_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "white_seabream": {
       "trigger": "minecraft:impossible"
     },
     "white_sturgeon": {

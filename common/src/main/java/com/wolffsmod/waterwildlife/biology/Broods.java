@@ -542,6 +542,18 @@ public final class Broods
         published(broods, "eurasian_minnow", SpawningPlace.BOTTOM, 1.50);
         // FishBase: in a rolling ball of fish on the bottom, in winter; in Central Europe males at 2, females at 3.
         published(broods, "burbot", SpawningPlace.BOTTOM, 2.50);
+        // FishBase tm 2; floating eggs.
+        published(broods, "white_seabream", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase tm 1-2; floating eggs.
+        published(broods, "bogue", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase tm 3; floating eggs.
+        published(broods, "brown_meagre", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase tm 2-3; floating eggs.
+        published(broods, "common_dentex", SpawningPlace.OPEN_WATER, 2.50);
+        // FishBase: 4 years; floating eggs.
+        published(broods, "john_dory", SpawningPlace.OPEN_WATER, 4.00);
+        // Ak and Genc 2013, Black Sea: 1 year; FishBase: floating eggs.
+        published(broods, "greater_weever", SpawningPlace.OPEN_WATER, 1.00);
         return Map.copyOf(broods);
     }
 }

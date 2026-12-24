@@ -3435,6 +3435,99 @@ public final class Species
 
     public static final FieldNotes BURBOT_NOTES = new FieldNotes(1, 700, Food.FISH, Food.CRUSTACEANS);
 
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 1753: commonly 22 cm, at most 45. Most tagged fish were
+     * territorial and active by day; those of artificial reefs were so at night. From what length alone, the speeds and
+     * shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology WHITE_SEABREAM = new FishBiology("Diplodus sargus", 25.0, 22.0, 10.0, 39.0, 0.01202, 3.04, 1.0, 8.0, 30.0, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.148, 0.19, FishBiology.ONE_COLOUR, null).withGiants(45.0);
+
+    /** Rocky coasts, seagrass and above all the surf zone, down to 50 m. How plentiful it is, is an estimate. */
+    public static final Habitat WHITE_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.8, 0.6, 0.9, 200, 2, 0.5, 25.0, 2, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes WHITE_SEABREAM_NOTES = new FieldNotes(0, 50, Food.MOLLUSCS, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 203: commonly 20 cm, at most 40. It lives in shoals over
+     * all kinds of ground and rises to the surface mainly at night, so ours never rests. Speeds and shoal size are
+     * estimates; real shoals are far larger. Most begin as females, but both sexes look the same.
+     */
+    public static final FishBiology BOGUE = new FishBiology("Boops boops", 20.0, 20.0, 9.0, 33.0, 0.00977, 3.01, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.149, 0.18, FishBiology.ONE_COLOUR, null).withGiants(40.0);
+
+    /** Open water above any ground from the Bay of Biscay southwards, rarely up to Norway, mostly in the upper 100 m. How plentiful it is, is an estimate. */
+    public static final Habitat BOGUE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.85, 0.6, 0.9, 250, 3, 1.0, 40.0, 8, 24)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BOGUE_NOTES = new FieldNotes(0, 350, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship follows FishBase, species 1707, which gives 28 cm as common and 70 as the longest; others call 30 to
+     * 40 cm usual. Tagged fish of Cerbere-Banyuls kept to less than a square kilometre and were more active at night (Scientific
+     * Reports 2021 and 2024). By day it hovers in groups at its rocks, while a species active at night would lie on the
+     * bottom, so ours hovers day and night. It takes small fish too; ours does not hunt. The sexes look alike. Speeds and
+     * group size are estimates.
+     */
+    public static final FishBiology BROWN_MEAGRE = new FishBiology("Sciaena umbra", 35.0, 32.0, 15.0, 55.0, 0.00871, 3.07, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING, 0.146, 0.152, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+
+    /** Rocks, caves and seagrass near the coast. How plentiful it is here follows a reserve and is an estimate: elsewhere it has become rare. */
+    public static final Habitat BROWN_MEAGRE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.7, 0.6, 0.9, 250, 4, 2.5, 40.0, 2, 6)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes BROWN_MEAGRE_NOTES = new FieldNotes(1, 200, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 439: commonly 50 cm, at most 100. A fish of 160 cm that an
+     * angler reported could not be verified and is left out. Adults live alone, the young in groups; tagged ones off the
+     * Medes Islands moved more by day (Scientific Reports 2017). From what length alone, speeds, prey sizes, daily ration
+     * and the share of strikes that hit are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMON_DENTEX = new FishBiology("Dentex dentex", 60.0, 50.0, 20.0, 84.0, 0.01122, 3.02, 0.8, 9.0, 40.0, 5, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.CRUISING,
+        0.149, 0.116, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.4, 0.015, 1.2, 0.5)).withGiants(100.0);
+
+    /** Rocky ground and seagrass, mostly 15 to 50 m deep, and common only south of 40 degrees north: it begins where cod and pollack end. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_DENTEX_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 1.0), 0.7, 0.67, 0.9, 300, 5, 3.0, 50.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes COMMON_DENTEX_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 1370: commonly 40 cm, at most 90. It lives alone, steals up to
+     * shoaling fish and sucks them in with jaws that shoot forward; from 14 cm on it eats hardly anything else. Sources say nothing
+     * of how it spends the night. That, speeds, prey sizes, daily ration, strike distance and the share of strikes that
+     * hit are estimates. The sexes look alike.
+     */
+    public static final FishBiology JOHN_DORY = new FishBiology("Zeus faber", 40.0, 38.0, 15.0, 66.0, 0.01585, 2.92, 0.3, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.LURKING,
+        0.107, 0.415, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.015, 0.6, 0.7)).withGiants(90.0);
+
+    /**
+     * Near the bottom, mostly 50 to 150 m deep, though divers meet it from about 10 m on. Minecraft's seas are shallower, so ours begins at
+     * 8. How plentiful it is, is an estimate.
+     */
+    public static final Habitat JOHN_DORY_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 0.8), 0.6, 0.35, 0.9, 300, 8, 6.0, 120.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.INDO_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
+
+    public static final FieldNotes JOHN_DORY_NOTES = new FieldNotes(5, 400, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and the 53 cm of the longest follow FishBase, species 1363, which gives 25 cm without the tail fin as
+     * common. By day it lies in the sand, at night it swims about and feeds. The spines of its first dorsal fin and gill covers
+     * are venomous. Mature males have a dark patch above the pectoral fin (Banon and others 2021, confirmed in 2024), and off the
+     * Black Sea the heaviest weighed little more than half as much as the heaviest females. Below what length all are males,
+     * speeds, prey sizes, daily ration, the share of strikes that hit and how long the poison lasts are estimates.
+     */
+    public static final FishBiology GREATER_WEEVER = new FishBiology("Trachinus draco", 30.0, 27.0, 12.0, 42.0, 0.0055, 3.05, 0.6, 7.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.112, 0.12, 23.0, new Hunting(0.08, 0.3, 0.015, 0.6, 0.7), 15, FishBiology.BREATHES_WATER).withSmallMales().withGiants(53.0);
+
+    /** Sand, mud and gravel from Norway to Morocco, mostly down to 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat GREATER_WEEVER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.7, 0.35, 0.9, 200, 2, 1.0, 40.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes GREATER_WEEVER_NOTES = new FieldNotes(1, 150, Food.CRUSTACEANS, Food.FISH);
+
     private Species()
     {}
 
