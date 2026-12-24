@@ -3,5 +3,13 @@
   "textures": {
     "layer0": "minecraft:item/water_bucket",
     "layer1": "waterwildlife:item/northern_red_snapper_bucket"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:young": 1
+      },
+      "model": "waterwildlife:item/northern_red_snapper_bucket_young"
+    }
+  ]
 }

@@ -21,7 +21,7 @@ from PIL import Image
 
 import animkit
 import paintkit
-from meshkit import ASSETS, Fin, Loft, Model, write_json
+from meshkit import ASSETS, Fin, Loft, Mesh, Model, write_json
 from paintkit import cell_random, mix, noise, polyline_distance, ramp, step
 
 NAME = "pacific_barreleye"
@@ -51,8 +51,8 @@ HEAD = [
     [(19.0, 0.4, 0), (19.0, 0.5, 9.2), (19.0, -5.2, 9.6), (19.0, -10.2, 6.4), (19.0, -12.0, 0)],
     [(27.5, 1.5, 0), (28.6, 1.5, 10.5), (28.0, -6.0, 10.2), (27.0, -11.2, 6.6), (26.5, -13.0, 0)],
 ]
-# The shield without its rim: lower and upper side, shoulder, crown. The first ring lies on the snout, the last on the nape. The game draws
-# faces by the distance of their middle, so those beside the eyes are short: a long one could be drawn before the eye behind it.
+# The shield without its rim: lower and upper side, shoulder, crown. The first ring lies on the snout, the last on the nape. The clear
+# skin has a bone of its own, which the game draws after all others, so that nothing behind it is missing.
 SHIELD = [
     [(4.5, 3.0, 2.3), (4.5, 3.15, 1.7), (4.5, 3.35, 0.9), (4.5, 3.5, 0)],
     [(8.0, 4.7, 4.8), (8.0, 6.2, 4.3), (8.0, 7.9, 2.6), (8.0, 8.6, 0)],
@@ -181,6 +181,7 @@ def build():
     model.bone("jaw", "body", (0, SNOUT + HEAD[1][2][1], z(HEAD[1][2][0])))
     model.bone("dorsal_fin_2", "rear", (0, SNOUT + float(top(57.2)), z(57.2)))
     model.bone("anal_fin", "rear", (0, SNOUT + float(bot(62.4)), z(62.4)))
+    model.bone("head_clear", "body", (0, SNOUT, z(16)))     # drawn after all others
     for name, (origin, _, _) in PAIRED.items():
         model.bone(f"{name}_left", "body", origin * FLIP)
         model.bone(f"{name}_right", "body", origin)
@@ -244,7 +245,7 @@ def build():
 
     # The shield.
     for i, k, side, points, flat, attrs in shield.quads():
-        body.add(points, [uv + corners["shield"] for uv in flat], inside=(0, SNOUT, np.mean([p[2] for p in points])), island="shield", attrs=attrs, mirrored=side < 0)
+        model.mesh("head_clear").add(points, [uv + corners["shield"] for uv in flat], inside=(0, SNOUT, np.mean([p[2] for p in points])), island="shield", attrs=attrs, mirrored=side < 0)
 
     add_eyes(body, at, 8)
     # the pale partition between the tubes
@@ -311,6 +312,7 @@ def add_far(model, trunk, head, shield, corners, at, wall, nape, centre):
     for side in (1, -1):
         points = [centre, nape[3], nape[1], nape[0]]
         mesh.add([p * (side, 1, 1) for p in points], [wall(p) for p in points], outward=(0, 0, -1), island="wall", mirrored=True)
+    clear = model.far["head_clear"] = Mesh()
     # The shield with half the rings; its rim follows that of the simpler head.
     kept = (0, 2, 3, 5)
     rings = {i: shield.rings[i].copy() for i in kept}
@@ -321,7 +323,7 @@ def add_far(model, trunk, head, shield, corners, at, wall, nape, centre):
         for k, m in ((0, 2), (2, 3), (3, 4)):
             pairs = [(a, k), (b, k), (b, m), (a, m)]
             for side in (1, -1):
-                mesh.add([rings[i][j] * (side, 1, 1) for i, j in pairs], [shield.flat[i][j] + corners["shield"] for i, j in pairs],
+                clear.add([rings[i][j] * (side, 1, 1) for i, j in pairs], [shield.flat[i][j] + corners["shield"] for i, j in pairs],
                          inside=(0, SNOUT, (rings[a][0, 2] + rings[b][0, 2]) / 2), island="shield", mirrored=True)
     add_eyes(mesh, at, 4)
 

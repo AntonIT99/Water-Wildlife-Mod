@@ -92,12 +92,14 @@ import java.util.List;
  *            how it holds on to larger animals, or null if it does not
  * @param poisonous
  *            whether its flesh is so poisonous that no hunter takes it and no cook gets anything out of it
+ * @param escort
+ *            which larger animals it swims along with, or null if it does not
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
     @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest, Ashore ashore, @Nullable Stun stun, @Nullable Spit spit,
-    boolean cleans, @Nullable Cling cling, boolean poisonous)
+    boolean cleans, @Nullable Cling cling, boolean poisonous, @Nullable Escort escort)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -135,7 +137,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
             bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null, Double.POSITIVE_INFINITY,
-            Ashore.NEVER, null, null, false, null, false);
+            Ashore.NEVER, null, null, false, null, false, null);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -210,8 +212,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest, this.ashore, this.stun, this.spit, this.cleans, this.cling,
-            this.poisonous);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest, this.ashore, this.stun, this.spit, this.cleans, this.cling, this.poisonous,
+            this.escort);
     }
 
     /** The same animal, but none is heavier than this in kg. The largest are often leaner than those that were measured for the length-weight relationship. */
@@ -249,7 +251,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
             this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, heaviest, this.ashore, stun, spit,
-            cleans, cling, this.poisonous);
+            cleans, cling, this.poisonous, this.escort);
     }
 
     /** The same animal, but one that now and then comes out of the water. */
@@ -258,7 +260,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
             this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, this.heaviest, ashore, this.stun,
-            this.spit, this.cleans, this.cling, this.poisonous);
+            this.spit, this.cleans, this.cling, this.poisonous, this.escort);
     }
 
     /** The same animal, but one whose flesh is poisonous. */
@@ -267,7 +269,16 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
             this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, this.heaviest, this.ashore,
-            this.stun, this.spit, this.cleans, this.cling, true);
+            this.stun, this.spit, this.cleans, this.cling, true, this.escort);
+    }
+
+    /** The same animal, but one that swims along with others at least so many times as long as itself. Those do not eat it. */
+    public FishBiology withEscort(double leastHost)
+    {
+        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
+            this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
+            this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, this.heaviest, this.ashore,
+            this.stun, this.spit, this.cleans, this.cling, this.poisonous, new Escort(leastHost));
     }
 
     /** The same facts for a whale. */

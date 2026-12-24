@@ -2749,11 +2749,11 @@ public class MoreSpecies
 
     /**
      * Wikipedia: 60 to 70 cm at most. FishBase, species 998: the length-weight relationship draws on its family; it follows sharks, rays and
-     * turtles and eats their scraps and parasites, small fish and invertebrates. Ours does not follow anybody yet. Usual and usual longest
-     * length, speeds and shoal size are estimates. The sexes look alike.
+     * turtles and eats their scraps and parasites, small fish and invertebrates. Usual and usual longest length, speeds,
+     * shoal size and how large an animal has to be for it to follow are estimates. The sexes look alike.
      */
     public static final FishBiology PILOT_FISH = new FishBiology("Naucrates ductor", 35.0, 32.0, 12.0, 60.0, 0.01413, 2.93, 1.2, 8.0, FishBiology.NEVER_SOLITARY, 6, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.146, 0.132, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.146, 0.132, FishBiology.ONE_COLOUR, null).withGiants(70.0).withEscort(2.0);
 
     /** The surface of all warm and lukewarm oceans. How plentiful it is, is an estimate. */
     public static final Habitat PILOT_FISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 1.0), 0.7, 0.6, 1.5, 400, 6, 0.5, 20.0, 3, 6)
@@ -2763,11 +2763,11 @@ public class MoreSpecies
 
     /**
      * FishBase, species 1423: mature at 39 cm, commonly 60, at most 100, 22.8 kg the heaviest; the length-weight relationship is that of
-     * the species. It eats fish, shrimps, crabs, worms and squid, so ours does not hunt. Young ones have a dark spot on the flank up to about 35 cm,
-     * which ours lack. Usual and usual longest length, that it is active day and night, speeds and shoal size are estimates. The sexes look alike.
+     * the species. It eats fish, shrimps, crabs, worms and squid, so ours does not hunt. Young ones have a dark spot on the flank up to about 35 cm.
+     * How many are young, usual and usual longest length, that it is active day and night, speeds and shoal size are estimates. The sexes look alike.
      */
     public static final FishBiology NORTHERN_RED_SNAPPER = new FishBiology("Lutjanus campechanus", 50.0, 48.0, 18.0, 85.0, 0.01479, 2.96, 0.7, 6.5, 70.0, 6, Activity.DAY_AND_NIGHT,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.137, FishBiology.ONE_COLOUR, null).withGiants(100.0).withHeaviest(22.8);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.145, 0.137, FishBiology.ONE_COLOUR, null).withGiants(100.0).withHeaviest(22.8).withYoungColours(35.0, 18.0, 5);
 
     /** Rocky bottoms and reefs of the Gulf of Mexico and the coast of the United States, usually 30 to 130 m deep. How plentiful it is, is an estimate. */
     public static final Habitat NORTHERN_RED_SNAPPER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.8, 0.7, 1.5, 300, 6, 3.0,

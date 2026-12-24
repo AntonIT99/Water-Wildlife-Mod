@@ -55,6 +55,8 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
             isFood = body.isCephalopod();
         // Sharks leave their sharksuckers alone.
         boolean isSpared = prey.biology.cleans() || prey.biology.poisonous() || prey.biology.cling() != null && !prey.biology.cling().feeds();
+        // As are pilot fish by those they escort, but by no other hunter.
+        isSpared |= prey.biology.escort() != null && prey.biology.escort().suits(preyLength, this.biology, length);
         return this.biology.hunting() != null && isFood && !isSpared && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }
 }

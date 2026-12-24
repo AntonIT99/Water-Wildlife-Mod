@@ -9,8 +9,8 @@ build converts the mesh to the form GeckoLib reads, and `MeshModelFactory` turns
   smaller and larger individuals, so state the length it was built at in the species' `FishBiology`.
 - Detail comes from the texture, not from scaling. A texture may have any resolution, whatever the size
   of the model. Pixels are either opaque or fully transparent. Only jellyfish and others that drift like them (`BodyPlan.JELLYFISH`
-  and `PLANKTON`) and species whose renderer is registered with `clearSkin` in `WildlifeClient`, as the head of the barreleye, may
-  have clear ones (alpha 26 to 249).
+  and `PLANKTON`) and bones whose name ends in `_clear` may have clear ones (alpha 26 to 249). Such a bone is drawn after all others, and the renderer
+  of its species has to be registered with `clearSkin` in `WildlifeClient`, as that of the barreleye is for its head.
 - A mesh belongs directly in the bone that moves it.
 - Every face is shaded flat, as on Minecraft's own models.
 - A fish shorter than 32 pixels on the screen is drawn with a simpler skin of about a third of the faces.

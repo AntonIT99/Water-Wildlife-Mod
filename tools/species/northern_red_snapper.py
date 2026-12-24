@@ -1,6 +1,6 @@
 """Northern red snapper (Lutjanus campechanus): model, texture and animations.
 
-    python tools/species/northern_red_snapper.py            writes the three asset files
+    python tools/species/northern_red_snapper.py            writes the asset files, with a second texture for the young
     python tools/species/northern_red_snapper.py --layout   writes a texture that shows the layout instead
 
 An adult of 50 cm total length at real size: 16 units to the block, so 8 units from the snout to the tips
@@ -9,6 +9,7 @@ scaled at the end of `build`. `d` is the way behind the tip of the snout, `h` th
 through the snout; `y` counts from the entity's origin. Outline and fins are measured on a living fish held
 exactly from the side: the scales end at 81 %, the body is 31 % deep, deepest where the dorsal fin begins,
 and forehead and snout are one long, almost straight slope. The tail is only slightly forked. The two sexes look alike.
+The young, up to about 35 cm, are paler and have a dark spot on the back, below the first soft rays of the dorsal fin.
 """
 import argparse
 
@@ -426,6 +427,18 @@ def scales(xs, ys, slant):
     return column, row, rim, (cx >= 1) & (cx <= 3) & ~corner
 
 
+YOUNG_SPOT = (57.5, 9.3, 3.5, 2.9)     # its middle and its half length and height
+
+
+def paint_young(attrs, colour):
+    """Silvery flanks and the dark spot, which lies mostly above the lateral line."""
+    h, d, ring, t = attrs[..., 1] - AXIS, attrs[..., 2] + 50, attrs[..., 4], attrs[..., 5]
+    body = step(GILL_RING, GILL_RING + 1.0, ring) * step(80, 72, d)
+    colour = mix(colour, (250, 206, 200), body * np.interp(t, [0.0, 0.15, 0.45, 0.8], [0.12, 0.26, 0.42, 0.30]))
+    away = np.hypot((d - YOUNG_SPOT[0]) / YOUNG_SPOT[2], (h - YOUNG_SPOT[1]) / YOUNG_SPOT[3]) + 0.16 * (noise(d * 0.9, h * 0.9, 21) - 0.5)
+    return mix(colour, (46, 24, 28), 0.90 * step(1.12, 0.78, away))
+
+
 def paint_skin(mask, attrs):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d + 50
@@ -615,11 +628,12 @@ def paint_pectoral(m):
     return colour, m.inside & (m.along <= limit)
 
 
-def paint(model, parts):
+def paint(model, parts, young=False):
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     mask, attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
-    colour[mask] = paint_skin(mask, attrs)[mask]
+    skin = paint_skin(mask, attrs)
+    colour[mask] = (paint_young(attrs, skin) if young else skin)[mask]
     alpha |= mask
     mask, attrs = paintkit.bake(faces, "jaw", WIDTH, HEIGHT)
     colour[mask] = paint_jaw(attrs)[mask]
@@ -748,6 +762,8 @@ if __name__ == "__main__":
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.1)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    if not args.layout:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))
     if args.layout:
         for part in sorted({face.island for face in fish.faces()}):
             every = np.concatenate([face.uvs for face in fish.faces() if face.island == part])

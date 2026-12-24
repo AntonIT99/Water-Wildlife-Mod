@@ -1411,6 +1411,25 @@ public final class WildlifeGameTests
         helper.succeedWhen(() -> helper.assertTrue(sucker.getVehicle() == shark && shark.getHealth() == shark.getMaxHealth(), "The sharksucker holds on to: " + sucker.getVehicle()));
     }
 
+    /** It starts out of the shark's way, finds it and stays near it for five seconds. The shark would eat any other fish of that size. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aPilotFishEscortsAShark(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(NOON);
+        WildAnimal pilot = add(helper.getLevel(), species("pilot_fish"), helper.absoluteVec(new Vec3(5.5, 3.0, 5.5)), 30.0);
+        WildAnimal shark = add(helper.getLevel(), species("oceanic_whitetip_shark"), helper.absoluteVec(new Vec3(14.5, 3.0, 10.5)), 150.0);
+        helper.assertTrue(!shark.species().eats(150.0, pilot.species(), 30.0), "The shark eats its pilot fish");
+        int[] together = {0};
+        helper.onEachTick(() ->
+        {
+            pilot.setNoActionTime(0);
+            shark.setNoActionTime(0);
+            together[0] = pilot.isAlive() && pilot.distanceTo(shark) < 3.0F ? together[0] + 1 : 0;
+        });
+        helper.succeedWhen(() -> helper.assertTrue(together[0] >= 100, "Ticks together: " + together[0] + ", apart: " + pilot.distanceTo(shark)));
+    }
+
     /** One finds a host by itself. A meal takes too long to wait for, so that of another is over at once, and its host lives. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void aLampreyFeedsOnALargerFish(GameTestHelper helper)

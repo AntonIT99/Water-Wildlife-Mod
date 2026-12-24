@@ -49,6 +49,13 @@ there, and it does not swim, eat or sleep. The species needs an animation `hold`
 Neither holds on to players, to animals that lie, creep or drift, or to one of its own kind. It lets go when it is hurt, or when its host leaves
 the water or dies. Whether they do it at all, how many share a host and how much blood they take is in the config, `holdingOn`.
 
+## Escorting
+
+`withEscort` in `FishBiology` lets a species swim along with a much larger animal (`biology/Escort`, `entity/ai/EscortGoal`), as the pilot fish does:
+large sharks that never stop, whale sharks and their like, rays and turtles that swim. Only the leader of a shoal looks for one, every five to fifteen
+seconds within 16 blocks, and keeps beside its flank. The others follow their leader as ever, so an escort costs hardly more than a shoal. Those it
+could escort do not eat it, other hunters do. The config, `escorting`, turns it off.
+
 ## Leaping
 
 `withLeap` in `FishBiology` makes a species leap out of the water when startled (`biology/Leap`, `entity/Leaping`): by a player, by a blow, or by

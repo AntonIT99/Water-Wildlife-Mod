@@ -21,7 +21,7 @@ import net.minecraft.util.Mth;
  * Its model holds a second, much simpler skin for fish that are small on the screen: a bone "body" that
  * looks different from afar has a child "body_far" with what to draw instead, or with nothing. In the same way
  * "body_male" replaces it on a male, from near and afar, in a species whose males are built differently. A bone
- * "lure_glow" gives light of its own.
+ * "lure_glow" gives light of its own, and one can see through a bone "head_clear".
  */
 public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
 {
@@ -29,6 +29,7 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
     private static final String FAR = "_far";
     private static final String MALE = "_male";
     private static final String GLOW = "_glow";
+    private static final String CLEAR = "_clear";
     /** Pixels from snout to tail below which nobody can tell the two skins apart. */
     private static final float FAR_BELOW = 32.0F;
 
@@ -45,11 +46,11 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
 
     /**
      * @param clearSkin
-     *            whether its texture has pixels one can see through, as the head of the barreleye does
+     *            whether its model has clear bones, as the head of the barreleye does
      */
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id, boolean clearSkin)
     {
-        super(context, new WildFishModel<>(id, context.getResourceManager(), clearSkin));
+        super(context, new WildFishModel<>(id, context.getResourceManager()), clearSkin);
         this.shadowRadius = SHADOW_RADIUS;
     }
 
@@ -91,6 +92,12 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
     protected boolean isGlowing(GeoBone bone)
     {
         return isVersion(bone, GLOW) || isVersion(bone, GLOW + FAR);
+    }
+
+    @Override
+    protected boolean isClear(GeoBone bone)
+    {
+        return isVersion(bone, CLEAR) || isVersion(bone, CLEAR + FAR);
     }
 
     private static boolean isVersion(GeoBone bone, String ending)

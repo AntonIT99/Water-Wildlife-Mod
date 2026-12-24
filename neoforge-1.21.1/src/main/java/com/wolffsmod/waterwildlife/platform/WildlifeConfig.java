@@ -40,6 +40,7 @@ public final class WildlifeConfig
     private static final ModConfigSpec.DoubleValue URCHIN_SPINES;
 
     private static final ModConfigSpec.BooleanValue ANIMALS_HOLD_ON;
+    private static final ModConfigSpec.BooleanValue ANIMALS_ESCORT;
     private static final ModConfigSpec.DoubleValue HOST_HARM;
     private static final ModConfigSpec.IntValue MOST_PER_ANIMAL;
 
@@ -142,6 +143,9 @@ public final class WildlifeConfig
         HOST_HARM = builder.comment("What a lamprey's meal costs the fish, in half hearts. It never takes a fish below half of its health, and leaves kept ones alone.").defineInRange("lampreyHarm",
             1.0, 0.0, 20.0);
         MOST_PER_ANIMAL = builder.comment("How many hold on to one animal at the same time.").defineInRange("mostPerAnimal", 2, 1, 3);
+        builder.pop();
+        builder.comment("Pilot fish swim along with large sharks, rays and turtles, which leave them alone.").push("escorting");
+        ANIMALS_ESCORT = builder.comment("If false, they only swim about in their shoals.").define("enabled", true);
         builder.pop();
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
@@ -283,6 +287,11 @@ public final class WildlifeConfig
     public static double urchinSpines()
     {
         return URCHIN_SPINES.get();
+    }
+
+    public static boolean animalsEscort()
+    {
+        return ANIMALS_ESCORT.get();
     }
 
     public static boolean animalsHoldOn()

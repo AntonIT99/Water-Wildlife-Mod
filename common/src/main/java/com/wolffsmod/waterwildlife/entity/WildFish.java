@@ -18,6 +18,7 @@ import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.DefendGoal;
+import com.wolffsmod.waterwildlife.entity.ai.EscortGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
@@ -170,6 +171,8 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(3, new CourtGoal(this));
         // A colony is no shoal: each keeps to its own burrow.
         this.goalSelector.addGoal(4, burrows ? new BurrowGoal(this) : new ShoalGoal(this));
+        if (biology().escort() != null)
+            this.goalSelector.addGoal(4, new EscortGoal(this, biology().escort()));
         if (burrows || biology().swimStyle() == SwimStyle.CRUISING || biology().swimStyle() == SwimStyle.ROVING)
             this.goalSelector.addGoal(5, new PaceGoal(this));
         this.goalSelector.addGoal(5, switch (biology().swimStyle())
