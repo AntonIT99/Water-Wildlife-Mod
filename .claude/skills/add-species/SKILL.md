@@ -153,8 +153,11 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `SwimStyle.WALKING`, with `base = "WildWalker"` in the file for `entries.py`: `idle`, `walk_left`, `walk_right` (sideways, for exactly
   1.0 lengths per second), `threat` and `flop` (held by a hunter), feet at y = 0. No `swim`, `dart` or `gape`. Add the name to `WALKERS` in
   `PlaybackTest` and, for a crab, to `CRABS` in `tools/items.py`.
-- `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `TURTLES` in `PlaybackTest` and in
-  `tools/items.py`. Tell the agent that the length is that of the shell alone.
+- `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `ON_LEGS` in `PlaybackTest` and to `TURTLES` in
+  `tools/items.py`. Tell the agent that the length is that of the shell alone. A `NEWT` needs the same (`NEWTS`), as does a `CRAYFISH`, with `jet` besides and
+  without `gape` (`LONG_TAILED_CRUSTACEANS`). `withAshore` says when one leaves the water by itself.
+- `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
+- `BodyPlan.STARFISH`, with `base = "WildWalker"`: only `idle` (`STARFISHES`).
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
 - `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
   hammerhead, which lies on its side.

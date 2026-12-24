@@ -377,10 +377,10 @@ public abstract class WildFish extends WildAnimal
         return biology().body().walksOnLand() && !isInWater() ? 1.0F : super.maxUpStep();
     }
 
-    /** Whether it goes on its legs under water. In fright, for air and for a place far above it, it swims. */
+    /** Whether it goes on its legs under water. In fright, for air, on its way ashore and for a place far above it, it swims. */
     private boolean walksOverGround()
     {
-        return biology().body().hasLegs() && biology().swimStyle() == SwimStyle.CRAWLING && threat() == null && !needsAir() && getMoveControl().getWantedY() < getY() + 0.5;
+        return biology().body().hasLegs() && biology().swimStyle() == SwimStyle.CRAWLING && threat() == null && !isAshore() && !needsAir() && getMoveControl().getWantedY() < getY() + 0.5;
     }
 
     /** Vanilla lets everything that swims suffocate on land. */
@@ -437,7 +437,9 @@ public abstract class WildFish extends WildAnimal
         String movement;
         if (isInBook())
             // A rover's idle movement is a slow cruise. In its usual one, a great hammerhead lies on its side, and a seahorse leans forward.
-            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING || biology().swimStyle() == SwimStyle.HOLDING || biology().body().isCrustacean() ? "idle" : "swim";
+            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING || biology().swimStyle() == SwimStyle.HOLDING || biology().body().isCrustacean()
+                ? "idle"
+                : "swim";
         else if (posture() == Posture.LEAPING)
             movement = "dart";
         else if (!isInWater())
@@ -456,7 +458,8 @@ public abstract class WildFish extends WildAnimal
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)
             movement = "dart";
         else
-            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? biology().swimStyle() == SwimStyle.CRAWLING && biology().body().hasLegs() && isGroundWithin(UNDER_FOOT) ? "crawl" : "swim"
+            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3
+                ? biology().swimStyle() == SwimStyle.CRAWLING && biology().body().hasLegs() && isGroundWithin(UNDER_FOOT) ? "crawl" : "swim"
                 : (biology().body().hasLegs() || biology().body() == BodyPlan.CUTTLEFISH) && isGroundWithin(GROUND) ? "rest" : "idle";
         return animationPrefix() + movement;
     }

@@ -43,7 +43,7 @@ FLATFISH = ["atlantic_halibut", "european_plaice", "pacific_halibut", "turbot", 
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
-FROM_ABOVE = {"common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50}
+FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -55,11 +55,15 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 # Nor these, which show their back and their claws and are cut into nothing.
 CRABS = ["dungeness_crab", "edible_crab", "shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle"]
+TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle"]
+NEWTS = ["alpine_newt"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
+SQUIDS = ["european_squid"]
+LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn"]
+STARFISHES = ["red_starfish"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "humpback_whale", "narwhal", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
@@ -454,10 +458,10 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + LONG_TAILED_CRUSTACEANS + NEWTS + STARFISHES]
 
     for name in species:
-        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
+        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
 
     def tag(namespace, name, values):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})

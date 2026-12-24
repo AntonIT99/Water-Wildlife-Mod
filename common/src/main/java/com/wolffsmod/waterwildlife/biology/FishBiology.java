@@ -86,8 +86,7 @@ import java.util.List;
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest,
-    Ashore ashore)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest, Ashore ashore)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -124,8 +123,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null,
-            Double.POSITIVE_INFINITY, Ashore.NEVER);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null, Double.POSITIVE_INFINITY,
+            Ashore.NEVER);
     }
 
     /** The same animal, but with males that are the smaller sex. */

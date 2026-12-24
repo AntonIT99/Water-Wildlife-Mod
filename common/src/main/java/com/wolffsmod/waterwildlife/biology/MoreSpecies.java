@@ -1573,6 +1573,92 @@ public class MoreSpecies
 
     public static final FieldNotes YELLOW_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.MOLLUSCS, Food.FISH);
 
+    /**
+     * SeaLifeBase gives 25 cm as the longest, without its claws; most stay below 15. The weight goes through the 270 g reported at 17 cm by the
+     * US Fish and Wildlife Service, with an exponent as that of the narrow-clawed crayfish, so it is an estimate. By day it hides under stones and roots.
+     * Its speeds, the usual largest length and that groups do not form are estimates. The sexes differ in the size of the claws only.
+     */
+    public static final FishBiology NOBLE_CRAYFISH = new FishBiology("Astacus astacus", 12.0, 11.0, 5.0, 17.0, 0.0235, 3.3, 0.35, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.26, 0.11, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH).withGiants(25.0);
+
+    /** Clean streams, rivers and lakes that hold oxygen in summer, with stones or banks to hide in. How plentiful it is, is an estimate; the crayfish plague has made it rare. */
+    public static final Habitat NOBLE_CRAYFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6), 0.6, 0.0, 0.8, 40, 1, 0.3, 10.0, 1, 2)
+        .nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes NOBLE_CRAYFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * Lengths follow SeaLifeBase and MarLIN: at most 11 cm, mostly below 10. The weight is an estimate, about 5 g at 8 cm, and so are both speeds, the size
+     * of its groups and that it is out by day too, though mostly after dark. The sexes look alike.
+     */
+    public static final FishBiology COMMON_PRAWN = new FishBiology("Palaemon serratus", 8.0, 7.0, 3.5, 11.0, 0.0098, 3.0, 0.8, 12.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.125, 0.15, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.PRAWN);
+
+    /** Rocks, seaweed and seagrass from tide pools to 40 m, from Denmark to Mauritania, in the Mediterranean and the Black Sea. How plentiful it is, is an estimate. */
+    public static final Habitat COMMON_PRAWN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.3), 0.8, 0.35, 0.9, 60, 1, 0.2, 40.0, 3, 8)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes COMMON_PRAWN_NOTES = new FieldNotes(0, 40, Food.PLANTS, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * All lengths are those of the mantle, as squid are measured: mostly 15 to 25 cm, at most 42 in males and 32 in females (Tree of Life web project); the
+     * 64 cm that SeaLifeBase gives are left out, because the other sources contradict them. Weight after 1655 squid from the Gulf of Cadiz
+     * (Aquatic Living Resources, 2017), at most 1.5 kg. Males grow larger and else look like females. Speeds, the size of shoals, that it is
+     * active by day and by night, prey sizes, daily ration and success are estimates.
+     */
+    public static final FishBiology EUROPEAN_SQUID = new FishBiology("Loligo vulgaris", 20.0, 20.0, 8.0, 32.0, 0.159, 2.43, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.21, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.5, 0.05, 1.0, 0.6)).withBody(BodyPlan.SQUID).withGiants(42.0).withHeaviest(1.5);
+
+    /** From the North Sea to western Africa and all of the Mediterranean, mostly between 20 and 250 m; it comes to the coast to spawn. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_SQUID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 0.7, 0.35, 0.9, 400, 4, 1.5, 60.0, 3,
+        7).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes EUROPEAN_SQUID_NOTES = new FieldNotes(0, 500, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Males measure 7 to 9 cm and females 7 to 12, at 1.4 to 6.4 g (AmphibiaWeb), which the weight here goes through. So length tells the two
+     * apart here; in truth many overlap, and males wear their crest and blue flanks only while they breed. It mates mostly in daylight. How often it
+     * comes up for air, both speeds, the hunt, and that it stays in the water all year but for rainy nights are estimates or simplified: most spend
+     * the time after breeding on land.
+     */
+    public static final FishBiology ALPINE_NEWT = new FishBiology("Ichthyosaura alpestris", 9.0, 9.0, 7.0, 12.0, 0.0041, 3.0, 0.8, 6.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.124, 0.118, 9.0, null, FishBiology.NOT_VENOMOUS, 420).withSmallMales().withBody(BodyPlan.NEWT).withAshore(Ashore.WET_NIGHTS);
+
+    /** Clear, still or slow and mostly small waters of hills and mountains, up to the tree line and beyond. How plentiful it is, is an estimate. */
+    public static final Habitat ALPINE_NEWT_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.6), 0.8, -0.3, 0.8, 9, 1, 0.1, 4.0, 1, 3)
+        .nativeTo(Realm.EUROPE);
+
+    public static final FieldNotes ALPINE_NEWT_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * Its length is that of the shell in a straight line: females mostly 13.5 to 15.5 cm and males about 11.6; 155 mm and 749 g on average in French
+     * females, which the weight goes through. Lengths beyond 20 cm are reported, but contradict each other, so they are left out. It basks for
+     * hours. Speeds, time between breaths and the numbers of the hunt are estimates; it tears up what it cannot swallow, so a newt is not too long. Males have a longer tail and reddish eyes, and else
+     * both look the same.
+     */
+    public static final FishBiology EUROPEAN_POND_TURTLE = new FishBiology("Emys orbicularis", 14.0, 14.0, 7.0, 20.0, 0.201, 3.0, 0.8, 3.5, 0.0, 2, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.76, 0.26, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.7, 0.02, 0.4, 0.5), FishBiology.NOT_VENOMOUS, 300).withBody(BodyPlan.TURTLE).withAshore(Ashore.BASKING);
+
+    /** Still and slow waters with mud, plants and sunny banks, from northern Africa to the Baltic States. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_POND_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 0.7, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.5, 0.4, 0.95, 60, 1, 0.2, 5.0,
+        1, 2).nativeTo(Realm.EUROPE).withAtMost(0.3);
+
+    public static final FieldNotes EUROPEAN_POND_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.WORMS, Food.FROGS, Food.FISH, Food.PLANTS);
+
+    /**
+     * Its length is that from arm tip to arm tip: up to 20 cm as a rule and 30 at most. It feeds on sponges (Vasserot 1961). No speed is published
+     * for it; here it creeps as fast as the blue Linckia, which is built alike and covers 10 cm in a minute at most. The weight is an
+     * estimate, about 80 g at 18 cm. The sexes look alike.
+     */
+    public static final FishBiology RED_STARFISH = new FishBiology("Echinaster sepositus", 18.0, 15.0, 6.0, 20.0, 0.0137, 3.0, 0.01, 0.01, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.87, 0.0, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.STARFISH).withGiants(30.0);
+
+    /** Rocks, seagrass and gravel of the Mediterranean and the warmer eastern Atlantic, from the shallows to 250 m. How plentiful it is, is an estimate. */
+    public static final Habitat RED_STARFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.7, 0.6, 0.9, 80, 1, 0.5, 60.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes RED_STARFISH_NOTES = new FieldNotes(0, 250, Food.INVERTEBRATES);
+
     MoreSpecies()
     {}
 }

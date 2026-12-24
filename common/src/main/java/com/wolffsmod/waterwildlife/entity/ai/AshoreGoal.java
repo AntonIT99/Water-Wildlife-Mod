@@ -16,8 +16,11 @@ public class AshoreGoal extends Goal
     private static final int LONGEST_PAUSE = 3600;
     private static final int SHORTEST_VISIT = 1200;
     private static final int LONGEST_VISIT = 4800;
-    /** For the way there. */
-    private static final int LONGEST_WAY = 900;
+    /** For the way there, in ticks, and more for what is slow: so many times what a straight way would take it on foot. */
+    private static final int SHORTEST_TIME_FOR_WAY = 900;
+    private static final double DETOURS = 2.0;
+    /** In the water, as a multiple of its cruising speed, or a small one would need minutes to come up from the bottom. */
+    private static final double HASTE = 2.5;
     private static final double ARRIVAL = 0.3;
     /** A push that lifts it over the edge of the bank, in blocks per tick. */
     private static final double PULL_UP = 0.3;
@@ -33,9 +36,15 @@ public class AshoreGoal extends Goal
 
     public AshoreGoal(WildFish animal, Ashore habit)
     {
+        this(animal, habit, animal.getRandom().nextInt(LONGEST_PAUSE));
+    }
+
+    /** With the time until it first goes, in ticks. */
+    public AshoreGoal(WildFish animal, Ashore habit, int wait)
+    {
         this.animal = animal;
         this.habit = habit;
-        this.untilTry = reducedTickDelay(animal.getRandom().nextInt(LONGEST_PAUSE));
+        this.untilTry = reducedTickDelay(wait);
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
@@ -68,7 +77,8 @@ public class AshoreGoal extends Goal
     public void start()
     {
         this.arrived = false;
-        this.ticksLeft = LONGEST_WAY;
+        double way = this.place == null ? 0.0 : this.place.distanceTo(this.animal.position());
+        this.ticksLeft = Math.max(SHORTEST_TIME_FOR_WAY, (int) (DETOURS * OnFoot.ticksFor(this.animal, way)));
         this.animal.setAshore(true);
         this.animal.getNavigation().stop();
     }
@@ -98,7 +108,7 @@ public class AshoreGoal extends Goal
                 OnFoot.step(this.animal, this.place);
             return;
         }
-        this.animal.getMoveControl().setWantedPosition(this.place.x, this.place.y, this.place.z, 1.0);
+        this.animal.getMoveControl().setWantedPosition(this.place.x, this.place.y, this.place.z, HASTE);
         if (this.animal.horizontalCollision && !this.animal.level().getFluidState(this.animal.blockPosition().above()).isEmpty())
             return;
         if (this.animal.horizontalCollision)

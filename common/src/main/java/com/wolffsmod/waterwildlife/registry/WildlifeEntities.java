@@ -8,6 +8,7 @@ import com.wolffsmod.waterwildlife.entity.AfricanSharptoothCatfish;
 import com.wolffsmod.waterwildlife.entity.AfricanTigerfish;
 import com.wolffsmod.waterwildlife.entity.AlaskaPollock;
 import com.wolffsmod.waterwildlife.entity.AlligatorGar;
+import com.wolffsmod.waterwildlife.entity.AlpineNewt;
 import com.wolffsmod.waterwildlife.entity.AmericanPaddlefish;
 import com.wolffsmod.waterwildlife.entity.AmurCarp;
 import com.wolffsmod.waterwildlife.entity.AntarcticSilverfish;
@@ -107,6 +108,7 @@ import com.wolffsmod.waterwildlife.entity.CommonGalaxias;
 import com.wolffsmod.waterwildlife.entity.CommonJackMackerel;
 import com.wolffsmod.waterwildlife.entity.CommonNase;
 import com.wolffsmod.waterwildlife.entity.CommonOctopus;
+import com.wolffsmod.waterwildlife.entity.CommonPrawn;
 import com.wolffsmod.waterwildlife.entity.CommonRoach;
 import com.wolffsmod.waterwildlife.entity.CommonRudd;
 import com.wolffsmod.waterwildlife.entity.CommonStingray;
@@ -150,7 +152,9 @@ import com.wolffsmod.waterwildlife.entity.EuropeanGrayling;
 import com.wolffsmod.waterwildlife.entity.EuropeanHake;
 import com.wolffsmod.waterwildlife.entity.EuropeanPerch;
 import com.wolffsmod.waterwildlife.entity.EuropeanPlaice;
+import com.wolffsmod.waterwildlife.entity.EuropeanPondTurtle;
 import com.wolffsmod.waterwildlife.entity.EuropeanSeabass;
+import com.wolffsmod.waterwildlife.entity.EuropeanSquid;
 import com.wolffsmod.waterwildlife.entity.EuropeanWeatherfish;
 import com.wolffsmod.waterwildlife.entity.FlatheadGreyMullet;
 import com.wolffsmod.waterwildlife.entity.FoureyeButterflyfish;
@@ -254,6 +258,7 @@ import com.wolffsmod.waterwildlife.entity.NassauGrouper;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
 import com.wolffsmod.waterwildlife.entity.NilePerch;
 import com.wolffsmod.waterwildlife.entity.NileTilapia;
+import com.wolffsmod.waterwildlife.entity.NobleCrayfish;
 import com.wolffsmod.waterwildlife.entity.NorthernCavefish;
 import com.wolffsmod.waterwildlife.entity.NorthernPike;
 import com.wolffsmod.waterwildlife.entity.NurseShark;
@@ -295,6 +300,7 @@ import com.wolffsmod.waterwildlife.entity.RedScorpionfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaClownfish;
 import com.wolffsmod.waterwildlife.entity.RedSeaPicassoTriggerfish;
 import com.wolffsmod.waterwildlife.entity.RedSeabream;
+import com.wolffsmod.waterwildlife.entity.RedStarfish;
 import com.wolffsmod.waterwildlife.entity.RedsideShiner;
 import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.ReefStonefish;
@@ -812,6 +818,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<WhiteCloudMountainMinnow>> WHITE_CLOUD_MOUNTAIN_MINNOW = fish("white_cloud_mountain_minnow", WhiteCloudMountainMinnow::new, 0.02F, 0.01F);
     public static final Supplier<EntityType<Yellowcheek>> YELLOWCHEEK = fish("yellowcheek", Yellowcheek::new, 0.59F, 0.15F);
     public static final Supplier<EntityType<YellowCatfish>> YELLOW_CATFISH = fish("yellow_catfish", YellowCatfish::new, 0.14F, 0.05F);
+    public static final Supplier<EntityType<NobleCrayfish>> NOBLE_CRAYFISH = fish("noble_crayfish", NobleCrayfish::new, 0.08F, 0.034F);
+    public static final Supplier<EntityType<CommonPrawn>> COMMON_PRAWN = fish("common_prawn", CommonPrawn::new, 0.05F, 0.026F);
+    public static final Supplier<EntityType<EuropeanSquid>> EUROPEAN_SQUID = fish("european_squid", EuropeanSquid::new, 0.21F, 0.046F);
+    public static final Supplier<EntityType<AlpineNewt>> ALPINE_NEWT = fish("alpine_newt", AlpineNewt::new, 0.06F, 0.016F);
+    public static final Supplier<EntityType<EuropeanPondTurtle>> EUROPEAN_POND_TURTLE = fish("european_pond_turtle", EuropeanPondTurtle::new, 0.12F, 0.075F);
+    public static final Supplier<EntityType<RedStarfish>> RED_STARFISH = fish("red_starfish", RedStarfish::new, 0.12F, 0.017F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -1209,7 +1221,13 @@ public final class WildlifeEntities
         new WildSpecies("white_cloud_mountain_minnow", WHITE_CLOUD_MOUNTAIN_MINNOW, Species.WHITE_CLOUD_MOUNTAIN_MINNOW, Species.WHITE_CLOUD_MOUNTAIN_MINNOW_HABITAT,
             Species.WHITE_CLOUD_MOUNTAIN_MINNOW_NOTES),
         new WildSpecies("yellowcheek", YELLOWCHEEK, Species.YELLOWCHEEK, Species.YELLOWCHEEK_HABITAT, Species.YELLOWCHEEK_NOTES),
-        new WildSpecies("yellow_catfish", YELLOW_CATFISH, Species.YELLOW_CATFISH, Species.YELLOW_CATFISH_HABITAT, Species.YELLOW_CATFISH_NOTES));
+        new WildSpecies("yellow_catfish", YELLOW_CATFISH, Species.YELLOW_CATFISH, Species.YELLOW_CATFISH_HABITAT, Species.YELLOW_CATFISH_NOTES),
+        new WildSpecies("noble_crayfish", NOBLE_CRAYFISH, Species.NOBLE_CRAYFISH, Species.NOBLE_CRAYFISH_HABITAT, Species.NOBLE_CRAYFISH_NOTES),
+        new WildSpecies("common_prawn", COMMON_PRAWN, Species.COMMON_PRAWN, Species.COMMON_PRAWN_HABITAT, Species.COMMON_PRAWN_NOTES),
+        new WildSpecies("european_squid", EUROPEAN_SQUID, Species.EUROPEAN_SQUID, Species.EUROPEAN_SQUID_HABITAT, Species.EUROPEAN_SQUID_NOTES),
+        new WildSpecies("alpine_newt", ALPINE_NEWT, Species.ALPINE_NEWT, Species.ALPINE_NEWT_HABITAT, Species.ALPINE_NEWT_NOTES),
+        new WildSpecies("european_pond_turtle", EUROPEAN_POND_TURTLE, Species.EUROPEAN_POND_TURTLE, Species.EUROPEAN_POND_TURTLE_HABITAT, Species.EUROPEAN_POND_TURTLE_NOTES),
+        new WildSpecies("red_starfish", RED_STARFISH, Species.RED_STARFISH, Species.RED_STARFISH_HABITAT, Species.RED_STARFISH_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1632,6 +1650,12 @@ public final class WildlifeEntities
         sink.accept(WHITE_CLOUD_MOUNTAIN_MINNOW.get(), WildAnimal.createAttributes().build());
         sink.accept(YELLOWCHEEK.get(), WildAnimal.createAttributes().build());
         sink.accept(YELLOW_CATFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(NOBLE_CRAYFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(COMMON_PRAWN.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_SQUID.get(), WildAnimal.createAttributes().build());
+        sink.accept(ALPINE_NEWT.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_POND_TURTLE.get(), WildAnimal.createAttributes().build());
+        sink.accept(RED_STARFISH.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -2023,6 +2047,12 @@ public final class WildlifeEntities
         sink.register(WHITE_CLOUD_MOUNTAIN_MINNOW.get(), OpenWater::canSpawn);
         sink.register(YELLOWCHEEK.get(), OpenWater::canSpawn);
         sink.register(YELLOW_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(NOBLE_CRAYFISH.get(), OpenWater::canSpawn);
+        sink.register(COMMON_PRAWN.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_SQUID.get(), OpenWater::canSpawn);
+        sink.register(ALPINE_NEWT.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_POND_TURTLE.get(), OpenWater::canSpawn);
+        sink.register(RED_STARFISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

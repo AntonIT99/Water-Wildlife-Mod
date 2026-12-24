@@ -481,8 +481,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void startle(Vec3 from)
     {
         for (WildAnimal fish : level().getEntitiesOfClass(getClass(), getBoundingBox().inflate(biology().isHuge() ? 2.0 * lengthInBlocks() : STARTLE_RADIUS)))
-            // Those in the next tank have not noticed anything.
-            if (tank() == null || tank().contains(fish.blockPosition()))
+            // Those in the next tank have not noticed anything. It has itself, also on the bank beside its water.
+            if (fish == this || tank() == null || tank().contains(fish.blockPosition()))
                 fish.frighten(from);
     }
 

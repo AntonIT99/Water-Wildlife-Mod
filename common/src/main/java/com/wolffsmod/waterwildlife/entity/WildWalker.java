@@ -185,11 +185,13 @@ public abstract class WildWalker extends WildAnimal
         this.momentum = this.momentum.lerp(this.walk, GRIP);
         Vec3 drift = getDeltaMovement();
         boolean climbs = this.horizontalCollision && this.walk.lengthSqr() > 0.0 && canClimb();
-        double fall = climbs ? this.walk.length() : isInWater() ? (drift.y - SINKING) * WATER_DRAG : (drift.y - FALLING) * AIR_DRAG;
-        this.owed = this.owed.add(this.momentum);
-        Vec3 way = this.owed.length() < SMALLEST_WAY ? Vec3.ZERO : this.owed;
-        if (way != Vec3.ZERO)
-            this.owed = Vec3.ZERO;
+        this.owed = this.owed.add(this.momentum).add(0.0, climbs ? this.walk.length() : 0.0, 0.0);
+        // Meanwhile it stays as it is, on the ground or on a wall.
+        if (this.walk.lengthSqr() > 0.0 && this.owed.length() < SMALLEST_WAY && (onGround() || climbs) && drift.horizontalDistance() < SMALLEST_WAY)
+            return;
+        Vec3 way = this.owed;
+        this.owed = Vec3.ZERO;
+        double fall = climbs ? way.y : isInWater() ? (drift.y - SINKING) * WATER_DRAG : (drift.y - FALLING) * AIR_DRAG;
         move(MoverType.SELF, new Vec3(drift.x + way.x, fall, drift.z + way.z));
         setDeltaMovement(drift.x * FRICTION, climbs || this.verticalCollision ? 0.0 : fall, drift.z * FRICTION);
     }

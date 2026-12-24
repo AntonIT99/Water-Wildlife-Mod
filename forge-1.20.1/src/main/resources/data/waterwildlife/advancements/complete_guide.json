@@ -34,6 +34,9 @@
     "alligator_gar": {
       "trigger": "minecraft:impossible"
     },
+    "alpine_newt": {
+      "trigger": "minecraft:impossible"
+    },
     "american_paddlefish": {
       "trigger": "minecraft:impossible"
     },
@@ -331,6 +334,9 @@
     "common_octopus": {
       "trigger": "minecraft:impossible"
     },
+    "common_prawn": {
+      "trigger": "minecraft:impossible"
+    },
     "common_roach": {
       "trigger": "minecraft:impossible"
     },
@@ -460,7 +466,13 @@
     "european_plaice": {
       "trigger": "minecraft:impossible"
     },
+    "european_pond_turtle": {
+      "trigger": "minecraft:impossible"
+    },
     "european_seabass": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_squid": {
       "trigger": "minecraft:impossible"
     },
     "european_weatherfish": {
@@ -772,6 +784,9 @@
     "nile_tilapia": {
       "trigger": "minecraft:impossible"
     },
+    "noble_crayfish": {
+      "trigger": "minecraft:impossible"
+    },
     "northern_cavefish": {
       "trigger": "minecraft:impossible"
     },
@@ -893,6 +908,9 @@
       "trigger": "minecraft:impossible"
     },
     "red_seabream": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_starfish": {
       "trigger": "minecraft:impossible"
     },
     "redside_shiner": {

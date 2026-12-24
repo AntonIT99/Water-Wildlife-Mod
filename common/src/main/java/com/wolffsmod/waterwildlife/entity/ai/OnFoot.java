@@ -22,9 +22,26 @@ final class OnFoot
     private OnFoot()
     {}
 
+    /** How long it walks over so many blocks when nothing frightens it. */
+    static double ticksFor(WildFish animal, double blocks)
+    {
+        return blocks / calmStep(animal);
+    }
+
+    private static boolean isSmall(WildFish animal)
+    {
+        return animal.lengthInBlocks() < SMALL;
+    }
+
+    /** In blocks per tick. */
+    private static double calmStep(WildFish animal)
+    {
+        return (isSmall(animal) ? SPEED_OF_SMALL : SPEED) * animal.lengthInBlocks() / 20.0;
+    }
+
     static void step(WildFish animal, Vec3 goal)
     {
-        boolean small = animal.lengthInBlocks() < SMALL;
+        boolean small = isSmall(animal);
         Vec3 way = goal.subtract(animal.position());
         float direction = (float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90.0F;
         animal.setYRot(Mth.approachDegrees(animal.getYRot(), direction, small ? MAX_TURN_OF_SMALL : MAX_TURN));
@@ -32,8 +49,7 @@ final class OnFoot
         animal.yHeadRot = animal.getYRot();
         if (Math.abs(Mth.degreesDifference(animal.getYRot(), direction)) > AIM)
             return;
-        double speed = (small ? SPEED_OF_SMALL : SPEED) * (animal.threat() != null ? HASTE : 1.0);
-        Vec3 step = Vec3.directionFromRotation(0.0F, animal.getYRot()).scale(speed * animal.lengthInBlocks() / 20.0);
+        Vec3 step = Vec3.directionFromRotation(0.0F, animal.getYRot()).scale(calmStep(animal) * (animal.threat() != null ? HASTE : 1.0));
         animal.setDeltaMovement(step.x, animal.getDeltaMovement().y, step.z);
     }
 }

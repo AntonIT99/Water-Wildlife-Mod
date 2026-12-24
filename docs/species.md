@@ -389,6 +389,12 @@
 | White cloud mountain minnow, *Tanichthys albonubes* | Clear, slow streams and ponds of temperate East Asia | 2–4 cm, mostly around 3 | In shoals |
 | Yellowcheek, *Elopichthys bambusa* | Large temperate rivers and lakes of East Asia | 30–150 cm, rarely to 200, mostly around 85 | Alone; hunts fish near the surface |
 | Yellow catfish, *Tachysurus fulvidraco* | Temperate lakes, rivers and swamps of East Asia | 7–34.5 cm, mostly around 17 | In small groups near the bottom, at night |
+| Noble crayfish, *Astacus astacus* | Clean rivers and lakes of cold and temperate climates | 5–17 cm, rarely to 25, mostly around 11 | Alone; hides by day, walks over the bottom at night, and shoots away backwards with a flick of its tail. Finds its way back to the water from land. Food for fish that eat crustaceans |
+| Common prawn, *Palaemon serratus* | Coasts and, more rarely, seas of temperate and lukewarm oceans | 3.5–11 cm, mostly around 7 | Groups of up to 8; walks and swims close to the bottom, and shoots away backwards. Food for fish, cephalopods and others that eat crustaceans |
+| European squid, *Loligo vulgaris* | Seas and, more rarely, coasts of temperate and lukewarm oceans | Mantle 8–32 cm, rarely to 42, mostly around 20; with its arms about three fifths longer | Shoals of up to 8; hunts small fish and shrimps with two long tentacles, and shoots away backwards behind a cloud of ink |
+| Alpine newt, *Ichthyosaura alpestris* | Ponds, lakes and swamps of cold and temperate climates, also high up | 7–12 cm, mostly around 9; the small ones are males | Alone or in twos and threes; walks over the bottom, comes up for air, and goes ashore on rainy nights. Drops nothing and does not take the hook |
+| European pond turtle, *Emys orbicularis* | Ponds, swamps and slow rivers of temperate climates | Shell 7–20 cm, mostly around 14 | Alone or in pairs; comes up for air, basks on the bank by day in fair weather, and crawls back into the water when someone approaches. Drops nothing and does not take the hook |
+| Red starfish, *Echinaster sepositus* | Coasts and seas of lukewarm oceans | 6–20 cm across, rarely to 30, mostly around 15 | Alone or in twos; creeps over the bottom at a few centimetres a minute. Nothing hunts it and nothing frightens it |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

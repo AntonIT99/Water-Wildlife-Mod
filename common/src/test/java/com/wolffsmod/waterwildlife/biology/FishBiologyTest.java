@@ -1075,4 +1075,18 @@ class FishBiologyTest
         assertTrue(Species.CHINESE_SUCKER.isMale(62.0) && !Species.CHINESE_SUCKER.isMale(50.0));
         assertTrue(Species.PARADISE_FISH.isMale(7.0) && !Species.PARADISE_FISH.isMale(5.0));
     }
+
+    /** Published weights, and what sets these animals apart from fish. */
+    @Test
+    void smallAnimalsThatAreNoFish()
+    {
+        assertEquals(0.270, Species.NOBLE_CRAYFISH.massKilograms(17.0), 0.01);
+        assertEquals(0.749, Species.EUROPEAN_POND_TURTLE.massKilograms(15.5), 0.02);
+        assertEquals(0.0030, Species.ALPINE_NEWT.massKilograms(9.0), 0.0003);
+        assertEquals(0.231, Species.EUROPEAN_SQUID.massKilograms(20.0), 0.01);
+        assertTrue(Species.ALPINE_NEWT.isSpared() && Species.EUROPEAN_POND_TURTLE.isSpared() && !Species.NOBLE_CRAYFISH.isSpared());
+        for (FishBiology crustacean : List.of(Species.NOBLE_CRAYFISH, Species.COMMON_PRAWN))
+            assertTrue(crustacean.body().isCrustacean() && crustacean.body().fleesBackwards());
+        assertTrue(Species.NOBLE_CRAYFISH.body().walksOnLand() && !Species.COMMON_PRAWN.body().walksOnLand());
+    }
 }

@@ -11,6 +11,6 @@ public enum SpawningPlace
     ROCK,
     /** Into the open water, where the eggs drift. */
     OPEN_WATER,
-    /** On a beach, where the female comes ashore. No tank offers that. */
+    /** On land, such as a beach, where the female comes ashore. No tank offers that. */
     LAND
 }

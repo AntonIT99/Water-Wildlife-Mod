@@ -826,6 +826,18 @@ public final class Broods
         estimated(broods, "yellowcheek", SpawningPlace.OPEN_WATER, 6.00);
         // Mature from one year on (Lake Ce); FishBase: the male digs a nest hole in clay and guards eggs and young.
         published(broods, "yellow_catfish", SpawningPlace.BOTTOM, 1.50);
+        // Mature after three to five years. The female carries her eggs under the tail over the winter.
+        estimated(broods, "noble_crayfish", SpawningPlace.BOTTOM, 4.00);
+        // The female carries her eggs. The age is an estimate; it lives for two to five years.
+        guessed(broods, "common_prawn", SpawningPlace.BOTTOM, 1.00);
+        // Hangs strings of eggs on rocks and other firm things; matures at 16 to 23 cm within about a year.
+        published(broods, "european_squid", SpawningPlace.ROCK, 1.00);
+        // Wraps each egg in the leaf of a water plant; matures at two to five years.
+        published(broods, "alpine_newt", SpawningPlace.PLANTS, 3.00);
+        // Digs its nest on land; matures at five to six years.
+        published(broods, "european_pond_turtle", SpawningPlace.LAND, 5.50);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "red_starfish", SpawningPlace.OPEN_WATER, 2.00);
         return Map.copyOf(broods);
     }
 }

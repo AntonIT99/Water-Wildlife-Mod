@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.aquarium.CubeEntity;
+import com.wolffsmod.waterwildlife.biology.Ashore;
 import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.diving.DivingRules;
 import com.wolffsmod.waterwildlife.diving.DivingTankItem;
@@ -16,6 +17,7 @@ import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
@@ -383,15 +385,106 @@ public final class WildlifeGameTests
     public static void aTurtleCrawlsBackToTheWater(GameTestHelper helper)
     {
         fill(helper);
-        for (int x = 10; x <= 19; x++)
-            for (int z = 6; z <= 14; z++)
-                for (int y = 2; y <= WATER; y++)
-                    helper.setBlock(new BlockPos(x, y, z), Blocks.SAND);
+        bank(helper);
         WildAnimal turtle = add(helper.getLevel(), species("loggerhead_turtle"), helper.absoluteVec(new Vec3(13.5, WATER + 1.0, 10.5)), 100.0);
         float health = turtle.getHealth();
         boolean[] lay = {false};
         helper.onEachTick(() -> lay[0] |= turtle.onGround() && !turtle.isInWater());
         helper.succeedWhen(() -> helper.assertTrue(lay[0] && turtle.isInWater() && turtle.getHealth() == health, "It is at " + turtle.position() + " with " + turtle.getHealth() + " of " + health));
+    }
+
+    /** Small ones have to get over the same edge, and a crayfish does it too. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1600)
+    public static void aCrayfishAndANewtWalkBackToTheWater(GameTestHelper helper)
+    {
+        fill(helper);
+        bank(helper);
+        List<WildAnimal> animals = List.of(add(helper.getLevel(), species("noble_crayfish"), helper.absoluteVec(new Vec3(11.5, WATER + 1.0, 8.5)), 12.0),
+            add(helper.getLevel(), species("alpine_newt"), helper.absoluteVec(new Vec3(11.5, WATER + 1.0, 12.5)), 10.0));
+        helper.runAfterDelay(20, () -> animals.forEach(animal -> helper.assertTrue(animal.onGround() && !animal.isInWater(), animal.species().id() + " does not lie on the bank")));
+        helper.runAfterDelay(30, () -> helper.succeedWhen(() -> animals.forEach(animal -> helper.assertTrue(animal.isInWater() && animal.getHealth() == animal.getMaxHealth(),
+            animal.species().id() + " is at " + helper.relativeVec(animal.position()) + " with " + animal.getHealth()))));
+    }
+
+    /** Out of the water by day, onto the bank, and back when somebody frightens it. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3000)
+    public static void aPondTurtleBasksUntilItIsFrightened(GameTestHelper helper)
+    {
+        fill(helper);
+        helper.getLevel().setDayTime(6000);
+        bank(helper);
+        WildFish turtle = (WildFish) add(helper.getLevel(), species("european_pond_turtle"), helper.absoluteVec(new Vec3(8.5, WATER - 1.0, 10.5)), 14.0);
+        // Its own goal waits for minutes before the first time.
+        turtle.goalSelector.addGoal(0, new AshoreGoal(turtle, Ashore.BASKING, 0));
+        boolean[] basked = {false};
+        helper.onEachTick(() ->
+        {
+            turtle.setNoActionTime(0);
+            if (!basked[0] && turtle.onGround() && !turtle.isInWater() && turtle.getY() > helper.absoluteVec(new Vec3(0.0, WATER + 0.9, 0.0)).y)
+            {
+                basked[0] = true;
+                turtle.startle(turtle.position().add(1.0, 0.0, 0.0));
+            }
+        });
+        helper.succeedWhen(() -> helper.assertTrue(basked[0] && turtle.isInWater(), (basked[0] ? "It basked and is at " : "It has not basked and is at ") + helper.relativeVec(turtle.position())));
+    }
+
+    /** It is slow and light, and has to come up the wall of the bank all the same. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 3600)
+    public static void aNewtClimbsOntoTheBank(GameTestHelper helper)
+    {
+        fill(helper);
+        bank(helper);
+        WildFish newt = (WildFish) add(helper.getLevel(), species("alpine_newt"), helper.absoluteVec(new Vec3(8.5, 2.0, 10.5)), 9.0);
+        // By day and in dry weather, so that the other tests keep theirs.
+        newt.goalSelector.addGoal(0, new AshoreGoal(newt, Ashore.BASKING, 0));
+        helper.onEachTick(() -> newt.setNoActionTime(0));
+        helper.succeedWhen(
+            () -> helper.assertTrue(newt.onGround() && !newt.isInWater() && newt.getY() > helper.absoluteVec(new Vec3(0.0, WATER + 0.9, 0.0)).y, "It is at " + helper.relativeVec(newt.position())));
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void crustaceansShootAwayBackwardsAndCalmDown(GameTestHelper helper)
+    {
+        fill(helper);
+        List<WildFish> animals = List.of((WildFish) add(helper.getLevel(), species("noble_crayfish"), helper.absoluteVec(new Vec3(7.5, 2.0, 7.5)), 12.0),
+            (WildFish) add(helper.getLevel(), species("common_prawn"), helper.absoluteVec(new Vec3(13.5, 2.0, 13.5)), 8.0));
+        helper.startSequence().thenIdle(20).thenExecute(() -> animals.forEach(animal ->
+        {
+            animal.startle(animal.position().add(1.0, 0.0, 0.0));
+            helper.assertTrue(animal.posture() == Posture.JETTING, animal.species().id() + " is " + animal.posture());
+        })).thenWaitUntil(() -> animals.forEach(animal -> helper.assertTrue(animal.posture() != Posture.JETTING, animal.species().id() + " does not calm down"))).thenSucceed();
+    }
+
+    /** Vanilla forgets steps as small as these. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 900)
+    public static void aStarfishCreepsAsSlowlyAsItShould(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal starfish = add(helper.getLevel(), species("red_starfish"), helper.absoluteVec(new Vec3(8.5, 2.0, 10.5)), 20.0);
+        starfish.goalSelector.removeAllGoals(goal -> true);
+        Vec3[] start = new Vec3[1];
+        helper.runAfterDelay(40, () ->
+        {
+            start[0] = starfish.position();
+            starfish.goTo(start[0].add(3.0, 0.0, 0.0), 1.0);
+        });
+        // At 2 mm a second.
+        helper.runAfterDelay(640, () ->
+        {
+            double way = starfish.getX() - start[0].x;
+            helper.assertTrue(way > 0.04 && way < 0.08, "It came " + way + " blocks far in half a minute");
+            helper.succeed();
+        });
+    }
+
+    /** Dry sand of ten blocks by nine as high as the water. */
+    private static void bank(GameTestHelper helper)
+    {
+        for (int x = 10; x <= 19; x++)
+            for (int z = 6; z <= 14; z++)
+                for (int y = 2; y <= WATER; y++)
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.SAND);
     }
 
     /** It starts at the bottom and is due for a breath. */

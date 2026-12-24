@@ -61,6 +61,9 @@ final class Portrait
     private static final double CRAYFISH_HEIGHT = 0.6;
     private static final float TIP_OF_NEWT = 20.0F;
     private static final double NEWT_HEIGHT = 0.3;
+    /** The feelers of a prawn reach far ahead of its body and above it, again as shares of its length. */
+    private static final double PRAWN_FEELERS = 0.75;
+    private static final double PRAWN_HEIGHT = 0.6;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -219,6 +222,7 @@ final class Portrait
             case STARFISH -> fish.lengthInBlocks();
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
             case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
+            case PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
         return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
@@ -229,6 +233,8 @@ final class Portrait
     {
         if (isRay(fish))
             return RAY_SNOUT * fish.lengthInBlocks();
+        if (fish.biology().body() == BodyPlan.PRAWN)
+            return PRAWN_FEELERS * fish.lengthInBlocks();
         double tusk = fish.isMale() ? TUSKS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
         return fish.bodyLength() / 2.0 + tusk * fish.lengthInBlocks();
     }

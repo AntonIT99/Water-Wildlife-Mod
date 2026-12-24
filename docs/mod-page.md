@@ -402,6 +402,12 @@ machines: just vanilla waters that feel alive.
 | White cloud mountain minnow, *Tanichthys albonubes* | Clear, slow streams and ponds of East Asia | 2–4 cm |
 | Yellowcheek, *Elopichthys bambusa* | Large temperate rivers and lakes of East Asia, near the surface | 30–150 cm |
 | Yellow catfish, *Tachysurus fulvidraco* | Temperate lakes, rivers and swamps of East Asia, near the bottom, at night | 7–35 cm |
+| Noble crayfish, *Astacus astacus* | Clean European rivers and lakes, on the bottom, at night | 5–25 cm without its claws |
+| Common prawn, *Palaemon serratus* | Temperate and lukewarm coasts, among rocks and seaweed | 3–11 cm |
+| European squid, *Loligo vulgaris* | Temperate and lukewarm seas, in shoals | 8–42 cm without its arms |
+| Alpine newt, *Ichthyosaura alpestris* | Clear ponds and lakes, comes up for air and ashore on rainy nights | 7–12 cm |
+| European pond turtle, *Emys orbicularis* | Temperate ponds and swamps, basks on the bank | Shell 7–20 cm |
+| Red starfish, *Echinaster sepositus* | Lukewarm coasts and seas, on the bottom | 6–30 cm across |
 
 More are on the way.
 

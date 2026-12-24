@@ -1112,6 +1112,23 @@ public final class WildlifeItems
     public static final Supplier<Item> YELLOW_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("yellow_catfish_spawn_egg", WildlifeEntities.YELLOW_CATFISH, Species.YELLOW_CATFISH.scientificName(), 0xB99A3A,
         0x3A3218);
 
+    public static final Supplier<Item> NOBLE_CRAYFISH_SPAWN_EGG = ItemRegistry.spawnEgg("noble_crayfish_spawn_egg", WildlifeEntities.NOBLE_CRAYFISH, Species.NOBLE_CRAYFISH.scientificName(), 0x4A3322,
+        0xA3432B);
+
+    public static final Supplier<Item> COMMON_PRAWN_SPAWN_EGG = ItemRegistry.spawnEgg("common_prawn_spawn_egg", WildlifeEntities.COMMON_PRAWN, Species.COMMON_PRAWN.scientificName(), 0xC9B79A,
+        0x7A3B22);
+
+    public static final Supplier<Item> EUROPEAN_SQUID_SPAWN_EGG = ItemRegistry.spawnEgg("european_squid_spawn_egg", WildlifeEntities.EUROPEAN_SQUID, Species.EUROPEAN_SQUID.scientificName(), 0xB5533F,
+        0xE8D3C4);
+
+    public static final Supplier<Item> ALPINE_NEWT_SPAWN_EGG = ItemRegistry.spawnEgg("alpine_newt_spawn_egg", WildlifeEntities.ALPINE_NEWT, Species.ALPINE_NEWT.scientificName(), 0x4E6478, 0xE8741E);
+
+    public static final Supplier<Item> EUROPEAN_POND_TURTLE_SPAWN_EGG = ItemRegistry.spawnEgg("european_pond_turtle_spawn_egg", WildlifeEntities.EUROPEAN_POND_TURTLE,
+        Species.EUROPEAN_POND_TURTLE.scientificName(), 0x23211C, 0xD9B93B);
+
+    public static final Supplier<Item> RED_STARFISH_SPAWN_EGG = ItemRegistry.spawnEgg("red_starfish_spawn_egg", WildlifeEntities.RED_STARFISH, Species.RED_STARFISH.scientificName(), 0xD9361A,
+        0x7E1410);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1293,6 +1310,7 @@ public final class WildlifeItems
             SPOTTED_SARATOGA_SPAWN_EGG, SOOTY_GRUNTER_SPAWN_EGG, GREATER_BLUE_RINGED_OCTOPUS_SPAWN_EGG, BOTTLENOSE_DOLPHIN_SPAWN_EGG, BALA_SHARK_SPAWN_EGG, EMPEROR_CICHLID_SPAWN_EGG,
             CUCKOO_CATFISH_SPAWN_EGG, PRINCESS_CICHLID_SPAWN_EGG, WHITE_SPOTTED_CICHLID_SPAWN_EGG, SARDINE_CICHLID_SPAWN_EGG, AUSTRALIAN_BASS_SPAWN_EGG, SILVER_PERCH_SPAWN_EGG,
             SPANGLED_PERCH_SPAWN_EGG, BOESEMANS_RAINBOWFISH_SPAWN_EGG, PURPLE_SPOTTED_GUDGEON_SPAWN_EGG, COHO_SALMON_SPAWN_EGG, PINK_SALMON_SPAWN_EGG, HUMPBACK_CHUB_SPAWN_EGG, GOLDEN_TROUT_SPAWN_EGG,
-            SACRAMENTO_PERCH_SPAWN_EGG, CHINESE_SUCKER_SPAWN_EGG, PARADISE_FISH_SPAWN_EGG, WHITE_CLOUD_MOUNTAIN_MINNOW_SPAWN_EGG, YELLOWCHEEK_SPAWN_EGG, YELLOW_CATFISH_SPAWN_EGG);
+            SACRAMENTO_PERCH_SPAWN_EGG, CHINESE_SUCKER_SPAWN_EGG, PARADISE_FISH_SPAWN_EGG, WHITE_CLOUD_MOUNTAIN_MINNOW_SPAWN_EGG, YELLOWCHEEK_SPAWN_EGG, YELLOW_CATFISH_SPAWN_EGG,
+            NOBLE_CRAYFISH_SPAWN_EGG, COMMON_PRAWN_SPAWN_EGG, EUROPEAN_SQUID_SPAWN_EGG, ALPINE_NEWT_SPAWN_EGG, EUROPEAN_POND_TURTLE_SPAWN_EGG, RED_STARFISH_SPAWN_EGG);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Locale;
 /** Groups that do not compete for room, so that shoals of small fish cannot crowd out everything else. */
 public enum Guild
 {
-    SMALL_FISH(0.65, 65), LARGE_FISH(0.12, 20), PREDATOR(0.08, 13), BOTTOM_DWELLER(0.15, 20),
+    SMALL_FISH(0.65, 65), LARGE_FISH(0.12, 20), PREDATOR(0.08, 13), BOTTOM_DWELLER(0.15, 21),
     /** Jellyfish. They, giants and sharks come on top of what a water holds. */
     DRIFTER(0.08, 8),
     /** Whales and whale sharks, too few to compete with other large fish. */

@@ -126,6 +126,13 @@ def broods():
     return {name: place.lower() for name, place in re.findall(r'(?:published|estimated)\(broods, "(\w+)", SpawningPlace\.(\w+)', text)}
 
 
+@functools.cache
+def ashore():
+    """When a species leaves the water by itself."""
+    text = facts()
+    return {name: habit.lower() for name, habit in re.findall(r'FishBiology (\w+) = [^;]*?\.withAshore\(Ashore\.(\w+)\)', text)}
+
+
 def climates(low, high, salt):
     text = (CODE / 'ecology/Climate.java').read_text(encoding='utf-8')
     values = re.findall(r'([A-Z]+)\((Double\.NaN|[\d.]+), (Double\.NaN|[\d.]+)\)', text)
@@ -184,6 +191,8 @@ def pages(species, facts, texts, widths, width):
     right.write(say('active.' + fish[11].split('.')[-1].lower()), 4)
     style = fish[13].split('.')[-1]
     right.write(say('level.' + {'RESTING': 'on_bottom', 'CRAWLING': 'crawling', 'BURROWING': 'burrowing', 'WALKING': 'walking', 'FLOATING': 'floating'}.get(style, fish[12].split('.')[-1].lower())), 4)
+    if species.upper() in ashore():
+        right.write(say('ashore.' + ashore()[species.upper()]), 4)
     if sting:
         right.write(say('sting.' + sting), 4)
     if fish[17] != 'null' and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():

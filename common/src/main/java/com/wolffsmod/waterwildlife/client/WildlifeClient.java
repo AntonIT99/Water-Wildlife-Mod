@@ -436,6 +436,12 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.WHITE_CLOUD_MOUNTAIN_MINNOW.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("white_cloud_mountain_minnow")));
         sink.register(WildlifeEntities.YELLOWCHEEK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellowcheek")));
         sink.register(WildlifeEntities.YELLOW_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellow_catfish")));
+        sink.register(WildlifeEntities.NOBLE_CRAYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("noble_crayfish")));
+        sink.register(WildlifeEntities.COMMON_PRAWN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_prawn")));
+        sink.register(WildlifeEntities.EUROPEAN_SQUID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_squid")));
+        sink.register(WildlifeEntities.ALPINE_NEWT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("alpine_newt")));
+        sink.register(WildlifeEntities.EUROPEAN_POND_TURTLE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_pond_turtle")));
+        sink.register(WildlifeEntities.RED_STARFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_starfish")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

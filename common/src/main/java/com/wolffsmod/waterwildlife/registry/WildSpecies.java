@@ -34,7 +34,8 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
     {
         BodyPlan body = prey.biology.body();
         // Not every hunter can crack a shell or cares for newts, starfish taste of poison, and turtles are too slow for anything else.
-        boolean isFood = body.isCrustacean() ? this.notes.food().contains(Food.CRUSTACEANS)
+        boolean isFood = body.isCrustacean()
+            ? this.notes.food().contains(Food.CRUSTACEANS)
             : body == BodyPlan.NEWT ? this.notes.food().contains(Food.FROGS) : body != BodyPlan.STARFISH && this.biology.body() != BodyPlan.TURTLE;
         return this.biology.hunting() != null && isFood && !prey.biology.isJellyfish() && this.biology.hunting().suits(length, prey.biology.lengthAsPrey(preyLength));
     }

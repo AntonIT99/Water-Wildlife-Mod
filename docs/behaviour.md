@@ -66,6 +66,14 @@ cut into arms instead of fillets. A `PUFFER` swells into a ball when frightened 
 is itself again five seconds after the danger is over. That keeps no hunter off yet. The length of a `TURTLE` is that of its
 shell. It breathes air, takes no harm on land and crawls back to water within 12 blocks (`ReturnGoal`). It is `isSpared`: no loot, no fillet,
 no angler catches one, because turtles are protected. Of other animals it eats only crabs. Its place to breed is `LAND`, which no tank offers.
+A `NEWT` is spared too, breathes air and walks on land in the same way.
+
+A `CRAYFISH` and a `PRAWN` walk over the bottom (movement `crawl`, with `rest` when they stand) and shoot away with the tail ahead (`jet`), as cuttlefish and
+`SQUID` do, but without ink. Only hunters whose `FieldNotes` name crustaceans take them. A crayfish finds back to the water from land, a prawn lies helpless.
+`BodyPlan.walksOnLand`, `hasLegs`, `fleesBackwards` and `isCrustacean` say which plan does what.
+
+`withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain.
+They stay on the bank for one to four minutes, up to four blocks from the water, and go back at once if something frightens them. Those that somebody keeps stay in.
 The length of a `RAY` is the width of its disc; the tail comes on top of that. Hunters judge it by its weight, as they do crabs.
 
 ## Walking
@@ -76,6 +84,9 @@ climb what is in between (`entity/ai/WalkControl`), without looking for a path. 
 ashore for one to three minutes (`StrollGoal`), never out of a tank. They run from players, back into the water if they are on land, and
 raise their claws at one who stays close (`ScuttleGoal`). They need no air and do not come to a bait. A hunter takes a crab only if its
 `FieldNotes` name crustaceans, and by weight: 5 cm of shell count as a fish of 16 cm.
+
+A `STARFISH` is a `WildWalker` as well. It creeps in any direction without turning, flees from nobody, never goes ashore, and nothing hunts it. It covers less in a
+tick than vanilla moves anything, so `WildWalker.travel` saves its steps up.
 
 ## Breathing air
 

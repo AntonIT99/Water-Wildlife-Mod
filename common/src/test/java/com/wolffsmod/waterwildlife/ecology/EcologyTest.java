@@ -1202,4 +1202,17 @@ class EcologyTest
             assertFalse(habitat.accepts(WaterKind.RIVER, 0.1, 1000) || habitat.accepts(WaterKind.RIVER, 1.6, 1000));
         }
     }
+
+    @Test
+    void smallAnimalsKeepToTheirWaters()
+    {
+        for (Habitat fresh : List.of(Species.NOBLE_CRAYFISH_HABITAT, Species.ALPINE_NEWT_HABITAT, Species.EUROPEAN_POND_TURTLE_HABITAT))
+        {
+            assertTrue(fresh.suits(WaterKind.STILL, 0.6) && !fresh.suits(WaterKind.COAST, 0.6) && !fresh.suits(WaterKind.STILL, 1.2));
+            assertEquals(Set.of(Realm.EUROPE), fresh.realms());
+        }
+        for (Habitat salt : List.of(Species.COMMON_PRAWN_HABITAT, Species.EUROPEAN_SQUID_HABITAT, Species.RED_STARFISH_HABITAT))
+            assertTrue(salt.suits(WaterKind.SEA, 0.7) && !salt.suits(WaterKind.RIVER, 0.7) && !salt.suits(WaterKind.SEA, 0.0));
+        assertTrue(Species.ALPINE_NEWT_HABITAT.suits(WaterKind.STILL, 0.0) && !Species.EUROPEAN_POND_TURTLE_HABITAT.suits(WaterKind.STILL, 0.0));
+    }
 }
