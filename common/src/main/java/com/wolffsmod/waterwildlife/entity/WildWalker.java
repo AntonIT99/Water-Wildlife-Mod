@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
  * An animal that walks over the ground on legs, sideways like a crab, in the water as well as a short way out of it. It
  * goes straight to where it wants and climbs what is in between, so it needs no paths. Its length is the width of its shell.
  * Others go head first ({@link com.wolffsmod.waterwildlife.biology.Gait}). Starfish, urchins and sea cucumbers do the same on their tube
- * feet, only so slowly that one hardly sees it. Of all these, only crabs of the shore ever leave the water.
+ * feet, and sea spiders on long legs, only so slowly that one hardly sees it. Of all these, only crabs of the shore ever leave the water.
  */
 public abstract class WildWalker extends WildAnimal
 {
@@ -51,6 +51,16 @@ public abstract class WildWalker extends WildAnimal
     /** Slower than this it is seen as standing. */
     private static final float STANDING = 0.15F;
 
+    /** A creeping one moves in tiny jerks, so that only the average of about a second tells how fast it is. */
+    private static final float PACE_SMOOTHING = 0.05F;
+    /** Of its unhurried speed. Slower than this a creeping one is seen as standing. */
+    private static final float STANDING_OF_CREEPING = 0.3F;
+    /** How far its feet go round when it turns, as a share of its length: they stand that far from its middle. */
+    private static final float FEET = 0.4F;
+    /** Client only, in degrees per tick: its yaw arrives in steps of more than a degree. */
+    private static final float SMOOTHEST_TURN = 0.3F;
+    private static final float TURN_TO_SMOOTH = 20.0F;
+
     /** Where it wants to go, in blocks per tick. */
     private Vec3 walk = Vec3.ZERO;
     /** Apart from vanilla's movement for the same reason as in {@link WildFish}. */
@@ -63,6 +73,8 @@ public abstract class WildWalker extends WildAnimal
     /** Client only: how far it is in its movements, which run faster the faster it walks. */
     private float steps;
     private float stepsBefore;
+    /** Client only: how fast a creeping one is with its feet, in its own lengths per second. */
+    private float pace;
 
     protected WildWalker(EntityType<? extends WildWalker> type, Level level)
     {
@@ -91,7 +103,8 @@ public abstract class WildWalker extends WildAnimal
             @Override
             public void clientTick()
             {
-                WildWalker.this.yBodyRot = getYRot();
+                boolean smooth = creeps() && level().isClientSide() && Math.abs(Mth.degreesDifference(WildWalker.this.yBodyRot, getYRot())) < TURN_TO_SMOOTH;
+                WildWalker.this.yBodyRot = smooth ? Mth.approachDegrees(WildWalker.this.yBodyRot, getYRot(), SMOOTHEST_TURN) : getYRot();
                 WildWalker.this.yHeadRot = getYRot();
             }
         };
@@ -245,8 +258,11 @@ public abstract class WildWalker extends WildAnimal
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         double right = -(getX() - this.xo) * Mth.cos(yaw) - (getZ() - this.zo) * Mth.sin(yaw);
         this.rightLeads = Mth.lerp(0.25F, this.rightLeads, (float) (right / lengthInBlocks()));
+        double moved = Math.sqrt(Mth.square(getX() - this.xo) + Mth.square(getY() - this.yo) + Mth.square(getZ() - this.zo)) / lengthInBlocks();
+        double turned = FEET * Math.abs(Mth.degreesDifference(this.yBodyRotO, this.yBodyRot)) * Mth.DEG_TO_RAD;
+        this.pace = Mth.lerp(PACE_SMOOTHING, this.pace, (float) ((moved + turned) * TICKS_PER_SECOND));
         this.stepsBefore = this.steps;
-        this.steps += isWalking() ? Mth.clamp(visibleSpeed() / DRAWN_SPEED, 0.5F, FASTEST_STEPS) : 1.0F;
+        this.steps += isWalking() ? Mth.clamp(speedOfFeet() / drawnSpeed(), 0.5F, FASTEST_STEPS) : 1.0F;
     }
 
     /** A crab or a starfish is as wide in all directions, because its legs reach as far to the sides as it is long with its claws. */
@@ -260,7 +276,18 @@ public abstract class WildWalker extends WildAnimal
 
     private boolean isWalking()
     {
-        return visibleSpeed() > STANDING;
+        return !biology().body().hasTubeFeet() && speedOfFeet() > (creeps() ? STANDING_OF_CREEPING * drawnSpeed() : STANDING);
+    }
+
+    private float speedOfFeet()
+    {
+        return creeps() ? this.pace : visibleSpeed();
+    }
+
+    /** The steps of a creeping animal would take forever at the speed of a crab, so they are drawn for its own. */
+    private float drawnSpeed()
+    {
+        return creeps() ? (float) biology().cruiseSpeed() : DRAWN_SPEED;
     }
 
     @Override
@@ -273,7 +300,7 @@ public abstract class WildWalker extends WildAnimal
     public String currentAnimation()
     {
         String movement;
-        if (isInBook() || creeps())
+        if (isInBook() || biology().body().hasTubeFeet())
             movement = "idle";
         else if (posture() == Posture.WITHDRAWN)
             movement = "hide";

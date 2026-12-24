@@ -29,8 +29,8 @@ class PlaybackTest
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod");
     /** They have no other movement than to feel about, with arms, spines or feelers. */
-    private static final Set<String> CREEPERS = Set.of("giant_antarctic_sea_spider", "red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin",
-        "antarctic_sea_urchin", "tubular_sea_cucumber");
+    private static final Set<String> CREEPERS = Set.of("red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "antarctic_sea_urchin",
+        "tubular_sea_cucumber");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
@@ -131,6 +131,9 @@ class PlaybackTest
     {
         if (CREEPERS.contains(species))
             return List.of("idle");
+        // Nothing hunts it, so that it never struggles.
+        if (species.equals("giant_antarctic_sea_spider"))
+            return List.of("idle", "walk");
         if (CRAWLERS.contains(species))
             return List.of("idle", "walk", "flop");
         if (WALKERS.contains(species))

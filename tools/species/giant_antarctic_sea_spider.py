@@ -452,28 +452,50 @@ def share(phase, start, end):
 STEPS = {"leg_right_2": (0.03, 0.31, 0.060, 0.030), "leg_left_4": (0.35, 0.62, 0.050, -0.026), "leg_left_1": (0.66, 0.96, 0.070, 0.034)}
 
 
-def animations():
-    """The body sways on its standing feet, three legs are lifted one after another and set down where they stood."""
+# Eight legs, each lifted once in a walking cycle. The wave runs from back to front on either side, but as in living ones it is not regular.
+CYCLE = 16.0                # seconds
+SPEED = 0.013               # spans in a second, which is the cruise speed in its FishBiology
+SWING = 0.24                # part of the cycle in which a foot is in the water
+HIGH = 0.055
+LIFTS = {"leg_right_4": 0.02, "leg_right_3": 0.27, "leg_right_2": 0.50, "leg_right_1": 0.77,
+         "leg_left_4": 0.41, "leg_left_3": 0.64, "leg_left_2": 0.91, "leg_left_1": 0.13}
+
+
+def standing(leg, phase):
+    """Where a foot is in `idle`, and how far it is curled: three legs are lifted one after another and set down where they stood."""
+    if leg.name not in STEPS:
+        return leg.foot, 0.0
+    start, end, high, ahead = STEPS[leg.name]
+    t = share(phase, start, end)
+    lift = np.sin(np.pi * t) ** 2
+    # Curled the other way, that is stretched, so that no gap opens on the outer side of the knee.
+    return leg.foot + SPAN * np.array([-leg.side * 0.012 * lift, high * lift, -ahead * np.sin(2 * np.pi * t) * lift ** 0.5]), -9 * lift
+
+
+def walking(leg, phase):
+    """The same in `walk`. On the ground a foot goes back exactly as fast as the animal goes ahead, so that it does not slide."""
+    stride = SPEED * CYCLE * (1 - SWING)
+    t = (phase - LIFTS[leg.name]) % 1.0
+    if t >= SWING:
+        return leg.foot + SPAN * np.array([0, 0, stride * ((t - SWING) / (1 - SWING) - 0.5)]), 0.0
+    t /= SWING
+    lift = np.sin(np.pi * t) ** 2
+    ahead = 0.5 - t * t * (3 - 2 * t)
+    return leg.foot + SPAN * np.array([-leg.side * 0.010 * lift, HIGH * lift, stride * ahead]), -9 * lift
+
+
+def movement(clip, feet, shift, tilt):
+    """The body moves by `shift` and turns by `tilt`, the feet are where `feet` says, and the joints follow."""
     scale = scale_of_legs()
     legs, middle = [Leg(key, scale) for key in LEGS], scale * SPAN * spine(0)
-    clip = animkit.Clip(8.0, 80)
     cache = {}
-
-    def shift(phase):
-        return SPAN * np.array([0.0060 * sine(phase), 0.0045 * sine(phase, 2, 50), 0.0050 * sine(phase, 1, 100)])
 
     def pose(phase):
         if phase not in cache:
-            turn = about((1, 0, 0), 1.3 * sine(phase, 1, 60)) @ about((0, 0, 1), 1.2 * sine(phase, 1, 150))
+            turn = tilt(phase)
             result = {"body": turn}
             for leg in legs:
-                foot, curl = leg.foot.copy(), 0.0
-                if leg.name in STEPS:
-                    start, end, high, ahead = STEPS[leg.name]
-                    t = share(phase, start, end)
-                    lift = np.sin(np.pi * t) ** 2
-                    foot = foot + SPAN * np.array([-leg.side * 0.012 * lift, high * lift, -ahead * np.sin(2 * np.pi * t) * lift ** 0.5])
-                    curl = -9 * lift  # stretched, so that no gap opens on the outer side of the knee
+                foot, curl = feet(leg, phase)
                 hip = middle + shift(phase) + turn @ (leg.hip - middle)
                 thigh, shin, tip = leg.solve(hip, foot, curl)
                 result[leg.name], result[f"{leg.name}_mid"], result[f"{leg.name}_tip"] = turn.T @ thigh, thigh.T @ shin, shin.T @ tip
@@ -482,13 +504,29 @@ def animations():
     clip.track("body", "position", lambda phase: shift(phase) * (-1, 1, 1))
     for bone in pose(0.0):
         clip.rotate(bone, lambda phase, b=bone: angles(pose(phase)[b]))
-    clip.rotate("proboscis", lambda p: (1.6 * sine(p, 1, 30), 2.4 * sine(p, 1, 110), 0))
+    return clip
+
+
+def feelers(clip, n):
+    """Proboscis, palps and ovigers, `n` times in the clip."""
+    clip.rotate("proboscis", lambda p: (1.6 * sine(p, n, 30), 2.4 * sine(p, n, 110), 0))
     for name, side in SIDES.items():
         lag = 100 * (side > 0)
-        clip.rotate(f"palp_{name}", lambda p, g=lag: (3.5 * sine(p, 2, g) - 2.0, 6 * sine(p, 1, g + 40), 0))
-        clip.rotate(f"palp_{name}_tip", lambda p, g=lag: (7 * sine(p, 2, g + 60) - 4.5, 7 * sine(p, 1, g + 80), 0))
-        clip.rotate(f"oviger_{name}", lambda p, g=lag: (3 * sine(p, 1, g), 0, 2 * sine(p, 1, g + 70)))
-    return {"idle": clip}
+        clip.rotate(f"palp_{name}", lambda p, g=lag: (3.5 * sine(p, 2 * n, g) - 2.0, 6 * sine(p, n, g + 40), 0))
+        clip.rotate(f"palp_{name}_tip", lambda p, g=lag: (7 * sine(p, 2 * n, g + 60) - 4.5, 7 * sine(p, n, g + 80), 0))
+        clip.rotate(f"oviger_{name}", lambda p, g=lag: (3 * sine(p, n, g), 0, 2 * sine(p, n, g + 70)))
+    return clip
+
+
+def animations():
+    """In `idle` the body sways on its standing feet, in `walk` it goes ahead on them."""
+    idle = movement(animkit.Clip(8.0, 80), standing,
+                    lambda p: SPAN * np.array([0.0060 * sine(p), 0.0045 * sine(p, 2, 50), 0.0050 * sine(p, 1, 100)]),
+                    lambda p: about((1, 0, 0), 1.3 * sine(p, 1, 60)) @ about((0, 0, 1), 1.2 * sine(p, 1, 150)))
+    walk = movement(animkit.Clip(CYCLE, 100), walking,
+                    lambda p: SPAN * np.array([0.0060 * sine(p, 1, 40), 0.0040 * sine(p, 2, 50), 0]),
+                    lambda p: about((1, 0, 0), 1.0 * sine(p, 2, 60)) @ about((0, 0, 1), 1.2 * sine(p, 1, 150)))
+    return {"idle": feelers(idle, 1), "walk": feelers(walk, 2)}
 
 
 def report(model):

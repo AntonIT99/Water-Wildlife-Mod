@@ -3371,9 +3371,10 @@ public class MoreSpecies
 
     /**
      * Legs to about 25 cm across; the 51 cm some articles give are not confirmed, and 70 cm belong to another species. From 3 to 5000 m.
-     * Eats sea anemones, jellyfish and other soft animals through its snout. Weight, usual and smallest size and speeds are estimates. The sexes look alike.
+     * Eats sea anemones, jellyfish and other soft animals through its snout. Antarctic sea spiders, this genus among them, walk
+     * 0.5 to 2 mm in a second; here it does the latter. Weight, usual and smallest size and the greatest speed are estimates. The sexes look alike.
      */
-    public static final FishBiology GIANT_ANTARCTIC_SEA_SPIDER = new FishBiology("Colossendeis megalonyx", 20.0, 15.0, 6.0, 25.0, 0.0003, 3.0, 0.02, 0.05, 0.0, 1, Activity.DAY_AND_NIGHT,
+    public static final FishBiology GIANT_ANTARCTIC_SEA_SPIDER = new FishBiology("Colossendeis megalonyx", 20.0, 15.0, 6.0, 25.0, 0.0003, 3.0, 0.013, 0.05, 0.0, 1, Activity.DAY_AND_NIGHT,
         SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 1.0, 0.13, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SPIDER);
 
     /** All kinds of ground around Antarctica. How plentiful it is, is an estimate. */

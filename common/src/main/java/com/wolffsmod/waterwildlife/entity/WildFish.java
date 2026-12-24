@@ -37,6 +37,7 @@ import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SleepGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SpitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.StarfishGoal;
 import com.wolffsmod.waterwildlife.entity.ai.Waterfall;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import org.jetbrains.annotations.Nullable;
@@ -161,6 +162,8 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(3, new CleanGoal(this));
         else if (hasUseForCleaners())
             this.goalSelector.addGoal(3, new PoseGoal(this));
+        if (species().feedsOnStarfish())
+            this.goalSelector.addGoal(3, new StarfishGoal(this));
         // Goals are made before the fields of this class are set.
         if (biology().cling() != null)
             this.goalSelector.addGoal(3, new ClingGoal(this));

@@ -43,6 +43,18 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
             && (this.notes.food().isEmpty() || this.notes.food().contains(Food.FISH) || this.notes.food().contains(Food.CEPHALOPODS));
     }
 
+    /** Whether it lives on starfish that it does not swallow but feeds on. Those that hunt have their {@link com.wolffsmod.waterwildlife.biology.Hunting}. */
+    public boolean feedsOnStarfish()
+    {
+        return this.biology.hunting() == null && this.notes.food().contains(Food.STARFISH);
+    }
+
+    /** Whether it feeds on this one: a starfish of its own waters. It would not know those of other seas, with which a player may keep it. */
+    public boolean feedsOnStarfish(WildSpecies other)
+    {
+        return feedsOnStarfish() && other.biology.body() == BodyPlan.STARFISH && !Collections.disjoint(this.habitat.realms(), other.habitat.realms());
+    }
+
     /** Whether one of this length, in cm, takes one of the other species and that length as food. */
     public boolean eats(double length, WildSpecies prey, double preyLength)
     {

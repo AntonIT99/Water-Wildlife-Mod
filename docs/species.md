@@ -457,7 +457,7 @@
 | Red sea urchin, *Mesocentrotus franciscanus* | Kelp and rocks on cold and temperate coasts of the eastern Pacific | 4–14 cm without spines, rarely to 18, mostly around 9 | In groups of up to five. Its spines hurt bare feet |
 | Antarctic sea urchin, *Sterechinus neumayeri* | Seabed of the icy and cold Southern Ocean | 2–7 cm without spines, mostly around 3.5 | In groups of up to five. Its spines hurt bare feet |
 | Tubular sea cucumber, *Holothuria tubulosa* | Sand and seagrass on temperate and lukewarm coasts of Europe | 12–30 cm, mostly around 22 | Alone or in twos and threes |
-| Crown-of-thorns starfish, *Acanthaster planci* | Coral reefs of tropical seas | 12–45 cm, rarely to 70, mostly around 30 | Alone or in twos |
+| Crown-of-thorns starfish, *Acanthaster planci* | Coral reefs of tropical seas | 12–45 cm, rarely to 70, mostly around 30 | Alone or in twos. Only harlequin shrimps feed on it |
 | Atlantic horseshoe crab, *Limulus polyphemus* | Sandy coasts and seas of temperate to warm climates in the western Atlantic | 20–60 cm with the tail spine, mostly around 42 | Alone or in twos and threes |
 | Common hermit crab, *Pagurus bernhardus* | Coasts and seas of icy to temperate climates in Europe | 1–3.5 cm of carapace, rarely to 4.5, mostly around 2.3; its shell is three times as long | Alone or in twos and threes |
 | Snow crab, *Chionoecetes opilio* | Soft ground of icy and cold northern seas | 4–14 cm of width, rarely to 16.5, mostly around 9 | Alone or in twos and threes |
@@ -508,7 +508,7 @@
 | Peacock mantis shrimp, *Odontodactylus scyllarus* | Sand and rubble beside reefs of the tropical Indo-Pacific | 5–17 cm, mostly around 12 | Alone |
 | Skunk cleaner shrimp, *Lysmata amboinensis* | Ledges of coral reefs in the Indo-Pacific and the Red Sea | 2.5–6 cm, mostly around 5 | In pairs |
 | Banded coral shrimp, *Stenopus hispidus* | Crevices of coral reefs in the Indo-Pacific, the Red Sea and the western Atlantic | 2.5–6.2 cm, mostly around 5 | In pairs |
-| Harlequin shrimp, *Hymenocera picta* | Coral reefs from the Red Sea to the eastern Pacific | 2–5 cm, mostly around 4 | In pairs |
+| Harlequin shrimp, *Hymenocera picta* | Coral reefs from the Red Sea to the eastern Pacific | 2–5 cm, mostly around 4 | In pairs; now and then feeds on a crown-of-thorns starfish |
 | Giant tiger prawn, *Penaeus monodon* | Soft ground of warm coasts and river mouths in the Indo-Pacific | 10–33 cm, rarely to 36, mostly around 22 | Alone or up to four |
 | Brown shrimp, *Crangon crangon* | Sandy shallows and river mouths of Europe | 2.5–8.5 cm, rarely to 9.5, mostly around 5 | Small groups |
 | Norway lobster, *Nephrops norvegicus* | Soft ground of cool to temperate seas of Europe | 7–24 cm, rarely to 25, mostly around 15 | Alone or in twos |
@@ -516,7 +516,7 @@
 | Japanese spider crab, *Macrocheira kaempferi* | Deep cool seas off Japan | 10–30 cm of width, rarely to 38, mostly around 25, with legs up to 3.7 m across | Alone or in twos |
 | Red king crab, *Paralithodes camtschaticus* | Soft ground of icy and cold seas of the northern Pacific | 7–22 cm of width, rarely to 28, mostly around 15 | Alone or up to four |
 | Blue crab, *Callinectes sapidus* | Coasts and river mouths of the western Atlantic | 6–21 cm of width, rarely to 27, mostly around 14 | Alone or in twos |
-| Giant Antarctic sea spider, *Colossendeis megalonyx* | All ground of the Southern Ocean | 6–25 cm across the legs, mostly around 15 | Alone or in twos |
+| Giant Antarctic sea spider, *Colossendeis megalonyx* | All ground of the Southern Ocean | 6–25 cm across the legs, mostly around 15 | Alone or in twos; walks on eight long legs, 2 mm in a second |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

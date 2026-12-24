@@ -1148,6 +1148,8 @@ class FishBiologyTest
             assertTrue(cleaner.cleans() && !cleaner.body().digs());
         assertTrue(Species.BLUE_CRAB.body().isCrustacean() && !Species.BLUE_CRAB.body().walksOnLand());
         assertTrue(Species.GIANT_ANTARCTIC_SEA_SPIDER.body().creeps() && !Species.GIANT_ANTARCTIC_SEA_SPIDER.body().isCrustacean());
+        assertTrue(Species.GIANT_ANTARCTIC_SEA_SPIDER.body().gait() == Gait.AHEAD && !Species.GIANT_ANTARCTIC_SEA_SPIDER.body().hasTubeFeet());
+        assertTrue(Species.TUBULAR_SEA_CUCUMBER.body().hasTubeFeet());
     }
 
     /** Weights follow the length-weight relationships of FishBase. */

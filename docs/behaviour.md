@@ -155,8 +155,9 @@ raise their claws at one who stays close (`ScuttleGoal`). They need no air and d
 direction without turning. Only a `CRAB` whose habitat has a `COAST` goes ashore (`WildSpecies.goesAshore`); a snow crab and all other plans stay under water.
 
 - `STARFISH`, `URCHIN` and `SEA_CUCUMBER` creep (`BodyPlan.creeps`): they flee from nobody. They cover less in a tick than vanilla moves anything, so
-  `WildWalker.travel` saves their steps up. Nothing hunts starfish and sea cucumbers. With `venom`, a starfish pricks whoever steps on it or grabs it.
-- A `SEA_SPIDER` creeps too, on eight long legs. Its length is their span, it is hard to the touch, and nothing hunts it.
+  `WildWalker.travel` saves their steps up. No hunter takes starfish and sea cucumbers. With `venom`, a starfish pricks whoever steps on it or grabs it.
+- A `SEA_SPIDER` creeps too, on eight long legs. Its length is their span, it is hard to the touch, and nothing hunts it. Its movement `walk` is drawn for its cruise
+  speed, so `SPEED` in its generator has to be the same as in its `FishBiology`. `WildWalker` takes the average speed of its feet, turning included, for each step is tiny.
 - `HORSESHOE_CRAB` and `ISOPOD` run from players as crabs do, but have no claws to raise.
 - A `HERMIT_CRAB` stays where it is and draws back into its shell (`WithdrawGoal`, movement `hide`). It looks out again three to ten seconds after the danger is over.
 
@@ -231,6 +232,10 @@ lets it go when that takes it more than three body lengths from its leader.
 How long a meal lasts follows from both weights and the daily ration: a roach of 18 cm keeps a pike of
 60 cm for two and a half days. Hunger is saved with the animal and only runs while it is loaded. A new hunter
 starts as one that has eaten within the last day. No meal lasts less than two minutes, or a school of dolphins would empty the sea around a player.
+
+A species without `Hunting` whose `FieldNotes` name `STARFISH`, so far the harlequin shrimp, feeds on starfish that share a realm with it (`entity/ai/StarfishGoal`). A hungry
+one walks up to a starfish within 6 blocks and stays at it for a minute, in which the starfish keeps still. That costs the starfish a third of its health, which does not heal, so that it dies of the third
+meal. Others of its kind within 2 blocks share it. A shrimp feeds every three days at most and leaves kept starfish alone. Whoever drives it off saves the starfish. `feeding.shrimpsEatStarfish` in the config turns it off.
 
 Named fish and those with `PersistenceRequired` are never prey. Players and vanilla fish are not either, and
 eaten fish leave no drops.

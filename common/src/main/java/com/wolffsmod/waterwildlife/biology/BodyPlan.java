@@ -89,7 +89,7 @@ public enum BodyPlan
     SEA_SLUG(1.0, 0.0),
     /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
     STARFISH(1.0, 0.0),
-    /** Its length is the span of its eight legs, between which hangs next to no body. It stalks so slowly that it goes in any direction without turning, and has nothing on it to eat. */
+    /** Its length is the span of its eight legs, between which hangs next to no body. It stalks along so slowly that nothing frightens it, and has nothing on it to eat. */
     SEA_SPIDER(1.0, 0.0),
     /** Its length is the width of its shell without the spines, as urchins are measured. It creeps as a starfish does, and few know how to open it. */
     URCHIN(1.5, 0.0),
@@ -191,7 +191,13 @@ public enum BodyPlan
     /** Whether it moves so slowly that one hardly sees it, most on tube feet. It has no eyes for what comes near, and could not get away. */
     public boolean creeps()
     {
-        return this == STARFISH || this == SEA_SPIDER || this == URCHIN || this == SEA_CUCUMBER;
+        return hasTubeFeet() || this == SEA_SPIDER;
+    }
+
+    /** Whether its feet are too small for its steps to be seen. */
+    public boolean hasTubeFeet()
+    {
+        return this == STARFISH || this == URCHIN || this == SEA_CUCUMBER;
     }
 
     /** Whether spines without venom cover it all round, so that it hurts to step on it. */
@@ -205,8 +211,8 @@ public enum BodyPlan
     {
         return switch (this)
         {
-            case STARFISH, URCHIN, SEA_SPIDER -> Gait.ANY;
-            case SEA_CUCUMBER, HORSESHOE_CRAB, HERMIT_CRAB, ISOPOD -> Gait.AHEAD;
+            case STARFISH, URCHIN -> Gait.ANY;
+            case SEA_CUCUMBER, SEA_SPIDER, HORSESHOE_CRAB, HERMIT_CRAB, ISOPOD -> Gait.AHEAD;
             default -> Gait.SIDEWAYS;
         };
     }

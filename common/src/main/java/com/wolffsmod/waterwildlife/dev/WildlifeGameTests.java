@@ -18,6 +18,7 @@ import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
+import com.wolffsmod.waterwildlife.entity.ai.StarfishGoal;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
@@ -1393,6 +1394,26 @@ public final class WildlifeGameTests
             pike.setNoActionTime(0);
         });
         helper.succeedWhen(() -> helper.assertTrue(cleaner.isAlive() && pike.isClean(), "The cleaner lives: " + cleaner.isAlive() + ", the pike has come: " + (pike.cleaner() != null)));
+    }
+
+    /** Of two starfish it takes the one of its own reefs, though the other is nearer. It has no other goals, for by day it would rest. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
+    public static void aHarlequinShrimpFeedsOnAStarfish(GameTestHelper helper)
+    {
+        fill(helper);
+        WildFish shrimp = (WildFish) add(helper.getLevel(), species("harlequin_shrimp"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 4.0);
+        WildAnimal own = add(helper.getLevel(), species("crown_of_thorns_starfish"), helper.absoluteVec(new Vec3(11.1, 2.0, 10.5)), 30.0);
+        WildAnimal strange = add(helper.getLevel(), species("red_starfish"), helper.absoluteVec(new Vec3(10.2, 2.0, 10.5)), 15.0);
+        for (WildAnimal animal : List.of(shrimp, own, strange))
+            animal.goalSelector.removeAllGoals(goal -> true);
+        shrimp.goalSelector.addGoal(3, new StarfishGoal(shrimp));
+        helper.onEachTick(() -> shrimp.setNoActionTime(0));
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(!shrimp.isHungry(), "The shrimp is " + shrimp.distanceTo(own) + " blocks away");
+            helper.assertTrue(own.isAlive() && own.getHealth() < own.getMaxHealth(), "The starfish has " + own.getHealth() + " of " + own.getMaxHealth());
+            helper.assertTrue(strange.getHealth() == strange.getMaxHealth(), "It fed on a starfish of another sea");
+        });
     }
 
     /** It finds the shark by itself and is carried by it. The shark is one that never rests, for there is no room below one on the ground. */

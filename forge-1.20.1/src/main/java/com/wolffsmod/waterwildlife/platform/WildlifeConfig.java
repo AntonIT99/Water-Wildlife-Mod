@@ -43,6 +43,7 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.BooleanValue ANIMALS_ESCORT;
     private static final ForgeConfigSpec.DoubleValue HOST_HARM;
     private static final ForgeConfigSpec.IntValue MOST_PER_ANIMAL;
+    private static final ForgeConfigSpec.BooleanValue SHRIMPS_EAT_STARFISH;
 
     private static final ForgeConfigSpec.BooleanValue SHOW_REGION;
     private static final ForgeConfigSpec.BooleanValue CALM_TANKS;
@@ -146,6 +147,9 @@ public final class WildlifeConfig
         builder.pop();
         builder.comment("Pilot fish swim along with large sharks, rays and turtles, which leave them alone.").push("escorting");
         ANIMALS_ESCORT = builder.comment("If false, they only swim about in their shoals.").define("enabled", true);
+        builder.pop();
+        builder.push("feeding");
+        SHRIMPS_EAT_STARFISH = builder.comment("Let harlequin shrimps feed on wild starfish of their reefs now and then. A starfish dies only after several meals.").define("shrimpsEatStarfish", true);
         builder.pop();
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
@@ -308,6 +312,11 @@ public final class WildlifeConfig
     public static int mostPerAnimal()
     {
         return MOST_PER_ANIMAL.get();
+    }
+
+    public static boolean shrimpsEatStarfish()
+    {
+        return SHRIMPS_EAT_STARFISH.get();
     }
 
     public static boolean showRegion()

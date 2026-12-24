@@ -722,6 +722,13 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         this.keeping.feed();
     }
 
+    /** After a meal that is no whole animal. */
+    public void fill(int ticks)
+    {
+        this.satedTicks = ticks;
+        this.keeping.feed();
+    }
+
     /** Whether a hunter has it in its mouth. */
     public boolean isCaught()
     {

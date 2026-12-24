@@ -29,6 +29,7 @@
 | `holdingOn.lampreyHarm` | `1.0` | What a meal of a lamprey costs the fish, in half hearts. It never takes a fish below half its health, and leaves kept ones alone. |
 | `holdingOn.mostPerAnimal` | `2` | So many may hold on to one animal at once, 1 to 3. |
 | `escorting.enabled` | `true` | Pilot fish swim along with large sharks, rays and turtles. If `false`, they only swim about in their shoals. |
+| `feeding.shrimpsEatStarfish` | `true` | Harlequin shrimps feed on wild starfish of their reefs now and then. A starfish dies only after several meals. |
 | `diving.airSupply` | `1.0` | How long the air in a tank lasts. `2` is twice as long, `0` is for ever. |
 | `diving.depthInfluence` | `1.0` | How much faster air is used up in the depth. `0` is not at all. |
 | `diving.shynessInfluence` | `1.0` | How much speed, bubbles and overfishing change the distance at which animals flee. `0` is not at all. |

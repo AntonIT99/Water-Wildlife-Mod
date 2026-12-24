@@ -162,7 +162,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SAND_PRAWN`: `buried` besides (y = 0 is the ground, at some 70 % of the height of the body).
 - `BodyPlan.SWIMMING_CRAB` with `SwimStyle.CRAWLING`: a fish, not a `WildWalker`, measured by the width of its shell. `crawl`, `swim` and `dart` turn the root by 90°, so that one side
   leads; `idle`, `rest`, `threat` and `flop` look ahead. It goes into `CRABS`. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
-- `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`). The same goes for a `SEA_SPIDER`, measured by the span of its legs.
+- `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`). A `SEA_SPIDER`, measured by the span of its legs, needs `walk` too, drawn for its cruise speed.
 - `BodyPlan.HORSESHOE_CRAB`, `ISOPOD` and `HERMIT_CRAB`, with `base = "WildWalker"`: `idle`, `walk` (head first, for exactly 1.0 lengths per second) and
   `flop`; a hermit crab also `hide`, drawn back into its shell (`CRAWLERS`). `BodyPlan` says what counts as their length and what they turn about.
 - `BodyPlan.SCALLOP` with `SwimStyle.RESTING`: `idle` on the bottom, `swim` and `dart` clapping, `flop` lying still (`SCALLOPS`).
