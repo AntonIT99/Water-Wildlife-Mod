@@ -31,7 +31,7 @@ LENGTH = 0.96
 UNIT = LENGTH / 100     # one percent of the fish
 DENSITY = 3.2           # texels per percent, so a texel is a fifth of a millimetre of fish
 EYE_DENSITY = 4.4
-SNOUT = 29.9            # height of the tip of the lower jaw, which puts the belly at y = 0.2
+SNOUT = 14.3            # height of the tip of the lower jaw, which puts the belly at y = 0.05: higher, it would leave its box
 MIDDLE = SNOUT + 0.4    # height about which the whole fish turns
 
 

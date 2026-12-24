@@ -2121,7 +2121,7 @@ public class MoreSpecies
      * sexes is known.
      */
     public static final FishBiology SUNBLEAK = new FishBiology("Leucaspius delineatus", 6.0, 5.5, 2.5, 8.0, 0.00724, 3.13, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
-        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.105, 0.31, FishBiology.ONE_COLOUR, null).withGiants(9.0);
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.105, 0.154, FishBiology.ONE_COLOUR, null).withGiants(9.0);
 
     /** Ponds, oxbows and weedy still waters from the lower Rhine eastward. How plentiful it is, is an estimate. */
     public static final Habitat SUNBLEAK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.2), 0.75, 0.25, 0.9, 12, 1, 0.1, 2.0, 6, 16)
@@ -2135,7 +2135,7 @@ public class MoreSpecies
      * estimates. The sexes look alike.
      */
     public static final FishBiology SCHNEIDER = new FishBiology("Alburnoides bipunctatus", 10.0, 9.0, 4.0, 13.0, 0.00708, 3.14, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
-        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.106, 0.255, FishBiology.ONE_COLOUR, null);
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.106, 0.161, FishBiology.ONE_COLOUR, null);
 
     /** Clear, flowing water over sand, gravel and stones, from France to the Black Sea. How plentiful it is, is an estimate. */
     public static final Habitat SCHNEIDER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.75, 0.2, 0.85, 40, 1, 0.3, 4.0, 5, 12).nativeTo(Realm.EUROPE).over(Ground.ROCK);

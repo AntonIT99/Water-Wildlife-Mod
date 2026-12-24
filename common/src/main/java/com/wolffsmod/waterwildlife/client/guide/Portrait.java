@@ -51,6 +51,8 @@ final class Portrait
     private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6);
     /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
     private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
+    /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
+    private static final Map<String, Double> SAILS = Map.of("Callionymus lyra", 0.55);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
@@ -223,7 +225,7 @@ final class Portrait
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
             case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
             case PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
-            default -> fish.getBbHeight() + hanging(fish);
+            default -> fish.getBbHeight() + hanging(fish) + rising(fish);
         };
         return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
     }
@@ -261,6 +263,13 @@ final class Portrait
         return fish instanceof WildJellyfish jellyfish ? Math.min(jellyfish.tentacleReach(), DRAWN_IN * fish.lengthInBlocks()) : 0.0;
     }
 
+    /** What of the picture stands above the body itself, in blocks. */
+    private static double rising(WildAnimal fish)
+    {
+        double sail = fish.isMale() ? SAILS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
+        return Math.max(0.0, sail * fish.lengthInBlocks() - fish.getBbHeight());
+    }
+
     private static float tip(WildAnimal fish)
     {
         return switch (fish.biology().body())
@@ -290,7 +299,7 @@ final class Portrait
         pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
         Vec3 toMiddle = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((behind(fish) - ahead(fish)) / 2.0);
         pose.translate(toMiddle.x, 0.0, toMiddle.z);
-        pose.translate(0.0, (hanging(fish) - fish.getBbHeight()) / 2.0, 0.0);
+        pose.translate(0.0, (hanging(fish) - rising(fish) - fish.getBbHeight()) / 2.0, 0.0);
 
         graphics.flush();
         RenderSystem.setShaderLights(LIGHT, SECOND_LIGHT);

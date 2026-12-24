@@ -900,16 +900,16 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<AntarcticSeaStar>> ANTARCTIC_SEA_STAR = fish("antarctic_sea_star", AntarcticSeaStar::new, 0.07F, 0.01F);
     public static final Supplier<EntityType<Ide>> IDE = fish("ide", Ide::new, 0.26F, 0.12F);
     public static final Supplier<EntityType<SpinedLoach>> SPINED_LOACH = fish("spined_loach", SpinedLoach::new, 0.07F, 0.02F);
-    public static final Supplier<EntityType<Sunbleak>> SUNBLEAK = fish("sunbleak", Sunbleak::new, 0.04F, 0.01F);
+    public static final Supplier<EntityType<Sunbleak>> SUNBLEAK = fish("sunbleak", Sunbleak::new, 0.04F, 0.02F);
     public static final Supplier<EntityType<Schneider>> SCHNEIDER = fish("schneider", Schneider::new, 0.07F, 0.03F);
     public static final Supplier<EntityType<AllisShad>> ALLIS_SHAD = fish("allis_shad", AllisShad::new, 0.33F, 0.14F);
-    public static final Supplier<EntityType<GreatCrestedNewt>> GREAT_CRESTED_NEWT = fish("great_crested_newt", GreatCrestedNewt::new, 0.10F, 0.03F);
-    public static final Supplier<EntityType<EuropeanFlounder>> EUROPEAN_FLOUNDER = fish("european_flounder", EuropeanFlounder::new, 0.20F, 0.04F);
-    public static final Supplier<EntityType<EuropeanPilchard>> EUROPEAN_PILCHARD = fish("european_pilchard", EuropeanPilchard::new, 0.13F, 0.04F);
+    public static final Supplier<EntityType<GreatCrestedNewt>> GREAT_CRESTED_NEWT = fish("great_crested_newt", GreatCrestedNewt::new, 0.10F, 0.04F);
+    public static final Supplier<EntityType<EuropeanFlounder>> EUROPEAN_FLOUNDER = fish("european_flounder", EuropeanFlounder::new, 0.20F, 0.03F);
+    public static final Supplier<EntityType<EuropeanPilchard>> EUROPEAN_PILCHARD = fish("european_pilchard", EuropeanPilchard::new, 0.13F, 0.05F);
     public static final Supplier<EntityType<CommonDragonet>> COMMON_DRAGONET = fish("common_dragonet", CommonDragonet::new, 0.13F, 0.03F);
     public static final Supplier<EntityType<CommonPandora>> COMMON_PANDORA = fish("common_pandora", CommonPandora::new, 0.16F, 0.09F);
     public static final Supplier<EntityType<AtlanticStargazer>> ATLANTIC_STARGAZER = fish("atlantic_stargazer", AtlanticStargazer::new, 0.16F, 0.07F);
-    public static final Supplier<EntityType<HarbourPorpoise>> HARBOUR_PORPOISE = fish("harbour_porpoise", HarbourPorpoise::new, 0.31F, 0.36F);
+    public static final Supplier<EntityType<HarbourPorpoise>> HARBOUR_PORPOISE = fish("harbour_porpoise", HarbourPorpoise::new, 0.31F, 0.40F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),

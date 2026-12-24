@@ -6,7 +6,7 @@
 An adult of 10 cm total length at real size: 16 units to the block, so 1.6 units from the snout to the
 tips of the tail. Lengths `d` behind the tip of the snout and heights `h` above it are given in percent
 of the total length, as measured from photographs of two fish exactly from the side, a living one in a
-glass tank and a deeper, freshly dead one; the belly is at y = 0.2. The body is 23 % deep and 10.5 % wide,
+glass tank and a deeper, freshly dead one; the belly is at y = 0.05. The body is 23 % deep and 10.5 % wide,
 the pelvic fins stand at 37 %, the dorsal fin begins behind them at 45.5 %, and the anal fin under its end.
 
 Its mark is the lateral line: every scale of it bears a dark dot above and one below the pale pore, like a
@@ -30,7 +30,7 @@ LENGTH = 1.6
 U = LENGTH / 100            # one percent of the length
 DENSITY = 4.6 / U           # texels per unit: a texel is 0.2 mm of fish
 EYE_DENSITY = 7.6 / U
-SNOUT = 0.2 + 12.9 * U
+SNOUT = 0.05 + 12.9 * U
 
 
 def z(d):
