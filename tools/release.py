@@ -63,7 +63,8 @@ def changelog(version, text):
     found = re.search(rf'^## {re.escape(version)}[ \t]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
     if not found or not found[1].strip():
         raise Failure(f'CHANGELOG.md needs a heading "## {version}", with nothing after the number, and the notes below it.')
-    return found[1].strip() + '\n'
+    # The sites show a wrapped line as a line break, so each paragraph and each point becomes one line.
+    return re.sub(r'(?<!\n)\n[ ]*(?![\s*#|>-])', ' ', found[1].strip()) + '\n'
 
 
 class Jar:
