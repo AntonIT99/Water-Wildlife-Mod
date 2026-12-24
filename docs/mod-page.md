@@ -241,9 +241,9 @@ machines: just vanilla waters that feel alive.
 | Pacific cod, *Gadus macrocephalus* | Cold and frozen North Pacific | 22–100 cm, rarely to 119 |
 | Skinnycheek lanternfish, *Benthosema pterotum* | Deep Red Sea and Indo-Pacific | 2–7 cm |
 | Common jack mackerel, *Trachurus declivis* | Cool seas of southern Australia | 12–47 cm, rarely to 64 |
-| French angelfish, *Pomacanthus paru* | Warm reefs of the western Atlantic, in pairs | 12–41 cm |
+| French angelfish, *Pomacanthus paru* | Warm reefs of the western Atlantic, in pairs; the young have yellow bars | 5–41 cm |
 | Stoplight parrotfish, *Sparisoma viride* | Warm reefs of the western Atlantic, near the bottom, by day | 12–50 cm |
-| Atlantic blue tang, *Acanthurus coeruleus* | Lukewarm and warm reefs of the western Atlantic, in troops | 10–39 cm |
+| Atlantic blue tang, *Acanthurus coeruleus* | Lukewarm and warm reefs of the western Atlantic, in troops; the young are yellow | 4–39 cm |
 | Yellowtail snapper, *Ocyurus chrysurus* | Lukewarm and warm waters of the western Atlantic, in shoals above the reef | 14–65 cm |
 | Nassau grouper, *Epinephelus striatus* | Warm reefs of the western Atlantic, near the bottom | 20–95 cm |
 | Green moray, *Gymnothorax funebris* | Lukewarm and warm reefs of the western Atlantic, near the bottom, at night | 50–200 cm |

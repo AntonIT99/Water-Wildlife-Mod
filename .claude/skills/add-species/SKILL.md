@@ -70,6 +70,7 @@ Search the web for what is still missing. The code needs:
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
 | Whether male and female, or young and old, look different, and from what length | `maleLength`, with a texture `<name>_male.png`: a must where the difference is clear; all others get `ONE_COLOUR`. Are the males the smaller ones, as in the lumpfish: `.withSmallMales()` |
+| Whether the young have quite other colours, and until what length | `.withYoungColours(until, shortest, oneIn)`, with a texture `<name>_young.png`; see README |
 | Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
 | Swims about, never stops because it breathes by swimming (`ROVING`, for large sharks), hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
@@ -265,6 +266,7 @@ running shows the old build, and that has cost hours.
   should stay together.
 - **Hitbox:** the `hitboxes` picture of `look.py` shows three headings. Snout and tail should be inside, with
   little empty water beside the fish; at 45 degrees a box along the axes cannot be tight.
+- **Young:** a species `withYoungColours` gets pictures `young_…`: the change, one close by and some among the others.
 - **Tentacles:** an animal `withTentacles` gets a picture `whole` that shows them to their ends.
 - **Field guide:** the `guide` picture shows its pages as caught, in English. The animal has to fit its frame. The
   climate, waters and coloured parts of the map have to be right, for they come from the `Habitat`. A body plan far from a fish may need another

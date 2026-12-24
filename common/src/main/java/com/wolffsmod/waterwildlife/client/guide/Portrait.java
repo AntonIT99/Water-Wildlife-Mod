@@ -25,7 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** A living picture of a species, both sexes if they look different, or else its rare colours beside the usual one: the real model, swimming on the spot, or no more than its outline. */
+/**
+ * A living picture of a species, both sexes if they look different, or else its rare colours or a young one beside the usual one: the real model, swimming on the spot, or no more than its outline.
+ */
 final class Portrait
 {
     /** Side on, so that the whole fish shows, but turning a little to either side, so that its body does. */
@@ -59,7 +61,7 @@ final class Portrait
     private static final Component MALE = Component.literal("\u2642");
 
     private final WildSpecies species;
-    /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour. */
+    /** One, or a female and a male of a species whose sexes look different, or one of the usual and one of a rare colour, or an old and a young one. */
     private final List<WildAnimal> fish = new ArrayList<>();
     private final boolean outline;
     /** 0 if the two are no pair, which then have no signs. */
@@ -80,6 +82,8 @@ final class Portrait
             rare.setVariant(biology.variants().get(0));
             this.fish.add(rare);
         }
+        else if (!outline && biology.hasYoungColours())
+            this.fish.add(create(level, biology.youngExample()));
         this.signWidth = biology.hasMaleColours() ? SIGN_WIDTH : 0;
     }
 

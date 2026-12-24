@@ -40,7 +40,7 @@ class Bone:
 
 
 class Model:
-    def __init__(self, name, assets=ASSETS, far=False, male=False):
+    def __init__(self, name, assets=ASSETS, far=False, male=False, young=False):
         geometry = json.loads((assets / f"geo/entity/{name}.geo.json").read_text("utf-8"))["minecraft:geometry"][0]
         self.bones = {entry["name"]: Bone(entry) for entry in geometry["bones"]}
         # Each bone with a simpler version is drawn from near or from afar, as in the game.
@@ -53,7 +53,8 @@ class Model:
                 if bone in self.bones:
                     self.bones[bone].polys = []
         sex = "_male" if male and (assets / f"textures/entity/{name}_male.png").exists() else ""
-        self.texture = np.asarray(Image.open(assets / f"textures/entity/{name}{sex}.png").convert("RGBA"))
+        look = "_young" if young else sex
+        self.texture = np.asarray(Image.open(assets / f"textures/entity/{name}{look}.png").convert("RGBA"))
         size = geometry["description"]
         assert (size["texture_width"], size["texture_height"]) == self.texture.shape[1::-1], "texture size differs from the model's"
         path = assets / f"animations/entity/{name}.animation.json"
@@ -237,10 +238,11 @@ if __name__ == "__main__":
     parser.add_argument("--scale", type=float, default=260)
     parser.add_argument("--far", action="store_true", help="draw the simple version that is seen from afar")
     parser.add_argument("--male", action="store_true", help="draw the male, if males have bones or a texture of their own")
+    parser.add_argument("--young", action="store_true", help="draw a young one, if they have a texture of their own")
     parser.add_argument("--light", choices=["game", "flat", "dark"], default="game", help="with --view; in the dark only bones named *_glow keep their light")
     parser.add_argument("--only", choices=["stills", "strips"])
     args = parser.parse_args()
-    fish = Model(args.name, far=args.far, male=args.male)
+    fish = Model(args.name, far=args.far, male=args.male, young=args.young)
     target = Path(args.out)
     if args.view:
         render(fish, *args.view, animation=args.anim, time=args.time, scale=args.scale, light=args.light).save(target)

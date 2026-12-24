@@ -3160,10 +3160,11 @@ public final class Species
 
     /**
      * Lengths and length-weight relationship from FishBase, species 1118: commonly 28 cm, up to 41.1, mature at 23. Pairs seem to stay together for
-     * good and defend their part of the reef. Male and female look alike; the young, black with yellow bars, are not shown. Both speeds are estimates.
+     * good and defend their part of the reef. Male and female look alike; the young are black with yellow bars. No study gives the length at which they lose them:
+     * aquarists say 10 to 15 cm, so 12 is an estimate, as are both speeds and the share of young.
      */
     public static final FishBiology FRENCH_ANGELFISH = new FishBiology("Pomacanthus paru", 30.0, 28.0, 12.0, 41.1, 0.03715, 2.92, 0.7, 7.0, FishBiology.NEVER_SOLITARY, 2, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.158, 0.296, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.158, 0.296, FishBiology.ONE_COLOUR, null).withYoungColours(12.0, 5.0, 6);
 
     /** Shallow reefs from Florida to Brazil, 3 to 100 m deep, often near sea fans. How plentiful it is, is an estimate. */
     public static final Habitat FRENCH_ANGELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.25, WaterKind.SEA, 0.25), 0.75, 0.9, 1.5, 250, 3, 1.5, 50.0, 2, 2)
@@ -3187,11 +3188,11 @@ public final class Species
 
     /**
      * Lengths and length-weight relationship from FishBase, species 944: commonly 25 cm, up to 39, mature from 13. It eats only algae, alone, in small groups or
-     * in troops that overrun the patches of damselfish. Male and female look alike; the young, all yellow, are not shown. The usual length in
-     * the wild, speeds and shoal size are estimates.
+     * in troops that overrun the patches of damselfish. Male and female look alike; the young are yellow and mostly turn blue at 6 to 8 cm
+     * (Bell and Kramer 2000), some later. The usual length in the wild, speeds, shoal size and the share of young are estimates.
      */
     public static final FishBiology ATLANTIC_BLUE_TANG = new FishBiology("Acanthurus coeruleus", 25.0, 22.0, 10.0, 39.0, 0.0257, 2.96, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.119, 0.205, FishBiology.ONE_COLOUR, null);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.119, 0.205, FishBiology.ONE_COLOUR, null).withYoungColours(8.0, 4.0, 8);
 
     /** Reefs, seagrass and rock from New York and Bermuda to Brazil, 2 to 50 m deep and mostly above 18. How plentiful it is, is an estimate. */
     public static final Habitat ATLANTIC_BLUE_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.9, 0.7, 1.5, 200, 2, 1.0, 25.0, 4, 14)

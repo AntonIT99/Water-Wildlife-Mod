@@ -1,6 +1,6 @@
-"""French angelfish (Pomacanthus paru), adult: model, texture and animations.
+"""French angelfish (Pomacanthus paru), adult and young: model, textures and animations.
 
-    python tools/species/french_angelfish.py            writes the three asset files
+    python tools/species/french_angelfish.py            writes the asset files, with a second texture for the young
     python tools/species/french_angelfish.py --layout   writes a texture that shows the layout instead
 
 An adult of 30 cm total length at real size: 16 units to the block, so 4.8 units from the snout to the
@@ -638,12 +638,121 @@ def paint_pelvic(p, q, m):
     return colour, scalloped(m, 0.05)
 
 
-def paint(model, parts):
+# ---------------------------------------------------------------------------------------------
+# The young: velvet black with lemon-yellow bars, on the same model. The bars are outlines on the side view, (d, h),
+# measured from a photograph of a young fish exactly from the side, so they too run on over joints and fins.
+
+LEMON, LEMON_DEEP = (255, 247, 104), (232, 216, 70)
+BLUE, PALE_BLUE = (30, 92, 244), (112, 160, 226)
+# Each bar: its front edge downwards, then its hind edge upwards.
+FIRST_BAR = [(1.02, 1.30), (1.02, 1.05), (1.00, 0.85), (0.965, 0.60), (0.91, 0.30), (0.81, 0.00), (0.745, -0.20), (0.71, -0.40), (0.70, -0.60), (0.75, -0.80), (0.82, -1.15),
+             (1.05, -1.15), (1.02, -0.95), (1.01, -0.60), (1.00, -0.35), (1.03, -0.20), (1.08, 0.00), (1.14, 0.40), (1.17, 0.80), (1.16, 1.05), (1.14, 1.35)]
+SECOND_BAR = [(3.36, 1.85), (2.42, 1.85), (2.20, 1.630), (2.06, 1.450), (1.97, 1.20), (1.87, 0.80), (1.75, 0.40), (1.68, 0.00), (1.67, -0.60), (1.68, -1.30),
+              (2.05, -1.30), (1.99, -0.90), (1.95, -0.30), (1.96, 0.10), (2.03, 0.50), (2.11, 0.90), (2.21, 1.27), (2.36, 1.480), (2.60, 1.620), (2.90, 1.678), (3.20, 1.682), (3.36, 1.690)]
+THIRD_BAR = [(4.20, 1.360), (3.90, 1.325), (3.65, 1.235), (3.40, 1.050), (3.15, 0.750), (2.98, 0.450), (2.87, 0.20), (2.84, -0.10), (2.85, -0.45), (2.90, -0.70), (3.02, -0.880), (3.22, -1.020), (3.50, -1.115), (3.90, -1.170), (4.20, -1.180),
+             (4.20, -1.060), (3.90, -1.060), (3.60, -1.000), (3.36, -0.880), (3.19, -0.710), (3.09, -0.50), (3.04, -0.15), (3.07, 0.20), (3.16, 0.45), (3.30, 0.690), (3.50, 0.920), (3.75, 1.110), (3.95, 1.205), (4.20, 1.240)]
+
+
+def young_coat(d, h, stalk=False):
+    """Colour of the trunk and the scaled fins of a young one at a place of the side view, on the skin with the band round the `stalk`."""
+    soft = noise(d * 2.4, h * 2.4, 11) - 0.5
+    colour = ramp(h + 0.12 * soft, [-1.30, -0.80, 0.05, 0.80, 1.40, 1.75], [(23, 25, 36), (27, 30, 44), (35, 40, 57), (36, 41, 59), (31, 36, 52), (27, 30, 43)])
+    depth, side, number = scales(d, h)
+    colour = colour * (0.92 + 0.14 * step(0.090, 0.030, depth))[..., None]        # the scales only just show in the velvet
+    colour = mix(colour, (74, 72, 50), step(3.75, 4.40, d) * (h > 1.25))          # the thread stays dull
+    for bar in (FIRST_BAR, SECOND_BAR, THIRD_BAR):
+        colour = np.where(within(d, h, bar)[..., None], LEMON, colour)
+    return np.where((stalk & (d > 3.79) & (d < tail_band(h)))[..., None], LEMON, colour)
+
+
+def tail_band(h):
+    """Where the yellow band round the root of the tail fin ends: on the last scales and on the fin below them alike."""
+    return 4.02 + 0.55 * (h + AXIS_Y - AXIS) ** 2
+
+
+def paint_young_skin(attrs):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    d, h = d + LENGTH / 2, y - AXIS_Y
+    colour = young_coat(d, h, stalk=True)
+    head = ring < GILL_RING + 0.5
+    crease = np.abs(d - np.interp(h, *CREASE) - 0.006) < 0.008
+    colour = mix(colour, (18, 20, 29), 0.35 * (crease & head & (h > -0.45) & (h < 0.25)))
+    # Down the middle of the forehead to the upper lip, where the line forks round the sides of the mouth. It ends
+    # beside the chin, which stays black: on the young grey angelfish the line crosses it.
+    line = (t < 0.30) & (d > 0.14) & (d < 0.76) & (np.abs(x) < np.interp(d, [0.14, 0.24, 0.40, 0.65, 0.76], [0.105, 0.082, 0.066, 0.055, 0.030]))
+    front, behind = (np.interp(h, [-0.46, -0.20, 0.00, 0.20], edge) for edge in ([0.290, 0.205, 0.175, 0.140], [0.390, 0.350, 0.315, 0.245]))
+    fork = (d > front) & (d < behind) & (h < 0.27) & (h > -0.47) & (np.abs(x) > 0.055)
+    colour = np.where(((line | fork) & (ring < CORNER_RING + 2.5))[..., None], LEMON, colour)
+    colour = np.where(((d < front) & ~line & (h < 0.27))[..., None], (44, 48, 62), colour)        # dusky lips
+    form = np.interp(t, [0.0, 0.08, 0.20, 0.36, 0.52, 0.70, 0.86, 1.0], [0.96, 1.00, 1.05, 1.07, 1.04, 0.97, 0.92, 0.94])
+    colour = colour * form[..., None]
+    colour *= (1 - 0.25 * step(GILL_RING + 1.15, GILL_RING + 1.0, ring) * (ring > GILL_RING) * step(3.0, 3.8, k) * step(5.3, 4.6, k))[..., None]
+    return mix(colour, (14, 13, 20), 0.90 * (d < MOUTH_CORNER + 0.02) * (y > mouth(d) - 0.026) * (y < mouth(d) + 0.010))
+
+
+def paint_young_jaw(attrs):
+    k = attrs[..., 3]
+    return mix(ramp(k, [1.0, 2.0, 4.0], [(46, 50, 64), (40, 44, 58), (30, 33, 45)]), (14, 13, 20), 0.65 * (k < 1.10))
+
+
+def paint_young_eye(attrs):
+    """A dark eye with a thin ring of dull yellow round the pupil."""
+    a, b = attrs[..., 0] / EYE["radius"], attrs[..., 1] / EYE["radius"]
+    radius = np.hypot(a, b)
+    colour = ramp(radius, [0.55, 0.80, 1.05, 1.22], [(52, 44, 34), (38, 36, 42), (46, 50, 64), (33, 37, 52)])
+    colour = np.where(((radius > 0.52) & (radius < 0.66))[..., None], (132, 108, 40), colour)
+    colour = np.where((radius <= 0.52)[..., None], (8, 9, 16), colour)
+    return np.where((np.maximum(np.abs(a + 0.20), np.abs(b - 0.20)) < 0.115)[..., None], (196, 208, 228), colour)
+
+
+def paint_young_dorsal(p, q, m):
+    h = q - AXIS_Y
+    colour, alpha = young_coat(p, h), paint_dorsal(p, q, m)[1]
+    edge = (paintkit.polyline_distance(p, h, DORSAL_HIND[5:-2])[0] < 0.034) & (h < 1.35)
+    return np.where(edge[..., None], mix(np.broadcast_to(np.array(LEMON, float), colour.shape), PALE_BLUE, step(0.75, 0.50, h)), colour), alpha
+
+
+def paint_young_anal(p, q, m):
+    h = q - AXIS_Y
+    colour, alpha = young_coat(p, h), paint_anal(p, q, m)[1]
+    edge = (paintkit.polyline_distance(p, h, ANAL_HIND[2:-1])[0] < 0.034) & (h > -1.08)
+    colour = np.where(edge[..., None], mix(np.broadcast_to(np.array(LEMON, float), colour.shape), PALE_BLUE, step(-0.70, -0.45, h)), colour)
+    # the point of the fin is bright blue
+    point = (p > 3.98 + 0.5 * (h + 1.25)) & (h < -1.045)
+    return np.where(point[..., None], mix(np.broadcast_to(np.array(BLUE, float), colour.shape), (18, 40, 120), 0.8 * step(4.25, 4.50, p)), colour), alpha
+
+
+def paint_young_caudal(p, q, m):
+    """Black in a complete, narrow ring of yellow, by which it is told from the young grey angelfish."""
+    colour = ramp(m.along, [0.0, 1.0], [(24, 27, 39), (31, 35, 50)])
+    colour = mix(colour, (50, 56, 76), 0.35 * (m.ray < 0.0076))
+    rays = fins()["caudal"].rays
+    edge = paintkit.polyline_distance(p, q, [rays[0, 0], *rays[:, 1], rays[-1, 0]])[0]
+    root = p < tail_band(q - AXIS_Y)
+    return np.where(((edge < 0.085) | root)[..., None], LEMON, colour), scalloped(m, 0.015)
+
+
+def paint_young_pectoral(p, q, m):
+    """Dark and held shorter: the clear outer membrane is left out, or it would cut the second bar in two."""
+    colour = ramp(m.along, [0.0, 0.5, 1.0], [(30, 33, 46), (38, 42, 58), (50, 56, 74)])
+    colour = np.where((m.ray < 0.0090)[..., None], mix(colour, (70, 78, 100), 0.45), colour)
+    return colour, m.inside & (m.along <= 0.80 - 0.05 * np.sin(np.pi * np.clip(m.across, 0, 1)))
+
+
+def paint_young_pelvic(p, q, m):
+    """Bright blue behind a black root and front edge."""
+    colour = np.where((m.ray < 0.0085)[..., None], (20, 66, 196), BLUE).astype(float)
+    dark = (m.along < 0.16) | (m.position < 0.09)
+    return np.where(dark[..., None], (24, 27, 39), colour), scalloped(m, 0.05)
+
+
+def paint(model, parts, young=False):
+    """The texture of the adult, or of the young: the same parts at the same places in other colours."""
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     skin, attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
     ring = attrs[..., 4]
-    colour[skin] = paint_skin(attrs[skin][:, None])[:, 0]        # only the texels in use
+    colour[skin] = (paint_young_skin if young else paint_skin)(attrs[skin][:, None])[:, 0]        # only the texels in use
     alpha |= skin
     # The small skin for afar: blocks of the great one, blended.
     wide, known = paintkit.bleed(colour, skin, 8)
@@ -653,27 +762,34 @@ def paint(model, parts):
     blocks = lambda a: a[y:y + rows * FAR_SHARE, x:x + columns * FAR_SHARE].reshape(rows, FAR_SHARE, columns, FAR_SHARE, -1).sum(axis=(1, 3))
     weight = blocks(known.astype(float))[..., 0]
     small = blocks(wide * known[..., None]) / np.maximum(weight, 1)[..., None]
+    if young:       # each block is wholly bar or wholly black, whichever has more of it, so that the bars stay crisp
+        bar = known & (wide[..., 0] > 130)
+        share = blocks(bar.astype(float))[..., 0]
+        kinds = [blocks(wide * kind[..., None]) / np.maximum(blocks(kind.astype(float)), 1) for kind in (bar, known & ~bar)]
+        small = np.where((share * 2 >= weight)[..., None], *kinds)
     # Even these would shimmer, so the flank is blended half with its neighbours once more.
     round_about = sum(np.roll(small, (j, i), (0, 1)) * np.roll(weight > 0, (j, i), (0, 1))[..., None] for i in (-1, 0, 1) for j in (-1, 0, 1))
     count = sum(1.0 * np.roll(weight > 0, (j, i), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1))
     behind = np.arange(columns) * FAR_SHARE / DENSITY > 1.30
-    small = np.where(behind[None, :, None], 0.5 * small + 0.5 * round_about / np.maximum(count, 1)[..., None], small)
+    small = small if young else np.where(behind[None, :, None], 0.5 * small + 0.5 * round_about / np.maximum(count, 1)[..., None], small)
     assert v + rows <= HEIGHT and u + columns < LAYOUT["eye"][0], "the small skin runs into its neighbours"
 
     mask, attrs = paintkit.bake(faces, "jaw", WIDTH, HEIGHT)
-    colour[mask] = paint_jaw(attrs)[mask]
+    colour[mask] = (paint_young_jaw if young else paint_jaw)(attrs)[mask]
     alpha |= mask
-    for name, plain in (("mouth", (150, 104, 104)), ("gills", (30, 35, 46))):
+    for name, plain in (("mouth", (150, 104, 104)), ("gills", (22, 24, 34) if young else (30, 35, 46))):
         x, y = LAYOUT[name]
         colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = plain, True
     x, y = LAYOUT["throat"]     # from the lining of the mouth to the skin under the chin
-    colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = (176, 186, 198), True
+    colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = (36, 40, 54) if young else (176, 186, 198), True
     colour[y:y + PATCH // 2, x:x + PATCH] = (150, 104, 104)
     x, y = LAYOUT["spine"]
     colour[y:y + 9, x:x + 28], alpha[y:y + 9, x:x + 28] = (255, 204, 40), True
     colour[y + 5:y + 9, x:x + 28] = (232, 168, 30)
+    if young:       # the spine shows only where it crosses the first bar, a little deeper than that
+        colour[y:y + 9, x:x + 28], colour[y:y + 9, x:x + 10] = LEMON_DEEP, (27, 30, 44)
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    colour[mask], alpha[mask] = paint_eye(attrs)[mask], True
+    colour[mask], alpha[mask] = (paint_young_eye if young else paint_eye)(attrs)[mask], True
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     # The scales of the tail end in uneven tongues between the rays of the fin that lies beneath.
     tongues = paintkit.cell_random(np.mgrid[0:HEIGHT, 0:WIDTH][0] // 3, 0, 31)
@@ -683,6 +799,8 @@ def paint(model, parts):
     alpha[end] &= skin[end]
     colour[v:v + rows, u:u + columns], alpha[v:v + rows, u:u + columns] = small, weight > 0
     painters = {"dorsal_1": paint_dorsal, "dorsal_2": paint_dorsal, "anal": paint_anal, "pelvic": paint_pelvic, "caudal": paint_caudal, "pectoral": paint_pectoral}
+    if young:
+        painters = {"dorsal_1": paint_young_dorsal, "dorsal_2": paint_young_dorsal, "anal": paint_young_anal, "pelvic": paint_young_pelvic, "caudal": paint_young_caudal, "pectoral": paint_young_pectoral}
     for name, painter in painters.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         p, q = attrs[mask][:, None, 0], attrs[mask][:, None, 1]
@@ -780,6 +898,8 @@ if __name__ == "__main__":
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.1)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
     paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    if not args.layout:
+        paintkit.save(ASSETS / f"textures/entity/{NAME}_young.png", *paint(fish, fin_parts, young=True))
     if args.layout:
         for part in sorted({face.island for face in fish.faces()}):
             every = np.concatenate([face.uvs for face in fish.faces() if face.island == part])

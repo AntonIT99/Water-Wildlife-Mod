@@ -117,7 +117,7 @@ public final class Catches
                 caught.add(stack);
                 continue;
             }
-            double length = species.biology().randomLength(random);
+            double length = species.biology().isBornYoung(random) ? species.biology().randomYoungLength(random) : species.biology().randomLength(random);
             caught.add(FishStacks.of(species, length, species.biology().randomVariant(random)));
             if (angler != null || WildlifeConfig.countAllDeaths())
                 spawner.taken(level, pos, species);

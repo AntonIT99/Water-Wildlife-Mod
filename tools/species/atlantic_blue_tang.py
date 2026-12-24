@@ -1,6 +1,6 @@
-"""Atlantic blue tang (Acanthurus coeruleus), the blue adult: model, texture and animations.
+"""Atlantic blue tang (Acanthurus coeruleus): model, texture and animations.
 
-    python tools/species/atlantic_blue_tang.py            writes the three asset files
+    python tools/species/atlantic_blue_tang.py            writes the asset files
     python tools/species/atlantic_blue_tang.py --layout   writes a texture that shows the layout instead
 
 An adult of 25 cm total length at real size: 16 units to the block, so 4 units from the snout to
@@ -9,8 +9,10 @@ above the entity's origin, with the belly at 0.2. Proportions are measured from 
 specimen and of living fish exactly from the side: the body without fins is 43 % of the total length deep,
 which makes it the deepest of the Atlantic surgeonfishes, the scales end at 78 %, the eye sits at 15 % and
 high up, the spine of the tail lies between 68 and 74 %. Fin rays: dorsal IX, 27; anal III, 25.
+One model carries two textures: the blue adult and the yellow young with a blue ring round the eye.
 """
 import argparse
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -451,16 +453,46 @@ def add_eyes(body, loft):
 # Texture. Every painter works on the place of a texel on the fish, as paintkit.bake reports it.
 # The game gives a flank at most two thirds of its light, so the colours here are brighter than on a photograph.
 
-BACK = ([0.0, 0.16, 0.34, 0.55, 0.80, 1.0], [(58, 114, 188), (78, 142, 210), (110, 180, 246), (116, 188, 251), (122, 200, 255), (128, 208, 255)])    # from the back round to the belly
-FACE = ([0.0, 0.18, 0.42, 0.70, 1.0], [(74, 118, 186), (102, 152, 214), (126, 182, 240), (134, 196, 250), (136, 206, 255)])    # a little greyer
-LINE_DARK, LINE_PALE = (62, 118, 196), (188, 228, 255)
-STALK = (104, 170, 244)
-LIP = (166, 204, 250)
-CREASE = (38, 72, 126)
-FIN = (78, 152, 255)            # the pale lines of the fins
-FIN_DARK = (30, 82, 204)        # and the dark ones between them
-EDGE = (100, 172, 255)          # bright blue margin
-SHEATH = (255, 246, 176)        # of the spine
+ADULT = SimpleNamespace(
+    # from the back round to the belly; face and breast are a little greyer
+    back=([0.0, 0.16, 0.34, 0.55, 0.80, 1.0], [(58, 114, 188), (78, 142, 210), (110, 180, 246), (116, 188, 251), (122, 200, 255), (128, 208, 255)]),
+    face=([0.0, 0.18, 0.42, 0.70, 1.0], [(74, 118, 186), (102, 152, 214), (126, 182, 240), (134, 196, 250), (136, 206, 255)]),
+    cloud=(0.16, 0.10, 0.02), forehead=(122, 148, 222), stalk=(104, 170, 244),
+    lines=1.0, line_dark=(62, 118, 196), line_pale=(188, 228, 255),
+    root=(30, 82, 204), pit=(66, 106, 172), groove=(34, 66, 130), groove_share=0.75,
+    sheath=[(255, 214, 84), (255, 240, 150), (255, 246, 176)], far_sheath=(255, 246, 176),
+    crease=(38, 72, 126), fold_edge=(176, 204, 250), cover_edge=(184, 208, 250), nostril=(44, 56, 122), socket=(64, 102, 170),
+    lip=(166, 204, 250), chin=[(146, 188, 246), (140, 184, 244), (144, 192, 250), (148, 200, 255)], cleft=(34, 48, 88),
+    # eye: iris from below upwards, golden ring, pupil, then the ring round it all and the slope of the socket
+    iris=[(62, 84, 160), (46, 58, 118), (30, 36, 80)], gold=(214, 158, 92), pupil=(8, 8, 18), pupil_to=0.50, gold_to=0.63, eye_ring=(70, 144, 228), ring_from=0.84, ring_to=1.03,
+    rim=[(124, 176, 232), (102, 156, 222), (88, 140, 212), (78, 128, 202)],
+    # dorsal and anal fin: pale and dark lines, rays, the bright margin and the dark line inside it
+    fin=(78, 152, 255), fin_dark=(30, 82, 204), fin_stripes=(0.16, 0.70), fin_root=(70, 130, 220), fin_ray=(92, 140, 240), fin_ray_share=0.22,
+    margin=(100, 172, 255), margin_width=0.034, inner=(22, 66, 184), inner_share=0.75,
+    pelvic=[(104, 152, 236), (92, 170, 255), (110, 196, 255)], pelvic_ray=(48, 88, 206), pelvic_edge=(100, 172, 255), pelvic_edge_width=0.6,
+    tail=(88, 164, 255), tail_ray=(36, 98, 222), tail_side=(56, 128, 246), tail_inner=(24, 72, 196), tail_edge=(100, 172, 255),
+    pectoral=[(88, 140, 210), (108, 172, 246), (124, 194, 255), (140, 208, 255)], pectoral_ray=(184, 228, 255), pectoral_edge=(74, 126, 214),
+)
+# The young, up to about 8 cm: golden yellow, more orange on flank and head and clearer on the fins, with a light
+# blue ring round the eye and a narrow blue margin on dorsal, anal and pelvic fins. The lines of the flank are only
+# hinted at. Shadows are ochre. Both blue marks are a little wider than in life, or they would be lost from afar.
+YOUNG = SimpleNamespace(
+    back=([0.0, 0.16, 0.34, 0.55, 0.80, 1.0], [(246, 182, 24), (255, 192, 28), (255, 200, 36), (255, 205, 40), (255, 212, 48), (255, 220, 64)]),
+    face=([0.0, 0.18, 0.42, 0.70, 1.0], [(248, 180, 26), (255, 188, 32), (255, 196, 40), (255, 206, 46), (255, 220, 64)]),
+    cloud=(0.02, 0.14, 0.20), forehead=(255, 178, 36), stalk=(255, 206, 42),
+    lines=0.38, line_dark=(232, 160, 28), line_pale=(255, 226, 84),
+    root=(222, 162, 18), pit=(214, 140, 18), groove=(206, 138, 20), groove_share=0.55,
+    sheath=[(255, 206, 60), (255, 222, 84), (255, 228, 98)], far_sheath=(255, 218, 72),
+    crease=(184, 108, 14), fold_edge=(255, 222, 92), cover_edge=(255, 226, 100), nostril=(150, 88, 20), socket=(222, 148, 26),
+    lip=(255, 178, 58), chin=[(255, 198, 46), (255, 202, 46), (255, 212, 54), (255, 220, 64)], cleft=(140, 72, 20),
+    iris=[(255, 190, 70), (244, 170, 50), (220, 140, 40)], gold=(255, 186, 66), pupil=(8, 8, 14), pupil_to=0.42, gold_to=0.51, eye_ring=(72, 210, 255), ring_from=0.51, ring_to=1.17,
+    rim=[(255, 204, 48), (246, 184, 36), (232, 164, 28), (222, 152, 24)],
+    fin=(255, 228, 54), fin_dark=(248, 212, 42), fin_stripes=(0.42, 0.16), fin_root=(255, 208, 42), fin_ray=(216, 164, 22), fin_ray_share=0.34,
+    margin=(60, 184, 255), margin_width=0.066, inner=(234, 196, 44), inner_share=0.40,
+    pelvic=[(255, 216, 52), (255, 226, 56), (255, 234, 72)], pelvic_ray=(214, 172, 24), pelvic_edge=(60, 184, 255), pelvic_edge_width=0.35,
+    tail=(255, 226, 52), tail_ray=(224, 174, 26), tail_side=(250, 212, 42), tail_inner=(246, 208, 42), tail_edge=(255, 232, 76),
+    pectoral=[(246, 200, 32), (255, 212, 46), (255, 222, 58), (255, 228, 58)], pectoral_ray=(255, 240, 78), pectoral_edge=(232, 172, 24),
+)
 
 # Edge of the gill cover, from behind the eye round and forward under the cheek.
 GILL_EDGE = [(0.845, 1.330), (0.890, 1.210), (0.905, 1.080), (0.880, 0.955), (0.805, 0.850), (0.690, 0.765), (0.550, 0.712), (0.400, 0.694), (0.250, 0.694)]
@@ -488,32 +520,32 @@ def smooth(edge0, edge1, x):
     return t * t * (3 - 2 * t)
 
 
-def tail_colours(d, y):
+def tail_colours(d, y, look):
     """Colour and rays of the tail fin, the same on the skin of the stalk and on the fin, so that no edge shows
     where the flesh ends. The rays fan out from the stalk."""
     fan = (y - AXIS) / np.interp(d, *TAIL_OUTER)
-    colour = mix(np.broadcast_to(np.array(STALK, float), (*np.shape(d), 3)), (88, 164, 255), step(2.80, 3.20, d + 0.2 * np.abs(y - AXIS)))
+    colour = mix(np.broadcast_to(np.array(look.stalk, float), (*np.shape(d), 3)), look.tail, step(2.80, 3.20, d + 0.2 * np.abs(y - AXIS)))
     line = np.abs((fan * 9 + 0.5) % 1 - 0.5)                  # distance to the next ray, as a share of the gap
-    colour = mix(colour, (36, 98, 222), 0.55 * step(0.24, 0.10, line) * step(2.90, 3.14, d))
-    return mix(colour, (56, 128, 246), 0.45 * step(0.55, 1.0, np.abs(fan)) * step(2.95, 3.2, d))
+    colour = mix(colour, look.tail_ray, 0.55 * step(0.24, 0.10, line) * step(2.90, 3.14, d))
+    return mix(colour, look.tail_side, 0.45 * step(0.55, 1.0, np.abs(fan)) * step(2.95, 3.2, d))
 
 
-def paint_skin(mask, attrs):
+def paint_skin(mask, attrs, look):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d + LENGTH / 2
     ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
     ridge, keel = around(ring, t)
     grain = paintkit.cell_random(xs // 2, ys // 2, 3)
 
-    # Ground: deep blue on the back, clearer on the flank, paler towards the belly; face and breast are greyer.
-    colour = ramp(t, *BACK)
+    # Ground: deep on the back, clearer on the flank, paler towards the belly; face and breast have tones of their own.
+    colour = ramp(t, *look.back)
     head = smooth(1.30, 0.55, d - 0.35 * (t - 0.4))
-    colour = mix(colour, ramp(t, *FACE), 0.92 * head)
+    colour = mix(colour, ramp(t, *look.face), 0.92 * head)
     # broad clouds of hue, so that no large face is one flat colour
     cloud = noise(d * 2.6 + 3, y * 2.8, 31) - 0.5
-    colour = colour * (1 + np.stack([0.16 * cloud, 0.10 * cloud, 0.02 * cloud], axis=-1))
-    colour = mix(colour, (122, 148, 222), 0.22 * smooth(0.35, 0.05, np.hypot(d - 0.30, (y - 1.18) * 0.7)))       # a hint of violet on the forehead
-    colour = mix(colour, STALK, 0.8 * step(2.55, 2.85, d))
+    colour = colour * (1 + np.stack([share * cloud for share in look.cloud], axis=-1))
+    colour = mix(colour, look.forehead, 0.22 * smooth(0.35, 0.05, np.hypot(d - 0.30, (y - 1.18) * 0.7)))       # a hint of another hue on the forehead
+    colour = mix(colour, look.stalk, 0.8 * step(2.55, 2.85, d))
 
     # The fine wavy lines. Their height is measured round the body, or they would smear where the back turns level.
     # The waves of neighbouring lines go together, as the rows of scales they follow do.
@@ -527,8 +559,8 @@ def paint_skin(mask, attrs):
     wave = np.sin(2 * np.pi * phase)
     broken = 0.72 + 0.56 * noise(d * 7, height / gap * 0.9, 9)
     shown = smooth(0.98, 1.45, d) * smooth(0.10, 0.36, ridge) * smooth(0.12, 0.42, keel) * step(3.02, 2.86, d) * broken
-    colour = mix(colour, LINE_DARK, 0.32 * shown * np.clip(wave * 1.3, 0, 1))
-    colour = mix(colour, LINE_PALE, 0.24 * shown * np.clip(-wave * 1.3, 0, 1))
+    colour = mix(colour, look.line_dark, 0.32 * look.lines * shown * np.clip(wave * 1.3, 0, 1))
+    colour = mix(colour, look.line_pale, 0.24 * look.lines * shown * np.clip(-wave * 1.3, 0, 1))
 
     # Fine dotted scales on shoulder and nape, where the lines have dissolved.
     dots = paintkit.cell_random(xs // 2 + (ys // 2) % 2, ys // 2, 12)
@@ -537,31 +569,31 @@ def paint_skin(mask, attrs):
     # Form: the flank bulges, the skin sinks along the roots of the fins and behind the gill cover.
     colour *= (1 + 0.07 * smooth(0.75, 0.0, np.hypot((d - 1.45) * 0.75, y - 1.12)))[..., None]
     root = step(0.075, 0.010, ridge) * step(0.86, 1.10, d) + step(0.075, 0.010, keel) * step(1.56, 1.75, d)
-    colour = mix(colour, FIN_DARK, 0.36 * np.clip(root, 0, 1) * step(2.90, 2.78, d))
+    colour = mix(colour, look.root, 0.36 * np.clip(root, 0, 1) * step(2.90, 2.78, d))
 
-    colour = paint_head(colour, d, y, ring)
+    colour = paint_head(colour, d, y, ring, look)
 
     # Shadowed pit from which the pectoral fin springs.
     pit = np.hypot((d - 0.965) / 0.075, (y - 0.800) / 0.125)
-    colour = mix(colour, (66, 106, 172), 0.55 * step(1.15, 0.6, pit))
+    colour = mix(colour, look.pit, 0.55 * step(1.15, 0.6, pit))
 
     # The spine that gives surgeonfish their name, folded into its groove: a whitish yellow streak.
     along = (d - SPINE["d"]) / (SPINE["end"] - SPINE["d"])
     lens = 0.030 * np.sqrt(np.clip(4 * along * (1 - along), 0, 1))
     off = np.abs(y - SPINE["y"])
     groove = np.hypot((d - 2.85) / 0.175, off / 0.062)
-    colour = mix(colour, (34, 66, 130), 0.75 * step(1.05, 0.80, groove))
-    sheath = ramp(along, [0.0, 0.35, 1.0], [(255, 214, 84), (255, 240, 150), SHEATH])
+    colour = mix(colour, look.groove, look.groove_share * step(1.05, 0.80, groove))
+    sheath = ramp(along, [0.0, 0.35, 1.0], look.sheath)
     colour = np.where(((along > 0) & (along < 1) & (off < lens))[..., None], sheath, colour)
 
     # The scaled base of the tail fin.
-    colour = mix(colour, tail_colours(d, y) * 0.96, step(2.84, 3.02, d))
+    colour = mix(colour, tail_colours(d, y, look) * 0.96, step(2.84, 3.02, d))
     colour *= (1 - 0.40 * (ring > FIRST_CAUDAL) * (k < 1.98))[..., None]      # the narrow facet on top faces the light, the fin beside it does not
     colour *= (1 + 0.040 * (grain - 0.5))[..., None]
     return colour
 
 
-def paint_head(colour, d, y, ring):
+def paint_head(colour, d, y, ring, look):
     """Cheek, gill cover, lips and nostrils."""
     line = curve(GILL_EDGE)
     low = curve(GILL_EDGE[2:])[::-1]
@@ -573,45 +605,45 @@ def paint_head(colour, d, y, ring):
     cheek = np.hypot(d - 0.47, (y - 1.03) * 0.9)
     colour *= (1 + 0.09 * step(0.26, 0.04, cheek) * (d < 0.9))[..., None]
     fold, part = paintkit.polyline_distance(d, y, [tuple(p) for p in curve(FOLD)])
-    colour = mix(colour, CREASE, 0.42 * step(0.017, 0.004, fold) * step(0.0, 0.2, part))
-    colour = mix(colour, (176, 204, 250), 0.28 * step(0.040, 0.016, fold) * step(0.012, 0.018, fold) * cover)
-    colour = mix(colour, (184, 208, 250), 0.42 * shown * cover * step(0.045, 0.030, edge))
-    colour = mix(colour, CREASE, 0.62 * shown * ~cover * step(0.052, 0.010, edge) * (ring < GILL_RING + 1.6))
+    colour = mix(colour, look.crease, 0.42 * step(0.017, 0.004, fold) * step(0.0, 0.2, part))
+    colour = mix(colour, look.fold_edge, 0.28 * step(0.040, 0.016, fold) * step(0.012, 0.018, fold) * cover)
+    colour = mix(colour, look.cover_edge, 0.42 * shown * cover * step(0.045, 0.030, edge))
+    colour = mix(colour, look.crease, 0.62 * shown * ~cover * step(0.052, 0.010, edge) * (ring < GILL_RING + 1.6))
     # the nostril
-    colour = mix(colour, (44, 56, 122), 0.8 * (np.abs(d - 0.435) < 0.011) * (np.abs(y - 1.385) < 0.017))
+    colour = mix(colour, look.nostril, 0.8 * (np.abs(d - 0.435) < 0.011) * (np.abs(y - 1.385) < 0.017))
     socket = np.hypot(d - EYE["d"], y - EYE["y"]) / EYE["radius"]
-    colour = mix(colour, (64, 102, 170), 0.45 * step(1.62, 1.25, socket))
+    colour = mix(colour, look.socket, 0.45 * step(1.62, 1.25, socket))
 
     cleft = mouth(d)
     height = np.interp(d, [0.045, 0.09, 0.145], [0.100, 0.066, 0.018])
     zone = (y > cleft - 0.012) & (d < 0.150)
     lip = zone & ((ring < 1) | (y < cleft + height))
-    colour = mix(colour, LIP, 0.88 * lip)
-    colour = mix(colour, CREASE, 0.45 * (zone & ~lip & (y < cleft + height + 0.018)))
-    return mix(colour, (34, 48, 88), 0.85 * (d < 0.150) * (y > cleft - 0.020) * (y < cleft + 0.0100))
+    colour = mix(colour, look.lip, 0.88 * lip)
+    colour = mix(colour, look.crease, 0.45 * (zone & ~lip & (y < cleft + height + 0.018)))
+    return mix(colour, look.cleft, 0.85 * (d < 0.150) * (y > cleft - 0.020) * (y < cleft + 0.0100))
 
 
-def paint_jaw(attrs):
+def paint_jaw(attrs, look):
     x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
     d = d + LENGTH / 2
-    colour = ramp(k, [1.0, 1.6, 2.4, 4.0], [(146, 188, 246), (140, 184, 244), (144, 192, 250), (148, 200, 255)])
+    colour = ramp(k, [1.0, 1.6, 2.4, 4.0], look.chin)
     lip = k < np.interp(d, [0.0, 0.03, 0.06, 0.15], [2.6, 2.3, 1.75, 1.20])
-    colour = mix(colour, LIP, 0.88 * lip)
-    colour = mix(colour, CREASE, 0.40 * ~lip * (k < np.interp(d, [0.0, 0.06, 0.15], [2.9, 2.00, 1.42])))      # fold under the lower lip
+    colour = mix(colour, look.lip, 0.88 * lip)
+    colour = mix(colour, look.crease, 0.40 * ~lip * (k < np.interp(d, [0.0, 0.06, 0.15], [2.9, 2.00, 1.42])))      # fold under the lower lip
     colour *= (1 + 0.05 * (noise(d * 14, k * 5, 6) - 0.5))[..., None]
-    return mix(colour, (34, 48, 88), 0.55 * (k < 1.08))
+    return mix(colour, look.cleft, 0.55 * (k < 1.08))
 
 
-def paint_eye(attrs):
-    """A dark blue-brown iris with a fine golden ring round the pupil, in a socket rimmed with brighter blue."""
+def paint_eye(attrs, look):
+    """The iris with a fine golden ring round the pupil and a blue ring round it all, dull on the adult, bright on the young."""
     a, b = attrs[..., 0], attrs[..., 1]
     radius = np.hypot(a, b) / EYE["radius"]
-    colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.85], [(62, 84, 160), (46, 58, 118), (30, 36, 80)])
-    colour = np.where(((radius > 0.50) & (radius < 0.63))[..., None], (214, 158, 92), colour)
-    colour = np.where((radius <= 0.50)[..., None], (8, 8, 18), colour)
-    colour = np.where((radius > 0.84)[..., None], (70, 144, 228), colour)
-    rim = ramp(b / EYE["radius"], [-1.3, -0.4, 0.5, 1.3], [(124, 176, 232), (102, 156, 222), (88, 140, 212), (78, 128, 202)])
-    colour = np.where((radius > 1.03)[..., None], rim, colour)
+    colour = ramp(b / EYE["radius"], [-0.9, 0.0, 0.85], look.iris)
+    colour = np.where(((radius > look.pupil_to) & (radius < look.gold_to))[..., None], look.gold, colour)
+    colour = np.where((radius <= look.pupil_to)[..., None], look.pupil, colour)
+    colour = np.where((radius > look.ring_from)[..., None], look.eye_ring, colour)
+    rim = ramp(b / EYE["radius"], [-1.3, -0.4, 0.5, 1.3], look.rim)
+    colour = np.where((radius > look.ring_to)[..., None], rim, colour)
     return np.where((np.maximum(np.abs(a + 0.024), np.abs(b - 0.026)) < 0.0105)[..., None], (240, 246, 255), colour)
 
 
@@ -622,7 +654,7 @@ def rays_of(m, colour, ray_colour, thickness, strength=1.0, branch=0.55, first=0
     return mix(colour, ray_colour, strength * (lines | twig))
 
 
-def paint_sail(m, rays, spines, seed):
+def paint_sail(m, rays, spines, seed, look):
     """Dorsal and anal fin: oblique lines, blue and dark in turn, that run from the root backwards and out,
     and a bright blue margin with a dark line inside it."""
     rays = np.asarray(rays, float)
@@ -632,59 +664,59 @@ def paint_sail(m, rays, spines, seed):
     out = m.along * length
     phase = (out - 0.40 * root) / 0.078 + 0.7 * (noise(root * 6, out * 9, seed) - 0.5)
     stripe = np.clip(0.5 + 0.95 * np.sin(2 * np.pi * phase), 0, 1)
-    colour = mix(np.broadcast_to(np.array(FIN_DARK, float), (*m.cell.shape, 3)), FIN, 0.16 + 0.70 * stripe)
-    colour = mix(colour, (70, 130, 220), 0.75 * step(0.10, 0.0, out))              # passes into the skin of the body
-    colour = rays_of(m, colour, (92, 140, 240), 0.0062, 0.22, branch=0.7, first=spines)
+    colour = mix(np.broadcast_to(np.array(look.fin_dark, float), (*m.cell.shape, 3)), look.fin, look.fin_stripes[0] + look.fin_stripes[1] * stripe)
+    colour = mix(colour, look.fin_root, 0.75 * step(0.10, 0.0, out))              # passes into the skin of the body
+    colour = rays_of(m, colour, look.fin_ray, 0.0062, look.fin_ray_share, branch=0.7, first=spines)
     limit = 1 - np.where(m.cell < spines - 1, 0.06, 0.02) * np.sin(np.pi * np.clip(m.across, 0, 1))
     margin = np.minimum((limit - m.along) * length, 9)
-    colour = mix(colour, (22, 66, 184), 0.75 * (margin < 0.052))
-    return np.where((margin < 0.034)[..., None], EDGE, colour), limit
+    colour = mix(colour, look.inner, look.inner_share * (margin < look.margin_width + 0.018))
+    return np.where((margin < look.margin_width)[..., None], look.margin, colour), limit
 
 
-def paint_dorsal(m, first, last):
-    colour, limit = paint_sail(m, dorsal_rays(), SPINES, 7)
+def paint_dorsal(m, first, last, look):
+    colour, limit = paint_sail(m, dorsal_rays(), SPINES, 7, look)
     return colour, (m.cell >= first) & (m.cell <= last) & (m.along <= limit)
 
 
-def paint_anal(m):
-    colour, limit = paint_sail(m, anal_rays(), 3, 11)
+def paint_anal(m, look):
+    colour, limit = paint_sail(m, anal_rays(), 3, 11, look)
     return colour, m.inside & (m.along <= limit)
 
 
-def paint_pelvic(m):
-    """Bright blue with dark rays and a light leading edge."""
-    colour = ramp(m.along, [0.0, 0.4, 1.0], [(104, 152, 236), (92, 170, 255), (110, 196, 255)])
-    colour = rays_of(m, colour, (48, 88, 206), 0.0075, 0.60, branch=2)
-    colour = np.where(((m.cell == 0) & (m.across < 0.6 - 0.2 * m.along))[..., None], EDGE, colour)
+def paint_pelvic(m, look):
+    """Darker rays and a light leading edge."""
+    colour = ramp(m.along, [0.0, 0.4, 1.0], look.pelvic)
+    colour = rays_of(m, colour, look.pelvic_ray, 0.0075, 0.60, branch=2)
+    colour = np.where(((m.cell == 0) & (m.across < look.pelvic_edge_width - 0.2 * m.along))[..., None], look.pelvic_edge, colour)
     return colour, m.inside & (m.along <= 1)
 
 
-def paint_caudal(attrs):
-    """Blue with darker rays, which fan out from the stalk, and a bright margin along the hollow hind edge."""
+def paint_caudal(attrs, look):
+    """Darker rays, which fan out from the stalk, and a bright margin along the hollow hind edge."""
     d, y = attrs[..., 0], attrs[..., 1]
     height = np.abs(y - AXIS)
-    colour = tail_colours(d, y)
+    colour = tail_colours(d, y, look)
     outside, _ = paintkit.polyline_distance(d, height, list(zip(*TAIL_OUTER)))
     behind, _ = paintkit.polyline_distance(d, height, list(zip(TAIL_INNER[1], TAIL_INNER[0])))
-    colour = mix(colour, (24, 72, 196), 0.60 * np.maximum((outside < 0.040) * step(3.12, 3.45, d), behind < 0.060))
-    colour = np.where((((outside < 0.022) & (d > 3.16)) | (behind < 0.032))[..., None], EDGE, colour)
+    colour = mix(colour, look.tail_inner, 0.60 * np.maximum((outside < 0.040) * step(3.12, 3.45, d), behind < 0.060))
+    colour = np.where((((outside < 0.022) & (d > 3.16)) | (behind < 0.032))[..., None], look.tail_edge, colour)
     return colour, (height < np.interp(d, *TAIL_OUTER)) & (d < np.interp(height, *TAIL_INNER))
 
 
-def paint_pectoral(m):
-    """Clear bluish: as it cannot be translucent, it has the colour of the flank with pale rays and gaps
+def paint_pectoral(m, look):
+    """Clear in life: as it cannot be translucent, it has the colour of the flank with pale rays and gaps
     of membrane between their tips."""
     place = m.cell + m.across
-    colour = ramp(m.along, [0.0, 0.25, 0.7, 1.0], [(88, 140, 210), (108, 172, 246), (124, 194, 255), (140, 208, 255)])
-    colour = rays_of(m, colour, (184, 228, 255), 0.0062, 0.65 * step(0.018, 0.030, m.gap) * step(14.0, 8.0, place), branch=0.62)
-    colour = np.where((place < 0.40)[..., None], (74, 126, 214), colour)          # the dark leading edge
+    colour = ramp(m.along, [0.0, 0.25, 0.7, 1.0], look.pectoral)
+    colour = rays_of(m, colour, look.pectoral_ray, 0.0062, 0.65 * step(0.018, 0.030, m.gap) * step(14.0, 8.0, place), branch=0.62)
+    colour = np.where((place < 0.40)[..., None], look.pectoral_edge, colour)          # the dark leading edge
     limit = 1 - 0.07 * np.sin(np.pi * m.across)
     return colour, m.inside & (m.along <= limit)
 
 
 def shrink(colour, mask, corner):
     """The skin for afar: every texel is the mean of the painted ones it stands for, softened once more from
-    line to line, so that the lines have run together to an even blue."""
+    line to line, so that the lines have run together to an even colour."""
     share, (x0, y0) = FAR_SHARE, corner
     wide, high = 76, 48
     block = lambda a: a[y0:y0 + high * share, x0:x0 + wide * share].reshape(high, share, wide, share, -1).sum(axis=(1, 3))
@@ -694,11 +726,11 @@ def shrink(colour, mask, corner):
     return softened, weight[..., 0] > 0
 
 
-def paint(model, parts):
+def paint(model, parts, look):
     faces = model.faces()
     colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
     mask, attrs = paintkit.bake(faces, "skin", WIDTH, HEIGHT)
-    colour[mask] = paint_skin(mask, attrs)[mask]
+    colour[mask] = paint_skin(mask, attrs, look)[mask]
     alpha |= mask
     small, small_mask = shrink(colour, mask, LAYOUT["skin"])
     x, y = LAYOUT["far"]
@@ -706,25 +738,25 @@ def paint(model, parts):
     # the spine is the mark of the species and must not run together with its surroundings
     skin = Loft(rings(), DENSITY, anchor=WIDEST)
     column, row = ((np.array([z(SPINE["d"]), -SPINE["y"]]) * DENSITY - skin.bounds()[0]) / FAR_SHARE).astype(int) + (x, y)
-    colour[row, column + 1:column + 6] = SHEATH
+    colour[row, column + 1:column + 6] = look.far_sheath
     alpha[y:y + len(small), x:x + small.shape[1]] |= small_mask
     mask, attrs = paintkit.bake(faces, "jaw", WIDTH, HEIGHT)
-    colour[mask] = paint_jaw(attrs)[mask]
+    colour[mask] = paint_jaw(attrs, look)[mask]
     alpha |= mask
     x, y = LAYOUT["mouth"]
     colour[y:y + PATCH, x:x + PATCH], alpha[y:y + PATCH, x:x + PATCH] = (134, 92, 112), True
     mask, attrs = paintkit.bake(faces, "eye", WIDTH, HEIGHT)
-    colour[mask], alpha[mask] = paint_eye(attrs)[mask], True
+    colour[mask], alpha[mask] = paint_eye(attrs, look)[mask], True
     colour, alpha = paintkit.bleed(colour, alpha, 2)
     whole = dorsal_rays()
-    painters = {"dorsal_1": lambda m: paint_dorsal(m, 0, SHARED), "dorsal_2": lambda m: paint_dorsal(m, SHARED, len(whole)),
-                "anal": paint_anal, "pelvic": paint_pelvic, "pectoral": paint_pectoral}
+    painters = {"dorsal_1": lambda m: paint_dorsal(m, 0, SHARED, look), "dorsal_2": lambda m: paint_dorsal(m, SHARED, len(whole), look),
+                "anal": lambda m: paint_anal(m, look), "pelvic": lambda m: paint_pelvic(m, look), "pectoral": lambda m: paint_pectoral(m, look)}
     for name, painter in painters.items():
         mask, attrs = paintkit.bake(faces, name, WIDTH, HEIGHT)
         fin_colour, fin_alpha = painter(paintkit.FinMap(attrs[..., 0], attrs[..., 1], whole if name.startswith("dorsal") else parts[name].rays))
         colour[mask], alpha[mask] = fin_colour[mask], fin_alpha[mask]
     mask, attrs = paintkit.bake(faces, "caudal", WIDTH, HEIGHT)
-    fin_colour, fin_alpha = paint_caudal(attrs)
+    fin_colour, fin_alpha = paint_caudal(attrs, look)
     colour[mask], alpha[mask] = fin_colour[mask], fin_alpha[mask]
     return colour, alpha
 
@@ -828,7 +860,8 @@ if __name__ == "__main__":
     print(f"{len(fish.faces())} faces, {fish.far_faces()} from afar")
     write_json(ASSETS / f"geo/entity/{NAME}.geo.json", fish.json(bounds=(1, 1, 0.05)))
     animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
-    paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts)))
+    for suffix, look in (("", ADULT), ("_young", YOUNG)):
+        paintkit.save(ASSETS / f"textures/entity/{NAME}{suffix}.png", *(layout_picture(fish) if args.layout else paint(fish, fin_parts, look)))
     if args.layout:
         for part in sorted({face.island for face in fish.faces()}):
             every = np.concatenate([face.uvs for face in fish.faces() if face.island == part])

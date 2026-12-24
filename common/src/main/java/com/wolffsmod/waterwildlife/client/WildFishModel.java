@@ -32,6 +32,8 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
 
     /** For a species whose males have colours of their own; no other ever asks for it. */
     private final ResourceLocation maleTexture;
+    /** Likewise for one whose young have some. */
+    private final ResourceLocation youngTexture;
     private final Map<ColourVariant, ResourceLocation> variantTextures = new HashMap<>();
     private final ResourceLocation id;
     private final ClipSet clips;
@@ -44,6 +46,7 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         super(id);
         this.id = id;
         this.maleTexture = buildFormattedTexturePath(id.withSuffix("_male"));
+        this.youngTexture = buildFormattedTexturePath(id.withSuffix("_young"));
         this.clips = read(id.withPath(name -> "animations/entity/" + name + ".animation.json"), resources);
         this.pose = this.clips.newPose();
     }
@@ -67,6 +70,8 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         ColourVariant variant = fish.variant();
         if (variant != null)
             return this.variantTextures.computeIfAbsent(variant, one -> buildFormattedTexturePath(this.id.withSuffix("_" + one.name())));
+        if (fish.isYoung())
+            return this.youngTexture;
         return fish.isMale() ? this.maleTexture : super.getTextureResource(fish);
     }
 

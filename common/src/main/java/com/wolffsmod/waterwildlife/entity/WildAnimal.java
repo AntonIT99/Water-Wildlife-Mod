@@ -156,6 +156,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         return biology().isMale(length());
     }
 
+    /** Whether it still has the colours of the young, in a species where they have some of their own. */
+    public boolean isYoung()
+    {
+        return biology().isYoung(length());
+    }
+
     /** Its colour if that is not the usual one, else null. */
     @Nullable
     public ColourVariant variant()
@@ -261,14 +267,17 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         // Whoever takes an egg has chosen the colour: each has one of its own.
         if (reason != MobSpawnType.SPAWN_EGG && reason != MobSpawnType.DISPENSER)
             setVariant(biology().randomVariant(this.random));
+        // Young in colours of their own live here and there among the others.
+        boolean young = biology().isBornYoung(this.random);
         if (group instanceof Group company)
         {
-            // A giant has ordinary company.
-            setLength(biology().usualLength(biology().usualLength(company.first.length()) * (1.0 + this.random.nextGaussian() * 0.08)));
+            // A giant has ordinary company, and so has a young one.
+            double similar = company.first.isYoung() ? biology().randomLength(this.random) : biology().usualLength(company.first.length()) * (1.0 + this.random.nextGaussian() * 0.08);
+            setLength(young ? biology().randomYoungLength(this.random) : biology().usualLength(similar));
             join(company.first);
             return group;
         }
-        setLength(biology().randomLength(this.random));
+        setLength(young ? biology().randomYoungLength(this.random) : biology().randomLength(this.random));
         return new Group(this);
     }
 

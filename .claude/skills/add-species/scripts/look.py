@@ -1,4 +1,4 @@
-"""Photographs a species in a tank: side, front, from behind and above, sizes, shoal, on land. Then its pages in the field guide."""
+"""Photographs a species in a tank: side, front, from behind and above, young in colours of their own, sizes, shoal, on land. Then its pages in the field guide."""
 import argparse
 import json
 import shutil
@@ -9,7 +9,7 @@ from bridge import MODULES, ROOT, Bridge, facts
 
 STILL = 'NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b'
 EYES = 1.62
-PARTS = ('single', 'hitboxes', 'sizes', 'shoal', 'land', 'guide')
+PARTS = ('single', 'young', 'hitboxes', 'sizes', 'shoal', 'land', 'guide')
 
 
 def main():
@@ -43,7 +43,7 @@ def main():
 
 
 def look(bridge, species, of, folder, wanted, top=-53):
-    latin, model, smallest, largest, shoal, mouth, hanging = of
+    latin, model, smallest, largest, shoal, mouth, hanging, young = of
     kind = 'waterwildlife:' + species
 
     def photo(name, x, y, z, yaw, pitch):
@@ -89,6 +89,27 @@ def look(bridge, species, of, folder, wanted, top=-53):
         if hanging:
             tall = size * (hanging + 0.6)
             photo('whole', 0.5, -57 + size * 0.6 - tall / 2, 0.5 - max(tall, 1.5 * size), 0, 0)
+        clear()
+
+    if 'young' in wanted and young:
+        # Just before and just after the change, then the smallest close by.
+        small, until = young
+        for x, length in ((0.5 + 0.7 * until / 100, 0.95 * until), (0.5 - 0.7 * until / 100, 1.05 * until)):
+            still(x, 0.5, length)
+        bridge.wait(20)
+        photo('young_change', 0.5, -57 + until / 100 * max(0.2, mouth), 0.5 - 1.6 * until / 100, 0, 0)
+        clear()
+        still(0.5, 0.5, 0.95 * until)
+        bridge.wait(20)
+        near = max(until / 100, 0.14)
+        photo('young_side', 0.5, -57 + until / 100 * max(0.2, mouth), 0.5 - 0.8 * near, 0, 0)
+        photo('young_front', 0.5 - 0.6 * near, -57 + until / 100 * max(0.2, mouth) + 0.2 * near, 0.5 - 0.6 * near, -45, 13)
+        clear()
+        # As they live: a young one or two in a group of the usual size.
+        for number, length in enumerate((model, small, 0.9 * model, until * 0.95, 1.1 * model)):
+            still(0.5 + (number - 2) * 0.24, 2.0 + number % 2 * 0.2, length, y=-57 + number % 3 * 0.1)
+        bridge.wait(20)
+        photo('young_among', 0.5, -56.85, 1.1, 0, 0)
         clear()
 
     if 'hitboxes' in wanted:

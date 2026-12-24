@@ -78,8 +78,21 @@ public final class FishStacks
     /** Whether the fish, dead or in a bucket, was a male in colours of its own. One without a length counts as a female. */
     public static boolean isMale(WildSpecies species, ItemStack stack)
     {
-        double length = stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getDouble(BUCKET_LENGTH) : StackData.length(stack);
+        double length = knownLength(species, stack);
         return length > 0.0 && species.biology().isMale(length);
+    }
+
+    /** Whether it still had the colours of the young. One without a length counts as grown up. */
+    public static boolean isYoung(WildSpecies species, ItemStack stack)
+    {
+        double length = knownLength(species, stack);
+        return length > 0.0 && species.biology().isYoung(length);
+    }
+
+    /** The length of a fish, dead or in a bucket, or 0 if it has none. */
+    private static double knownLength(WildSpecies species, ItemStack stack)
+    {
+        return stack.is(WildlifeItems.bucket(species)) ? StackData.bucketData(stack).getDouble(BUCKET_LENGTH) : StackData.length(stack);
     }
 
     /** The colour of the fish, dead or in a bucket, or null if it is the usual one. */

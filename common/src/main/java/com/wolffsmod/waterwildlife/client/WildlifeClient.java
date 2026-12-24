@@ -290,7 +290,7 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.SHORTFIN_MAKO.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("shortfin_mako")));
     }
 
-    /** Lets the item models of tools/items.py show males and other colours by their own icons. Must run once the items exist, on the main thread. */
+    /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */
     public static void registerItemProperties()
     {
         for (WildSpecies species : WildlifeEntities.species())
@@ -301,6 +301,8 @@ public final class WildlifeClient
                     ItemProperties.register(item, WaterWildlife.id(variant.name()), (stack, level, holder, seed) -> variant.equals(FishStacks.variant(species, stack)) ? 1.0F : 0.0F);
                 if (species.biology().hasMaleColours())
                     ItemProperties.register(item, WaterWildlife.id("male"), (stack, level, holder, seed) -> FishStacks.isMale(species, stack) ? 1.0F : 0.0F);
+                if (species.biology().hasYoungColours())
+                    ItemProperties.register(item, WaterWildlife.id("young"), (stack, level, holder, seed) -> FishStacks.isYoung(species, stack) ? 1.0F : 0.0F);
             }
         }
     }

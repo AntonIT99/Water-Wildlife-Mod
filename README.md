@@ -105,6 +105,10 @@ if males are the smaller sex, and has a
 second texture, `<name>_male.png`, for the same model. The field guide then shows both sexes, and the item and the
 bucket of a male have icons of their own.
 
+A species whose young have colours of their own says so with `withYoungColours(8, 4, 8)`: until 8 cm, from 4 cm on in the wild,
+and one in eight there. It has a texture `<name>_young.png` for the same model. Each one changes its colours when it reaches the
+length, also in an aquarium. The field guide shows a young one beside the grown-up, and its item and bucket have icons of their own.
+
 A species that now and then has another colour says so with `withVariant("gold", 100)`, one in a hundred here. It needs a
 texture `<name>_gold.png` for the same model and a spawn egg `<name>_spawn_egg_gold`, registered with `variantEgg` in
 `WildlifeItems`; the usual egg always gives the usual colour. `tools/items.py` makes the icons. Young have the colour of
@@ -358,9 +362,9 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Pacific cod, *Gadus macrocephalus* | Cold and frozen oceans, coasts and deep sea | 22–100 cm, rarely to 119, mostly around 65 | Groups of 2–4 near the bottom; hunts fish |
 | Skinnycheek lanternfish, *Benthosema pterotum* | Deep warm oceans | 2–7 cm, mostly around 4.5 | Shoals of 8–20, deep by day and higher at night; light organs along the belly |
 | Common jack mackerel, *Trachurus declivis* | Cold and temperate oceans, coasts and deep sea | 12–47 cm, rarely to 64, mostly around 35 | Shoals of 8–20 in open water |
-| French angelfish, *Pomacanthus paru* | Coasts and shallow seas of warm oceans | 12–41.1 cm, mostly around 28 | In pairs near the bottom by day; rests at night |
+| French angelfish, *Pomacanthus paru* | Coasts and shallow seas of warm oceans | 12–41.1 cm, mostly around 28; young from 5 | In pairs near the bottom by day; rests at night. Below 12 cm black with yellow bars |
 | Stoplight parrotfish, *Sparisoma viride* | Coasts and shallow seas of warm oceans | 12–50 cm, rarely to 64, mostly around 31; males from 33 | Small groups near the bottom by day, large males alone; rests at night |
-| Atlantic blue tang, *Acanthurus coeruleus* | Coasts and shallow seas of lukewarm and warm oceans | 10–39 cm, mostly around 22 | Troops near the bottom by day; rests at night |
+| Atlantic blue tang, *Acanthurus coeruleus* | Coasts and shallow seas of lukewarm and warm oceans | 10–39 cm, mostly around 22; young from 4 | Troops near the bottom by day; rests at night. Below 8 cm yellow |
 | Yellowtail snapper, *Ocyurus chrysurus* | Coasts and shallow seas of lukewarm and warm oceans | 14–65 cm, rarely to 86.3, mostly around 36 | Loose shoals in open water above the reef, day and night |
 | Nassau grouper, *Epinephelus striatus* | Coasts and shallow seas of warm oceans | 20–95 cm, rarely to 122, mostly around 52 | Alone; lies in wait near the bottom by day. Hunts fish up to 35 % of its own length |
 | Green moray, *Gymnothorax funebris* | Coasts and shallow seas of lukewarm and warm oceans | 50–200 cm, rarely to 250, mostly around 140 | Alone near the bottom at night; hides by day. Hunts fish up to 25 % of its own length. Bites whoever hurts or corners it |

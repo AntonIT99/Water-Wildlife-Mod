@@ -37,6 +37,7 @@ KEY = (255, 0, 255)
 DRAWN = ROOT / "build/drawn-items.json"
 LARGE = 512
 MALE = "_male"
+YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["european_plaice"]
 # So do these, whose length in the game is the width of the disc.
@@ -106,10 +107,10 @@ def rare_colours():
 
 
 def looks(name):
-    """The endings of a species' textures: males of some have one of their own, and so has every rare colour."""
-    male = [MALE] if (ASSETS / f"textures/entity/{name}{MALE}.png").exists() else []
-    # The game takes the last that fits, and a rare colour hides that of a male.
-    return ["", *male, *rare_colours().get(name, [])]
+    """The endings of a species' textures: males and young of some have one of their own, and so has every rare colour."""
+    by_length = [look for look in (MALE, YOUNG) if (ASSETS / f"textures/entity/{name}{look}.png").exists()]
+    # The game takes the last that fits, and a rare colour hides that of a male or a young one.
+    return ["", *by_length, *rare_colours().get(name, [])]
 
 
 def fish(name, size, angle, look=""):
@@ -417,7 +418,7 @@ def pictures(species, every=False):
 
 def models(species):
     def model(name, *layers, others=()):
-        """The mod tells of a fish whether it is a male, by its length, and which rare colour it has."""
+        """The mod tells of a fish whether it is a male or young, by its length, and which rare colour it has."""
         overrides = {"overrides": [{"predicate": {f"{MOD}:{look[1:]}": 1}, "model": f"{MOD}:item/{name}{look}"} for look in others]} if others else {}
         save(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {f"layer{i}": layer for i, layer in enumerate(layers)}, **overrides})
 
@@ -426,7 +427,7 @@ def models(species):
             others = looks(name)[1:] if not look else ()
             model(f"{name}{look}", f"{MOD}:item/{name}{look}", others=others)
             model(f"{name}_bucket{look}", "minecraft:item/water_bucket", f"{MOD}:item/{name}_bucket{look}", others=others)
-            if look and look != MALE:
+            if look not in ("", MALE, YOUNG):
                 save(ASSETS / f"models/item/{name}_spawn_egg{look}.json", {"parent": "minecraft:item/template_spawn_egg"})
     model("field_guide", f"{MOD}:item/field_guide")
     for name in ("raw_fish_fillet", "cooked_fish_fillet", "raw_octopus_arm", "cooked_octopus_arm"):
@@ -534,7 +535,7 @@ def structure(path, size, data_version):
 
 def missing_names(species):
     keys = [f"item.{MOD}.{name}{suffix}" for name in species for suffix in ("", "_bucket")] + [f"guide.{MOD}.{name}" for name in species]
-    keys += [f"item.{MOD}.{name}_spawn_egg{look}" for name in species for look in looks(name) if look not in ("", MALE)]
+    keys += [f"item.{MOD}.{name}_spawn_egg{look}" for name in species for look in looks(name) if look not in ("", MALE, YOUNG)]
     for file in sorted((ASSETS / "lang").glob("*.json")):
         texts = json.loads(file.read_text(encoding="utf-8"))
         for key in keys:

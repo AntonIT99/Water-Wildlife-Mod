@@ -75,11 +75,14 @@ import java.util.List;
  *            whether it now and then swims with its mouth open to filter its food from the water
  * @param climb
  *            how high it leaps to get up a waterfall, or null if it does not
+ * @param young
+ *            what is known of the colours that only its young have, or null if they look like the others. Those are the texture of
+ *            the species with "_young" added to its name
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -116,7 +119,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -169,34 +172,41 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /** The same animal, but one that leaps up waterfalls, at most so many times its length and so many metres high. */
     public FishBiology withClimb(double lengths, double greatestHeight)
     {
-        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves,
-            new Climb(lengths, greatestHeight));
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, new Climb(lengths, greatestHeight),
+            this.young);
+    }
+
+    /** The same animal, but with young in colours of their own up to a length in cm. One in so many wild ones is young, and at least so long. */
+    public FishBiology withYoungColours(double until, double shortest, int oneIn)
+    {
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb,
+            new YoungColours(until, shortest, oneIn));
     }
 
     private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
         @Nullable Tentacles tentacles)
     {
-        return with(maxLength, smallMales, body, defence, usualMaxLength, variants, leap, tentacles, this.blow, this.sieves, this.climb);
+        return with(maxLength, smallMales, body, defence, usualMaxLength, variants, leap, tentacles, this.blow, this.sieves, this.climb, this.young);
     }
 
     private FishBiology with(double maxLength, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-        @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb)
+        @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young)
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young);
     }
 
     /** The same facts for a whale. */
     public FishBiology withBlow(Blow blow)
     {
-        return with(this.maxLength, this.smallMales, BodyPlan.WHALE, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, blow, this.sieves, this.climb);
+        return with(this.maxLength, this.smallMales, BodyPlan.WHALE, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, blow, this.sieves, this.climb, this.young);
     }
 
     /** The same animal, but one that now and then swims with its mouth open and filters its food from the water. */
     public FishBiology withSieve()
     {
-        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true, this.climb);
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true, this.climb, this.young);
     }
 
     /**
@@ -241,6 +251,35 @@ public record FishBiology(String scientificName, double modelLength, double typi
     public double maleExample()
     {
         return (this.maleLength + (this.smallMales ? this.minLength : this.usualMaxLength)) / 2.0;
+    }
+
+    public boolean hasYoungColours()
+    {
+        return this.young != null;
+    }
+
+    /** Whether one of this length still has the colours of the young. */
+    public boolean isYoung(double length)
+    {
+        return this.young != null && length < this.young.until();
+    }
+
+    /** A length that shows a young one: large enough to be seen beside the others. */
+    public double youngExample()
+    {
+        return 0.9 * this.young.until();
+    }
+
+    /** Whether a new wild one is so young that it has colours of its own. */
+    public boolean isBornYoung(RandomSource random)
+    {
+        return this.young != null && random.nextInt(this.young.oneIn()) == 0;
+    }
+
+    /** The length of such a young one. Items round it to whole centimetres, and must still show it as young. */
+    public double randomYoungLength(RandomSource random)
+    {
+        return this.young.shortest() + random.nextDouble() * (this.young.until() - 0.6 - this.young.shortest());
     }
 
     /** A length that shows a female, or any animal if both look the same. */
@@ -310,7 +349,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
      * A length for a new individual: half of them are shorter than the typical one and half are longer.
      * Each side has a spread of its own, because most species grow much further beyond their usual
      * length than they stay below it. A few are giants beyond that, most of them by little. Of a species with dwarf males
-     * every other one is such a male.
+     * every other one is such a male. Young with colours of their own are not among them, see {@link #randomYoungLength}.
      */
     public double randomLength(RandomSource random)
     {

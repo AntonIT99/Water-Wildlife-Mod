@@ -697,6 +697,29 @@ class FishBiologyTest
     }
 
     @Test
+    void youngOfReefFishLoseTheirColoursAsTheyGrow()
+    {
+        assertTrue(Species.ATLANTIC_BLUE_TANG.isYoung(5.0));
+        assertFalse(Species.ATLANTIC_BLUE_TANG.isYoung(9.0));
+        assertFalse(Species.REGAL_BLUE_TANG.isYoung(1.0));
+        RandomSource random = RandomSource.create(1);
+        for (FishBiology biology : List.of(Species.ATLANTIC_BLUE_TANG, Species.FRENCH_ANGELFISH))
+        {
+            int young = 0;
+            for (int i = 0; i < 1000; i++)
+            {
+                young += biology.isBornYoung(random) ? 1 : 0;
+                assertTrue(biology.isYoung(Math.round(biology.randomYoungLength(random))));
+                assertFalse(biology.isYoung(biology.randomLength(random)));
+            }
+            assertEquals(1000.0 / biology.young().oneIn(), young, 40.0);
+            assertTrue(biology.isYoung(biology.youngExample()) && biology.isYoung(biology.young().shortest()));
+            // Other changes to a species keep its young.
+            assertTrue(biology.withGiants(80.0).hasYoungColours());
+        }
+    }
+
+    @Test
     void aRayIsMeasuredByItsDiscAndCountsAsPreyByItsWeight()
     {
         assertTrue(Species.SOUTHERN_STINGRAY.massKilograms(150.0) < 135.6);
