@@ -511,6 +511,13 @@ machines: just vanilla waters that feel alive.
 | Sea angel, *Clione limacina* | Icy and cold northern seas, in small swarms | 1–8.5 cm |
 | Blue sea dragon, *Glaucus atlanticus* | Surface of lukewarm and warm seas; painful sting | 1–4 cm |
 | Pyrosome, *Pyrosoma atlanticum* | Temperate to warm deep seas; near the surface at night, glows | 4–60 cm |
+| Yellow-bellied sea snake, *Hydrophis platurus* | Open warm Pacific and Indian Ocean, near the surface | 30–113 cm |
+| Yellow-lipped sea krait, *Laticauda colubrina* | Warm reefs of the Indo-Pacific, and on the beach | 45–150 cm |
+| Striped eel catfish, *Plotosus lineatus* | Warm reefs of the Indo-Pacific and the Red Sea, at night | 6–35 cm |
+| Asian stinging catfish, *Heteropneustes fossilis* | Warm ponds and swamps of southern Asia, at night | 7–41 cm |
+| Rough-skinned newt, *Taricha granulosa* | Ponds and lakes of western North America | 11–18 cm |
+| Silver-cheeked toadfish, *Lagocephalus sceleratus* | Warm sandy coasts of the Indo-Pacific and the Red Sea | 12–110 cm |
+| Irukandji jellyfish, *Carukia barnesi* | Warm coasts of north-eastern Australia, near the surface | 0.8–2.5 cm |
 
 More are on the way.
 

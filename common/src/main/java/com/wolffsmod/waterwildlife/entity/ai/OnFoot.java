@@ -11,6 +11,8 @@ final class OnFoot
     /** In its own lengths per second. Sea turtles drag themselves along, what is small has legs that carry it. Estimates. */
     private static final double SPEED = 0.25;
     private static final double SPEED_OF_SMALL = 0.8;
+    /** A sea krait crawls at about a fifth of its swimming speed. Its movement is drawn for this, so that it does not slide. */
+    private static final double SPEED_OF_SNAKES = 0.55;
     /** In blocks. */
     private static final double SMALL = 0.4;
     /** So much faster it goes in fright. */
@@ -36,7 +38,7 @@ final class OnFoot
     /** In blocks per tick. */
     private static double calmStep(WildFish animal)
     {
-        return (isSmall(animal) ? SPEED_OF_SMALL : SPEED) * animal.lengthInBlocks() / 20.0;
+        return (animal.biology().body().isSnake() ? SPEED_OF_SNAKES : isSmall(animal) ? SPEED_OF_SMALL : SPEED) * animal.lengthInBlocks() / 20.0;
     }
 
     static void step(WildFish animal, Vec3 goal)

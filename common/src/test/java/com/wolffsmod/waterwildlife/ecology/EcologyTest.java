@@ -1393,6 +1393,20 @@ class EcologyTest
     }
 
     @Test
+    void dangerousAnimalsKeepToTheirWaters()
+    {
+        for (Habitat salt : List.of(Species.YELLOW_BELLIED_SEA_SNAKE_HABITAT, Species.YELLOW_LIPPED_SEA_KRAIT_HABITAT, Species.STRIPED_EEL_CATFISH_HABITAT, Species.SILVER_CHEEKED_TOADFISH_HABITAT,
+            Species.IRUKANDJI_JELLYFISH_HABITAT))
+        {
+            assertTrue(salt.suits(WaterKind.SEA, 1.0) && !salt.suits(WaterKind.SEA, 0.5) && !salt.suits(WaterKind.RIVER, 1.0));
+            assertTrue(salt.realms().contains(Realm.INDO_PACIFIC));
+        }
+        assertTrue(Species.YELLOW_BELLIED_SEA_SNAKE_HABITAT.suits(WaterKind.DEEP_SEA, 1.0) && !Species.YELLOW_LIPPED_SEA_KRAIT_HABITAT.suits(WaterKind.DEEP_SEA, 1.0));
+        assertTrue(Species.ASIAN_STINGING_CATFISH_HABITAT.suits(WaterKind.SWAMP, 0.9) && !Species.ASIAN_STINGING_CATFISH_HABITAT.suits(WaterKind.SWAMP, 0.6));
+        assertTrue(Species.ROUGH_SKINNED_NEWT_HABITAT.suits(WaterKind.STILL, 0.25) && !Species.ROUGH_SKINNED_NEWT_HABITAT.suits(WaterKind.STILL, 1.0));
+    }
+
+    @Test
     void moreAnimalsOfTheCoolCoastsKeepToTheirSeas()
     {
         for (Habitat habitat : List.of(Species.SOUTHERN_BLUE_DEVIL_HABITAT, Species.SENATOR_WRASSE_HABITAT, Species.KING_GEORGE_WHITING_HABITAT, Species.MADO_HABITAT, Species.BARRED_KNIFEJAW_HABITAT,

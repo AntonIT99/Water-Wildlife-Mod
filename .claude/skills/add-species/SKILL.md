@@ -112,6 +112,8 @@ Our guide for the brief:
 | longer, or with large unusual fins | 600 | 110–150 |
 | from 5 m | 900 | 150–200 |
 
+The version seen from afar needs less than half the faces of the other, also in a very simple animal (`FarVersionTest`).
+
 Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do not save on the rounded cross-section,
 the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
 
@@ -162,6 +164,9 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 - `BodyPlan.HORSESHOE_CRAB`, `ISOPOD` and `HERMIT_CRAB`, with `base = "WildWalker"`: `idle`, `walk` (head first, for exactly 1.0 lengths per second) and
   `flop`; a hermit crab also `hide`, drawn back into its shell (`CRAWLERS`). `BodyPlan` says what counts as their length and what they turn about.
 - `BodyPlan.SCALLOP` with `SwimStyle.RESTING`: `idle` on the bottom, `swim` and `dart` clapping, `flop` lying still (`SCALLOPS`).
+- `BodyPlan.SEA_SNAKE`: `flop` on land. `BodyPlan.SEA_KRAIT`: `crawl` (for 0.55 lengths per second) and `rest` instead, and the name in `ON_LEGS`. Both go into
+  `SEA_SNAKES`, whose icons lie in bends: the script counts on the bones `trunk`, `rear` and `tail`, each with `_2` to `_4`, and `caudal_fin`.
+  With `withDefence`, their `venom` comes with the bite and not from touching them.
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
 - `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
   hammerhead, which lies on its side.
@@ -225,7 +230,7 @@ covers how one animal moves and rests, as `SwimStyle.LURKING` does for the pike.
 get a `Hunting` (prey size as a share of their own length, daily ration, strike distance and success). A new
 mechanic that changes other animals or the player's game is the user's decision: build the species without
 it and say so. An example is an anemone as a block for clownfish. Venomous spines are a fact by now (`venom`), as is
-leaping out of the water in fright (`withLeap`) and
+poisonous flesh (`withPoison`, and `POISONOUS` in `tools/items.py` for a fish), leaping out of the water in fright (`withLeap`) and
 the body of an octopus (`body`).
 
 The guide shows some of these facts. A new value of `Activity`, `SwimLevel`, `WaterKind`, `Climate` or `SpawningPlace` needs its text

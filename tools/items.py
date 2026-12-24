@@ -12,6 +12,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import struct
@@ -45,12 +46,12 @@ RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_fresh
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
 FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
-    "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20}
+    "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20, "rough_skinned_newt": 40, "yellow_bellied_sea_snake": 35, "yellow_lipped_sea_krait": 60}
 # Those whose wings nobody would see from the side.
 FROM_THE_FRONT = ["sea_angel"]
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
-THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
+THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12, "yellow_bellied_sea_snake": 0.3, "yellow_lipped_sea_krait": 0.3}
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
 OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_octopus"]
@@ -60,7 +61,11 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 CRABS = ["dungeness_crab", "edible_crab", "shore_crab", "snow_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
-NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt"]
+NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt", "rough_skinned_newt"]
+# Spared like the turtles.
+SEA_SNAKES = ["yellow_bellied_sea_snake", "yellow_lipped_sea_krait"]
+# Fish that kill whoever eats them, so nobody should take them for food.
+POISONOUS = ["silver_cheeked_toadfish"]
 # Protected too, and drawn upright.
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
@@ -77,7 +82,7 @@ SCALLOPS = ["great_scallop"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
 # These give no meat, are drawn upright and are translucent. The last three are none, but drift like them.
-JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel"]
+JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "irukandji_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel"]
 
 
 class Version:
@@ -133,15 +138,25 @@ def looks(name):
     return ["", *by_length, *rare_colours().get(name, [])]
 
 
+def wind(model):
+    """Lays a snake in bends. Stretched out, it would be a line without any marks."""
+    joints = [f"{part}{number}" for part in ("trunk", "rear", "tail") for number in ("", "_2", "_3", "_4")] + ["caudal_fin"]
+    headings = [105 * math.cos(3 * math.pi * place / len(joints)) for place in range(len(joints) + 1)]
+    for joint, before, after in zip(["body", *joints], [0, *headings], headings):
+        model.bones[joint].rest = model.bones[joint].rest + np.array([0, after - before, 0])
+
+
 def fish(name, size, angle, look=""):
     """The model from the side, a flatfish from above or a crab from the front and above, turned by an angle and fitted into a square."""
     model = preview.Model(name, male=look == MALE)
     model.texture = np.array(Image.open(ASSETS / f"textures/entity/{name}{look}.png").convert("RGBA"))
     # Clear skin would take on the colour of the background, and shows nothing at this size.
     model.texture[model.texture[..., 3] < 250] = 0
+    if name in SEA_SNAKES:
+        wind(model)
     low, high = preview.bounds(model)
     crab = name in CRABS
-    longest = max(high[0] - low[0], high[2] - low[2]) if crab else max(high[1] - low[1], high[2] - low[2]) if name in SEAHORSES else high[2] - low[2]
+    longest = max(high[0] - low[0], high[2] - low[2]) if crab or name in SEA_SNAKES else max(high[1] - low[1], high[2] - low[2]) if name in SEAHORSES else high[2] - low[2]
     image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH + RAYS else 40 if crab else 50 if name in TURTLES else FROM_ABOVE.get(name, 0), scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
@@ -471,10 +486,10 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + SHELLED + CIRRATES + SEA_SLUGS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES + SQUIDS + SHELLED + CIRRATES + SEA_SLUGS + LONG_TAILED_CRUSTACEANS + NEWTS + CREEPERS + CRAWLERS + SCALLOPS + SEA_SNAKES + POISONOUS]
 
     for name in species:
-        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
+        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES + NEWTS + SEA_SNAKES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
 
     def tag(namespace, name, values):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})

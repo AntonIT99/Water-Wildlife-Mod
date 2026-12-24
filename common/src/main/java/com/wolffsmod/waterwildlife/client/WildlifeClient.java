@@ -545,6 +545,13 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.SEA_ANGEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sea_angel")));
         sink.register(WildlifeEntities.BLUE_SEA_DRAGON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blue_sea_dragon")));
         sink.register(WildlifeEntities.PYROSOME.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pyrosome")));
+        sink.register(WildlifeEntities.YELLOW_BELLIED_SEA_SNAKE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellow_bellied_sea_snake")));
+        sink.register(WildlifeEntities.YELLOW_LIPPED_SEA_KRAIT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("yellow_lipped_sea_krait")));
+        sink.register(WildlifeEntities.STRIPED_EEL_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("striped_eel_catfish")));
+        sink.register(WildlifeEntities.ASIAN_STINGING_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("asian_stinging_catfish")));
+        sink.register(WildlifeEntities.ROUGH_SKINNED_NEWT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rough_skinned_newt")));
+        sink.register(WildlifeEntities.SILVER_CHEEKED_TOADFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("silver_cheeked_toadfish")));
+        sink.register(WildlifeEntities.IRUKANDJI_JELLYFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("irukandji_jellyfish")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

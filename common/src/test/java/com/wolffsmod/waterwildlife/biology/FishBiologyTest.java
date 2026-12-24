@@ -1110,6 +1110,27 @@ class FishBiologyTest
             assertTrue(walker.body().isCrustacean() && walker.body().gait() == Gait.AHEAD);
     }
 
+    @Test
+    void dangerousAnimalsAreAsHeavyAndAsDangerousAsTheyShouldBe()
+    {
+        // Females weigh 1.8 kg at 142 cm, males 600 g at 87.5 cm.
+        assertEquals(1.8, Species.YELLOW_LIPPED_SEA_KRAIT.massKilograms(142.0), 0.03);
+        assertEquals(0.6, Species.YELLOW_LIPPED_SEA_KRAIT.massKilograms(87.5), 0.02);
+        assertEquals(0.140, Species.STRIPED_EEL_CATFISH.massKilograms(25.0), 0.002);
+        assertEquals(0.0445, Species.ASIAN_STINGING_CATFISH.massKilograms(20.0), 0.001);
+        assertEquals(0.522, Species.SILVER_CHEEKED_TOADFISH.massKilograms(40.0), 0.01);
+        assertEquals(9.0, Species.SILVER_CHEEKED_TOADFISH.massKilograms(110.0), 0.01);
+        for (FishBiology snake : List.of(Species.YELLOW_BELLIED_SEA_SNAKE, Species.YELLOW_LIPPED_SEA_KRAIT))
+            assertTrue(snake.bitesWithVenom() && snake.isSpared() && snake.body().hasLungs());
+        assertTrue(Species.YELLOW_LIPPED_SEA_KRAIT.body().walksOnLand() && !Species.YELLOW_BELLIED_SEA_SNAKE.body().walksOnLand());
+        // The venom of these is on their spines, and that of the others in their flesh.
+        for (FishBiology catfish : List.of(Species.STRIPED_EEL_CATFISH, Species.ASIAN_STINGING_CATFISH))
+            assertTrue(catfish.venom() > 0 && !catfish.bitesWithVenom() && !catfish.poisonous());
+        for (FishBiology poisonous : List.of(Species.ROUGH_SKINNED_NEWT, Species.SILVER_CHEEKED_TOADFISH))
+            assertTrue(poisonous.poisonous() && poisonous.venom() == FishBiology.NOT_VENOMOUS);
+        assertEquals(Sting.SEVERE, Species.IRUKANDJI_JELLYFISH.tentacles().sting());
+    }
+
     /** Weights follow the length-weight relationships of FishBase. */
     @Test
     void animalsOfTheCoolCoastsWeighWhatTheyShould()

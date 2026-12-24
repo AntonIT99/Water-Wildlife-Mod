@@ -91,6 +91,9 @@
     "asian_sheepshead_wrasse": {
       "trigger": "minecraft:impossible"
     },
+    "asian_stinging_catfish": {
+      "trigger": "minecraft:impossible"
+    },
     "asp": {
       "trigger": "minecraft:impossible"
     },
@@ -793,6 +796,9 @@
     "iporanga_blind_catfish": {
       "trigger": "minecraft:impossible"
     },
+    "irukandji_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
     "japanese_amberjack": {
       "trigger": "minecraft:impossible"
     },
@@ -1177,6 +1183,9 @@
     "rosy_barb": {
       "trigger": "minecraft:impossible"
     },
+    "rough_skinned_newt": {
+      "trigger": "minecraft:impossible"
+    },
     "round_goby": {
       "trigger": "minecraft:impossible"
     },
@@ -1250,6 +1259,9 @@
       "trigger": "minecraft:impossible"
     },
     "silver_carp": {
+      "trigger": "minecraft:impossible"
+    },
+    "silver_cheeked_toadfish": {
       "trigger": "minecraft:impossible"
     },
     "silver_perch": {
@@ -1337,6 +1349,9 @@
       "trigger": "minecraft:impossible"
     },
     "striped_bass": {
+      "trigger": "minecraft:impossible"
+    },
+    "striped_eel_catfish": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {
@@ -1465,10 +1480,16 @@
     "wolf_eel": {
       "trigger": "minecraft:impossible"
     },
+    "yellow_bellied_sea_snake": {
+      "trigger": "minecraft:impossible"
+    },
     "yellow_boxfish": {
       "trigger": "minecraft:impossible"
     },
     "yellow_catfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "yellow_lipped_sea_krait": {
       "trigger": "minecraft:impossible"
     },
     "yellow_perch": {

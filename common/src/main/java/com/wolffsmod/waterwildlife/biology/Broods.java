@@ -1044,6 +1044,20 @@ public final class Broods
         estimated(broods, "blue_sea_dragon", SpawningPlace.OPEN_WATER, 0.25);
         // Grows by budding and sets young colonies of four free. The age at maturity is an estimate.
         estimated(broods, "pyrosome", SpawningPlace.OPEN_WATER, 0.25);
+        // Bears live young at sea (Wikipedia), so no place to spawn. Age estimated.
+        guessed(broods, "yellow_bellied_sea_snake", SpawningPlace.OPEN_WATER, 2.50);
+        // Lays its eggs on land; mature at 1.5 to 2.5 years (Animal Diversity Web).
+        published(broods, "yellow_lipped_sea_krait", SpawningPlace.LAND, 2.00);
+        // FishBase: the male builds a nest under rocks; Lm 16.9 cm, age estimated.
+        estimated(broods, "striped_eel_catfish", SpawningPlace.ROCK, 2.00);
+        // FishBase: eggs in a hollow in the mud, both parents guard; mature from 12 cm, age estimated.
+        estimated(broods, "asian_stinging_catfish", SpawningPlace.BOTTOM, 1.00);
+        // Lays its eggs singly in water (Alaska Department of Fish and Game); on plants as its relatives do. Age estimated.
+        guessed(broods, "rough_skinned_newt", SpawningPlace.PLANTS, 4.00);
+        // Its eggs drift in open water (Wikipedia); FishBase gives Lm 43.3 cm. Age estimated.
+        guessed(broods, "silver_cheeked_toadfish", SpawningPlace.OPEN_WATER, 2.50);
+        // Its polyps sit on hard ground; where it spawns and at what age is not known.
+        guessed(broods, "irukandji_jellyfish", SpawningPlace.OPEN_WATER, 0.50);
         return Map.copyOf(broods);
     }
 }

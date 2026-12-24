@@ -27,6 +27,7 @@ import com.wolffsmod.waterwildlife.entity.ArcticChar;
 import com.wolffsmod.waterwildlife.entity.ArcticGrayling;
 import com.wolffsmod.waterwildlife.entity.ArrauTurtle;
 import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
+import com.wolffsmod.waterwildlife.entity.AsianStingingCatfish;
 import com.wolffsmod.waterwildlife.entity.Asp;
 import com.wolffsmod.waterwildlife.entity.AtlanticBlueMarlin;
 import com.wolffsmod.waterwildlife.entity.AtlanticBlueTang;
@@ -261,6 +262,7 @@ import com.wolffsmod.waterwildlife.entity.Ide;
 import com.wolffsmod.waterwildlife.entity.IndianOceanCrocodilefish;
 import com.wolffsmod.waterwildlife.entity.IndoPacificSailfish;
 import com.wolffsmod.waterwildlife.entity.IporangaBlindCatfish;
+import com.wolffsmod.waterwildlife.entity.IrukandjiJellyfish;
 import com.wolffsmod.waterwildlife.entity.JapaneseAmberjack;
 import com.wolffsmod.waterwildlife.entity.JapaneseEel;
 import com.wolffsmod.waterwildlife.entity.JapaneseHorseMackerel;
@@ -389,6 +391,7 @@ import com.wolffsmod.waterwildlife.entity.RockCatfish;
 import com.wolffsmod.waterwildlife.entity.Rohu;
 import com.wolffsmod.waterwildlife.entity.Roosterfish;
 import com.wolffsmod.waterwildlife.entity.RosyBarb;
+import com.wolffsmod.waterwildlife.entity.RoughSkinnedNewt;
 import com.wolffsmod.waterwildlife.entity.RoundGoby;
 import com.wolffsmod.waterwildlife.entity.RoyalGramma;
 import com.wolffsmod.waterwildlife.entity.Ruffe;
@@ -414,6 +417,7 @@ import com.wolffsmod.waterwildlife.entity.SiberianSturgeon;
 import com.wolffsmod.waterwildlife.entity.SiberianTaimen;
 import com.wolffsmod.waterwildlife.entity.SilverArowana;
 import com.wolffsmod.waterwildlife.entity.SilverCarp;
+import com.wolffsmod.waterwildlife.entity.SilverCheekedToadfish;
 import com.wolffsmod.waterwildlife.entity.SilverPerch;
 import com.wolffsmod.waterwildlife.entity.SkinnycheekLanternfish;
 import com.wolffsmod.waterwildlife.entity.SkipjackTuna;
@@ -443,6 +447,7 @@ import com.wolffsmod.waterwildlife.entity.SpottedWobbegong;
 import com.wolffsmod.waterwildlife.entity.StoplightParrotfish;
 import com.wolffsmod.waterwildlife.entity.StreakedProchilod;
 import com.wolffsmod.waterwildlife.entity.StripedBass;
+import com.wolffsmod.waterwildlife.entity.StripedEelCatfish;
 import com.wolffsmod.waterwildlife.entity.StripedRedMullet;
 import com.wolffsmod.waterwildlife.entity.SuckerHead;
 import com.wolffsmod.waterwildlife.entity.Sunbleak;
@@ -486,8 +491,10 @@ import com.wolffsmod.waterwildlife.entity.Whiting;
 import com.wolffsmod.waterwildlife.entity.WideEyedFlounder;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WolfEel;
+import com.wolffsmod.waterwildlife.entity.YellowBelliedSeaSnake;
 import com.wolffsmod.waterwildlife.entity.YellowBoxfish;
 import com.wolffsmod.waterwildlife.entity.YellowCatfish;
+import com.wolffsmod.waterwildlife.entity.YellowLippedSeaKrait;
 import com.wolffsmod.waterwildlife.entity.YellowPerch;
 import com.wolffsmod.waterwildlife.entity.YellowTang;
 import com.wolffsmod.waterwildlife.entity.Yellowcheek;
@@ -1030,6 +1037,13 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<SeaAngel>> SEA_ANGEL = fish("sea_angel", SeaAngel::new, 0.03F, 0.04F);
     public static final Supplier<EntityType<BlueSeaDragon>> BLUE_SEA_DRAGON = fish("blue_sea_dragon", BlueSeaDragon::new, 0.03F, 0.01F);
     public static final Supplier<EntityType<Pyrosome>> PYROSOME = fish("pyrosome", Pyrosome::new, 0.05F, 0.25F);
+    public static final Supplier<EntityType<YellowBelliedSeaSnake>> YELLOW_BELLIED_SEA_SNAKE = fish("yellow_bellied_sea_snake", YellowBelliedSeaSnake::new, 0.46F, 0.05F);
+    public static final Supplier<EntityType<YellowLippedSeaKrait>> YELLOW_LIPPED_SEA_KRAIT = fish("yellow_lipped_sea_krait", YellowLippedSeaKrait::new, 0.65F, 0.05F);
+    public static final Supplier<EntityType<StripedEelCatfish>> STRIPED_EEL_CATFISH = fish("striped_eel_catfish", StripedEelCatfish::new, 0.16F, 0.05F);
+    public static final Supplier<EntityType<AsianStingingCatfish>> ASIAN_STINGING_CATFISH = fish("asian_stinging_catfish", AsianStingingCatfish::new, 0.13F, 0.04F);
+    public static final Supplier<EntityType<RoughSkinnedNewt>> ROUGH_SKINNED_NEWT = fish("rough_skinned_newt", RoughSkinnedNewt::new, 0.10F, 0.03F);
+    public static final Supplier<EntityType<SilverCheekedToadfish>> SILVER_CHEEKED_TOADFISH = fish("silver_cheeked_toadfish", SilverCheekedToadfish::new, 0.26F, 0.08F);
+    public static final Supplier<EntityType<IrukandjiJellyfish>> IRUKANDJI_JELLYFISH = fish("irukandji_jellyfish", IrukandjiJellyfish::new, 0.02F, 0.03F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -1538,7 +1552,14 @@ public final class WildlifeEntities
         new WildSpecies("melon_comb_jelly", MELON_COMB_JELLY, Species.MELON_COMB_JELLY, Species.MELON_COMB_JELLY_HABITAT, Species.MELON_COMB_JELLY_NOTES),
         new WildSpecies("sea_angel", SEA_ANGEL, Species.SEA_ANGEL, Species.SEA_ANGEL_HABITAT, Species.SEA_ANGEL_NOTES),
         new WildSpecies("blue_sea_dragon", BLUE_SEA_DRAGON, Species.BLUE_SEA_DRAGON, Species.BLUE_SEA_DRAGON_HABITAT, Species.BLUE_SEA_DRAGON_NOTES),
-        new WildSpecies("pyrosome", PYROSOME, Species.PYROSOME, Species.PYROSOME_HABITAT, Species.PYROSOME_NOTES));
+        new WildSpecies("pyrosome", PYROSOME, Species.PYROSOME, Species.PYROSOME_HABITAT, Species.PYROSOME_NOTES),
+        new WildSpecies("yellow_bellied_sea_snake", YELLOW_BELLIED_SEA_SNAKE, Species.YELLOW_BELLIED_SEA_SNAKE, Species.YELLOW_BELLIED_SEA_SNAKE_HABITAT, Species.YELLOW_BELLIED_SEA_SNAKE_NOTES),
+        new WildSpecies("yellow_lipped_sea_krait", YELLOW_LIPPED_SEA_KRAIT, Species.YELLOW_LIPPED_SEA_KRAIT, Species.YELLOW_LIPPED_SEA_KRAIT_HABITAT, Species.YELLOW_LIPPED_SEA_KRAIT_NOTES),
+        new WildSpecies("striped_eel_catfish", STRIPED_EEL_CATFISH, Species.STRIPED_EEL_CATFISH, Species.STRIPED_EEL_CATFISH_HABITAT, Species.STRIPED_EEL_CATFISH_NOTES),
+        new WildSpecies("asian_stinging_catfish", ASIAN_STINGING_CATFISH, Species.ASIAN_STINGING_CATFISH, Species.ASIAN_STINGING_CATFISH_HABITAT, Species.ASIAN_STINGING_CATFISH_NOTES),
+        new WildSpecies("rough_skinned_newt", ROUGH_SKINNED_NEWT, Species.ROUGH_SKINNED_NEWT, Species.ROUGH_SKINNED_NEWT_HABITAT, Species.ROUGH_SKINNED_NEWT_NOTES),
+        new WildSpecies("silver_cheeked_toadfish", SILVER_CHEEKED_TOADFISH, Species.SILVER_CHEEKED_TOADFISH, Species.SILVER_CHEEKED_TOADFISH_HABITAT, Species.SILVER_CHEEKED_TOADFISH_NOTES),
+        new WildSpecies("irukandji_jellyfish", IRUKANDJI_JELLYFISH, Species.IRUKANDJI_JELLYFISH, Species.IRUKANDJI_JELLYFISH_HABITAT, Species.IRUKANDJI_JELLYFISH_NOTES));
 
     private WildlifeEntities()
     {}
@@ -2070,6 +2091,13 @@ public final class WildlifeEntities
         sink.accept(SEA_ANGEL.get(), WildAnimal.createAttributes().build());
         sink.accept(BLUE_SEA_DRAGON.get(), WildAnimal.createAttributes().build());
         sink.accept(PYROSOME.get(), WildAnimal.createAttributes().build());
+        sink.accept(YELLOW_BELLIED_SEA_SNAKE.get(), WildAnimal.createAttributes().build());
+        sink.accept(YELLOW_LIPPED_SEA_KRAIT.get(), WildAnimal.createAttributes().build());
+        sink.accept(STRIPED_EEL_CATFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(ASIAN_STINGING_CATFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(ROUGH_SKINNED_NEWT.get(), WildAnimal.createAttributes().build());
+        sink.accept(SILVER_CHEEKED_TOADFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(IRUKANDJI_JELLYFISH.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -2570,6 +2598,13 @@ public final class WildlifeEntities
         sink.register(SEA_ANGEL.get(), OpenWater::canSpawn);
         sink.register(BLUE_SEA_DRAGON.get(), OpenWater::canSpawn);
         sink.register(PYROSOME.get(), OpenWater::canSpawn);
+        sink.register(YELLOW_BELLIED_SEA_SNAKE.get(), OpenWater::canSpawn);
+        sink.register(YELLOW_LIPPED_SEA_KRAIT.get(), OpenWater::canSpawn);
+        sink.register(STRIPED_EEL_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(ASIAN_STINGING_CATFISH.get(), OpenWater::canSpawn);
+        sink.register(ROUGH_SKINNED_NEWT.get(), OpenWater::canSpawn);
+        sink.register(SILVER_CHEEKED_TOADFISH.get(), OpenWater::canSpawn);
+        sink.register(IRUKANDJI_JELLYFISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

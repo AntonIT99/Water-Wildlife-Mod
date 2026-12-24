@@ -1414,6 +1414,27 @@ public final class WildlifeItems
 
     public static final Supplier<Item> PYROSOME_SPAWN_EGG = ItemRegistry.spawnEgg("pyrosome_spawn_egg", WildlifeEntities.PYROSOME, Species.PYROSOME.scientificName(), 0xE3A9A4, 0x4FE3D2);
 
+    public static final Supplier<Item> YELLOW_BELLIED_SEA_SNAKE_SPAWN_EGG = ItemRegistry.spawnEgg("yellow_bellied_sea_snake_spawn_egg", WildlifeEntities.YELLOW_BELLIED_SEA_SNAKE,
+        Species.YELLOW_BELLIED_SEA_SNAKE.scientificName(), 0x1C1C22, 0xE8C832);
+
+    public static final Supplier<Item> YELLOW_LIPPED_SEA_KRAIT_SPAWN_EGG = ItemRegistry.spawnEgg("yellow_lipped_sea_krait_spawn_egg", WildlifeEntities.YELLOW_LIPPED_SEA_KRAIT,
+        Species.YELLOW_LIPPED_SEA_KRAIT.scientificName(), 0x9FB4C4, 0x17171C);
+
+    public static final Supplier<Item> STRIPED_EEL_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("striped_eel_catfish_spawn_egg", WildlifeEntities.STRIPED_EEL_CATFISH,
+        Species.STRIPED_EEL_CATFISH.scientificName(), 0x3A2A20, 0xEDE3BC);
+
+    public static final Supplier<Item> ASIAN_STINGING_CATFISH_SPAWN_EGG = ItemRegistry.spawnEgg("asian_stinging_catfish_spawn_egg", WildlifeEntities.ASIAN_STINGING_CATFISH,
+        Species.ASIAN_STINGING_CATFISH.scientificName(), 0x3B2226, 0x8A5A4A);
+
+    public static final Supplier<Item> ROUGH_SKINNED_NEWT_SPAWN_EGG = ItemRegistry.spawnEgg("rough_skinned_newt_spawn_egg", WildlifeEntities.ROUGH_SKINNED_NEWT,
+        Species.ROUGH_SKINNED_NEWT.scientificName(), 0x5A4028, 0xF0901E);
+
+    public static final Supplier<Item> SILVER_CHEEKED_TOADFISH_SPAWN_EGG = ItemRegistry.spawnEgg("silver_cheeked_toadfish_spawn_egg", WildlifeEntities.SILVER_CHEEKED_TOADFISH,
+        Species.SILVER_CHEEKED_TOADFISH.scientificName(), 0x7E8468, 0xDCE4E8);
+
+    public static final Supplier<Item> IRUKANDJI_JELLYFISH_SPAWN_EGG = ItemRegistry.spawnEgg("irukandji_jellyfish_spawn_egg", WildlifeEntities.IRUKANDJI_JELLYFISH,
+        Species.IRUKANDJI_JELLYFISH.scientificName(), 0xDDE8EC, 0xC0584A);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1612,6 +1633,8 @@ public final class WildlifeItems
             WEST_INDIAN_MANATEE_SPAWN_EGG, AMAZON_RIVER_DOLPHIN_SPAWN_EGG, GANGES_RIVER_DOLPHIN_SPAWN_EGG, CHINESE_GIANT_SALAMANDER_SPAWN_EGG, HELLBENDER_SPAWN_EGG, OLM_SPAWN_EGG,
             CHINESE_SOFTSHELL_TURTLE_SPAWN_EGG, AFRICAN_SOFTSHELL_TURTLE_SPAWN_EGG, ALLIGATOR_SNAPPING_TURTLE_SPAWN_EGG, PIG_NOSED_TURTLE_SPAWN_EGG, ARRAU_TURTLE_SPAWN_EGG,
             CHAMBERED_NAUTILUS_SPAWN_EGG, GIANT_SQUID_SPAWN_EGG, HUMBOLDT_SQUID_SPAWN_EGG, COLOSSAL_SQUID_SPAWN_EGG, LEATHERBACK_TURTLE_SPAWN_EGG, VAMPIRE_SQUID_SPAWN_EGG, DUMBO_OCTOPUS_SPAWN_EGG,
-            GREATER_ARGONAUT_SPAWN_EGG, MELON_COMB_JELLY_SPAWN_EGG, SEA_ANGEL_SPAWN_EGG, BLUE_SEA_DRAGON_SPAWN_EGG, PYROSOME_SPAWN_EGG);
+            GREATER_ARGONAUT_SPAWN_EGG, MELON_COMB_JELLY_SPAWN_EGG, SEA_ANGEL_SPAWN_EGG, BLUE_SEA_DRAGON_SPAWN_EGG, PYROSOME_SPAWN_EGG, YELLOW_BELLIED_SEA_SNAKE_SPAWN_EGG,
+            YELLOW_LIPPED_SEA_KRAIT_SPAWN_EGG, STRIPED_EEL_CATFISH_SPAWN_EGG, ASIAN_STINGING_CATFISH_SPAWN_EGG, ROUGH_SKINNED_NEWT_SPAWN_EGG, SILVER_CHEEKED_TOADFISH_SPAWN_EGG,
+            IRUKANDJI_JELLYFISH_SPAWN_EGG);
     }
 }

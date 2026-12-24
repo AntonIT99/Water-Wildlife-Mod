@@ -3119,6 +3119,109 @@ public class MoreSpecies
 
     public static final FieldNotes PYROSOME_NOTES = new FieldNotes(0, 750, Food.PLANKTON);
 
+    /**
+     * Males reach 72 cm and females 88 (Smith 1943), the longest 113; most are 60 to 75. It bites only in defence, mostly fishermen who pick it from
+     * a net, and its venom makes the muscles fail. Much of its oxygen comes through the skin. It bursts forward at about 1 m/s. The weight, the
+     * calm speed, the time between breaths, the length of the poisoning and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology YELLOW_BELLIED_SEA_SNAKE = new FishBiology("Hydrophis platurus", 70.0, 68.0, 30.0, 100.0, 0.00035, 3.0, 0.4, 1.5, 0.0, 3, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.028, 0.038, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.2, 0.02, 0.2, 0.6), 15, 300).withBody(BodyPlan.SEA_SNAKE).withDefence(Defence.BITES)
+        .withGiants(113.0);
+
+    /** Open warm seas, where it drifts with the currents. It gathers by the thousand along drift lines, which nothing here shows. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOW_BELLIED_SEA_SNAKE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SEA, 0.6, WaterKind.DEEP_SEA, 1.0), 0.6, 0.7, 1.5, 400, 5, 0.2, 10.0, 1, 3)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.25);
+
+    public static final FieldNotes YELLOW_BELLIED_SEA_SNAKE_NOTES = new FieldNotes(0, 50, Food.FISH);
+
+    /**
+     * Males measure 87.5 cm on average and weigh 600 g, females 142 cm and 1.8 kg, which the weight here goes through; the longest are 150 cm. The sexes
+     * look alike. It spends about half of its time on land, where it crawls at a fifth of its swimming speed, and bites only when it feels
+     * threatened. Its food is almost only eels; ours takes other slender fish too. Speeds, the time between breaths, the length of the
+     * poisoning and the numbers of the hunt are estimates.
+     */
+    public static final FishBiology YELLOW_LIPPED_SEA_KRAIT = new FishBiology("Laticauda colubrina", 100.0, 100.0, 45.0, 150.0, 0.02343, 2.27, 0.6, 3.0, 0.0, 2, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.0275, 0.022, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.02, 0.2, 0.6), 15, 600).withBody(BodyPlan.SEA_KRAIT).withDefence(Defence.BITES)
+        .withAshore(Ashore.RESTING);
+
+    /** Reefs and shallow coasts from the Bay of Bengal to Fiji and Tonga. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOW_LIPPED_SEA_KRAIT_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.6, 0.9, 1.5, 200, 2, 0.5, 40.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC).withAtMost(0.25).over(Ground.CORAL, Ground.ROCK);
+
+    public static final FieldNotes YELLOW_LIPPED_SEA_KRAIT_NOTES = new FieldNotes(0, 60, Food.FISH);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 25 cm is common, 35.2 the longest. The young form dense balls of about 100, adults live
+     * alone or in groups of around 20 and hide under ledges by day; shoals here are smaller. The spines of the first dorsal and of the pectoral fins
+     * are highly venomous. From what length one lives alone, speeds and the length of the poisoning are estimates. The sexes look alike.
+     */
+    public static final FishBiology STRIPED_EEL_CATFISH = new FishBiology("Plotosus lineatus", 25.0, 23.0, 6.0, 35.2, 0.00589, 3.13, 0.8, 6.0, 26.0, 20, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.136, 0.1, FishBiology.ONE_COLOUR, null, 15, FishBiology.BREATHES_WATER);
+
+    /** Reefs, open coasts and river mouths from the Red Sea to Samoa. How plentiful it is, is an estimate. */
+    public static final Habitat STRIPED_EEL_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.7, 0.85, 1.5, 150, 2, 0.5, 40.0, 6, 12)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).inMouths(0.5);
+
+    public static final FieldNotes STRIPED_EEL_CATFISH_NOTES = new FieldNotes(1, 60, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * Length-weight relationship and the 41.2 cm of the longest follow FishBase, whose heaviest weighed 400 g; most stay below 30. It breathes air
+     * besides water. The spine of its pectoral fin has a venom that hurts badly. The usual length, that it is active at night, speeds,
+     * the time between breaths and the length of the poisoning are estimates. The sexes look alike.
+     */
+    public static final FishBiology ASIAN_STINGING_CATFISH = new FishBiology("Heteropneustes fossilis", 20.0, 18.0, 7.0, 30.0, 0.00437, 3.08, 0.6, 6.0, 0.0, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.128, 0.13, FishBiology.ONE_COLOUR, null, 12, 180).withGiants(41.2);
+
+    /** Ponds, ditches, swamps and marshes, sometimes muddy rivers, from Pakistan to Myanmar and Thailand. How plentiful it is, is an estimate. */
+    public static final Habitat ASIAN_STINGING_CATFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.9, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.3), 0.8, 0.75, 1.5, 9, 1, 0.3,
+        6.0, 1, 3).nativeTo(Realm.SOUTH_ASIA).over(Ground.SOFT, Ground.PLANTS);
+
+    public static final FieldNotes ASIAN_STINGING_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * It measures 11 to 18 cm with the tail (Wikipedia; Washington Department of Fish and Wildlife). Its skin holds tetrodotoxin: a man who swallowed one died in 1979, but
+     * touching it does little. Garter snakes alone can eat it. Breeding males have smooth skin and a higher tail; length tells the two apart here, although
+     * in truth both reach the same. The weight, both speeds, how often it comes up for air and that it stays in the water but for rainy
+     * nights are estimates or simplified: many spend most of the year on land.
+     */
+    public static final FishBiology ROUGH_SKINNED_NEWT = new FishBiology("Taricha granulosa", 16.0, 14.5, 11.0, 18.0, 0.0041, 3.0, 0.6, 5.0, 0.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.141, 0.117, 15.5, null, FishBiology.NOT_VENOMOUS, 420).withBody(BodyPlan.NEWT).withAshore(Ashore.WET_NIGHTS).withPoison();
+
+    /** Ponds, lakes and slow streams of the forests from Alaska to California. How plentiful it is, is an estimate. */
+    public static final Habitat ROUGH_SKINNED_NEWT_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.6, WaterKind.RIVER, 0.15), 0.8, 0.1, 0.85, 9, 1, 0.1,
+        5.0, 1, 3).nativeTo(Realm.WESTERN_NORTH_AMERICA);
+
+    public static final FieldNotes ROUGH_SKINNED_NEWT_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase: 40 cm is common, 110 the longest, 9 kg the heaviest. Its flesh holds tetrodotoxin and has killed people. It bites
+     * bathers: a child lost part of a finger (Suemen and Bilecenoglu 2019). Ours bites only who hurts or corners it. The usual largest length, that it is active by day,
+     * speeds, size of groups and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology SILVER_CHEEKED_TOADFISH = new FishBiology("Lagocephalus sceleratus", 40.0, 40.0, 12.0, 80.0, 0.01318, 2.87, 0.8, 6.0, 45.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.156, 0.094, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.02, 0.3, 0.5)).withBody(BodyPlan.PUFFER).withDefence(Defence.BITES).withGiants(110.0).withHeaviest(9.0)
+        .withPoison();
+
+    /** Sandy ground near reefs, the young in the shallows. In the Mediterranean since 2003, through the Suez Canal, which does not count as native. How plentiful it is, is an estimate. */
+    public static final Habitat SILVER_CHEEKED_TOADFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.5, WaterKind.SEA, 0.8), 0.6, 0.7, 1.5, 250, 4, 1.5, 60.0, 1, 3)
+        .nativeTo(Realm.INDO_PACIFIC, Realm.RED_SEA).over(Ground.SOFT);
+
+    public static final FieldNotes SILVER_CHEEKED_TOADFISH_NOTES = new FieldNotes(18, 100, Food.CRUSTACEANS, Food.CEPHALOPODS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Its length is the width of the bell, about 2 cm at 2.5 cm of height; its four tentacles are 5 to 50 cm long. The sting itself is hardly felt, and the
+     * severe illness that follows takes half an hour to break out; here it does so at once. The weight, speed, smallest and largest width are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology IRUKANDJI_JELLYFISH = new FishBiology("Carukia barnesi", 2.0, 1.8, 0.8, 2.5, 0.1, 3.0, 2.0, 6.0, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.DRIFTING, 1.0, 0.05, FishBiology.ONE_COLOUR, null).withTentacles(12.5, Sting.SEVERE);
+
+    /** Warm coasts and reefs of north-eastern Australia. How plentiful it is, is an estimate: few enough that a bather seldom meets one. */
+    public static final Habitat IRUKANDJI_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.5, 0.9, 1.3, 200, 3, 0.5, 15.0, 1, 2)
+        .nativeTo(Realm.INDO_PACIFIC).withAtMost(0.25);
+
+    public static final FieldNotes IRUKANDJI_JELLYFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.PLANKTON);
+
     MoreSpecies()
     {}
 }

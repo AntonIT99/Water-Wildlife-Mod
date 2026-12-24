@@ -49,6 +49,8 @@ public class DefendGoal extends Goal
     private static final double LONGEST_STRIKE_RANGE = 6.0;
     /** A blow pushes it away, and a moray needs more than a second to turn round and come back. */
     private static final int LONGEST_STRIKE = 60;
+    /** What it takes a slow one, such as a sea snake, to turn round, before it swims back all the way. */
+    private static final int TURN = 40;
     /** After a bite it only flees for a while, whatever happens. */
     private static final int PAUSE = 600;
     private static final int FRESH_WOUND = 5;
@@ -268,10 +270,15 @@ public class DefendGoal extends Goal
             this.fish.playSound(SoundEvents.PHANTOM_BITE, 0.6F, this.fish.getVoicePitch());
             leave(other, PAUSE);
         }
-        else if (this.phaseTicks > LONGEST_STRIKE)
+        else if (this.phaseTicks > longestStrike())
             leave(other, PAUSE);
         else
             this.fish.getMoveControl().setWantedPosition(goal.x, goal.y - this.fish.biology().mouthHeight() * this.fish.lengthInBlocks(), goal.z, this.fish.burst());
+    }
+
+    private double longestStrike()
+    {
+        return Math.max(LONGEST_STRIKE, TURN + 20.0 * STRIKE_RANGE / this.fish.biology().burstSpeed());
     }
 
     /** Whatever came of it, it now makes off. */

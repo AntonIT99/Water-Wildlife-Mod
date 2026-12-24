@@ -778,6 +778,27 @@ public final class WildlifeGameTests
         });
     }
 
+    /** Its venom is in its teeth and not on its skin, so that a blow with the bare hand does no harm by itself. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 300)
+    public static void aSeaSnakePoisonsWithItsBiteAlone(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerPlayer player = place(helper, TestPlayers.joinInSurvival(helper), helper.absoluteVec(new Vec3(10.5, 2.0, 12.0)));
+        helper.onEachTick(player::doTick);
+        helper.runAfterDelay(80, () ->
+        {
+            // Only now, for one that has a player beside it for long feels cornered and bites first.
+            WildAnimal snake = add(helper.getLevel(), species("yellow_bellied_sea_snake"), helper.absoluteVec(new Vec3(10.5, 2.5, 10.5)), 90.0);
+            snake.hurt(player.damageSources().playerAttack(player), 0.5F);
+            helper.assertTrue(player.getActiveEffects().isEmpty(), "Its skin is venomous");
+            helper.succeedWhen(() ->
+            {
+                helper.assertTrue(player.hasEffect(MobEffects.POISON) && player.hasEffect(MobEffects.WEAKNESS), "It has not bitten");
+                player.discard();
+            });
+        });
+    }
+
     /** A sword does not help, being out of the water does. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
     public static void anElectricEelShocksWhoStrikesIt(GameTestHelper helper)
