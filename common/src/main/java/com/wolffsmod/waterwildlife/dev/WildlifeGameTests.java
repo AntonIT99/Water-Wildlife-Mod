@@ -1333,14 +1333,14 @@ public final class WildlifeGameTests
         helper.succeedWhen(() -> helper.assertTrue(cleaner.isAlive() && pike.isClean(), "The cleaner lives: " + cleaner.isAlive() + ", the pike has come: " + (pike.cleaner() != null)));
     }
 
-    /** It finds the shark by itself and is carried by it. */
+    /** It finds the shark by itself and is carried by it. The shark is one that never rests, for there is no room below one on the ground. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 2400)
     public static void aSharksuckerRidesBelowAShark(GameTestHelper helper)
     {
         fill(helper);
         helper.getLevel().setDayTime(NOON);
         WildAnimal sucker = add(helper.getLevel(), species("live_sharksucker"), helper.absoluteVec(new Vec3(10.5, 3.0, 10.5)), 40.0);
-        WildAnimal shark = add(helper.getLevel(), species("nurse_shark"), helper.absoluteVec(new Vec3(14.5, 3.0, 10.5)), 180.0);
+        WildAnimal shark = add(helper.getLevel(), species("leopard_shark"), helper.absoluteVec(new Vec3(14.5, 3.0, 10.5)), 140.0);
         helper.onEachTick(() ->
         {
             sucker.setNoActionTime(0);
