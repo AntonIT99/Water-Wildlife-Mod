@@ -582,6 +582,18 @@ public final class Broods
         guessed(broods, "long_snouted_seahorse", SpawningPlace.OPEN_WATER, 0.50);
         // SeaLifeBase: mature at 14-18 months; black eggs in clusters on plants.
         published(broods, "common_cuttlefish", SpawningPlace.PLANTS, 1.30);
+        // FishBase: floating eggs, mature at 10 cm on average. The age is an estimate.
+        estimated(broods, "european_anchovy", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: floating eggs, mature at 38 cm on average. The age is an estimate.
+        estimated(broods, "atlantic_bonito", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase tm 3-5; floating eggs.
+        published(broods, "turbot", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: sticky eggs on stones and shells, guarded by the male; females first at 2-3 years, males at 3-4.
+        published(broods, "round_goby", SpawningPlace.ROCK, 3.00);
+        // FishBase tm 10-30. It bears live young, so no place is told.
+        guessed(broods, "spiny_dogfish", SpawningPlace.OPEN_WATER, 15.00);
+        // Males mature at 12-16 years, females at 16-22; FishBase: on stone or gravel in large rivers.
+        published(broods, "beluga_sturgeon", SpawningPlace.BOTTOM, 16.50);
         return Map.copyOf(broods);
     }
 }

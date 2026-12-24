@@ -814,4 +814,26 @@ class FishBiologyTest
         assertTrue(Species.GREATER_WEEVER.isMale(18.0));
         assertFalse(Species.GREATER_WEEVER.isMale(30.0));
     }
+
+    /** FishBase's curves at the usual length, and for the dogfish at the one that fits its heaviest. */
+    @Test
+    void fishOfTheBlackSeaWeighWhatFishBaseSays()
+    {
+        assertEquals(0.0146, Species.EUROPEAN_ANCHOVY.massKilograms(13.5), 0.0003);
+        assertEquals(1.35, Species.ATLANTIC_BONITO.massKilograms(50.0), 0.02);
+        assertEquals(1.77, Species.TURBOT.massKilograms(50.0), 0.03);
+        assertEquals(0.0422, Species.ROUND_GOBY.massKilograms(15.0), 0.001);
+        assertEquals(9.1, Species.SPINY_DOGFISH.massKilograms(131.0), 0.2);
+        assertEquals(79.0, Species.BELUGA_STURGEON.massKilograms(215.0), 1.5);
+        // Large, but none of the giants, which are spared and need room for their whole body.
+        assertFalse(Species.BELUGA_STURGEON.isHuge());
+    }
+
+    /** Males of the goby are the larger ones, unlike those of the weever. */
+    @Test
+    void largeGobiesAreMales()
+    {
+        assertTrue(Species.ROUND_GOBY.isMale(20.0));
+        assertFalse(Species.ROUND_GOBY.isMale(12.0));
+    }
 }

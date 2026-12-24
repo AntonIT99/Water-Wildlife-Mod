@@ -401,6 +401,12 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Blacksmith, *Chromis punctipinnis* | Coasts and seas of temperate oceans | 9–25 cm, rarely to 30, mostly around 18; two-coloured young from 3.5 | Shoals of 8 to 24, by day |
 | Long-snouted seahorse, *Hippocampus guttulatus* | Coasts and, more rarely, shallow seas of temperate and lukewarm oceans | 8–18 cm, rarely to 21, mostly around 12 | Alone or in twos; stands upright, holds on to seagrass or kelp with its tail and swims slowly to another plant nearby every few minutes. Males have a pouch. Protected: yields nothing |
 | Common cuttlefish, *Sepia officinalis* | Coasts and seas of temperate and lukewarm oceans | Mantle 7–30 cm, rarely to 49, mostly around 18; with its arms about two thirds longer | Alone; lies buried in sand, gravel or clay by day, and hovers over the bottom at night, hunting crabs and small fish with two long tentacles. Shoots away backwards behind a cloud of ink. Large males are striped |
+| European anchovy, *Engraulis encrasicolus* | Coasts, seas and deep seas of temperate and lukewarm oceans | 6–17 cm, rarely to 20, mostly around 13 | Shoals of 10–24 in midwater, day and night |
+| Atlantic bonito, *Sarda sarda* | Coasts, seas and deep seas of temperate oceans | 25–75 cm, rarely to 91, mostly around 50 | Schools of 3–6 near the surface, day and night; hunts fish |
+| Turbot, *Scophthalmus maximus* | Coasts and seas of temperate oceans | 18–80 cm, rarely to 100, mostly around 50 | Alone; lies on the bottom and ambushes fish |
+| Round goby, *Neogobius melanostomus* | Coasts and seas of temperate and lukewarm oceans, rivers and lakes of temperate climates | 6–23 cm, rarely to 35, mostly around 14; from 17 cm on black males | One to three; rests on the bottom, day and night |
+| Spiny dogfish, *Squalus acanthias* | Coasts, seas and deep seas of cold and temperate oceans | 30–115 cm, rarely to 124, mostly around 90 | Packs of 2–5 near the bottom, day and night; hunts fish; venomous spines |
+| Beluga sturgeon, *Huso huso* | Coasts and seas of temperate and lukewarm oceans, large rivers of temperate climates | 90–380 cm, rarely to 600, mostly around 215 | Alone in midwater, day and night; hunts fish |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

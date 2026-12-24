@@ -775,6 +775,22 @@ public final class WildlifeItems
     public static final Supplier<Item> COMMON_CUTTLEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("common_cuttlefish_spawn_egg", WildlifeEntities.COMMON_CUTTLEFISH,
         Species.COMMON_CUTTLEFISH.scientificName(), 0x7A5B3C, 0xE6DCC4);
 
+    public static final Supplier<Item> EUROPEAN_ANCHOVY_SPAWN_EGG = ItemRegistry.spawnEgg("european_anchovy_spawn_egg", WildlifeEntities.EUROPEAN_ANCHOVY, Species.EUROPEAN_ANCHOVY.scientificName(),
+        0x35606E, 0xD5DEE2);
+
+    public static final Supplier<Item> ATLANTIC_BONITO_SPAWN_EGG = ItemRegistry.spawnEgg("atlantic_bonito_spawn_egg", WildlifeEntities.ATLANTIC_BONITO, Species.ATLANTIC_BONITO.scientificName(),
+        0x2F4E66, 0xC9D3D8);
+
+    public static final Supplier<Item> TURBOT_SPAWN_EGG = ItemRegistry.spawnEgg("turbot_spawn_egg", WildlifeEntities.TURBOT, Species.TURBOT.scientificName(), 0x7A6A4C, 0x3F3526);
+
+    public static final Supplier<Item> ROUND_GOBY_SPAWN_EGG = ItemRegistry.spawnEgg("round_goby_spawn_egg", WildlifeEntities.ROUND_GOBY, Species.ROUND_GOBY.scientificName(), 0x8A7448, 0x2A2420);
+
+    public static final Supplier<Item> SPINY_DOGFISH_SPAWN_EGG = ItemRegistry.spawnEgg("spiny_dogfish_spawn_egg", WildlifeEntities.SPINY_DOGFISH, Species.SPINY_DOGFISH.scientificName(), 0x6C7176,
+        0xE6E8E8);
+
+    public static final Supplier<Item> BELUGA_STURGEON_SPAWN_EGG = ItemRegistry.spawnEgg("beluga_sturgeon_spawn_egg", WildlifeEntities.BELUGA_STURGEON, Species.BELUGA_STURGEON.scientificName(),
+        0x4E565C, 0xCFCBBF);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -938,6 +954,7 @@ public final class WildlifeItems
             SHORTFIN_MAKO_SPAWN_EGG, CRUCIAN_CARP_SPAWN_EGG, EUROPEAN_BITTERLING_SPAWN_EGG, EUROPEAN_WEATHERFISH_SPAWN_EGG, COMMON_BARBEL_SPAWN_EGG, EURASIAN_MINNOW_SPAWN_EGG, BURBOT_SPAWN_EGG,
             WHITE_SEABREAM_SPAWN_EGG, BOGUE_SPAWN_EGG, BROWN_MEAGRE_SPAWN_EGG, COMMON_DENTEX_SPAWN_EGG, JOHN_DORY_SPAWN_EGG, GREATER_WEEVER_SPAWN_EGG, ATLANTIC_MENHADEN_SPAWN_EGG,
             STRIPED_BASS_SPAWN_EGG, BLUEFISH_SPAWN_EGG, BLACK_SEA_BASS_SPAWN_EGG, TAUTOG_SPAWN_EGG, ATLANTIC_BLUEFIN_TUNA_SPAWN_EGG, GIANT_PACIFIC_OCTOPUS_SPAWN_EGG, WOLF_EEL_SPAWN_EGG,
-            LEOPARD_SHARK_SPAWN_EGG, KELP_GREENLING_SPAWN_EGG, KELP_BASS_SPAWN_EGG, BLACKSMITH_SPAWN_EGG, LONG_SNOUTED_SEAHORSE_SPAWN_EGG, COMMON_CUTTLEFISH_SPAWN_EGG);
+            LEOPARD_SHARK_SPAWN_EGG, KELP_GREENLING_SPAWN_EGG, KELP_BASS_SPAWN_EGG, BLACKSMITH_SPAWN_EGG, LONG_SNOUTED_SEAHORSE_SPAWN_EGG, COMMON_CUTTLEFISH_SPAWN_EGG, EUROPEAN_ANCHOVY_SPAWN_EGG,
+            ATLANTIC_BONITO_SPAWN_EGG, TURBOT_SPAWN_EGG, ROUND_GOBY_SPAWN_EGG, SPINY_DOGFISH_SPAWN_EGG, BELUGA_STURGEON_SPAWN_EGG);
     }
 }

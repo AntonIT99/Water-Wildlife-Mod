@@ -280,6 +280,12 @@ machines: just vanilla waters that feel alive.
 | Blacksmith, *Chromis punctipinnis* | Temperate coasts of the eastern Pacific | 3.5–25 cm |
 | Long-snouted seahorse, *Hippocampus guttulatus* | Temperate and lukewarm coasts, holding on to plants | 8–21 cm |
 | Common cuttlefish, *Sepia officinalis* | Temperate and lukewarm coasts, buried in sand by day | 7–49 cm without its arms |
+| European anchovy, *Engraulis encrasicolus* | Temperate and lukewarm seas, in shoals in midwater | 6–20 cm |
+| Atlantic bonito, *Sarda sarda* | Temperate seas, near the surface; hunts in schools | 25–91 cm |
+| Turbot, *Scophthalmus maximus* | Temperate coasts and seas, on the bottom; ambushes fish | 18–100 cm |
+| Round goby, *Neogobius melanostomus* | Temperate and lukewarm coasts, rivers and lakes, on the bottom | 6–35 cm |
+| Spiny dogfish, *Squalus acanthias* | Cold and temperate seas, in packs near the bottom; venomous | 30–124 cm |
+| Beluga sturgeon, *Huso huso* | Temperate and lukewarm seas and large rivers; hunts fish, rare | 90–600 cm |
 
 More are on the way.
 

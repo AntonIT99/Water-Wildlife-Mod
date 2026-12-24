@@ -58,6 +58,9 @@
     "atlantic_bluefin_tuna": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_bonito": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_cod": {
       "trigger": "minecraft:impossible"
     },
@@ -95,6 +98,9 @@
       "trigger": "minecraft:impossible"
     },
     "barrel_jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "beluga_sturgeon": {
       "trigger": "minecraft:impossible"
     },
     "big_scale_sand_smelt": {
@@ -293,6 +299,9 @@
       "trigger": "minecraft:impossible"
     },
     "eurasian_minnow": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_anchovy": {
       "trigger": "minecraft:impossible"
     },
     "european_bitterling": {
@@ -640,6 +649,9 @@
     "rosy_barb": {
       "trigger": "minecraft:impossible"
     },
+    "round_goby": {
+      "trigger": "minecraft:impossible"
+    },
     "ruffe": {
       "trigger": "minecraft:impossible"
     },
@@ -706,6 +718,9 @@
     "sperm_whale": {
       "trigger": "minecraft:impossible"
     },
+    "spiny_dogfish": {
+      "trigger": "minecraft:impossible"
+    },
     "spotted_garden_eel": {
       "trigger": "minecraft:impossible"
     },
@@ -752,6 +767,9 @@
       "trigger": "minecraft:impossible"
     },
     "tripodfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "turbot": {
       "trigger": "minecraft:impossible"
     },
     "two_banded_seabream": {

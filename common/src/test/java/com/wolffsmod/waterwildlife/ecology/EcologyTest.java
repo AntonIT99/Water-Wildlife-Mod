@@ -966,4 +966,33 @@ class EcologyTest
         assertTrue(Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 1.0, 4096) && Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 0.75, 4096));
         assertFalse(Species.WHALE_SHARK_HABITAT.accepts(WaterKind.SEA, 0.5, 4096));
     }
+
+    /** The Black Sea is the temperate part of the Mediterranean realm. */
+    @Test
+    void fishOfTheBlackSeaLiveInItsClimate()
+    {
+        for (Habitat habitat : List.of(Species.EUROPEAN_ANCHOVY_HABITAT, Species.ATLANTIC_BONITO_HABITAT, Species.TURBOT_HABITAT, Species.ROUND_GOBY_HABITAT, Species.SPINY_DOGFISH_HABITAT,
+            Species.BELUGA_STURGEON_HABITAT))
+        {
+            assertTrue(habitat.isNativeTo(Set.of(Realm.MEDITERRANEAN)));
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(habitat.accepts(WaterKind.SEA, 1.0, 1000) || habitat.accepts(WaterKind.SEA, 0.0, 1000));
+        }
+        // Dogfish and turbot like it cool, and tunas take over from the bonito; the others go on into the lukewarm sea.
+        assertTrue(Species.SPINY_DOGFISH_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && !Species.SPINY_DOGFISH_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(Species.TURBOT_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) || Species.ATLANTIC_BONITO_HABITAT.accepts(WaterKind.SEA, 0.25, 1000));
+        assertTrue(Species.EUROPEAN_ANCHOVY_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) && Species.BELUGA_STURGEON_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+    }
+
+    @Test
+    void onlyBelugaAndGobyEnterTheRiversOfTheBlackSea()
+    {
+        for (Habitat habitat : List.of(Species.BELUGA_STURGEON_HABITAT, Species.ROUND_GOBY_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000) && habitat.isNativeTo(Set.of(Realm.EUROPE)));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 0.25, 1000) || habitat.accepts(WaterKind.RIVER, 1.6, 1000));
+        }
+        assertFalse(Species.TURBOT_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000) || Species.EUROPEAN_ANCHOVY_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+    }
 }

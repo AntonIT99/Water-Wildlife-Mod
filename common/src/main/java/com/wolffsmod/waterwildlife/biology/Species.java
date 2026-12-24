@@ -3785,6 +3785,108 @@ public final class Species
 
     public static final FieldNotes COMMON_CUTTLEFISH_NOTES = new FieldNotes(0, 242, Food.CRUSTACEANS, Food.FISH);
 
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 66, which gives 13.5 cm without the tail fin as common and 20 as the
+     * longest. It lives in large schools. That it is active by day and by night, both speeds and the size of its schools are estimates;
+     * real ones are far larger. The sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_ANCHOVY = new FishBiology("Engraulis encrasicolus", 13.0, 13.0, 6.0, 17.0, 0.00457, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.095, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
+
+    /** Open water and coasts from Norway to South Africa, with the Mediterranean, the Black Sea and the Sea of Azov, near the surface in summer. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_ANCHOVY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 0.9, 0.4, 0.9, 200, 3, 0.5, 25.0,
+        10, 24).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes EUROPEAN_ANCHOVY_NOTES = new FieldNotes(0, 400, Food.PLANKTON);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 115: 50 cm to the fork of the tail are common, 91.4 the longest. It has
+     * no swim bladder and never stops. Off Turkey its stomachs held mostly anchovies, and it can swallow rather large prey. Speeds, the size
+     * of schools, that it is active at night, prey sizes, daily ration and the share of strikes that hit are estimates. The sexes look alike.
+     */
+    public static final FishBiology ATLANTIC_BONITO = new FishBiology("Sarda sarda", 50.0, 50.0, 25.0, 75.0, 0.00851, 3.06, 1.3, 10.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.145, 0.127, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.4, 0.04, 1.2, 0.5)).withGiants(91.4);
+
+    /**
+     * Open water near the coasts of both sides of the Atlantic at 12 to 27 °C, with the Mediterranean and the Black Sea. It hunts, but its
+     * schools would take the few places of the lone predators. In the lukewarm sea tunas take its place. How plentiful it is, is an estimate.
+     */
+    public static final Habitat ATLANTIC_BONITO_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.8, 0.45, 0.65, 400, 5, 1.0, 40.0,
+        3, 6).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
+
+    /** FishBase begins at 80 m, but calls it a fish of the uppermost water, which goes down to 200. */
+    public static final FieldNotes ATLANTIC_BONITO_NOTES = new FieldNotes(0, 200, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * Length-weight relationship and lengths follow FishBase, species 1348, which counts the form of the Black Sea as a subspecies: commonly
+     * 50 cm, females 70, at most 100 without the tail fin. In tanks juveniles swam by day (Ceinos et al. 2019), but younger ones most at night, so ours moves
+     * about now and then in both. Females grow larger, but look the same. Speeds, prey sizes, daily ration and the share of strikes that hit
+     * are estimates.
+     */
+    public static final FishBiology TURBOT = new FishBiology("Scophthalmus maximus", 50.0, 50.0, 18.0, 80.0, 0.01122, 3.06, 0.5, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.56, 0.045, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.01, 0.7, 0.6)).withBody(BodyPlan.FLATFISH).withGiants(100.0);
+
+    /**
+     * Sand, gravel and rock from the Arctic Circle to Morocco, with the Baltic, the Mediterranean and the Black Sea, mostly 20 to 70 m deep. Adults live mainly on fish. It likes cool water, and
+     * in the lukewarm sea groupers take its place among the hunters. How plentiful it is, is an
+     * estimate.
+     */
+    public static final Habitat TURBOT_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.8), 0.7, 0.4, 0.55, 250, 3, 2.0, 60.0, 1, 1).nativeTo(Realm.EASTERN_ATLANTIC,
+        Realm.MEDITERRANEAN);
+
+    public static final FieldNotes TURBOT_NOTES = new FieldNotes(20, 70, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
+
+    /**
+     * Length-weight relationship and the 35 cm of the longest follow FishBase, species 12019; off Turkey most measured 9 to 19. In Lake Ontario it fed most
+     * at night, in the Rhine it was least active then, so ours moves about in both. Males are the larger ones, and black from head to tail
+     * while they breed. Usual lengths, from what length all are such males and both speeds are estimates. It takes small fish too; ours does not hunt.
+     */
+    public static final FishBiology ROUND_GOBY = new FishBiology("Neogobius melanostomus", 15.0, 14.0, 6.0, 23.0, 0.01122, 3.04, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.21, 0.1, 17.0, null).withGiants(35.0);
+
+    /** Rock, sand and plants along the shores of the Black Sea, the Sea of Azov and the Caspian Sea, and in their rivers and lagoons, down to 30 m. How plentiful it is, is an estimate. */
+    public static final Habitat ROUND_GOBY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4, WaterKind.RIVER, 0.5, WaterKind.STILL, 0.3), 0.8, 0.4, 0.9, 80,
+        1, 0.5, 30.0, 1, 3).nativeTo(Realm.EUROPE, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes ROUND_GOBY_NOTES = new FieldNotes(0, 30, Food.MOLLUSCS, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * Length-weight relationship follows FishBase, species 139, which gives 100 cm as common. Its heaviest, 9.1 kg, fits 131 cm. The 160 and 200 cm
+     * also found there would weigh twice and more than three times as much, so the longest here is the 124 of the Florida Museum. In the Black Sea
+     * it keeps to schools of one size. Its spines have a venom gland (Fishery Bulletin 1965), whose poison is said to be mild. A flume had it swim at 0.25 to
+     * 0.5 lengths per second. That it is active by day and by night, its fleeing speed, group size, prey sizes, daily ration, the share of
+     * strikes that hit and the seconds of poison are estimates. Females grow larger, but look the same.
+     */
+    public static final FishBiology SPINY_DOGFISH = new FishBiology("Squalus acanthias", 100.0, 90.0, 30.0, 115.0, 0.00288, 3.07, 0.4, 5.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.11, 0.027, FishBiology.ONE_COLOUR, new Hunting(0.04, 0.3, 0.015, 0.8, 0.5), 5, FishBiology.BREATHES_WATER).withGiants(124.0);
+
+    /**
+     * Shelf seas of cold and temperate climates all round the world except the North Pacific, whose dogfish is a species of its own. It hunts, but its
+     * schools would take the few places of the lone predators. How plentiful it is, is an estimate.
+     */
+    public static final Habitat SPINY_DOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.8), 0.7, 0.15, 0.55, 400, 6, 3.0, 80.0, 2,
+        5).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC, Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC);
+
+    public static final FieldNotes SPINY_DOGFISH_NOTES = new FieldNotes(0, 1978, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
+
+    /**
+     * Length-weight relationship follows FishBase, species 2067, which gives 215 cm as common. Sources disagree on the longest: 600 cm
+     * (Animal Diversity Web after Berg 1948), 720 for a female of 1827 that weighed no more than one of 560 should, and 800 without any fish named. Ours
+     * end at 600. Males mature at 12 to 16 years, females at 16 to 22. It hunts in open water, unlike other sturgeons. That it lives alone and is active by day and by
+     * night, the usual shortest and longest, both speeds and all numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology BELUGA_STURGEON = new FishBiology("Huso huso", 220.0, 215.0, 90.0, 380.0, 0.00417, 3.12, 0.5, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.16, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.25, 0.01, 1.5, 0.5)).withGiants(600.0);
+
+    /**
+     * The Black, Azov, Caspian and Adriatic Seas and the large rivers it climbs to spawn. It is critically endangered. How rare it is here
+     * is an estimate, far above what is left today.
+     */
+    public static final Habitat BELUGA_STURGEON_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 0.4, WaterKind.COAST, 0.3, WaterKind.SEA, 0.5), 0.5, 0.4, 0.9, 400, 5, 2.5, 60.0, 1, 1)
+        .nativeTo(Realm.EUROPE, Realm.MEDITERRANEAN).withAtMost(0.2);
+
+    public static final FieldNotes BELUGA_STURGEON_NOTES = new FieldNotes(70, 180, Food.FISH, Food.CRUSTACEANS);
+
     private Species()
     {}
 

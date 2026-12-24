@@ -16,6 +16,7 @@ import com.wolffsmod.waterwildlife.entity.ArcticGrayling;
 import com.wolffsmod.waterwildlife.entity.AsianSheepsheadWrasse;
 import com.wolffsmod.waterwildlife.entity.AtlanticBlueTang;
 import com.wolffsmod.waterwildlife.entity.AtlanticBluefinTuna;
+import com.wolffsmod.waterwildlife.entity.AtlanticBonito;
 import com.wolffsmod.waterwildlife.entity.AtlanticCod;
 import com.wolffsmod.waterwildlife.entity.AtlanticHerring;
 import com.wolffsmod.waterwildlife.entity.AtlanticMackerel;
@@ -29,6 +30,7 @@ import com.wolffsmod.waterwildlife.entity.Ayu;
 import com.wolffsmod.waterwildlife.entity.Barberfish;
 import com.wolffsmod.waterwildlife.entity.Barramundi;
 import com.wolffsmod.waterwildlife.entity.BarrelJellyfish;
+import com.wolffsmod.waterwildlife.entity.BelugaSturgeon;
 import com.wolffsmod.waterwildlife.entity.BigScaleSandSmelt;
 import com.wolffsmod.waterwildlife.entity.BlackFacedBlenny;
 import com.wolffsmod.waterwildlife.entity.BlackSeaBass;
@@ -95,6 +97,7 @@ import com.wolffsmod.waterwildlife.entity.ElephantnoseFish;
 import com.wolffsmod.waterwildlife.entity.EmeraldRockcod;
 import com.wolffsmod.waterwildlife.entity.EmperorAngelfish;
 import com.wolffsmod.waterwildlife.entity.EurasianMinnow;
+import com.wolffsmod.waterwildlife.entity.EuropeanAnchovy;
 import com.wolffsmod.waterwildlife.entity.EuropeanBitterling;
 import com.wolffsmod.waterwildlife.entity.EuropeanCaveLoach;
 import com.wolffsmod.waterwildlife.entity.EuropeanChub;
@@ -210,6 +213,7 @@ import com.wolffsmod.waterwildlife.entity.RedtailCatfish;
 import com.wolffsmod.waterwildlife.entity.RegalBlueTang;
 import com.wolffsmod.waterwildlife.entity.RibbonEel;
 import com.wolffsmod.waterwildlife.entity.RosyBarb;
+import com.wolffsmod.waterwildlife.entity.RoundGoby;
 import com.wolffsmod.waterwildlife.entity.Ruffe;
 import com.wolffsmod.waterwildlife.entity.SaddledSeabream;
 import com.wolffsmod.waterwildlife.entity.SailfinMolly;
@@ -232,6 +236,7 @@ import com.wolffsmod.waterwildlife.entity.SockeyeSalmon;
 import com.wolffsmod.waterwildlife.entity.SohalSurgeonfish;
 import com.wolffsmod.waterwildlife.entity.SouthernStingray;
 import com.wolffsmod.waterwildlife.entity.SpermWhale;
+import com.wolffsmod.waterwildlife.entity.SpinyDogfish;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
 import com.wolffsmod.waterwildlife.entity.StoplightParrotfish;
@@ -248,6 +253,7 @@ import com.wolffsmod.waterwildlife.entity.TigerShark;
 import com.wolffsmod.waterwildlife.entity.TopmouthGudgeon;
 import com.wolffsmod.waterwildlife.entity.Trahira;
 import com.wolffsmod.waterwildlife.entity.Tripodfish;
+import com.wolffsmod.waterwildlife.entity.Turbot;
 import com.wolffsmod.waterwildlife.entity.TwoBandedSeabream;
 import com.wolffsmod.waterwildlife.entity.UpsideDownCatfish;
 import com.wolffsmod.waterwildlife.entity.VeiledAnglemouth;
@@ -568,6 +574,12 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<Blacksmith>> BLACKSMITH = fish("blacksmith", Blacksmith::new, 0.13F, 0.08F);
     public static final Supplier<EntityType<LongSnoutedSeahorse>> LONG_SNOUTED_SEAHORSE = fish("long_snouted_seahorse", LongSnoutedSeahorse::new, 0.05F, 0.10F);
     public static final Supplier<EntityType<CommonCuttlefish>> COMMON_CUTTLEFISH = fish("common_cuttlefish", CommonCuttlefish::new, 0.20F, 0.06F);
+    public static final Supplier<EntityType<EuropeanAnchovy>> EUROPEAN_ANCHOVY = fish("european_anchovy", EuropeanAnchovy::new, 0.09F, 0.03F);
+    public static final Supplier<EntityType<AtlanticBonito>> ATLANTIC_BONITO = fish("atlantic_bonito", AtlanticBonito::new, 0.33F, 0.13F);
+    public static final Supplier<EntityType<Turbot>> TURBOT = fish("turbot", Turbot::new, 0.33F, 0.07F);
+    public static final Supplier<EntityType<RoundGoby>> ROUND_GOBY = fish("round_goby", RoundGoby::new, 0.10F, 0.04F);
+    public static final Supplier<EntityType<SpinyDogfish>> SPINY_DOGFISH = fish("spiny_dogfish", SpinyDogfish::new, 0.65F, 0.15F);
+    public static final Supplier<EntityType<BelugaSturgeon>> BELUGA_STURGEON = fish("beluga_sturgeon", BelugaSturgeon::new, 1.43F, 0.48F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -840,7 +852,13 @@ public final class WildlifeEntities
         new WildSpecies("kelp_bass", KELP_BASS, Species.KELP_BASS, Species.KELP_BASS_HABITAT, Species.KELP_BASS_NOTES),
         new WildSpecies("blacksmith", BLACKSMITH, Species.BLACKSMITH, Species.BLACKSMITH_HABITAT, Species.BLACKSMITH_NOTES),
         new WildSpecies("long_snouted_seahorse", LONG_SNOUTED_SEAHORSE, Species.LONG_SNOUTED_SEAHORSE, Species.LONG_SNOUTED_SEAHORSE_HABITAT, Species.LONG_SNOUTED_SEAHORSE_NOTES),
-        new WildSpecies("common_cuttlefish", COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH_HABITAT, Species.COMMON_CUTTLEFISH_NOTES));
+        new WildSpecies("common_cuttlefish", COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH_HABITAT, Species.COMMON_CUTTLEFISH_NOTES),
+        new WildSpecies("european_anchovy", EUROPEAN_ANCHOVY, Species.EUROPEAN_ANCHOVY, Species.EUROPEAN_ANCHOVY_HABITAT, Species.EUROPEAN_ANCHOVY_NOTES),
+        new WildSpecies("atlantic_bonito", ATLANTIC_BONITO, Species.ATLANTIC_BONITO, Species.ATLANTIC_BONITO_HABITAT, Species.ATLANTIC_BONITO_NOTES),
+        new WildSpecies("turbot", TURBOT, Species.TURBOT, Species.TURBOT_HABITAT, Species.TURBOT_NOTES),
+        new WildSpecies("round_goby", ROUND_GOBY, Species.ROUND_GOBY, Species.ROUND_GOBY_HABITAT, Species.ROUND_GOBY_NOTES),
+        new WildSpecies("spiny_dogfish", SPINY_DOGFISH, Species.SPINY_DOGFISH, Species.SPINY_DOGFISH_HABITAT, Species.SPINY_DOGFISH_NOTES),
+        new WildSpecies("beluga_sturgeon", BELUGA_STURGEON, Species.BELUGA_STURGEON, Species.BELUGA_STURGEON_HABITAT, Species.BELUGA_STURGEON_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1141,6 +1159,12 @@ public final class WildlifeEntities
         sink.accept(BLACKSMITH.get(), WildAnimal.createAttributes().build());
         sink.accept(LONG_SNOUTED_SEAHORSE.get(), WildAnimal.createAttributes().build());
         sink.accept(COMMON_CUTTLEFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(EUROPEAN_ANCHOVY.get(), WildAnimal.createAttributes().build());
+        sink.accept(ATLANTIC_BONITO.get(), WildAnimal.createAttributes().build());
+        sink.accept(TURBOT.get(), WildAnimal.createAttributes().build());
+        sink.accept(ROUND_GOBY.get(), WildAnimal.createAttributes().build());
+        sink.accept(SPINY_DOGFISH.get(), WildAnimal.createAttributes().build());
+        sink.accept(BELUGA_STURGEON.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1410,6 +1434,12 @@ public final class WildlifeEntities
         sink.register(BLACKSMITH.get(), OpenWater::canSpawn);
         sink.register(LONG_SNOUTED_SEAHORSE.get(), OpenWater::canSpawn);
         sink.register(COMMON_CUTTLEFISH.get(), OpenWater::canSpawn);
+        sink.register(EUROPEAN_ANCHOVY.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_BONITO.get(), OpenWater::canSpawn);
+        sink.register(TURBOT.get(), OpenWater::canSpawn);
+        sink.register(ROUND_GOBY.get(), OpenWater::canSpawn);
+        sink.register(SPINY_DOGFISH.get(), OpenWater::canSpawn);
+        sink.register(BELUGA_STURGEON.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

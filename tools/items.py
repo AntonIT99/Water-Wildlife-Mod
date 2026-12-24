@@ -39,7 +39,7 @@ LARGE = 512
 MALE = "_male"
 YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
-FLATFISH = ["european_plaice"]
+FLATFISH = ["european_plaice", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
