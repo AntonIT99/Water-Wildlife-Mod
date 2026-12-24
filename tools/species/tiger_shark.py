@@ -322,12 +322,13 @@ def build():
                      attrs=[(*rings[0][j], j, 0, loft.girth[0][j]) for j in corners], mirrored=side < 0)
 
     # A sleeve inside each joint, moving with the hind part: it fills the gap that opens when the joint bends. It is
-    # rounded about the pivot like a ball joint, so that it stays below the skin of the part in front.
-    for index, mesh, height in zip(joints[1:], meshes[1:], (0.86, 0.90, 0.90, 0.90)):
+    # rounded about the pivot like a ball joint, so that it stays below the skin of the part in front. Behind the first
+    # dorsal fin it lies closer under the skin, or one could look into the slit there when the shark arches its back.
+    for index, mesh, width, height in zip(joints[1:], meshes[1:], (0.86, 0.90, 0.86, 0.86), (0.86, 0.95, 0.90, 0.90)):
         ring = loft.rings[index]
         centre = np.array([0, ring[[0, -1], 1].mean(), ring[0, 2]])
         reach = 0.42 * (ring[0, 1] - centre[1])
-        front = (ring - centre) * (0.86, 1, 1)
+        front = (ring - centre) * (width, 1, 1)
         front[:, 1] *= np.where(front[:, 1] > 0, height, 0.90)
         sleeve = Loft([front + centre - (0, 0, reach), ring], DENSITY, anchor=WIDEST)
         sleeve.flat = [loft.flat[index] + (DENSITY * reach, 0), loft.flat[index]]  # shows the skin behind it
