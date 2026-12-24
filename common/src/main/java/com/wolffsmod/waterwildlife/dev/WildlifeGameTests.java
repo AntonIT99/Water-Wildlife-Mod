@@ -2117,8 +2117,8 @@ public final class WildlifeGameTests
             players.add(player(helper, Vec3.atCenterOf(lake.above(3))));
             for (int j = 0; j < COUNTED_ANIMALS / PLAYERS; j++)
             {
-                // Counted through all lakes, for one lake does not hold every species.
-                WildSpecies species = all.get((i * (COUNTED_ANIMALS / PLAYERS) + j) % all.size());
+                // Spread over the whole list, which has more species than there are animals here: whales and other late ones count too.
+                WildSpecies species = all.get((i * (COUNTED_ANIMALS / PLAYERS) + j) * all.size() / COUNTED_ANIMALS);
                 animals.add(add(level, species, somewhereIn(lake, level), species.biology().typicalLength()));
                 Entity fish = EntityType.COD.create(level);
                 fish.setPos(somewhereIn(lake, level));
