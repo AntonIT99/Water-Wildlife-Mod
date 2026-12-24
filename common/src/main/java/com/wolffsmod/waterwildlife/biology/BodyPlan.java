@@ -42,7 +42,20 @@ public enum BodyPlan
      * stretched tail, so that it is neither as high nor by far as long as that. Killing one yields nothing and no angler gets one, because
      * seahorses are protected.
      */
-    SEAHORSE(0.33, 0.14);
+    SEAHORSE(0.33, 0.14),
+    /** Like a cuttlefish its length is that of its mantle and it shoots away backwards behind ink, but it lives in open water and never digs itself in. */
+    SQUID(1.6, 0.6),
+    /**
+     * Its length runs from the tip of the snout to the end of the tail fan, and its claws reach out ahead of that. It walks over the bottom,
+     * flicks its tail to shoot away backwards, and finds its way back to the water from land.
+     */
+    CRAYFISH(1.35, BodyPlan.NEAR_THE_FRONT),
+    /** Small and light, with the tail fan and the backward flight of a crayfish, but without its claws, and helpless on land. */
+    PRAWN(1.0, BodyPlan.NEAR_THE_FRONT),
+    /** Walks on four legs, under water and on land, and breathes air. Killing one yields nothing and no angler gets one, because newts are protected. */
+    NEWT(1.0, BodyPlan.NEAR_THE_FRONT),
+    /** Its length is that from arm tip to arm tip. It has no front, creeps in any direction without turning, and nothing frightens it. */
+    STARFISH(1.0, 0.0);
 
     private static final double NEAR_THE_FRONT = 0.42;
 
@@ -70,24 +83,48 @@ public enum BodyPlan
     /** Whether players get nothing for its death, and a rod does not catch it. */
     public boolean isSpared()
     {
-        return this == TURTLE || this == WHALE || this == SEAHORSE;
+        return this == TURTLE || this == WHALE || this == SEAHORSE || this == NEWT;
     }
 
     /** Whether it has ink and arms, and is no fish for a cook. */
     public boolean isCephalopod()
     {
-        return this == OCTOPUS || this == CUTTLEFISH;
+        return this == OCTOPUS || this == CUTTLEFISH || this == SQUID;
+    }
+
+    /** Whether it has a shell to be cracked, and only what eats crustaceans takes it. */
+    public boolean isCrustacean()
+    {
+        return this == CRAB || this == CRAYFISH || this == PRAWN;
+    }
+
+    /** Whether it shoots away with its hind end ahead when something frightens it. */
+    public boolean fleesBackwards()
+    {
+        return this == CUTTLEFISH || this == SQUID || this == CRAYFISH || this == PRAWN;
+    }
+
+    /** Whether it gets along on land and finds back to the water, where a fish lies helpless. It does not suffocate there either. */
+    public boolean walksOnLand()
+    {
+        return this == TURTLE || this == NEWT || this == CRAYFISH;
+    }
+
+    /** Whether it has movements of its own for walking over the ground and for resting on it. */
+    public boolean hasLegs()
+    {
+        return walksOnLand() || this == PRAWN;
     }
 
     /** Whether it lies where it stranded, where a fish leaps about. */
     public boolean isLimpOnLand()
     {
-        return isCephalopod() || this == TURTLE || this == SEAHORSE;
+        return isCephalopod() || walksOnLand() || this == SEAHORSE;
     }
 
     /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */
     public boolean isMeasuredInPart()
     {
-        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH;
+        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH || this == SQUID;
     }
 }

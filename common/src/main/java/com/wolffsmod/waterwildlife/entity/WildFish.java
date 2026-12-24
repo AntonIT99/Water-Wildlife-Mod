@@ -1,11 +1,13 @@
 package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.Activity;
+import com.wolffsmod.waterwildlife.biology.Ashore;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.biology.Defence;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
+import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
@@ -51,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** An animal that swims. On land it lies helpless, unless it is a turtle. */
+/** An animal that swims. On land it lies helpless, unless its {@link BodyPlan} has legs for it. */
 public abstract class WildFish extends WildAnimal
 {
     /** Part of the fleeing speed that a fast start reaches in its first moment. */
@@ -72,6 +74,10 @@ public abstract class WildFish extends WildAnimal
     /** Slower than this, in body lengths per second, a turtle on land is seen as resting. */
     private static final float CRAWLING = 0.08F;
     private static final double GROUND = 0.06;
+    /** One with legs still walks this far above the ground, and does not swim, as its ways end a little above it. */
+    private static final double UNDER_FOOT = 0.2;
+    /** In blocks per tick, so that it walks on the ground and not above it. */
+    private static final double WEIGHT = 0.015;
     /** What looks out of the ground of one that has dug itself in, as a share of its height. */
     private static final double LOOKS_OUT = 0.4;
 
@@ -85,6 +91,8 @@ public abstract class WildFish extends WildAnimal
     private Vec3 momentum = Vec3.ZERO;
     private int untilInk;
     private int inflatedTicks;
+    /** Whether it is out of the water because it wants to be. */
+    private boolean ashore;
     /** Null for a species that does not leap. */
     @Nullable
     private final Leaping leaping;
@@ -113,8 +121,10 @@ public abstract class WildFish extends WildAnimal
         if (biology().defence() != Defence.NONE)
             this.goalSelector.addGoal(-1, new DefendGoal(this));
         this.goalSelector.addGoal(0, new FleeGoal(this));
-        if (isTurtle())
+        if (biology().body().walksOnLand())
             this.goalSelector.addGoal(0, new ReturnGoal(this));
+        if (biology().ashore() != Ashore.NEVER)
+            this.goalSelector.addGoal(2, new AshoreGoal(this, biology().ashore()));
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
             this.goalSelector.addGoal(1, isWhale() ? new BlowGoal(this) : new AirGoal(this));
@@ -154,6 +164,17 @@ public abstract class WildFish extends WildAnimal
     private boolean isTurtle()
     {
         return biology().body() == BodyPlan.TURTLE;
+    }
+
+    /** Whether it came out of the water by itself and has not had enough of it yet. */
+    public boolean isAshore()
+    {
+        return this.ashore;
+    }
+
+    public void setAshore(boolean ashore)
+    {
+        this.ashore = ashore;
     }
 
     private boolean isWhale()
@@ -232,7 +253,7 @@ public abstract class WildFish extends WildAnimal
             this.inflatedTicks = fearTicks() + LONGEST_INFLATED;
             setPosture(Posture.INFLATED);
         }
-        if (biology().body() == BodyPlan.CUTTLEFISH && isInWater() && !isCaught())
+        if (biology().body().fleesBackwards() && isInWater() && !isCaught())
             setPosture(Posture.JETTING);
         if (hasInk() && level() instanceof ServerLevel level)
         {
@@ -338,7 +359,8 @@ public abstract class WildFish extends WildAnimal
             float yaw = getYRot() * Mth.DEG_TO_RAD;
             Vec3 push = new Vec3(-Mth.sin(yaw) * input.z, input.y, Mth.cos(yaw) * input.z).scale(getSpeed());
             this.momentum = this.momentum.scale(GLIDE).add(push);
-            move(MoverType.SELF, getDeltaMovement().add(this.momentum));
+            double weight = walksOverGround() && !this.verticalCollision ? WEIGHT : 0.0;
+            move(MoverType.SELF, getDeltaMovement().add(this.momentum).add(0.0, -weight, 0.0));
             setDeltaMovement(getDeltaMovement().scale(GLIDE));
         }
         else
@@ -352,14 +374,20 @@ public abstract class WildFish extends WildAnimal
     @Override
     public float maxUpStep()
     {
-        return isTurtle() && !isInWater() ? 1.0F : super.maxUpStep();
+        return biology().body().walksOnLand() && !isInWater() ? 1.0F : super.maxUpStep();
+    }
+
+    /** Whether it goes on its legs under water. In fright, for air and for a place far above it, it swims. */
+    private boolean walksOverGround()
+    {
+        return biology().body().hasLegs() && biology().swimStyle() == SwimStyle.CRAWLING && threat() == null && !needsAir() && getMoveControl().getWantedY() < getY() + 0.5;
     }
 
     /** Vanilla lets everything that swims suffocate on land. */
     @Override
     protected void handleAirSupply(int air)
     {
-        if (isTurtle() || isWhale())
+        if (biology().body().walksOnLand() || isWhale())
             setAirSupply(getMaxAirSupply());
         else
             super.handleAirSupply(air);
@@ -409,11 +437,11 @@ public abstract class WildFish extends WildAnimal
         String movement;
         if (isInBook())
             // A rover's idle movement is a slow cruise. In its usual one, a great hammerhead lies on its side, and a seahorse leans forward.
-            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING || biology().swimStyle() == SwimStyle.HOLDING ? "idle" : "swim";
+            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING || biology().swimStyle() == SwimStyle.HOLDING || biology().body().isCrustacean() ? "idle" : "swim";
         else if (posture() == Posture.LEAPING)
             movement = "dart";
         else if (!isInWater())
-            movement = !isTurtle() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
+            movement = !biology().body().walksOnLand() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
         else if (posture() != Posture.FREE)
             movement = switch (posture())
             {
@@ -428,14 +456,15 @@ public abstract class WildFish extends WildAnimal
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)
             movement = "dart";
         else
-            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? "swim" : (isTurtle() || biology().body() == BodyPlan.CUTTLEFISH) && liesOnGround() ? "rest" : "idle";
+            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? biology().swimStyle() == SwimStyle.CRAWLING && biology().body().hasLegs() && isGroundWithin(UNDER_FOOT) ? "crawl" : "swim"
+                : (biology().body().hasLegs() || biology().body() == BodyPlan.CUTTLEFISH) && isGroundWithin(GROUND) ? "rest" : "idle";
         return animationPrefix() + movement;
     }
 
-    private boolean liesOnGround()
+    private boolean isGroundWithin(double reach)
     {
         AABB feet = getDimensions(getPose()).makeBoundingBox(position());
-        return !level().noCollision(this, new AABB(feet.minX, feet.minY - GROUND, feet.minZ, feet.maxX, feet.minY, feet.maxZ));
+        return !level().noCollision(this, new AABB(feet.minX, feet.minY - reach, feet.minZ, feet.maxX, feet.minY, feet.maxZ));
     }
 
     // ---- sound: vanilla's fish sounds
@@ -443,12 +472,20 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
+        if (biology().body().isCrustacean())
+            return SoundEvents.TURTLE_EGG_CRACK;
+        if (biology().body() == BodyPlan.NEWT)
+            return SoundEvents.FROG_HURT;
         return biology().body().isCephalopod() ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isWhale() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
+        if (biology().body().isCrustacean())
+            return SoundEvents.TURTLE_EGG_BREAK;
+        if (biology().body() == BodyPlan.NEWT)
+            return SoundEvents.FROG_DEATH;
         return biology().body().isCephalopod() ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isWhale() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
     }
 

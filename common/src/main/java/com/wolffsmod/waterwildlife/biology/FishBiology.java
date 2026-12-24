@@ -80,11 +80,14 @@ import java.util.List;
  *            the species with "_young" added to its name
  * @param heaviest
  *            greatest weight on record in kg, for a species whose largest would weigh more by its length; else infinite
+ * @param ashore
+ *            when it leaves the water of its own accord
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest,
+    Ashore ashore)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -122,7 +125,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
             bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null,
-            Double.POSITIVE_INFINITY);
+            Double.POSITIVE_INFINITY, Ashore.NEVER);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -197,7 +200,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest, this.ashore);
     }
 
     /** The same animal, but none is heavier than this in kg. The largest are often leaner than those that were measured for the length-weight relationship. */
@@ -205,7 +208,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, heaviest);
+            this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, heaviest, this.ashore);
+    }
+
+    /** The same animal, but one that now and then comes out of the water. */
+    public FishBiology withAshore(Ashore ashore)
+    {
+        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
+            this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
+            this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, this.heaviest, ashore);
     }
 
     /** The same facts for a whale. */

@@ -60,7 +60,8 @@ class TranslationTest
         needed.addAll(List.of("guide.waterwildlife.level.on_bottom", "guide.waterwildlife.level.crawling", "guide.waterwildlife.level.burrowing", "guide.waterwildlife.level.walking",
             "guide.waterwildlife.level.holding", "guide.waterwildlife.size.mantle", "guide.waterwildlife.size.shell_width", "guide.waterwildlife.size.shell_length",
             "guide.waterwildlife.company.colony"));
-        needed.addAll(List.of("guide.waterwildlife.level.floating", "guide.waterwildlife.company.swarm", "guide.waterwildlife.size.bell", "guide.waterwildlife.size.float"));
+        needed.addAll(List.of("guide.waterwildlife.level.floating", "guide.waterwildlife.company.swarm", "guide.waterwildlife.size.bell", "guide.waterwildlife.size.float", "guide.waterwildlife.size.span",
+            "guide.waterwildlife.ashore.basking", "guide.waterwildlife.ashore.wet_nights"));
         for (Sting sting : Sting.values())
             needed.add("guide.waterwildlife.sting." + sting.name().toLowerCase(Locale.ROOT));
         addKeys(needed, "climate", Climate.values());

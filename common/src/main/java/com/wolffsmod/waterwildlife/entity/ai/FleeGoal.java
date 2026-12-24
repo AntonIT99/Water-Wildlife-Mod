@@ -37,17 +37,24 @@ public class FleeGoal extends Goal
         if (this.fish.posture().isInBurrow())
             return false;
         if (this.fish.threat() != null)
-            return true;
+            return !isOnFoot();
         if (this.untilLook-- > 0)
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL);
-        return this.wariness.takesFright();
+        boolean frightened = this.wariness.takesFright();
+        // On land, fright sends it back to the water, which is up to ReturnGoal.
+        return frightened && !isOnFoot();
     }
 
     @Override
     public boolean canContinueToUse()
     {
-        return this.fish.threat() != null;
+        return this.fish.threat() != null && !isOnFoot();
+    }
+
+    private boolean isOnFoot()
+    {
+        return this.fish.biology().body().walksOnLand() && !this.fish.isInWater();
     }
 
     @Override

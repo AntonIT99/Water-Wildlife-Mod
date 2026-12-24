@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.MateGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ScuttleGoal;
@@ -24,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * An animal that walks over the ground on legs, sideways like a crab, in the water as well as a short way out of it. It
  * goes straight to where it wants and climbs what is in between, so it needs no paths. Its length is the width of its shell.
+ * A starfish does the same on its tube feet, only so slowly that one hardly sees it, in any direction and never ashore.
  */
 public abstract class WildWalker extends WildAnimal
 {
@@ -38,6 +40,8 @@ public abstract class WildWalker extends WildAnimal
     private static final double FRICTION = 0.5;
     /** Up what it climbs if its goal does not lie higher. */
     private static final double HIGHEST_STEP = 1.3;
+    /** Vanilla does not move anything by less than a third of a millimetre. A starfish saves its way up to this, in blocks. */
+    private static final double SMALLEST_WAY = 0.001;
     /** The speed the animations are drawn for, in shell widths per second, and the fastest they are played. */
     private static final float DRAWN_SPEED = 1.0F;
     private static final float FASTEST_STEPS = 4.0F;
@@ -49,6 +53,8 @@ public abstract class WildWalker extends WildAnimal
     /** Apart from vanilla's movement for the same reason as in {@link WildFish}. */
     private Vec3 momentum = Vec3.ZERO;
     private double lastGround;
+    /** What a very slow one has yet to go. */
+    private Vec3 owed = Vec3.ZERO;
     /** Client only: above 0 if its right side leads. */
     private float rightLeads;
     /** Client only: how far it is in its movements, which run faster the faster it walks. */
@@ -64,7 +70,9 @@ public abstract class WildWalker extends WildAnimal
     @Override
     protected void registerGoals()
     {
-        this.goalSelector.addGoal(0, new ScuttleGoal(this));
+        // It has no eyes for what comes near, and could not get away.
+        if (!isStarfish())
+            this.goalSelector.addGoal(0, new ScuttleGoal(this));
         this.goalSelector.addGoal(1, new FeedGoal(this));
         this.goalSelector.addGoal(2, new MateGoal(this));
         this.goalSelector.addGoal(3, new StrollGoal(this));
@@ -85,13 +93,21 @@ public abstract class WildWalker extends WildAnimal
         };
     }
 
+    public boolean isStarfish()
+    {
+        return biology().body() == BodyPlan.STARFISH;
+    }
+
     // ---- breath
 
-    /** Its gills work as long as they are moist, which is for days. */
+    /** The gills of a crab work as long as they are moist, which is for days. */
     @Override
     protected void handleAirSupply(int air)
     {
-        setAirSupply(getMaxAirSupply());
+        if (isStarfish())
+            super.handleAirSupply(air);
+        else
+            setAirSupply(getMaxAirSupply());
     }
 
     @Override
@@ -170,7 +186,11 @@ public abstract class WildWalker extends WildAnimal
         Vec3 drift = getDeltaMovement();
         boolean climbs = this.horizontalCollision && this.walk.lengthSqr() > 0.0 && canClimb();
         double fall = climbs ? this.walk.length() : isInWater() ? (drift.y - SINKING) * WATER_DRAG : (drift.y - FALLING) * AIR_DRAG;
-        move(MoverType.SELF, new Vec3(drift.x + this.momentum.x, fall, drift.z + this.momentum.z));
+        this.owed = this.owed.add(this.momentum);
+        Vec3 way = this.owed.length() < SMALLEST_WAY ? Vec3.ZERO : this.owed;
+        if (way != Vec3.ZERO)
+            this.owed = Vec3.ZERO;
+        move(MoverType.SELF, new Vec3(drift.x + way.x, fall, drift.z + way.z));
         setDeltaMovement(drift.x * FRICTION, climbs || this.verticalCollision ? 0.0 : fall, drift.z * FRICTION);
     }
 
@@ -242,7 +262,7 @@ public abstract class WildWalker extends WildAnimal
     public String currentAnimation()
     {
         String movement;
-        if (isInBook())
+        if (isInBook() || isStarfish())
             movement = "idle";
         else if (posture() == Posture.THREATENING)
             movement = "threat";
@@ -260,13 +280,13 @@ public abstract class WildWalker extends WildAnimal
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return SoundEvents.TURTLE_EGG_CRACK;
+        return isStarfish() ? SoundEvents.SLIME_HURT_SMALL : SoundEvents.TURTLE_EGG_CRACK;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return SoundEvents.TURTLE_EGG_BREAK;
+        return isStarfish() ? SoundEvents.SLIME_DEATH_SMALL : SoundEvents.TURTLE_EGG_BREAK;
     }
 
     @Override

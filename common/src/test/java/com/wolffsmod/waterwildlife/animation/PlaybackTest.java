@@ -23,7 +23,7 @@ class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako");
-    private static final Set<String> TURTLES = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle");
+    private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "alpine_newt", "noble_crayfish");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
@@ -122,11 +122,14 @@ class PlaybackTest
 
     private static List<String> movements(String species)
     {
+        // It has no other than to feel about with the tips of its arms.
+        if (species.equals("red_starfish"))
+            return List.of("idle");
         if (WALKERS.contains(species))
             return List.of("idle", "walk_left", "walk_right", "threat", "flop");
         if (WARNING.contains(species))
             return List.of("idle", "swim", "dart", "threat", "flop");
-        return TURTLES.contains(species) ? List.of("idle", "swim", "dart", "crawl", "rest") : List.of("idle", "swim", "dart", "flop");
+        return ON_LEGS.contains(species) ? List.of("idle", "swim", "dart", "crawl", "rest") : List.of("idle", "swim", "dart", "flop");
     }
 
     @ParameterizedTest
@@ -155,7 +158,7 @@ class PlaybackTest
     /** What an animal does with its body besides swimming. */
     @ParameterizedTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",
-        "common_cuttlefish,buried", "common_cuttlefish,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book",
+        "common_cuttlefish,buried", "common_cuttlefish,rest", "european_squid,jet", "noble_crayfish,jet", "common_prawn,jet", "common_prawn,crawl", "common_prawn,rest", "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book",
         "compass_jellyfish,book", "lions_mane_jellyfish,book", "australian_box_jellyfish,book", "portuguese_man_o_war,book"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {

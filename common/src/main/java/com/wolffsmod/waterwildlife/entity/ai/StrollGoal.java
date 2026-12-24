@@ -147,6 +147,6 @@ public class StrollGoal extends Goal
     private boolean isGoodAshore()
     {
         Level level = this.walker.level();
-        return level.isNight() || level.isRaining();
+        return !this.walker.isStarfish() && (level.isNight() || level.isRaining());
     }
 }

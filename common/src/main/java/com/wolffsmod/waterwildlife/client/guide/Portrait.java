@@ -56,6 +56,11 @@ final class Portrait
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
     private static final float TIP_OF_CUTTLEFISH = 25.0F;
     private static final double CUTTLEFISH_HEIGHT = 0.5;
+    /** A crayfish shows its back and both claws, a newt its legs. Again with how high that makes them look, as a share of their length. */
+    private static final float TIP_OF_CRAYFISH = 45.0F;
+    private static final double CRAYFISH_HEIGHT = 0.6;
+    private static final float TIP_OF_NEWT = 20.0F;
+    private static final double NEWT_HEIGHT = 0.3;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -210,7 +215,10 @@ final class Portrait
             case FLATFISH, RAY -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
-            case CUTTLEFISH -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
+            case CUTTLEFISH, SQUID -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
+            case STARFISH -> fish.lengthInBlocks();
+            case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();
+            case NEWT -> NEWT_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
         return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
@@ -251,10 +259,12 @@ final class Portrait
     {
         return switch (fish.biology().body())
         {
-            case FLATFISH, RAY -> TIP;
+            case FLATFISH, RAY, STARFISH -> TIP;
             case CRAB -> TIP_OF_CRAB;
             case TURTLE -> TIP_OF_TURTLE;
-            case CUTTLEFISH -> TIP_OF_CUTTLEFISH;
+            case CUTTLEFISH, SQUID -> TIP_OF_CUTTLEFISH;
+            case CRAYFISH -> TIP_OF_CRAYFISH;
+            case NEWT -> TIP_OF_NEWT;
             default -> 0.0F;
         };
     }

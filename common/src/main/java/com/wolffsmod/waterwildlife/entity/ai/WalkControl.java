@@ -37,6 +37,11 @@ public class WalkControl extends MoveControl
             this.walker.walk(Vec3.ZERO, 0.0);
             return;
         }
+        if (this.walker.isStarfish())
+        {
+            this.walker.walk(way.scale(1.0 / distance), this.speedModifier);
+            return;
+        }
         float direction = (float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90.0F;
         float side = Mth.degreesDifference(this.walker.getYRot(), direction) > 0.0F ? -90.0F : 90.0F;
         this.walker.setYRot(Mth.approachDegrees(this.walker.getYRot(), direction + side, MAX_TURN));

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.client.guide;
 
+import com.wolffsmod.waterwildlife.biology.Ashore;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Breeding;
 import com.wolffsmod.waterwildlife.biology.Broods;
@@ -90,6 +91,8 @@ final class SpeciesPages
         page.fact(Component.translatable(KEY + "company." + company(biology)));
         page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
         page.fact(Component.translatable(KEY + "level." + level(biology)));
+        if (biology.ashore() != Ashore.NEVER)
+            page.fact(Component.translatable(KEY + "ashore." + name(biology.ashore())));
         if (biology.tentacles() != null)
             page.fact(Component.translatable(KEY + "sting." + name(biology.tentacles().sting())));
         // Where fish are but a part of the food, their name among the rest tells enough.
@@ -135,7 +138,8 @@ final class SpeciesPages
             case CRAB -> "size.shell_width";
             case TURTLE -> "size.shell_length";
             case RAY -> "size.disc";
-            case CUTTLEFISH -> "size.mantle";
+            case CUTTLEFISH, SQUID -> "size.mantle";
+            case STARFISH -> "size.span";
             case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";
             default -> "size";
         };
@@ -148,7 +152,8 @@ final class SpeciesPages
             case RESTING -> "on_bottom";
             case CRAWLING -> "crawling";
             case BURROWING -> "burrowing";
-            case WALKING -> "walking";
+            // A starfish never leaves the water.
+            case WALKING -> biology.body() == BodyPlan.STARFISH ? "crawling" : "walking";
             case FLOATING -> "floating";
             case HOLDING -> "holding";
             default -> name(biology.swimLevel());
