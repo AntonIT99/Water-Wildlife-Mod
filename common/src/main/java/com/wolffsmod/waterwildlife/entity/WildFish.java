@@ -18,6 +18,7 @@ import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
 import com.wolffsmod.waterwildlife.entity.ai.FishNavigation;
 import com.wolffsmod.waterwildlife.entity.ai.FleeGoal;
+import com.wolffsmod.waterwildlife.entity.ai.HoldGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HomeGoal;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.entity.ai.LurkGoal;
@@ -57,7 +58,7 @@ public abstract class WildFish extends WildAnimal
     private static final double DASH = 0.7;
     /** Share of its speed a fish keeps each tick. The rest is what its fins have to make up for. */
     private static final double GLIDE = 0.9;
-    /** It takes an octopus a while to have ink again. */
+    /** It takes an octopus or a cuttlefish a while to have ink again. */
     private static final int INK_INTERVAL = 600;
     private static final int INK_PARTICLES = 24;
     /** How high an animal stands out of its burrow and how far it leans forward, as shares of its length: between ribbon and garden eel. */
@@ -71,6 +72,8 @@ public abstract class WildFish extends WildAnimal
     /** Slower than this, in body lengths per second, a turtle on land is seen as resting. */
     private static final float CRAWLING = 0.08F;
     private static final double GROUND = 0.06;
+    /** What looks out of the ground of one that has dug itself in, as a share of its height. */
+    private static final double LOOKS_OUT = 0.4;
 
     @Nullable
     private WildFish leader;
@@ -118,7 +121,9 @@ public abstract class WildFish extends WildAnimal
         if (biology().sieves())
             this.goalSelector.addGoal(1, new SieveGoal(this));
         boolean burrows = biology().swimStyle() == SwimStyle.BURROWING;
-        if (biology().activity() != Activity.DAY_AND_NIGHT && !burrows)
+        boolean holds = biology().swimStyle() == SwimStyle.HOLDING;
+        // One that holds on to a plant rests there.
+        if (biology().activity() != Activity.DAY_AND_NIGHT && !burrows && !holds)
             this.goalSelector.addGoal(2, new SleepGoal(this));
         if (biology().hunting() != null)
             this.goalSelector.addGoal(3, new HuntGoal(this, biology().hunting()));
@@ -140,6 +145,7 @@ public abstract class WildFish extends WildAnimal
             case LURKING -> new LurkGoal(this);
             case RESTING -> new RestGoal(this);
             case HOMEBOUND -> new HomeGoal(this);
+            case HOLDING -> new HoldGoal(this);
             case CRAWLING -> new CrawlGoal(this);
             case WALKING, DRIFTING, FLOATING -> throw new IllegalStateException("One that walks or drifts is no " + WildFish.class.getSimpleName());
         });
@@ -226,6 +232,8 @@ public abstract class WildFish extends WildAnimal
             this.inflatedTicks = fearTicks() + LONGEST_INFLATED;
             setPosture(Posture.INFLATED);
         }
+        if (biology().body() == BodyPlan.CUTTLEFISH && isInWater() && !isCaught())
+            setPosture(Posture.JETTING);
         if (hasInk() && level() instanceof ServerLevel level)
         {
             this.untilInk = INK_INTERVAL;
@@ -238,7 +246,7 @@ public abstract class WildFish extends WildAnimal
     /** Whether it would leave a cloud of ink behind if something frightened it now. */
     public boolean hasInk()
     {
-        return biology().body() == BodyPlan.OCTOPUS && this.untilInk <= 0 && isInWater();
+        return biology().body().isCephalopod() && this.untilInk <= 0 && isInWater();
     }
 
     /** Tries to leap up the waterfall it is standing before. Whether it succeeds is seen when it no longer leaps. */
@@ -317,7 +325,7 @@ public abstract class WildFish extends WildAnimal
     @Override
     public void travel(Vec3 input)
     {
-        if (posture().isInBurrow())
+        if (posture().isFixed())
         {
             // Neither a current nor a blow moves it from there.
             this.momentum = Vec3.ZERO;
@@ -364,9 +372,11 @@ public abstract class WildFish extends WildAnimal
             this.untilInk--;
         if (this.inflatedTicks > 0 && --this.inflatedTicks == 0)
             setPosture(Posture.FREE);
+        if (posture() == Posture.JETTING && isEffectiveAi() && threat() == null)
+            setPosture(Posture.FREE);
         if (this.leaping != null && isEffectiveAi())
             this.leaping.tick();
-        if (biology().body() != BodyPlan.OCTOPUS && !isTurtle() && !biology().isHuge() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
+        if (!biology().body().isLimpOnLand() && !biology().isHuge() && !isInWater() && onGround() && this.verticalCollision && !isNoAi())
         {
             setDeltaMovement(getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.3, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             setOnGround(false);
@@ -388,7 +398,8 @@ public abstract class WildFish extends WildAnimal
             double across = 1.2 * LEANS_OUT * lengthInBlocks();
             return AABB.ofSize(middle.add(0.0, 0.5 * STANDS_OUT * lengthInBlocks(), 0.0), across, STANDS_OUT * lengthInBlocks(), across);
         }
-        return super.outline();
+        AABB whole = super.outline();
+        return posture == Posture.BURIED ? whole.setMaxY(whole.minY + LOOKS_OUT * whole.getYsize()) : whole;
     }
 
     /** Chosen by what the fish is seen to do, so it needs no messages from the server. */
@@ -397,8 +408,8 @@ public abstract class WildFish extends WildAnimal
     {
         String movement;
         if (isInBook())
-            // A rover's idle movement is a slow cruise. In its usual one, a great hammerhead lies on its side.
-            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING ? "idle" : "swim";
+            // A rover's idle movement is a slow cruise. In its usual one, a great hammerhead lies on its side, and a seahorse leans forward.
+            movement = biology().swimStyle().liesInWait() || biology().swimStyle() == SwimStyle.ROVING || biology().swimStyle() == SwimStyle.HOLDING ? "idle" : "swim";
         else if (posture() == Posture.LEAPING)
             movement = "dart";
         else if (!isInWater())
@@ -409,12 +420,15 @@ public abstract class WildFish extends WildAnimal
                 case PEERING -> "burrow";
                 case HIDDEN -> "hide";
                 case THREATENING -> "threat";
+                case JETTING -> "jet";
+                case BURIED -> "buried";
+                case HOLDING -> "hold";
                 default -> "puffed";
             };
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)
             movement = "dart";
         else
-            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? "swim" : isTurtle() && liesOnGround() ? "rest" : "idle";
+            movement = visibleSpeed() > biology().cruiseSpeed() * 0.3 ? "swim" : (isTurtle() || biology().body() == BodyPlan.CUTTLEFISH) && liesOnGround() ? "rest" : "idle";
         return animationPrefix() + movement;
     }
 
@@ -429,13 +443,13 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected SoundEvent getHurtSound(DamageSource source)
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isWhale() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
+        return biology().body().isCephalopod() ? SoundEvents.SQUID_HURT : isTurtle() ? SoundEvents.TURTLE_HURT : isWhale() ? SoundEvents.DOLPHIN_HURT : SoundEvents.COD_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound()
     {
-        return biology().body() == BodyPlan.OCTOPUS ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isWhale() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
+        return biology().body().isCephalopod() ? SoundEvents.SQUID_DEATH : isTurtle() ? SoundEvents.TURTLE_DEATH : isWhale() ? SoundEvents.DOLPHIN_DEATH : SoundEvents.COD_DEATH;
     }
 
     /** A dolphin's voice for a whale, but as deep as the game allows. */

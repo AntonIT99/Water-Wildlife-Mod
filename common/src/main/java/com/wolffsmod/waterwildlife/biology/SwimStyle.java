@@ -14,6 +14,8 @@ public enum SwimStyle
     LURKING,
     /** Stays within a few blocks of one place, such as an anemone, for good. */
     HOMEBOUND,
+    /** Holds on to a water plant for minutes and all night, and then swims slowly to another within a few blocks. */
+    HOLDING,
     /** Lies on the bottom, trusting its camouflage, and seldom moves to another place. */
     RESTING,
     /** Creeps over the bottom, with many stops, and only swims to escape. */

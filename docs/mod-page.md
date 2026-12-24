@@ -278,6 +278,8 @@ machines: just vanilla waters that feel alive.
 | Kelp greenling, *Hexagrammos decagrammus* | Cold and temperate coasts of the eastern Pacific, near the bottom | 18–50 cm |
 | Kelp bass or calico bass, *Paralabrax clathratus* | Temperate coasts of the eastern Pacific, among kelp | 15–60 cm |
 | Blacksmith, *Chromis punctipinnis* | Temperate coasts of the eastern Pacific | 3.5–25 cm |
+| Long-snouted seahorse, *Hippocampus guttulatus* | Temperate and lukewarm coasts, holding on to plants | 8–21 cm |
+| Common cuttlefish, *Sepia officinalis* | Temperate and lukewarm coasts, buried in sand by day | 7–49 cm without its arms |
 
 More are on the way.
 
@@ -287,7 +289,7 @@ More are on the way.
   plants, then strike at smaller fish. Scorpionfish and lingcod lie on the rocks and hope you overlook them. Clownfish
   never leave their coral. After dark morays leave their holes to hunt, and octopuses creep over the seabed; startle one,
   and it jets off behind a cloud of ink. An arapaima, longer than you are tall, comes up for air with a loud
-  gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
+  gulp. So does the loggerhead turtle, between two rounds over the seabed for crabs. Garden eels sway in the sand like grass and sink away as you come near. Seahorses hold on to seagrass with their tails, and cuttlefish lie buried in the sand by day. Touch a scorpionfish, a lionfish or a rockfish, and its spines poison you.
 - **Nothing hunts you,** not even a great white shark. The large sharks never stop swimming, and one may pass you closely to have a
   look. Rush at a shark and it warns you: it lowers its fins, or arches its back. Back off, and it swims away. Those that can bite do so
   once, and only if you hurt or corner them. A great hammerhead cruises on its side, as real ones do.

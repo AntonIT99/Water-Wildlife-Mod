@@ -319,6 +319,17 @@ class EcologyTest
         assertFalse(weever.accepts(WaterKind.COAST, 0.25, 1000) || weever.accepts(WaterKind.COAST, 1.0, 1000) || weever.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
     }
 
+    /** Both live from the British Isles to the Mediterranean. */
+    @Test
+    void seahorseAndCuttlefishKeepToTemperateAndLukewarmCoasts()
+    {
+        for (Habitat habitat : List.of(Species.LONG_SNOUTED_SEAHORSE_HABITAT, Species.COMMON_CUTTLEFISH_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.COAST, 0.5, 1000) && habitat.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(habitat.accepts(WaterKind.COAST, 0.25, 1000) || habitat.accepts(WaterKind.COAST, 1.0, 1000) || habitat.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        }
+    }
+
     /** The gilthead seabream also lives off the British Isles. */
     @Test
     void giltheadSeabreamKeepsToTemperateAndLukewarmCoasts()

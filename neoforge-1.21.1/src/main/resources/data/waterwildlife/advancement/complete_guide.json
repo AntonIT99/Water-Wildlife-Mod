@@ -205,6 +205,9 @@
     "common_bream": {
       "trigger": "minecraft:impossible"
     },
+    "common_cuttlefish": {
+      "trigger": "minecraft:impossible"
+    },
     "common_dace": {
       "trigger": "minecraft:impossible"
     },
@@ -464,6 +467,9 @@
       "trigger": "minecraft:impossible"
     },
     "loggerhead_turtle": {
+      "trigger": "minecraft:impossible"
+    },
+    "long_snouted_seahorse": {
       "trigger": "minecraft:impossible"
     },
     "longnose_gar": {

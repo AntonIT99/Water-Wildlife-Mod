@@ -135,6 +135,7 @@ final class SpeciesPages
             case CRAB -> "size.shell_width";
             case TURTLE -> "size.shell_length";
             case RAY -> "size.disc";
+            case CUTTLEFISH -> "size.mantle";
             case JELLYFISH -> biology.swimStyle() == SwimStyle.FLOATING ? "size.float" : "size.bell";
             default -> "size";
         };
@@ -149,6 +150,7 @@ final class SpeciesPages
             case BURROWING -> "burrowing";
             case WALKING -> "walking";
             case FLOATING -> "floating";
+            case HOLDING -> "holding";
             default -> name(biology.swimLevel());
         };
     }

@@ -16,10 +16,28 @@ public enum Posture
     /** Is held by a hunter or cannot get away for another reason. */
     STRUGGLING,
     /** Shoots out of the water and falls back into it. */
-    LEAPING;
+    LEAPING,
+    /** Shoots away backwards, with its hind end ahead. */
+    JETTING,
+    /** Lies in soft ground with little more than its eyes out. */
+    BURIED,
+    /** Has its tail round a plant. */
+    HOLDING;
 
     public boolean isInBurrow()
     {
         return this == PEERING || this == HIDDEN;
+    }
+
+    /** Whether it keeps to its spot, and neither a current nor a push moves it from there. */
+    public boolean isFixed()
+    {
+        return isInBurrow() || trustsCamouflage();
+    }
+
+    /** Whether it counts on not being seen, and stays until it is nearly touched. */
+    public boolean trustsCamouflage()
+    {
+        return this == BURIED || this == HOLDING;
     }
 }

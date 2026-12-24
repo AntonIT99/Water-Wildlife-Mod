@@ -15,8 +15,6 @@ public class FleeGoal extends Goal
     private static final int LOOK_INTERVAL = 10;
     /** A fish with no way out would otherwise look for one all the time, and its whole shoal with it. */
     private static final int SEARCH_INTERVAL = 10;
-    /** One that lies on the bottom trusts its camouflage until it is nearly touched. */
-    private static final double TRUST = 0.4;
     private static final int PLACES_TO_COMPARE = 8;
     private static final int SEARCH_INTERVAL_OF_HUGE = 60;
 
@@ -28,7 +26,7 @@ public class FleeGoal extends Goal
     public FleeGoal(WildFish fish)
     {
         this.fish = fish;
-        this.wariness = new Wariness(fish, fish.biology().swimStyle().staysOnBottom() ? TRUST : 1.0);
+        this.wariness = new Wariness(fish, fish.biology().swimStyle().staysOnBottom() ? Wariness.TRUST : 1.0);
         setFlags(EnumSet.of(Flag.MOVE));
     }
 

@@ -3755,6 +3755,36 @@ public final class Species
 
     public static final FieldNotes BLACKSMITH_NOTES = new FieldNotes(2, 46, Food.PLANKTON);
 
+    /**
+     * FishBase: at most 21.5 cm, the length-weight relationship, 1 to 20 m usually and 30 at most, mature at 12.5 cm (females) and 12.9 (males). Adults
+     * are 8.5 to 18 cm long, about 12 on average, measured along the bent body. It is active by day and holds still at night (Faleiro et al.,
+     * Aquaculture, 2008), and keeps to some 20 square metres for years (Curtis and Vincent, 2006). The male carries the eggs in a pouch below its trunk, which only
+     * mature ones have. The sources disagree on which sex is larger, so that the longer ones here are males is a simplification. Speeds are estimates.
+     */
+    public static final FishBiology LONG_SNOUTED_SEAHORSE = new FishBiology("Hippocampus guttulatus", 14.0, 12.0, 8.5, 18.0, 0.00316, 2.93, 0.5, 2.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOLDING, 0.12, 0.57, 13.0, null).withBody(BodyPlan.SEAHORSE).withGiants(21.5);
+
+    /** Seagrass, algae and lagoons from the British Isles to Morocco, and all of the Mediterranean and the Black Sea. */
+    public static final Habitat LONG_SNOUTED_SEAHORSE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.2), 0.6, 0.4, 0.9, 100, 2, 1.0, 20.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes LONG_SNOUTED_SEAHORSE_NOTES = new FieldNotes(0, 30, Food.CRUSTACEANS, Food.PLANKTON);
+
+    /**
+     * All lengths are those of the mantle, without head and arms, as cuttlefish are measured. SeaLifeBase: 15 to 25 cm usually, 30 in warm waters, 49 at most.
+     * Weight after Manfrin Piccinetti and Giovanardi (1984) from the Adriatic, which is too much for the largest: none over 4 kg is known.
+     * It lies buried in sand by day and hunts at night, and lives alone but for the breeding season. Courting males are striped black
+     * and white. The size from which they show it here, speeds, prey sizes, the daily ration and its success are estimates.
+     */
+    public static final FishBiology COMMON_CUTTLEFISH = new FishBiology("Sepia officinalis", 18.0, 18.0, 7.0, 30.0, 0.22041, 2.773, 1.0, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.45, 0.13, 20.0, new Hunting(0.1, 0.6, 0.05, 1.2, 0.7)).withBody(BodyPlan.CUTTLEFISH).withGiants(49.0).withHeaviest(4.0);
+
+    /** Sand and seagrass from the North Sea to north-western Africa, and all of the Mediterranean. */
+    public static final Habitat COMMON_CUTTLEFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.6), 0.8, 0.4, 0.9, 200, 2, 1.5, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
+
+    public static final FieldNotes COMMON_CUTTLEFISH_NOTES = new FieldNotes(0, 242, Food.CRUSTACEANS, Food.FISH);
+
     private Species()
     {}
 
@@ -3798,7 +3828,7 @@ public final class Species
      * Rocky bottoms from Spitsbergen to the Bay of Biscay, 1 to 600 m deep and mostly 18 to 110. Minecraft's seas are
      * shallower, so ours begins at 8. How plentiful it is, is an estimate.
      */
-    public static final Habitat ATLANTIC_WOLFFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.65, 0.1, 0.65, 300, 8, 6.0, 60.0, 1, 1)
+    public static final Habitat ATLANTIC_WOLFFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.65, 0.1, 0.55, 300, 8, 6.0, 60.0, 1, 1)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes ATLANTIC_WOLFFISH_NOTES = new FieldNotes(1, 600, Food.MOLLUSCS, Food.CRUSTACEANS, Food.SEA_URCHINS);
@@ -3831,7 +3861,7 @@ public final class Species
         SwimStyle.RESTING, 0.34, 0.2, 33.0, null).withSmallMales().withGiants(61.0).withYoungColours(10.0, 3.0, 5);
 
     /** Rocky bottoms of cold and temperate seas, 0 to 868 m deep, near the coast in spring and summer. How plentiful it is, is an estimate. */
-    public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.65, 200, 3, 2.0, 60.0, 1, 1)
+    public static final Habitat LUMPFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.8, WaterKind.DEEP_SEA, 0.5), 0.7, 0.1, 0.55, 200, 3, 2.0, 60.0, 1, 1)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC);
 
     public static final FieldNotes LUMPFISH_NOTES = new FieldNotes(0, 868, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.FISH);

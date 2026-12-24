@@ -578,6 +578,10 @@ public final class Broods
         published(broods, "kelp_bass", SpawningPlace.OPEN_WATER, 3.00);
         // FishBase: eggs on the bottom, guarded by the male; the age is that of the Mediterranean damselfish.
         estimated(broods, "blacksmith", SpawningPlace.ROCK, 2.00);
+        // FishBase tm=0.5. The male bears the young live, so that the guide must not say that it spawns somewhere.
+        guessed(broods, "long_snouted_seahorse", SpawningPlace.OPEN_WATER, 0.50);
+        // SeaLifeBase: mature at 14-18 months; black eggs in clusters on plants.
+        published(broods, "common_cuttlefish", SpawningPlace.PLANTS, 1.30);
         return Map.copyOf(broods);
     }
 }

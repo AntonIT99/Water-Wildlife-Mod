@@ -963,6 +963,45 @@ public final class WildlifeGameTests
         });
     }
 
+    /** On clay, as sand would fall out of the basin. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.burrows", timeoutTicks = 1200)
+    public static void aCuttlefishDigsItselfInByDayAndJetsAway(GameTestHelper helper)
+    {
+        fill(helper);
+        ServerLevel level = helper.getLevel();
+        level.setDayTime(NOON);
+        level.updateSkyBrightness();
+        for (int x = 1; x < 20; x++)
+            for (int z = 1; z < 20; z++)
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.CLAY);
+        WildFish cuttlefish = (WildFish) add(level, species("common_cuttlefish"), helper.absoluteVec(new Vec3(10.5, 3.5, 10.5)), 18.0);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(cuttlefish.posture() == Posture.BURIED, "It is " + cuttlefish.posture())).thenExecute(() ->
+        {
+            cuttlefish.hurt(level.damageSources().generic(), 0.5F);
+            helper.assertTrue(cuttlefish.posture() == Posture.JETTING && !cuttlefish.hasInk(), "Hurt, it is " + cuttlefish.posture());
+        }).thenWaitUntil(() -> helper.assertTrue(cuttlefish.posture() != Posture.JETTING, "It does not calm down")).thenSucceed();
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
+    public static void aSeahorseHoldsOnToAPlant(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int x = 9; x <= 12; x++)
+        {
+            for (int z = 9; z <= 12; z++)
+            {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.CLAY);
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.SEAGRASS);
+            }
+        }
+        WildAnimal seahorse = add(helper.getLevel(), species("long_snouted_seahorse"), helper.absoluteVec(new Vec3(8.5, 3.0, 10.5)), 14.0);
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(seahorse.posture() == Posture.HOLDING, "It is " + seahorse.posture());
+            helper.assertTrue(helper.getLevel().getBlockState(seahorse.blockPosition()).is(Blocks.SEAGRASS), "It holds on to nothing");
+        });
+    }
+
     /** Up a wall of three blocks, out of the water and onto dry ground, with its side ahead. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1200)
     public static void aCrabWalksAshoreSideways(GameTestHelper helper)

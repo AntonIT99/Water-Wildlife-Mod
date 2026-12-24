@@ -6,7 +6,11 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /** Finds places on the bottom of any water. */
@@ -57,6 +61,30 @@ final class Seabed
             most = cover;
         }
         return best;
+    }
+
+    /** A place on ground that can be dug in, or else any on the bottom, or null if there is no water beside the fish. */
+    @Nullable
+    static Vec3 softNear(WildAnimal fish)
+    {
+        Vec3 place = null;
+        for (int i = 0; i < SHELTERS_TO_COMPARE; i++)
+        {
+            Vec3 other = near(fish, 0);
+            if (other == null)
+                continue;
+            place = other;
+            if (isSoft(fish.level(), BlockPos.containing(other).below()))
+                break;
+        }
+        return place;
+    }
+
+    /** Whether an animal can dig itself into this block. */
+    static boolean isSoft(Level level, BlockPos pos)
+    {
+        BlockState state = level.getBlockState(pos);
+        return (state.is(BlockTags.SAND) || state.is(BlockTags.DIRT) || state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY)) && state.isCollisionShapeFullBlock(level, pos);
     }
 
     private static int cover(WildAnimal fish, BlockPos place)

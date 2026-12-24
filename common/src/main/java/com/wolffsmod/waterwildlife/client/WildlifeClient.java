@@ -312,6 +312,8 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.KELP_GREENLING.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("kelp_greenling")));
         sink.register(WildlifeEntities.KELP_BASS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("kelp_bass")));
         sink.register(WildlifeEntities.BLACKSMITH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("blacksmith")));
+        sink.register(WildlifeEntities.LONG_SNOUTED_SEAHORSE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("long_snouted_seahorse")));
+        sink.register(WildlifeEntities.COMMON_CUTTLEFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("common_cuttlefish")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

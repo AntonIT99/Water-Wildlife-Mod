@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 
@@ -38,7 +39,7 @@ public class FishMoveControl extends MoveControl
         super(fish);
         this.fish = fish;
         this.huge = fish.biology().isHuge();
-        this.steepest = this.huge ? STEEPEST_TILT_OF_HUGE : STEEPEST_TILT;
+        this.steepest = fish.biology().body() == BodyPlan.SEAHORSE ? 0.0F : this.huge ? STEEPEST_TILT_OF_HUGE : STEEPEST_TILT;
         this.roves = fish.biology().swimStyle() == SwimStyle.ROVING;
         this.slowestBend = this.roves ? SLOWEST_BEND_OF_ROVING : this.huge ? SLOWEST_BEND_OF_HUGE : 0.0;
     }

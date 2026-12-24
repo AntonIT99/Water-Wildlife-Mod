@@ -769,6 +769,12 @@ public final class WildlifeItems
 
     public static final Supplier<Item> BLACKSMITH_SPAWN_EGG = ItemRegistry.spawnEgg("blacksmith_spawn_egg", WildlifeEntities.BLACKSMITH, Species.BLACKSMITH.scientificName(), 0x55677A, 0xD98A3A);
 
+    public static final Supplier<Item> LONG_SNOUTED_SEAHORSE_SPAWN_EGG = ItemRegistry.spawnEgg("long_snouted_seahorse_spawn_egg", WildlifeEntities.LONG_SNOUTED_SEAHORSE,
+        Species.LONG_SNOUTED_SEAHORSE.scientificName(), 0x8A7A34, 0xF0EBCB);
+
+    public static final Supplier<Item> COMMON_CUTTLEFISH_SPAWN_EGG = ItemRegistry.spawnEgg("common_cuttlefish_spawn_egg", WildlifeEntities.COMMON_CUTTLEFISH,
+        Species.COMMON_CUTTLEFISH.scientificName(), 0x7A5B3C, 0xE6DCC4);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -932,6 +938,6 @@ public final class WildlifeItems
             SHORTFIN_MAKO_SPAWN_EGG, CRUCIAN_CARP_SPAWN_EGG, EUROPEAN_BITTERLING_SPAWN_EGG, EUROPEAN_WEATHERFISH_SPAWN_EGG, COMMON_BARBEL_SPAWN_EGG, EURASIAN_MINNOW_SPAWN_EGG, BURBOT_SPAWN_EGG,
             WHITE_SEABREAM_SPAWN_EGG, BOGUE_SPAWN_EGG, BROWN_MEAGRE_SPAWN_EGG, COMMON_DENTEX_SPAWN_EGG, JOHN_DORY_SPAWN_EGG, GREATER_WEEVER_SPAWN_EGG, ATLANTIC_MENHADEN_SPAWN_EGG,
             STRIPED_BASS_SPAWN_EGG, BLUEFISH_SPAWN_EGG, BLACK_SEA_BASS_SPAWN_EGG, TAUTOG_SPAWN_EGG, ATLANTIC_BLUEFIN_TUNA_SPAWN_EGG, GIANT_PACIFIC_OCTOPUS_SPAWN_EGG, WOLF_EEL_SPAWN_EGG,
-            LEOPARD_SHARK_SPAWN_EGG, KELP_GREENLING_SPAWN_EGG, KELP_BASS_SPAWN_EGG, BLACKSMITH_SPAWN_EGG);
+            LEOPARD_SHARK_SPAWN_EGG, KELP_GREENLING_SPAWN_EGG, KELP_BASS_SPAWN_EGG, BLACKSMITH_SPAWN_EGG, LONG_SNOUTED_SEAHORSE_SPAWN_EGG, COMMON_CUTTLEFISH_SPAWN_EGG);
     }
 }

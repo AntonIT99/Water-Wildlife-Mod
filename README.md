@@ -399,6 +399,8 @@ with plain numbers, linear between keyframes, without formulas (Molang) or easin
 | Kelp greenling, *Hexagrammos decagrammus* | Coasts and seas of cold and temperate oceans | 18–50 cm, rarely to 61, mostly around 35 | Alone, near the bottom, by day |
 | Kelp bass or calico bass, *Paralabrax clathratus* | Coasts and seas of temperate oceans | 15–60 cm, rarely to 72, mostly around 35 | Alone or up to three, by day |
 | Blacksmith, *Chromis punctipinnis* | Coasts and seas of temperate oceans | 9–25 cm, rarely to 30, mostly around 18; two-coloured young from 3.5 | Shoals of 8 to 24, by day |
+| Long-snouted seahorse, *Hippocampus guttulatus* | Coasts and, more rarely, shallow seas of temperate and lukewarm oceans | 8–18 cm, rarely to 21, mostly around 12 | Alone or in twos; stands upright, holds on to seagrass or kelp with its tail and swims slowly to another plant nearby every few minutes. Males have a pouch. Protected: yields nothing |
+| Common cuttlefish, *Sepia officinalis* | Coasts and seas of temperate and lukewarm oceans | Mantle 7–30 cm, rarely to 49, mostly around 18; with its arms about two thirds longer | Alone; lies buried in sand, gravel or clay by day, and hovers over the bottom at night, hunting crabs and small fish with two long tentacles. Shoots away backwards behind a cloud of ink. Large males are striped |
 
 To add one, follow the project skill [`add-species`](.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

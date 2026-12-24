@@ -15,6 +15,8 @@ final class Wariness
 {
     /** From one who swims calmly. Divers knows what else counts. */
     private static final double PLAYER_DISTANCE = 1.8;
+    /** One that lies on the bottom trusts its camouflage until it is nearly touched. */
+    static final double TRUST = 0.4;
     private static final double TOUCH = 0.3;
     private static final double BOAT_DISTANCE = 5.0;
 
@@ -26,6 +28,11 @@ final class Wariness
     {
         this.animal = animal;
         this.fear = fear;
+    }
+
+    private double fear()
+    {
+        return this.animal.posture().trustsCamouflage() ? Math.min(this.fear, TRUST) : this.fear;
     }
 
     /** Whether someone is too close now. Then it takes fright, and those around it too. */
@@ -42,7 +49,7 @@ final class Wariness
         // Large sharks are used to being the largest around. Only one who hurts them or rushes at them drives them away.
         if (this.animal.biology().swimStyle() == SwimStyle.ROVING)
             return false;
-        Player player = Divers.tooClose(this.animal, PLAYER_DISTANCE * this.fear);
+        Player player = Divers.tooClose(this.animal, PLAYER_DISTANCE * fear());
         if (player == null)
             return false;
         this.animal.startle(player.position());
@@ -68,7 +75,7 @@ final class Wariness
     {
         Player player = this.animal.level().getNearestPlayer(this.animal.getX(), this.animal.getY(), this.animal.getZ(), PLAYER_DISTANCE + 1.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
         if (player == null || !tank.contains(player.blockPosition()) && !tank.contains(BlockPos.containing(player.getEyePosition()))
-            || !player.getBoundingBox().inflate(this.fear * TOUCH).intersects(this.animal.getBoundingBox()))
+            || !player.getBoundingBox().inflate(fear() * TOUCH).intersects(this.animal.getBoundingBox()))
             return false;
         this.animal.startle(player.position());
         return true;

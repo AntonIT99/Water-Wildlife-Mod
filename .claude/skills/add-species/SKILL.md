@@ -65,7 +65,7 @@ Search the web for what is still missing. The code needs:
 
 | Fact | Used for |
 | --- | --- |
-| Common, smallest and largest length (the spread of sizes follows from them; for the largest take the greatest documented length, never one calculated or unconfirmed: give the usual largest as `maxLength` and the published one with `.withGiants(…)`, so that giants stay rare); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
+| Common, smallest and largest length (the spread of sizes follows from them; for the largest take the greatest documented length, never one calculated or unconfirmed: give the usual largest as `maxLength` and the published one with `.withGiants(…)`, so that giants stay rare; if its weight then comes out above the greatest on record, `.withHeaviest(…)`); length-weight `a` and `b` for **total length in cm** | `FishBiology`: size, health |
 | Cruising and fleeing speed in body lengths per second | movement, choice of animation |
 | Greatest body width as a share of the length, from a photo from above or the front; correct it from the finished model | `bodyWidth`: what can be hit |
 | Height at which the jaws meet, as a share of the length, from the finished model | `mouthHeight`: how it reaches bait and prey |
@@ -74,7 +74,7 @@ Search the web for what is still missing. The code needs:
 | Whether a few wild ones have quite another colour, and how rarely | `.withVariant("<colour>", oneIn)`, with a texture `<name>_<colour>.png` and a spawn egg of its own; see README |
 | Swims about, never stops because it breathes by swimming (`ROVING`, for large sharks), hangs in wait, lies on the bottom, creeps over it, walks on it, lives in a burrow, or stays at one home such as an anemone | `SwimStyle` |
 | Published depth range and main food | `FieldNotes`, told by the field guide. A hunter with `solitaryLength` often has room for two foods only; `pages.py` tells |
-| What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published |
+| What it spawns on (plants, soft bottom, rock or other hard things, open water) and at what age it is mature: FishBase's "Reproduction" page and its `tm` | `Broods`, told by the field guide if published ; of one that bears live young, use `guessed` with `OPEN_WATER`, or the guide says that it spawns there |
 | Alone or in shoals, how many, from what length alone | `solitaryLength`, `maxShoal`, group sizes. Always in shoals: `NEVER_SOLITARY`. Always alone: `solitaryLength` 0, `maxShoal` 1, groups of 1 |
 | Active by day, by night, at dusk and dawn only (`TWILIGHT`, if sources say that it rests by day and by night) or always: a species rests on the bottom in between and bites less then; near the bottom or in open water | `Activity`, `SwimLevel` |
 | Whether it bites people who hurt or corner it, and whether it warns them; only with a source | `withDefence` |
@@ -115,7 +115,7 @@ Save on what the texture can carry: gill cover, lips, fin rays, small relief. Do
 the head or the outline of the fins, or the fish looks flat. Species made before this rule stay as they are.
 
 The brief assumes the body plan of a typical fish. A flatfish lying on its side is
-`.withBody(BodyPlan.FLATFISH)`. A seahorse needs other
+`.withBody(BodyPlan.FLATFISH)`. An animal built like none so far needs other
 bones and movements, and `WildFish` needs a look too. Settle that first, and tell the user if it makes the
 species a larger piece of work. `BodyPlan` holds what differs, and the octopus is the example: sounds, ink, the room it
 takes up for its length, its meat, and in `tools/items.py` that it is no fish and which colours its drawn icon has. Its brief names the bones and says how
@@ -124,6 +124,14 @@ each movement goes.
 A ray is `.withBody(BodyPlan.RAY)`, and all its lengths are widths of the disc, W, also in the length-weight relationship. `southern_stingray.py` is the
 example, and `RAYS` in `tools/items.py` lists it. The guide relies on where its model lies: snout at z = -0.70 W, tail tip at 1.2 W at most. One with
 a longer tail goes into `LONG_TAILS` in `client/guide/Portrait`. `idle` lies on the ground, `swim` runs waves along the wings, `flop` stays on the belly. `bodyWidth` is 1. Its sting is `venom`.
+
+A cuttlefish is `.withBody(BodyPlan.CUTTLEFISH)`, and all its lengths are those of the mantle, while the model lies with the middle of its whole length
+at z = 0. `common_cuttlefish.py` is the example, and `CUTTLEFISHES` in `tools/items.py` lists it. Beyond the usual movements it needs `jet` (turned round, hind end
+ahead), `rest` (on the ground), `buried` (sunk so that y = 0 crosses the mantle at 60 % of its height) and `gape` (arms open, tentacles shot out).
+
+A seahorse is `.withBody(BodyPlan.SEAHORSE)` with `SwimStyle.HOLDING`. Its length runs along the bent body, it stands upright with y = 0 at the lowest point of the tail,
+and it never tilts, so `swim` and `dart` lean forward by themselves. `hold` has the tail in a ring round x = 0, z = 0. `long_snouted_seahorse.py` is the
+example, and `SEAHORSES` in `tools/items.py` lists it. Its entity type is as high as the standing animal.
 
 A jellyfish is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.DRIFTING` or `FLOATING`, `Guild.DRIFTER` and lengths that
 count the width of its bell. `tools/species/jellykit.py` builds bells, arms and tentacles, `moon_jellyfish.py` is the example, and

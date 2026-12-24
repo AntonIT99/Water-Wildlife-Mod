@@ -25,8 +25,8 @@ public final class Fillets
             fish = stack;
         }
         WildSpecies species = WildlifeItems.speciesOf(fish);
-        // There is not enough meat in a crab to cut it out, and none in a jellyfish.
-        return species == null || species.biology().body() == BodyPlan.CRAB || species.biology().isJellyfish() || species.biology().isSpared()
+        // There is not enough meat in a crab to cut it out, and none in a jellyfish. A cuttlefish is no fish and has no arms worth it.
+        return species == null || species.biology().body() == BodyPlan.CRAB || species.biology().body() == BodyPlan.CUTTLEFISH || species.biology().isJellyfish() || species.biology().isSpared()
             ? ItemStack.EMPTY
             : new ItemStack(WildlifeItems.rawMeat(species), species.biology().fillets(FishStacks.length(species, fish)));
     }

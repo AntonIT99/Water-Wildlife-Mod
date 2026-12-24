@@ -65,6 +65,7 @@ import com.wolffsmod.waterwildlife.entity.CommonBarbel;
 import com.wolffsmod.waterwildlife.entity.CommonBleak;
 import com.wolffsmod.waterwildlife.entity.CommonBluestripeSnapper;
 import com.wolffsmod.waterwildlife.entity.CommonBream;
+import com.wolffsmod.waterwildlife.entity.CommonCuttlefish;
 import com.wolffsmod.waterwildlife.entity.CommonDace;
 import com.wolffsmod.waterwildlife.entity.CommonDentex;
 import com.wolffsmod.waterwildlife.entity.CommonGalaxias;
@@ -152,6 +153,7 @@ import com.wolffsmod.waterwildlife.entity.LesserSandEel;
 import com.wolffsmod.waterwildlife.entity.Lingcod;
 import com.wolffsmod.waterwildlife.entity.LionsManeJellyfish;
 import com.wolffsmod.waterwildlife.entity.LoggerheadTurtle;
+import com.wolffsmod.waterwildlife.entity.LongSnoutedSeahorse;
 import com.wolffsmod.waterwildlife.entity.LongnoseGar;
 import com.wolffsmod.waterwildlife.entity.LongspinePorcupinefish;
 import com.wolffsmod.waterwildlife.entity.Lumpfish;
@@ -564,6 +566,8 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<KelpGreenling>> KELP_GREENLING = fish("kelp_greenling", KelpGreenling::new, 0.23F, 0.11F);
     public static final Supplier<EntityType<KelpBass>> KELP_BASS = fish("kelp_bass", KelpBass::new, 0.26F, 0.13F);
     public static final Supplier<EntityType<Blacksmith>> BLACKSMITH = fish("blacksmith", Blacksmith::new, 0.13F, 0.08F);
+    public static final Supplier<EntityType<LongSnoutedSeahorse>> LONG_SNOUTED_SEAHORSE = fish("long_snouted_seahorse", LongSnoutedSeahorse::new, 0.05F, 0.10F);
+    public static final Supplier<EntityType<CommonCuttlefish>> COMMON_CUTTLEFISH = fish("common_cuttlefish", CommonCuttlefish::new, 0.20F, 0.06F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -834,7 +838,9 @@ public final class WildlifeEntities
         new WildSpecies("leopard_shark", LEOPARD_SHARK, Species.LEOPARD_SHARK, Species.LEOPARD_SHARK_HABITAT, Species.LEOPARD_SHARK_NOTES),
         new WildSpecies("kelp_greenling", KELP_GREENLING, Species.KELP_GREENLING, Species.KELP_GREENLING_HABITAT, Species.KELP_GREENLING_NOTES),
         new WildSpecies("kelp_bass", KELP_BASS, Species.KELP_BASS, Species.KELP_BASS_HABITAT, Species.KELP_BASS_NOTES),
-        new WildSpecies("blacksmith", BLACKSMITH, Species.BLACKSMITH, Species.BLACKSMITH_HABITAT, Species.BLACKSMITH_NOTES));
+        new WildSpecies("blacksmith", BLACKSMITH, Species.BLACKSMITH, Species.BLACKSMITH_HABITAT, Species.BLACKSMITH_NOTES),
+        new WildSpecies("long_snouted_seahorse", LONG_SNOUTED_SEAHORSE, Species.LONG_SNOUTED_SEAHORSE, Species.LONG_SNOUTED_SEAHORSE_HABITAT, Species.LONG_SNOUTED_SEAHORSE_NOTES),
+        new WildSpecies("common_cuttlefish", COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH, Species.COMMON_CUTTLEFISH_HABITAT, Species.COMMON_CUTTLEFISH_NOTES));
 
     private WildlifeEntities()
     {}
@@ -1133,6 +1139,8 @@ public final class WildlifeEntities
         sink.accept(KELP_GREENLING.get(), WildAnimal.createAttributes().build());
         sink.accept(KELP_BASS.get(), WildAnimal.createAttributes().build());
         sink.accept(BLACKSMITH.get(), WildAnimal.createAttributes().build());
+        sink.accept(LONG_SNOUTED_SEAHORSE.get(), WildAnimal.createAttributes().build());
+        sink.accept(COMMON_CUTTLEFISH.get(), WildAnimal.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(WaterPlacementSink sink)
@@ -1400,6 +1408,8 @@ public final class WildlifeEntities
         sink.register(KELP_GREENLING.get(), OpenWater::canSpawn);
         sink.register(KELP_BASS.get(), OpenWater::canSpawn);
         sink.register(BLACKSMITH.get(), OpenWater::canSpawn);
+        sink.register(LONG_SNOUTED_SEAHORSE.get(), OpenWater::canSpawn);
+        sink.register(COMMON_CUTTLEFISH.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

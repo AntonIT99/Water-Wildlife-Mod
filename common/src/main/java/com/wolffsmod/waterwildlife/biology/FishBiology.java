@@ -78,11 +78,13 @@ import java.util.List;
  * @param young
  *            what is known of the colours that only its young have, or null if they look like the others. Those are the texture of
  *            the species with "_young" added to its name
+ * @param heaviest
+ *            greatest weight on record in kg, for a species whose largest would weigh more by its length; else infinite
  */
 public record FishBiology(String scientificName, double modelLength, double typicalLength, double minLength, double maxLength, double weightFactor, double weightExponent, double cruiseSpeed,
     double burstSpeed, double solitaryLength, int maxShoal, Activity activity, SwimLevel swimLevel, SwimStyle swimStyle, double bodyWidth, double mouthHeight, double maleLength,
     @Nullable Hunting hunting, int venom, int breathInterval, boolean smallMales, BodyPlan body, Defence defence, double usualMaxLength, List<ColourVariant> variants, @Nullable Leap leap,
-    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young)
+    @Nullable Tentacles tentacles, @Nullable Blow blow, boolean sieves, @Nullable Climb climb, @Nullable YoungColours young, double heaviest)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
@@ -119,7 +121,8 @@ public record FishBiology(String scientificName, double modelLength, double typi
         @Nullable Hunting hunting, int venom, int breathInterval)
     {
         this(scientificName, modelLength, typicalLength, minLength, maxLength, weightFactor, weightExponent, cruiseSpeed, burstSpeed, solitaryLength, maxShoal, activity, swimLevel, swimStyle,
-            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null);
+            bodyWidth, mouthHeight, maleLength, hunting, venom, breathInterval, false, BodyPlan.FISH, Defence.NONE, maxLength, List.of(), null, null, null, false, null, null,
+            Double.POSITIVE_INFINITY);
     }
 
     /** The same animal, but with males that are the smaller sex. */
@@ -194,7 +197,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     {
         return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
             this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
-            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young);
+            smallMales, body, defence, usualMaxLength, variants, leap, tentacles, blow, sieves, climb, young, this.heaviest);
+    }
+
+    /** The same animal, but none is heavier than this in kg. The largest are often leaner than those that were measured for the length-weight relationship. */
+    public FishBiology withHeaviest(double heaviest)
+    {
+        return new FishBiology(this.scientificName, this.modelLength, this.typicalLength, this.minLength, this.maxLength, this.weightFactor, this.weightExponent, this.cruiseSpeed, this.burstSpeed,
+            this.solitaryLength, this.maxShoal, this.activity, this.swimLevel, this.swimStyle, this.bodyWidth, this.mouthHeight, this.maleLength, this.hunting, this.venom, this.breathInterval,
+            this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, this.climb, this.young, heaviest);
     }
 
     /** The same facts for a whale. */
@@ -309,16 +320,16 @@ public record FishBiology(String scientificName, double modelLength, double typi
 
     public double massKilograms(double length)
     {
-        return this.weightFactor * Math.pow(length, this.weightExponent) / 1000.0;
+        return Math.min(this.heaviest, this.weightFactor * Math.pow(length, this.weightExponent) / 1000.0);
     }
 
     /**
-     * How large it is for a hunter: the length of a fish of the same weight. Crabs and turtles are measured by their shell and rays by their disc, which
-     * says little about what is to be swallowed. The fish is one of ordinary build, W = 0.01 * L^3.
+     * How large it is for a hunter: the length of a fish of the same weight. Crabs and turtles are measured by their shell, rays by their disc and
+     * cuttlefish by their mantle, which says little about what is to be swallowed. The fish is one of ordinary build, W = 0.01 * L^3.
      */
     public double lengthAsPrey(double length)
     {
-        return this.body == BodyPlan.CRAB || this.body == BodyPlan.TURTLE || this.body == BodyPlan.RAY ? Math.cbrt(massKilograms(length) * 1000.0 / 0.01) : length;
+        return this.body.isMeasuredInPart() ? Math.cbrt(massKilograms(length) * 1000.0 / 0.01) : length;
     }
 
     /**

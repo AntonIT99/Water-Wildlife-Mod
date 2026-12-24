@@ -7,15 +7,12 @@ import com.wolffsmod.waterwildlife.world.Tank;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -231,9 +228,7 @@ public class BurrowGoal extends Goal
     /** Whether there is water here, and ground below that can be dug in. */
     private boolean isGround(BlockPos pos)
     {
-        BlockState below = this.fish.level().getBlockState(pos.below());
-        return isWater(pos) && this.fish.level().getBlockState(pos).getCollisionShape(this.fish.level(), pos).isEmpty()
-            && (below.is(BlockTags.SAND) || below.is(BlockTags.DIRT) || below.is(Blocks.GRAVEL) || below.is(Blocks.CLAY)) && below.isCollisionShapeFullBlock(this.fish.level(), pos.below());
+        return isWater(pos) && this.fish.level().getBlockState(pos).getCollisionShape(this.fish.level(), pos).isEmpty() && Seabed.isSoft(this.fish.level(), pos.below());
     }
 
     private boolean isFree(Vec3 place)

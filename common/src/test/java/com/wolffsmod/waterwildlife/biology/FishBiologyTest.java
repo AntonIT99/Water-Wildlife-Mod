@@ -121,6 +121,18 @@ class FishBiologyTest
         assertEquals(8, Species.COMMON_OCTOPUS.fillets(130.0));
     }
 
+    /** Measured by its mantle, it is a larger bite than that length says. */
+    @Test
+    void cuttlefishAndSeahorseWeighWhatIsPublished()
+    {
+        assertEquals(0.89, Species.COMMON_CUTTLEFISH.massKilograms(20.0), 0.02);
+        // The heaviest on record, though the relationship gives the longest nearly 11 kg.
+        assertEquals(4.0, Species.COMMON_CUTTLEFISH.massKilograms(49.0));
+        assertTrue(Species.COMMON_CUTTLEFISH.lengthAsPrey(20.0) > 40.0 && Species.COMMON_CUTTLEFISH.isGiant(45.0));
+        assertEquals(0.0046, Species.LONG_SNOUTED_SEAHORSE.massKilograms(12.0), 0.0002);
+        assertTrue(Species.LONG_SNOUTED_SEAHORSE.isSpared() && !Species.COMMON_CUTTLEFISH.isSpared());
+    }
+
     @Test
     void jellyfishAreLargeButLight()
     {

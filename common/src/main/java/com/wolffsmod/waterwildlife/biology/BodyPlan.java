@@ -31,7 +31,18 @@ public enum BodyPlan
      * Its length is the width of its disc, as rays are measured. It turns about a point near the hind edge of the disc. The extent covers the disc and
      * the thick part of the tail, for nobody hits the thin whip behind it. A sting on the tail is `venom`, for whoever steps on it.
      */
-    RAY(1.5, 0.55);
+    RAY(1.5, 0.55),
+    /**
+     * Its length is that of its mantle, as cuttlefish are measured, and head and arms reach out beyond it. In fright it shoots away backwards
+     * behind a cloud of ink. To rest it digs itself into soft ground.
+     */
+    CUTTLEFISH(1.67, 0.6),
+    /**
+     * Stands upright in the water, whichever way it swims. Its length is measured along the bent body, from the snout to the tip of the
+     * stretched tail, so that it is neither as high nor by far as long as that. Killing one yields nothing and no angler gets one, because
+     * seahorses are protected.
+     */
+    SEAHORSE(0.33, 0.14);
 
     private static final double NEAR_THE_FRONT = 0.42;
 
@@ -59,6 +70,24 @@ public enum BodyPlan
     /** Whether players get nothing for its death, and a rod does not catch it. */
     public boolean isSpared()
     {
-        return this == TURTLE || this == WHALE;
+        return this == TURTLE || this == WHALE || this == SEAHORSE;
+    }
+
+    /** Whether it has ink and arms, and is no fish for a cook. */
+    public boolean isCephalopod()
+    {
+        return this == OCTOPUS || this == CUTTLEFISH;
+    }
+
+    /** Whether it lies where it stranded, where a fish leaps about. */
+    public boolean isLimpOnLand()
+    {
+        return isCephalopod() || this == TURTLE || this == SEAHORSE;
+    }
+
+    /** Whether its length is that of a part, such as a shell, which says little about how much there is of the whole animal. */
+    public boolean isMeasuredInPart()
+    {
+        return this == CRAB || this == TURTLE || this == RAY || this == CUTTLEFISH;
     }
 }

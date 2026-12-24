@@ -43,7 +43,7 @@ FLATFISH = ["european_plaice"]
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bluespotted_ribbontail_ray", "common_stingray", "ocellate_river_stingray", "southern_stingray"]
 # From the side nobody would see its hammer: seen by so many degrees from above.
-FROM_ABOVE = {"great_hammerhead": 50}
+FROM_ABOVE = {"common_cuttlefish": 45, "great_hammerhead": 50}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -56,6 +56,10 @@ OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 
 CRABS = ["shore_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["loggerhead_turtle"]
+# Protected too, and drawn upright.
+SEAHORSES = ["long_snouted_seahorse"]
+# No fish either, and cut into nothing.
+CUTTLEFISHES = ["common_cuttlefish"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["blue_whale", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.
@@ -121,7 +125,7 @@ def fish(name, size, angle, look=""):
     model.texture = np.asarray(Image.open(ASSETS / f"textures/entity/{name}{look}.png").convert("RGBA"))
     low, high = preview.bounds(model)
     crab = name in CRABS
-    longest = max(high[0] - low[0], high[2] - low[2]) if crab else high[2] - low[2]
+    longest = max(high[0] - low[0], high[2] - low[2]) if crab else max(high[1] - low[1], high[2] - low[2]) if name in SEAHORSES else high[2] - low[2]
     image = preview.render(model, 90 if crab else 0, 90 if name in FLATFISH + RAYS else 40 if crab else 50 if name in TURTLES else FROM_ABOVE.get(name, 0), scale=0.98 * LARGE / longest, size=(2 * LARGE, 2 * LARGE), centre=(low + high) / 2, background=KEY, heading=0 if crab else 90)
     pixels = np.asarray(image)
     image = Image.fromarray(np.dstack([pixels, (~np.all(pixels == KEY, axis=2)) * 255]).astype(np.uint8), "RGBA")
@@ -374,6 +378,16 @@ def animal_pictures(name):
         jellyfish(name, SIZE, 0.75).save(folder / f"{name}.png")
         jellyfish_in_bucket(name).save(folder / f"{name}_bucket.png")
         return
+    if name in SEAHORSES:
+        for look in looks(name):
+            fish(name, SIZE, 0, look).save(folder / f"{name}{look}.png")
+            icon = Image.new("RGBA", (SIZE, SIZE))
+            # Its head looks over the rim.
+            whole = fish(name, 26, 0, look)
+            whole = whole.crop(whole.getbbox())
+            icon.alpha_composite(whole.crop((0, 0, whole.width, 12)), ((SIZE - whole.width) // 2, 0))
+            icon.save(folder / f"{name}_bucket{look}.png")
+        return
     for look in looks(name):
         fish(name, SIZE, -35, look).save(folder / f"{name}{look}.png")
         in_bucket(name, look).save(folder / f"{name}_bucket{look}.png")
@@ -440,10 +454,10 @@ def models(species):
 
 
 def data(version, species):
-    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS]
+    fishes = [f"{MOD}:{name}" for name in species if name not in OCTOPUSES + CRABS + TURTLES + JELLYFISHES + GIANTS + SEAHORSES + CUTTLEFISHES]
 
     for name in species:
-        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
+        version.write(MOD, "loot_table", f"entities/{name}", {"type": "minecraft:entity", "pools": [] if name in TURTLES + GIANTS + SEAHORSES else [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}]}]})
 
     def tag(namespace, name, values):
         version.write(namespace, "tags/item", name, {"replace": False, "values": values})

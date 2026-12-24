@@ -51,6 +51,9 @@ final class Portrait
     private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
+    /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
+    private static final float TIP_OF_CUTTLEFISH = 25.0F;
+    private static final double CUTTLEFISH_HEIGHT = 0.5;
     private static final double IN_FRONT_OF_PAGE = 100.0;
     /** From above and in front. Vanilla's own lights for a menu differ between the versions, as does what they expect of the model. */
     private static final Vector3f LIGHT = new Vector3f(0.2F, -1.0F, 1.0F).normalize();
@@ -205,6 +208,7 @@ final class Portrait
             case FLATFISH, RAY -> fish.biology().bodyWidth() * fish.lengthInBlocks();
             case CRAB -> CRAB_HEIGHT * fish.lengthInBlocks();
             case TURTLE -> TURTLE_HEIGHT * fish.lengthInBlocks();
+            case CUTTLEFISH -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
             default -> fish.getBbHeight() + hanging(fish);
         };
         double longest = isRay(fish) ? (RAY_SNOUT + rayTail(fish)) * fish.lengthInBlocks() : fish.bodyLength();
@@ -234,6 +238,7 @@ final class Portrait
             case FLATFISH, RAY -> TIP;
             case CRAB -> TIP_OF_CRAB;
             case TURTLE -> TIP_OF_TURTLE;
+            case CUTTLEFISH -> TIP_OF_CUTTLEFISH;
             default -> 0.0F;
         };
     }

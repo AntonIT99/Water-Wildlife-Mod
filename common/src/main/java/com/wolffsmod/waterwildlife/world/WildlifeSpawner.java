@@ -345,7 +345,7 @@ public final class WildlifeSpawner
         WaterSurvey.Column column = columns.get(random.nextInt(columns.size()));
         double deepest = Math.min(habitat.deepest(), column.depth() - 0.3);
         double below = Math.min(habitat.highest() + random.nextDouble() * Math.max(0.0, deepest - habitat.highest()), deepest);
-        if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING)
+        if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING || species.biology().swimStyle() == SwimStyle.HOLDING)
         {
             // Right above the ground, where it lives. The way down would take such a small animal minutes.
             if (column.depth() > habitat.deepest())
