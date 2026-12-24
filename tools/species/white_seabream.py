@@ -722,6 +722,9 @@ def animations():
     for side, sign in (("right", -1), ("left", 1)):
         flop.rotate(f"pectoral_{side}", lambda phase, s=sign: (0, -s * (12 + 6 * max(0.0, curl(phase))), 0))
     clips["flop"] = flop
+    gape = animkit.Clip(1.0, 4)
+    gape.hold("jaw", "rotation", (24, 0, 0))
+    clips["gape"] = gape
     return clips
 
 

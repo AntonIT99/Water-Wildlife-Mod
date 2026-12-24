@@ -49,9 +49,10 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and lengths follow FishBase, species 1754: commonly 22 cm, at most 45.
      * Tagged fish at Lampedusa were active mostly by day. It lives alone or in groups; from what length
      * alone, the speeds and shoal size are estimates.
+     * Large ones take urchins up to about 4 cm, small ones only the smallest (Guidetti 2004); how often is an estimate.
      */
     public static final FishBiology TWO_BANDED_SEABREAM = new FishBiology("Diplodus vulgaris", 22.0, 22.0, 10.0, 40.0, 0.0123, 3.05, 1.0, 8.0, 33.0, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.15, 0.17, FishBiology.ONE_COLOUR, null).withGiants(45.0);
+        SwimStyle.CRUISING, 0.15, 0.17, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(45.0);
 
     /**
      * Rocky and sandy coasts of the Mediterranean and the warmer eastern Atlantic, mostly down to 30 m;
@@ -60,7 +61,7 @@ public final class Species extends MoreSpecies
     public static final Habitat TWO_BANDED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.75, 0.6, 0.9, 200, 2, 1.0, 20.0, 4, 14)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.SOFT, Ground.PLANTS);
 
-    public static final FieldNotes TWO_BANDED_SEABREAM_NOTES = new FieldNotes(0, 160, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS);
+    public static final FieldNotes TWO_BANDED_SEABREAM_NOTES = new FieldNotes(0, 160, Food.CRUSTACEANS, Food.WORMS, Food.MOLLUSCS, Food.SEA_URCHINS);
 
     /**
      * Length-weight relationship and lengths follow FishBase, species 258: commonly 40 cm in males and 55 in females,
@@ -1703,9 +1704,10 @@ public final class Species extends MoreSpecies
      * Length-weight relationship is FishBase's from related species. It gives 83 cm as the longest, and 52.6 cm and 18 years for the change of sex: all begin
      * brown and as females, males are blue. Females mature at 20 to 30 cm (Fishes of Australia). That it is active by day follows other
      * wrasses; both speeds are estimates.
+     * How large and how often it takes urchins and crabs are estimates.
      */
     public static final FishBiology EASTERN_BLUE_GROPER = new FishBiology("Achoerodus viridis", 55.0, 45.0, 15.0, 83.0, 0.01950, 3.00, 0.7, 6.0, 52.6, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.175, 0.154, 52.6, null);
+        SwimStyle.CRUISING, 0.175, 0.154, 52.6, new Hunting(0.05, 0.4, 0.02, 0.3, 0.8));
 
     /** Rocky reefs of south-eastern Australia, 1 to 40 m deep; the young live in seagrass. How plentiful it is, is an estimate. */
     public static final Habitat EASTERN_BLUE_GROPER_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.7), 0.85, 0.35, 0.65, 250, 3, 1.5, 40.0, 1, 4)
@@ -2353,15 +2355,16 @@ public final class Species extends MoreSpecies
      * longest. It lives alone or in small groups. In ponds and cages it moved more by day than at night. All begin as
      * males and most become females after about three years, but both look the same. The usual length, from what length
      * alone, speeds and group size are estimates.
+     * It takes small and medium urchins, as other seabreams do; how large and how often are estimates.
      */
     public static final FishBiology GILTHEAD_SEABREAM = new FishBiology("Sparus aurata", 35.0, 32.0, 15.0, 60.0, 0.01202, 3.02, 0.9, 8.0, 45.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.15, 0.14, FishBiology.ONE_COLOUR, null).withGiants(70.0);
+        SwimStyle.CRUISING, 0.15, 0.14, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(70.0);
 
     /** Seagrass, sand and the surf zone, usually down to 30 m, also in brackish lagoons. How plentiful it is, is an estimate. */
     public static final Habitat GILTHEAD_SEABREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.8, 0.45, 0.9, 200, 2, 1.0, 30.0, 1, 4)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.PLANTS, Ground.SOFT);
 
-    public static final FieldNotes GILTHEAD_SEABREAM_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.PLANTS);
+    public static final FieldNotes GILTHEAD_SEABREAM_NOTES = new FieldNotes(1, 150, Food.MOLLUSCS, Food.SEA_URCHINS);
 
     /**
      * Length-weight relationship follows FishBase, which gives 44 cm without the tail fin as the longest. According to the
@@ -2532,9 +2535,10 @@ public final class Species extends MoreSpecies
      * males at 22 to 25 cm or later; hump and streamers come with size, so the length from which ours wear them is an estimate, as are the
      * usual length and both speeds. The young are yellow with two dark broken stripes (STRI); no source gives the length at which they turn red, so 12 cm is an
      * estimate too, as is their share.
+     * How large and how often it takes urchins and crabs are estimates.
      */
     public static final FishBiology MEXICAN_HOGFISH = new FishBiology("Bodianus diplotaenia", 40.0, 33.0, 12.0, 60.0, 0.01047, 3.09, 0.8, 7.0, 36.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.14, 0.182, 36.0, null).withGiants(76.0).withYoungColours(12.0, 4.0, 6);
+        SwimStyle.CRUISING, 0.14, 0.182, 36.0, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(76.0).withYoungColours(12.0, 4.0, 6);
 
     /** Rocky and coral reefs from the Gulf of California to Chile, 5 to 76 m deep, mostly 5 to 18. How plentiful it is, is an estimate. */
     public static final Habitat MEXICAN_HOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.8, 0.7, 1.5, 250, 3, 2.0, 50.0, 1, 3)
@@ -3471,15 +3475,16 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and lengths follow FishBase, species 1753: commonly 22 cm, at most 45. Most tagged fish were
      * territorial and active by day; those of artificial reefs were so at night. From what length alone, the speeds and
      * shoal size are estimates. The sexes look alike.
+     * Large ones take urchins up to about 4 cm, small ones only the smallest (Guidetti 2004); how often is an estimate.
      */
     public static final FishBiology WHITE_SEABREAM = new FishBiology("Diplodus sargus", 25.0, 22.0, 10.0, 39.0, 0.01202, 3.04, 1.0, 8.0, 30.0, 10, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.148, 0.19, FishBiology.ONE_COLOUR, null).withGiants(45.0);
+        SwimStyle.CRUISING, 0.148, 0.19, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(45.0);
 
     /** Rocky coasts, seagrass and above all the surf zone, down to 50 m. How plentiful it is, is an estimate. */
     public static final Habitat WHITE_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.8, 0.6, 0.9, 200, 2, 0.5, 25.0, 2, 8)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
 
-    public static final FieldNotes WHITE_SEABREAM_NOTES = new FieldNotes(0, 50, Food.MOLLUSCS, Food.INVERTEBRATES);
+    public static final FieldNotes WHITE_SEABREAM_NOTES = new FieldNotes(0, 50, Food.MOLLUSCS, Food.SEA_URCHINS, Food.INVERTEBRATES);
 
     /**
      * Length-weight relationship and lengths follow FishBase, species 203: commonly 20 cm, at most 40. It lives in shoals over
@@ -4091,9 +4096,10 @@ public final class Species extends MoreSpecies
      * the 200 cm at which giants begin are estimates.
      * The young are whitish, with a dark bar on each scale and black lines from the eye (FishBase); up to what length is an estimate from
      * photos, as is their share.
+     * How large its prey is and how often it takes some are estimates.
      */
     public static final FishBiology HUMPHEAD_WRASSE = new FishBiology("Cheilinus undulatus", 120.0, 90.0, 40.0, 200.0, 0.01445, 2.98, 0.4, 3.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.17, 0.185, FishBiology.ONE_COLOUR, null).withGiants(229.0).withYoungColours(25.0, 8.0, 5);
+        SwimStyle.CRUISING, 0.17, 0.185, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.015, 0.25, 0.6)).withGiants(229.0).withYoungColours(25.0, 8.0, 5);
 
     /** Outer reef slopes, channels and lagoons, 0 to 100 m deep and mostly 2 to 60. It is rare everywhere; how rare it is here is an estimate. */
     public static final Habitat HUMPHEAD_WRASSE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.15), 0.7, 0.9, 1.5, 300, 5, 3.0, 50.0, 1, 1)

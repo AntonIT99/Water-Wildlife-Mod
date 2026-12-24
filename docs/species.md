@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | European perch, *Perca fluviatilis* | Lakes, ponds, rivers and swamps of cold and temperate climates | 12–45 cm, rarely to 60, mostly around 22 | Shoals by day, alone from 35 cm; rests on the bottom at night |
 | Saddled seabream, *Oblada melanura* | Coasts and shallow seas of lukewarm oceans | 10–34 cm, rarely to 36.6, mostly around 20 | Shoals of 8–24 in open water, day and night |
-| Two-banded seabream, *Diplodus vulgaris* | Coasts and shallow seas of lukewarm oceans | 10–40 cm, rarely to 45, mostly around 22 | Groups of 4–14 near the bottom by day, alone from 33 cm; rests at night |
+| Two-banded seabream, *Diplodus vulgaris* | Coasts and shallow seas of lukewarm oceans | 10–40 cm, rarely to 45, mostly around 22 | Groups of 4–14 near the bottom by day, alone from 33 cm; rests at night; eats urchins up to 4 cm |
 | Northern pike, *Esox lucius* | Lakes, ponds, swamps and rivers of cold and temperate climates | 20–110 cm, rarely to 150, mostly around 50 | Alone; hangs still among water plants for minutes at a time; rests at night. Hunts fish up to 45 % of its own length |
 | Common roach, *Rutilus rutilus* | Lakes, ponds, rivers and swamps of cold and temperate climates | 8–40 cm, rarely to 50, mostly around 20 | Shoals of up to 24 at all depths, day and night; the pike's natural prey |
 | Mediterranean damselfish, *Chromis chromis* | Coasts and shallow seas of lukewarm oceans | 6–18 cm, rarely to 25, mostly around 12; young from 2 | Shoals of 8–24 in open water by day; rests at the bottom at night. Below 4 cm glowing blue |
@@ -98,7 +98,7 @@
 | Ruffe, *Gymnocephalus cernua* | Lakes and rivers of cold and temperate climates, from 2 m of depth | 5–25 cm, rarely to 29, mostly around 12 | Groups of 3–6 near the bottom, day and night |
 | Common rudd, *Scardinius erythrophthalmus* | Lakes, ponds, swamps and slow rivers of cold and temperate climates | 8–45 cm, rarely to 61.7, mostly around 20 | Shoals of 5–12 in open water by day; rests at night |
 | Lake char, *Salvelinus umbla* | Lakes of cold climates, from 4 m of depth | 12–70 cm, mostly around 30 | Groups of 2–5 near the bottom, alone from 45 cm; day and night |
-| Humphead wrasse, *Cheilinus undulatus* | Coasts and shallow seas of warm oceans, from 5 m of depth | 40–200 cm, rarely to 229, mostly around 90; young from 8 | Alone near the bottom by day; rests at night. Below 25 cm pale with dark dashes |
+| Humphead wrasse, *Cheilinus undulatus* | Coasts and shallow seas of warm oceans, from 5 m of depth | 40–200 cm, rarely to 229, mostly around 90; young from 8 | Alone near the bottom by day; rests at night. Below 25 cm pale with dark dashes. Eats crabs, urchins and some fish |
 | Giant trevally, *Caranx ignobilis* | Coasts and shallow seas of warm oceans, from 5 m of depth | 40–140 cm, rarely to 170, mostly around 90 | In open water by day and by night, small ones in schools, alone from 60 cm; from 100 cm nearly black males. Hunts fish up to 35 % of its own length |
 | Long-spine porcupinefish, *Diodon holocanthus* | Coasts and shallow seas of warm oceans | 9–35 cm, rarely to 50, mostly around 19 | Alone near the bottom at night; rests by day. Swells into a ball of spines when frightened |
 | Ribbon eel, *Rhinomuraena quaesita* | Coasts and shallow seas of warm oceans | 65–120 cm, rarely to 130, mostly around 93; young from 35 | Alone; looks out of its burrow in the sand by day; below 94 cm blue males, above it yellow females. Below 65 cm black |
@@ -128,7 +128,7 @@
 | Tiger pufferfish, *Takifugu rubripes* | Coasts and shallow seas of temperate oceans | 10–65 cm, rarely to 80, mostly around 38 | Small ones in groups of up to 3, alone from 30 cm; near the bottom by day, rests at night. Swells up in fright |
 | Pacific sardine, *Sardinops sagax* | Coasts and seas of temperate oceans, also deep ones | 9–30 cm, rarely to 39.5, mostly around 20 | Shoals of 10–24 in open water, day and night |
 | Old wife, *Enoplosus armatus* | Coasts and shallow seas of temperate oceans | 6–25 cm, mostly around 17 | Groups of 2–10 near the bottom by day; rests at night |
-| Eastern blue groper, *Achoerodus viridis* | Coasts and shallow seas of temperate oceans | 15–83 cm, mostly around 45 | Alone or in groups of up to 4 near the bottom by day; from 52.6 cm blue males, alone; rests at night |
+| Eastern blue groper, *Achoerodus viridis* | Coasts and shallow seas of temperate oceans | 15–83 cm, mostly around 45 | Alone or in groups of up to 4 near the bottom by day; from 52.6 cm blue males, alone; rests at night; eats urchins and crabs |
 | Port Jackson shark, *Heterodontus portusjacksoni* | Coasts and seas of temperate oceans, also deep ones, from 4 m of depth | 25–140 cm, rarely to 165, mostly around 105 | Alone near the bottom at night; rests by day |
 | Australian salmon or kahawai, *Arripis trutta* | Coasts and seas of cold and temperate oceans, also deep ones | 18–75 cm, rarely to 89, mostly around 47 | Schools of 3–8 in open water by day; rests at night. Hunts fish up to 35 % of its own length |
 | Spotted lanternfish, *Myctophum punctatum* | Deep seas of the North Atlantic and the Mediterranean, from 20 m of depth | 3–10 cm, rarely to 11, mostly around 7 | Shoals of 8–20, deep by day, near the surface at night; its light organs glow |
@@ -170,7 +170,7 @@
 | Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate seas of the north | 15–100 cm wide, rarely to 210, mostly around 45 | Alone near the surface; its long tentacles poison, weaken and daze |
 | Australian box jellyfish, *Chironex fleckeri* | Shallow coasts of the warm Indo-Pacific | 6–30 cm wide, rarely to 35, mostly around 16 | Alone, by day; its sting can kill |
 | Portuguese man o' war, *Physalia physalis* | The surface of temperate to warm oceans, above all far out | Float of 6–30 cm, mostly around 18 | In small fleets that go with the wind; its long tentacles poison, weaken and daze |
-| Gilthead seabream, *Sparus aurata* | Coasts and seas of temperate and lukewarm oceans, over sand and seagrass | 15–60 cm, rarely to 70, mostly around 32 | Alone or in groups of up to 5 near the bottom by day; rests at night |
+| Gilthead seabream, *Sparus aurata* | Coasts and seas of temperate and lukewarm oceans, over sand and seagrass | 15–60 cm, rarely to 70, mostly around 32 | Alone or in groups of up to 5 near the bottom by day; rests at night; eats small urchins |
 | East Atlantic peacock wrasse, *Symphodus tinca* | Coasts and, more rarely, seas of lukewarm oceans | 8–38 cm, rarely to 44, mostly around 20 | Groups of up to 5 near the bottom by day; from 23 cm yellow-green males with red bands and blue fins; rests at night |
 | Cardinalfish, *Apogon imberbis* | Coasts and seas of lukewarm oceans, from 4 m of depth | 4–13 cm, rarely to 15, mostly around 9 | Groups of 4–10 that hover near the bottom, day and night |
 | Big-scale sand smelt, *Atherina boyeri* | Coasts and, more rarely, seas of lukewarm oceans | 3–13 cm, rarely to 20, mostly around 8 | Schools of 10–24 near the surface by day; rests at night |
@@ -182,7 +182,7 @@
 | Queen angelfish, *Holacanthus ciliaris* | Coasts and shallow seas of warm oceans | 12–40 cm, rarely to 45, mostly around 28; young from 3 | Alone or in pairs near the bottom by day; rests at night. Below 8 cm dark with pale blue bars |
 | Barberfish, *Johnrandallia nigrirostris* | Coasts and shallow seas of lukewarm and warm oceans | 6–20 cm, mostly around 14 | Shoals of 5–12 near the bottom by day; rests at night |
 | Leopard grouper, *Mycteroperca rosacea* | Coasts and shallow seas of lukewarm and warm oceans | 18–75 cm, rarely to 86, mostly around 48 | Alone or in twos and threes near the bottom, at dusk and dawn. Hunts fish up to 35 % of its own length; one in a hundred is golden |
-| Mexican hogfish, *Bodianus diplotaenia* | Coasts and shallow seas of lukewarm and warm oceans | 12–60 cm, rarely to 76, mostly around 33; young from 4 | Alone or in twos and threes near the bottom by day; from 36 cm males with a hump and long streamers, alone; rests at night. Below 12 cm yellow |
+| Mexican hogfish, *Bodianus diplotaenia* | Coasts and shallow seas of lukewarm and warm oceans | 12–60 cm, rarely to 76, mostly around 33; young from 4 | Alone or in twos and threes near the bottom by day; from 36 cm males with a hump and long streamers, alone; rests at night. Below 12 cm yellow. Eats crabs and urchins |
 | Pacific herring, *Clupea pallasii* | Coasts, shallow and deep seas of cold and temperate oceans | 10–36 cm, rarely to 46, mostly around 24 | Shoals of 10–24 in open water, day and night |
 | Pacific halibut, *Hippoglossus stenolepis* | Coasts, shallow and deep seas of cold and temperate oceans, from 6 m of depth | 30–190 cm, rarely to 267, mostly around 95 | Alone; lies on the bottom, day and night. Hunts fish up to 40 % of its own length |
 | Blind cave tetra, *Astyanax mexicanus* | Caves below warm and hot land | 3–9 cm, mostly around 6 | Alone, always on the move, day and night |
@@ -247,7 +247,7 @@
 | Common barbel, *Barbus barbus* | Rivers of temperate climates | 15–90 cm, rarely to 120, mostly around 42 | Groups of 3–6 near the bottom at dusk and dawn; rests in between |
 | Eurasian minnow, *Phoxinus phoxinus* | Rivers and lakes of cold and temperate climates | 3–11 cm, rarely to 14, mostly around 7; below 6.5 cm males with red bellies | Shoals of 8–18 in open water by day; rests at night |
 | Burbot, *Lota lota* | Rivers and lakes of cold and temperate climates | 18–100 cm, rarely to 152, mostly around 42 | Alone near the bottom; hunts fish at night, rests by day |
-| White seabream, *Diplodus sargus* | Coasts and shallow seas of lukewarm oceans, down to 25 blocks | 10–39 cm, rarely to 45, mostly around 22 | Shoals of 2–8 near the bottom by day; large ones alone; rests at night |
+| White seabream, *Diplodus sargus* | Coasts and shallow seas of lukewarm oceans, down to 25 blocks | 10–39 cm, rarely to 45, mostly around 22 | Shoals of 2–8 near the bottom by day; large ones alone; rests at night; eats urchins up to 4 cm |
 | Bogue, *Boops boops* | Coasts and seas of lukewarm oceans, down to 40 blocks | 9–33 cm, rarely to 40, mostly around 20 | Shoals of 8–24 in midwater, day and night |
 | Brown meagre, *Sciaena umbra* | Coasts and seas of lukewarm oceans, from 4 blocks of water on | 15–55 cm, rarely to 70, mostly around 32 | Groups of 2–6 that hover near the bottom |
 | Common dentex, *Dentex dentex* | Coasts and seas of lukewarm oceans, from 5 blocks of water on | 20–84 cm, rarely to 100, mostly around 50 | Alone or in twos by day; hunts fish; rests at night |
@@ -300,7 +300,7 @@
 | Longfin bannerfish, *Heniochus acuminatus* | Reefs of the warm Indo-Pacific | 7–25 cm, mostly around 15 | Pairs above the reef by day |
 | Mandarinfish, *Synchiropus splendidus* | Reefs of the warm Indo-Pacific | 2.5–7 cm, mostly around 5 | Small groups that keep to one place, active at dusk and dawn |
 | Yellow tang, *Zebrasoma flavescens* | Reefs of the warm Pacific | 6–20 cm, mostly around 14 | Loose groups that graze by day |
-| Clown triggerfish, *Balistoides conspicillum* | Reefs of the warm Indo-Pacific | 13–50 cm, mostly around 28 | Alone by day |
+| Clown triggerfish, *Balistoides conspicillum* | Reefs of the warm Indo-Pacific | 13–50 cm, mostly around 28 | Alone by day; cracks crabs and urchins |
 | Copperband butterflyfish, *Chelmon rostratus* | Reefs and coasts of the warm Indo-Pacific | 7–20 cm, mostly around 14 | Alone or in pairs by day |
 | Foxface rabbitfish, *Siganus vulpinus* | Reefs of the warm Pacific | 8–25 cm, mostly around 18 | Alone or in pairs by day |
 | Bluestreak cleaner wrasse, *Labroides dimidiatus* | Reefs of the Red Sea and the warm Indo-Pacific | 3.5–14 cm, mostly around 8.5 | Small groups that keep to one place by day |
@@ -314,15 +314,15 @@
 | Whitetip reef shark, *Triaenodon obesus* | Reefs of the Red Sea and of the warm Indo-Pacific and eastern Pacific | 60–180 cm, rarely to 213, mostly around 135 | Rests on the bottom by day, hunts by night |
 | Green sea turtle, *Chelonia mydas* | Warm coasts and seas | shell 45–120 cm, mostly around 95 | Alone by day |
 | West Indian Ocean coelacanth, *Latimeria chalumnae* | Deep warm Indian Ocean | 90–185 cm, rarely to 200, mostly around 145 | Alone near the bottom by night, very rare |
-| Queen triggerfish, *Balistes vetula* | Reefs of the warm Atlantic | 15–60 cm, mostly around 30 | Alone by day |
+| Queen triggerfish, *Balistes vetula* | Reefs of the warm Atlantic | 15–60 cm, mostly around 30 | Alone by day; cracks urchins |
 | Royal gramma, *Gramma loreto* | Reefs of the warm western Atlantic | 2.5–8 cm, mostly around 5.5 | Small groups that keep to one place by day |
 | Foureye butterflyfish, *Chaetodon capistratus* | Reefs of the warm western Atlantic | 4.5–15 cm, mostly around 9.5 | Alone or in pairs by day |
 | Spotted eagle ray, *Aetobatus narinari* | Coasts and reefs of the warm Atlantic | disc 55–200 cm wide, rarely to 230, mostly around 135 | Glides through open water, leaps in fright |
-| Hogfish, *Lachnolaimus maximus* | Reefs of the warm western Atlantic | 16–70 cm, rarely to 91, mostly around 35 | Small groups by day |
+| Hogfish, *Lachnolaimus maximus* | Reefs of the warm western Atlantic | 16–70 cm, rarely to 91, mostly around 35 | Small groups by day; eats crabs and urchins |
 | French grunt, *Haemulon flavolineatum* | Reefs of the warm western Atlantic | 7–30 cm, mostly around 17 | Large schools |
 | Giant manta ray, *Mobula birostris* | Warm oceans | disc 250–600 cm wide, rarely to 700, mostly around 430 | Alone near the surface, filters plankton |
 | European conger, *Conger conger* | Cool and temperate seas | 60–230 cm, rarely to 300, mostly around 140 | Alone near the bottom, hunts by night |
-| Ballan wrasse, *Labrus bergylta* | Temperate eastern Atlantic | 15–55 cm, rarely to 66, mostly around 35 | Alone near the bottom by day |
+| Ballan wrasse, *Labrus bergylta* | Temperate eastern Atlantic | 15–55 cm, rarely to 66, mostly around 35 | Alone near the bottom by day; eats crabs and urchins |
 | Tub gurnard, *Chelidonichthys lucerna* | Temperate eastern Atlantic and Mediterranean | 14–60 cm, rarely to 83, mostly around 32 | Rests on the bottom |
 | Monkfish or angler, *Lophius piscatorius* | Cool and temperate eastern Atlantic, Mediterranean | 35–140 cm, rarely to 200, mostly around 85 | Lies in wait on the bottom |
 | Thornback ray, *Raja clavata* | Cool and temperate eastern Atlantic, Mediterranean | disc 22–64 cm wide, mostly around 48 | Alone on the bottom, active by night |
@@ -453,9 +453,9 @@
 | Opah, *Lampris guttatus* | Deep cold to lukewarm seas of the northeast Atlantic and the Mediterranean, from 16 m of depth | 50–125 cm, rarely to 163, mostly around 95 | Alone in open water, day and night; beats its pectoral fins like wings. Hunts fish up to 25 % of its own length |
 | European lobster, *Homarus gammarus* | Rocky coasts and seas of cold to lukewarm climates in Europe | 18–50 cm, rarely to 65, mostly around 34 | Alone |
 | European spiny lobster, *Palinurus elephas* | Rocky coasts and seas of temperate and lukewarm climates in Europe | 15–42 cm, rarely to 60, mostly around 30 | Alone or in twos |
-| Purple sea urchin, *Paracentrotus lividus* | Rocks and seagrass on temperate and lukewarm coasts of Europe | 2–7 cm without spines, mostly around 4.5 | In groups of up to five |
-| Red sea urchin, *Mesocentrotus franciscanus* | Kelp and rocks on cold and temperate coasts of the eastern Pacific | 4–14 cm without spines, rarely to 18, mostly around 9 | In groups of up to five |
-| Antarctic sea urchin, *Sterechinus neumayeri* | Seabed of the icy and cold Southern Ocean | 2–7 cm without spines, mostly around 3.5 | In groups of up to five |
+| Purple sea urchin, *Paracentrotus lividus* | Rocks and seagrass on temperate and lukewarm coasts of Europe | 2–7 cm without spines, mostly around 4.5 | In groups of up to five. Its spines hurt bare feet |
+| Red sea urchin, *Mesocentrotus franciscanus* | Kelp and rocks on cold and temperate coasts of the eastern Pacific | 4–14 cm without spines, rarely to 18, mostly around 9 | In groups of up to five. Its spines hurt bare feet |
+| Antarctic sea urchin, *Sterechinus neumayeri* | Seabed of the icy and cold Southern Ocean | 2–7 cm without spines, mostly around 3.5 | In groups of up to five. Its spines hurt bare feet |
 | Tubular sea cucumber, *Holothuria tubulosa* | Sand and seagrass on temperate and lukewarm coasts of Europe | 12–30 cm, mostly around 22 | Alone or in twos and threes |
 | Crown-of-thorns starfish, *Acanthaster planci* | Coral reefs of tropical seas | 12–45 cm, rarely to 70, mostly around 30 | Alone or in twos |
 | Atlantic horseshoe crab, *Limulus polyphemus* | Sandy coasts and seas of temperate to warm climates in the western Atlantic | 20–60 cm with the tail spine, mostly around 42 | Alone or in twos and threes |

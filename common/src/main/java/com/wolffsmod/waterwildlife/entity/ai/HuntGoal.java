@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.biology.Stun;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
+import com.wolffsmod.waterwildlife.entity.WildWalker;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
@@ -172,19 +173,22 @@ public class HuntGoal extends Goal
             giveUp(PAUSE_AFTER_LOSS);
             return;
         }
-        Vec3 way = middle(target).subtract(this.fish.mouth());
+        Vec3 way = withinReach(target).subtract(this.fish.mouth());
         if (way.length() <= this.hunting.strikeDistance() * this.fish.lengthInBlocks() && way.normalize().dot(this.fish.heading()) > AIM && this.fish.hasLineOfSight(target))
         {
             this.missed = null;
             stun(target);
-            if (this.fish.getRandom().nextDouble() >= this.hunting.strikeSuccess())
+            // What creeps neither sees it coming nor gets away. It is picked up, for a dash would only carry the hunter past it.
+            boolean creeps = target.biology().body().creeps();
+            if (!creeps && this.fish.getRandom().nextDouble() >= this.hunting.strikeSuccess())
             {
                 this.missed = target.position();
                 double side = this.fish.getRandom().nextBoolean() ? 1.0 : -1.0;
                 target.dash(way.normalize().add(-way.z * side / way.length(), 0.3, way.x * side / way.length()));
                 alarm(target);
             }
-            this.fish.dash(way);
+            if (!creeps)
+                this.fish.dash(way);
             this.fish.setMouthOpen(true);
             this.fish.countStrike();
             enter(Phase.STRIKE);
@@ -227,7 +231,7 @@ public class HuntGoal extends Goal
         }
         double reach = 0.1 * this.fish.lengthInBlocks() + 0.35 * target.lengthInBlocks();
         // Another hunter may have been faster, or the prey is in its burrow by now.
-        if (!target.isCaught() && !target.isHidden() && this.fish.mouth().distanceTo(middle(target)) < reach)
+        if (!target.isCaught() && !target.isHidden() && this.fish.mouth().distanceTo(withinReach(target)) < reach)
         {
             alarm(target);
             target.hold();
@@ -243,7 +247,7 @@ public class HuntGoal extends Goal
             giveUp(PAUSE_AFTER_MISS);
             return;
         }
-        swimAt(target, this.fish.burst());
+        swimAt(target, target.biology().body().creeps() ? APPROACH : this.fish.burst());
     }
 
     /** Everything that has to fear this hunter takes fright, whatever its species. */
@@ -287,6 +291,19 @@ public class HuntGoal extends Goal
         Vec3 mouth = this.fish.mouth();
         if (this.fish.level() instanceof ServerLevel level)
             level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 3, 0.1, 0.1, 0.1, 0.02);
+    }
+
+    /**
+     * Where the mouth has to be to take it. A fish on the bottom has its mouth above what sits there: a high one such as a triggerfish would never get down to an
+     * urchin, so it bends down for the last bit.
+     */
+    private Vec3 withinReach(WildAnimal target)
+    {
+        Vec3 middle = middle(target);
+        if (!(target instanceof WildWalker) && target.biology().swimStyle() != SwimStyle.RESTING)
+            return middle;
+        double bend = Mth.clamp(this.fish.mouth().y - middle.y, 0.0, this.fish.biology().mouthHeight() * this.fish.lengthInBlocks());
+        return middle.add(0.0, bend, 0.0);
     }
 
     private static Vec3 middle(WildAnimal fish)

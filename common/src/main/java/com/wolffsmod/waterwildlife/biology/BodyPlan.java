@@ -194,6 +194,12 @@ public enum BodyPlan
         return this == STARFISH || this == SEA_SPIDER || this == URCHIN || this == SEA_CUCUMBER;
     }
 
+    /** Whether spines without venom cover it all round, so that it hurts to step on it. */
+    public boolean isSpiny()
+    {
+        return this == URCHIN;
+    }
+
     /** Only asked about animals that walk. */
     public Gait gait()
     {

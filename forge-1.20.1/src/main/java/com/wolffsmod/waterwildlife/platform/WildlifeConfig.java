@@ -37,6 +37,7 @@ public final class WildlifeConfig
 
     private static final ForgeConfigSpec.BooleanValue ANIMALS_BITE;
     private static final ForgeConfigSpec.DoubleValue BITE_STRENGTH;
+    private static final ForgeConfigSpec.DoubleValue URCHIN_SPINES;
 
     private static final ForgeConfigSpec.BooleanValue ANIMALS_HOLD_ON;
     private static final ForgeConfigSpec.DoubleValue HOST_HARM;
@@ -133,6 +134,8 @@ public final class WildlifeConfig
         BITE_STRENGTH = builder
             .comment("How strong bites and electric shocks are: 2 is twice as strong. At 1 a shark of 130 kg takes four hearts of a player without armour, and most others far less.")
             .defineInRange("biteStrength", 1.0, 0.0, 10.0);
+        URCHIN_SPINES = builder.comment("What it costs to step on a sea urchin or hit it with a bare hand, in half hearts. Anything worn on the feet protects them. 0 makes urchins harmless.")
+            .defineInRange("urchinSpines", 1.0, 0.0, 20.0);
         builder.pop();
         builder.comment("Sharksuckers ride on sharks, rays, turtles and whales, and lampreys suck the blood of larger fish. Neither touches players.").push("holdingOn");
         ANIMALS_HOLD_ON = builder.comment("If false, they only swim about.").define("enabled", true);
@@ -275,6 +278,11 @@ public final class WildlifeConfig
     public static double biteStrength()
     {
         return BITE_STRENGTH.get();
+    }
+
+    public static double urchinSpines()
+    {
+        return URCHIN_SPINES.get();
     }
 
     public static boolean animalsHoldOn()

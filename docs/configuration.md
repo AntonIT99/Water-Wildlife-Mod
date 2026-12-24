@@ -24,6 +24,7 @@
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
 | `defence.animalsBite` | `true` | Some animals bite once when they are hurt, cornered or pressed on in spite of a warning. If `false`, they only warn and flee, and electric fish give no shocks to players. On Peaceful they never bite or shock. |
 | `defence.biteStrength` | `1.0` | How strong bites and electric shocks are. At `1` a shark of 130 kg takes four hearts of a player without armour, most others far less. |
+| `defence.urchinSpines` | `1.0` | What it costs to step on a sea urchin or hit it with a bare hand, in half hearts. Anything worn on the feet protects them. `0` makes urchins harmless. |
 | `holdingOn.enabled` | `true` | Sharksuckers ride on large animals and lampreys suck the blood of fish. If `false`, they only swim. |
 | `holdingOn.lampreyHarm` | `1.0` | What a meal of a lamprey costs the fish, in half hearts. It never takes a fish below half its health, and leaves kept ones alone. |
 | `holdingOn.mostPerAnimal` | `2` | So many may hold on to one animal at once, 1 to 3. |

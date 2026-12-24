@@ -497,6 +497,16 @@ public final class WildlifeGameTests
         });
     }
 
+    /** With its mouth high on the head, it has to bend down to what sits on the bottom. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aTriggerfishPicksUpAnUrchin(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal urchin = add(helper.getLevel(), species("purple_sea_urchin"), helper.absoluteVec(new Vec3(10.5, 2.0, 10.5)), 4.5);
+        WildAnimal triggerfish = add(helper.getLevel(), species("queen_triggerfish"), helper.absoluteVec(new Vec3(10.5, 2.3, 9.2)), 35.0);
+        helper.succeedWhen(() -> helper.assertTrue(urchin.isRemoved() && triggerfish.isAlive() && !triggerfish.isHungry(), "It has not eaten the urchin"));
+    }
+
     /** It draws back into its shell from what comes too near, and a horseshoe crab goes where its front points, unlike a crab. */
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
     public static void aHermitCrabWithdrawsAndAHorseshoeCrabWalksHeadFirst(GameTestHelper helper)
@@ -510,6 +520,12 @@ public final class WildlifeGameTests
         double start = horseshoe.getX();
         helper.assertTrue(species("california_sheephead").eats(60.0, species("red_sea_urchin"), 6.0) && !species("salema").eats(45.0, species("red_sea_urchin"), 6.0),
             "The wrong ones eat sea urchins");
+        // As divers saw it: large seabreams take urchins up to 4 cm, small ones only the smallest.
+        WildSpecies seabream = species("white_seabream");
+        helper.assertTrue(seabream.eats(40.0, species("purple_sea_urchin"), 4.0) && seabream.eats(22.0, species("purple_sea_urchin"), 2.0) && !seabream.eats(22.0, species("purple_sea_urchin"), 4.0)
+            && !seabream.eats(45.0, species("purple_sea_urchin"), 7.0), "Seabreams eat urchins of the wrong size");
+        helper.assertTrue(species("queen_triggerfish").eats(30.0, species("purple_sea_urchin"), 4.5) && !species("queen_triggerfish").eats(60.0, species("salema"), 15.0),
+            "A triggerfish does not live on urchins");
         hermit.startle(hermit.position().add(1.0, 0.0, 0.0));
         boolean[] withdrew = new boolean[1];
         helper.onEachTick(() -> withdrew[0] |= hermit.posture() == Posture.WITHDRAWN);
@@ -628,6 +644,41 @@ public final class WildlifeGameTests
             helper.assertTrue(!slain, "The spines reach along a sword");
             helper.assertTrue(punched, "It can be punched with a bare hand");
             helper.assertTrue(health == player.getMaxHealth() - 3.0F, "Three pricks left a health of " + health);
+            helper.succeed();
+        });
+    }
+
+    /** Whoever walks over the bottom has the feet at its level, and not above it. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN)
+    public static void spinesOnTheBottomHurtWhoWalksOverThem(GameTestHelper helper)
+    {
+        fill(helper);
+        Vec3 place = helper.absoluteVec(new Vec3(10.5, 2.0, 10.5));
+        ServerPlayer player = player(helper, place.add(0.0, 0.0, 6.0));
+        player.getAbilities().invulnerable = false;
+        // Nothing hurts a player in the first three seconds.
+        helper.runAfterDelay(80, () ->
+        {
+            boolean starfish = isPoisoned(helper, player, "crown_of_thorns_starfish", place, place, null);
+            player.setHealth(player.getMaxHealth());
+            boolean beside = isPoisoned(helper, player, "purple_sea_urchin", place, place.add(0.0, 0.0, 1.0), null) || player.getHealth() < player.getMaxHealth();
+            boolean poisoned = isPoisoned(helper, player, "purple_sea_urchin", place, place, null);
+            float barefoot = player.getMaxHealth() - player.getHealth();
+            player.setHealth(player.getMaxHealth());
+            player.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.LEATHER_BOOTS));
+            isPoisoned(helper, player, "purple_sea_urchin", place, place, null);
+            float shod = player.getMaxHealth() - player.getHealth();
+            // Or the leather would soften the next prick a little.
+            player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+            isPoisoned(helper, player, "purple_sea_urchin", place, place.add(0.0, 0.0, 1.0), ItemStack.EMPTY);
+            float punched = player.getMaxHealth() - player.getHealth();
+            player.discard();
+            helper.assertTrue(starfish, "A crown-of-thorns can be stepped on");
+            helper.assertTrue(!beside, "The spines of an urchin reach too far");
+            helper.assertTrue(!poisoned, "An urchin is venomous");
+            helper.assertTrue(barefoot == (float) WildlifeConfig.urchinSpines(), "Stepping on an urchin took " + barefoot);
+            helper.assertTrue(shod == 0.0F, "Boots do not keep the spines out");
+            helper.assertTrue(punched == (float) WildlifeConfig.urchinSpines(), "Punching an urchin took " + punched);
             helper.succeed();
         });
     }

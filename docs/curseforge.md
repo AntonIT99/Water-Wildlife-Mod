@@ -5,7 +5,7 @@
 - **Every fish is an individual.** Its length decides how big it looks, how fast it swims and how much it can take, based on published measurements. Now and then you meet a giant.
 - **They live their own lives.** Perch shoal by day and rest on the bottom at night. Pike hang still among the plants, then strike at smaller fish. Clownfish never leave their coral. Garden eels sink into the sand as you come near.
 - **Males and females differ** where they do in nature.
-- **Nothing hunts you.** A few animals bite once if you hurt or corner them, and some have venomous spines. Keep away from the tentacles of jellyfish, though: a moon jellyfish is harmless, a box jellyfish can kill.
+- **Nothing hunts you.** A few animals bite once if you hurt or corner them, and some have venomous spines. Do not step barefoot on a sea urchin. Keep away from the tentacles of jellyfish, though: a moon jellyfish is harmless, a box jellyfish can kill.
 
 ## Every water is different
 

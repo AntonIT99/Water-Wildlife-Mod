@@ -204,7 +204,9 @@ def pages(species, facts, texts, widths, width):
         right.write(say('ashore.' + ashore()[species.upper()]), 4)
     if sting:
         right.write(say('sting.' + sting), 4)
-    if fish[17] != 'null' and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():
+    # As WildSpecies.huntsFish: those that live on shells and urchins leave fish alone.
+    hunts_fish = not notes[2:] or 'Food.FISH' in notes[2:] or 'Food.CEPHALOPODS' in notes[2:]
+    if fish[17] != 'null' and hunts_fish and 'Food.FISH' not in notes[3:] and species.upper() not in turtles():
         right.write(say('hunts.lurking' if style in WAITING else 'hunts'), 4)
     if notes[2:]:
         right.write(say('eats', ', '.join(say('food.' + food.split('.')[-1].lower()) for food in notes[2:])), 4)

@@ -6,6 +6,9 @@
 pricks who swims into it or hits it with a bare hand. A weapon or a water bucket is safe. Like all poison it does not kill.
 A ray lets itself be touched and stings only who steps on its back or hits it with a bare hand.
 
+The spines of sea urchins (`BodyPlan.isSpiny`) are only sharp: stepping on one, or hitting it with a bare hand, costs half a heart (`urchinSpines`) and poisons nobody.
+Anything worn on the feet protects them.
+
 The venom of a snake (`BodyPlan.SEA_SNAKE`, `SEA_KRAIT`) is in its teeth: touching it is harmless, and it bites only in defence (`withDefence`). The bite hardly
 hurts, but poisons for `venom` seconds, slows for twice and weakens for four times as long. `animalsBite` applies to it.
 
@@ -153,8 +156,10 @@ direction without turning. Only a `CRAB` whose habitat has a `COAST` goes ashore
 A `SCALLOP` is no walker but a `WildFish` with `SwimStyle.RESTING`: it lies on the bottom and claps its valves to swim off.
 
 `BodyPlan.foodClass` says which `Food` has to be among the `FieldNotes` of a hunter that takes such an animal: crustaceans for all that have legs and a shell,
-sea urchins for urchins, molluscs for scallops. A hunter whose notes name neither fish nor cephalopods takes nothing else (`WildSpecies.huntsFish`), as wolffish
-and California sheephead.
+sea urchins for urchins, molluscs for scallops. A hunter whose notes name neither fish nor cephalopods takes nothing else (`WildSpecies.huntsFish`), as wolffish,
+triggerfish, seabreams and most wrasses. An urchin counts by its weight (`lengthAsPrey`): one of 4 cm is as large a bite as a fish of 14 cm.
+What creeps cannot notice a strike, so `HuntGoal` lets the hunter pick it up without a dash. It bends down to all that sits on the bottom.
+Nothing pushes what creeps out of its place: tube feet hold on to the rock.
 
 ## Breathing air
 

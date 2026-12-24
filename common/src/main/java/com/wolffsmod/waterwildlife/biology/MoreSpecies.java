@@ -384,9 +384,10 @@ public class MoreSpecies
     /**
      * Lengths, weights, depth and food are FishBase values. Lives alone. Both sexes look alike. The usual length and the speeds are
      * estimates.
+     * It cracks its prey piece by piece, so that it may be large; how large and how often are estimates.
      */
     public static final FishBiology CLOWN_TRIGGERFISH = new FishBiology("Balistoides conspicillum", 30.0, 28.0, 13.0, 50.0, 0.02692, 2.91, 0.8, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.158, 0.267, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.158, 0.267, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.55, 0.02, 0.3, 0.8));
 
     /** Outer reefs of the warm Indo-Pacific, scarce everywhere. How plentiful it is, is an estimate. */
     public static final Habitat CLOWN_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.1, WaterKind.SEA, 0.2), 0.7, 0.9, 1.5, 200, 3, 1.5, 50.0, 1, 1)
@@ -568,9 +569,10 @@ public class MoreSpecies
 
     /**
      * Lengths, weights, depth and food are FishBase values. Mature from 23 cm. Speeds are estimates. Both sexes look alike.
+     * It turns urchins over and cracks them piece by piece, so that they may be large; how large and how often are estimates.
      */
     public static final FishBiology QUEEN_TRIGGERFISH = new FishBiology("Balistes vetula", 32.0, 30.0, 15.0, 60.0, 0.02818, 2.9, 0.8, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
-        SwimStyle.CRUISING, 0.160, 0.260, FishBiology.ONE_COLOUR, null);
+        SwimStyle.CRUISING, 0.160, 0.260, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.55, 0.02, 0.3, 0.8));
 
     /** Reefs and rubble on both sides of the warm Atlantic. How plentiful it is, is an estimate. */
     public static final Habitat QUEEN_TRIGGERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.2, WaterKind.SEA, 0.35), 0.8, 0.9, 1.5, 200, 3, 1.5, 50.0, 1, 1)
@@ -622,9 +624,10 @@ public class MoreSpecies
      * Lengths, weights, depth and food are FishBase values. The greatest published weight of 11 kg is the limit. All are born female and
      * change sex at 30 to 40 cm fork length; males get a dark back of the head. The usual length is that of FishBase, speeds are
      * estimates.
+     * How large and how often it takes urchins and crabs are estimates.
      */
     public static final FishBiology HOGFISH = new FishBiology("Lachnolaimus maximus", 35.0, 35.0, 16.0, 70.0, 0.02188, 2.96, 0.8, 6.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
-        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.140, 0.156, 45.0, null).withGiants(91.0).withHeaviest(11.0);
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.140, 0.156, 45.0, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(91.0).withHeaviest(11.0);
 
     /** Open ground beside reefs of the warm western Atlantic. How plentiful it is, is an estimate. */
     public static final Habitat HOGFISH_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.7), 0.75, 0.9, 1.5, 250, 3, 1.5, 30.0, 1, 3)
@@ -675,15 +678,16 @@ public class MoreSpecies
      * Lengths, weights, depth and food are FishBase values. The curve belongs to total length; the greatest of 65.9 cm is one. All are
      * born female and change sex later without a clear change of colour, so one look serves both. The usual length and the speeds are
      * estimates.
+     * Large ones are important enemies of urchins in the Azores (Figueiredo et al. 2005); how large and how often are estimates.
      */
     public static final FishBiology BALLAN_WRASSE = new FishBiology("Labrus bergylta", 35.0, 35.0, 15.0, 55.0, 0.00977, 3.07, 0.7, 6.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
-        0.136, 0.138, FishBiology.ONE_COLOUR, null).withGiants(65.9);
+        0.136, 0.138, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.02, 0.3, 0.8)).withGiants(65.9);
 
     /** Rocks and kelp from Norway to Morocco. How plentiful it is, is an estimate. */
     public static final Habitat BALLAN_WRASSE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.3), 0.8, 0.25, 0.7, 200, 2, 1.0, 45.0, 1, 2)
         .nativeTo(Realm.EASTERN_ATLANTIC).over(Ground.ROCK, Ground.PLANTS);
 
-    public static final FieldNotes BALLAN_WRASSE_NOTES = new FieldNotes(1, 50, Food.CRUSTACEANS, Food.MOLLUSCS);
+    public static final FieldNotes BALLAN_WRASSE_NOTES = new FieldNotes(1, 50, Food.CRUSTACEANS, Food.MOLLUSCS, Food.SEA_URCHINS);
 
     /**
      * Lengths, weights, depth and food are FishBase values. Mature from 24.7 cm. Speeds are estimates. Both sexes look alike.

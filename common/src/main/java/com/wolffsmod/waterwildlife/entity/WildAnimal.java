@@ -37,6 +37,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -78,7 +79,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     /** How far off a small fish is still drawn, in blocks. Vanilla would drop a perch after 9. */
     private static final double RENDER_DISTANCE = 40.0;
     private static final float SPEED_SMOOTHING = 0.25F;
-    /** How far venomous spines stand out from the body, as a share of its length. */
+    /** How far spines stand out from the body, as a share of its length. */
     private static final double SPINES = 0.15;
     private static final float PRICK = 1.0F;
     /** Between two pricks by the same animal, or staying close would hurt far more than the venom. */
@@ -577,7 +578,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         return isInWater();
     }
 
-    // ---- venom
+    // ---- spines and venom
 
     /** The game calls this for everything within a block of the player, which is not yet a touch. */
     @Override
@@ -586,22 +587,41 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         super.playerTouch(player);
         if (biology().stun() != null && getBoundingBox().intersects(player.getBoundingBox()))
             shock(player);
-        if (biology().venom() != FishBiology.NOT_VENOMOUS && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox())
-            && (biology().body() != BodyPlan.RAY && !biology().body().creeps() || isUnderFoot(player)))
+        if (hasSpines() && getBoundingBox().inflate(SPINES * lengthInBlocks()).intersects(player.getBoundingBox()) && (biology().body() != BodyPlan.RAY || isUnderFoot(player))
+            && !(biology().body().isSpiny() && isShod(player)))
             prick(player);
     }
 
-    /** A ray lets itself be touched. It strikes with its tail at what comes down on its back. The spines of a starfish only stand upwards. */
+    private boolean hasSpines()
+    {
+        return biology().venom() != FishBiology.NOT_VENOMOUS && !biology().bitesWithVenom() || biology().body().isSpiny();
+    }
+
+    /**
+     * A ray lets itself be touched. It strikes with its tail at what comes down on its back. Starfish and urchins do not get out of the way of feet, and the feet
+     * of whoever walks over the bottom are no higher than they are.
+     */
     private boolean isUnderFoot(Player player)
     {
         return player.getY() >= getY() + 0.5 * getBbHeight();
     }
 
+    /** Soles keep out spines that are only sharp. */
+    private static boolean isShod(Player player)
+    {
+        return !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
+    }
+
     private void prick(Player player)
     {
-        if (biology().venom() == FishBiology.NOT_VENOMOUS || biology().bitesWithVenom() || level().isClientSide() || this.untilPrick > 0 || !player.hurt(damageSources().mobAttack(this), PRICK))
+        if (!hasSpines() || level().isClientSide() || this.untilPrick > 0)
+            return;
+        float harm = biology().body().isSpiny() ? (float) WildlifeConfig.urchinSpines() : PRICK;
+        if (harm <= 0.0F || !player.hurt(damageSources().mobAttack(this), harm))
             return;
         this.untilPrick = PRICK_INTERVAL;
+        if (biology().venom() == FishBiology.NOT_VENOMOUS)
+            return;
         player.addEffect(new MobEffectInstance(MobEffects.POISON, (int) (biology().venom() * TICKS_PER_SECOND)), this);
     }
 
@@ -774,17 +794,18 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         return guest instanceof WildFish && !level().noCollision(guest) ? position() : guest.position();
     }
 
+    /** What creeps holds on to the rock with its tube feet. Else a hunter would push an urchin along in front of its mouth. */
     @Override
     public boolean isPushable()
     {
-        return !isCaught() && !isHoldingOn() && !posture().isFixed() && posture() != Posture.LEAPING && super.isPushable();
+        return !isCaught() && !isHoldingOn() && !posture().isFixed() && posture() != Posture.LEAPING && !biology().body().creeps() && super.isPushable();
     }
 
     /** Else prey and hunter would push each other away as long as the one is in the other's mouth. */
     @Override
     protected void pushEntities()
     {
-        if (!isCaught() && !isHoldingOn() && posture() != Posture.LEAPING)
+        if (!isCaught() && !isHoldingOn() && posture() != Posture.LEAPING && !biology().body().creeps())
             super.pushEntities();
     }
 
