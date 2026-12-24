@@ -72,7 +72,9 @@ How:
 
 - Raise `mod_version` only once the current version has been released, that is, has a tag `v<version>`. Never raise it for a
   finished feature or batch of species.
-- `CHANGELOG.md` has one section per release. Until the version is released, all changes go into its section.
+- `changelogs/<version>.md` holds the notes of one release for both Minecraft versions, and is uploaded whole. All changes go into
+  the file of the current `mod_version` until that is released. Raising the version starts a new file with the heading
+  `# Water Wildlife <version>`. Notes of a released version stay as they are, except to correct an error.
 - Keep it short: what a player would tell a friend, one line per topic. No lists of species; the mod page has them. Something
   that is new in this version gets no separate line for its fixes and changes.
 

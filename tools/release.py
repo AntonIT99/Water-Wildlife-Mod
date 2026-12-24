@@ -58,13 +58,17 @@ def gh(*arguments, missing_is_none=False):
     return done.stdout
 
 
-def changelog(version, text):
-    """What stands below the heading of this version."""
-    found = re.search(rf'^## {re.escape(version)}[ \t]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
-    if not found or not found[1].strip():
-        raise Failure(f'CHANGELOG.md needs a heading "## {version}", with nothing after the number, and the notes below it.')
+def changelog(version):
+    """The notes of this version, all of changelogs/<version>.md."""
+    file = ROOT / 'changelogs' / f'{version}.md'
+    if not file.is_file():
+        raise Failure(f'changelogs/{version}.md is missing.')
+    text = file.read_text(encoding='utf-8').strip()
+    heading, _, notes = text.partition('\n')
+    if not heading.startswith('# ') or not heading.endswith(f' {version}') or not notes.strip():
+        raise Failure(f'changelogs/{version}.md has to begin with a heading that ends in {version}, with the notes below it.')
     # The sites show a wrapped line as a line break, so each paragraph and each point becomes one line.
-    return re.sub(r'(?<!\n)\n[ ]*(?![\s*#|>-])', ' ', found[1].strip()) + '\n'
+    return re.sub(r'(?<!\n)\n[ ]*(?![\s*#|>-])', ' ', text) + '\n'
 
 
 class Jar:
@@ -148,7 +152,7 @@ class Release:
         self.mod = properties(ROOT / 'gradle.properties')
         self.version = self.mod['mod_version']
         self.tag = f'v{self.version}'
-        self.notes = changelog(self.version, (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8'))
+        self.notes = changelog(self.version)
         self.jars = [Jar(module, self.mod) for module in MODULES]
         self.repository = os.environ['GITHUB_REPOSITORY']
         self.dry_run = switched_on('DRY_RUN', 'true')

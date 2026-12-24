@@ -797,8 +797,8 @@ coordinates, `waterwildlife.close_screen` closes it, `waterwildlife.aquarium?blo
 The workflow **Release** in the Actions tab builds `mod_version` and publishes both jars in one GitHub release, tagged
 `v<version>`. If you tick them, it then uploads the same jars to CurseForge and Modrinth, with GeckoLib as a required dependency.
 
-1. `mod_version` in `gradle.properties` names the release. Raise it only if that version is already published. `CHANGELOG.md`
-   needs a heading `## <version>`, with nothing after the number. The text below it becomes the release notes on all three sites.
+1. `mod_version` in `gradle.properties` names the release. Raise it only if that version is already published. Its notes are in
+   `changelogs/<version>.md`, below a heading that ends in the version, and go to all three sites as they are.
 2. Run `python tools/check.py` and push to `master`. The workflow runs the unit tests only, not the game tests.
 3. Run the workflow with `dry_run` ticked, as it is by default. It shows the notes and uploads, and keeps the jars to try out.
 4. Run it again without `dry_run`. This works on `master` only.

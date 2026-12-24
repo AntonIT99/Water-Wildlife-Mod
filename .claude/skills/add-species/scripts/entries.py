@@ -3,7 +3,7 @@
     python .claude/skills/add-species/scripts/entries.py --example > <scratch>/batch.toml
     python .claude/skills/add-species/scripts/entries.py <scratch>/batch.toml
 
-What needs thought stays with you: the facts in the file, tests, CHANGELOG.md and whatever is special about a species. The
+What needs thought stays with you: the facts in the file, tests, changelogs/ and whatever is special about a species. The
 script adds, and never changes: a species that has an entity class already is refused. Run Spotless and read the diff.
 """
 import argparse
@@ -183,7 +183,7 @@ def main():
 
     for path, heading, key in ((ROOT / 'README.md', '| Species | Lives in', 'readme'), (ROOT / 'docs/mod-page.md', '| Species | Where', 'modpage')):
         after_table(path, heading, ''.join(f"| {one['about'].split(',')[0]}, *{one['latin']}* | {one[key]} |\n" for one in species))
-    print(f'{len(species)} species entered. Still yours: tests, CHANGELOG.md, then Spotless and the build.')
+    print(f'{len(species)} species entered. Still yours: tests, changelogs/, then Spotless and the build.')
 
 
 if __name__ == '__main__':

@@ -75,7 +75,7 @@ python .claude/skills/add-species/scripts/entries.py --example > <scratch>/batch
 python .claude/skills/add-species/scripts/entries.py <scratch>/batch.toml
 ```
 
-Read its diff. By hand remain the tests, `CHANGELOG.md` and what is special about a species, such as sounds or a body plan.
+Read its diff. By hand remain the tests, `changelogs/` and what is special about a species, such as sounds or a body plan.
 Read the guide texts of similar species side by side, so that they are told apart.
 
 `python tools/check.py --quick` as soon as the code is complete. That needs neither models nor the game.
@@ -126,7 +126,7 @@ forward. If others landed meanwhile, the result is only built, with its unit tes
 
 - It stops at what needs a decision, such as a sentence both sides changed or code both built. Settle that, `git add` it
   and run it again.
-- Read the diff of `CHANGELOG.md` and `README.md` for sentences that count or list species.
+- Read the diff of `changelogs/` and `README.md` for sentences that count or list species.
 - **Do not start the game again**, and do not take pictures again, because others have landed. The only reason is a
   conflict in code for spawning, behaviour or the guide that you settled by hand: then look at just that.
 - A unit test that fails only after the rebase: look for what the other batch brought.

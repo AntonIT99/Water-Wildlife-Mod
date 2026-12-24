@@ -171,7 +171,7 @@ prints one. What belongs where, with `<name>` such as `saddled_seabream`:
    special about it. Only published facts.
    The rest of its pages follows from `FishBiology` and `Habitat`, so do not repeat it. `--names` reports a missing
    text, and `tools/items.py` adds the species to the advancement for the complete guide.
-9. README and `docs/mod-page.md`: a row in the species table; `CHANGELOG.md`: only if the species brings something new to the mod, see "Version and changelog" in `AGENTS.md`.
+9. README and `docs/mod-page.md`: a row in the species table; the current file in `changelogs/`: only if the species brings something new to the mod, see "Version and changelog" in `AGENTS.md`.
 10. Tests: the published weight at a published length in `FishBiologyTest`; in `EcologyTest` a water it
    lives in and the nearest one it does not.
 
