@@ -43,7 +43,7 @@ FLATFISH = ["atlantic_halibut", "european_plaice", "olive_flounder", "pacific_ha
 # So do these, whose length in the game is the width of the disc.
 RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_stingray", "giant_freshwater_stingray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
-FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
+FROM_ABOVE = {"noble_crayfish": 60, "alpine_newt": 40, "red_starfish": 90, "antarctic_sea_star": 90, "european_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60}
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
 COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12}
@@ -62,8 +62,8 @@ SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
 SQUIDS = ["european_squid"]
-LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn"]
-STARFISHES = ["red_starfish"]
+LONG_TAILED_CRUSTACEANS = ["noble_crayfish", "common_prawn", "antarctic_krill"]
+STARFISHES = ["red_starfish", "antarctic_sea_star"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "humpback_whale", "narwhal", "orca", "sperm_whale", "whale_shark"]
 # These give no meat, are drawn upright and are translucent.

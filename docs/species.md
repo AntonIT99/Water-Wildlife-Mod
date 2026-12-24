@@ -405,6 +405,27 @@
 | Pacific saury, *Cololabis saira* | Open cold to temperate North Pacific, near the surface | 10–36 cm, rarely to 40, mostly around 29 | In large shoals; leaps out of the water in fright |
 | Olive flounder, *Paralichthys olivaceus* | Sandy bottoms of temperate seas around Japan | 15–85 cm, rarely to 103, mostly around 50 | Alone; lies in wait for fish |
 | Threadsail filefish, *Stephanolepis cirrhifer* | Coasts of temperate seas around Japan | 5–30 cm, mostly around 18 | In small groups near the bottom |
+| Devils Hole pupfish, *Cyprinodon diabolis* | Caves below warm land and deserts of western North America | 1.2–3 cm, rarely to 3.4, mostly around 2.2 | Groups of 4–10 by day; from 2.4 cm males blue; rests at night |
+| Iporanga blind catfish, *Pimelodella kronei* | Caves below temperate and warm land of South America | 6–20 cm, mostly around 13 | Alone or in twos, all over the cave, day and night |
+| Somali cavefish, *Garra andruzzii* | Caves below hot land of East Africa | 2.5–6.2 cm, mostly around 4.5 | Groups of 3–6, day and night |
+| Blind gudgeon, *Milyeringa veritas* | Caves below warm and hot land of Australia | 2–5 cm, mostly around 4 | Alone or up to 3, slowly or hanging still, day and night |
+| Ripon barbel, *Labeobarbus altianalis* | Rivers and lakes of temperate to hot East Africa | 14–75 cm, rarely to 90, mostly around 45 | Groups of 2–4 near the bottom by day, large ones alone |
+| Ningu, *Labeo victorianus* | Rivers and, more rarely, lakes and swamps of temperate to hot East Africa | 10–41 cm, mostly around 25 | Shoals of 4–8 near the bottom by day |
+| Southern mouthbrooder, *Pseudocrenilabrus philander* | Lakes, ponds, swamps and rivers of temperate to hot Africa | 2.5–13 cm, mostly around 7 | Groups of 2–5 near the bottom by day; from 8 cm males golden and blue; rests at night |
+| Smallmouth yellowfish, *Labeobarbus aeneus* | Rivers and lakes of cool and temperate Africa | 10–50 cm, mostly around 32 | Shoals of 3–6 near the bottom by day |
+| Orange River mudfish, *Labeo capensis* | Rivers and lakes of cool and temperate Africa | 10–50 cm, mostly around 34 | Groups of 2–5 near the bottom by day |
+| Rock catfish, *Austroglanis sclateri* | Rivers and, rarely, lakes of cool and temperate Africa | 7–30 cm, mostly around 20 | Alone; lies on the bottom, day and night |
+| Snowtrout, *Schizothorax richardsonii* | Rivers and, rarely, lakes of cold and temperate South Asia | 8–48 cm, rarely to 60, mostly around 25 | Shoals of 3–6 near the bottom by day |
+| Sucker head, *Garra gotyla* | Rivers and, more rarely, lakes of temperate and warm South Asia | 4–21.5 cm, mostly around 11 | Groups of 3–6 close to the bottom by day |
+| Dwarf snakehead, *Channa gachua* | Rivers, lakes and swamps of temperate and warm South Asia | 5–25 cm, rarely to 33, mostly around 15 | Alone, lurking by night; breathes air. Hunts fish up to 40 % of its own length |
+| Pejerrey, *Odontesthes bonariensis* | Lakes, river mouths and, more rarely, rivers and swamps of temperate South America | 9–50 cm, mostly around 26 | Shoals of 6–12 near the surface by day |
+| Streaked prochilod, *Prochilodus lineatus* | Rivers and, more rarely, lakes and swamps of temperate to hot South America | 14–65 cm, rarely to 80, mostly around 42 | Shoals of 4–8 near the bottom by day |
+| Spotted sorubim, *Pseudoplatystoma corruscans* | Rivers and, more rarely, lakes and swamps of temperate to hot South America | 25–130 cm, rarely to 182, mostly around 80 | Alone near the bottom at night, rests by day. Hunts fish up to 40 % of its own length |
+| Chanchito, *Australoheros facetus* | Lakes, swamps and rivers of temperate South America | 3.5–19 cm, rarely to 25, mostly around 11 | Pairs and small groups by day, large ones alone; rests at night |
+| Antarctic krill, *Euphausia superba* | Seas, deep ones too, and coasts of icy and cold oceans around Antarctica | 2.5–6 cm, mostly around 5 | Swarms of 12–24, deep by day and near the surface at night; shoots away backwards. Food for fish and others that eat crustaceans |
+| Black rockcod, *Notothenia coriiceps* | Coasts and seas of icy and cold oceans around Antarctica | 12–62 cm, mostly around 42 | Alone; lies on the bottom, day and night |
+| Antarctic spiny plunderfish, *Harpagifer antarcticus* | Coasts and, rarely, seas of icy and cold oceans around Antarctica | 3–9.5 cm, mostly around 7 | Alone or in twos; lies on the bottom, day and night |
+| Antarctic sea star, *Odontaster validus* | Coasts and seas of icy and cold oceans around Antarctica | 2–10 cm across, mostly around 7 | Groups of 2–4; creeps over the bottom. Nothing hunts it and nothing frightens it |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

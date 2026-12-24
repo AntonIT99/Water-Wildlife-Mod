@@ -418,6 +418,27 @@ machines: just vanilla waters that feel alive.
 | Pacific saury, *Cololabis saira* | Open cold to temperate North Pacific, near the surface | 10–36 cm |
 | Olive flounder, *Paralichthys olivaceus* | Sandy bottoms of temperate seas around Japan and Korea | 15–85 cm |
 | Threadsail filefish, *Stephanolepis cirrhifer* | Temperate coasts of Japan and Korea, near the bottom | 5–30 cm |
+| Devils Hole pupfish, *Cyprinodon diabolis* | Caves below the deserts of western North America | 1.2–3 cm |
+| Iporanga blind catfish, *Pimelodella kronei* | Caves below temperate and warm land of South America | 6–20 cm |
+| Somali cavefish, *Garra andruzzii* | Caves below savannas and deserts of East Africa | 2.5–6 cm |
+| Blind gudgeon, *Milyeringa veritas* | Caves below savannas and deserts of Australia | 2–5 cm |
+| Ripon barbel, *Labeobarbus altianalis* | Rivers and lakes around Lake Victoria | 14–90 cm |
+| Ningu, *Labeo victorianus* | Rivers around Lake Victoria | 10–41 cm |
+| Southern mouthbrooder, *Pseudocrenilabrus philander* | Weedy waters of southern and eastern Africa | 2.5–13 cm |
+| Smallmouth yellowfish, *Labeobarbus aeneus* | Temperate rivers and lakes of southern Africa | 10–50 cm |
+| Orange River mudfish, *Labeo capensis* | Temperate rivers and lakes of southern Africa | 10–50 cm |
+| Rock catfish, *Austroglanis sclateri* | Temperate rivers of southern Africa, among rocks | 7–30 cm |
+| Snowtrout, *Schizothorax richardsonii* | Cold and temperate rivers of the Himalaya | 8–60 cm |
+| Sucker head, *Garra gotyla* | Temperate and warm rivers of South Asia, among rocks | 4–21 cm |
+| Dwarf snakehead, *Channa gachua* | Temperate and warm streams and swamps of South Asia | 5–33 cm |
+| Pejerrey, *Odontesthes bonariensis* | Temperate lakes and river mouths of South America | 9–50 cm |
+| Streaked prochilod, *Prochilodus lineatus* | Temperate to hot rivers of South America | 14–80 cm |
+| Spotted sorubim, *Pseudoplatystoma corruscans* | Temperate to hot rivers of South America | 25–182 cm |
+| Chanchito, *Australoheros facetus* | Temperate lakes, swamps and streams of South America | 3.5–25 cm |
+| Antarctic krill, *Euphausia superba* | Icy seas around Antarctica | 2.5–6 cm |
+| Black rockcod, *Notothenia coriiceps* | Icy coasts around Antarctica, on the bottom | 12–62 cm |
+| Antarctic spiny plunderfish, *Harpagifer antarcticus* | Icy coasts around Antarctica, under stones | 3–9.5 cm |
+| Antarctic sea star, *Odontaster validus* | Icy coasts and seas around Antarctica, on the bottom | 2–10 cm across |
 
 More are on the way.
 

@@ -43,7 +43,16 @@
     "amur_carp": {
       "trigger": "minecraft:impossible"
     },
+    "antarctic_krill": {
+      "trigger": "minecraft:impossible"
+    },
+    "antarctic_sea_star": {
+      "trigger": "minecraft:impossible"
+    },
     "antarctic_silverfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "antarctic_spiny_plunderfish": {
       "trigger": "minecraft:impossible"
     },
     "antarctic_toothfish": {
@@ -163,6 +172,9 @@
     "black_faced_blenny": {
       "trigger": "minecraft:impossible"
     },
+    "black_rockcod": {
+      "trigger": "minecraft:impossible"
+    },
     "black_rockfish": {
       "trigger": "minecraft:impossible"
     },
@@ -182,6 +194,9 @@
       "trigger": "minecraft:impossible"
     },
     "blind_cave_tetra": {
+      "trigger": "minecraft:impossible"
+    },
+    "blind_gudgeon": {
       "trigger": "minecraft:impossible"
     },
     "bloodfin_tetra": {
@@ -266,6 +281,9 @@
       "trigger": "minecraft:impossible"
     },
     "cardinalfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "chanchito": {
       "trigger": "minecraft:impossible"
     },
     "channel_catfish": {
@@ -388,6 +406,9 @@
     "desert_pupfish": {
       "trigger": "minecraft:impossible"
     },
+    "devils_hole_pupfish": {
+      "trigger": "minecraft:impossible"
+    },
     "dungeness_crab": {
       "trigger": "minecraft:impossible"
     },
@@ -395,6 +416,9 @@
       "trigger": "minecraft:impossible"
     },
     "dwarf_gourami": {
+      "trigger": "minecraft:impossible"
+    },
+    "dwarf_snakehead": {
       "trigger": "minecraft:impossible"
     },
     "east_atlantic_peacock_wrasse": {
@@ -637,6 +661,9 @@
     "indo_pacific_sailfish": {
       "trigger": "minecraft:impossible"
     },
+    "iporanga_blind_catfish": {
+      "trigger": "minecraft:impossible"
+    },
     "japanese_amberjack": {
       "trigger": "minecraft:impossible"
     },
@@ -793,6 +820,9 @@
     "nile_tilapia": {
       "trigger": "minecraft:impossible"
     },
+    "ningu": {
+      "trigger": "minecraft:impossible"
+    },
     "noble_crayfish": {
       "trigger": "minecraft:impossible"
     },
@@ -818,6 +848,9 @@
       "trigger": "minecraft:impossible"
     },
     "olive_flounder": {
+      "trigger": "minecraft:impossible"
+    },
+    "orange_river_mudfish": {
       "trigger": "minecraft:impossible"
     },
     "orca": {
@@ -857,6 +890,9 @@
       "trigger": "minecraft:impossible"
     },
     "pearl_gourami": {
+      "trigger": "minecraft:impossible"
+    },
+    "pejerrey": {
       "trigger": "minecraft:impossible"
     },
     "peruvian_anchoveta": {
@@ -944,6 +980,12 @@
       "trigger": "minecraft:impossible"
     },
     "ribbon_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "ripon_barbel": {
+      "trigger": "minecraft:impossible"
+    },
+    "rock_catfish": {
       "trigger": "minecraft:impossible"
     },
     "rohu": {
@@ -1036,16 +1078,28 @@
     "smallmouth_bass": {
       "trigger": "minecraft:impossible"
     },
+    "smallmouth_yellowfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "snow_trout": {
+      "trigger": "minecraft:impossible"
+    },
     "sockeye_salmon": {
       "trigger": "minecraft:impossible"
     },
     "sohal_surgeonfish": {
       "trigger": "minecraft:impossible"
     },
+    "somali_cavefish": {
+      "trigger": "minecraft:impossible"
+    },
     "sooty_grunter": {
       "trigger": "minecraft:impossible"
     },
     "southern_blue_devil": {
+      "trigger": "minecraft:impossible"
+    },
+    "southern_mouthbrooder": {
       "trigger": "minecraft:impossible"
     },
     "southern_stingray": {
@@ -1072,16 +1126,25 @@
     "spotted_saratoga": {
       "trigger": "minecraft:impossible"
     },
+    "spotted_sorubim": {
+      "trigger": "minecraft:impossible"
+    },
     "spotted_wobbegong": {
       "trigger": "minecraft:impossible"
     },
     "stoplight_parrotfish": {
       "trigger": "minecraft:impossible"
     },
+    "streaked_prochilod": {
+      "trigger": "minecraft:impossible"
+    },
     "striped_bass": {
       "trigger": "minecraft:impossible"
     },
     "striped_red_mullet": {
+      "trigger": "minecraft:impossible"
+    },
+    "sucker_head": {
       "trigger": "minecraft:impossible"
     },
     "swallowtail_seaperch": {

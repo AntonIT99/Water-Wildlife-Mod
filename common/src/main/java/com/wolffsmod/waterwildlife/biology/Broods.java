@@ -858,6 +858,48 @@ public final class Broods
         estimated(broods, "olive_flounder", SpawningPlace.OPEN_WATER, 3.00);
         // Prefectures of Nagasaki and Oita, Honda: sticky eggs laid in a nest on sand. The age is an estimate.
         estimated(broods, "threadsail_filefish", SpawningPlace.BOTTOM, 1.50);
+        // Wikipedia and FishBase: feeds and breeds on a shallow ledge of limestone; mature within months, no figure settled.
+        estimated(broods, "devils_hole_pupfish", SpawningPlace.ROCK, 0.30);
+        // Nothing published; it grows very slowly.
+        guessed(broods, "iporanga_blind_catfish", SpawningPlace.BOTTOM, 5.00);
+        // Nothing published.
+        guessed(broods, "somali_cavefish", SpawningPlace.BOTTOM, 2.00);
+        // Nothing published.
+        guessed(broods, "blind_gudgeon", SpawningPlace.ROCK, 1.50);
+        // FishBase: swims upstream to spawn over gravel, mature at 54 cm; the age is an estimate.
+        estimated(broods, "ripon_barbel", SpawningPlace.BOTTOM, 4.00);
+        // FishBase: spawns over flooded grass when the rains begin, mature at 15 cm; the age is an estimate.
+        estimated(broods, "ningu", SpawningPlace.PLANTS, 1.50);
+        // FishBase: the male clears a nest, the female broods the eggs in her mouth; the age is an estimate.
+        estimated(broods, "southern_mouthbrooder", SpawningPlace.BOTTOM, 0.60);
+        // Wikipedia: mature at 30 cm, when it is almost seven years old; FishBase: gravel beds after the first rains.
+        published(broods, "smallmouth_yellowfish", SpawningPlace.BOTTOM, 7.00);
+        // FishBase: large numbers gather in shallow rocky rapids in summer; the age is an estimate.
+        estimated(broods, "orange_river_mudfish", SpawningPlace.ROCK, 3.00);
+        // Nothing published.
+        guessed(broods, "rock_catfish", SpawningPlace.ROCK, 3.00);
+        // A review of 2023: spawns on stones in the shallows, mature after its second year.
+        published(broods, "snow_trout", SpawningPlace.BOTTOM, 2.00);
+        // No place published; the age is an estimate from its size.
+        guessed(broods, "sucker_head", SpawningPlace.BOTTOM, 1.00);
+        // FishBase: the father broods eggs and fry in his mouth, so there is no spawning place; the age is an estimate.
+        guessed(broods, "dwarf_snakehead", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: mature at one to two years, eggs among water plants.
+        published(broods, "pejerrey", SpawningPlace.PLANTS, 1.50);
+        // Spawns in the open river after long journeys; the age is an estimate from its length at maturity.
+        estimated(broods, "streaked_prochilod", SpawningPlace.OPEN_WATER, 2.00);
+        // Swims upriver to spawn, mature at 65 cm; the age is an estimate.
+        estimated(broods, "spotted_sorubim", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: lays its eggs on a stone or wood, both parents guard them; the age is an estimate.
+        estimated(broods, "chanchito", SpawningPlace.ROCK, 1.00);
+        // Sheds its eggs into the water, where they sink; the age is an estimate, it lives for up to six years.
+        estimated(broods, "antarctic_krill", SpawningPlace.OPEN_WATER, 2.50);
+        // No settled figure; a smaller relative matures at four to five years.
+        guessed(broods, "black_rockcod", SpawningPlace.OPEN_WATER, 6.00);
+        // Guards its eggs in a nest among stones for months; the age is an estimate, it lives for up to nine years.
+        estimated(broods, "antarctic_spiny_plunderfish", SpawningPlace.ROCK, 4.00);
+        // Sheds its eggs into the water; it grows slowly, and the age is an estimate.
+        estimated(broods, "antarctic_sea_star", SpawningPlace.OPEN_WATER, 5.00);
         return Map.copyOf(broods);
     }
 }

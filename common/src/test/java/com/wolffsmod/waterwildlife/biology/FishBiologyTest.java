@@ -1118,4 +1118,30 @@ class FishBiologyTest
         assertTrue(Species.BARRED_KNIFEJAW.isMale(60.0) && !Species.BARRED_KNIFEJAW.isMale(36.0));
         assertTrue(Species.THREADSAIL_FILEFISH.isMale(25.0) && !Species.THREADSAIL_FILEFISH.isMale(18.0));
     }
+
+    /** Published weights: krill, the snowtrout of a study from Nepal and the greatest ones of FishBase. */
+    @Test
+    void animalsOfTheThinRegionsWeighWhatTheyShould()
+    {
+        assertEquals(0.002, Species.ANTARCTIC_KRILL.massKilograms(6.0), 0.0001);
+        assertEquals(1.5, Species.SNOW_TROUT.massKilograms(48.0), 0.2);
+        assertEquals(0.287, Species.DWARF_SNAKEHEAD.massKilograms(32.9), 0.02);
+        assertTrue(Species.SPOTTED_SORUBIM.massKilograms(182.0) < 100.0);
+        assertTrue(Species.SMALLMOUTH_YELLOWFISH.massKilograms(50.0) < 7.84);
+        assertTrue(Species.ORANGE_RIVER_MUDFISH.massKilograms(50.0) < 3.84);
+        assertTrue(Species.ROCK_CATFISH.massKilograms(30.0) < 1.0);
+    }
+
+    @Test
+    void grownMalesOfTheDevilsHoleAndOfAfricanWeedsWearTheirColours()
+    {
+        for (FishBiology fish : List.of(Species.DEVILS_HOLE_PUPFISH, Species.SOUTHERN_MOUTHBROODER))
+            assertTrue(fish.isMale(fish.maleExample()) && !fish.isMale(fish.femaleExample()), fish.scientificName());
+    }
+
+    @Test
+    void krillShootsAwayBackwards()
+    {
+        assertTrue(Species.ANTARCTIC_KRILL.body().isCrustacean() && Species.ANTARCTIC_KRILL.body().fleesBackwards());
+    }
 }

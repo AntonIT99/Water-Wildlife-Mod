@@ -1375,4 +1375,48 @@ class EcologyTest
         assertFalse(Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) || Species.PACIFIC_SAURY_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
         assertTrue(Species.MADO_HABITAT.isNativeTo(Set.of(Realm.SOUTHERN_AUSTRALIA)) && !Species.MADO_HABITAT.isNativeTo(Set.of(Realm.NORTHWEST_PACIFIC)));
     }
+
+    /** Each of these caves had to borrow fish from other parts of the world. */
+    @Test
+    void cavefishKeepToTheCavesOfTheirContinent()
+    {
+        Map<Habitat, Realm> caves = Map.of(Species.DEVILS_HOLE_PUPFISH_HABITAT, Realm.WESTERN_NORTH_AMERICA, Species.IPORANGA_BLIND_CATFISH_HABITAT, Realm.SOUTH_AMERICA,
+            Species.SOMALI_CAVEFISH_HABITAT, Realm.EAST_AFRICA, Species.BLIND_GUDGEON_HABITAT, Realm.OCEANIA);
+        caves.forEach((habitat, realm) ->
+        {
+            assertEquals(Set.of(realm), habitat.realms());
+            assertTrue(habitat.accepts(WaterKind.CAVE, 1.1, 1000) && !habitat.accepts(WaterKind.CAVE, 0.3, 1000));
+            assertFalse(habitat.accepts(WaterKind.STILL, 1.1, 1000) || habitat.accepts(WaterKind.RIVER, 1.1, 1000));
+        });
+    }
+
+    @Test
+    void fishOfTheTemperateSouthDoWithoutTheTropics()
+    {
+        for (Habitat habitat : List.of(Species.SMALLMOUTH_YELLOWFISH_HABITAT, Species.ORANGE_RIVER_MUDFISH_HABITAT, Species.ROCK_CATFISH_HABITAT, Species.PEJERREY_HABITAT, Species.CHANCHITO_HABITAT,
+            Species.SNOW_TROUT_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.8, 1000));
+            assertFalse(habitat.accepts(WaterKind.RIVER, 1.25, 1000) || habitat.accepts(WaterKind.SEA, 0.8, 1000));
+        }
+        assertTrue(Species.SNOW_TROUT_HABITAT.accepts(WaterKind.RIVER, 0.1, 1000));
+    }
+
+    @Test
+    void fishOfLakeVictoriaLiveInItsRivers()
+    {
+        for (Habitat habitat : List.of(Species.RIPON_BARBEL_HABITAT, Species.NINGU_HABITAT))
+            assertTrue(habitat.accepts(WaterKind.RIVER, 0.95, 1000) && habitat.accepts(WaterKind.RIVER, 2.0, 1000) && habitat.realms().equals(Set.of(Realm.EAST_AFRICA)));
+    }
+
+    @Test
+    void animalsOfTheSouthernOceanStayInTheCold()
+    {
+        for (Habitat habitat : List.of(Species.ANTARCTIC_KRILL_HABITAT, Species.BLACK_ROCKCOD_HABITAT, Species.ANTARCTIC_SPINY_PLUNDERFISH_HABITAT, Species.ANTARCTIC_SEA_STAR_HABITAT))
+        {
+            assertTrue(habitat.accepts(WaterKind.SEA, 0.0, 1000) && habitat.accepts(WaterKind.COAST, 0.25, 1000) && habitat.realms().equals(Set.of(Realm.SOUTHERN_OCEAN)));
+            assertFalse(habitat.accepts(WaterKind.SEA, 0.5, 1000) || habitat.accepts(WaterKind.RIVER, 0.0, 1000));
+        }
+        assertTrue(Species.ANTARCTIC_KRILL_HABITAT.accepts(WaterKind.DEEP_SEA, 0.0, 1000));
+    }
 }
