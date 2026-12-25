@@ -241,6 +241,18 @@ final class Portrait
     /** Pixels per block at which this fish just fits. */
     static double scale(WildAnimal fish, double width, double height)
     {
+        Extent extent = extent(fish);
+        return Math.min(width / extent.width(), height / extent.height());
+    }
+
+    /**
+     * The room that the picture of an animal needs, and how far its middle lies from the point it turns about, all in blocks.
+     */
+    record Extent(double width, double height, double ahead, double up)
+    {}
+
+    static Extent extent(WildAnimal fish)
+    {
         double tall = switch (fish.biology().body())
         {
             case FLATFISH, RAY, SEA_SLUG -> fish.biology().bodyWidth() * fish.lengthInBlocks();
@@ -257,7 +269,7 @@ final class Portrait
             case PRAWN, SAND_PRAWN -> PRAWN_HEIGHT * fish.lengthInBlocks();
             default -> Math.max(fish.getBbHeight() + hanging(fish) + rising(fish), BROAD_FISH.getOrDefault(fish.biology().scientificName(), 0.0) * fish.lengthInBlocks());
         };
-        return Math.min(width / (1.05 * (ahead(fish) + behind(fish))), height / (1.3 * tall));
+        return new Extent(1.05 * (ahead(fish) + behind(fish)), 1.3 * tall, (ahead(fish) - behind(fish)) / 2.0, (fish.getBbHeight() + rising(fish) - hanging(fish)) / 2.0);
     }
 
     /** How far it reaches ahead of the point it turns about, in blocks. */
@@ -369,9 +381,9 @@ final class Portrait
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         pose.mulPose(Axis.XP.rotationDegrees(-tip));
-        Vec3 toMiddle = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((behind(fish) - ahead(fish)) / 2.0);
-        pose.translate(toMiddle.x, 0.0, toMiddle.z);
-        pose.translate(0.0, (hanging(fish) - rising(fish) - fish.getBbHeight()) / 2.0, 0.0);
+        Extent extent = extent(fish);
+        Vec3 toMiddle = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale(-extent.ahead());
+        pose.translate(toMiddle.x, -extent.up(), toMiddle.z);
 
         graphics.flush();
         RenderSystem.setShaderLights(LIGHT, SECOND_LIGHT);

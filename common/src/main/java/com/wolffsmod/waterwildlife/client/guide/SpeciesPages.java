@@ -18,6 +18,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -58,18 +59,14 @@ final class SpeciesPages
         page.faded(Component.literal(species.biology().scientificName()).withStyle(ChatFormatting.ITALIC));
         page.space(3);
         page.text(Component.translatable(KEY + species.id()));
-        FishBiology biology = species.biology();
-        Component common = Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength())));
-        Component large = Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())));
+        Section size = size(species);
         // As low as it goes, so that a long name and text have room above. The size of a giant can take two lines.
-        page.toFoot((entry.isCaught() ? 3 : 1) + page.lines(common) + page.lines(large));
-        page.heading(Component.translatable(KEY + size(biology)));
-        page.fact(common);
-        page.fact(large);
+        page.toFoot((entry.isCaught() ? 3 : 1) + size.facts().stream().mapToInt(page::lines).sum());
+        print(page, size);
         if (!entry.isCaught())
             return;
         page.heading(Component.translatable(KEY + "longest_catch", entry.day()));
-        page.fact(FishStacks.size(biology, entry.longest()));
+        page.fact(FishStacks.size(species.biology(), entry.longest()));
     }
 
     private static void printWaters(Print page, WildSpecies species)
@@ -80,32 +77,64 @@ final class SpeciesPages
 
     private static void printFacts(Print page, WildSpecies species)
     {
+        print(page, waters(species));
+        page.space(4);
+        print(page, wayOfLife(species));
+    }
+
+    private static void print(Print page, Section section)
+    {
+        page.heading(section.heading());
+        section.facts().forEach(page::fact);
+    }
+
+    // ---- what the pages tell, which the browser version has from here too
+
+    /** A heading and the facts below it. */
+    record Section(Component heading, List<Component> facts)
+    {}
+
+    static Section size(WildSpecies species)
+    {
+        FishBiology biology = species.biology();
+        return new Section(Component.translatable(KEY + size(biology)), List.of(Component.translatable(KEY + "size.common", FishStacks.size(biology, (int) Math.round(biology.typicalLength()))),
+            Component.translatable(KEY + "size.large", FishStacks.size(biology, (int) Math.round(biology.maxLength())))));
+    }
+
+    static Section waters(WildSpecies species)
+    {
+        FieldNotes notes = species.notes();
+        List<Component> facts = new ArrayList<>(List.of(GuideScreen.waters(species)));
+        if (notes.isDepthKnown())
+            facts.add(notes.shallowest() == 0 ? Component.translatable(KEY + "depth.down_to", notes.deepest()) : Component.translatable(KEY + "depth.range", notes.shallowest(), notes.deepest()));
+        facts.add(Component.translatable(KEY + "climate", climate(Climate.of(species.habitat()))));
+        return new Section(Component.translatable(KEY + "lives_in"), facts);
+    }
+
+    static Section wayOfLife(WildSpecies species)
+    {
         FishBiology biology = species.biology();
         FieldNotes notes = species.notes();
-        printWaters(page, species);
-        if (notes.isDepthKnown())
-            page.fact(notes.shallowest() == 0 ? Component.translatable(KEY + "depth.down_to", notes.deepest()) : Component.translatable(KEY + "depth.range", notes.shallowest(), notes.deepest()));
-        page.fact(Component.translatable(KEY + "climate", climate(Climate.of(species.habitat()))));
-        page.space(4);
-        page.heading(Component.translatable(KEY + "way_of_life"));
-        page.fact(Component.translatable(KEY + "company." + company(biology)));
-        page.fact(Component.translatable(KEY + "active." + name(biology.activity())));
-        page.fact(Component.translatable(KEY + "level." + level(species)));
+        List<Component> facts = new ArrayList<>();
+        facts.add(Component.translatable(KEY + "company." + company(biology)));
+        facts.add(Component.translatable(KEY + "active." + name(biology.activity())));
+        facts.add(Component.translatable(KEY + "level." + level(species)));
         if (biology.ashore() != Ashore.NEVER)
-            page.fact(Component.translatable(KEY + "ashore." + name(biology.ashore())));
+            facts.add(Component.translatable(KEY + "ashore." + name(biology.ashore())));
         if (biology.tentacles() != null)
-            page.fact(Component.translatable(KEY + "sting." + name(biology.tentacles().sting())));
+            facts.add(Component.translatable(KEY + "sting." + name(biology.tentacles().sting())));
         // Where fish are but a part of the food, their name among the rest tells enough.
         if (species.huntsFish() && notes.food().indexOf(Food.FISH) <= 0)
-            page.fact(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
+            facts.add(Component.translatable(KEY + (biology.swimStyle().liesInWait() ? "hunts.lurking" : "hunts")));
         // Of some rare species, nobody has found out yet.
         if (!notes.food().isEmpty())
-            page.fact(Component.translatable(KEY + "eats", food(notes)));
+            facts.add(Component.translatable(KEY + "eats", food(notes)));
         if (species.habitat().run() != Run.NONE)
-            page.fact(Component.translatable(KEY + "run." + name(species.habitat().run())));
+            facts.add(Component.translatable(KEY + "run." + name(species.habitat().run())));
         Breeding breeding = Broods.of(species.id());
         if (breeding.isPlacePublished())
-            page.fact(Component.translatable(KEY + "spawns." + name(breeding.place())));
+            facts.add(Component.translatable(KEY + "spawns." + name(breeding.place())));
+        return new Section(Component.translatable(KEY + "way_of_life"), facts);
     }
 
     private static Component food(FieldNotes notes)

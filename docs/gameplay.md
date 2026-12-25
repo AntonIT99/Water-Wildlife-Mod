@@ -124,6 +124,11 @@ through the movements in its animation file, through female, male, rare colour a
 Each region has a picture, and the deep sea and caves one for all (`client/guide/Scenery`). `tools/scenery.py` builds these scenes in the game
 and photographs them. A new movement needs a text and its place in `AnimalScreen.MOVEMENTS`, and a new `Realm` needs a scene.
 
+**In a browser.** `tools/browser_guide.py` makes the contents of a [browser version](https://fenrir-netz.duckdns.org/games/minecraft/water-wildlife) from the mod: the
+running game writes down all that the guide would say and show (`client/guide/GuideExport`, action `waterwildlife.export_guide`), and the tool adds models, movements, textures and the
+photos of the regions at their full size. It has nothing of its own and shows every species, for it knows no journal. The page and its viewer, which has to draw as
+`AnimalScreen`, `Portrait` and `animation/Playback` do, are in the repository of the web server.
+
 **Search.** The field on the contents page, or Ctrl+F from any page, finds species by their common name in the player's language or
 their Latin name, without regard to accents, capitals and hyphens (`client/guide/NameSearch`). Enter opens the first one. Only species
 that were watched are found, because the search would otherwise name what the lists keep secret.

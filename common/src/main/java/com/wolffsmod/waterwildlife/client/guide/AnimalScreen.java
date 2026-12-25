@@ -10,6 +10,7 @@ import com.wolffsmod.waterwildlife.entity.WildJellyfish;
 import com.wolffsmod.waterwildlife.platform.Backdrop;
 import com.wolffsmod.waterwildlife.platform.PagedScreen;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
 
@@ -83,8 +84,13 @@ final class AnimalScreen extends PagedScreen
     private long drawn;
 
     /** One of the appearances of a species. */
-    private record Look(Component name, WildAnimal animal)
-    {}
+    record Look(String id, WildAnimal animal)
+    {
+        private Component name()
+        {
+            return Component.translatable(KEY + this.id);
+        }
+    }
 
     AnimalScreen(Screen book, WildSpecies species)
     {
@@ -120,8 +126,30 @@ final class AnimalScreen extends PagedScreen
     private WildAnimal addLook(String name, double length)
     {
         WildAnimal animal = Portrait.create(this.species, Minecraft.getInstance().level, length);
-        this.looks.add(new Look(Component.translatable(KEY + name), animal));
+        this.looks.add(new Look(name, animal));
         return animal;
+    }
+
+    List<Look> looks()
+    {
+        return this.looks;
+    }
+
+    List<String> movements()
+    {
+        return this.movements;
+    }
+
+    /** What it does until the reader chooses something else, or null if it cannot move. */
+    @Nullable
+    String shownMovement()
+    {
+        return this.movements.isEmpty() ? null : this.movements.get(this.movement);
+    }
+
+    List<Scenery> sceneries()
+    {
+        return this.sceneries;
     }
 
     private WildAnimal animal()

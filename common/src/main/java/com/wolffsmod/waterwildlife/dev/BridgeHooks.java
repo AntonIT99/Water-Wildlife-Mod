@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.aquarium.AquariumBlock;
 import com.wolffsmod.waterwildlife.aquarium.AquariumEntity;
 import com.wolffsmod.waterwildlife.aquarium.Aquariums;
+import com.wolffsmod.waterwildlife.client.guide.GuideExport;
 import com.wolffsmod.waterwildlife.client.guide.GuideScreen;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -52,6 +53,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.EntityHitResult;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -104,6 +109,7 @@ public final class BridgeHooks
             (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".language", (request, result) -> switchLanguage(request.require("code"), result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".guide", (request, result) -> openGuide(request.require("species"), Double.parseDouble(request.require("length"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".export_guide", (request, result) -> exportGuide(Path.of(request.require("file"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".aquarium", (request, result) -> buildAquarium(request.require("block"), request.require("from"), request.require("to"),
             Boolean.parseBoolean(request.require("filled")), request.require("ground"), request.require("decoration")));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".camera",
@@ -237,6 +243,19 @@ public final class BridgeHooks
     }
 
     /** The pages of one species as if the player had caught one of this length, or never seen one for 0. The player's own journal stays as it is. */
+    /** For {@code tools/browser_guide.py}. */
+    private static void exportGuide(Path file)
+    {
+        try
+        {
+            Files.writeString(file, GuideExport.of(WildlifeEntities.species()).toString());
+        }
+        catch (IOException e)
+        {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     private static void openGuide(String id, double length)
     {
         WildSpecies species = WildlifeEntities.species().stream().filter(one -> one.id().equals(id)).findAny().orElseThrow(() -> new IllegalArgumentException("No species " + id));
