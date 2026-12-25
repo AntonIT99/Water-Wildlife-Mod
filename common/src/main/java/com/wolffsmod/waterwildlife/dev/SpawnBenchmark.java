@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
+import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.TestPlayers;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import org.jetbrains.annotations.Nullable;
@@ -64,6 +65,9 @@ public final class SpawnBenchmark
     private static final double SWIMMING_SPEED = 0.2;
     private static final int[] DISTANCES = {16, 32, 48};
     private static final int MOST_ROUND_TICKS = 6000;
+    /** Fewer fish together are no school to a diver. */
+    private static final int SCHOOL = 6;
+    private static final int LARGE_SCHOOL = 15;
 
     /** A lake is at least so deep in the middle, and so wide. */
     private static final int LAKE_DEPTH = 4;
@@ -109,6 +113,7 @@ public final class SpawnBenchmark
         private final Map<String, Double> seen = new TreeMap<>();
         private final Map<String, Double> seenSwimming = new TreeMap<>();
         private final Set<String> species = new HashSet<>();
+        private List<Map<String, Object>> schools = List.of();
         private float course;
         private boolean isInWater;
 
@@ -200,6 +205,7 @@ public final class SpawnBenchmark
             diver.result.put("seen", diver.seen);
             diver.result.put("seenSwimming", diver.seenSwimming);
             diver.result.put("seenSpecies", diver.species);
+            diver.result.put("schools", diver.schools);
             diver.result.put("millisPerTick", millis);
             if (diver.isInWater)
                 RESULTS.add(diver.result);
@@ -343,7 +349,9 @@ public final class SpawnBenchmark
     private static void look(ServerLevel level, Diver diver, Map<String, Double> seen, int samples)
     {
         Vec3 eyes = diver.player.getEyePosition();
-        for (WildAnimal animal : level.getEntitiesOfClass(WildAnimal.class, new AABB(eyes, eyes).inflate(96.0), WildAnimal::isSettled))
+        Map<WildFish, Integer> visibleSchools = new LinkedHashMap<>();
+        // Animals at an event come on top of what a water usually holds.
+        for (WildAnimal animal : level.getEntitiesOfClass(WildAnimal.class, new AABB(eyes, eyes).inflate(96.0), animal -> animal.isSettled() && animal.attendance() == null))
         {
             double distance = animal.position().distanceTo(eyes);
             String guild = animal.species().habitat().guild().id();
@@ -355,11 +363,21 @@ public final class SpawnBenchmark
             {
                 seen.merge("visible/" + guild, 1.0 / samples, Double::sum);
                 diver.species.add(animal.species().id());
+                if (animal instanceof WildFish fish)
+                    visibleSchools.merge(fish.leader() == null ? fish : fish.leader(), 1, Integer::sum);
             }
             for (int within : DISTANCES)
                 if (distance < within)
                     seen.merge(within + "/" + guild, 1.0 / samples, Double::sum);
         }
+        // Of each school only the part in sight counts.
+        visibleSchools.values().removeIf(size -> size < SCHOOL);
+        seen.merge("schools/any", (double) visibleSchools.size() / samples, Double::sum);
+        seen.merge("schools/large", (double) visibleSchools.values().stream().filter(size -> size >= LARGE_SCHOOL).count() / samples, Double::sum);
+        seen.merge("schools/largest", (double) visibleSchools.values().stream().mapToInt(size -> size).max().orElse(0) / samples, Double::sum);
+        seen.merge("schools/none", (visibleSchools.isEmpty() ? 1.0 : 0.0) / samples, Double::sum);
+        diver.schools = visibleSchools.entrySet().stream().map(school -> Map.<String, Object>of("species", school.getKey().species().id(), "visible", school.getValue(), "size",
+            school.getKey().shoalSize(), "most", school.getKey().biology().maxShoal())).toList();
     }
 
     private static void report(ServerLevel level, Diver diver)

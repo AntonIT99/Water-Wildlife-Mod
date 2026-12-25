@@ -10,6 +10,8 @@ land and takes about six minutes, later ones three. Animals move by chance, so d
     around      within 96 blocks
     48, 32, 16  within so many blocks
     visible     within 32 blocks and with nothing but water between
+
+A school is at least 6 fish that follow one leader and are visible, a large one 15. Animals at an event are left out.
 """
 import argparse
 import collections
@@ -64,6 +66,13 @@ def show(names):
                 print(f'{water:18}{name[:13]:14}' + ''.join(f'{average(here, value):10.1f}' for value in (
                     lambda diver: diver['seen'].get('visible/small_fish', 0.0), lambda diver: diver['seen'].get('visible/bottom_dweller', 0.0), lambda diver: len(diver['seenSpecies']),
                     lambda diver: sum(diver['belongs'].values()), lambda diver: sum(diver['counts'].values()))) + f'   {len(here)} divers')
+    for seen, title in (('seen', 'waiting in one place'), ('seenSwimming', 'swimming on')):
+        print(f'\nschools visible, {title}: all, large ones, fish in the largest, part of the time with none')
+        for water in (*waters, 'everywhere'):
+            for name, divers in runs.items():
+                here = [diver for diver in divers if water in (diver['water'], 'everywhere') and 'schools/any' in diver[seen]]
+                if here:
+                    print(f'{water:18}{name[:13]:14}' + ''.join(f'{average(here, lambda diver: diver[seen][f"schools/{value}"]):10.2f}' for value in ('any', 'large', 'largest', 'none')))
     for name, divers in runs.items():
         settled = collections.Counter(species for diver in divers for species in diver['seenSpecies'])
         print(f'\n{name}: {len(settled)} species seen by {len(divers)} divers, {average(divers, lambda diver: diver["millisPerTick"]):.1f} ms per tick for these divers and their land,',
