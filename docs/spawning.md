@@ -13,8 +13,8 @@ that know nothing of Minecraft and are tested without it:
    there are several, but not below an ocean. They have the climate of the land above.
 2. **Region.** The seed decides which part of the real world a water takes its species from; see below.
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
-   there and how plentiful each is. It takes no more species of a group than the group's usual limit has room for in small
-   shoals, common ones more often, and a shoaling one first. So a new species never thins out the shoals of the others.
+   there and how plentiful each is. It takes no more species of a group than have room there in small shoals (`Guild.roomForShoals`),
+   common ones more often, and a shoaling one first. So a new species never thins out the shoals of the others.
    A lake is one water, however many cells it covers: `ecology/WaterBody` follows it across regions, and `world/Lakes` saves
    which cell it goes by, so that it keeps its species whichever shore is seen first. The next lake may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
@@ -28,13 +28,15 @@ that know nothing of Minecraft and are tested without it:
    different species meet and not all shoals have room, those of the nearest water stay whole and the others wait. The limits count on
    the player's side of the ground only: on caves below, on all other waters above.
    `ecology/SettledArea` fits them to the size of the area, which a low simulation distance makes smaller.
+   Small fish and bottom dwellers settle only within 64 blocks (`Guild.isNearby`): the game does not even send them to a client
+   from beyond that, so farther out they would use up the limit where nobody sees them.
 6. **Population.** Each species has a level in each region, from 0 for none to 1 for the usual number. It thins out
    what the limits leave; see below.
-7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away
-   and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
+7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away, or up to 56
+   for small fish and bottom dwellers, and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
-   would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player are
-   taken away. All this is for the usual `areaSize`. Giants come and go farther off, see [Giants](behaviour.md#giants).
+   would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player, or 64 for
+   small fish and bottom dwellers, are taken away. All this is for the usual `areaSize`. Giants come and go farther off, see [Giants](behaviour.md#giants).
 
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those

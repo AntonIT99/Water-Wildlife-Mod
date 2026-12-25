@@ -33,7 +33,11 @@ public final class TestPlayers
     /** One that animals are afraid of: those of vanilla say that they are in creative mode, whatever their game mode. */
     public static ServerPlayer joinInSurvival(GameTestHelper helper)
     {
-        ServerLevel level = helper.getLevel();
+        return joinInSurvival(helper.getLevel());
+    }
+
+    public static ServerPlayer joinInSurvival(ServerLevel level)
+    {
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "test-survival-player"), false);
         ServerPlayer player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);

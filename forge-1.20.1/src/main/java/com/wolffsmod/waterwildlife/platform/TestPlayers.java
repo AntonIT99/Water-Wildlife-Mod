@@ -49,7 +49,11 @@ public final class TestPlayers
     /** One that animals are afraid of: those of vanilla say that they are in creative mode, whatever their game mode. */
     public static ServerPlayer joinInSurvival(GameTestHelper helper)
     {
-        ServerLevel level = helper.getLevel();
+        return joinInSurvival(helper.getLevel());
+    }
+
+    public static ServerPlayer joinInSurvival(ServerLevel level)
+    {
         ServerPlayer player = join(level, new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "test-survival-player")));
         player.setGameMode(GameType.SURVIVAL);
         return player;

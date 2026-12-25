@@ -12,11 +12,12 @@ import java.util.function.ToIntFunction;
 /** How many animals of each species a region holds. */
 public final class Stock
 {
-    /** Living space per animal. A river ten blocks wide and three deep holds about twenty per region. */
-    private static final double BLOCKS_PER_ANIMAL = 90.0;
+    /** Living space per animal. A river ten blocks wide and three deep holds about thirty per region. */
+    private static final double BLOCKS_PER_ANIMAL = 60.0;
     /** Little food gets into a cave, so its fish are sparse. How sparse is an estimate. */
     private static final double BLOCKS_PER_ANIMAL_IN_CAVES = 270.0;
-    private static final double MOST_PER_REGION = 48.0;
+    private static final double MOST_PER_REGION = 72.0;
+    private static final double MOST_PER_REGION_IN_CAVES = 48.0;
     /** A single patch is enough for a shoal to gather at. Both numbers are estimates. */
     private static final double ENOUGH_GROUND = 0.03;
     private static final double WITHOUT_GROUND = 0.4;
@@ -62,10 +63,10 @@ public final class Stock
             above += capacity(survey, kind);
 
         Map<S, Double> expected = new LinkedHashMap<>();
-        double crowdedAbove = crowding(above);
+        double crowdedAbove = crowding(above, MOST_PER_REGION);
         communities.forEach((kind, community) ->
         {
-            double animals = capacity(survey, kind) * (kind == WaterKind.CAVE ? crowding(inCaves) : crowdedAbove);
+            double animals = capacity(survey, kind) * (kind == WaterKind.CAVE ? crowding(inCaves, MOST_PER_REGION_IN_CAVES) : crowdedAbove);
             // A cave often has a single species. A lone bottom dweller would else be so rare that the cave seems empty.
             double shared = kind == WaterKind.CAVE ? community.keySet().stream().map(species -> species.habitat().guild()).distinct().mapToDouble(Guild::share).sum() : 1.0;
             community.forEach((species, share) -> expected.merge(species, animals * species.habitat().guild().share() / shared * share, Double::sum));
@@ -111,9 +112,9 @@ public final class Stock
         return survey.volume(kind) / (kind == WaterKind.CAVE ? BLOCKS_PER_ANIMAL_IN_CAVES : BLOCKS_PER_ANIMAL);
     }
 
-    private static double crowding(double capacity)
+    private static double crowding(double capacity, double most)
     {
-        return Math.min(1.0, MOST_PER_REGION / Math.max(capacity, 1.0));
+        return Math.min(1.0, most / Math.max(capacity, 1.0));
     }
 
     /**

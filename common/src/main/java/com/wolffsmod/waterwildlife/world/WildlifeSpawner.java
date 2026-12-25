@@ -183,7 +183,7 @@ public final class WildlifeSpawner
             if (!(entity instanceof WildAnimal fish) || !fish.isSettled())
                 continue;
             Entity nearest = level.getNearestPlayer(fish, -1.0);
-            if (nearest != null && nearest.distanceToSqr(fish) > Mth.square(fish.biology().isHuge() ? area.reachOfGiants() : area.reach()))
+            if (nearest != null && nearest.distanceToSqr(fish) > Mth.square(area.reach(fish.species().habitat().guild(), fish.biology().isHuge())))
                 left.add(fish);
             else
                 census.add(fish);
@@ -360,10 +360,13 @@ public final class WildlifeSpawner
             {
                 Region region = region(level, x, z);
                 Map<String, Double> levels = populations.levels(x, z, region.stock);
+                double blocks = region.distanceTo(player.position());
                 // In steps, or two species as far away as each other would replace one another with every move of the player.
-                double distance = Math.floor(region.distanceTo(player.position()) / NEARNESS_STEP);
+                double distance = Math.floor(blocks / NEARNESS_STEP);
                 region.stock.forEach((species, amount) ->
                 {
+                    if (blocks >= farthest(area, species))
+                        return;
                     distances.merge(species, distance, Math::min);
                     belongs.merge(species, amount, Integer::sum);
                     present.merge(species, amount * levels.getOrDefault(species.id(), 1.0), Double::sum);
@@ -382,7 +385,12 @@ public final class WildlifeSpawner
         boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
         Map<WildSpecies, Integer> here = new LinkedHashMap<>(belongs);
         here.keySet().removeIf(species -> species.habitat().isOnlyInCaves() != below);
-        return new Surroundings(regions, present, Stock.around(here, present, distances, guild -> area.limit(WildlifeConfig.maxPerPlayer(guild))), counts);
+        return new Surroundings(regions, present, Stock.around(here, present, distances, guild -> area.limit(guild, WildlifeConfig.maxPerPlayer(guild))), counts);
+    }
+
+    private static double farthest(SettledArea area, WildSpecies species)
+    {
+        return area.farthest(species.habitat().guild(), species.biology().isHuge());
     }
 
     /** Adds at most one group, of the species that is furthest below what belongs here. */
@@ -402,11 +410,13 @@ public final class WildlifeSpawner
             boolean roams = species.biology().isHuge();
             List<Region> room = roams
                 ? around.regions
-                : around.regions.stream().filter(region -> room(level, region, species) - census.count(region.x, region.z, type) >= smallestGroup(around, species)).toList();
+                : around.regions.stream().filter(
+                    region -> region.distanceTo(player.position()) < farthest(area, species) && room(level, region, species) - census.count(region.x, region.z, type) >= smallestGroup(around, species))
+                    .toList();
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
-                Vec3 place = findPlace(level, region, species, arriving, area);
+                Vec3 place = findPlace(level, player, region, species, arriving, farthest(area, species));
                 if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
                     return;
             }
@@ -421,7 +431,7 @@ public final class WildlifeSpawner
      */
     private static boolean makeRoom(ServerLevel level, ServerPlayer player, Census census, Surroundings around, Guild guild, SettledArea area)
     {
-        int limit = area.limit(WildlifeConfig.maxPerPlayer(guild));
+        int limit = area.limit(guild, WildlifeConfig.maxPerPlayer(guild));
         int surplus = around.limits.keySet().stream().filter(species -> species.habitat().guild() == guild).mapToInt(species -> around.counts.get(species)).sum() - limit;
         if (surplus < 0)
             return true;
@@ -457,11 +467,17 @@ public final class WildlifeSpawner
     }
 
     @Nullable
-    private static Vec3 findPlace(ServerLevel level, Region region, WildSpecies species, boolean arriving, SettledArea area)
+    private static Vec3 findPlace(ServerLevel level, ServerPlayer player, Region region, WildSpecies species, boolean arriving, double farthest)
     {
         Habitat habitat = species.habitat();
         // Chosen among those where it lives: beside a lake, a small cave would hardly ever be drawn.
-        List<WaterSurvey.Column> columns = region.survey.suitable(habitat).stream().filter(column -> region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species)).toList();
+        List<WaterSurvey.Column> columns = region.survey.suitable(habitat).stream().filter(column -> region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species))
+            // Most of a region can be too far away, and each place tried there would be one less near the player.
+            .filter(column -> player.distanceToSqr(column.x() + 0.5, player.getY(), column.z() + 0.5) < Mth.square(farthest)).toList();
+        // Those that live on the ground need one they can reach. If there is none, no other place in this region will do either.
+        boolean onGround = species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING || species.biology().swimStyle() == SwimStyle.HOLDING;
+        if (onGround)
+            columns = columns.stream().filter(column -> column.depth() <= habitat.deepest()).toList();
         if (columns.isEmpty())
             return null;
         RandomSource random = level.random;
@@ -478,27 +494,22 @@ public final class WildlifeSpawner
             deepest = Math.min(deepest, SwimLevel.NIGHT_LAYER);
         }
         double below = Math.min(highest + random.nextDouble() * Math.max(0.0, deepest - highest), deepest);
-        if (species.biology().swimStyle() == SwimStyle.BURROWING || species.biology().swimStyle() == SwimStyle.WALKING || species.biology().swimStyle() == SwimStyle.HOLDING)
-        {
-            // Right above the ground, where it lives. The way down would take such a small animal minutes.
-            if (column.depth() > habitat.deepest())
-                return null;
+        // Right above the ground, where it lives. The way down would take such a small animal minutes.
+        if (onGround)
             below = column.depth() - 0.3;
-        }
         if (species.biology().swimStyle() == SwimStyle.FLOATING)
             below = AFLOAT;
         Vec3 place = new Vec3(column.x() + random.nextDouble(), column.surface() - below, column.z() + random.nextDouble());
         BlockPos pos = BlockPos.containing(place);
         // The chunk first: asking about a block in one that is not loaded would load it.
-        return level.isPositionEntityTicking(pos) && level.getFluidState(pos).is(FluidTags.WATER) && isUnnoticed(level, place, arriving, species.biology(), area) ? place : null;
+        return level.isPositionEntityTicking(pos) && level.getFluidState(pos).is(FluidTags.WATER) && isUnnoticed(level, place, arriving, species.biology(), farthest) ? place : null;
     }
 
     /** Whether a group can appear here without anyone seeing it happen, and near enough to be found. */
-    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving, FishBiology biology, SettledArea area)
+    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving, FishBiology biology, double farthest)
     {
         boolean huge = biology.isHuge();
         double nearest = arriving ? NEAREST_ON_ARRIVAL + (huge ? biology.typicalLength() / 100.0 : 0.0) : huge ? NEAREST_HUGE : NEAREST;
-        double farthest = huge ? area.farthestOfGiants() : area.farthest();
         List<ServerPlayer> watching = watching(level);
         return watching.stream().anyMatch(player -> player.getEyePosition().distanceTo(place) < farthest)
             && (arriving ? watching.stream().noneMatch(player -> player.getEyePosition().distanceTo(place) < nearest) : isOutOfSight(level, place, huge, nearest));

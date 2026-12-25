@@ -80,6 +80,7 @@ public final class WildlifeConfig
                 "Animals from buckets and spawn eggs, and those with a name, are never removed.", "",
                 "The limits in maxPerPlayer are meant for a width of 192 and are adapted to any other, so that the water always looks equally full:", "  128: a bit less than half as many animals",
                 "  192: exactly the numbers in maxPerPlayer", "  320: almost three times as many, which also costs the server almost three times as much",
+                "Small fish and bottom dwellers cannot be seen from afar. They settle within 64 blocks of you, and a larger area has no more of them.",
                 "You hardly see farther than the usual area under water, so a larger one is seldom worth it.", "",
                 "Animals beyond the simulation distance of the server would stand still. If that is lower than half of this width, the area",
                 "therefore shrinks to fit, and the limits with it. With a simulation distance of 5 chunks (80 blocks) it is 160 wide and holds",
@@ -104,15 +105,16 @@ public final class WildlifeConfig
             "0 is none, and 1 turns the runs off, so that there are always equally many.").defineInRange("salmonOutsideRuns", 0.25, 0.0, 1.0);
         builder.comment("The most animals of each group that settle around one player by themselves, if the area is 192 blocks wide (see areaSize).",
             "These are upper limits, not targets: how many really live in a water depends on its size. A pond has a few fish and never", "reaches them, a wide sea does.", "",
-            "All species of a group share its number. With small_fish = 65, a sea with herring, mackerel and anchovy has 65 of them together,",
-            "not 65 of each. The groups do not take places from each other. If there are more species than places, the rarest are missing.",
+            "All species of a group share its number. With small_fish_nearby = 150, a sea with herring, mackerel and anchovy has 150 of them together,",
+            "not 150 of each. The groups do not take places from each other. If there are more species than places, the rarest are missing.",
             "Players close together share the same animals, players far apart each have their own.", "",
             "Lower numbers save server time and make waters emptier. 0 turns a group off. What already swims there stays until you leave.", "",
-            "  small_fish: small and medium fish, up to about 40 cm, such as roach, perch and herring", "  large_fish: larger fish, and hunters that live in schools, such as tuna",
-            "  predator: fish that hunt others alone, such as pike", "  bottom_dweller: what lives on or in the ground, such as plaice", "  drifter: jellyfish and others that go with the current",
+            "  small_fish_nearby: small and medium fish, up to about 40 cm, such as roach, perch and herring, within 64 blocks",
+            "  large_fish: larger fish, and hunters that live in schools, such as tuna", "  predator: fish that hunt others alone, such as pike",
+            "  bottom_dweller_nearby: what lives on or in the ground, such as plaice, within 64 blocks", "  drifter: jellyfish and others that go with the current",
             "  giant: whales, whale sharks and other animals from about 5 m on", "  shark: large sharks").push("maxPerPlayer");
         for (Guild guild : Guild.values())
-            MAX_PER_PLAYER.put(guild, builder.defineInRange(guild.id(), guild.usualLimit(), 0, 400));
+            MAX_PER_PLAYER.put(guild, builder.defineInRange(guild.limitId(), guild.usualLimit(), 0, 400));
         builder.pop();
         builder.comment("Stop single vanilla mobs from spawning naturally, in every dimension. The rod then catches such a fish only where no fish of this mod lives.",
             "Mobs already in the world, spawn eggs, buckets, spawners and commands are not affected.").push("disableVanilla");

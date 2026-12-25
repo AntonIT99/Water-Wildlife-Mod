@@ -87,7 +87,7 @@ public final class Community
             // Small fish are what a water lives on, so one that could have some always does.
             if (present.isEmpty() && guild == Guild.SMALL_FISH)
                 ranked.stream().min(Comparator.comparingDouble(species -> rarity(seed, cellX, cellZ, kind, species))).ifPresent(present::add);
-            present = withRoom(present, guild.usualLimit());
+            present = withRoom(present, guild.roomForShoals());
 
             double total = 0.0;
             for (S species : present)
@@ -110,7 +110,7 @@ public final class Community
      * @param ranked
      *            those that come first are preferred
      * @param places
-     *            how many animals of the guild swim around a player
+     *            how many animals these shoals may come to
      */
     private static <S extends Inhabitant> List<S> withRoom(List<S> ranked, int places)
     {

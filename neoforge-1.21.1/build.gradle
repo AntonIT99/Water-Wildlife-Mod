@@ -9,6 +9,7 @@ apply from: rootProject.file('gradle/shared.gradle')
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 String mainModId = mod_id
+List<Integer> spawnSeeds = [1, 2, 3, 4]
 
 neoForge {
     version = platform_version
@@ -50,6 +51,18 @@ neoForge {
             // all, species, behaviour, cost or the names of tests, separated by commas (dev/GameTestSelection).
             systemProperty 'waterwildlife.gameTests', providers.gradleProperty("gameTests.${project.name}").orElse(providers.gradleProperty('gameTests')).getOrElse('all')
         }
+
+        // Dedicated servers with usual worlds that count what divers see and exit (dev/SpawnBenchmark, tools/spawns.py). One for each
+        // seed, so that they can run side by side.
+        spawnSeeds.each { seed ->
+            "spawnBenchmark$seed" {
+                server()
+                gameDirectory = file("run/benchmark/$seed")
+                programArgument '--nogui'
+                jvmArgument '-Xmx4G'
+                systemProperty 'waterwildlife.spawnBenchmark', 'result.json'
+            }
+        }
     }
 
     mods.maybeCreate(mainModId).sourceSet(sourceSets.main)
@@ -60,6 +73,23 @@ tasks.named('runGameTestServer') {
     def world = file('run/gametest/world')
     doFirst {
         world.deleteDir()
+    }
+}
+
+// The same worlds every time, so that two runs differ only in what was changed between them. Their land is kept, for making it takes
+// most of the time; animals and what the mod remembers are not.
+spawnSeeds.each { seed ->
+    tasks.named("runSpawnBenchmark$seed") {
+        def folder = file("run/benchmark/$seed")
+        doFirst {
+            new File(folder, 'result.json').delete()
+            new File(folder, 'world/entities').deleteDir()
+            new File(folder, 'world/playerdata').deleteDir()
+            new File(folder, 'world/data').listFiles()?.each { if (it.name.startsWith('waterwildlife')) it.delete() }
+            folder.mkdirs()
+            // Seven chunks are just enough for the area in which animals settle.
+            new File(folder, 'server.properties').text = "level-seed=$seed\ngenerate-structures=false\nonline-mode=false\nmax-tick-time=-1\nsync-chunk-writes=false\nserver-port=0\nview-distance=7\nsimulation-distance=7\n"
+        }
     }
 }
 

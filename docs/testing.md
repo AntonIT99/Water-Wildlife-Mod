@@ -25,6 +25,20 @@ cod. It fails if one of ours costs more than 1.5 cod, because a limit in millise
 December 2026 ours took 1.9 to 4.7 ms per tick and the cod 2.5 to 5.4 ms, depending on how busy the computer was and
 alike on both versions. The spawner's part stayed below 0.1 ms.
 
+## Counting what a diver sees
+
+```powershell
+python tools/spawns.py --name before
+```
+
+measures how full the waters of usual worlds look, without a client. It starts four servers side by side, each with a fixed seed and ten
+divers in ten kinds of water, and counts the animals around each while the diver waits and swims on: within 96, 48, 32 and 16 blocks, and
+those in plain sight. The first run makes the land and takes about six minutes, later ones three. Run it before and after a change to
+spawning, under two names, and put both side by side with `--compare before now`. It is no part of `check.py`: the numbers are to be judged,
+and differences below a quarter can be chance.
+
+`OccurrenceTest` covers what needs no world: that every species lives in a fair part of the waters that suit it.
+
 ## Playing with shaders
 
 For looking at the animals by hand. No test needs it, and the normal client stays without shaders.

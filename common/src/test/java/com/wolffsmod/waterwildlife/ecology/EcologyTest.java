@@ -168,9 +168,9 @@ class EcologyTest
         int river = Stock.of(1L, 0, 0, water(WaterKind.RIVER, 40, 3), Realms.MIXED, perch).get(PERCH);
         int lake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 100, 5), Realms.MIXED, perch).get(PERCH);
         int bigLake = Stock.of(1L, 0, 0, water(WaterKind.STILL, 256, 40), Realms.MIXED, perch).get(PERCH);
-        assertEquals(14, river);
+        assertEquals(21, river);
         assertTrue(lake > river);
-        assertEquals(31, bigLake);
+        assertEquals(47, bigLake);
     }
 
     @Test
@@ -183,8 +183,8 @@ class EcologyTest
             assertTrue(amount == 0 || amount == PERCH.habitat().minGroup());
             shoals += amount > 0 ? 1 : 0;
         }
-        // 8 columns of 16 blocks, 2 deep: 2.8 animals, 1.8 of them small fish, in shoals of 4.
-        assertEquals(0.46, shoals / 1000.0, 0.05);
+        // 8 columns of 16 blocks, 2 deep: 4.3 animals, 2.8 of them small fish, in shoals of 4.
+        assertEquals(0.69, shoals / 1000.0, 0.05);
     }
 
     @Test
@@ -199,8 +199,8 @@ class EcologyTest
     void noGuildTakesPlacesFromAnother()
     {
         Fish jellyfish = fish("jellyfish", Guild.DRIFTER, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(ROACH, 65, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), Guild::usualLimit));
-        assertEquals(Map.of(ROACH, 65, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
+        assertEquals(Map.of(ROACH, 150, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), Guild::usualLimit));
+        assertEquals(Map.of(ROACH, 150, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
@@ -251,7 +251,7 @@ class EcologyTest
                     {
                         List<Fish> together = community.keySet().stream().filter(fish -> fish.habitat().guild() == guild).toList();
                         int fewest = together.stream().mapToInt(fish -> fish.habitat().minGroup()).sum();
-                        assertTrue(together.size() <= 1 || fewest <= guild.usualLimit(), guild + " of " + kind + " at " + temperature + ": " + together);
+                        assertTrue(together.size() <= 1 || fewest <= guild.roomForShoals(), guild + " of " + kind + " at " + temperature + ": " + together);
                     }
                 }
             }
