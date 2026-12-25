@@ -31,8 +31,8 @@ alike on both versions. The spawner's part stayed below 0.1 ms.
 python tools/spawns.py --name before
 ```
 
-measures how full the waters of usual worlds look, without a client. It starts four servers side by side, each with a fixed seed and ten
-divers in ten kinds of water, and counts the animals around each while the diver waits and swims on: within 96, 48, 32 and 16 blocks, and
+measures how full the waters of usual worlds look, without a client. It starts four servers side by side, each with a fixed seed and a
+diver in each of 13 kinds of water, and counts the animals around each while the diver waits and swims on: within 96, 48, 32 and 16 blocks, and
 those in plain sight. The first run makes the land and takes about six minutes, later ones three. Run it before and after a change to
 spawning, under two names, and put both side by side with `--compare before now`. It is no part of `check.py`: the numbers are to be judged,
 and differences below a quarter can be chance.

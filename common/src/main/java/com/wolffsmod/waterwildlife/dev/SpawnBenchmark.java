@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceLocation;
@@ -49,7 +50,7 @@ public final class SpawnBenchmark
     /** The file for the result. Without it, nothing here ever runs. */
     @Nullable
     private static final String RESULT = System.getProperty("waterwildlife.spawnBenchmark");
-    private static final int PER_ROUND = 10;
+    private static final int PER_ROUND = 13;
     /** So far apart that no diver sees the animals of another. */
     private static final int APART = 700;
     private static final int SEARCHED = 9000;
@@ -64,16 +65,38 @@ public final class SpawnBenchmark
     private static final int[] DISTANCES = {16, 32, 48};
     private static final int MOST_ROUND_TICKS = 6000;
 
-    /** What is looked for: a name and the biomes that belong to it. */
-    private record Wanted(String name, List<String> biomes, List<String> beside)
-    {}
+    /** A lake is at least so deep in the middle, and so wide. */
+    private static final int LAKE_DEPTH = 4;
+    private static final int TO_THE_SHORE = 12;
+    private static final int TO_OTHER_WATERS = 40;
+
+    /** What is looked for: a name and the biomes that belong to it. No biome tells where a lake is, so the ground has to. */
+    private record Wanted(String name, List<String> biomes, List<String> beside, boolean isLake)
+    {
+        private Wanted(String name, List<String> biomes, List<String> beside)
+        {
+            this(name, biomes, beside, false);
+        }
+
+        private static Wanted lake(String name, String... biomes)
+        {
+            return new Wanted(name, List.of(biomes), List.of(), true);
+        }
+    }
 
     private static final List<Wanted> WANTED = List.of(new Wanted("river, cold", List.of("river"), List.of("taiga", "snowy_taiga", "old_growth_spruce_taiga", "old_growth_pine_taiga")),
         new Wanted("river, temperate", List.of("river"), List.of("plains", "forest", "birch_forest", "meadow", "dark_forest")),
         new Wanted("river, hot", List.of("river"), List.of("jungle", "sparse_jungle", "savanna", "desert", "bamboo_jungle")), new Wanted("swamp", List.of("swamp", "mangrove_swamp"), List.of()),
         new Wanted("coast", List.of("ocean", "lukewarm_ocean", "cold_ocean", "warm_ocean"), List.of("beach")), new Wanted("sea, cold", List.of("cold_ocean", "frozen_ocean"), List.of()),
         new Wanted("sea, temperate", List.of("ocean"), List.of()), new Wanted("sea, lukewarm", List.of("lukewarm_ocean"), List.of()), new Wanted("sea, warm", List.of("warm_ocean"), List.of()),
-        new Wanted("deep sea", List.of("deep_ocean", "deep_lukewarm_ocean", "deep_cold_ocean"), List.of()));
+        new Wanted("deep sea", List.of("deep_ocean", "deep_lukewarm_ocean", "deep_cold_ocean"), List.of()),
+        // Last, so that the places of the others stay the same. Not in snow, where lakes are frozen over and no diver gets in.
+        Wanted.lake("lake, cold", "taiga", "old_growth_spruce_taiga", "old_growth_pine_taiga"),
+        Wanted.lake("lake, temperate", "plains", "sunflower_plains", "forest", "flower_forest", "birch_forest", "dark_forest"),
+        Wanted.lake("lake, hot", "jungle", "sparse_jungle", "bamboo_jungle", "savanna", "desert"));
+
+    private static final List<String> OTHER_WATERS = List.of("river", "frozen_river", "beach", "snowy_beach", "stony_shore", "swamp", "mangrove_swamp", "ocean", "cold_ocean", "lukewarm_ocean",
+        "warm_ocean", "frozen_ocean", "deep_ocean", "deep_cold_ocean", "deep_lukewarm_ocean", "deep_frozen_ocean");
 
     private record Site(Wanted wanted, BlockPos pos)
     {}
@@ -205,7 +228,7 @@ public final class SpawnBenchmark
             for (int i = 0; i < 40000 && left > 0; i++)
             {
                 BlockPos pos = new BlockPos(random.nextInt(2 * SEARCHED) - SEARCHED, level.getSeaLevel() - 1, random.nextInt(2 * SEARCHED) - SEARCHED);
-                if (!is(level, pos, wanted.biomes) || !isBeside(level, pos, wanted.beside) || found.stream().anyMatch(site -> site.pos.closerThan(pos, APART)))
+                if (!is(level, pos, wanted.biomes) || !isBeside(level, pos, wanted.beside) || wanted.isLake && !isLake(level, pos) || found.stream().anyMatch(site -> site.pos.closerThan(pos, APART)))
                     continue;
                 found.add(new Site(wanted, pos));
                 left--;
@@ -223,6 +246,28 @@ public final class SpawnBenchmark
     private static boolean isBeside(ServerLevel level, BlockPos pos, List<String> biomes)
     {
         return biomes.isEmpty() || is(level, pos.east(32), biomes) || is(level, pos.west(32), biomes) || is(level, pos.north(32), biomes) || is(level, pos.south(32), biomes);
+    }
+
+    /** Whether the land will lie below the level of the sea here, with no river or sea near it. The world generator knows that without making the land. */
+    private static boolean isLake(ServerLevel level, BlockPos pos)
+    {
+        // A hollow without water ends below the level of the sea.
+        if (height(level, pos, Heightmap.Types.WORLD_SURFACE_WG) != level.getSeaLevel() || height(level, pos, Heightmap.Types.OCEAN_FLOOR_WG) > level.getSeaLevel() - LAKE_DEPTH)
+            return false;
+        int wet = 0;
+        for (Direction side : Direction.Plane.HORIZONTAL)
+        {
+            if (isBeside(level, pos.relative(side, TO_OTHER_WATERS - 32), OTHER_WATERS))
+                return false;
+            if (height(level, pos.relative(side, TO_THE_SHORE), Heightmap.Types.OCEAN_FLOOR_WG) < level.getSeaLevel() - 1)
+                wet++;
+        }
+        return wet >= 3;
+    }
+
+    private static int height(ServerLevel level, BlockPos pos, Heightmap.Types type)
+    {
+        return level.getChunkSource().getGenerator().getBaseHeight(pos.getX(), pos.getZ(), type, level, level.getChunkSource().randomState());
     }
 
     private static boolean is(ServerLevel level, BlockPos pos, List<String> biomes)

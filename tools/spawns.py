@@ -4,7 +4,7 @@
     python tools/spawns.py --name before        keeps them under a name
     python tools/spawns.py --compare before now only prints two that were measured, side by side
 
-Four worlds with fixed seeds run side by side, each with ten divers in ten kinds of water (dev/SpawnBenchmark). The first run makes their
+Four worlds with fixed seeds run side by side, each with a diver in each of 13 kinds of water (dev/SpawnBenchmark). The first run makes their
 land and takes about six minutes, later ones three. Animals move by chance, so differences below a quarter say nothing.
 
     around      within 96 blocks
@@ -66,7 +66,7 @@ def show(names):
                     lambda diver: sum(diver['belongs'].values()), lambda diver: sum(diver['counts'].values()))) + f'   {len(here)} divers')
     for name, divers in runs.items():
         settled = collections.Counter(species for diver in divers for species in diver['seenSpecies'])
-        print(f'\n{name}: {len(settled)} species seen by {len(divers)} divers, {average(divers, lambda diver: diver["millisPerTick"]):.1f} ms per tick for ten divers and their land,',
+        print(f'\n{name}: {len(settled)} species seen by {len(divers)} divers, {average(divers, lambda diver: diver["millisPerTick"]):.1f} ms per tick for these divers and their land,',
               f'{average(divers, lambda diver: diver["spawnerMicros"]):.0f} µs per round of the spawner')
 
 
