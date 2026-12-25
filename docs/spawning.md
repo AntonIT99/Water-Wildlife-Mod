@@ -55,7 +55,8 @@ Some seas exist only in their climate: the Arctic is never warm, and the Red Sea
 them if it lives in that climate, which `RealmsTest` checks. `Realm.key()` is what worlds save and what the seed is mixed
 with; it never changes, so when a realm is divided, its largest part keeps the key and its areas in existing worlds.
 
-`ecology/Realms` divides the world into areas of about `nativeRegionSize` blocks with irregular borders. In each, the
+`ecology/Realms` divides the world into areas of about `nativeRegionSize` blocks with irregular borders, which
+[follow the landscape](#borders-in-the-landscape). In each, the
 seed puts the realms in an order, once for rivers and lakes together, once for swamps, once for the sea and once for caves. So a river
 keeps its fish whatever land it crosses, while two swamps may differ. The first realm that has a species for the water is
 its own. Others help out only as long as it lacks a shoal of small fish or a predator, its neighbours (`Realm.isNear`)
@@ -65,6 +66,24 @@ Caves never borrow: their fish live nowhere else, and a cave needs no predator.
 The sea of an area is one on whose shores its land lies (`Realm.shores`), as far as one of them suits the climate. So a river of
 Europe flows into the eastern Atlantic, the Mediterranean or the Arctic, never onto a reef of the Indo-Pacific. This goes by the land that the
 seed wants: an operator who changes the rivers does not change the sea.
+
+### Borders in the landscape
+
+A region should end where the country changes, and not in the middle of a forest. So `world/Zones` asks the world generator whether
+each cell of 256×256 blocks is cold, temperate or warm (`ecology/Landscape`), without loading a chunk:
+
+- **Borders.** A cell belongs to the area whose middle is nearest, and a middle in another zone counts as 0.7 times `nativeRegionSize`
+  farther away. So borders are drawn to where zones meet, but no area is stretched beyond that.
+- **Size.** A quarter of the areas are leaders, and an area directly beside one in the same zone joins it. Leaders join nobody, so
+  there are no endless chains. Wide uniform country has large regions that way, and varied country small ones.
+- **Rivers and coasts.** Rivers and beaches count as the land around them, and so does the sea in cells with land in or next to them. Else
+  a river would often end in the sea of another continent, for vanilla has cold seas beside temperate plains. Coasts attract no
+  border themselves, because land and sea have different realms anyway.
+
+Measured on vanilla's terrain with the usual size of 1200: 76 % of the edges between zones are borders, instead of 24 % by chance, and
+about half of all borders lie on such an edge. The square root of a region's area is mostly 600 to 2300 blocks, and at most about 2800.
+The rest of the borders are in uniform country, where only a larger `nativeRegionSize` makes them fewer.
+`regionsFollowLandscape = false` turns all this off.
 
 Operators can look at a region and change it, wherever they stand or for a rectangle:
 
@@ -76,7 +95,7 @@ Operators can look at a region and change it, wherever they stand or for a recta
 /waterwildlife region reset
 ```
 
-Without corners, the command changes the whole area around. `inland`, `swamp`, `sea` or `cave` limits it to these waters; without
+Without corners, the command changes the whole area around, with those that joined it. `inland`, `swamp`, `sea` or `cave` limits it to these waters; without
 one, it covers all that suit the region. Fish that no longer belong there go at once, but not those that a player put there.
 The choice is by cells of 256×256 blocks, goes before the seed, and is saved in `data/waterwildlife_regions.dat` of each
 dimension (`world/ChosenRealms`).

@@ -1,34 +1,52 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import com.wolffsmod.waterwildlife.ecology.Landscape.Zone;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * Which part of the real world a water takes its species from, so that fish that never meet do not share a lake.
  *
  * <p>
  * The world is divided into areas with irregular borders. In each of them the seed puts the realms in an order,
- * separately for each of the {@link Waters}.
+ * separately for each of the {@link Waters}. Where the {@link Landscape} is known, the borders are drawn to where it changes, and
+ * neighbouring areas of one zone may join, so that wide uniform country has large regions and varied country small ones.
  *
  * @param areaSize
- *            how large the areas are on average, in blocks. With 0, every species lives wherever its habitat is
+ *            how large the areas are on average before they join, in blocks. With 0, every species lives wherever its habitat is
  * @param chosen
  *            what goes before the seed
+ * @param landscape
+ *            what the borders follow
  */
-public record Realms(long seed, int areaSize, Chosen chosen)
+public record Realms(long seed, int areaSize, Chosen chosen, Landscape landscape)
 {
-    public static final Realms MIXED = new Realms(0L, 0, Chosen.NOTHING);
+    public static final Realms MIXED = new Realms(0L, 0, Chosen.NOTHING, Landscape.UNKNOWN);
     /** A small fish of which fewer keep together would be too lonely as the only one in a water. */
     private static final int SMALLEST_SHOAL = 4;
     /** How far the middle of an area may lie from that of its square, as a part of the square's side. */
     private static final double JITTER = 0.35;
+    /**
+     * How much farther away an area of another zone counts, as a part of the square's side. So no area is stretched beyond that. In vanilla's
+     * worlds three of four places where zones meet are borders then. More would mostly add tiny regions, and needs a wider search.
+     */
+    private static final double OTHER_ZONE = 0.7;
+    /** In squares. Nothing farther off can be the nearest, even if all that is nearer lies in other zones. */
+    private static final int SEARCHED = 2;
+    /** The part of the areas that others beside them join. */
+    private static final double LEADERS = 0.25;
 
     /** Realms that someone has decided on for single cells of {@link Community#CELL_SIZE}. */
     @FunctionalInterface
@@ -41,10 +59,10 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         Realm at(int cellX, int cellZ, Waters waters);
     }
 
-    @FunctionalInterface
-    public interface CellConsumer
+    /** With borders that do not follow the landscape. */
+    public Realms(long seed, int areaSize, Chosen chosen)
     {
-        void accept(int cellX, int cellZ);
+        this(seed, areaSize, chosen, Landscape.UNKNOWN);
     }
 
     public boolean isMixed()
@@ -97,7 +115,7 @@ public record Realms(long seed, int areaSize, Chosen chosen)
      */
     private List<Realm> seaOrder(int cellX, int cellZ, double temperature, Collection<? extends Inhabitant> all)
     {
-        Realms seeded = new Realms(this.seed, this.areaSize, Chosen.NOTHING);
+        Realms seeded = new Realms(this.seed, this.areaSize, Chosen.NOTHING, this.landscape);
         double onLand = landBeside(temperature);
         List<Habitat> rivers = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(WaterKind.RIVER, onLand)).toList();
         Set<Realm> shores = settled(seeded.order(cellX, cellZ, Waters.INLAND), Waters.INLAND, onLand, rivers).stream().findFirst().map(Realm::shores).orElse(Set.of());
@@ -126,15 +144,42 @@ public record Realms(long seed, int areaSize, Chosen chosen)
             .toList();
     }
 
-    /** Goes through all cells that belong to the same area as this one. */
-    public void forEachCellOfArea(int cellX, int cellZ, CellConsumer consumer)
+    /**
+     * All cells of the same area as this one that hang together with it.
+     *
+     * @param most
+     *            stops when there are more, and returns one more than that
+     */
+    public Set<Cell> cellsAround(int cellX, int cellZ, int most)
     {
         Area area = area(cellX, cellZ);
-        int reach = 2 * this.areaSize / Community.CELL_SIZE + 1;
-        for (int x = cellX - reach; x <= cellX + reach; x++)
-            for (int z = cellZ - reach; z <= cellZ + reach; z++)
-                if (area(x, z).equals(area))
-                    consumer.accept(x, z);
+        Cell first = new Cell(cellX, cellZ);
+        Set<Cell> found = new LinkedHashSet<>(Set.of(first));
+        Set<Cell> beyond = new HashSet<>();
+        Deque<Cell> open = new ArrayDeque<>(List.of(first));
+        while (!open.isEmpty())
+        {
+            Cell cell = open.remove();
+            for (int x = cell.x - 1; x <= cell.x + 1; x++)
+            {
+                for (int z = cell.z - 1; z <= cell.z + 1; z++)
+                {
+                    Cell next = new Cell(x, z);
+                    if (found.contains(next) || beyond.contains(next))
+                        continue;
+                    if (!area(x, z).equals(area))
+                    {
+                        beyond.add(next);
+                        continue;
+                    }
+                    found.add(next);
+                    if (found.size() > most)
+                        return found;
+                    open.add(next);
+                }
+            }
+        }
+        return found;
     }
 
     /** Whether a species of the sea only comes into these inland waters. One that lives in lakes too is at home there. */
@@ -148,29 +193,95 @@ public record Realms(long seed, int areaSize, Chosen chosen)
         return habitat.guild() == Guild.SMALL_FISH && habitat.maxGroup() >= SMALLEST_SHOAL;
     }
 
+    /** Of {@link Community#CELL_SIZE}. */
+    public record Cell(int x, int z)
+    {}
+
     private record Area(int x, int z)
     {}
 
-    /** The area whose middle is nearest. Whole cells belong to one, so that no lake is cut in two more often than already. */
+    private record Candidate(Area area, double distance)
+    {}
+
+    /** Whole cells belong to one, so that no lake is cut in two more often than already. */
     private Area area(int cellX, int cellZ)
+    {
+        Area nearest = nearest(cellX, cellZ);
+        return isLeader(nearest) ? nearest : leaderBeside(nearest);
+    }
+
+    /** The area whose middle is nearest, where one in another zone counts as farther away. */
+    private Area nearest(int cellX, int cellZ)
     {
         double x = (cellX + 0.5) * Community.CELL_SIZE / this.areaSize;
         double z = (cellZ + 0.5) * Community.CELL_SIZE / this.areaSize;
-        Area nearest = null;
+        List<Candidate> candidates = new ArrayList<>();
+        for (int areaX = (int) Math.floor(x) - SEARCHED; areaX <= (int) Math.floor(x) + SEARCHED; areaX++)
+            for (int areaZ = (int) Math.floor(z) - SEARCHED; areaZ <= (int) Math.floor(z) + SEARCHED; areaZ++)
+                candidates.add(new Candidate(new Area(areaX, areaZ), Math.hypot(middleX(areaX, areaZ) - x, middleZ(areaX, areaZ) - z)));
+        candidates.sort(Comparator.comparingDouble(Candidate::distance));
+
+        Zone zone = this.landscape.at(cellX, cellZ);
+        Candidate best = candidates.get(0);
+        if (zone == null)
+            return best.area;
         double least = Double.MAX_VALUE;
-        for (int areaX = (int) Math.floor(x) - 1; areaX <= (int) Math.floor(x) + 1; areaX++)
+        for (Candidate candidate : candidates)
         {
-            for (int areaZ = (int) Math.floor(z) - 1; areaZ <= (int) Math.floor(z) + 1; areaZ++)
+            // Asking for a zone is what costs time, so not for those that could not win anyway.
+            if (candidate.distance >= least)
+                break;
+            Zone other = zone(candidate.area);
+            double distance = candidate.distance + (other == null || other == zone ? 0.0 : OTHER_ZONE);
+            if (distance < least)
             {
-                double distance = Math.hypot(middle("realm/x", areaX, areaX, areaZ) - x, middle("realm/z", areaZ, areaX, areaZ) - z);
-                if (distance < least)
-                {
-                    nearest = new Area(areaX, areaZ);
-                    least = distance;
-                }
+                best = candidate;
+                least = distance;
             }
         }
-        return nearest;
+        return best.area;
+    }
+
+    private boolean isLeader(Area area)
+    {
+        return SeedHash.of(this.seed, "realm/leader", area.x, area.z) < LEADERS;
+    }
+
+    /**
+     * The nearest leader next to an area and in its zone, or the area itself if there is none. Leaders themselves join nobody, so no chain of
+     * areas ever crosses half the world.
+     */
+    private Area leaderBeside(Area area)
+    {
+        Zone zone = zone(area);
+        if (zone == null)
+            return area;
+        double x = middleX(area.x, area.z);
+        double z = middleZ(area.x, area.z);
+        return Stream.of(new Area(area.x - 1, area.z), new Area(area.x + 1, area.z), new Area(area.x, area.z - 1), new Area(area.x, area.z + 1)).filter(other -> isLeader(other) && zone(other) == zone)
+            .min(Comparator.comparingDouble(other -> Math.hypot(middleX(other.x, other.z) - x, middleZ(other.x, other.z) - z))).orElse(area);
+    }
+
+    /** That of its middle. */
+    @Nullable
+    private Zone zone(Area area)
+    {
+        return this.landscape.at(cell(middleX(area.x, area.z)), cell(middleZ(area.x, area.z)));
+    }
+
+    private int cell(double middle)
+    {
+        return (int) Math.floor(middle * this.areaSize / Community.CELL_SIZE);
+    }
+
+    private double middleX(int areaX, int areaZ)
+    {
+        return middle("realm/x", areaX, areaX, areaZ);
+    }
+
+    private double middleZ(int areaX, int areaZ)
+    {
+        return middle("realm/z", areaZ, areaX, areaZ);
     }
 
     private double middle(String axis, int square, int areaX, int areaZ)

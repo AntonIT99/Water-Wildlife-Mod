@@ -10,7 +10,8 @@
 | `spawning.maxPerPlayer.<group>` | see effect | Most animals of one group that settle around one player by themselves in an area of the usual size: `small_fish` 65 (also medium ones, up to about 40 cm), `large_fish` 20, `predator` 13, `bottom_dweller` 20, `drifter` 8 (jellyfish), `giant` 7, `shark` 6. The species of a group share its number, so a lower one makes waters emptier but not poorer in species. `0` turns a group off. |
 | `spawning.additionalDimensions` | `[]` | Dimensions besides the Overworld where animals settle and bite, such as `["twilightforest:twilight_forest"]`. Elsewhere the rod catches what vanilla gives. Buckets and spawn eggs work in every dimension. |
 | `spawning.nativeRegions` | `true` | Every water takes its animals from one part of the real world, so that European and American fish do not share a lake. If `false`, all species that suit a water may live there together. |
-| `spawning.nativeRegionSize` | `1500` | How large the areas of one region are on average, in blocks. |
+| `spawning.nativeRegionSize` | `1200` | How large the areas of one region are on average, in blocks, before neighbouring ones join. |
+| `spawning.regionsFollowLandscape` | `true` | Regions end where cold, temperate and warm country meet if that is near, and neighbouring areas of one climate can join, so that uniform country has large regions and varied country small ones. If `false`, their borders lie anywhere. |
 | `spawning.salmonOutsideRuns` | `0.25` | How many salmon and beluga sturgeon rivers hold outside the three days of each moon in which they climb them, as a part of their usual number. `1` makes them the same all the time. |
 | `populations.enabled` | `true` | Waters remember what players take. If `false`, whatever is caught is simply replaced. |
 | `populations.fishPerVisibleFish` | `10` | How many animals live in a water for each one that swims there. The higher, the less a single catch matters. |

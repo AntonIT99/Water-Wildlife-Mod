@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
+import com.wolffsmod.waterwildlife.ecology.Landscape;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
@@ -90,6 +91,7 @@ public final class WildlifeSpawner
     private static final double TOLERATED_SURPLUS = 0.5;
 
     private final WaterSurveyor surveyor = new WaterSurveyor();
+    private final Zones zones = new Zones();
     private final Map<Long, Region> regions = new HashMap<>();
     private final Map<UUID, Visit> visits = new HashMap<>();
     private double averageMicros;
@@ -207,12 +209,12 @@ public final class WildlifeSpawner
      * @param looked
      *            when the water around was last looked at
      */
-    private record Region(int x, int z, WaterSurvey survey, WaterBody body, int realmSize, double outsideRuns, int moon, boolean settled, long looked,
+    private record Region(int x, int z, WaterSurvey survey, WaterBody body, int realmSize, boolean landscape, double outsideRuns, int moon, boolean settled, long looked,
         Map<WaterKind, Map<WildSpecies, Double>> communities, Map<WildSpecies, Integer> stock)
     {
         private Region lookedAt(long now)
         {
-            return new Region(this.x, this.z, this.survey, this.body, this.realmSize, this.outsideRuns, this.moon, this.settled, now, this.communities, this.stock);
+            return new Region(this.x, this.z, this.survey, this.body, this.realmSize, this.landscape, this.outsideRuns, this.moon, this.settled, now, this.communities, this.stock);
         }
 
         /** From the nearest edge, in blocks. 0 inside. */
@@ -231,12 +233,14 @@ public final class WildlifeSpawner
         WaterSurvey survey = this.surveyor.survey(level, x, z);
         Realms realms = realms(level);
         boolean settled = Dimensions.haveAnimals(level);
+        boolean landscape = WildlifeConfig.regionsFollowLandscape();
         double outsideRuns = WildlifeConfig.salmonOutsideRuns();
         int moon = level.getMoonPhase();
         long now = level.getGameTime();
         long key = ChunkPos.asLong(x, z);
         Region known = this.regions.get(key);
-        boolean isSame = known != null && known.survey == survey && known.realmSize == realms.areaSize() && known.outsideRuns == outsideRuns && known.moon == moon && known.settled == settled;
+        boolean isSame = known != null && known.survey == survey && known.realmSize == realms.areaSize() && known.landscape == landscape && known.outsideRuns == outsideRuns && known.moon == moon
+            && known.settled == settled;
         if (isSame && now >= known.looked && now - known.looked < LOOK_AROUND_TICKS)
             return known;
         WaterBody body = survey.columns().isEmpty() ? WaterBody.alone(x, z, survey) : body(level, x, z);
@@ -250,7 +254,7 @@ public final class WildlifeSpawner
             Map<WaterKind, Map<WildSpecies, Double>> communities = settled
                 ? Stock.communities(level.getSeed(), body, survey, run -> run.strength(moon, outsideRuns), realms, WildlifeEntities.species())
                 : Map.of();
-            region = new Region(x, z, survey, body, realms.areaSize(), outsideRuns, moon, settled, now, communities, Stock.of(level.getSeed(), x, z, survey, communities));
+            region = new Region(x, z, survey, body, realms.areaSize(), landscape, outsideRuns, moon, settled, now, communities, Stock.of(level.getSeed(), x, z, survey, communities));
         }
         if (this.regions.size() >= WaterSurveyor.MAX_REMEMBERED)
             this.regions.clear();
@@ -283,7 +287,11 @@ public final class WildlifeSpawner
 
     static Realms realms(ServerLevel level)
     {
-        return WildlifeConfig.nativeRegions() ? new Realms(level.getSeed(), WildlifeConfig.nativeRegionSize(), ChosenRealms.of(level)) : Realms.MIXED;
+        if (!WildlifeConfig.nativeRegions())
+            return Realms.MIXED;
+        Zones zones = of(level).zones;
+        Landscape landscape = WildlifeConfig.regionsFollowLandscape() ? (cellX, cellZ) -> zones.at(level, cellX, cellZ) : Landscape.UNKNOWN;
+        return new Realms(level.getSeed(), WildlifeConfig.nativeRegionSize(), ChosenRealms.of(level), landscape);
     }
 
     /** Which realms the waters around this place take their animals from, their own first. Empty if there is no water. */

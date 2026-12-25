@@ -52,7 +52,7 @@ final class WaterSurveyor
     /** Water no animal can live in, such as hot springs. */
     private static final TagKey<Biome> LIFELESS = TagKey.create(Registries.BIOME, WaterWildlife.id("lifeless"));
     /** Long, because water rarely changes, but not for ever, because players dig ponds. */
-    private static final int VALID_TICKS = 6000;
+    static final int VALID_TICKS = 6000;
     private static final int INCOMPLETE_VALID_TICKS = 60;
     static final int MAX_REMEMBERED = 512;
     private static final int DEEPEST_UNDER_ICE = 48;
@@ -132,13 +132,10 @@ final class WaterSurveyor
 
     /**
      * The temperatures of land and sea around a water. Every river biome but the frozen one has the
-     * same temperature, in a desert as in a taiga, so the water's own biome says nothing. This asks the
-     * world generator, which needs no chunks. It asks high up in the air, because at sea level under a
-     * hill it would hear of a cave, whose temperature has nothing to do with the land above.
+     * same temperature, in a desert as in a taiga, so the water's own biome says nothing.
      */
     static Climate climate(ServerLevel level, int centreX, int centreZ, long now)
     {
-        int inTheAir = QuartPos.fromBlock(level.getMaxBuildHeight() - 1);
         double land = 0.0;
         int landSamples = 0;
         double sea = 0.0;
@@ -151,11 +148,11 @@ final class WaterSurveyor
         {
             for (int z = -CLIMATE_RADIUS; z <= CLIMATE_RADIUS; z += CLIMATE_STEP)
             {
-                Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(centreX + x), inTheAir, QuartPos.fromBlock(centreZ + z));
+                Holder<Biome> biome = biome(level, centreX + x, centreZ + z);
                 double temperature = landTemperature(biome);
                 all += temperature;
                 samples++;
-                if (biome.is(BiomeTags.IS_OCEAN) || biome.is(ABOVE_DEEP_SEA))
+                if (isSea(biome))
                 {
                     // A dead sea says nothing about the living one beside it.
                     if (biome.is(LIFELESS))
@@ -181,8 +178,22 @@ final class WaterSurveyor
         return new Climate(landTemperature, seaSamples > 0 ? sea / seaSamples : Math.max(0.0, Math.min(landTemperature, 1.0)), salt, rivers, now + VALID_TICKS);
     }
 
+    /**
+     * This asks the world generator, which needs no chunks. It asks high up in the air, because at sea level under a
+     * hill it would hear of a cave, whose temperature has nothing to do with the land above.
+     */
+    static Holder<Biome> biome(ServerLevel level, int x, int z)
+    {
+        return level.getUncachedNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(level.getMaxBuildHeight() - 1), QuartPos.fromBlock(z));
+    }
+
+    static boolean isSea(Holder<Biome> biome)
+    {
+        return biome.is(BiomeTags.IS_OCEAN) || biome.is(ABOVE_DEEP_SEA);
+    }
+
     /** Mostly the biome's own, but some biomes have one that does not fit what they stand for. */
-    private static double landTemperature(Holder<Biome> biome)
+    static double landTemperature(Holder<Biome> biome)
     {
         if (biome.is(COLD_LAND))
             return 0.25;
@@ -199,7 +210,7 @@ final class WaterSurveyor
      * Vanilla's oceans, warm or cold, all have the same temperature as biomes, so tags tell them apart. Those of other
      * mods are recognised by the loaders' tags for hot and cold biomes, which our own include.
      */
-    private static double seaTemperature(Holder<Biome> biome)
+    static double seaTemperature(Holder<Biome> biome)
     {
         if (biome.is(FROZEN_SEA))
             return 0.0;

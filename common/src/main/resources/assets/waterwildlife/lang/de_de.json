@@ -26,6 +26,7 @@
   "commands.waterwildlife.region.nobody": "Für dieses Gewässer (%2$s) gibt es keine passenden Fische der Region %1$s. Dafür kommen: %3$s",
   "commands.waterwildlife.region.reset": "%1$s: wieder von der Welt bestimmt, in %2$s Feldern von 256×256 Blöcken",
   "commands.waterwildlife.region.set": "%1$s: jetzt %2$s, in %3$s Feldern von 256×256 Blöcken",
+  "commands.waterwildlife.region.area_too_large": "Die Region ringsum ist größer als %s Felder von 256×256 Blöcken: gib stattdessen zwei Ecken an",
   "commands.waterwildlife.region.too_large": "Höchstens %1$s Felder von 256×256 Blöcken auf einmal, nicht %2$s",
   "commands.waterwildlife.region.turned_off": "Regionen sind ausgeschaltet: siehe nativeRegions in der Konfiguration",
   "commands.waterwildlife.region.waters.cave": "Höhlen",

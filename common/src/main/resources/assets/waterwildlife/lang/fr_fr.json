@@ -26,6 +26,7 @@
   "commands.waterwildlife.region.nobody": "Aucun poisson de la région %1$s ne convient à cette eau (%2$s). À la place : %3$s",
   "commands.waterwildlife.region.reset": "%1$s : de nouveau selon le monde, sur %2$s carrés de 256×256 blocs",
   "commands.waterwildlife.region.set": "%1$s : maintenant %2$s, sur %3$s carrés de 256×256 blocs",
+  "commands.waterwildlife.region.area_too_large": "La région alentour dépasse %s carrés de 256×256 blocs : indiquez plutôt deux coins",
   "commands.waterwildlife.region.too_large": "Au plus %1$s carrés de 256×256 blocs à la fois, pas %2$s",
   "commands.waterwildlife.region.turned_off": "Les régions sont désactivées : voir nativeRegions dans la configuration",
   "commands.waterwildlife.region.waters.cave": "Grottes",

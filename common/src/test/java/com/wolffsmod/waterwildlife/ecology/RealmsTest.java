@@ -506,15 +506,70 @@ class RealmsTest
     @Test
     void anAreaIsWholeAndAboutAsLargeAsItShouldBe()
     {
-        Set<List<Integer>> area = new HashSet<>();
-        REALMS.forEachCellOfArea(5, 3, (x, z) -> area.add(List.of(x, z)));
-        assertTrue(area.contains(List.of(5, 3)));
+        Realms.Cell here = new Realms.Cell(5, 3);
+        Set<Realms.Cell> area = REALMS.cellsAround(5, 3, 1000);
+        assertTrue(area.contains(here));
         double blocks = Math.sqrt(area.size()) * Community.CELL_SIZE;
         assertTrue(blocks > SIZE * 0.6 && blocks < SIZE * 1.5, area.size() + " cells");
-        List<Integer> other = area.stream().filter(cell -> !cell.equals(List.of(5, 3))).findFirst().orElseThrow();
-        Set<List<Integer>> again = new HashSet<>();
-        REALMS.forEachCellOfArea(other.get(0), other.get(1), (x, z) -> again.add(List.of(x, z)));
-        assertEquals(area, again);
+        Realms.Cell other = area.stream().filter(cell -> !cell.equals(here)).findFirst().orElseThrow();
+        assertEquals(area, REALMS.cellsAround(other.x(), other.z(), 1000));
+        assertEquals(6, REALMS.cellsAround(5, 3, 5).size());
+    }
+
+    /** Taiga in the west and plains in the east, with a border that some areas would straddle by themselves. */
+    @Test
+    void regionsEndWhereTheLandscapeChanges()
+    {
+        int straddling = 0;
+        int before = 0;
+        for (long seed = 0; seed < 20; seed++)
+        {
+            for (int z = 0; z < 60; z++)
+            {
+                before += isBorder(new Realms(seed, SIZE, Realms.Chosen.NOTHING), z) ? 0 : 1;
+                straddling += isBorder(new Realms(seed, SIZE, Realms.Chosen.NOTHING, (cellX, cellZ) -> cellX < 0 ? Landscape.Zone.COLD : Landscape.Zone.TEMPERATE), z) ? 0 : 1;
+            }
+        }
+        assertTrue(straddling * 3 < before, straddling + " places without a border, and " + before + " by chance");
+    }
+
+    /** Whether cells on both sides of the line x = 0 belong to different areas. */
+    private static boolean isBorder(Realms realms, int z)
+    {
+        return !realms.cellsAround(-1, z, 1000).contains(new Realms.Cell(0, z));
+    }
+
+    /** A single area of another climate must not reach across half the world, however lonely it is. */
+    @Test
+    void theLandscapeStretchesNoRegionWithoutLimit()
+    {
+        for (long seed = 0; seed < 20; seed++)
+        {
+            Realms realms = new Realms(seed, SIZE, Realms.Chosen.NOTHING, (cellX, cellZ) -> Math.floorMod(cellX, 40) < 2 ? Landscape.Zone.WARM : Landscape.Zone.COLD);
+            for (int x = 0; x < 80; x += 7)
+                for (Realms.Cell cell : realms.cellsAround(x, 3, 1000))
+                    assertTrue(Math.hypot(cell.x() - x, cell.z() - 3) * Community.CELL_SIZE < SIZE * 6.0, cell::toString);
+        }
+    }
+
+    @Test
+    void uniformCountryHasLargerRegionsOfDifferentSizes()
+    {
+        Realms uniform = new Realms(7L, SIZE, Realms.Chosen.NOTHING, (cellX, cellZ) -> Landscape.Zone.TEMPERATE);
+        Set<Set<Realms.Cell>> joined = new HashSet<>();
+        Set<Set<Realms.Cell>> single = new HashSet<>();
+        for (int x = 0; x < 80; x += 2)
+        {
+            for (int z = 0; z < 80; z += 2)
+            {
+                joined.add(uniform.cellsAround(x, z, 1000));
+                single.add(REALMS.cellsAround(x, z, 1000));
+            }
+        }
+        assertTrue(joined.size() < single.size() * 0.7, joined.size() + " regions of " + single.size() + " areas");
+        int smallest = joined.stream().mapToInt(Set::size).min().orElseThrow();
+        int largest = joined.stream().mapToInt(Set::size).max().orElseThrow();
+        assertTrue(largest > 3 * smallest, "from " + smallest + " to " + largest + " cells");
     }
 
     /** The field guide names only the first one. */

@@ -26,6 +26,7 @@
   "commands.waterwildlife.region.nobody": "No fish of %1$s suit this water (%2$s), so these fill in: %3$s",
   "commands.waterwildlife.region.reset": "%1$s: the world decides again, in %2$s squares of 256×256 blocks",
   "commands.waterwildlife.region.set": "%1$s: now %2$s, in %3$s squares of 256×256 blocks",
+  "commands.waterwildlife.region.area_too_large": "The region around is larger than %s squares of 256×256 blocks: name two corners instead",
   "commands.waterwildlife.region.too_large": "At most %1$s squares of 256×256 blocks at once, not %2$s",
   "commands.waterwildlife.region.turned_off": "Regions are turned off: see nativeRegions in the config",
   "commands.waterwildlife.region.waters.cave": "Caves",

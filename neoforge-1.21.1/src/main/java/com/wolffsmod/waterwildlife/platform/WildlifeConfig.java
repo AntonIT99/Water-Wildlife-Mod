@@ -23,6 +23,7 @@ public final class WildlifeConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ADDITIONAL_DIMENSIONS;
     private static final ModConfigSpec.BooleanValue NATIVE_REGIONS;
     private static final ModConfigSpec.IntValue NATIVE_REGION_SIZE;
+    private static final ModConfigSpec.BooleanValue REGIONS_FOLLOW_LANDSCAPE;
     private static final ModConfigSpec.DoubleValue OUTSIDE_SALMON_RUNS;
 
     private static final ModConfigSpec.BooleanValue POPULATIONS_ENABLED;
@@ -93,8 +94,11 @@ public final class WildlifeConfig
             "If false, species from all over the world live together wherever water and climate suit them.").define("nativeRegions", true);
         NATIVE_REGION_SIZE = builder
             .comment("How large the areas are that share a part of the real world, in blocks on average. Swamps, seas, and rivers with lakes each have their own in every area.",
-                "Changing it changes which fish live where, in existing worlds too.")
-            .defineInRange("nativeRegionSize", 1500, 512, 100000);
+                "With regionsFollowLandscape, neighbouring areas can join, so many regions are larger than this.", "Changing it changes which fish live where, in existing worlds too.")
+            .defineInRange("nativeRegionSize", 1200, 512, 100000);
+        REGIONS_FOLLOW_LANDSCAPE = builder.comment("Let the regions end where cold, temperate and warm country meet if that is near, and let neighbouring areas of the same climate join,",
+            "so that wide uniform country has large regions and varied country small ones. If false, their borders lie anywhere.", "Changing it changes which fish live where, in existing worlds too.")
+            .define("regionsFollowLandscape", true);
         OUTSIDE_SALMON_RUNS = builder.comment("Salmon and a few others climb the rivers to spawn, for three days in each cycle of the moon: most between new moon and full moon,",
             "those that spawn in spring between full moon and new moon. This is the part of their usual number that is in rivers at other times.",
             "0 is none, and 1 turns the runs off, so that there are always equally many.").defineInRange("salmonOutsideRuns", 0.25, 0.0, 1.0);
@@ -226,6 +230,11 @@ public final class WildlifeConfig
     public static int nativeRegionSize()
     {
         return NATIVE_REGION_SIZE.get();
+    }
+
+    public static boolean regionsFollowLandscape()
+    {
+        return REGIONS_FOLLOW_LANDSCAPE.get();
     }
 
     /** The part of those that climb rivers to spawn which is there outside their run. */

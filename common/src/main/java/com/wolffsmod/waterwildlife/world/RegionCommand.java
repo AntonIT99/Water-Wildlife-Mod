@@ -6,10 +6,12 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
+import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.Waters;
 import org.jetbrains.annotations.Nullable;
 
@@ -31,6 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * {@code /waterwildlife region} tells which part of the real world the waters here take their fish from, and
@@ -42,11 +45,12 @@ public final class RegionCommand
     private static final String FROM = "from";
     private static final String TO = "to";
     /** A square of 80 kilometres, so that a mistyped number does not stop the server. */
-    private static final long MOST_CELLS = 100_000;
+    private static final int MOST_CELLS = 100_000;
     private static final SimpleCommandExceptionType TURNED_OFF = new SimpleCommandExceptionType(Component.translatable(KEY + "turned_off"));
     private static final SimpleCommandExceptionType NO_ANIMALS = new SimpleCommandExceptionType(Component.translatable(KEY + "no_animals"));
     private static final SimpleCommandExceptionType NO_WATER = new SimpleCommandExceptionType(Component.translatable(KEY + "no_water"));
     private static final Dynamic2CommandExceptionType TOO_LARGE = new Dynamic2CommandExceptionType((most, number) -> Component.translatable(KEY + "too_large", most, number));
+    private static final DynamicCommandExceptionType AREA_TOO_LARGE = new DynamicCommandExceptionType(most -> Component.translatable(KEY + "area_too_large", most));
 
     private RegionCommand()
     {}
@@ -132,9 +136,10 @@ public final class RegionCommand
     {
         requireRegions(source.getLevel());
         BlockPos pos = BlockPos.containing(source.getPosition());
-        Collection<Long> cells = new HashSet<>();
-        WildlifeSpawner.realms(source.getLevel()).forEachCellOfArea(cell(pos.getX()), cell(pos.getZ()), (x, z) -> cells.add(ChunkPos.asLong(x, z)));
-        return cells;
+        Set<Realms.Cell> cells = WildlifeSpawner.realms(source.getLevel()).cellsAround(cell(pos.getX()), cell(pos.getZ()), MOST_CELLS);
+        if (cells.size() > MOST_CELLS)
+            throw AREA_TOO_LARGE.create(MOST_CELLS);
+        return cells.stream().map(cell -> ChunkPos.asLong(cell.x(), cell.z())).collect(Collectors.toSet());
     }
 
     /** Every cell that the rectangle touches. */
