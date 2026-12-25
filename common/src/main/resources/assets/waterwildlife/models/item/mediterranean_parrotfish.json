@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/mediterranean_parrotfish"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/mediterranean_parrotfish_male"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/rock_cook"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/rock_cook_male"
+    }
+  ]
+}

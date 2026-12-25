@@ -42,7 +42,7 @@ YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["atlantic_halibut", "common_sole", "european_flounder", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_eagle_ray", "common_stingray", "giant_freshwater_stingray", "marbled_electric_ray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray"]
+RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_eagle_ray", "common_stingray", "giant_freshwater_stingray", "marbled_electric_ray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray", "undulate_ray", "spiny_butterfly_ray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
 FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "flying_gurnard": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60, "angelshark": 75,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,

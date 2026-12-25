@@ -1464,4 +1464,46 @@ class FishBiologyTest
         assertTrue(Species.NINESPINE_STICKLEBACK.isMale(4.0) && !Species.NINESPINE_STICKLEBACK.isMale(6.0));
         assertTrue(Species.FRESHWATER_BLENNY.isMale(12.0) && !Species.FRESHWATER_BLENNY.isMale(6.0));
     }
+
+    @Test
+    void fishOfAtlanticCoastsWeighWhatWasPublished()
+    {
+        assertEquals(0.03854, Species.CORKWING_WRASSE.massKilograms(15.0), 0.00077);
+        assertEquals(0.01801, Species.GOLDSINNY_WRASSE.massKilograms(11.5), 0.00036);
+        assertEquals(0.01562, Species.ROCK_COOK.massKilograms(12.0), 0.00031);
+        assertEquals(0.20279, Species.POUTING.massKilograms(27.0), 0.00406);
+        assertEquals(1.90163, Species.SAITHE.massKilograms(60.0), 0.03803);
+        assertEquals(4.68999, Species.LING.massKilograms(95.0), 0.09380);
+        assertEquals(0.01372, Species.ROCK_GUNNEL.massKilograms(16.0), 0.00027);
+        assertEquals(0.01328, Species.SHANNY.massKilograms(11.0), 0.00027);
+        assertEquals(0.01849, Species.LONG_SPINED_SEA_SCORPION.massKilograms(12.0), 0.00037);
+    }
+
+    @Test
+    void moreFishOfTheMediterraneanWeighWhatWasPublished()
+    {
+        assertEquals(0.35910, Species.MEDITERRANEAN_PARROTFISH.massKilograms(30.0), 0.00718);
+        assertEquals(0.01721, Species.BROWN_COMBER.massKilograms(11.0), 0.00034);
+        assertEquals(0.00573, Species.PEACOCK_BLENNY.massKilograms(8.0), 0.00011);
+        assertEquals(0.00127, Species.RED_BLACK_TRIPLEFIN.massKilograms(5.8), 0.00003);
+        assertEquals(0.01652, Species.BLACK_GOBY.massKilograms(11.5), 0.00033);
+        assertEquals(0.00984, Species.LONGSPINE_SNIPEFISH.massKilograms(12.0), 0.00020);
+        assertEquals(0.25112, Species.DERBIO.massKilograms(32.0), 0.00502);
+        assertEquals(0.11534, Species.ATLANTIC_HORSE_MACKEREL.massKilograms(25.0), 0.00231);
+        assertEquals(0.68574, Species.SHI_DRUM.massKilograms(40.0), 0.01371);
+        assertEquals(0.02629, Species.RED_BANDFISH.massKilograms(38.0), 0.00053);
+    }
+
+    @Test
+    void sharksAndRaysOfFrenchCoastsWeighWhatWasPublished()
+    {
+        assertEquals(4.97972, Species.NURSEHOUND.massKilograms(105.0), 0.09959);
+        assertEquals(2.69665, Species.STARRY_SMOOTH_HOUND.massKilograms(95.0), 0.05393);
+        assertEquals(13.89395, Species.TOPE_SHARK.massKilograms(145.0), 0.27788);
+        assertEquals(81.20573, Species.BLUNTNOSE_SIXGILL_SHARK.massKilograms(300.0), 1.62411);
+        assertEquals(113.83378, Species.PORBEAGLE.massKilograms(210.0), 2.27668);
+        assertEquals(129.65734, Species.SMOOTH_HAMMERHEAD.massKilograms(270.0), 2.59315);
+        assertEquals(2.81527, Species.UNDULATE_RAY.massKilograms(48.0), 0.05631);
+        assertEquals(13.96424, Species.SPINY_BUTTERFLY_RAY.massKilograms(120.0), 0.27928);
+    }
 }

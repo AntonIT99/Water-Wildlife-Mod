@@ -1703,4 +1703,55 @@ class EcologyTest
         assertTrue(Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
         assertFalse(Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) || Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
     }
+
+    @Test
+    void fishOfTheFrenchAtlanticKeepToTheirWaters()
+    {
+        for (Habitat rocks : List.of(Species.CORKWING_WRASSE_HABITAT, Species.GOLDSINNY_WRASSE_HABITAT, Species.SHANNY_HABITAT))
+        {
+            assertTrue(rocks.accepts(WaterKind.COAST, 0.5, 1000) && rocks.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(rocks.accepts(WaterKind.COAST, 0.25, 1000) || rocks.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+        for (Habitat cool : List.of(Species.ROCK_COOK_HABITAT, Species.POUTING_HABITAT, Species.SAITHE_HABITAT, Species.ROCK_GUNNEL_HABITAT, Species.LONG_SPINED_SEA_SCORPION_HABITAT))
+        {
+            assertTrue(cool.accepts(WaterKind.COAST, 0.5, 1000));
+            assertFalse(cool.accepts(WaterKind.COAST, 0.75, 1000));
+        }
+        assertTrue(Species.LING_HABITAT.accepts(WaterKind.DEEP_SEA, 0.25, 1000));
+        assertFalse(Species.LING_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) || Species.LING_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+    }
+
+    @Test
+    void moreFishOfTheMediterraneanKeepToTheirWaters()
+    {
+        for (Habitat coast : List.of(Species.MEDITERRANEAN_PARROTFISH_HABITAT, Species.BROWN_COMBER_HABITAT, Species.PEACOCK_BLENNY_HABITAT, Species.RED_BLACK_TRIPLEFIN_HABITAT,
+            Species.SHI_DRUM_HABITAT, Species.DERBIO_HABITAT))
+        {
+            assertTrue(coast.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(coast.accepts(WaterKind.COAST, 0.5, 1000) || coast.accepts(WaterKind.COAST, 1.0, 1000) || coast.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        }
+        for (Habitat wide : List.of(Species.BLACK_GOBY_HABITAT, Species.ATLANTIC_HORSE_MACKEREL_HABITAT, Species.RED_BANDFISH_HABITAT))
+        {
+            assertTrue(wide.accepts(WaterKind.SEA, 0.5, 1000) && wide.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(wide.accepts(WaterKind.SEA, 0.25, 1000) || wide.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+        assertTrue(Species.LONGSPINE_SNIPEFISH_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        assertFalse(Species.LONGSPINE_SNIPEFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
+    }
+
+    @Test
+    void sharksAndRaysOfFrenchCoastsKeepToTheirWaters()
+    {
+        for (Habitat wide : List.of(Species.NURSEHOUND_HABITAT, Species.STARRY_SMOOTH_HOUND_HABITAT, Species.TOPE_SHARK_HABITAT, Species.SMOOTH_HAMMERHEAD_HABITAT, Species.UNDULATE_RAY_HABITAT))
+        {
+            assertTrue(wide.accepts(WaterKind.SEA, 0.5, 1000) && wide.accepts(WaterKind.SEA, 0.75, 1000));
+            assertFalse(wide.accepts(WaterKind.SEA, 0.25, 1000) || wide.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+        assertTrue(Species.PORBEAGLE_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && Species.PORBEAGLE_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+        assertFalse(Species.PORBEAGLE_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertTrue(Species.SPINY_BUTTERFLY_RAY_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(Species.SPINY_BUTTERFLY_RAY_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(Species.BLUNTNOSE_SIXGILL_SHARK_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        assertFalse(Species.BLUNTNOSE_SIXGILL_SHARK_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+    }
 }

@@ -50,12 +50,14 @@ final class Portrait
     /** How far the snout of a ray lies ahead of the point it turns about, and the tip of its tail behind it, as a multiple of the width of its disc. */
     private static final double RAY_SNOUT = 0.7;
     private static final double RAY_TAIL = 1.2;
-    /** Those with a longer tail, by their Latin names. */
-    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6);
+    /** Those with a longer tail, or a mere stub of one, by their Latin names. */
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6, "Gymnura altavela", 0.35);
     /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
     private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
     /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
     private static final Map<String, Double> SAILS = Map.of("Callionymus lyra", 0.55);
+    /** The same for a fin that rises as high in both sexes. */
+    private static final Map<String, Double> CRESTS = Map.of("Gobius niger", 0.45);
     /** The same for antennae so long that they would lie over the text of the other page. */
     private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4);
     /** The span of a crab whose legs reach out much further than those of others, as a multiple of the width of its shell. */
@@ -302,7 +304,8 @@ final class Portrait
     /** What of the picture stands above the body itself, in blocks. */
     private static double rising(WildAnimal fish)
     {
-        double sail = fish.isMale() ? SAILS.getOrDefault(fish.biology().scientificName(), 0.0) : 0.0;
+        double crest = CRESTS.getOrDefault(fish.biology().scientificName(), 0.0);
+        double sail = fish.isMale() ? SAILS.getOrDefault(fish.biology().scientificName(), crest) : crest;
         return Math.max(0.0, sail * fish.lengthInBlocks() - fish.getBbHeight());
     }
 

@@ -565,6 +565,33 @@
 | Rock bass, *Ambloplites rupestris* | Rivers and lakes of cold and temperate climates in eastern North America, at rocks and plants, down to 21 blocks | 6–27 cm, rarely to 43, mostly around 16 | Groups of up to 4 near cover, most active at dusk and dawn. Hunts small fish |
 | Sterlet, *Acipenser ruthenus* | Large rivers of cold and temperate climates in Europe and Siberia, down to 20 blocks | 18–90 cm, rarely to 125, mostly around 45 | One to four near the bottom, day and night; scarce |
 | Western tubenose goby, *Proterorhinus semilunaris* | Lakes, ponds, swamps and slow rivers of temperate climates in Europe, between plants and stones, down to 5 blocks | 2.5–9 cm, mostly around 6 | One to three, lying on the bottom, day and night |
+| Corkwing wrasse, *Symphodus melops* | Coasts of temperate and lukewarm oceans, at rocks with seaweed | 6–25 cm, rarely to 28, mostly around 15 | Groups of 2–5 near the bottom by day, males from 16 cm alone in bright dress; rests at night |
+| Goldsinny wrasse, *Ctenolabrus rupestris* | Coasts and shallow seas of temperate and lukewarm oceans, at rocks | 5–18 cm, mostly around 12 | Groups of 2–5 near the bottom by day; rests at night |
+| Rock cook, *Centrolabrus exoletus* | Coasts of temperate oceans, at rocks with seaweed | 5–16 cm, rarely to 23, mostly around 12 | Groups of 3–6 near the bottom by day, males from 13 cm with blue streaks, cleans larger fish; rests at night |
+| Pouting or bib, *Trisopterus luscus* | Coasts and seas of temperate oceans, at rocks and over sand | 10–38 cm, rarely to 46, mostly around 27 | Shoals of 4–10 near the bottom, day and night |
+| Saithe or coalfish, *Pollachius virens* | Seas of cold and temperate oceans | 20–110 cm, rarely to 130, mostly around 60 | Shoals of 3–8 in mid water by day; rests at night |
+| Ling, *Molva molva* | Seas and deep seas of cold and temperate oceans, at rocks | 35–160 cm, rarely to 200, mostly around 95 | Alone near the bottom; hunts at night |
+| Rock gunnel or butterfish, *Pholis gunnellus* | Coasts of cold and temperate oceans, among stones and seaweed | 7–25 cm, mostly around 16 | Alone or in pairs on the bottom, day and night |
+| Shanny, *Lipophrys pholis* | Rocky coasts of temperate and lukewarm oceans | 4–17 cm, mostly around 11 | Alone or in pairs on the bottom by day, breeding males from 13 cm black; rests at night |
+| Long-spined sea scorpion, *Taurulus bubalis* | Coasts of cold and temperate oceans, among rocks and seaweed | 5–17 cm, rarely to 25, mostly around 12 | Alone on the bottom, in wait for prey day and night |
+| Mediterranean parrotfish, *Sparisoma cretense* | Coasts and seas of lukewarm oceans, at rocks and seagrass | 10–50 cm, mostly around 30 | Groups of 3–6 near the bottom by day, females red, males from 34 cm grey; rests at night |
+| Brown comber, *Serranus hepatus* | Coasts and seas of lukewarm oceans, over sand, seagrass and rocks | 4–17 cm, rarely to 25, mostly around 11 | Alone or in pairs near the bottom by day; rests at night |
+| Peacock blenny, *Salaria pavo* | Coasts and river mouths of lukewarm oceans, at rocks and seagrass | 3–14 cm, mostly around 8 | One to three on the bottom by day, males from 9.5 cm with a crest; rests at night |
+| Red-black triplefin, *Tripterygion tripteronotum* | Coasts of lukewarm oceans, on rocks | 2.5–8 cm, mostly around 6 | One to three on the bottom by day, males from 6.3 cm red with a black head; rests at night |
+| Black goby, *Gobius niger* | Coasts and river mouths of temperate and lukewarm oceans, over sand and mud | 4–18 cm, rarely to 25, mostly around 12 | One to three on the bottom by day; rests at night |
+| Longspine snipefish, *Macroramphosus scolopax* | Seas and deep seas of lukewarm oceans | 5–18 cm, rarely to 23, mostly around 12 | Shoals of 6–14 near the bottom, day and night |
+| Derbio, *Trachinotus ovatus* | Coasts and seas of lukewarm oceans | 10–55 cm, rarely to 70, mostly around 32 | Shoals of 5–12 in mid water by day; rests at night |
+| Atlantic horse mackerel, *Trachurus trachurus* | Seas of temperate and lukewarm oceans | 10–45 cm, rarely to 70, mostly around 25 | Schools of 8–20 in mid water, day and night |
+| Shi drum, *Umbrina cirrosa* | Coasts and seas of lukewarm oceans, over sand and at rocks | 15–75 cm, rarely to 104, mostly around 40 | Groups of 2–5 near the bottom, day and night |
+| Red bandfish, *Cepola macrophthalma* | Seas and deep seas of temperate and lukewarm oceans, over mud and sand | 15–60 cm, rarely to 80, mostly around 38 | Colonies of 3–6, each upright in its burrow, day and night |
+| Nursehound, *Scyliorhinus stellaris* | Coasts and seas of temperate and lukewarm oceans, at rocks and seaweed | 30–140 cm, rarely to 170, mostly around 105 | Alone near the bottom, active at night; rests on the ground by day |
+| Starry smooth-hound, *Mustelus asterias* | Coasts and seas of temperate and lukewarm oceans, over sand and gravel | 30–130 cm, rarely to 154, mostly around 95 | Groups of 2–4 near the bottom, active at night; rests by day |
+| Tope shark, *Galeorhinus galeus* | Coasts, seas and deep seas of temperate and lukewarm oceans | 40–175 cm, rarely to 195, mostly around 145 | One to three near the bottom, day and night; hunts fish |
+| Bluntnose sixgill shark, *Hexanchus griseus* | Deep seas of all but frozen oceans | 80–480 cm, rarely to 600, mostly around 300 | Alone in the depths, day and night; hunts fish |
+| Porbeagle, *Lamna nasus* | Seas and deep seas of cold and temperate oceans | 80–290 cm, rarely to 350, mostly around 210 | Alone in mid water, never rests; hunts fish |
+| Smooth hammerhead, *Sphyrna zygaena* | Coasts, seas and deep seas of temperate and lukewarm oceans | 100–370 cm, rarely to 500, mostly around 270 | Alone in mid water, never rests; hunts fish |
+| Undulate ray, *Raja undulata* | Coasts and seas of temperate and lukewarm oceans, over sand | 15–62 cm wide, mostly around 48 | Alone on the bottom, active at night |
+| Spiny butterfly ray, *Gymnura altavela* | Coasts and seas of lukewarm and warm oceans, over sand | 40–180 cm wide, rarely to 220, mostly around 120 | Alone on the bottom, day and night; its spine is venomous |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

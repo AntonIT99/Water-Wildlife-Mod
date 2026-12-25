@@ -578,6 +578,33 @@ machines: just vanilla waters that feel alive.
 | Rock bass, *Ambloplites rupestris* | Clear rivers and lakes of eastern North America, near rocks | 6–27 cm |
 | Sterlet, *Acipenser ruthenus* | Large rivers of Europe and Siberia, near the bottom | 18–90 cm |
 | Western tubenose goby, *Proterorhinus semilunaris* | Weedy lakes and slow rivers of Europe, on the bottom | 2.5–9 cm |
+| Corkwing wrasse, *Symphodus melops* | Temperate and lukewarm rocky coasts with seaweed | 6–28 cm |
+| Goldsinny wrasse, *Ctenolabrus rupestris* | Temperate and lukewarm rocky coasts | 5–18 cm |
+| Rock cook, *Centrolabrus exoletus* | Temperate rocky coasts with seaweed; cleans larger fish | 5–23 cm |
+| Pouting or bib, *Trisopterus luscus* | Temperate seas, at rocks and wrecks | 10–46 cm |
+| Saithe or coalfish, *Pollachius virens* | Cold and temperate seas | 20–130 cm |
+| Ling, *Molva molva* | Cold and temperate seas and deep seas, at rocks | 35–200 cm |
+| Rock gunnel or butterfish, *Pholis gunnellus* | Cold and temperate coasts, among stones and seaweed | 7–25 cm |
+| Shanny, *Lipophrys pholis* | Temperate and lukewarm rocky coasts | 4–17 cm |
+| Long-spined sea scorpion, *Taurulus bubalis* | Cold and temperate rocky coasts | 5–25 cm |
+| Mediterranean parrotfish, *Sparisoma cretense* | Lukewarm rocky coasts and seagrass | 10–50 cm |
+| Brown comber, *Serranus hepatus* | Lukewarm coasts and seas | 4–25 cm |
+| Peacock blenny, *Salaria pavo* | Shallow lukewarm coasts and river mouths | 3–14 cm |
+| Red-black triplefin, *Tripterygion tripteronotum* | Lukewarm rocky coasts | 2.5–8 cm |
+| Black goby, *Gobius niger* | Temperate and lukewarm coasts and river mouths, over sand and mud | 4–25 cm |
+| Longspine snipefish, *Macroramphosus scolopax* | Lukewarm seas and deep seas | 5–23 cm |
+| Derbio, *Trachinotus ovatus* | Lukewarm coasts and seas | 10–70 cm |
+| Atlantic horse mackerel, *Trachurus trachurus* | Temperate and lukewarm seas | 10–70 cm |
+| Shi drum, *Umbrina cirrosa* | Lukewarm coasts and seas, also in river mouths | 15–104 cm |
+| Red bandfish, *Cepola macrophthalma* | Temperate and lukewarm seas, in burrows in mud and sand | 15–80 cm |
+| Nursehound, *Scyliorhinus stellaris* | Temperate and lukewarm rocky coasts | 30–170 cm |
+| Starry smooth-hound, *Mustelus asterias* | Temperate and lukewarm coasts and seas, over sand | 30–154 cm |
+| Tope shark, *Galeorhinus galeus* | Temperate and lukewarm seas | 40–195 cm |
+| Bluntnose sixgill shark, *Hexanchus griseus* | Deep seas | 80–600 cm |
+| Porbeagle, *Lamna nasus* | Cold and temperate seas | 80–350 cm |
+| Smooth hammerhead, *Sphyrna zygaena* | Temperate and lukewarm seas | 100–500 cm |
+| Undulate ray, *Raja undulata* | Temperate and lukewarm coasts, over sand | 15–62 cm wide |
+| Spiny butterfly ray, *Gymnura altavela* | Lukewarm and warm coasts, over sand | 40–220 cm wide |
 
 More are on the way.
 

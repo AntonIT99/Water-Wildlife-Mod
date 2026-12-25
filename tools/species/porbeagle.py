@@ -1,0 +1,755 @@
+"""Porbeagle (Lamna nasus): model, texture and animations.
+
+    python tools/species/porbeagle.py            writes the three asset files
+    python tools/species/porbeagle.py --layout   writes a texture that shows the layout instead
+
+An adult of 220 cm total length at real size: 16 units to the block, so 35.2 units from the snout to the tip of
+the upper tail lobe. Places are shares of that length: `d` behind the tip of the snout, `y` above the axis of the body, the
+line from the snout to the pit before the tail fin. Heights and places are measured on photographs of landed animals from
+the side, with a little less depth than there, because a body without water below it sags.
+"""
+import argparse
+
+import numpy as np
+
+import animkit
+import paintkit
+from meshkit import ASSETS, Loft, Mesh, Model, Profile, write_json
+from paintkit import mix, noise, ramp, step
+
+NAME = "porbeagle"
+WIDTH, HEIGHT = 512, 256
+DENSITY = 12.4  # texels per unit
+EYE_DENSITY = 28
+TOOTH_DENSITY = 28
+LENGTH = 35.2
+AXIS = 0.1062  # height of the axis of the body above the ground
+
+
+def z(d):
+    return (d - 0.5) * LENGTH
+
+
+# Outline of head, trunk and the flesh of the tail: height of back and belly, half width with the keels.
+OUTLINE = Profile(("top", "bot", "w"), [(d, AXIS + top, AXIS + bot, w) for d, top, bot, w in [
+    (0.000, 0.0018, -0.0030, 0.0028),
+    (0.007, 0.0062, -0.0074, 0.0080),
+    (0.022, 0.0145, -0.0155, 0.0170),
+    (0.042, 0.0255, -0.0245, 0.0275),
+    (0.058, 0.0335, -0.0325, 0.0360),
+    (0.084, 0.0455, -0.0540, 0.0475),
+    (0.110, 0.0570, -0.0655, 0.0560),
+    (0.150, 0.0745, -0.0800, 0.0700),
+    (0.195, 0.0910, -0.0910, 0.0810),
+    (0.250, 0.1050, -0.0985, 0.0890),
+    (0.315, 0.1130, -0.1005, 0.0915),
+    (0.395, 0.1105, -0.0950, 0.0870),
+    (0.490, 0.0935, -0.0780, 0.0720),
+    (0.575, 0.0715, -0.0570, 0.0530),
+    (0.655, 0.0510, -0.0395, 0.0380),
+    (0.725, 0.0345, -0.0265, 0.0275),
+    (0.782, 0.0220, -0.0180, 0.0265),
+    (0.835, 0.0115, -0.0120, 0.0290),  # the pit before the tail fin, where the keels are broadest
+    (0.862, 0.0120, -0.0110, 0.0220),
+    (0.890, 0.0020, -0.0010, 0.0010),
+]])
+STATIONS = np.array(OUTLINE.at)
+LIP, HINGE, NECK, FRONT, REAR, TAIL = 4, 6, 8, 12, 15, 17
+JOINTS = tuple(STATIONS[i] for i in (NECK, FRONT, REAR, TAIL))  # head | body | rear | tail | tail fin
+# Cross-sections: for the seven points between the middle of the back and the middle of the belly, the share of the
+# half width and of the depth below the back. The snout is a cone, the stalk of the tail flat with a sharp keel on each side.
+SNOUT_SHAPE = [(0.41, 0.045), (0.75, 0.180), (0.96, 0.37), (1.00, 0.56), (0.88, 0.77), (0.63, 0.915), (0.32, 0.982)]
+HEAD_SHAPE = [(0.40, 0.032), (0.74, 0.150), (0.95, 0.35), (1.00, 0.55), (0.91, 0.75), (0.68, 0.900), (0.36, 0.980)]
+BODY_SHAPE = [(0.39, 0.032), (0.73, 0.140), (0.94, 0.31), (1.00, 0.51), (0.93, 0.71), (0.72, 0.870), (0.39, 0.968)]
+STALK_SHAPE = [(0.23, 0.060), (0.41, 0.220), (0.53, 0.41), (1.00, 0.51), (0.53, 0.61), (0.40, 0.790), (0.22, 0.940)]
+ROOT_SHAPE = [(0.17, 0.080), (0.30, 0.230), (0.41, 0.41), (1.00, 0.51), (0.41, 0.60), (0.29, 0.780), (0.16, 0.920)]
+SHAPES = [(0.020, SNOUT_SHAPE), (0.100, HEAD_SHAPE), (0.190, HEAD_SHAPE), (0.320, BODY_SHAPE), (0.500, BODY_SHAPE), (0.835, STALK_SHAPE), (0.862, ROOT_SHAPE)]
+POINTS = 9
+WIDEST = 4
+CORNER = 5
+# The edges of the mouth, a deep U, from the middle of the front to the corner: x and y, and how far back.
+# The jaws nearly close; the teeth of the lower one stay visible, as they do in living animals.
+UPPER_LIP = [(0.0, -0.0325, 0.0580), (0.0135, -0.0322, 0.0600), (0.0260, -0.0312, 0.0670), (0.0355, -0.0302, 0.0780), (0.0430, -0.0315, 0.0925), (0.0492, -0.0390, 0.1100)]
+LOWER_LIP = [(0.0, -0.0378, 0.0615), (0.0128, -0.0374, 0.0635), (0.0247, -0.0362, 0.0700), (0.0350, -0.0348, 0.0800), (0.0430, -0.0355, 0.0940), (0.0492, -0.0390, 0.1100)]
+# How far points of the rings beside the mouth lie behind their station.
+BENT = {LIP - 1: (0, 0, 0, 0, 0.004, 0.012, 0.006, 0.0010, 0), LIP: (0, 0, 0.001, 0.004, 0.012, 0, 0, 0, 0), LIP + 1: (0, 0, 0, 0.002, 0.005, 0, 0.005, 0.0015, 0)}
+
+
+def top(d):
+    return OUTLINE("top", d)
+
+
+def bot(d):
+    return OUTLINE("bot", d)
+
+
+def shape_at(d):
+    """The cross-section passes gradually from snout to head, trunk, stalk and tail fin."""
+    stops = [d for d, _ in SHAPES]
+    first, last = 0.500, 0.835  # towards the stalk the flank turns into the upper side of the keel ever faster
+    if first < d < last:
+        d = first + (last - first) * ((d - first) / (last - first)) ** 2
+    shapes = np.array([shape for _, shape in SHAPES])
+    return [tuple(np.interp(d, stops, shapes[:, k, c]) for c in (0, 1)) for k in range(shapes.shape[1])]
+
+
+def lip(points):
+    return [np.array([x * LENGTH, (AXIS + y) * LENGTH, z(d)]) for x, y, d in points]
+
+
+def section(i):
+    """Half ring across the body at a station, in units."""
+    d, bent = STATIONS[i], BENT.get(i, (0,) * POINTS)
+    points = [(0.0, 0.0), *shape_at(d), (0.0, 1.0)]
+    # a point that lies further back also takes the height and width of that place
+    ring = np.array([(fx * OUTLINE("w", d + b), top(d + b) - fy * (top(d + b) - bot(d + b)), d + b) for (fx, fy), b in zip(points, bent)])
+    ring = ring * LENGTH - (0, 0, LENGTH / 2)
+    upper = lip(UPPER_LIP)
+    if i == LIP:
+        ring[CORNER:] = upper[3::-1]
+    elif i == LIP + 1:
+        ring[CORNER] = upper[4]
+    elif i == HINGE:
+        ring[CORNER] = upper[5]
+    return ring
+
+
+# On the blunt snout the skin runs outwards as much as backwards. The texture advances with the way along the
+# flank instead of with the length, so that nothing smears there.
+WAY = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(STATIONS), np.diff(OUTLINE("w", STATIONS))))]) * LENGTH
+
+EYE = dict(d=0.0670, y=AXIS + 0.0075, long=0.0108, high=0.0118)  # half axes
+EYE_RIM = 1.16
+
+LAYOUT = {"skin": (3, 1), "caudal": (2, 137), "pectoral": (86, 141), "pectoral_under": (86, 199), "dorsal_1": (174, 141), "mouth": (246, 141), "teeth": (318, 141),
+          "eye": (469, 3), "dorsal_2": (470, 36), "anal": (470, 56), "pelvic": (174, 220), "pelvic_under": (206, 220)}
+
+
+class Wedge:
+    """A stiff shark's fin: a sheet with an outline of its own geometry, thick in the middle of its base and
+    running out sharp. Points are (p, q, half thickness) in shares of the length."""
+
+    def __init__(self, points, faces, far, outline):
+        self.points = {name: np.array(point) * LENGTH for name, point in points.items()}
+        self.faces, self.far_faces = [f.split() for f in faces], [f.split() for f in far]
+        self.outline = [self.points[name][:2] for name in outline.split()]
+        every = np.array(list(self.points.values()))[:, :2]
+        self.low, self.high = every.min(axis=0), every.max(axis=0)
+
+    def uv(self, name, corner):
+        p, q = self.points[name][:2]
+        return corner[0] + (p - self.low[0]) * DENSITY, corner[1] + (self.high[1] - q) * DENSITY
+
+    def place(self, name, frame, side):
+        origin, p_axis, q_axis, normal = frame
+        p, q, h = self.points[name]
+        return origin + p * p_axis + q * q_axis + side * h * normal
+
+    def add_to(self, mesh, frame, corner, island, sides=(1, -1), mirror=False, borrowed=False, far=False):
+        flip = np.array([-1.0 if mirror else 1.0, 1, 1])
+        for index, side in enumerate(sides):
+            for names in self.far_faces if far else self.faces:
+                mesh.add([self.place(n, frame, 0 if far else side) * flip for n in names], [self.uv(n, corner) for n in names], outward=frame[3] * side * flip,
+                         island=island, attrs=[tuple(self.points[n][:2] / LENGTH) for n in names], mirrored=mirror or borrowed or index > 0)
+
+
+def edge_points(points):
+    return {f"E{i}": (*point, 0.0) for i, point in enumerate(points, 1)}
+
+
+def fins():
+    sink = 0.010
+    back = lambda d, h: (d, float(top(d)) - sink, h)
+    belly = lambda d, h: (d, float(bot(d)) + sink * 0.6, h)
+    over = lambda *points: [(d, float(top(d)) + height) for d, height in points]
+    under = lambda *points: [(d, float(bot(d)) - depth) for d, depth in points]
+    above = lambda *points: [(d, AXIS + height) for d, height in points]
+    # Large and broad, its tip rounded above the hind end of its base, which starts just behind the bases of the pectorals.
+    dorsal_1 = {"F": back(0.344, 0.0), "M": back(0.412, 0.0095), "R": back(0.464, 0.0040), "T": (0.440, AXIS + 0.162, 0.0036),
+                **edge_points(above((0.3680, 0.1390), (0.3920, 0.1720), (0.4190, 0.2000), (0.4440, 0.2165), (0.4600, 0.2130), (0.4650, 0.1770), (0.4630, 0.1440), (0.4680, 0.1210), (0.4930, 0.1040), (0.4800, 0.0935)))}
+    dorsal_2 = {"F": back(0.722, 0.0), "M": back(0.733, 0.0024), "R": back(0.743, 0.0010),
+                **edge_points(over((0.7320, 0.0090), (0.7405, 0.0150), (0.7455, 0.0140), (0.7460, 0.0055), (0.7610, 0.0030), (0.7520, -0.0030)))}
+    anal = {"F": belly(0.724, 0.0), "M": belly(0.735, 0.0024), "R": belly(0.745, 0.0010),
+            **edge_points(under((0.7340, 0.0090), (0.7425, 0.0150), (0.7475, 0.0140), (0.7480, 0.0055), (0.7630, 0.0030), (0.7540, -0.0030)))}
+    # A broad crescent with lobes of nearly the same length.
+    caudal = {"A0": (0.827, AXIS - 0.001, 0.0), "A1": (0.866, AXIS + 0.004, 0.0), "A2": (0.920, AXIS + 0.063, 0.0), "A3": (0.885, AXIS - 0.057, 0.0)}
+    edge = [(0.818, 0.0090), (0.842, 0.0400), (0.874, 0.0780), (0.914, 0.1100), (0.958, 0.1320), (1.000, 0.1420), (0.9920, 0.1270), (0.9800, 0.1130), (0.9710, 0.1090),
+            (0.940, 0.0740), (0.916, 0.0390), (0.9030, 0.0080), (0.9000, -0.0250), (0.9070, -0.0630), (0.9210, -0.1010), (0.9330, -0.1290), (0.9150, -0.1270), (0.882, -0.0990), (0.8470, -0.0560), (0.816, -0.0115)]
+    caudal.update(edge_points(above(*edge)))
+    # Paired fins: p runs outwards from the flank, q forwards, so that the leading edge is on top of the picture.
+    pectoral = {"B0": (-0.018, 0.005, 0.0040), "B1": (-0.018, -0.030, 0.0095), "B2": (-0.018, -0.066, 0.0030), "M": (0.052, -0.045, 0.0046), "T": (0.118, -0.0760, 0.0022),
+                **edge_points([(0.040, -0.0055), (0.085, -0.0230), (0.126, -0.0510), (0.155, -0.0830), (0.168, -0.1120), (0.1560, -0.1160), (0.119, -0.0980), (0.077, -0.0840),
+                               (0.043, -0.0850), (0.024, -0.0980), (0.009, -0.0950), (0.001, -0.0700)])}
+    pelvic = {"B0": (-0.010, 0.002, 0.0012), "B1": (-0.010, -0.020, 0.0030), "B2": (-0.010, -0.040, 0.0010), "M": (0.014, -0.027, 0.0016),
+              **edge_points([(0.014, -0.0090), (0.031, -0.0240), (0.035, -0.0330), (0.028, -0.0380), (0.015, -0.0410), (0.006, -0.0530), (0.001, -0.0510)])}
+    small = (["F E1 E2 M", "M E2 E3 E4", "M E4 E5 E6"], ["F E1 E2 E4", "F E4 E5"], "F E1 E2 E3 E4 E5 E6")
+    return {
+        "dorsal_1": Wedge(dorsal_1, ["F E1 M", "M E1 E2 T", "T E2 E3 E4", "T E4 E5 E6", "M T E6 E7", "M E7 R", "R E7 E8", "R E8 E9 E10"], ["F E2 E6 R", "E2 E4 E5 E6", "R E6 E8 E9"], "F E1 E2 E3 E4 E5 E6 E7 E8 E9 E10"),
+        "dorsal_2": Wedge(dorsal_2, *small),
+        "anal": Wedge(anal, *small),
+        "caudal": Wedge(caudal, ["A0 E1 E2 A1", "A1 E2 E3 A2", "A2 E3 E4 E10", "E4 E5 E8 E9", "E5 E6 E7 E8", "E4 E9 E10", "A1 A2 E10 E11", "A1 E11 E12", "A1 E12 E13 A3", "A3 E13 E14 E19", "E14 E15 E18 E19", "E15 E16 E17 E18", "A0 A1 A3 E19", "A0 E19 E20"],
+                        ["A0 E2 E4 E11", "E4 E6 E8 E11", "A0 E11 E13 E19", "E13 E16 E18 E19"], " ".join(f"E{i}" for i in range(1, 21))),
+        "pectoral": Wedge(pectoral, ["B0 E1 M B1", "M E1 E2 T", "T E2 E3 E4", "T E4 E5 E6", "T E6 E7", "M T E7 E8", "M E8 E9", "B1 M E9 B2", "B2 E9 E10 E11", "B2 E11 E12"],
+                          ["B0 E2 E8 B2", "E2 E3 E7 E8", "E3 E5 E6 E7", "B2 E8 E10 E12"], "B0 E1 E2 E3 E4 E5 E6 E7 E8 E9 E10 E11 E12"),
+        "pelvic": Wedge(pelvic, ["B0 E1 M B1", "M E1 E2 E3", "M E3 E4 E5", "B1 M E5 B2", "B2 E5 E6 E7"], ["B0 E2 E4 B2", "B2 E4 E6 E7"], "B0 E1 E2 E3 E4 E5 E6 E7"),
+    }
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / np.linalg.norm(v)
+
+
+def paired(d, x, y, droop, trail):
+    """Frame of a right paired fin held out from the flank: where it starts, outwards, forwards, up."""
+    out = unit([np.cos(np.radians(droop)), -np.sin(np.radians(droop)), 0])
+    ahead = unit([0, np.sin(np.radians(trail)), -np.cos(np.radians(trail))])
+    ahead = unit(ahead - out * np.dot(out, ahead))
+    return np.array([x * LENGTH, (AXIS + y) * LENGTH, z(d)]), out, ahead, np.cross(ahead, out) * np.sign(np.cross(ahead, out)[1])
+
+
+PECTORAL = paired(0.272, 0.0790, -0.0620, 32.0, 6.0)
+PELVIC = paired(0.560, 0.0330, -0.0480, 42.0, -6.0)
+
+
+def eye_frame():
+    """Centre of the right eye on the skin of the head, the normal there, and the directions along and up in it."""
+    spot = np.array([0.0, EYE["y"] * LENGTH, z(EYE["d"])])
+    rings = [section(i) for i in range(HINGE + 1)]
+    for i in range(HINGE):
+        for k in range(1, CORNER):
+            a, b, c, e = rings[i][k], rings[i + 1][k], rings[i + 1][k + 1], rings[i][k + 1]
+            for corners in ((a, b, c), (a, c, e)):
+                normal = unit(np.cross(corners[1] - corners[0], corners[2] - corners[0]))
+                weights = np.linalg.solve(np.array([[*p[1:], 1.0] for p in corners]).T, [spot[1], spot[2], 1.0])
+                if weights.min() >= 0 and abs(normal[0]) > 0.2:
+                    spot[0] = weights @ [p[0] for p in corners]
+                    normal = normal * np.sign(normal[0])
+                    along = unit(np.array([0, 0.0, 1.0]) - normal * normal[2])
+                    up = np.cross(along, normal)
+                    return spot, normal, along, up if up[1] > 0 else -up
+    raise ValueError("the eye lies beside the head")
+
+
+PALATE = 32      # rows of the texture that show the palate; the floor of the mouth lies below them
+TOOTH = 0.43     # from one tooth to the next, in units
+GUM = 0.50       # height of the band of gum that carries the upper ones
+UPPER_TOOTH, LOWER_TOOTH = 0.20, 0.34
+FOOT = 0.12      # height of the gum of the lower ones
+
+
+def mouth_way(points):
+    return np.concatenate([[0], np.cumsum([np.linalg.norm(b - a) for a, b in zip(points, points[1:])])])
+
+
+def add_mouth(model, rings):
+    """Palate and throat in the head, the upper teeth on a jaw of their own, the floor of the mouth and its teeth on the
+    lower jaw."""
+    snout, head, gums, jaw = (model.mesh(name) for name in ("snout", "head", "upper_jaw", "jaw"))
+    upper, lower = lip(UPPER_LIP), lip(LOWER_LIP)
+    way = mouth_way(upper)
+    px, py = LAYOUT["mouth"]
+    tx, ty = LAYOUT["teeth"]
+    back = z(STATIONS[HINGE]) + 0.32
+    corner_y = upper[-1][1]
+    roof_y = corner_y + 0.95
+    floor_y = (AXIS - 0.0510) * LENGTH
+    # rows of points from the lip into the mouth
+    roof = [p * (0.88, 1, 1) + (0, rise, deep) for p, rise, deep in zip(upper, (0.85, 0.85, 0.82, 0.75, 0.62, 0.50), (0.40, 0.37, 0.30, 0.22, 0.14, 0.06))]
+    floor = [p * (0.90, 1, 1) + (0, rise, deep) for p, rise, deep in zip(lower, (0.27, 0.27, 0.26, 0.20, 0.10, 0.0), (0.35, 0.32, 0.27, 0.19, 0.13, 0.06))]
+    wide = 0.93 * upper[-1][0]
+    roof_back = [np.array([wide * share, roof_y, back]) for share in (0, 0.30, 0.58, 0.80, 0.93, 1.0)]
+    floor_back = [np.array([wide * share, floor_y + 0.62 * share ** 3, back]) for share in (0, 0.30, 0.58, 0.80, 0.93, 1.0)]
+    deep = DENSITY * 2.4
+
+    def uv(j, row, below):
+        return px + 0.5 + way[j] * DENSITY, py + (PALATE if below else 0) + row
+    for side in (1, -1):
+        flip = np.array([side, 1, 1])
+        for mesh, line, near, far, below in ((snout, upper, roof, roof_back, False), (jaw, lower, floor, floor_back, True)):
+            for a in range(5):
+                for one, two, r1, r2 in ((line, near, 0, 5), (near, far, 5, deep)):
+                    uvs = [uv(a, r1, below), uv(a + 1, r1, below), uv(a + 1, r2, below), uv(a, r2, below)]
+                    mesh.add([p * flip for p in (one[a], one[a + 1], two[a + 1], two[a])], uvs, outward=(0, 1 if below else -1, 0), island="mouth",
+                             attrs=[(u - px, v - py) for u, v in uvs], mirrored=side < 0)
+        # the back of the throat, wide enough to close the corners of the mouth
+        crown, cheek, foot, low = ((share * wide, y, back) for share, y in ((1.10, roof_y + 0.24), (1.06, corner_y + 0.07), (0.80, floor_y + 0.08), (0, floor_y - 0.24)))
+        for throat in ([(0, roof_y + 0.24, back), crown, foot, low], [crown, cheek, foot]):
+            places = [uv(j, r, False) for j, r in ((0, deep - 2), (2, deep - 2), (2, deep), (0, deep))][:len(throat)]
+            head.add([np.asarray(p, float) * flip for p in throat], places, outward=(0, 0, -1), island="mouth", mirrored=True)
+        # The upper teeth hang from their gum behind the lip; the longer lower ones stand on the edge of the jaw, lean outwards
+        # and pass before the upper ones.
+        for mesh, line, base, tip, row, high in ((gums, upper, (0.93, GUM, 0.16), (0.91, -UPPER_TOOTH, 0.20), 0, GUM + UPPER_TOOTH),
+                                                 (jaw, lower, (0.985, -0.02, 0.04), (1.15, LOWER_TOOTH, -0.12), 26, FOOT + LOWER_TOOTH)):
+            for a in range(5):
+                points = []
+                for j, (share, rise, inwards) in ((a, base), (a + 1, base), (a + 1, tip), (a, tip)):
+                    small = (1, 1, 1, 0.9, 0.62, 0.25)[j]
+                    share *= (1, 1, 1, 1, 0.95, 0.86)[j]  # well inside the corner
+                    points.append((line[j] * (share, 1, 1) + (0, rise * (small if j > 3 else 1) if (rise > 0) == (mesh is gums) else rise * small, inwards * small)) * flip)
+                places = [(tx + 0.5 + way[j] * TOOTH_DENSITY, ty + row + r) for j, r in ((a, 0), (a + 1, 0), (a + 1, high * TOOTH_DENSITY), (a, high * TOOTH_DENSITY))]
+                mesh.add(points, places, outward=(0, 0, -1), island="teeth", attrs=[((u - tx) / TOOTH_DENSITY, (v - ty - row) / TOOTH_DENSITY, row) for u, v in places], mirrored=side < 0)
+    # A dark sheet upright along the middle of the mouth, so that nobody looks in at one side and out at the other. It moves with
+    # the lower jaw and is a sector about the hinge, high enough to reach the palate at the widest gape; closed, it is hidden in the head.
+    pivot = np.array([0, corner_y, z(STATIONS[HINGE])])
+    sector = [pivot + (0, 0, 0.5)] + [pivot + reach * LENGTH * np.array([0, np.sin(a), -np.cos(a)]) for reach, a in zip((0.0440, 0.0500, 0.0520), np.radians([3, 25, 54]))]
+    jaw.add(sector, [uv(j, row, False) for j, row in ((0, deep - 2), (2, deep - 2), (2, deep), (0, deep))], outward=(1, 0, 0), island="mouth", mirrored=True)
+    return lower
+
+
+def add_second_keel(mesh, caudal):
+    """The short ridge below the hind end of the great one, on the tail fin itself, which sets this genus apart from other sharks."""
+    front, rear = (0.844, AXIS - 0.0170), (0.886, AXIS - 0.0245)
+    crest, high, low = (0.866, AXIS - 0.0210), (0.866, AXIS - 0.0155), (0.866, AXIS - 0.0265)
+    for side in (1, -1):
+        for flank, up in (((front, high), 1), ((high, rear), 1), ((front, low), -1), ((low, rear), -1)):
+            points = [(0.0, y * LENGTH, z(d)) for d, y in flank] + [(side * 0.0095 * LENGTH, crest[1] * LENGTH, z(crest[0]))]
+            uvs = [np.array(LAYOUT["caudal"]) + (np.array([d * LENGTH, 0]) - (caudal.low[0], 0)) * DENSITY + (0, (caudal.high[1] - y * LENGTH) * DENSITY) for d, y in (*flank, crest)]
+            mesh.add(points, uvs, outward=(side, 0.8 * up, 0), island="caudal", mirrored=True)
+
+
+def build():
+    model = Model(NAME, WIDTH, HEIGHT)
+    middle_of = lambda d: (0.0, float(top(d) + bot(d)) / 2 * LENGTH, z(d))
+    model.bone("root", None, (0, middle_of(0.40)[1], 0))
+    body = model.bone("body", "root", middle_of(BODY_PIVOT))
+    head = model.bone("head", "body", middle_of(JOINTS[0]))
+    meshes = [head, body]
+    for name, parent, d in zip(("rear", "tail", "caudal_fin"), ("body", "rear", "tail"), JOINTS[1:]):
+        meshes.append(model.bone(name, parent, middle_of(d)))
+    rings = [section(i) for i in range(len(STATIONS))]
+    hinge = (0, rings[HINGE][CORNER, 1], rings[HINGE][CORNER, 2])
+    snout = model.bone("snout", "head", hinge)  # all before the corner of the mouth and above it: it lifts for a bite
+    model.bone("upper_jaw", "snout", hinge)
+    jaw = model.bone("jaw", "head", hinge)
+    parts = fins()
+    for name, parent, part in (("dorsal_fin_1", "body", "dorsal_1"), ("dorsal_fin_2", "tail", "dorsal_2"), ("anal_fin", "tail", "anal")):
+        d, y = parts[part].points["F"][:2] / LENGTH
+        model.bone(name, parent, (0, y * LENGTH, z(d)))
+    for name, parent, frame in (("pectoral", "body", PECTORAL), ("pelvic", "rear", PELVIC)):
+        model.bone(f"{name}_left", parent, frame[0] * (-1, 1, 1))
+        model.bone(f"{name}_right", parent, frame[0])
+
+    loft = Loft(rings, DENSITY, anchor=WIDEST)
+    for flat, ring, way, d in zip(loft.flat, rings, WAY, STATIONS):
+        flat[:, 0] = (way + ring[:, 2] - z(d)) * DENSITY
+    corner = np.array(LAYOUT["skin"]) - loft.bounds()[0]
+    joints = (0, NECK, FRONT, REAR, TAIL)
+
+    def skin(mesh, points, flat, attrs, side, inside, borrowed=False):
+        mesh.add(points, [uv + corner for uv in flat], inside=inside, island="skin", attrs=attrs, mirrored=borrowed or side < 0)
+
+    lower = add_mouth(model, rings)
+    chin = {(LIP, k): lower[8 - k] for k in range(CORNER, POINTS)} | {(LIP + 1, CORNER): lower[4]}
+    for i, k, side, points, flat, attrs in loft.quads():
+        pair = loft.rings[i:i + 2]
+        inside = (0, np.mean([ring[[0, -1], 1].mean() for ring in pair]), np.mean([p[2] for p in points]))
+        mesh = meshes[sum(i >= first for first in joints[1:])]
+        if i < HINGE:
+            mesh = snout
+        if LIP <= i < HINGE and k >= CORNER:  # the lower jaw, whose edge hangs away from the upper one
+            mesh = jaw
+            points = [chin.get(at, loft.rings[at[0]][at[1]]) * np.array([side, 1, 1]) for at in ((i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1))]
+        skin(mesh, points, flat, attrs, side, inside)
+
+    for side in (1, -1):  # front of the snout
+        for corners in ((0, 2, 3, 4), (0, 4, 6, 8)):  # hardly larger than a pixel
+            snout.add([rings[0][j] * (side, 1, 1) for j in corners], [loft.flat[0][j] + corner + (0.6, 0) for j in corners], outward=(0, 0, -1), island="skin",
+                      attrs=[(*rings[0][j], j, 0, loft.girth[0][j]) for j in corners], mirrored=side < 0)
+
+    # A sleeve inside each joint, moving with the hind part: it fills the gap that opens when the joint bends. It is
+    # rounded about the pivot like a ball joint, so that it stays below the skin of the part in front.
+    for index, mesh, height in zip(joints[1:], meshes[1:], (0.76, 0.90, 0.90, 0.86)):
+        ring = loft.rings[index]
+        centre = np.array([0, ring[[0, -1], 1].mean(), ring[0, 2]])
+        reach = max(0.42 * (ring[0, 1] - centre[1]), 0.36 * ring[:, 0].max())  # the keels are broader than the stalk is high
+        front = (ring - centre) * (0.93 if index == joints[-1] else 0.86, 1, 1)
+        front[:, 1] *= np.where(front[:, 1] > 0, height, 0.90)
+        sleeve = Loft([front + centre - (0, 0, reach), ring], DENSITY, anchor=WIDEST)
+        sleeve.flat = [loft.flat[index] + (DENSITY * reach, 0), loft.flat[index]]  # shows the skin behind it
+        for _, k, side, points, flat, attrs in sleeve.quads():
+            skin(mesh, points, flat, attrs, side, centre, borrowed=True)
+
+    # Eyes: small low domes.
+    spot, normal, along, up = eye_frame()
+    reach = np.array([EYE["long"], EYE["high"]]) * LENGTH * EYE_RIM
+    eye_centre = np.array(LAYOUT["eye"]) + reach * EYE_DENSITY + 1
+
+    def eye_point(share, angle, height):
+        a, b = reach[0] * share * np.cos(angle), reach[1] * share * np.sin(angle)
+        return spot + a * along + b * up + height * normal, eye_centre + EYE_DENSITY * np.array([a, -b]), (a / LENGTH, b / LENGTH)
+    angles = np.radians(np.arange(8) * 45 + 22.5)
+    outer, inner = [eye_point(1.0, a, -0.03) for a in angles], [eye_point(0.68, a, 0.15) for a in angles]
+    for side in (1, -1):
+        flip = np.array([side, 1, 1])
+        faces = [[outer[j], outer[(j + 1) % 8], inner[(j + 1) % 8], inner[j]] for j in range(8)]
+        faces += [[inner[j] for j in quad] for quad in ((0, 1, 2, 3), (0, 3, 4, 7), (4, 5, 6, 7))]
+        for face in faces:
+            snout.add([p * flip for p, _, _ in face], [uv for _, uv, _ in face], outward=normal * flip, island="eye", attrs=[a for _, _, a in face], mirrored=side < 0)
+
+    model.add_far(loft, corner, {"head": (0, NECK), "body": (NECK, FRONT), "rear": (FRONT, REAR), "tail": (REAR, TAIL), "caudal_fin": (TAIL, len(rings) - 1)},
+                  mouth=0, lip=WIDEST, eye=[eye_point(1.0, a, 0.08)[:2] for a in np.radians([45, 135, 225, 315])], without=("snout", "upper_jaw", "jaw"), tolerance=0.0080)
+
+    upright_frame = (np.array([0, 0, z(0)]), np.array([0, 0, 1.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0]))
+    for name, bone in (("dorsal_1", "dorsal_fin_1"), ("dorsal_2", "dorsal_fin_2"), ("anal", "anal_fin"), ("caudal", "caudal_fin")):
+        parts[name].add_to(model.mesh(bone), upright_frame, LAYOUT[name], name, sides=(1,) if name == "caudal" else (1, -1))
+        parts[name].add_to(model.far.setdefault(bone, Mesh()), upright_frame, LAYOUT[name], name, sides=(1,), borrowed=True, far=True)
+    add_second_keel(model.mesh("caudal_fin"), parts["caudal"])
+    for name, frame in (("pectoral", PECTORAL), ("pelvic", PELVIC)):
+        for side in ("right", "left"):
+            bone, mirror = f"{name}_{side}", side == "left"
+            parts[name].add_to(model.mesh(bone), frame, LAYOUT[name], name, sides=(1,), mirror=mirror)
+            parts[name].add_to(model.mesh(bone), frame, LAYOUT[f"{name}_under"], f"{name}_under", sides=(-1,), mirror=mirror)
+            parts[name].add_to(model.far.setdefault(bone, Mesh()), frame, LAYOUT[name], name, sides=(1,), mirror=mirror, borrowed=True, far=True)
+    return model, parts
+
+
+# ---------------------------------------------------------------------------------------------
+# Texture. Every painter works on the place of a texel on the animal, as paintkit.bake reports it.
+
+BACK, SIDE, LOW, WHITE = (61, 68, 78), (78, 85, 95), (104, 109, 116), (247, 247, 245)
+FIN = (66, 72, 84)
+EDGE = (45, 49, 59)
+# Down to where the grey reaches. It ends abruptly: below the eye and the mouth, high at the gills, then along the middle of the flank.
+BORDER = [(0.000, -0.0400), (0.012, -0.0120), (0.030, -0.0160), (0.050, -0.0180), (0.075, -0.0190), (0.100, -0.0210), (0.130, -0.0250), (0.165, -0.0230), (0.200, -0.0130), (0.240, -0.0060),
+          (0.275, -0.0140), (0.310, -0.0220), (0.350, -0.0170), (0.420, -0.0080), (0.500, -0.0060), (0.600, -0.0070), (0.690, -0.0060), (0.770, -0.0050), (0.835, -0.0045), (0.890, -0.0080)]
+# Gill slits: place and height of the upper end, of the middle and of the lower end.
+GILLS = [((0.1900, 0.0230), (0.1970, -0.0200), (0.1980, -0.0730)), ((0.2070, 0.0260), (0.2130, -0.0200), (0.2130, -0.0750)), ((0.2230, 0.0270), (0.2280, -0.0200), (0.2270, -0.0750)),
+         ((0.2380, 0.0260), (0.2420, -0.0200), (0.2400, -0.0730)), ((0.2520, 0.0220), (0.2550, -0.0200), (0.2520, -0.0680))]
+
+
+def seen(points):
+    return [(d, AXIS + y) for d, y in points]
+
+
+def hide(colour, a, b, seed, strength=1.0):
+    """The skin looks smooth from a distance: only a soft cloudiness and the finest grain. `a`, `b` in units."""
+    cloud = 0.6 * noise(a * 0.22, b * 0.34, seed) + 0.4 * noise(a * 0.7, b * 0.9, seed + 1)
+    grain = paintkit.cell_random(np.floor(a * DENSITY / 2), np.floor(b * DENSITY / 2), seed + 2)
+    return colour * (1 + strength * (0.13 * (cloud - 0.5) + 0.030 * (grain - 0.5)))[..., None]
+
+
+def paint_skin(attrs, girths):
+    x, y, d, k, ring, t = (attrs[..., i] for i in range(6))
+    d, x, y = d / LENGTH + 0.5, x / LENGTH, y / LENGTH
+    round_ = t * np.interp(d, STATIONS, girths)  # way from the middle of the back, in units
+    along = np.interp(d, STATIONS, WAY)
+    low = (top(d) - y) / (top(d) - bot(d))  # 0 on the back, 1 on the belly
+    height = y - AXIS
+    wave = noise(along * 0.45, round_ * 0.45, 41) - 0.5 + 0.5 * (noise(along * 1.5, round_ * 1.5, 42) - 0.5)
+
+    border = np.interp(d, *np.array(BORDER).T) + 0.0050 * wave * step(0.02, 0.10, d)
+    share = (top(d) - AXIS - height) / np.maximum(top(d) - AXIS - border, 1e-4)
+    grey = ramp(share, [0.0, 0.40, 0.80, 1.0], [BACK, (66, 72, 85), SIDE, LOW])
+    sheen = noise(along * 0.16, round_ * 0.9, 45)  # long and faint, brownish where it is dull
+    grey = mix(grey, (98, 104, 117), 0.30 * step(0.60, 0.90, sheen) * step(0.10, 0.40, share))
+    grey = mix(grey, (84, 80, 79), 0.35 * step(0.40, 0.12, sheen))
+    white = hide(np.broadcast_to(np.array(WHITE, float), grey.shape), along, round_, 21, 0.25)
+    # just below the border the white is still a little clouded
+    white = mix(white, (196, 200, 205), 0.75 * step(0.016, 0.0, border - height) * step(0.03, 0.10, d))
+    belly = (height < border) | (low > np.interp(d, [0.02, 0.07], [1.1, 0.88]))
+    colour = np.where(belly[..., None], white, hide(grey, along, round_, 11, 0.8))
+
+    # The tip of the snout is dark all round, and pores stand close on its sides.
+    colour = mix(colour, (48, 52, 62), 0.9 * step(0.017, 0.006, d + 0.004 * wave))
+    pores = paintkit.cell_random(np.floor(along * DENSITY / 1.5), np.floor(round_ * DENSITY / 1.5), 63) > 0.86
+    colour = mix(colour, colour * 0.80, 0.7 * pores * (d < 0.054) * (d > 0.012) * (height < 0.012))
+
+    # Socket of the eye: a dark ring.
+    lid = np.hypot((d - EYE["d"]) / EYE["long"], (y - EYE["y"]) / EYE["high"])
+    colour = mix(colour, (48, 52, 62), 0.65 * step(1.50, 1.1, lid))
+
+    # Nostril: a short slanting slit before the mouth.
+    nostril, _ = paintkit.polyline_distance(d, y, seen([(0.0420, -0.0080), (0.0435, -0.0125), (0.0470, -0.0150)]))
+    colour = mix(colour, (36, 38, 44), 0.90 * step(0.0028, 0.0014, nostril))
+
+    # Lips: a line of darker flesh along the edge of the upper jaw, and the crease behind the corner.
+    seam, _ = paintkit.polyline_distance(d, x, [(at, a) for a, _, at in UPPER_LIP])
+    colour = mix(colour, (190, 178, 182), 0.70 * step(0.0032, 0.0015, seam) * (k > 4.7) * (d < STATIONS[HINGE]))
+    crease, _ = paintkit.polyline_distance(d, y, seen([(0.1090, -0.0370), (0.1160, -0.0425), (0.1205, -0.0490)]))
+    colour = mix(colour, (130, 132, 138), 0.75 * step(0.0028, 0.0013, crease))
+
+    # Five very long gill slits, all before the pectoral fin: a dark line, behind it the pale edge of the next flap.
+    for slit in GILLS:
+        points = seen(slit)
+        distance, where = paintkit.polyline_distance(d, y, points)
+        at = np.interp(y, [p[1] for p in points][::-1], [p[0] for p in points][::-1])
+        inside = (y < points[0][1]) & (y > points[-1][1])
+        ends = np.clip(np.sin(np.pi * np.clip(where, 0, 1)) * 3, 0.45, 1)
+        colour = mix(colour, colour * 1.12, 0.75 * inside * (d < at - 0.0010) * (d > at - 0.0058 * ends))
+        colour *= (1 - 0.12 * inside * (d > at + 0.0010) * (d < at + 0.0060))[..., None]
+        colour = mix(colour, (50, 53, 60), 0.85 * step(0.0025, 0.0013, distance / ends))
+
+    # Soft shadow at the foot of the fins.
+    pectoral = np.hypot((d - 0.305) / 0.044, (height + 0.0620) / 0.0100)
+    colour *= (1 - 0.20 * step(1.4, 0.6, pectoral) * step(0.035, 0.055, x))[..., None]
+    pelvic = np.hypot((d - 0.575) / 0.026, (height + 0.0460) / 0.0065)
+    colour *= (1 - 0.14 * step(1.3, 0.6, pelvic) * step(0.012, 0.028, x))[..., None]
+    on_back = np.interp(d, [0.334, 0.357, 0.472, 0.497], [0, 1, 1, 0])
+    colour *= (1 - 0.18 * step(1.2, 0.2, round_) * on_back)[..., None]
+    # The keel: its edge catches the light, below it lies a shadow.
+    keel = step(0.700, 0.770, d) * step(0.880, 0.850, d)
+    colour = mix(colour, (122, 128, 141), 0.60 * keel * step(0.34, 0.10, np.abs(k - 3.85)))
+    colour *= (1 - 0.20 * keel * step(1.0, 0.1, np.abs(k - 4.5) * 2))[..., None]
+    # In the tail fin the flesh takes the colours of the fin.
+    return mix(colour, tail_colour(d, y), step(0.836, 0.858, d))
+
+
+def paint_eye(attrs):
+    """All black, with the reflection of the sky."""
+    a, b = attrs[..., 0] / EYE["long"], attrs[..., 1] / EYE["high"]
+    rim = np.hypot(a, b)
+    colour = ramp(b, [-0.9, 0.0, 0.9], [(26, 26, 30), (12, 12, 15), (20, 21, 26)])
+    colour = mix(colour, (214, 219, 226), 0.9 * (np.maximum(np.abs(a + 0.36), np.abs(b - 0.40)) < 0.14))
+    return np.where((rim > 1.0)[..., None], (42, 45, 54), colour)
+
+
+def tail_colour(d, y):
+    """Dark grey on both sides, darkest along the rear edge; the second keel catches the light."""
+    edge, _ = paintkit.polyline_distance(d, y, TAIL_EDGE[5:16])
+    front, _ = paintkit.polyline_distance(d, y, TAIL_EDGE[0:6])
+    a, b = d * LENGTH, y * LENGTH
+    colour = ramp(y - AXIS, [-0.13, -0.03, 0.03, 0.14], [(68, 74, 86), (84, 90, 102), (75, 81, 94), (59, 64, 76)])
+    colour = mix(colour, EDGE, 0.65 * step(0.018, 0.002, edge))
+    colour = mix(colour, (52, 57, 68), 0.45 * step(0.012, 0.002, front))
+    colour = hide(colour, a, b, 71, 0.8)
+    keel, _ = paintkit.polyline_distance(d, y, seen([(0.846, -0.0170), (0.866, -0.0210), (0.884, -0.0242)]))
+    colour = mix(colour, (128, 134, 146), 0.60 * step(0.0045, 0.0015, keel))
+    shade, _ = paintkit.polyline_distance(d, y, seen([(0.850, -0.0235), (0.866, -0.0280), (0.880, -0.0305)]))
+    colour = mix(colour, (48, 52, 62), 0.45 * step(0.0045, 0.0015, shade))
+    # palest where the lobe springs from the belly
+    patch = np.hypot(d - 0.826, (y - AXIS + 0.012) * 0.8) / 0.030
+    return mix(colour, (205, 208, 212), 0.85 * step(1.0, 0.35, patch) * step(AXIS - 0.003, AXIS - 0.007, y))
+
+
+TAIL_EDGE = [tuple(point / LENGTH) for point in fins()["caudal"].outline]
+
+
+def paint_fin(name, attrs, part):
+    """Colour of a fin, and which of its texels are not cut out."""
+    p, q = attrs[..., 0], attrs[..., 1]
+    whole = np.ones(p.shape, bool)
+    a, b = p * LENGTH, q * LENGTH
+    points = {key: point[:2] / LENGTH for key, point in part.points.items()}
+    line_from = lambda *names: paintkit.polyline_distance(p, q, [points[n] for n in names])[0]
+    plain = lambda colour: np.broadcast_to(np.array(colour, float), (*p.shape, 3))
+    if name == "caudal":
+        return tail_colour(p, q), whole
+    ragged = 0.006 * (noise(a * 0.6, b * 0.6, 89) - 0.5)
+    if name == "dorsal_1":
+        share = (q - points["F"][1]) / (points["E4"][1] - points["F"][1])
+        colour = ramp(share, [0.0, 0.25, 0.8, 1.0], [BACK, FIN, (69, 74, 85), (55, 59, 69)])
+        colour = mix(colour, EDGE, 0.60 * step(0.016, 0.003, line_from("E4", "E5", "E6", "E7")))
+        colour = mix(colour, (52, 57, 68), 0.40 * step(0.010, 0.002, line_from("F", "E1", "E2", "E3")))
+        colour = hide(colour, a, b, 61)
+        # the mark of the species: the free rear tip is white, up along the hind edge and sharply set off
+        reach = p - np.interp(q - AXIS, [0.087, 0.102, 0.117, 0.132, 0.152], [0.4520, 0.4510, 0.4530, 0.4575, 0.4680])
+        return mix(colour, (240, 241, 240), step(-0.0010, 0.0010, reach + 0.5 * ragged) * step(0.153, 0.149, q - AXIS)), whole
+    if name == "dorsal_2":
+        return hide(mix(plain((64, 70, 82)), (206, 209, 213), step(0.744, 0.748, p)), a, b, 67), whole
+    if name == "anal":
+        return hide(plain((236, 237, 237)), a, b, 69), whole
+    under = name.endswith("_under")
+    outwards = np.clip(p / points["E3" if "pelvic" in name else "E5"][0], 0, 1)
+    if "pectoral" in name:
+        rear = line_from("E6", "E7", "E8", "E9", "E10")
+        tip = np.hypot(p - points["E5"][0], q - points["E5"][1])
+        front = line_from("B0", "E1", "E2", "E3", "E4", "E5")
+        if under:
+            colour = ramp(outwards, [0.0, 0.6, 1.0], [WHITE, (238, 239, 240), (206, 209, 214)])
+            colour = mix(colour, (104, 109, 120), 0.75 * step(0.0070, 0.0020, front))
+            colour = mix(colour, (82, 87, 98), 0.80 * step(0.034, 0.010, tip + ragged))
+            colour = mix(colour, (150, 154, 162), 0.55 * step(0.0060, 0.0015, rear))
+        else:
+            colour = ramp(outwards, [0.0, 0.5, 1.0], [(78, 84, 97), FIN, (52, 56, 66)])
+            colour = mix(colour, (92, 98, 111), 0.35 * step(0.012, 0.002, front))
+            colour = mix(colour, EDGE, 0.60 * step(0.015, 0.003, rear))
+        fan = np.sin(np.arctan2(q + 0.010, p + 0.050) * 46)
+        colour = colour * (1 + 0.022 * fan * step(0.02, 0.06, p))[..., None]
+        return hide(colour, a, b, 79), whole
+    if under:
+        colour = ramp(outwards, [0.0, 1.0], [WHITE, (234, 236, 238)])
+    else:  # grey in front, white behind
+        colour = mix(plain((86, 91, 103)), (214, 217, 220), step(0.013, 0.007, line_from("E4", "E5", "E6", "E7") + 1.5 * ragged))
+    return hide(colour, a, b, 83), whole
+
+
+def paint_mouth(attrs):
+    """Pale flesh, pink behind the lip and dark in the throat; the upper half of the picture is the palate."""
+    s, row = attrs[..., 0], attrs[..., 1] % PALATE
+    colour = ramp(row, [0, 1.0, 2.5, 11, 20, 30], [(216, 204, 202), (170, 122, 122), (112, 70, 74), (124, 80, 84), (80, 52, 58), (36, 26, 32)])
+    fold = np.sin(row * 0.9 + 1.2 * noise(s * 0.2, row * 0.2, 97))
+    return colour * (1 + 0.05 * fold)[..., None]
+
+
+def teeth_colour(attrs):
+    """Smooth pointed teeth with a small cusp on each side of the foot, as only this genus has, and what is not cut out."""
+    s, row, which = attrs[..., 0], attrs[..., 1], attrs[..., 2]
+    upper = which < 13
+    pitch = np.where(upper, TOOTH * 0.90, TOOTH)
+    # Both pictures have the gum on top: `out` is 0 there and 1 at the point.
+    out = np.where(upper, (row - GUM) / UPPER_TOOTH, (row - FOOT) / LOWER_TOOTH)
+    size = 0.80 + 0.20 * paintkit.cell_random(np.floor(s / pitch), 0 * which, 95)  # they are of uneven length
+    share = np.clip(out / size, 0, 1)
+    hook = 0.06 * share ** 2
+    place = np.abs((s % pitch) / pitch - 0.42 - hook) * 2  # 0 in the middle of a tooth
+    solid = (out < 0) | ((out < size) & (place < np.where(upper, 0.50, 0.42) * (1 - share) ** 0.8 + 0.07))
+    solid |= (out >= 0) & (out < 0.30) & (np.abs(place - 0.68) < 0.16)
+    colour = ramp(out, [0.0, 0.3, 1.0], [(226, 220, 212), (243, 242, 238), (252, 252, 249)])
+    flesh = ramp(np.where(upper, row / GUM, row / FOOT), [0.0, 0.6, 1.0], [(96, 60, 66), (112, 70, 75), (150, 104, 106)])
+    flesh = np.where(upper[..., None], flesh, flesh * 0.4 + np.array((205, 160, 158)) * 0.6)  # the lower gum lies in the light
+    return np.where((out < 0)[..., None], flesh, colour), solid
+
+
+def paint(model, parts):
+    faces = model.faces()
+    colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
+    lost = np.zeros((HEIGHT, WIDTH), bool)
+    girths = [np.hypot(*np.diff(section(i)[:, :2], axis=0).T).sum() for i in range(len(STATIONS))]
+
+    def show(island, painter):
+        mask, attrs = paintkit.bake(faces, island, WIDTH, HEIGHT)
+        ys, xs = np.nonzero(mask)
+        box = slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)
+        painted = painter(attrs[box])
+        if isinstance(painted, tuple):
+            painted, whole = painted
+            lost[box] |= mask[box] & ~whole
+        colour[box][mask[box]] = painted[mask[box]]
+        alpha[mask] = True
+    show("skin", lambda attrs: paint_skin(attrs, girths))
+    show("eye", paint_eye)
+    show("mouth", paint_mouth)
+    for island in ("dorsal_1", "dorsal_2", "anal", "caudal", "pectoral", "pelvic", "pectoral_under", "pelvic_under"):
+        show(island, lambda attrs: paint_fin(island, attrs, parts[island.removesuffix("_under")]))
+    colour, alpha = paintkit.bleed(colour, alpha, 2)
+    alpha &= ~lost
+    mask, attrs = paintkit.bake(faces, "teeth", WIDTH, HEIGHT)
+    teeth, solid = teeth_colour(attrs)
+    colour[mask], alpha[mask] = teeth[mask], solid[mask]
+    return colour, alpha
+
+
+# ---------------------------------------------------------------------------------------------
+# Animations. It has to swim to breathe, so even the idle animation is a slow cruise. The front of the body is stiff,
+# as in a tuna: only the hind third beats.
+
+SPINE = ("head", "body", "rear", "tail", "caudal_fin")
+BODY_PIVOT = 0.36
+ENDS = (0.0, *JOINTS, 1.0)
+JAW_DROP, SNOUT_LIFT = 39, 3
+PLACES = [0, JOINTS[0], JOINTS[1], JOINTS[2], JOINTS[3], 1.0]
+STIFF = (PLACES, [0.008, 0.004, 0.008, 0.032, 0.056, 0.110])
+
+
+def undulate(clip, amplitude, wave, share=1.0, bend=None, pitch=None):
+    """A wave travels down the body: each bone lies along the chord of the bent midline between its joints.
+    `amplitude` gives the sideways swing at places along the length, in shares of it, `wave` the wavelength.
+    `bend` adds degrees of a steady bend and `pitch` degrees of tilt to single bones."""
+    bend, pitch = bend or {}, pitch or {}
+
+    def swing(d, phase):
+        return share * np.interp(d, *amplitude) * np.sin(2 * np.pi * (phase - d / wave))
+
+    def heading(index, phase):
+        a, b = ENDS[index], ENDS[index + 1]
+        return -np.degrees(np.arctan2(swing(b, phase) - swing(a, phase), b - a))
+    for index, bone in enumerate(SPINE):
+        carrier = {0: 1, 1: None}.get(index, index - 1)  # the bone it hangs on: head and rear both on the body
+        clip.rotate(bone, lambda phase, i=index, c=carrier, name=bone: (
+            pitch.get(name, 0), bend.get(name, 0) + heading(i, phase) - (0 if c is None else heading(c, phase)), 0))
+    # animated positions count X the other way round
+    clip.track("root", "position", lambda phase: (-LENGTH * np.interp(BODY_PIVOT, JOINTS[:2], [swing(JOINTS[0], phase), swing(JOINTS[1], phase)]), 0.0, 0))
+
+
+def animations():
+    clips, sine = {}, animkit.sine
+    both = (("right", 1), ("left", -1))
+
+    idle = animkit.Clip(1.6, 32)
+    undulate(idle, STIFF, 1.35, 0.62)
+    for side, sign in both:
+        idle.rotate(f"pectoral_{side}", lambda phase, s=sign: (1.2 * sine(phase, 1, 60), 0, s * (1.0 + 1.6 * sine(phase, 1, 20))))
+    idle.rotate("jaw", lambda phase: (0.8 + 1.4 * sine(phase, 1, 30), 0, 0))
+    clips["idle"] = idle
+
+    swim = animkit.Clip(1.1, 32)
+    undulate(swim, STIFF, 1.3)
+    for side, sign in both:
+        swim.rotate(f"pectoral_{side}", lambda phase, s=sign: (0, s * 3, s * 1.2 * sine(phase, 1, 90 - 90 * s)))
+    clips["swim"] = swim
+
+    dart = animkit.Clip(0.3, 20)
+    undulate(dart, (PLACES, [0.013, 0.006, 0.013, 0.048, 0.078, 0.148]), 1.25)
+    for side, sign in both:
+        dart.hold(f"pectoral_{side}", "rotation", (0, sign * 26, -sign * 10))
+        dart.hold(f"pelvic_{side}", "rotation", (0, sign * 10, 0))
+    clips["dart"] = dart
+
+    # Out of the water, on its left side: heavy beats that lift the tail and let it fall, then a long pause.
+    flop = animkit.Clip(2.8, 56)
+
+    def curl(phase):
+        beat = np.sin(2 * np.pi * 4 * phase) * (phase < 0.75)
+        return beat * (1.0 if beat > 0 else 0.30) + 0.10 * np.sin(2 * np.pi * 8 * phase) * (phase >= 0.75)
+    ground = LENGTH * (OUTLINE("w", 0.32) - float(top(0.40) + bot(0.40)) / 2)  # from the axis of the roll down to the ground
+    flop.hold("root", "rotation", (0, 0, 90))
+    flop.track("root", "position", lambda phase: (0, ground + 0.55 * max(0.0, -curl(phase)), 0))
+    for bone, degrees in (("body", 2), ("head", 7), ("rear", -11), ("tail", -11), ("caudal_fin", -13)):
+        flop.rotate(bone, lambda phase, a=degrees: (0, a * curl(phase), 0))
+    flop.rotate("jaw", lambda phase: (4 + 13 * max(0.0, sine(phase, 2, 40)), 0, 0))
+    flop.hold("pectoral_left", "scale", (0.10, 1, 1))  # pressed flat between body and ground
+    flop.hold("pelvic_left", "scale", (0.35, 1, 1))
+    flop.rotate("pectoral_right", lambda phase: (0, 20 - 12 * max(0.0, curl(phase)), -12))
+    clips["flop"] = flop
+
+    # Holds the mouth open; the game blends it over the others for a bite. The snout lifts, the lower jaw drops, and
+    # the upper jaw comes out from under the lip.
+    gape = animkit.Clip(1.0, 4)
+    gape.hold("jaw", "rotation", (JAW_DROP, 0, 0))
+    gape.hold("snout", "rotation", (-SNOUT_LIFT, 0, 0))
+    gape.hold("upper_jaw", "rotation", (12, 0, 0))
+    gape.hold("upper_jaw", "position", (0, 0, -0.16))
+    clips["gape"] = gape
+    return clips
+
+
+def layout_picture(model):
+    """Every part in its own colour, with a grid of 8 texels: shows the layout and any stretching."""
+    faces = model.faces()
+    colour, alpha = np.zeros((HEIGHT, WIDTH, 3)), np.zeros((HEIGHT, WIDTH), bool)
+    ys, xs = np.mgrid[0:HEIGHT, 0:WIDTH]
+    grid = 0.75 + 0.25 * (((xs // 8) + (ys // 8)) % 2)
+    for index, name in enumerate(sorted({face.island for face in faces})):
+        mask = paintkit.coverage([f for f in faces if f.island == name], WIDTH, HEIGHT) > 0
+        hue = np.array([(index * 67) % 200 + 55, (index * 131) % 200 + 55, (index * 197) % 200 + 55])
+        colour[mask] = hue * grid[mask][:, None]
+        alpha |= mask
+    return colour, alpha
+
+
+def check_layout(model):
+    count = paintkit.coverage(model.faces(), WIDTH, HEIGHT)
+    for face in model.faces():
+        uvs = np.asarray(face.uvs)
+        assert uvs.min() >= 0 and uvs[:, 0].max() <= WIDTH and uvs[:, 1].max() <= HEIGHT, f"{face.island} leaves the texture"
+    assert count.max() <= 1, f"{int((count > 1).sum())} texels are claimed by two parts"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--layout", action="store_true", help="write a picture of the layout instead of the painted texture")
+    args = parser.parse_args()
+    shark, fin_parts = build()
+    print(f"{len(shark.faces())} faces, {shark.far_faces()} from afar")
+    if args.layout:
+        for part in sorted({face.island for face in shark.faces()}):
+            corners = np.concatenate([face.uvs for face in shark.faces() if face.island == part])
+            print(part, corners.min(axis=0).round(1), corners.max(axis=0).round(1))
+    else:
+        check_layout(shark)
+    write_json(ASSETS / f"geo/entity/{NAME}.geo.json", shark.json(bounds=(3.6, 2.0, 0.3)))
+    animkit.write(ASSETS / f"animations/entity/{NAME}.animation.json", NAME, animations())
+    paintkit.save(ASSETS / f"textures/entity/{NAME}.png", *(layout_picture(shark) if args.layout else paint(shark, fin_parts)))
+    if args.layout:
+        check_layout(shark)

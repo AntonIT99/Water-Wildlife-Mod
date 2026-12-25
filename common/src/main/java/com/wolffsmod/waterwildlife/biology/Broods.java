@@ -1178,6 +1178,60 @@ public final class Broods
         published(broods, "sterlet", SpawningPlace.BOTTOM, 6.50);
         // FishBase: 1-2 years; in cavities, where the male guards the eggs.
         published(broods, "western_tubenose_goby", SpawningPlace.ROCK, 1.50);
+        // The male builds a nest of seaweed in a crevice and guards it; the age is an estimate.
+        estimated(broods, "corkwing_wrasse", SpawningPlace.PLANTS, 2.00);
+        // Wikipedia: mature at two years; spawns in mid water, and the eggs drift.
+        published(broods, "goldsinny_wrasse", SpawningPlace.OPEN_WATER, 2.00);
+        // Spawns in a nest of seaweed, which the male guards; the age is an estimate.
+        estimated(broods, "rock_cook", SpawningPlace.PLANTS, 2.00);
+        // Wikipedia: can breed before it is two years old; cod-like fish release drifting eggs.
+        published(broods, "pouting", SpawningPlace.OPEN_WATER, 2.00);
+        // Wikipedia: mature at 4 to 9 years; the eggs drift.
+        published(broods, "saithe", SpawningPlace.OPEN_WATER, 5.00);
+        // Wikipedia: mature at 5 to 6 years; the eggs drift.
+        published(broods, "ling", SpawningPlace.OPEN_WATER, 5.00);
+        // Lays its eggs in a ball under a stone or in an empty shell and guards them; the age is an estimate.
+        estimated(broods, "rock_gunnel", SpawningPlace.ROCK, 2.00);
+        // Wikipedia: mature at two years; lays its eggs under rocks, where the male guards those of several females.
+        published(broods, "shanny", SpawningPlace.ROCK, 2.00);
+        // Lays its eggs among algae in early spring, and the adults guard them; the age is an estimate.
+        estimated(broods, "long_spined_sea_scorpion", SpawningPlace.PLANTS, 2.00);
+        // Parrotfish release drifting eggs into the open water; the age is an estimate.
+        estimated(broods, "mediterranean_parrotfish", SpawningPlace.OPEN_WATER, 2.00);
+        // Combers release drifting eggs; the age is an estimate.
+        estimated(broods, "brown_comber", SpawningPlace.OPEN_WATER, 2.00);
+        // The male guards the eggs of several females in a hole or an empty shell; the age is an estimate.
+        estimated(broods, "peacock_blenny", SpawningPlace.ROCK, 1.00);
+        // The male guards the eggs on the rock among algae; the age is an estimate.
+        estimated(broods, "red_black_triplefin", SpawningPlace.ROCK, 1.00);
+        // The male guards the eggs under stones or shells; the age is an estimate.
+        estimated(broods, "black_goby", SpawningPlace.ROCK, 2.00);
+        // The eggs drift in the open water; the age is an estimate.
+        estimated(broods, "longspine_snipefish", SpawningPlace.OPEN_WATER, 2.00);
+        // The eggs drift in the open water; the age is an estimate.
+        estimated(broods, "derbio", SpawningPlace.OPEN_WATER, 2.00);
+        // The eggs drift in the open water; the age is an estimate.
+        estimated(broods, "atlantic_horse_mackerel", SpawningPlace.OPEN_WATER, 3.00);
+        // The eggs drift in the open water; the age is an estimate.
+        estimated(broods, "shi_drum", SpawningPlace.OPEN_WATER, 3.00);
+        // The eggs drift in the open water; the age is an estimate.
+        estimated(broods, "red_bandfish", SpawningPlace.OPEN_WATER, 2.00);
+        // It fastens its egg cases to seaweed; the age is an estimate.
+        estimated(broods, "nursehound", SpawningPlace.PLANTS, 5.00);
+        // It bears live young, so no place is told; the age is an estimate.
+        guessed(broods, "starry_smooth_hound", SpawningPlace.OPEN_WATER, 5.00);
+        // It bears live young, so no place is told; the age is an estimate.
+        guessed(broods, "tope_shark", SpawningPlace.OPEN_WATER, 11.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "bluntnose_sixgill_shark", SpawningPlace.OPEN_WATER, 18.00);
+        // It bears live young, so no place is told; the age is an estimate.
+        guessed(broods, "porbeagle", SpawningPlace.OPEN_WATER, 13.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "smooth_hammerhead", SpawningPlace.OPEN_WATER, 10.00);
+        // It lays egg capsules on the bottom; the age is an estimate.
+        estimated(broods, "undulate_ray", SpawningPlace.BOTTOM, 8.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "spiny_butterfly_ray", SpawningPlace.OPEN_WATER, 5.00);
         return Map.copyOf(broods);
     }
 }
