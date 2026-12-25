@@ -678,6 +678,30 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.INDIAN_MACKEREL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("indian_mackerel")));
         sink.register(WildlifeEntities.INDIAN_OIL_SARDINE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("indian_oil_sardine")));
         sink.register(WildlifeEntities.SILVER_CYPRINID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("silver_cyprinid")));
+        sink.register(WildlifeEntities.STRIPED_SNAKEHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("striped_snakehead")));
+        sink.register(WildlifeEntities.CLIMBING_PERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("climbing_perch")));
+        sink.register(WildlifeEntities.WALKING_CATFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("walking_catfish")));
+        sink.register(WildlifeEntities.CLOWN_FEATHERBACK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("clown_featherback")));
+        sink.register(WildlifeEntities.ASIAN_AROWANA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("asian_arowana")));
+        sink.register(WildlifeEntities.GIANT_BARB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_barb")));
+        sink.register(WildlifeEntities.IRIDESCENT_SHARK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("iridescent_shark")));
+        sink.register(WildlifeEntities.KUHLI_LOACH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("kuhli_loach")));
+        sink.register(WildlifeEntities.HILSA_SHAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("hilsa_shad")));
+        sink.register(WildlifeEntities.GIANT_RIVER_PRAWN.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("giant_river_prawn")));
+        sink.register(WildlifeEntities.BIGHEAD_CARP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("bighead_carp")));
+        sink.register(WildlifeEntities.BLACK_CARP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_carp")));
+        sink.register(WildlifeEntities.NORTHERN_SNAKEHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("northern_snakehead")));
+        sink.register(WildlifeEntities.PALE_CHUB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("pale_chub")));
+        sink.register(WildlifeEntities.CHINESE_MITTEN_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("chinese_mitten_crab")));
+        sink.register(WildlifeEntities.CHERRY_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("cherry_shrimp")));
+        sink.register(WildlifeEntities.DUBOISI_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("duboisi_cichlid")));
+        sink.register(WildlifeEntities.LIVINGSTONES_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("livingstones_cichlid")));
+        sink.register(WildlifeEntities.GOLDEN_JULIE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("golden_julie")));
+        sink.register(WildlifeEntities.RED_ZEBRA_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("red_zebra_cichlid")));
+        sink.register(WildlifeEntities.FEATHERFIN_CICHLID.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("featherfin_cichlid")));
+        sink.register(WildlifeEntities.SEMUTUNDU.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("semutundu")));
+        sink.register(WildlifeEntities.LAKE_TANGANYIKA_SARDINE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lake_tanganyika_sardine")));
+        sink.register(WildlifeEntities.LAKE_MALAWI_SARDINE.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("lake_malawi_sardine")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

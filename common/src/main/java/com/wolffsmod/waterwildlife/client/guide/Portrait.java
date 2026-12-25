@@ -53,14 +53,15 @@ final class Portrait
     /** Those with a longer tail, or a mere stub of one, by their Latin names. */
     private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6, "Gymnura altavela", 0.35,
         "Neotrygon caeruleopunctata", 1.5);
-    /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
-    private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
+    /** How far the tusk or the long claws of a male reach ahead of it, as a share of its length, which does not count them. */
+    private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44, "Macrobrachium rosenbergii", 0.65);
     /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
     private static final Map<String, Double> SAILS = Map.of("Callionymus lyra", 0.55);
     /** The same for a fin that rises as high in both sexes. */
     private static final Map<String, Double> CRESTS = Map.of("Gobius niger", 0.45);
     /** The same for antennae so long that they would lie over the text of the other page. */
-    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Panulirus versicolor", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4);
+    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Panulirus versicolor", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4, "Macrobrachium rosenbergii",
+        0.2);
     /** The span of a crab, squat lobster or octopus whose legs, claws or arms reach out much further than those of others, as a multiple of its length. */
     private static final Map<String, Double> LONG_LEGS = Map.of("Chionoecetes opilio", 5.3, "Maja brachydactyla", 3.6, "Galathea strigosa", 2.1, "Eledone moschata", 1.0, "Callistoctopus macropus",
         0.9);

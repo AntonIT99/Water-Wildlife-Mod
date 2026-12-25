@@ -643,6 +643,30 @@ machines: just vanilla waters that feel alive.
 | Indian mackerel, *Rastrelliger kanagurta* | Lukewarm and warm seas of the Indo-Pacific, in shoals | 10–42 cm |
 | Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm seas of the Indian Ocean, in shoals | 8–27 cm |
 | Silver cyprinid, *Rastrineobola argentea* | Lakes of East Africa, in shoals near the surface | 3–8 cm |
+| Striped snakehead, *Channa striata* | Warm ponds and swamps of southern Asia, among plants | 15–100 cm |
+| Climbing perch, *Anabas testudineus* | Warm ponds and swamps of southern Asia | 5–25 cm |
+| Walking catfish, *Clarias batrachus* | Warm swamps and ponds of southern Asia, at night | 10–47 cm |
+| Clown featherback, *Chitala ornata* | Tropical rivers of southern Asia, at night | 25–100 cm |
+| Asian arowana, *Scleropages formosus* | Tropical swamps and rivers of southern Asia, near the surface | 25–90 cm |
+| Giant barb, *Catlocarpio siamensis* | Large tropical rivers of southern Asia | 35–180 cm |
+| Iridescent shark, *Pangasianodon hypophthalmus* | Large tropical rivers of southern Asia, in small shoals | 25–130 cm |
+| Kuhli loach, *Pangio kuhlii* | Tropical forest streams and swamps of southern Asia, at night | 4–12 cm |
+| Hilsa shad, *Tenualosa ilisha* | Rivers and coasts of southern Asia, in shoals | 20–60 cm |
+| Giant river prawn, *Macrobrachium rosenbergii* | Warm rivers and river mouths of southern Asia and Oceania, at night | 9–34 cm |
+| Bighead carp, *Hypophthalmichthys nobilis* | Temperate lakes and rivers of East Asia, in small schools | 20–146 cm |
+| Black carp, *Mylopharyngodon piceus* | Large temperate rivers and lakes of East Asia, near the bottom | 25–180 cm |
+| Northern snakehead, *Channa argus* | Cold to temperate lakes and swamps of East Asia, among plants | 18–100 cm |
+| Pale chub, *Zacco platypus* | Temperate rivers of East Asia, in shoals | 5–22 cm |
+| Chinese mitten crab, *Eriocheir sinensis* | Temperate rivers and river mouths of East Asia | 2–9 cm across |
+| Cherry shrimp, *Neocaridina davidi* | Temperate streams and lakes of East Asia, in groups | 1–4 cm |
+| Duboisi cichlid, *Tropheus duboisi* | Rocky shores of East African lakes | 6–12 cm |
+| Livingstone's cichlid, *Nimbochromis livingstonii* | Sandy shores of East African lakes | 8–25 cm |
+| Golden julie, *Julidochromis ornatus* | Rocky shores of East African lakes, in pairs | 3–8.5 cm |
+| Red zebra cichlid, *Maylandia estherae* | Rocky shores of East African lakes, in groups | 3.5–10 cm |
+| Featherfin cichlid, *Cyathopharynx furcifer* | Shores of East African lakes, in groups | 6–21 cm |
+| Semutundu, *Bagrus docmak* | Lakes and rivers of tropical Africa, at night | 20–127 cm |
+| Lake Tanganyika sardine, *Limnothrissa miodon* | Lakes of East Africa, in shoals | 5–17 cm |
+| Lake Malawi sardine, *Engraulicypris sardella* | Lakes of East Africa, in shoals near the surface | 4–13 cm |
 
 More are on the way.
 

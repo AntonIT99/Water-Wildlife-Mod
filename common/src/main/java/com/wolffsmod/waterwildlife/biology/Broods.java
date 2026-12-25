@@ -1308,6 +1308,54 @@ public final class Broods
         published(broods, "indian_oil_sardine", SpawningPlace.OPEN_WATER, 2.00);
         // It matures within its first year; where it spawns is not told.
         guessed(broods, "silver_cyprinid", SpawningPlace.OPEN_WATER, 0.80);
+        // FishBase: tm 1.5; both parents guard a floating nest among plants. The place is taken from that.
+        estimated(broods, "striped_snakehead", SpawningPlace.PLANTS, 1.50);
+        // FishBase: tm 1; the eggs float and nobody guards them.
+        estimated(broods, "climbing_perch", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: tm 1; lays its eggs in a hollow it digs in the bank or the bottom.
+        estimated(broods, "walking_catfish", SpawningPlace.BOTTOM, 1.00);
+        // FishBase: the male guards the eggs, which stick to wood or other hard things; the age is an estimate.
+        estimated(broods, "clown_featherback", SpawningPlace.ROCK, 3.00);
+        // FishBase: tm 3 to 4; the male carries the eggs in his mouth, so they lie nowhere.
+        estimated(broods, "asian_arowana", SpawningPlace.OPEN_WATER, 3.50);
+        // FishBase assumes tm 5 to 10; it migrates to spawn.
+        guessed(broods, "giant_barb", SpawningPlace.OPEN_WATER, 7.00);
+        // FishBase: tm 4 to 5; the sticky eggs cling to roots in the river.
+        estimated(broods, "iridescent_shark", SpawningPlace.PLANTS, 4.50);
+        // FishBase: lays eggs, in pairs; that they go among plants is seen in aquariums, and the age is an estimate.
+        estimated(broods, "kuhli_loach", SpawningPlace.PLANTS, 2.00);
+        // FishBase: tm 2; spawns in rivers during the monsoon.
+        published(broods, "hilsa_shad", SpawningPlace.OPEN_WATER, 2.00);
+        // The female carries her eggs to brackish water; the age is an estimate.
+        estimated(broods, "giant_river_prawn", SpawningPlace.BOTTOM, 0.50);
+        // FishBase: tm 3 to 5; spawns in strong currents, the eggs drift.
+        published(broods, "bighead_carp", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: tm 3 to 9; spawns in turbulent rivers, the eggs drift.
+        published(broods, "black_carp", SpawningPlace.OPEN_WATER, 6.00);
+        // FishBase: mature at 2 years, floating eggs; the parents clear a nest among water plants.
+        published(broods, "northern_snakehead", SpawningPlace.PLANTS, 2.00);
+        // Spawns over gravel in the shallows; the age is an estimate.
+        estimated(broods, "pale_chub", SpawningPlace.BOTTOM, 2.00);
+        // SeaLifeBase: walks down to brackish water, where the female carries her eggs; the age is an estimate.
+        estimated(broods, "chinese_mitten_crab", SpawningPlace.BOTTOM, 2.00);
+        // Mature at about two months (Wikipedia); the female carries her eggs, among plants.
+        estimated(broods, "cherry_shrimp", SpawningPlace.PLANTS, 0.20);
+        // FishBase: 5 to 15 eggs, which the female carries in her mouth; the age is an estimate.
+        estimated(broods, "duboisi_cichlid", SpawningPlace.ROCK, 1.50);
+        // FishBase: the female carries the eggs in her mouth; the age is an estimate.
+        estimated(broods, "livingstones_cichlid", SpawningPlace.BOTTOM, 2.00);
+        // Pairs guard their eggs in a crevice; the age is an estimate.
+        estimated(broods, "golden_julie", SpawningPlace.ROCK, 1.00);
+        // The female carries the eggs in her mouth; the age is an estimate.
+        estimated(broods, "red_zebra_cichlid", SpawningPlace.ROCK, 1.00);
+        // Spawns over a crater of sand, then the female carries the eggs in her mouth; the age is an estimate.
+        estimated(broods, "featherfin_cichlid", SpawningPlace.BOTTOM, 2.00);
+        // FishBase: tm 2 to 3; that it spawns on the bottom is an estimate.
+        estimated(broods, "semutundu", SpawningPlace.BOTTOM, 2.50);
+        // FishBase: mature at 6.8 cm; the place near the shore and the age are estimates.
+        estimated(broods, "lake_tanganyika_sardine", SpawningPlace.OPEN_WATER, 0.50);
+        // The larvae drift in the open lake; the age is an estimate.
+        estimated(broods, "lake_malawi_sardine", SpawningPlace.OPEN_WATER, 0.50);
         return Map.copyOf(broods);
     }
 }

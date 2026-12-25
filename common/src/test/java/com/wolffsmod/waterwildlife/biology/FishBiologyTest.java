@@ -1565,4 +1565,43 @@ class FishBiologyTest
         assertEquals(0.021, Species.FLOWER_CRAB.massKilograms(6.0), 0.003);
         assertEquals(0.338, Species.FLOWER_CRAB.massKilograms(16.0), 0.015);
     }
+
+    @Test
+    void fishOfSouthernAsiaWeighWhatWasPublished()
+    {
+        assertEquals(0.77014, Species.STRIPED_SNAKEHEAD.massKilograms(45.0), 0.01540);
+        assertEquals(0.03836, Species.CLIMBING_PERCH.massKilograms(12.5), 0.00077);
+        assertEquals(0.14222, Species.WALKING_CATFISH.massKilograms(26.3), 0.00284);
+        assertEquals(1.03576, Species.ASIAN_AROWANA.massKilograms(55.0), 0.02072);
+        assertEquals(1.29238, Species.CLOWN_FEATHERBACK.massKilograms(60.0), 0.02585);
+        assertEquals(13.48941, Species.GIANT_BARB.massKilograms(100.0), 0.26979);
+        assertEquals(2.08207, Species.IRIDESCENT_SHARK.massKilograms(65.0), 0.04164);
+        assertEquals(0.00303, Species.KUHLI_LOACH.massKilograms(8.0), 0.00006);
+        assertEquals(0.57327, Species.HILSA_SHAD.massKilograms(38.0), 0.01147);
+        assertTrue(Species.GIANT_RIVER_PRAWN.isMale(25.0) && !Species.GIANT_RIVER_PRAWN.isMale(18.0));
+    }
+
+    @Test
+    void fishOfEastAsiaWeighWhatWasPublished()
+    {
+        assertEquals(3.17807, Species.BIGHEAD_CARP.massKilograms(60.0), 0.06356);
+        assertEquals(8.16173, Species.BLACK_CARP.massKilograms(85.0), 0.16323);
+        assertEquals(0.94111, Species.NORTHERN_SNAKEHEAD.massKilograms(50.0), 0.01882);
+        assertEquals(0.01801, Species.PALE_CHUB.massKilograms(12.0), 0.00036);
+        // Lake Dabie, Poland: W = 0.0045 * CW^2.45 in g and mm.
+        assertEquals(0.0045 * Math.pow(70.0, 2.45) / 1000.0, Species.CHINESE_MITTEN_CRAB.massKilograms(7.0), 0.003);
+        assertTrue(Species.PALE_CHUB.isMale(15.0) && !Species.PALE_CHUB.isMale(12.0));
+    }
+
+    @Test
+    void fishOfEastAfricanLakesWeighWhatWasPublished()
+    {
+        assertEquals(0.01950, Species.DUBOISI_CICHLID.massKilograms(10.0), 0.00039);
+        assertEquals(0.06901, Species.LIVINGSTONES_CICHLID.massKilograms(17.0), 0.00138);
+        assertEquals(0.00389, Species.GOLDEN_JULIE.massKilograms(6.5), 0.00008);
+        assertEquals(0.00597, Species.RED_ZEBRA_CICHLID.massKilograms(7.5), 0.00012);
+        assertEquals(0.03862, Species.FEATHERFIN_CICHLID.massKilograms(14.0), 0.00077);
+        assertEquals(1.98350, Species.SEMUTUNDU.massKilograms(62.0), 0.03967);
+        assertEquals(0.00942, Species.LAKE_TANGANYIKA_SARDINE.massKilograms(11.0), 0.00019);
+    }
 }

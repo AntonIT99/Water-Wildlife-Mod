@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/asian_arowana_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:red": 1
+      },
+      "model": "waterwildlife:item/asian_arowana_bucket_red"
+    }
+  ]
+}

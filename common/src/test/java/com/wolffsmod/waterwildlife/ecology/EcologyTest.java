@@ -1829,4 +1829,50 @@ class EcologyTest
         assertTrue(Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 1.3, 1000));
         assertFalse(Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 0.6, 1000) || Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.SWAMP, 1.3, 1000));
     }
+
+    @Test
+    void animalsOfSouthernAsiaKeepToTheirWaters()
+    {
+        for (Habitat pond : List.of(Species.STRIPED_SNAKEHEAD_HABITAT, Species.CLIMBING_PERCH_HABITAT, Species.WALKING_CATFISH_HABITAT))
+        {
+            assertTrue(pond.accepts(WaterKind.STILL, 0.95, 1000) && pond.accepts(WaterKind.SWAMP, 0.95, 1000) && pond.isNativeTo(Set.of(Realm.SOUTH_ASIA)));
+            assertFalse(pond.accepts(WaterKind.STILL, 0.7, 1000) || pond.accepts(WaterKind.COAST, 0.95, 1000) || pond.isNativeTo(Set.of(Realm.EAST_ASIA)));
+        }
+        for (Habitat jungle : List.of(Species.CLOWN_FEATHERBACK_HABITAT, Species.ASIAN_AROWANA_HABITAT, Species.GIANT_BARB_HABITAT, Species.IRIDESCENT_SHARK_HABITAT, Species.KUHLI_LOACH_HABITAT))
+        {
+            assertTrue(jungle.accepts(WaterKind.RIVER, 0.95, 1000));
+            assertFalse(jungle.accepts(WaterKind.RIVER, 0.8, 1000) || jungle.accepts(WaterKind.COAST, 0.95, 1000));
+        }
+        assertTrue(Species.HILSA_SHAD_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000) && Species.HILSA_SHAD_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(Species.HILSA_SHAD_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) || Species.HILSA_SHAD_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        assertTrue(Species.GIANT_RIVER_PRAWN_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+        assertFalse(Species.GIANT_RIVER_PRAWN_HABITAT.accepts(WaterKind.RIVER, 0.7, 1000) || Species.GIANT_RIVER_PRAWN_HABITAT.accepts(WaterKind.SEA, 1.0, 1000));
+    }
+
+    @Test
+    void animalsOfEastAsiaKeepToTheirWaters()
+    {
+        for (Habitat mild : List.of(Species.BIGHEAD_CARP_HABITAT, Species.BLACK_CARP_HABITAT, Species.NORTHERN_SNAKEHEAD_HABITAT, Species.PALE_CHUB_HABITAT, Species.CHINESE_MITTEN_CRAB_HABITAT,
+            Species.CHERRY_SHRIMP_HABITAT))
+        {
+            assertTrue(mild.accepts(WaterKind.RIVER, 0.8, 1000) && mild.accepts(WaterKind.STILL, 0.8, 1000) && mild.isNativeTo(Set.of(Realm.EAST_ASIA)));
+            assertFalse(mild.accepts(WaterKind.RIVER, 0.1, 1000) || mild.accepts(WaterKind.RIVER, 1.1, 1000));
+        }
+        assertTrue(Species.NORTHERN_SNAKEHEAD_HABITAT.accepts(WaterKind.SWAMP, 0.25, 1000));
+        assertFalse(Species.BIGHEAD_CARP_HABITAT.accepts(WaterKind.STILL, 0.25, 1000));
+        assertTrue(Species.CHINESE_MITTEN_CRAB_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+    }
+
+    @Test
+    void fishOfEastAfricanLakesKeepToTheirWaters()
+    {
+        for (Habitat lake : List.of(Species.DUBOISI_CICHLID_HABITAT, Species.LIVINGSTONES_CICHLID_HABITAT, Species.GOLDEN_JULIE_HABITAT, Species.RED_ZEBRA_CICHLID_HABITAT,
+            Species.FEATHERFIN_CICHLID_HABITAT, Species.SEMUTUNDU_HABITAT, Species.LAKE_TANGANYIKA_SARDINE_HABITAT, Species.LAKE_MALAWI_SARDINE_HABITAT))
+        {
+            assertTrue(lake.accepts(WaterKind.STILL, 1.3, 1000) && lake.isNativeTo(Set.of(Realm.EAST_AFRICA)));
+            assertFalse(lake.accepts(WaterKind.STILL, 0.8, 1000) || lake.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+        assertTrue(Species.SEMUTUNDU_HABITAT.accepts(WaterKind.RIVER, 1.3, 1000) && Species.SEMUTUNDU_HABITAT.isNativeTo(Set.of(Realm.AFRICA)));
+        assertFalse(Species.GOLDEN_JULIE_HABITAT.accepts(WaterKind.RIVER, 1.3, 1000));
+    }
 }

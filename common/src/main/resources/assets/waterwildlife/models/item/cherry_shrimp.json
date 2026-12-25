@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "waterwildlife:item/cherry_shrimp"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:red": 1
+      },
+      "model": "waterwildlife:item/cherry_shrimp_red"
+    }
+  ]
+}

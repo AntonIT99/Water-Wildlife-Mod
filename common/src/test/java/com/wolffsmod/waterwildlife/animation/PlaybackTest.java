@@ -21,12 +21,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PlaybackTest
 {
-    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab", "japanese_spider_crab", "red_king_crab", "spiny_spider_crab", "warty_crab");
+    private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab", "japanese_spider_crab", "red_king_crab", "spiny_spider_crab", "warty_crab",
+        "chinese_mitten_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako", "blue_crab",
         "velvet_crab", "silky_shark", "titan_triggerfish", "flower_crab");
     private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "alpine_newt", "great_crested_newt",
-        "noble_crayfish", "norway_lobster", "mediterranean_slipper_lobster", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm", "chinese_softshell_turtle",
-        "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt", "spiny_squat_lobster", "painted_spiny_lobster");
+        "noble_crayfish", "giant_river_prawn", "norway_lobster", "mediterranean_slipper_lobster", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm",
+        "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt", "spiny_squat_lobster", "painted_spiny_lobster");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod", "great_red_hermit_crab");
     /** They glide without steps, but draw back into their shell. */

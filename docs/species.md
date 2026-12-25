@@ -372,7 +372,7 @@
 | Emperor cichlid, *Boulengerochromis microlepis* | Large, warm still waters: Lake Tanganyika | 18–80 cm, mostly around 52 | Alone or in small groups; hunts fish |
 | Cuckoo catfish, *Synodontis multipunctatus* | Large, warm still waters: Lake Tanganyika | 6–27.5 cm, mostly around 14 | In groups near the bottom |
 | Princess cichlid, *Neolamprologus brichardi* | Large, warm still waters: Lake Tanganyika | 3–9 cm, mostly around 7 | In shoals over rocks |
-| White-spotted cichlid, *Tropheus duboisi* | Large, warm still waters: Lake Tanganyika | 3.5–12 cm, mostly around 10 | Alone or in twos and threes, among rocks |
+| White-spotted cichlid, *Tropheus duboisi* | Large, warm still waters: Lake Tanganyika | 3.5–12 cm, mostly around 10 | Alone or in twos, among rocks |
 | Sardine cichlid, *Cyprichromis leptosoma* | Large, warm still waters: Lake Tanganyika | 4–11 cm, mostly around 8.5 | In large shoals in open water |
 | Australian bass, *Percalates novemaculeatus* | Temperate rivers and lakes of Australia | 12–50 cm, rarely to 60, mostly around 27 | Alone or in twos and threes, at night |
 | Silver perch, *Bidyanus bidyanus* | Rivers and lakes of inland Australia, temperate to hot | 13–40 cm, mostly around 32 | In small shoals near the surface |
@@ -630,6 +630,30 @@
 | Indian mackerel, *Rastrelliger kanagurta* | Lukewarm and warm coasts and seas of the Indo-Pacific and the Red Sea | 10–35 cm, rarely to 42, mostly around 24 | Shoals of 10–24 in midwater, day and night |
 | Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm coasts and seas of the Indo-Pacific and Arabia | 8–27 cm, mostly around 18 | Shoals of 10–24 in midwater, day and night |
 | Silver cyprinid, *Rastrineobola argentea* | Lakes of East Africa, also rivers | 3–8 cm, mostly around 5.5 | Shoals of 10–24 near the surface, day and night |
+| Striped snakehead, *Channa striata* | Ponds, swamps and slow rivers of warm southern Asia | 15–75 cm, rarely to 100, mostly around 45 | Alone; lies in wait among plants and breathes air |
+| Climbing perch, *Anabas testudineus* | Ponds, swamps and slow rivers of warm southern Asia | 5–20 cm, rarely to 25, mostly around 12.5 | Groups of 2–5, day and night; breathes air |
+| Walking catfish, *Clarias batrachus* | Swamps, ponds and slow rivers of warm southern Asia | 10–40 cm, rarely to 47, mostly around 26 | Alone or in twos at night; breathes air |
+| Clown featherback, *Chitala ornata* | Rivers, lakes and swamps of tropical southern Asia | 25–100 cm, mostly around 60 | Alone or in twos at night; hunts small fish and breathes air |
+| Asian arowana, *Scleropages formosus* | Swamps, dark rivers and lakes of tropical southern Asia | 25–80 cm, rarely to 90, mostly around 55 | Alone, just below the surface by day; leaps after insects; one in five is red |
+| Giant barb, *Catlocarpio siamensis* | Large rivers and lakes of tropical southern Asia | 35–150 cm, rarely to 180, mostly around 100 | Alone or in twos; feeds on algae and fallen fruit |
+| Iridescent shark, *Pangasianodon hypophthalmus* | Large rivers and lakes of tropical southern Asia | 25–110 cm, rarely to 130, mostly around 65 | Shoals of 2–5, day and night; the young are striped |
+| Kuhli loach, *Pangio kuhlii* | Forest streams and swamps of tropical southern Asia | 4–12 cm, mostly around 8 | Groups of 2–5 on the bottom at night |
+| Hilsa shad, *Tenualosa ilisha* | Rivers, river mouths and coasts of southern Asia and the warm Indian Ocean | 20–52 cm, rarely to 60, mostly around 38 | Shoals of 5–12; climbs rivers to spawn |
+| Giant river prawn, *Macrobrachium rosenbergii* | Rivers, swamps, lakes and river mouths of warm southern Asia, New Guinea and northern Australia | 9–32 cm, rarely to 34, mostly around 18 | Alone or in twos and threes at night; large males have long blue claws |
+| Bighead carp, *Hypophthalmichthys nobilis* | Lakes and large rivers of temperate East Asia | 20–115 cm, rarely to 146, mostly around 65 | Schools of 2–5, day and night |
+| Black carp, *Mylopharyngodon piceus* | Large rivers and lakes of temperate East Asia | 25–145 cm, rarely to 180, mostly around 85 | Alone or in twos near the bottom |
+| Northern snakehead, *Channa argus* | Weedy lakes, swamps and rivers from cold to temperate climates of East Asia | 18–85 cm, rarely to 100, mostly around 50 | Alone; hunts at dawn and dusk and breathes air |
+| Pale chub, *Zacco platypus* | Rivers of temperate East Asia, rarely lakes | 5–20 cm, rarely to 22, mostly around 12 | Shoals of 6–16 by day; males glow blue-green and pink |
+| Chinese mitten crab, *Eriocheir sinensis* | Rivers, lakes, river mouths and coasts of temperate East Asia | 2–7.5 cm across, rarely to 9, mostly around 5.5 | Alone or in twos and threes, day and night |
+| Cherry shrimp, *Neocaridina davidi* | Streams, lakes and swamps of temperate East Asia | 1.2–4 cm, mostly around 2.5 | Groups of 4–10 on plants and stones; one in a hundred is red |
+| Duboisi cichlid, *Tropheus duboisi* | Rocky shores of East African lakes | 6–12 cm, mostly around 10 | Alone or in twos by day; the young are black with pale dots |
+| Livingstone's cichlid, *Nimbochromis livingstonii* | Sandy, weedy shores of East African lakes, rarely rivers | 8–25 cm, mostly around 17 | Alone; lies in wait for small fish by day; large males are blue |
+| Golden julie, *Julidochromis ornatus* | Rocky shores of East African lakes | 3–8.5 cm, mostly around 6.5 | Alone or in pairs by day |
+| Red zebra cichlid, *Maylandia estherae* | Rocky shores of East African lakes | 3.5–10 cm, mostly around 7.5 | Groups of 4–10 by day; females orange, males pale blue |
+| Featherfin cichlid, *Cyathopharynx furcifer* | Shores of East African lakes | 6–21 cm, mostly around 14 | Groups of 4–10 by day; males shimmer blue |
+| Semutundu, *Bagrus docmak* | Lakes, rivers and swamps of tropical Africa | 20–100 cm, rarely to 127, mostly around 60 | Alone; hunts fish at night |
+| Lake Tanganyika sardine, *Limnothrissa miodon* | Lakes of East Africa | 5–17 cm, mostly around 11 | Shoals of 10–24 in open water, day and night |
+| Lake Malawi sardine, *Engraulicypris sardella* | Lakes of East Africa, also rivers | 4–13 cm, mostly around 9.5 | Shoals of 10–24 near the surface, day and night |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.
