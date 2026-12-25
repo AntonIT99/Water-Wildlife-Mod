@@ -7,7 +7,8 @@
     python tools/scenery.py <folder with the photos> --pack
 
 --prepare sets up shader and textures for the driven client, before it starts. Then the photos are taken, as large as the
-largest screen, which the game fills meanwhile. --pack makes the small pictures for the mod of them. The shader is Photon, whose licence allows to publish pictures
+largest screen, which the game fills meanwhile. --pack makes the small pictures for the mod of them, and the large ones in tools/photos
+for the browser version of the field guide. The shader is Photon, whose licence allows to publish pictures
 taken with it. The textures are LBPR Reload by 1LotS (CC BY-NC-SA 4.0), named in README.md. Others, such as Faithful, have stricter terms.
 """
 import argparse
@@ -21,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PICTURES = ROOT / 'common/src/main/resources/assets/waterwildlife/textures/gui/scenery'
 SIZE = 640, 360
+PHOTOS = ROOT / 'tools/photos'
+PHOTO_SIZE = 3840, 2160
 BLUR = 2.0
 
 SHADER = 'photon_v1.4.zip'
@@ -445,8 +448,10 @@ def pack(names, folder):
     """Small and out of focus, so that the animal stands out. Few colours, which nobody sees in a blurred picture, make the file a third as large."""
     from PIL import Image, ImageFilter, ImageOps
     PICTURES.mkdir(parents=True, exist_ok=True)
+    PHOTOS.mkdir(parents=True, exist_ok=True)
     for name in names:
         photo = Image.open(folder / f'{name}.png').convert('RGB')
+        developed(ImageOps.fit(photo, PHOTO_SIZE, Image.LANCZOS), name).save(PHOTOS / f'{name}.webp', quality=82, method=4)
         photo = developed(ImageOps.fit(photo, SIZE, Image.LANCZOS), name)
         photo = photo.filter(ImageFilter.GaussianBlur(BLUR))
         # Only with a palette given beforehand are the colours in between mixed from dots. Without them the water would have edges.
@@ -461,7 +466,7 @@ def main():
     parser.add_argument('--only', type=lambda names: names.split(','), default=list(SCENES), help='just these')
     parser.add_argument('--prepare', action='store_true', help='set up the shader, before the client starts')
     parser.add_argument('--textures', type=Path, help='with --prepare: the zip file of a texture pack')
-    parser.add_argument('--pack', action='store_true', help='make the pictures of the mod from the photos')
+    parser.add_argument('--pack', action='store_true', help='make the pictures of the mod and of the browser version from the photos')
     parser.add_argument('--wait', type=int, default=120, help='ticks until the shader has settled')
     options = parser.parse_args()
     if options.prepare:

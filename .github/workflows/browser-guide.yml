@@ -1,0 +1,89 @@
+name: Browser guide
+
+# Makes the contents of the field guide's browser version and adds them to a release, where the web server finds them by itself.
+# The Release workflow calls it after each release. Run it by hand if that failed; without a tag it only shows whether it works.
+# docs/releasing.md explains it; tools/browser_guide.py does the work.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release that gets the contents, such as v1.2.0. Empty to only make them
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  browser-guide:
+    name: Browser guide
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+
+      - name: Setup JDK 17 and 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: |
+            17
+            21
+          distribution: temurin
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Install a screen that nobody sees, and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libgl1
+          python3 -m pip install --quiet --break-system-packages pillow==12.0.0
+
+      # CI is unset for the reason that release.yml gives.
+      - name: Let the game write its field guide
+        env:
+          WILDLIFE_PORT: 9896
+          LIBGL_ALWAYS_SOFTWARE: 1
+        run: |
+          env -u CI xvfb-run --auto-servernum --server-args='-screen 0 1280x800x24' bash -ec '
+            python3 .claude/skills/add-species/scripts/clients.py start
+            python3 tools/browser_guide.py build/guide
+            python3 .claude/skills/add-species/scripts/clients.py stop'
+          ls -l build/guide
+
+      - name: Keep the logs if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            neoforge-1.21.1/build/bridge-client.log
+            neoforge-1.21.1/run/bridge/logs/latest.log
+            neoforge-1.21.1/run/bridge/crash-reports
+
+      - name: Keep the contents
+        if: env.TAG == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-guide
+          path: build/guide/*.zip
+          compression-level: 0
+          retention-days: 3
+
+      - name: Add them to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" build/guide/*.zip --clobber --repo "$GITHUB_REPOSITORY"

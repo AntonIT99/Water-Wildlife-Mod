@@ -122,12 +122,14 @@ The mouse wheel turns pages too; all that it turns at a stretch is one step back
 turn it, with the right button to move it, the wheel or Page Up and Page Down to zoom, the arrow keys to turn it too. Its buttons go
 through the movements in its animation file, through female, male, rare colour and young, and through the regions it is native to, back with Shift.
 Each region has a picture, and the deep sea and caves one for all (`client/guide/Scenery`). `tools/scenery.py` builds these scenes in the game
-and photographs them. A new movement needs a text and its place in `AnimalScreen.MOVEMENTS`, and a new `Realm` needs a scene.
+and photographs them: small ones for the mod, large ones in `tools/photos` for the browser. A new movement needs a text and its place in `AnimalScreen.MOVEMENTS`, and a new `Realm` needs a scene.
 
 **In a browser.** `tools/browser_guide.py` makes the contents of a [browser version](https://fenrir-netz.duckdns.org/games/minecraft/water-wildlife) from the mod: the
 running game writes down all that the guide would say and show (`client/guide/GuideExport`, action `waterwildlife.export_guide`), and the tool adds models, movements, textures and the
-photos of the regions at their full size. It has nothing of its own and shows every species, for it knows no journal. The page and its viewer, which has to draw as
-`AnimalScreen`, `Portrait` and `animation/Playback` do, are in the repository of the web server.
+photos of the regions at their full size. It has nothing of its own and shows every species, for it knows no journal. Each release gets these contents
+([Releasing](releasing.md)), and the web server takes them over by itself. New species, regions, looks and movements need no change there; a region without a large photo
+shows its small one. The page and its viewer, which has to draw as `AnimalScreen`, `Portrait` and `animation/Playback` do, are in the repository of the web server. If
+the page has to change before it can read new contents, raise `FORMAT` in the tool and there: until the server has the new page, it keeps to the old contents.
 
 **Search.** The field on the contents page, or Ctrl+F from any page, finds species by their common name in the player's language or
 their Latin name, without regard to accents, capitals and hyphens (`client/guide/NameSearch`). Enter opens the first one. Only species

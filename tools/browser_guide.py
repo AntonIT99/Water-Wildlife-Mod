@@ -1,11 +1,14 @@
 """Makes the contents of the field guide's browser version from the mod: texts, models, movements, textures and backgrounds.
 
     ./gradlew :neoforge-1.21.1:runClientBridge -PbridgePort=<port of this checkout>
-    python tools/browser_guide.py <folder for the contents> [--scenery <folder with the photos>]
+    python tools/browser_guide.py <folder for the zip file>
 
-The page that shows them is in the web server's repository, which has its own folder for them. Nothing in that folder is
-written by hand: the running game gives the texts and what its viewer would show (client/guide/GuideExport), the rest are the
-mod's files in forms that a browser loads quickly. The backgrounds are the photos of tools/scenery.py at their full size.
+The page that shows them is in the web server's repository. .github/workflows/browser-guide.yml runs this for every release and
+adds the zip file to it, where the web server finds it by itself. Nothing in it is written by hand: the running game gives the
+texts and what its viewer would show (client/guide/GuideExport), the rest are the mod's files in forms that a browser loads quickly.
+
+The backgrounds are the photos in tools/photos. A region without one gets the small picture of the mod, so a new region never
+keeps a release from being shown.
 """
 import argparse
 import gzip
@@ -17,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -26,7 +30,9 @@ import scenery
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'common/src/main/resources/assets/waterwildlife'
-MARK = 'made-by-browser_guide.txt'
+# Part of the file's name, for the web server only takes contents that its page can read. Raise it, here and there, when the page
+# has to change for them: not for new species, regions, looks or movements, which it takes as they come.
+FORMAT = 1
 LANGUAGES = {'en': 'en_us', 'de': 'de_de', 'fr': 'fr_fr'}
 CHANNELS = 'rotation', 'position', 'scale'
 # Models at real size have their smallest details at a few thousandths of a unit.
@@ -140,7 +146,22 @@ def background(job):
     source, folder = job
     photo = Image.open(source).convert('RGB')
     for ending, size in BACKGROUNDS.items():
-        scenery.developed(ImageOps.fit(photo, size, Image.LANCZOS), source.stem).save(folder / f'{source.stem}{ending}.webp', quality=82, method=4)
+        target = folder / f'{source.stem}{ending}.webp'
+        if source.suffix == target.suffix and photo.size == size:
+            shutil.copy(source, target)
+        else:
+            # The page asks for each size. One that would have to be enlarged is the picture as it is.
+            ImageOps.fit(photo, min(size, photo.size), Image.LANCZOS).save(target, quality=82, method=4)
+
+
+def photo_of(name):
+    large, small = scenery.PHOTOS / f'{name}.webp', scenery.PICTURES / f'{name}.png'
+    if large.exists():
+        return large
+    if small.exists():
+        print(f'{name} has no large photo yet, so its small picture is shown')
+        return small
+    raise SystemExit(f'{name} has no picture, neither {large} nor {small}')
 
 
 def icons(species, target):
@@ -167,20 +188,13 @@ def version():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('folder', type=Path, help='where the contents go; whatever an earlier run put there is replaced')
-    parser.add_argument('--scenery', type=Path, default=ROOT / 'neoforge-1.21.1/run/scenery', help='the photos of tools/scenery.py')
-    options = parser.parse_args()
-    folder = options.folder.resolve()
-    if folder.exists() and any(folder.iterdir()) and not (folder / MARK).exists():
-        raise SystemExit(f'{folder} holds something else')
+    parser.add_argument('folder', type=Path, help='where the zip file goes')
+    target = parser.parse_args().folder.resolve() / f'waterwildlife-{version()}-browser-guide-format{FORMAT}.zip'
 
     with tempfile.TemporaryDirectory() as scratch:
         guide = export(Path(scratch) / 'guide.json')
         species = guide['species']
-        photos = [options.scenery / f'{name}.png' for name in sorted({name for one in species for name in one['sceneries']} | set(guide['realms']))]
-        missing = [photo.name for photo in photos if not photo.exists()]
-        if missing:
-            raise SystemExit(f'{options.scenery} lacks {missing}')
+        photos = [photo_of(name) for name in sorted({name for one in species for name in one['sceneries']} | set(guide['realms']))]
 
         new = Path(scratch) / 'new'
         for part in 'lang', 'models', 'textures', 'sceneries':
@@ -206,15 +220,14 @@ def main():
             if file.is_file():
                 stamp.update(file.relative_to(new).as_posix().encode() + file.read_bytes())
         commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-        write(new / 'guide.json', {'version': version(), 'commit': commit, 'stamp': stamp.hexdigest()[:12], 'icons': [ICON, ICONS_IN_ROW], **guide})
-        (new / MARK).write_text(f'Made by tools/browser_guide.py of the Water Wildlife mod, {version()} ({commit}). Do not edit: the next run replaces all of it.\n')
+        write(new / 'guide.json', {'format': FORMAT, 'version': version(), 'commit': commit, 'stamp': stamp.hexdigest()[:12], 'icons': [ICON, ICONS_IN_ROW], **guide})
 
-        if folder.exists():
-            shutil.rmtree(folder)
-        folder.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(new, folder)
-    size = sum(file.stat().st_size for file in folder.rglob('*') if file.is_file())
-    print(f'{len(species)} animals, {len(textures)} textures and {len(photos)} backgrounds, {size / 1e6:.0f} MB in {folder}')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for file in sorted(new.rglob('*')):
+                if file.is_file():
+                    archive.write(file, file.relative_to(new).as_posix())
+    print(f'{len(species)} animals, {len(textures)} textures and {len(photos)} backgrounds, {target.stat().st_size / 1e6:.0f} MB in {target}')
 
 
 if __name__ == '__main__':

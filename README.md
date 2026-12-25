@@ -66,7 +66,7 @@ link the license, say what you changed, and do not use it commercially.
 In addition, you may use the unmodified mod in modpacks, on servers, and in videos, streams and screenshots,
 even if these earn money. Selling the mod or its assets, or using them in another paid product, is not allowed.
 
-The underwater pictures in `textures/gui/scenery`, and the large ones in the browser version of the field guide, are an exception. They were taken with the texture pack
+The underwater pictures in `textures/gui/scenery`, and the large ones in `tools/photos` and the browser version of the field guide, are an exception. They were taken with the texture pack
 [LBPR Reload](https://modrinth.com/resourcepack/lb-photo-realism-reload) by 1LotS and the shader
 [Photon](https://modrinth.com/shader/photon-shader) by SixthSurge, then made smaller, recoloured and blurred. Like that texture pack they are under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

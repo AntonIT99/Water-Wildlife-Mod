@@ -33,6 +33,9 @@ public final class GuideExport
         guide.add("realms", names(chapters.realms().stream().map(GuideExport::name).toList()));
         // The pictures of the map are in the order of all of them.
         guide.add("map", names(List.of(Realm.values()).stream().map(GuideExport::name).toList()));
+        JsonArray cell = new JsonArray();
+        List.of(RangeMap.WIDTH, RangeMap.HEIGHT, RangeMap.COLUMNS).forEach(cell::add);
+        guide.add("mapCell", cell);
         guide.add("seas", names(chapters.realms().stream().filter(Realm::isSea).map(GuideExport::name).toList()));
         JsonArray all = new JsonArray();
         chapters.species().forEach(one -> all.add(describe(one)));

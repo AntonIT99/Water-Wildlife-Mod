@@ -9,6 +9,11 @@ The workflow **Release** in the Actions tab builds `mod_version` and publishes b
 3. Run the workflow with `dry_run` ticked, as it is by default. It shows the notes and uploads, and keeps the jars to try out.
 4. Run it again without `dry_run`. This works on `master` only.
 
+After a new release, the workflow **Browser guide** starts the game on GitHub, lets it write down its field guide
+(`tools/browser_guide.py`) and adds that to the release as `waterwildlife-<version>-browser-guide-format<n>.zip`. The
+[browser version](https://fenrir-netz.duckdns.org/games/minecraft/water-wildlife) finds it there within an hour. If that failed, run
+Browser guide by hand with the tag of the release. Without a tag it only shows whether it works.
+
 Each site is set up once. Tokens are repository secrets (Settings > Secrets and variables > Actions):
 
 | Site | In `gradle.properties` | Secret |
