@@ -47,6 +47,7 @@ public final class WildlifeConfig
     private static final ModConfigSpec.BooleanValue ANIMALS_EAT_STARFISH;
 
     private static final ModConfigSpec.BooleanValue SHOW_REGION;
+    private static final ModConfigSpec.BooleanValue REVEAL_ALL_SPECIES;
     private static final ModConfigSpec.BooleanValue CALM_TANKS;
     private static final ModConfigSpec.IntValue LARGEST_TANK;
     private static final ModConfigSpec.BooleanValue BREEDING;
@@ -161,6 +162,8 @@ public final class WildlifeConfig
         builder.push("fieldGuide");
         SHOW_REGION = builder.comment("Tell a player who holds the field guide which part of the real world the nearest water belongs to, when taking it in hand and when that changes.",
             "The first page of the guide shows it in any case.").define("showRegion", true);
+        REVEAL_ALL_SPECIES = builder.comment("Show every species in the field guide from the start. If false, each is a dark outline until the player has watched one.",
+            "Discoveries, catches and advancements are recorded either way. /waterwildlife guide reveal on|off decides for single players.").define("revealAllSpecies", false);
         builder.pop();
 
         builder.comment("Animals that someone keeps: in tanks, ponds and everywhere else a player put them.").push("aquariums");
@@ -329,6 +332,11 @@ public final class WildlifeConfig
     public static boolean animalsEatStarfish()
     {
         return ANIMALS_EAT_STARFISH.get();
+    }
+
+    public static boolean revealAllSpecies()
+    {
+        return REVEAL_ALL_SPECIES.get();
     }
 
     public static boolean showRegion()

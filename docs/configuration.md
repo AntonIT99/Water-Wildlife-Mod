@@ -23,6 +23,7 @@
 | `populations.showHint` | `true` | Tells a player who fishes where less than half of the fish are left. |
 | `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
+| `fieldGuide.revealAllSpecies` | `false` | Shows every species in the field guide from the start. If `false`, each is a dark outline until the player has watched one. Discoveries, catches and advancements are recorded either way. `/waterwildlife guide reveal on` or `off` decides for single players. |
 | `defence.animalsBite` | `true` | Some animals bite once when they are hurt, cornered or pressed on in spite of a warning. If `false`, they only warn and flee, and electric fish give no shocks to players. On Peaceful they never bite or shock. |
 | `defence.biteStrength` | `1.0` | How strong bites and electric shocks are. At `1` a shark of 130 kg takes four hearts of a player without armour, most others far less. |
 | `defence.urchinSpines` | `1.0` | What it costs to step on a sea urchin or hit it with a bare hand, in half hearts. Anything worn on the feet protects them. `0` makes urchins harmless. |

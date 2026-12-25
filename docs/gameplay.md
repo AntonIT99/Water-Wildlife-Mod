@@ -140,6 +140,9 @@ Operators, and players in a world with cheats, can show everything that is still
 player discovers meanwhile is kept, and no advancement is awarded for the rest. The switch belongs to the player, like the
 journal; a selector at the end, such as `@a`, turns it for others.
 
+The option `fieldGuide.revealAllSpecies` does the same for everyone from the start. The command then still decides for single
+players: a choice that differs from the option is kept, and everyone else follows the option.
+
 The facts come from `FishBiology` and `Habitat`, so the guide cannot contradict the animals; a species adds only the
 short text `guide.waterwildlife.<name>`. The map colours the realms of its `Habitat`, not its exact range; the pointer on
 it shows their names. `tools/world_map.py` draws it, with a picture for each `Realm`. Numbers that are our estimates, such as speeds and shoal sizes, are left out.

@@ -6,6 +6,7 @@ import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.Advancements;
 import com.wolffsmod.waterwildlife.platform.Network;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
@@ -56,11 +57,22 @@ public final class FieldGuide
     static void reveal(ServerPlayer player, boolean revealed)
     {
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        if (revealed)
-            kept.putBoolean(REVEALED, true);
-        else
-            kept.remove(REVEALED);
+        choose(kept, revealed, WildlifeConfig.revealAllSpecies());
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    }
+
+    /** Only a choice that differs from the config is kept, so that everyone else follows the config when it changes. */
+    static void choose(CompoundTag kept, boolean revealed, boolean byDefault)
+    {
+        if (revealed == byDefault)
+            kept.remove(REVEALED);
+        else
+            kept.putBoolean(REVEALED, revealed);
+    }
+
+    static boolean isRevealed(CompoundTag kept, boolean byDefault)
+    {
+        return kept.contains(REVEALED) ? kept.getBoolean(REVEALED) : byDefault;
     }
 
     /** What the player reads in the guide: the journal, with all other species as if watched while they are revealed. */
@@ -68,7 +80,7 @@ public final class FieldGuide
     {
         // Loaded anew each time, so this does not write into what is saved.
         Journal pages = journalOf(player);
-        if (player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getBoolean(REVEALED))
+        if (isRevealed(player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), WildlifeConfig.revealAllSpecies()))
             WildlifeEntities.species().forEach(species -> pages.watch(species.id()));
         return pages;
     }
