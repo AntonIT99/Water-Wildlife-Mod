@@ -114,7 +114,17 @@ with a small map. `client/guide/Chapters` makes one for every `Realm` that has s
 in each of their chapters and counts there, but has its own pages only once.
 
 Used on an animal within six blocks, the book opens at the pages of its species, a dark outline if it was not watched yet.
+Otherwise it opens where it was closed, until the player leaves the world.
 The arrow in the upper left corner leads back through the pages that were open before, one by one, until the book is closed.
+The mouse wheel turns pages too; all that it turns at a stretch is one step back.
+
+**Search.** The field on the contents page, or Ctrl+F from any page, finds species by their common name in the player's language or
+their Latin name, without regard to accents, capitals and hyphens (`client/guide/NameSearch`). Enter opens the first one. Only species
+that were watched are found, because the search would otherwise name what the lists keep secret.
+
+**Lists.** A hook in the margin marks a species that was caught, and the pointer on it shows the longest catch. The button at the foot
+of the list goes through the filters: all, seen, not seen yet, not caught yet (`client/guide/SpeciesFilter`). "Not caught yet" leaves
+out what neither rod nor bucket can catch, such as whales. The counts are always those of all species.
 
 Below the regions, the contents name the one that each kind of water around the reader belongs to. Whoever holds the book
 also reads it above the hotbar, for the nearest water, when taking it in hand and on entering another region

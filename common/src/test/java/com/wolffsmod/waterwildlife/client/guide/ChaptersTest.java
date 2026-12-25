@@ -41,7 +41,7 @@ class ChaptersTest
         Fish idol = new Fish("idol", Realm.INDO_PACIFIC);
         Fish bass = new Fish("bass", Realm.EASTERN_NORTH_AMERICA);
         Fish pike = new Fish("pike", Realm.EASTERN_NORTH_AMERICA, Realm.EUROPE);
-        Chapters<Fish> chapters = new Chapters<>(List.of(idol, bass, pike), 7, 9);
+        Chapters<Fish> chapters = new Chapters<>(List.of(idol, bass, pike), 7, 9, one -> true);
         // Africa and the others have none yet, and an empty chapter would be of no use.
         assertEquals(List.of(Realm.EUROPE, Realm.EASTERN_NORTH_AMERICA, Realm.INDO_PACIFIC), chapters.realms());
         assertEquals(List.of(pike), chapters.of(Realm.EUROPE));
@@ -53,11 +53,23 @@ class ChaptersTest
     void aLongChapterGoesOnAndTheNextBeginsOnItsOwnPage()
     {
         List<Fish> many = IntStream.range(0, 17).mapToObj(number -> new Fish("fish" + number, number < 16 ? Realm.EAST_ASIA : Realm.EUROPE)).toList();
-        Chapters<Fish> chapters = new Chapters<>(many, 7, 9);
+        Chapters<Fish> chapters = new Chapters<>(many, 7, 9, one -> true);
         assertEquals(List.of(1, 7, 9), chapters.pages().stream().map(page -> page.rows().size()).toList());
         assertEquals(List.of(true, true, false), chapters.pages().stream().map(Chapters.Page::first).toList());
         assertEquals(1, chapters.firstPage(Realm.EAST_ASIA));
         assertEquals(many.subList(7, 16), chapters.pages().get(2).rows());
-        assertEquals(3, new Chapters<>(many.subList(0, 16), 5, 9).pages().size());
+        assertEquals(3, new Chapters<>(many.subList(0, 16), 5, 9, one -> true).pages().size());
+    }
+
+    @Test
+    void aFilterShortensTheListsButNotTheBook()
+    {
+        List<Fish> many = IntStream.range(0, 17).mapToObj(number -> new Fish("fish" + number, number < 16 ? Realm.EAST_ASIA : Realm.EUROPE)).toList();
+        Chapters<Fish> chapters = new Chapters<>(many, 7, 9, one -> one.id().endsWith("5"));
+        // Europe keeps its page, though none is left on it.
+        assertEquals(List.of(0, 2), chapters.pages().stream().map(page -> page.rows().size()).toList());
+        assertEquals(1, chapters.firstPage(Realm.EAST_ASIA));
+        assertEquals(16, chapters.of(Realm.EAST_ASIA).size());
+        assertEquals(17, chapters.species().size());
     }
 }

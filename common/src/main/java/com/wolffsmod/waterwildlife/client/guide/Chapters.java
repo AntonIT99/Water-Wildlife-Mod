@@ -9,6 +9,7 @@ import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * The lists of the field guide, a chapter for each realm that has species. One that is native to several is in
@@ -31,8 +32,10 @@ final class Chapters<S extends Inhabitant>
      *            how many species the first page of a chapter has room for
      * @param moreRows
      *            the same for the pages after it
+     * @param listed
+     *            which species the pages list. A chapter in which none is left keeps its first page, for the table of contents leads there
      */
-    Chapters(Collection<S> species, int firstRows, int moreRows)
+    Chapters(Collection<S> species, int firstRows, int moreRows, Predicate<S> listed)
     {
         for (Realm realm : Realm.values())
         {
@@ -41,13 +44,14 @@ final class Chapters<S extends Inhabitant>
             if (natives.isEmpty())
                 continue;
             this.chapters.put(realm, natives);
+            List<S> rows = natives.stream().filter(listed).toList();
             int from = 0;
-            while (from < natives.size())
+            do
             {
-                int to = Math.min(natives.size(), from + (from == 0 ? firstRows : moreRows));
-                this.pages.add(new Page<>(realm, from == 0, natives.subList(from, to)));
+                int to = Math.min(rows.size(), from + (from == 0 ? firstRows : moreRows));
+                this.pages.add(new Page<>(realm, from == 0, rows.subList(from, to)));
                 from = to;
-            }
+            } while (from < rows.size());
         }
     }
 
@@ -57,6 +61,7 @@ final class Chapters<S extends Inhabitant>
         return List.copyOf(this.chapters.keySet());
     }
 
+    /** All of a chapter, listed or not. */
     List<S> of(Realm realm)
     {
         return this.chapters.get(realm);

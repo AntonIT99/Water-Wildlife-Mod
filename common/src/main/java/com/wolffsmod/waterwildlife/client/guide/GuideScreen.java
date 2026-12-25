@@ -8,20 +8,23 @@ import com.wolffsmod.waterwildlife.ecology.Waters;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.guide.LocalWaters;
 import com.wolffsmod.waterwildlife.platform.Backdrop;
+import com.wolffsmod.waterwildlife.platform.PagedScreen;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -30,9 +33,10 @@ import java.util.Map;
 
 /**
  * The open field guide. First comes the table of contents, continents on the left and seas on the right, then a
- * chapter with the list of species for each of them, then two pages for each species.
+ * chapter with the list of species for each of them, then two pages for each species. What is typed into the search field
+ * of the contents puts the species found in place of the regions.
  */
-public final class GuideScreen extends Screen
+public final class GuideScreen extends PagedScreen
 {
     private static final ResourceLocation BOOK = WaterWildlife.id("textures/gui/field_guide.png");
     private static final int TEXTURE_WIDTH = 512;
@@ -50,31 +54,90 @@ public final class GuideScreen extends Screen
     private static final int CONTENTS_TOP = 27;
     private static final int LIST_TOP = 27;
     private static final int LIST_TOP_BELOW_MAP = 70;
+    /** Between the regions and the two lines at the foot of the page. */
+    private static final int SEARCH_TOP = 150;
+    private static final int FOUND_LEFT = (SEARCH_TOP - LIST_TOP) / SpeciesRow.HEIGHT;
+    private static final int FOUND_RIGHT = (FOOT - LIST_TOP) / SpeciesRow.HEIGHT;
+
+    /** What was open when the book was last closed, for as long as the player stays in that world. */
+    @Nullable
+    private static Place bookmark;
+    private static WeakReference<Object> bookmarkWorld = new WeakReference<>(null);
 
     private final Journal journal;
     /** What the waters around the reader belong to. */
     private final Map<Waters, Realm> here;
-    private final Chapters<WildSpecies> chapters;
-    /** In the order of their pages. */
+    /** In the order of their pages, whatever the lists show. */
     private final List<WildSpecies> species;
-    private final int listSpreads;
-    /** Which two pages are open. */
-    private int spread;
+    private Chapters<WildSpecies> chapters;
+    private int listSpreads;
+    private Place place = Place.CONTENTS;
+    /** What the search has found. */
+    private List<WildSpecies> found = List.of();
     /** What was open before, the latest first. */
-    private final Deque<Integer> earlier = new ArrayDeque<>();
+    private final Deque<Place> earlier = new ArrayDeque<>();
+    /** Whether the wheel turned the last page. All that it turns at a stretch is one step back. */
+    private boolean leafing;
+    private double scrolled;
+    /** The chapter that the reader went to. Another one may begin on the page beside it. */
+    @Nullable
+    private Realm chapter;
+    /** The same one for as long as the book is open, so that typing goes on while the page around it changes. */
+    @Nullable
+    private SearchField search;
     @Nullable
     private Portrait portrait;
 
-    /** Opens at the pages of one species, or at the table of contents without one. */
+    /**
+     * What is open.
+     *
+     * @param list
+     *            which two pages of the lists, 0 for the table of contents
+     * @param species
+     *            the species whose pages are open, or null in the lists
+     * @param query
+     *            what is searched for in the table of contents, or nothing
+     * @param found
+     *            which two pages of what was found
+     */
+    private record Place(SpeciesFilter filter, int list, @Nullable WildSpecies species, String query, int found)
+    {
+        private static final Place CONTENTS = new Place(SpeciesFilter.ALL, 0, null, "", 0);
+
+        private boolean isContents()
+        {
+            return this.list == 0 && this.species == null;
+        }
+
+        private boolean isSearch()
+        {
+            return isContents() && !this.query.isBlank();
+        }
+    }
+
+    /** Opens at the pages of one species, or without one where the book was closed. */
     public GuideScreen(Journal journal, Map<Waters, Realm> here, @Nullable WildSpecies species)
     {
         super(Component.translatable("item.waterwildlife.field_guide"));
         this.journal = journal;
         this.here = here;
-        this.chapters = new Chapters<>(WildlifeEntities.species(), (FOOT - LIST_TOP_BELOW_MAP) / SpeciesRow.HEIGHT, (FOOT - LIST_TOP) / SpeciesRow.HEIGHT);
+        this.chapters = chapters(SpeciesFilter.ALL);
         this.species = this.chapters.species();
-        this.listSpreads = 1 + (this.chapters.pages().size() + 1) / 2;
-        this.spread = species == null ? 0 : spreadOf(species);
+        Place last = bookmark != null && bookmarkWorld.get() == Minecraft.getInstance().getConnection() ? bookmark : Place.CONTENTS;
+        show(species == null ? last : new Place(last.filter(), 0, species, "", 0));
+    }
+
+    private Chapters<WildSpecies> chapters(SpeciesFilter filter)
+    {
+        return new Chapters<>(WildlifeEntities.species(), (FOOT - LIST_TOP_BELOW_MAP) / SpeciesRow.HEIGHT, (FOOT - LIST_TOP) / SpeciesRow.HEIGHT,
+            one -> filter.shows(this.journal.entry(one.id()), one.isCatchable()));
+    }
+
+    @Override
+    public void removed()
+    {
+        bookmark = this.place;
+        bookmarkWorld = new WeakReference<>(Minecraft.getInstance().getConnection());
     }
 
     // ---- turning pages
@@ -84,28 +147,45 @@ public final class GuideScreen extends Screen
     {
         int x = bookX();
         int y = bookY();
-        if (this.spread > 0)
-            addRenderableWidget(new PageButton(x + LEFT - 5, y + FOOT, false, button -> turnTo(this.spread - 1), true));
-        if (this.spread < lastSpread())
-            addRenderableWidget(new PageButton(x + BOOK_WIDTH - LEFT - 18, y + FOOT, true, button -> turnTo(this.spread + 1), true));
+        if (canTurn(-1))
+            addRenderableWidget(new PageButton(x + LEFT - 5, y + FOOT, false, button -> turn(-1, false), true));
+        if (canTurn(1))
+            addRenderableWidget(new PageButton(x + BOOK_WIDTH - LEFT - 18, y + FOOT, true, button -> turn(1, false), true));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose()).bounds(this.width / 2 + 2, y + BOOK_HEIGHT + 4, 120, 20).build());
-        Button contents = Button.builder(Component.translatable("guide.waterwildlife.contents"), button -> turnTo(0)).bounds(this.width / 2 - 122, y + BOOK_HEIGHT + 4, 120, 20).build();
-        contents.active = this.spread > 0;
+        Button contents = Button.builder(Component.translatable("guide.waterwildlife.contents"), button -> go(placeAt(0), false)).bounds(this.width / 2 - 122, y + BOOK_HEIGHT + 4, 120, 20).build();
+        contents.active = !this.place.isContents() || this.place.isSearch();
         addRenderableWidget(contents);
         if (!this.earlier.isEmpty())
             addRenderableWidget(new BackButton(x + 7, y + 3, button -> goBack()));
 
-        WildSpecies shown = shown();
+        if (this.search == null)
+            this.search = new SearchField(this.font, this::typed);
+        this.search.moveTo(x + LEFT, y + SEARCH_TOP);
+        if (!this.search.getValue().equals(this.place.query()))
+            this.search.setValue(this.place.query());
+
+        WildSpecies shown = this.place.species();
         if (shown == null)
         {
             this.portrait = null;
-            if (this.spread == 0)
+            if (this.place.isSearch())
+            {
+                addRows(foundRows(0), x + LEFT, LIST_TOP);
+                addRows(foundRows(1), x + RIGHT, LIST_TOP);
+            }
+            else if (this.place.isContents())
             {
                 addRegions(false, x + LEFT);
                 addRegions(true, x + RIGHT);
             }
-            addRows(chapterPage(0), x + LEFT);
-            addRows(chapterPage(1), x + RIGHT);
+            else
+            {
+                addRows(chapterPage(0), x + LEFT);
+                addRows(chapterPage(1), x + RIGHT);
+                addRenderableWidget(new FilterButton(x + 38, y + FOOT + 1, this.place.filter(), button -> filter(this.place.filter().next())));
+            }
+            if (this.place.isContents())
+                addRenderableWidget(this.search);
         }
         else if (this.portrait == null || this.portrait.species() != shown)
         {
@@ -120,7 +200,7 @@ public final class GuideScreen extends Screen
         {
             if (realm.isSea() != seas)
                 continue;
-            addRenderableWidget(new RegionRow(x, y, realm, count(this.chapters.of(realm)), here(realm), button -> turnTo(1 + this.chapters.firstPage(realm) / 2)));
+            addRenderableWidget(new RegionRow(x, y, realm, count(this.chapters.of(realm)), here(realm), button -> openChapter(realm)));
             y += RegionRow.HEIGHT;
         }
     }
@@ -137,66 +217,180 @@ public final class GuideScreen extends Screen
     @Nullable
     private Chapters.Page<WildSpecies> chapterPage(int side)
     {
-        int page = (this.spread - 1) * 2 + side;
-        return this.spread == 0 || page >= this.chapters.pages().size() ? null : this.chapters.pages().get(page);
+        int page = (this.place.list() - 1) * 2 + side;
+        return this.place.list() == 0 || page >= this.chapters.pages().size() ? null : this.chapters.pages().get(page);
+    }
+
+    /** Those found that stand on the left page, 0, or on the right one, 1. */
+    private List<WildSpecies> foundRows(int side)
+    {
+        int from = this.place.found() * (FOUND_LEFT + FOUND_RIGHT) + side * FOUND_LEFT;
+        int to = from + (side == 0 ? FOUND_LEFT : FOUND_RIGHT);
+        return this.found.subList(Math.min(from, this.found.size()), Math.min(to, this.found.size()));
     }
 
     private void addRows(@Nullable Chapters.Page<WildSpecies> page, int x)
     {
-        if (page == null)
-            return;
-        int top = bookY() + (page.first() ? LIST_TOP_BELOW_MAP : LIST_TOP);
-        for (int i = 0; i < page.rows().size(); i++)
+        if (page != null)
+            addRows(page.rows(), x, page.first() ? LIST_TOP_BELOW_MAP : LIST_TOP);
+    }
+
+    private void addRows(List<WildSpecies> rows, int x, int top)
+    {
+        for (int i = 0; i < rows.size(); i++)
         {
-            WildSpecies one = page.rows().get(i);
-            addRenderableWidget(new SpeciesRow(x, top + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()) != null, button -> turnTo(spreadOf(one))));
+            WildSpecies one = rows.get(i);
+            addRenderableWidget(new SpeciesRow(x, bookY() + top + i * SpeciesRow.HEIGHT, one, this.journal.entry(one.id()), button -> open(one)));
         }
     }
 
-    private void turnTo(int next)
+    private void openChapter(Realm realm)
     {
-        int target = Math.max(0, Math.min(lastSpread(), next));
-        // The keys also turn at either end of the book, where nothing changes.
-        if (target == this.spread)
+        this.chapter = realm;
+        go(placeAt(spreadOf(realm)), false);
+    }
+
+    private void open(WildSpecies one)
+    {
+        go(placeAt(this.listSpreads + this.species.indexOf(one)), false);
+    }
+
+    /** The place that so many turns of a page from the table of contents lead to. */
+    private Place placeAt(int spread)
+    {
+        boolean isList = spread < this.listSpreads;
+        return new Place(this.place.filter(), isList ? spread : 0, isList ? null : this.species.get(spread - this.listSpreads), "", 0);
+    }
+
+    private int spread()
+    {
+        return this.place.species() == null ? this.place.list() : this.listSpreads + this.species.indexOf(this.place.species());
+    }
+
+    private int spreadOf(Realm realm)
+    {
+        return 1 + this.chapters.firstPage(realm) / 2;
+    }
+
+    /** What was found is leafed through by itself and does not lead on into the chapters. */
+    private boolean canTurn(int step)
+    {
+        int target = (this.place.isSearch() ? this.place.found() : spread()) + step;
+        int end = this.place.isSearch() ? (this.found.size() - 1) / (FOUND_LEFT + FOUND_RIGHT) : this.listSpreads + this.species.size() - 1;
+        return target >= 0 && target <= end;
+    }
+
+    private void turn(int step, boolean byWheel)
+    {
+        // Keys and wheel also turn at either end of the book, where nothing changes.
+        if (!canTurn(step))
             return;
-        this.earlier.push(this.spread);
-        this.spread = target;
-        rebuildWidgets();
+        if (!this.place.isSearch())
+        {
+            go(placeAt(spread() + step), byWheel);
+            return;
+        }
+        this.place = new Place(this.place.filter(), 0, null, this.place.query(), this.place.found() + step);
+        redraw();
+    }
+
+    private void go(Place next, boolean byWheel)
+    {
+        if (next.equals(this.place))
+            return;
+        if (!byWheel || !this.leafing)
+            this.earlier.push(this.place);
+        this.leafing = byWheel;
+        show(next);
+        redraw();
     }
 
     private void goBack()
     {
-        this.spread = this.earlier.pop();
+        Place last = this.earlier.pop();
+        this.leafing = false;
+        // The contents look the same with every filter, so one that was chosen meanwhile stays.
+        show(last.isContents() ? new Place(this.place.filter(), 0, null, last.query(), last.found()) : last);
+        redraw();
+    }
+
+    private void show(Place next)
+    {
+        this.chapters = chapters(next.filter());
+        this.listSpreads = 1 + (this.chapters.pages().size() + 1) / 2;
+        // Only what the player has seen, or the search would tell what the lists keep secret.
+        this.found = NameSearch.find(this.species.stream().filter(one -> this.journal.entry(one.id()) != null).toList(), next.query(),
+            one -> one.type().get().getDescription().getString() + " " + one.biology().scientificName());
+        // A filtered list may have become shorter since the book was closed.
+        this.place = new Place(next.filter(), Math.min(next.list(), this.listSpreads - 1), next.species(), next.query(), next.found());
+    }
+
+    /** Stays in the chapter that is open: the one the reader went to if it is in view, or else the one on the left. */
+    private void filter(SpeciesFilter next)
+    {
+        Chapters.Page<WildSpecies> left = chapterPage(0);
+        Chapters.Page<WildSpecies> right = chapterPage(1);
+        if (right == null || right.realm() != this.chapter)
+            this.chapter = left.realm();
+        show(new Place(next, this.place.list(), null, "", 0));
+        this.place = placeAt(spreadOf(this.chapter));
+        redraw();
+    }
+
+    private void typed(String query)
+    {
+        if (query.equals(this.place.query()) || !this.place.isContents())
+            return;
+        show(new Place(this.place.filter(), 0, null, query, 0));
+        redraw();
+    }
+
+    private void redraw()
+    {
+        boolean typing = isTyping();
         rebuildWidgets();
+        if (typing && this.place.isContents())
+            setFocused(this.search);
     }
 
-    private int spreadOf(WildSpecies one)
+    private boolean isTyping()
     {
-        return this.listSpreads + this.species.indexOf(one);
+        return this.search != null && this.search.isFocused();
     }
 
-    private int lastSpread()
+    private void startSearch()
     {
-        return this.listSpreads + this.species.size() - 1;
-    }
-
-    /** The species whose pages are open, or null in the lists. */
-    @Nullable
-    private WildSpecies shown()
-    {
-        return this.spread < this.listSpreads ? null : this.species.get(this.spread - this.listSpreads);
+        if (!this.place.isContents())
+            go(placeAt(0), false);
+        setFocused(this.search);
+        this.search.selectAll();
     }
 
     @Override
     public boolean keyPressed(int key, int scanCode, int modifiers)
     {
-        if (key == InputConstants.KEY_PAGEUP || key == InputConstants.KEY_LEFT)
-            turnTo(this.spread - 1);
-        else if (key == InputConstants.KEY_PAGEDOWN || key == InputConstants.KEY_RIGHT)
-            turnTo(this.spread + 1);
+        // While typing, the arrows move the cursor.
+        if (key == InputConstants.KEY_PAGEUP || key == InputConstants.KEY_LEFT && !isTyping())
+            turn(-1, false);
+        else if (key == InputConstants.KEY_PAGEDOWN || key == InputConstants.KEY_RIGHT && !isTyping())
+            turn(1, false);
+        else if (key == InputConstants.KEY_F && (modifiers & (Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL)) != 0)
+            startSearch();
+        else if ((key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) && isTyping() && !this.found.isEmpty())
+            open(foundRows(0).get(0));
         else
             return super.keyPressed(key, scanCode, modifiers);
         return true;
+    }
+
+    @Override
+    public void scrolled(double amount)
+    {
+        this.scrolled += amount;
+        if (Math.abs(this.scrolled) < 1.0)
+            return;
+        turn(this.scrolled > 0.0 ? -1 : 1, true);
+        this.scrolled = 0.0;
     }
 
     @Override
@@ -232,8 +426,12 @@ public final class GuideScreen extends Screen
         graphics.blit(BOOK, bookX(), bookY(), 0.0F, 0.0F, BOOK_WIDTH, BOOK_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
         Print left = new Print(graphics, this.font, bookX() + LEFT, bookY() + TOP);
         Print right = new Print(graphics, this.font, bookX() + RIGHT, bookY() + TOP);
-        WildSpecies shown = shown();
-        if (this.spread == 0)
+        WildSpecies shown = this.place.species();
+        if (this.place.isSearch())
+        {
+            printFound(left);
+        }
+        else if (this.place.isContents())
         {
             printContents(left, right);
         }
@@ -271,6 +469,14 @@ public final class GuideScreen extends Screen
         RangeMap.draw(right.graphics, right.x, right.foot() - RangeMap.HEIGHT, pointed.isEmpty() ? this.chapters.realms() : pointed);
     }
 
+    private void printFound(Print left)
+    {
+        left.heading(Component.translatable("guide.waterwildlife.search.found"), String.valueOf(this.found.size()));
+        left.space(4);
+        if (this.found.isEmpty())
+            left.text(Component.translatable("guide.waterwildlife.search.nothing"));
+    }
+
     private void printChapter(Print print, @Nullable Chapters.Page<WildSpecies> page)
     {
         if (page == null)
@@ -279,6 +485,11 @@ public final class GuideScreen extends Screen
         print.space(2);
         if (page.first())
             RangeMap.draw(print.graphics, print.x, print.y(), List.of(page.realm()));
+        if (page.rows().isEmpty())
+        {
+            print.space(RangeMap.HEIGHT + 4);
+            print.faded(Component.translatable("guide.waterwildlife.filter.none"));
+        }
     }
 
     private long seen(List<WildSpecies> list)

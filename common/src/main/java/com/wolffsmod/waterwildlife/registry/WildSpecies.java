@@ -30,6 +30,13 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
             && eats(this.biology.typicalLength(), prey, prey.biology.typicalLength());
     }
 
+    /** Whether a rod or a bucket can catch one. Of those that no rod catches, some are small enough for a bucket, at least when young. */
+    public boolean isCatchable()
+    {
+        double shortest = this.biology.young() == null ? this.biology.minLength() : Math.min(this.biology.minLength(), this.biology.young().shortest());
+        return !this.biology.isSpared() || shortest <= WildAnimal.BUCKET_LENGTH;
+    }
+
     /** Whether it is a crab of the shore, which leaves the water by night. Those of deeper water never do. */
     public boolean goesAshore()
     {

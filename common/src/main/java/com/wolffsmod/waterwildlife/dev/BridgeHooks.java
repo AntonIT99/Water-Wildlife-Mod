@@ -11,6 +11,7 @@ import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
 import com.wolffsmod.waterwildlife.guide.Journal;
+import com.wolffsmod.waterwildlife.platform.PagedScreen;
 import com.wolffsmod.waterwildlife.platform.StackData;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -88,6 +89,11 @@ public final class BridgeHooks
         // The bridge itself clicks only in containers. These two lead to the mod list.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
+        // The bridge's own input does not reach a text field or the wheel.
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".type_screen", (request, result) -> request.require("text").chars().forEach(letter -> openScreen().charTyped((char) letter, 0)));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".press_key",
+            (request, result) -> openScreen().keyPressed(Integer.parseInt(request.require("key")), 0, Integer.parseInt(request.require("modifiers"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".scroll_screen", (request, result) -> ((PagedScreen) openScreen()).scrolled(Double.parseDouble(request.require("amount"))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".close_screen", (request, result) -> clearView());
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hover_screen",
             (request, result) -> Minecraft.getInstance().setScreen(new HoveredScreen(Minecraft.getInstance().screen, Integer.parseInt(request.require("x")), Integer.parseInt(request.require("y")))));
@@ -170,12 +176,18 @@ public final class BridgeHooks
         options.keyUse.setDown(held.contains("use"));
     }
 
-    /** Left-clicks on any open screen, in GUI coordinates. */
-    private static void clickScreen(double x, double y)
+    private static Screen openScreen()
     {
         Screen screen = Minecraft.getInstance().screen;
         if (screen == null)
             throw new IllegalStateException("No screen is open");
+        return screen;
+    }
+
+    /** Left-clicks on any open screen, in GUI coordinates. */
+    private static void clickScreen(double x, double y)
+    {
+        Screen screen = openScreen();
         screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
         screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
     }

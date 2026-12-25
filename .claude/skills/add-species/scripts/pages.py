@@ -224,8 +224,8 @@ def contents(texts, widths, width):
     fresh = realms.index('EASTERN_ATLANTIC')
     row, print_height = constant('RegionRow.java', 'HEIGHT'), constant('Print.java', 'PRINT_HEIGHT')
     begin = constant('GuideScreen.java', 'CONTENTS_TOP') - constant('GuideScreen.java', 'TOP')
-    # Below the fresh waters stand two lines, below the seas the map.
-    if begin + fresh * row > print_height - 2 * 9 or begin + (len(realms) - fresh) * row > print_height - constant('RangeMap.java', 'HEIGHT'):
+    # Below the fresh waters stand the search field and two lines, below the seas the map.
+    if begin + fresh * row > constant('GuideScreen.java', 'SEARCH_TOP') - constant('GuideScreen.java', 'TOP') or begin + (len(realms) - fresh) * row > print_height - constant('RangeMap.java', 'HEIGHT'):
         yield 'there are more regions than the table of contents has room for'
     page = Page(widths, width)
     room = width - constant('RegionRow.java', 'MARGIN') - constant('RegionRow.java', 'RIGHT_MARGIN') - page.measure('10/10')
@@ -233,6 +233,9 @@ def contents(texts, widths, width):
         for realm in realms:
             if (over := page.measure(texts[language][KEY + 'realm.' + realm.lower()]) - room) > 0:
                 yield f'{language} {realm.lower()}: the name of the region is {over} pixel(s) too long for the table of contents'
+        for name, room_for in (('search', width - 6), *((f'filter.{one}', constant('FilterButton.java', 'WIDTH') - 10) for one in ('all', 'seen', 'unseen', 'uncaught'))):
+            if (over := page.measure(texts[language][KEY + name]) - room_for) > 0:
+                yield f'{language} {name}: {over} pixel(s) too long'
 
 
 def main():
