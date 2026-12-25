@@ -187,9 +187,14 @@ public final class GuideScreen extends PagedScreen
             if (this.place.isContents())
                 addRenderableWidget(this.search);
         }
-        else if (this.portrait == null || this.portrait.species() != shown)
+        else
         {
-            this.portrait = new Portrait(shown, this.minecraft.level, this.journal.entry(shown.id()) == null);
+            boolean isSeen = this.journal.entry(shown.id()) != null;
+            if (this.portrait == null || this.portrait.species() != shown)
+                this.portrait = new Portrait(shown, this.minecraft.level, !isSeen);
+            // Of one not seen yet, it would show more than the book does.
+            if (isSeen)
+                addRenderableWidget(new LookButton(x + LEFT, y + TOP, PRINT_WIDTH, SpeciesPages.PICTURE_HEIGHT, button -> this.minecraft.setScreen(new AnimalScreen(this, shown))));
         }
     }
 

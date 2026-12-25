@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /** All movements of a species, from one animation file. */
 public final class ClipSet
@@ -39,6 +41,12 @@ public final class ClipSet
     public List<String> bones()
     {
         return this.bones;
+    }
+
+    /** What the clips are called, without the species in front. */
+    public Set<String> movements()
+    {
+        return this.clips.keySet().stream().map(name -> name.substring(name.lastIndexOf('.') + 1)).collect(Collectors.toSet());
     }
 
     public float[] newPose()

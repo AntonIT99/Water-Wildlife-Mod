@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The files named after a species, with its movements played by us instead of GeckoLib.
@@ -49,6 +50,11 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
         this.youngTexture = buildFormattedTexturePath(id.withSuffix("_young"));
         this.clips = read(id.withPath(name -> "animations/entity/" + name + ".animation.json"), resources);
         this.pose = this.clips.newPose();
+    }
+
+    Set<String> movements()
+    {
+        return this.clips.movements();
     }
 
     private static ClipSet read(ResourceLocation file, ResourceManager resources)
@@ -87,7 +93,7 @@ class WildFishModel<T extends WildAnimal> extends PosedModel<T>
     {
         if (this.bones == null)
             this.bones = this.clips.bones().stream().map(name -> getBone(name).orElse(null)).toArray(GeoBone[]::new);
-        fish.playback().pose(this.clips, fish.currentAnimation(), fish.openMouthAnimation(), fish.isMouthOpen(), fish.animationTicks(partialTick), this.pose);
+        fish.playback().pose(this.clips, fish.shownAnimation(), fish.openMouthAnimation(), fish.isMouthOpen(), fish.animationTicks(partialTick), this.pose);
         for (int i = 0; i < this.bones.length; i++)
         {
             if (this.bones[i] != null)

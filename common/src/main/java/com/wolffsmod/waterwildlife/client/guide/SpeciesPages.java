@@ -29,7 +29,7 @@ import java.util.Locale;
 final class SpeciesPages
 {
     private static final String KEY = "guide.waterwildlife.";
-    private static final int PICTURE_HEIGHT = 48;
+    static final int PICTURE_HEIGHT = 48;
 
     private SpeciesPages()
     {}

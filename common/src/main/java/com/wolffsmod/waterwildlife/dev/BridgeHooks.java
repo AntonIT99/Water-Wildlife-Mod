@@ -21,6 +21,9 @@ import com.wolffsmod.waterwildlife.world.WildlifeSpawner;
 import dev.testbridge.api.ArrayBuilder;
 import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
+import org.lwjgl.PointerBuffer;
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFWVidMode;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -89,6 +92,8 @@ public final class BridgeHooks
         // The bridge itself clicks only in containers. These two lead to the mod list.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".pause_menu", (request, result) -> Minecraft.getInstance().setScreen(new PauseScreen(true)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".click_screen", (request, result) -> clickScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y"))));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".drag_screen", (request, result) -> dragScreen(Double.parseDouble(request.require("x")), Double.parseDouble(request.require("y")),
+            Double.parseDouble(request.require("across")), Double.parseDouble(request.require("down")), Integer.parseInt(request.require("button"))));
         // The bridge's own input does not reach a text field or the wheel.
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".type_screen", (request, result) -> request.require("text").chars().forEach(letter -> openScreen().charTyped((char) letter, 0)));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".press_key",
@@ -104,8 +109,38 @@ public final class BridgeHooks
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".camera",
             (request, result) -> Minecraft.getInstance().options.setCameraType(CameraType.valueOf(request.require("type").toUpperCase(Locale.ROOT))));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hold_keys", (request, result) -> holdKeys(request.require("keys")));
+        TestBridge.registerAction(WaterWildlife.MOD_ID + ".full_screen", (request, result) -> fillScreen(result));
         TestBridge.registerAction(WaterWildlife.MOD_ID + ".hitboxes",
             (request, result) -> Minecraft.getInstance().getEntityRenderDispatcher().setRenderHitBoxes(Boolean.parseBoolean(request.require("shown"))));
+    }
+
+    /** Without a frame, as large as the screen with the most pixels. Unlike real full screen it stays so whatever is done on another screen, and photos of it are whole wherever it lies. */
+    private static void fillScreen(StateBuilder result)
+    {
+        long window = Minecraft.getInstance().getWindow().getWindow();
+        PointerBuffer monitors = GLFW.glfwGetMonitors();
+        long largest = 0;
+        int width = 0;
+        int height = 0;
+        for (int i = 0; monitors != null && i < monitors.limit(); i++)
+        {
+            GLFWVidMode mode = GLFW.glfwGetVideoMode(monitors.get(i));
+            if (mode != null && mode.width() * mode.height() > width * height)
+            {
+                largest = monitors.get(i);
+                width = mode.width();
+                height = mode.height();
+            }
+        }
+        int[] x = new int[1];
+        int[] y = new int[1];
+        GLFW.glfwGetMonitorPos(largest, x, y);
+        GLFW.glfwRestoreWindow(window);
+        GLFW.glfwSetWindowAttrib(window, GLFW.GLFW_DECORATED, GLFW.GLFW_FALSE);
+        GLFW.glfwSetWindowMonitor(window, 0, x[0], y[0], width, height, GLFW.GLFW_DONT_CARE);
+        GLFW.glfwFocusWindow(window);
+        result.put("width", width);
+        result.put("height", height);
     }
 
     /** Places a box of blocks one after another as a player would, joined with each other and with what is there. */
@@ -190,6 +225,15 @@ public final class BridgeHooks
         Screen screen = openScreen();
         screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
         screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    /** Holds a mouse button, 0 for the left one, and moves the pointer by so much. */
+    private static void dragScreen(double x, double y, double across, double down, int button)
+    {
+        Screen screen = openScreen();
+        screen.mouseClicked(x, y, button);
+        screen.mouseDragged(x + across, y + down, button, across, down);
+        screen.mouseReleased(x + across, y + down, button);
     }
 
     /** The pages of one species as if the player had caught one of this length, or never seen one for 0. The player's own journal stays as it is. */

@@ -68,6 +68,8 @@ final class Portrait
     private static final Map<String, Double> LONG_ARMS = Map.of("Architeuthis dux", 0.33, "Paralithodes camtschaticus", 4.4, "Macrocheira kaempferi", 5.3);
     /** How far the tentacles of a jellyfish, which it has drawn in for its picture, hang below the bell at most, as a share of its width. */
     private static final double DRAWN_IN = 1.2;
+    /** The same where they hang freely. Some reach thirty times as far, and the bell would be a dot above them. */
+    private static final double HANGING_FREELY = 4.0;
     /** Seen a little from above, a cuttlefish shows its back and the fins along it. That makes it look this high, as a share of its mantle's length. */
     private static final float TIP_OF_CUTTLEFISH = 25.0F;
     private static final double CUTTLEFISH_HEIGHT = 0.5;
@@ -116,23 +118,23 @@ final class Portrait
         this.species = species;
         this.outline = outline;
         FishBiology biology = species.biology();
-        this.fish.add(create(level, biology.femaleExample()));
+        this.fish.add(create(species, level, biology.femaleExample()));
         if (biology.hasMaleColours())
-            this.fish.add(create(level, biology.maleExample()));
+            this.fish.add(create(species, level, biology.maleExample()));
         else if (!outline && !biology.variants().isEmpty())
         {
-            WildAnimal rare = create(level, biology.typicalLength());
+            WildAnimal rare = create(species, level, biology.typicalLength());
             rare.setVariant(biology.variants().get(0));
             this.fish.add(rare);
         }
         if (!outline && biology.hasYoungColours() && biology.variants().isEmpty())
-            this.fish.add(create(level, biology.youngExample()));
+            this.fish.add(create(species, level, biology.youngExample()));
         this.signWidth = biology.hasMaleColours() ? SIGN_WIDTH : 0;
     }
 
-    private WildAnimal create(Level level, double length)
+    static WildAnimal create(WildSpecies species, Level level, double length)
     {
-        WildAnimal one = this.species.type().get().create(level);
+        WildAnimal one = species.type().get().create(level);
         one.setLength(length);
         one.showInBook();
         return one;
@@ -237,7 +239,7 @@ final class Portrait
     }
 
     /** Pixels per block at which this fish just fits. */
-    private static double scale(WildAnimal fish, double width, double height)
+    static double scale(WildAnimal fish, double width, double height)
     {
         double tall = switch (fish.biology().body())
         {
@@ -302,7 +304,7 @@ final class Portrait
     /** What of the picture hangs below the body itself, in blocks. */
     private static double hanging(WildAnimal fish)
     {
-        return fish instanceof WildJellyfish jellyfish ? Math.min(jellyfish.tentacleReach(), DRAWN_IN * fish.lengthInBlocks()) : 0.0;
+        return fish instanceof WildJellyfish jellyfish ? Math.min(jellyfish.tentacleReach(), (fish.shownMovement() == null ? DRAWN_IN : HANGING_FREELY) * fish.lengthInBlocks()) : 0.0;
     }
 
     /** What of the picture stands above the body itself, in blocks. */
@@ -313,7 +315,15 @@ final class Portrait
         return Math.max(0.0, sail * fish.lengthInBlocks() - fish.getBbHeight());
     }
 
-    private static float tip(WildAnimal fish)
+    /** From where it shows most of itself: side on, but a crab looks at the reader. */
+    static float facing(WildAnimal fish)
+    {
+        BodyPlan body = fish.biology().body();
+        return body == BodyPlan.CRAB || body == BodyPlan.SWIMMING_CRAB ? 0.0F : SIDE;
+    }
+
+    /** How far it is tipped towards the reader for the same reason. */
+    static float tip(WildAnimal fish)
     {
         return switch (fish.biology().body())
         {
@@ -331,32 +341,45 @@ final class Portrait
 
     private void draw(GuiGraphics graphics, WildAnimal fish, double x, double y, double scale, float partialTick)
     {
-        BodyPlan body = fish.biology().body();
-        // A crab looks at the reader.
-        turn(fish, (body == BodyPlan.CRAB || body == BodyPlan.SWIMMING_CRAB ? 0.0F : SIDE) + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS));
+        float yaw = facing(fish) + TURN * Mth.sin((this.ticks + partialTick) * Mth.TWO_PI / TURN_TICKS);
+        // Or what was drawn before would become an outline too.
+        graphics.flush();
+        if (this.outline)
+            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+        draw(graphics, fish, x, y, IN_FRONT_OF_PAGE, scale, yaw, tip(fish), partialTick);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
 
+    /**
+     * Draws one animal around a point of the screen.
+     *
+     * @param depth
+     *            how far in front of the screen that point is, in pixels. What lies behind the screen itself is not drawn
+     * @param scale
+     *            pixels per block
+     */
+    static void draw(GuiGraphics graphics, WildAnimal fish, double x, double y, double depth, double scale, float yaw, float tip, float partialTick)
+    {
+        turn(fish, yaw);
         PoseStack pose = graphics.pose();
         pose.pushPose();
-        pose.translate(x, y, IN_FRONT_OF_PAGE);
+        pose.translate(x, y, depth);
         // On a screen, down is up. The normals are mirrored too, because GeckoLib tells by them which side of a fin the reader sees.
         pose.last().pose().scale((float) scale, (float) scale, (float) -scale);
         pose.last().normal().scale(1.0F, 1.0F, -1.0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(-tip(fish)));
+        pose.mulPose(Axis.XP.rotationDegrees(-tip));
         Vec3 toMiddle = Vec3.directionFromRotation(0.0F, fish.getYRot()).scale((behind(fish) - ahead(fish)) / 2.0);
         pose.translate(toMiddle.x, 0.0, toMiddle.z);
         pose.translate(0.0, (hanging(fish) - rising(fish) - fish.getBbHeight()) / 2.0, 0.0);
 
         graphics.flush();
         RenderSystem.setShaderLights(LIGHT, SECOND_LIGHT);
-        if (this.outline)
-            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
         RenderSystem.runAsFancy(() -> dispatcher.render(fish, 0.0, 0.0, 0.0, 0.0F, partialTick, pose, graphics.bufferSource(), LightTexture.FULL_BRIGHT));
         graphics.flush();
         dispatcher.setRenderShadow(true);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         Lighting.setupFor3DItems();
         pose.popPose();
     }

@@ -14,6 +14,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
+import java.util.Set;
+
 /**
  * Draws a fish from the geo, animation and texture files named after it, at its own length and tilt.
  *
@@ -52,6 +54,12 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
     {
         super(context, new WildFishModel<>(id, context.getResourceManager()), clearSkin);
         this.shadowRadius = SHADOW_RADIUS;
+    }
+
+    /** What its files can show it doing, such as "swim". */
+    public Set<String> movements()
+    {
+        return ((WildFishModel<T>) getGeoModel()).movements();
     }
 
     @Override

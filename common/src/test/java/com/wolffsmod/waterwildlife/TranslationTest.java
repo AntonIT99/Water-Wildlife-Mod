@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.wolffsmod.waterwildlife.animation.ClipSet;
 import com.wolffsmod.waterwildlife.biology.Activity;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SpawningPlace;
@@ -20,12 +21,15 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -33,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 /** Every text exists in English, German and French. */
 class TranslationTest
 {
+    private static final String MOVEMENT = "guide.waterwildlife.viewer.movement.";
+
     @Test
     void englishHasTexts() throws IOException
     {
@@ -77,6 +83,34 @@ class TranslationTest
         for (Waters waters : Waters.values())
             needed.add("commands.waterwildlife.region.waters." + waters.name().toLowerCase(Locale.ROOT));
         assertEquals(List.of(), needed.stream().filter(key -> !keys.contains(key)).toList());
+    }
+
+    /** The viewer of the field guide offers what it finds in the files, but in an order and with names of its own. */
+    @Test
+    void theViewerKnowsEveryMovement() throws IOException, URISyntaxException
+    {
+        Set<String> movements = new TreeSet<>();
+        for (String species : SpeciesFiles.names())
+        {
+            String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";
+            try (Reader reader = new InputStreamReader(Objects.requireNonNull(TranslationTest.class.getResourceAsStream(file), file), StandardCharsets.UTF_8))
+            {
+                movements.addAll(ClipSet.read(reader).movements());
+            }
+        }
+        // The mouth has a box of its own to tick, and the last one is only for the small picture of a jellyfish.
+        movements.removeAll(Set.of("gape", "book"));
+        Set<String> named = read("en_us").keySet().stream().filter(key -> key.startsWith(MOVEMENT)).map(key -> key.substring(MOVEMENT.length())).collect(Collectors.toCollection(TreeSet::new));
+        assertEquals(movements, named);
+    }
+
+    @Test
+    void everyRegionHasAPictureOfItsWaters()
+    {
+        List<String> pictures = new ArrayList<>(List.of(WaterKind.DEEP_SEA.id(), WaterKind.CAVE.id()));
+        for (Realm realm : Realm.values())
+            pictures.add(realm.name().toLowerCase(Locale.ROOT));
+        assertEquals(List.of(), pictures.stream().filter(name -> TranslationTest.class.getResource("/assets/waterwildlife/textures/gui/scenery/" + name + ".png") == null).toList());
     }
 
     private static void addKeys(List<String> keys, String group, Enum<?>[] facts)

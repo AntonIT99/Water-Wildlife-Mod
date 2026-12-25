@@ -118,6 +118,12 @@ Otherwise it opens where it was closed, until the player leaves the world.
 The arrow in the upper left corner leads back through the pages that were open before, one by one, until the book is closed.
 The mouse wheel turns pages too; all that it turns at a stretch is one step back.
 
+**A closer look.** A click on the picture of a species that was watched shows the animal by itself (`client/guide/AnimalScreen`): drag to
+turn it, with the right button to move it, the wheel or Page Up and Page Down to zoom, the arrow keys to turn it too. Its buttons go
+through the movements in its animation file, through female, male, rare colour and young, and through the regions it is native to, back with Shift.
+Each region has a picture, and the deep sea and caves one for all (`client/guide/Scenery`). `tools/scenery.py` builds these scenes in the game
+and photographs them. A new movement needs a text and its place in `AnimalScreen.MOVEMENTS`, and a new `Realm` needs a scene.
+
 **Search.** The field on the contents page, or Ctrl+F from any page, finds species by their common name in the player's language or
 their Latin name, without regard to accents, capitals and hyphens (`client/guide/NameSearch`). Enter opens the first one. Only species
 that were watched are found, because the search would otherwise name what the lists keep secret.

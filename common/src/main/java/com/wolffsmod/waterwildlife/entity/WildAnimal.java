@@ -119,6 +119,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
 
     /** Client only: {@link #showInBook()}. */
     private boolean inBook;
+    @Nullable
+    private String shownMovement;
 
     private boolean moving;
     private int satedTicks;
@@ -1037,6 +1039,25 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void showInBook()
     {
         this.inBook = true;
+    }
+
+    /** Of a picture that shows this movement, whatever the animal would do by itself. */
+    public void showMovement(String movement)
+    {
+        this.shownMovement = movement;
+    }
+
+    /** The movement it was told to show, or null if it chooses by itself. */
+    @Nullable
+    public String shownMovement()
+    {
+        return this.shownMovement;
+    }
+
+    /** The clip to draw it with. */
+    public String shownAnimation()
+    {
+        return this.shownMovement == null ? currentAnimation() : animationPrefix() + this.shownMovement;
     }
 
     protected boolean isInBook()
