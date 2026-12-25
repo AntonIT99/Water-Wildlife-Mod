@@ -214,6 +214,9 @@
     "big_scale_sand_smelt": {
       "trigger": "minecraft:impossible"
     },
+    "black_bullhead": {
+      "trigger": "minecraft:impossible"
+    },
     "black_crappie": {
       "trigger": "minecraft:impossible"
     },
@@ -589,6 +592,9 @@
     "european_bitterling": {
       "trigger": "minecraft:impossible"
     },
+    "european_brook_lamprey": {
+      "trigger": "minecraft:impossible"
+    },
     "european_bullhead": {
       "trigger": "minecraft:impossible"
     },
@@ -631,10 +637,16 @@
     "european_seabass": {
       "trigger": "minecraft:impossible"
     },
+    "european_smelt": {
+      "trigger": "minecraft:impossible"
+    },
     "european_spiny_lobster": {
       "trigger": "minecraft:impossible"
     },
     "european_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "european_sturgeon": {
       "trigger": "minecraft:impossible"
     },
     "european_weatherfish": {
@@ -665,6 +677,9 @@
       "trigger": "minecraft:impossible"
     },
     "freshwater_angelfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "freshwater_blenny": {
       "trigger": "minecraft:impossible"
     },
     "fried_egg_jellyfish": {
@@ -1012,6 +1027,9 @@
     "medaka": {
       "trigger": "minecraft:impossible"
     },
+    "mediterranean_barbel": {
+      "trigger": "minecraft:impossible"
+    },
     "mediterranean_damselfish": {
       "trigger": "minecraft:impossible"
     },
@@ -1067,6 +1085,9 @@
       "trigger": "minecraft:impossible"
     },
     "nile_tilapia": {
+      "trigger": "minecraft:impossible"
+    },
+    "ninespine_stickleback": {
       "trigger": "minecraft:impossible"
     },
     "ningu": {
@@ -1285,10 +1306,16 @@
     "regal_blue_tang": {
       "trigger": "minecraft:impossible"
     },
+    "rhone_streber": {
+      "trigger": "minecraft:impossible"
+    },
     "ribbon_eel": {
       "trigger": "minecraft:impossible"
     },
     "ripon_barbel": {
+      "trigger": "minecraft:impossible"
+    },
+    "rock_bass": {
       "trigger": "minecraft:impossible"
     },
     "rock_catfish": {
@@ -1429,6 +1456,9 @@
     "sooty_grunter": {
       "trigger": "minecraft:impossible"
     },
+    "souffia": {
+      "trigger": "minecraft:impossible"
+    },
     "southern_blue_devil": {
       "trigger": "minecraft:impossible"
     },
@@ -1469,6 +1499,9 @@
       "trigger": "minecraft:impossible"
     },
     "spotted_wobbegong": {
+      "trigger": "minecraft:impossible"
+    },
+    "sterlet": {
       "trigger": "minecraft:impossible"
     },
     "stoplight_parrotfish": {
@@ -1589,6 +1622,9 @@
       "trigger": "minecraft:impossible"
     },
     "western_mosquitofish": {
+      "trigger": "minecraft:impossible"
+    },
+    "western_tubenose_goby": {
       "trigger": "minecraft:impossible"
     },
     "whale_shark": {

@@ -1678,4 +1678,29 @@ class EcologyTest
         assertTrue(Species.LEERFISH_HABITAT.accepts(WaterKind.COAST, 0.75, 1000));
         assertFalse(Species.LEERFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
     }
+
+    @Test
+    void fishOfFrenchFreshWatersKeepToTheirWaters()
+    {
+        for (Habitat stream : List.of(Species.RHONE_STREBER_HABITAT, Species.MEDITERRANEAN_BARBEL_HABITAT, Species.SOUFFIA_HABITAT, Species.EUROPEAN_BROOK_LAMPREY_HABITAT, Species.STERLET_HABITAT))
+        {
+            assertTrue(stream.accepts(WaterKind.RIVER, 0.8, 1000));
+            assertFalse(stream.accepts(WaterKind.STILL, 0.8, 1000) || stream.accepts(WaterKind.COAST, 0.75, 1000) || stream.accepts(WaterKind.RIVER, 2.0, 1000));
+        }
+        // The souffia likes it cool, the southern barbel does not.
+        assertTrue(Species.SOUFFIA_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000));
+        assertFalse(Species.MEDITERRANEAN_BARBEL_HABITAT.accepts(WaterKind.RIVER, 0.25, 1000));
+        // The rivers of a sparse jungle.
+        assertFalse(Species.RHONE_STREBER_HABITAT.accepts(WaterKind.RIVER, 0.94, 1000) || Species.WESTERN_TUBENOSE_GOBY_HABITAT.accepts(WaterKind.RIVER, 0.94, 1000));
+        for (Habitat pond : List.of(Species.FRESHWATER_BLENNY_HABITAT, Species.BLACK_BULLHEAD_HABITAT, Species.ROCK_BASS_HABITAT, Species.WESTERN_TUBENOSE_GOBY_HABITAT,
+            Species.NINESPINE_STICKLEBACK_HABITAT))
+        {
+            assertTrue(pond.accepts(WaterKind.STILL, 0.8, 1000) && pond.accepts(WaterKind.RIVER, 0.8, 1000));
+            assertFalse(pond.accepts(WaterKind.SEA, 0.5, 1000) || pond.accepts(WaterKind.STILL, 2.0, 1000));
+        }
+        assertTrue(Species.EUROPEAN_SMELT_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && Species.EUROPEAN_SMELT_HABITAT.accepts(WaterKind.RIVER, 0.7, 1000));
+        assertFalse(Species.EUROPEAN_SMELT_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) || Species.EUROPEAN_SMELT_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        assertTrue(Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.RIVER, 0.8, 1000));
+        assertFalse(Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) || Species.EUROPEAN_STURGEON_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+    }
 }

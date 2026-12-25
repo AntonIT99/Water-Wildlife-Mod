@@ -600,6 +600,18 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.GOLDEN_GREY_MULLET.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("golden_grey_mullet")));
         sink.register(WildlifeEntities.LEERFISH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("leerfish")));
         sink.register(WildlifeEntities.LITTLE_TUNNY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("little_tunny")));
+        sink.register(WildlifeEntities.EUROPEAN_STURGEON.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_sturgeon")));
+        sink.register(WildlifeEntities.RHONE_STREBER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rhone_streber")));
+        sink.register(WildlifeEntities.MEDITERRANEAN_BARBEL.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("mediterranean_barbel")));
+        sink.register(WildlifeEntities.SOUFFIA.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("souffia")));
+        sink.register(WildlifeEntities.FRESHWATER_BLENNY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("freshwater_blenny")));
+        sink.register(WildlifeEntities.EUROPEAN_BROOK_LAMPREY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_brook_lamprey")));
+        sink.register(WildlifeEntities.NINESPINE_STICKLEBACK.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("ninespine_stickleback")));
+        sink.register(WildlifeEntities.EUROPEAN_SMELT.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_smelt")));
+        sink.register(WildlifeEntities.BLACK_BULLHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("black_bullhead")));
+        sink.register(WildlifeEntities.ROCK_BASS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("rock_bass")));
+        sink.register(WildlifeEntities.STERLET.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("sterlet")));
+        sink.register(WildlifeEntities.WESTERN_TUBENOSE_GOBY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("western_tubenose_goby")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

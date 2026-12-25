@@ -1449,4 +1449,19 @@ class FishBiologyTest
         assertEquals(7.51749, Species.LEERFISH.massKilograms(90.0), 0.15035);
         assertEquals(4.42588, Species.LITTLE_TUNNY.massKilograms(70.0), 0.08852);
     }
+
+    /** Published weights: the heaviest on record of each species, which none of ours may exceed by much. */
+    @Test
+    void fishOfFrenchFreshWatersWeighWhatTheyShould()
+    {
+        assertEquals(0.2, Species.MEDITERRANEAN_BARBEL.massKilograms(27.0), 0.02);
+        assertEquals(1.4, Species.ROCK_BASS.massKilograms(43.0), 0.05);
+        assertTrue(Species.RHONE_STREBER.massKilograms(22.0) < 0.1);
+        assertTrue(Species.EUROPEAN_SMELT.massKilograms(28.0) < 0.178);
+        assertTrue(Species.STERLET.massKilograms(125.0) < 16.0);
+        assertTrue(Species.EUROPEAN_STURGEON.massKilograms(350.0) < 400.0);
+        assertEquals(3.6, Species.BLACK_BULLHEAD.massKilograms(66.0), 1.0E-6);
+        assertTrue(Species.NINESPINE_STICKLEBACK.isMale(4.0) && !Species.NINESPINE_STICKLEBACK.isMale(6.0));
+        assertTrue(Species.FRESHWATER_BLENNY.isMale(12.0) && !Species.FRESHWATER_BLENNY.isMale(6.0));
+    }
 }

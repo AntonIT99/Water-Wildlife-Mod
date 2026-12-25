@@ -553,6 +553,18 @@
 | Golden grey mullet, *Chelon auratus* | Coasts of temperate and lukewarm oceans, down to 20 blocks | 12–48 cm, rarely to 61, mostly around 30 | Schools; rests at night |
 | Leerfish, *Lichia amia* | Coasts and seas of lukewarm oceans, down to 40 blocks | 35–145 cm, rarely to 200, mostly around 90 | Alone or in small groups; hunts fish |
 | Little tunny, *Euthynnus alletteratus* | Lukewarm and warm oceans, near the coast too, down to 40 blocks | 32–100 cm, rarely to 122, mostly around 70 | Schools that never stop; hunt small fish |
+| European sturgeon, *Acipenser sturio* | Large rivers, coasts and seas of temperate and lukewarm climates in Europe, down to 60 blocks | 50–220 cm, rarely to 350, mostly around 125 | Alone near the bottom, day and night; climbs the rivers in spring; very rare |
+| Rhône streber, *Zingel asper* | Rivers of temperate climates in Europe, over gravel, down to 6 blocks | 6–19 cm, rarely to 22, mostly around 14 | Alone or in twos, lying on the bottom; active at night; scarce |
+| Mediterranean barbel, *Barbus meridionalis* | Rivers of temperate and warm climates in Europe, over gravel and sand, down to 6 blocks | 7–25 cm, rarely to 27, mostly around 18 | Groups of 2–5 near the bottom, most active at dusk and dawn |
+| Souffia, *Telestes souffia* | Rivers of cold and temperate climates in Europe, over gravel, down to 5 blocks | 5–19 cm, rarely to 25, mostly around 13 | Shoals of 5–16 near the bottom by day |
+| Freshwater blenny, *Salariopsis fluviatilis* | Rivers and lakes of temperate and warm climates in Europe and North Africa, among stones, down to 5 blocks | 3–13 cm, rarely to 15.4, mostly around 8 | One to three, lying on the bottom; rests at night. Males from 9 cm, with a crest |
+| European brook lamprey, *Lampetra planeri* | Brooks and rivers of cold and temperate climates in Europe, over gravel and sand, down to 4 blocks | 9–18 cm, rarely to 20.5, mostly around 14 | One to four on the bottom, day and night; harmless |
+| Ninespine stickleback, *Pungitius pungitius* | Weedy lakes, ponds, swamps, slow rivers and coasts of icy to temperate climates in the whole north | 2.5–7.5 cm, rarely to 9, mostly around 5 | Groups of 3–8 between plants by day. Breeding males are black |
+| European smelt, *Osmerus eperlanus* | Coasts, river mouths, rivers and lakes of cold and temperate climates in Europe, down to 40 blocks | 7–25 cm, rarely to 30, mostly around 16 | Shoals of 8–20 in open water; climb the rivers in spring |
+| Black bullhead, *Ameiurus melas* | Ponds, lakes, swamps and slow rivers of temperate and warm climates in eastern North America, over mud, down to 8 blocks | 9–42 cm, rarely to 66, mostly around 25 | Groups of up to 4 near the bottom, at night |
+| Rock bass, *Ambloplites rupestris* | Rivers and lakes of cold and temperate climates in eastern North America, at rocks and plants, down to 21 blocks | 6–27 cm, rarely to 43, mostly around 16 | Groups of up to 4 near cover, most active at dusk and dawn. Hunts small fish |
+| Sterlet, *Acipenser ruthenus* | Large rivers of cold and temperate climates in Europe and Siberia, down to 20 blocks | 18–90 cm, rarely to 125, mostly around 45 | One to four near the bottom, day and night; scarce |
+| Western tubenose goby, *Proterorhinus semilunaris* | Lakes, ponds, swamps and slow rivers of temperate climates in Europe, between plants and stones, down to 5 blocks | 2.5–9 cm, mostly around 6 | One to three, lying on the bottom, day and night |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

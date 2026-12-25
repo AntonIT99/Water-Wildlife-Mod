@@ -3915,6 +3915,169 @@ public class MoreSpecies
 
     public static final FieldNotes LITTLE_TUNNY_NOTES = new FieldNotes(1, 150, Food.FISH, Food.CRUSTACEANS, Food.CEPHALOPODS);
 
+    /**
+     * FishBase, species 2066, gives the length-weight relationship, 125 cm as common and 400 kg as the heaviest. Its 600 cm would weigh over three times as much, so
+     * the longest is the 350 cm of MarLIN, which weighed over 300 kg. That it is active by day and by night, the usual shortest and longest and both speeds are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology EUROPEAN_STURGEON = new FishBiology("Acipenser sturio", 150.0, 125.0, 50.0, 220.0, 0.00257, 3.14, 0.4, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.114, 0.022, FishBiology.ONE_COLOUR, null).withGiants(350.0).withHeaviest(400.0);
+
+    /**
+     * Coasts from Norway to the Black Sea and in spring the large rivers; today it breeds only in the Garonne and the Dordogne. It is critically endangered. How rare it is here
+     * is an estimate, far above what is left.
+     */
+    public static final Habitat EUROPEAN_STURGEON_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.4, WaterKind.COAST, 0.5, WaterKind.SEA, 0.4), 0.5, 0.4, 0.9, 300, 3, 1.5, 60.0,
+        1, 1).nativeTo(Realm.EUROPE, Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).withAtMost(0.2).climbingIn(Run.SPRING);
+
+    /** It takes a few small fish too, for which the page has no room. */
+    public static final FieldNotes EUROPEAN_STURGEON_NOTES = new FieldNotes(4, 93, Food.CRUSTACEANS, Food.MOLLUSCS, Food.WORMS);
+
+    /**
+     * FishBase, species 6316, gives 22 cm as the longest, 100 g as the heaviest and the length-weight relationship. It lies on the bottom by day and feeds at dusk and
+     * at night. Usual lengths and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology RHONE_STREBER = new FishBiology("Zingel asper", 15.0, 14.0, 6.0, 19.0, 0.00457, 3.11, 0.5, 7.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING,
+        0.128, 0.034, FishBiology.ONE_COLOUR, null).withGiants(22.0);
+
+    /** Clear, fast water over gravel in the basin of the Rhône, and nowhere else. It is endangered; how rare it is here, is an estimate. */
+    public static final Habitat RHONE_STREBER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8), 0.6, 0.55, 0.9, 60, 1, 0.3, 6.0, 1, 2).nativeTo(Realm.EUROPE).over(Ground.ROCK)
+        .withAtMost(0.4);
+
+    public static final FieldNotes RHONE_STREBER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 5424, gives 20 cm as common, 27 as the longest, 200 g as the heaviest and the length-weight relationship. That it is most active at dusk and
+     * dawn as the common barbel is, usual shortest and longest, group size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology MEDITERRANEAN_BARBEL = new FishBiology("Barbus meridionalis", 20.0, 18.0, 7.0, 25.0, 0.01175, 2.97, 0.8, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.TWILIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.136, 0.141, FishBiology.ONE_COLOUR, null).withGiants(27.0);
+
+    /** Clear streams over sand and gravel in southern France and Catalonia, at 5 to 25 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat MEDITERRANEAN_BARBEL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.9), 0.7, 0.6, 1.0, 50, 1, 0.4, 6.0, 2, 4).nativeTo(Realm.EUROPE)
+        .over(Ground.ROCK, Ground.SOFT);
+
+    public static final FieldNotes MEDITERRANEAN_BARBEL_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase, species 6462, gives 15 cm as common, 25 as the longest and the length-weight relationship, and says that it lives in groups. That it is active by day, usual
+     * lengths, speeds and shoal size are estimates. Both sexes are more brightly coloured while they breed; otherwise they look alike.
+     */
+    public static final FishBiology SOUFFIA = new FishBiology("Telestes souffia", 15.0, 13.0, 5.0, 19.0, 0.00832, 3.09, 1.4, 10.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.11, 0.149, FishBiology.ONE_COLOUR, null).withGiants(25.0);
+
+    /** Clear, fairly swift streams over gravel around the Alps, at 10 to 20 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat SOUFFIA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8), 0.6, 0.2, 0.85, 50, 1, 0.4, 5.0, 5, 12).nativeTo(Realm.EUROPE).over(Ground.ROCK);
+
+    public static final FieldNotes SOUFFIA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase, species 5749, gives 8 cm as common, 15.4 as the longest and the length-weight relationship. Males grow larger and carry a crest on the head (Laporte et al.
+     * 2018). The length from which all are such males, usual lengths, that it rests at night and the speeds are estimates.
+     */
+    public static final FishBiology FRESHWATER_BLENNY = new FishBiology("Salariopsis fluviatilis", 9.0, 8.0, 3.0, 13.0, 0.01, 3.08, 0.8, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.142, 0.113, 9.0, null).withGiants(15.4);
+
+    /** Under stones of rivers, brooks and lakes around the Mediterranean, at 18 to 24 degrees. How plentiful it is, is an estimate. */
+    public static final Habitat FRESHWATER_BLENNY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.5), 0.7, 0.65, 1.0, 40, 1, 0.2, 5.0, 1, 3)
+        .nativeTo(Realm.EUROPE, Realm.AFRICA).over(Ground.ROCK);
+
+    public static final FieldNotes FRESHWATER_BLENNY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase, species 4481, gives 16 cm as common, 20.5 as the longest and the length-weight relationship. Years as a blind larva in the mud are not shown. Grown ones no longer
+     * eat; they spawn and die. That it is active by day and by night, the shortest and both speeds are estimates. The sexes hardly differ.
+     */
+    public static final FishBiology EUROPEAN_BROOK_LAMPREY = new FishBiology("Lampetra planeri", 14.0, 14.0, 9.0, 18.0, 0.00155, 2.93, 0.7, 4.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.054, 0.015, FishBiology.ONE_COLOUR, null).withGiants(20.5);
+
+    /** Clear brooks and small rivers over gravel and sand, at 1 to 15 degrees, hardly ever a lake. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_BROOK_LAMPREY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.8), 0.6, 0.15, 0.85, 30, 1, 0.2, 4.0, 1, 4).nativeTo(Realm.EUROPE)
+        .over(Ground.ROCK, Ground.SOFT);
+
+    /** No food: grown ones do not eat. */
+    public static final FieldNotes EUROPEAN_BROOK_LAMPREY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH);
+
+    /**
+     * FishBase, species 3273, gives 6.5 cm as common, 9 as the longest and the length-weight relationship. Breeding males turn black. That small ones are males is a
+     * simplification, as for the three-spined stickleback; usual lengths, that it is active by day, speeds and group size are estimates.
+     */
+    public static final FishBiology NINESPINE_STICKLEBACK = new FishBiology("Pungitius pungitius", 6.0, 5.2, 2.5, 7.5, 0.0049, 3.01, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.104, 0.112, 5.0, null).withSmallMales().withGiants(9.0);
+
+    /** Shallow, weedy lakes, ponds and slow brooks around the whole north, and sheltered cold coasts. How plentiful it is, is an estimate. */
+    public static final Habitat NINESPINE_STICKLEBACK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.4, WaterKind.COAST, 0.2), 0.7, -0.3,
+        0.85, 20, 1, 0.2, 5.0, 3, 8).nativeTo(Realm.EUROPE, Realm.SIBERIA, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_NORTH_AMERICA, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC)
+        .over(Ground.PLANTS);
+
+    public static final FieldNotes NINESPINE_STICKLEBACK_NOTES = new FieldNotes(0, 110, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * FishBase, species 1334, gives 16.5 cm as common, 178 g as the heaviest and the length-weight relationship. Its 45 cm would weigh four times that, so the longest is the
+     * 30 cm of other accounts. It shoals. That it is active at all hours, usual lengths, speeds and shoal size are estimates. Large ones eat small fish too; ours does not hunt.
+     * Breeding males have fine bumps on the skin that are not shown.
+     */
+    public static final FishBiology EUROPEAN_SMELT = new FishBiology("Osmerus eperlanus", 18.0, 16.0, 7.0, 25.0, 0.00417, 3.18, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.088, 0.139, FishBiology.ONE_COLOUR, null).withGiants(30.0);
+
+    /** Coasts and river mouths from the White Sea to the Gironde, lakes around the Baltic, and in spring the rivers. How plentiful it is, is an estimate. */
+    public static final Habitat EUROPEAN_SMELT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.3, WaterKind.RIVER, 0.5, WaterKind.STILL, 0.3), 0.7, 0.1, 0.72,
+        100, 2, 0.6, 40.0, 8, 16).nativeTo(Realm.EUROPE, Realm.EASTERN_ATLANTIC).climbingIn(Run.SPRING);
+
+    public static final FieldNotes EUROPEAN_SMELT_NOTES = new FieldNotes(2, 50, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase, species 291, gives 26.6 cm as common, 66 as the longest, 3.6 kg as the heaviest and the length-weight relationship. It feeds at night. Its spines sting, but no
+     * source found calls them venomous for people. Usual shortest and longest, group size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology BLACK_BULLHEAD = new FishBiology("Ameiurus melas", 26.0, 25.0, 9.0, 42.0, 0.00871, 3.12, 0.6, 6.0, FishBiology.NEVER_SOLITARY, 4, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.219, 0.101, FishBiology.ONE_COLOUR, null).withGiants(66.0).withHeaviest(3.6);
+
+    /** Ponds, backwaters and slow streams over mud, at 8 to 30 degrees. Those released in Europe are left out. How plentiful it is, is an estimate. */
+    public static final Habitat BLACK_BULLHEAD_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.4), 0.9, 0.4, 1.0, 40, 1, 0.5, 8.0, 1,
+        4).nativeTo(Realm.EASTERN_NORTH_AMERICA).over(Ground.SOFT);
+
+    public static final FieldNotes BLACK_BULLHEAD_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS, Food.INVERTEBRATES, Food.PLANTS, Food.FISH);
+
+    /**
+     * FishBase, species 3361, gives 15.4 cm as common, 43 as the longest, 1.4 kg as the heaviest and the length-weight relationship. It feeds most in the late evening and early
+     * morning. Usual lengths, group size, speeds and all numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology ROCK_BASS = new FishBiology("Ambloplites rupestris", 18.0, 16.0, 6.0, 27.0, 0.01288, 3.09, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 4, Activity.TWILIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.154, 0.212, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.3, 0.02, 0.8, 0.5)).withGiants(43.0).withHeaviest(1.4);
+
+    /** Clear streams and lakes with rocks and plants, down to 21 m. Those released in Europe are left out. How plentiful it is, is an estimate. */
+    public static final Habitat ROCK_BASS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 0.8), 0.7, 0.25, 0.9, 60, 1, 0.5, 21.0, 1, 4)
+        .nativeTo(Realm.EASTERN_NORTH_AMERICA).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes ROCK_BASS_NOTES = new FieldNotes(0, 21, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * FishBase, species 4604, gives 40 cm as common, 125 as the longest, 16 kg as the heaviest and the length-weight relationship. That it is active by day and by night, usual
+     * lengths, group size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology STERLET = new FishBiology("Acipenser ruthenus", 45.0, 45.0, 18.0, 90.0, 0.00138, 3.28, 0.5, 5.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.097, 0.041, FishBiology.ONE_COLOUR, null).withGiants(125.0);
+
+    /** Large rivers from the Danube to the Yenisei, in deep water with a current. It is endangered; how rare it is here, is an estimate. */
+    public static final Habitat STERLET_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 0.9), 0.6, 0.15, 0.85, 150, 2, 1.0, 20.0, 1, 4).nativeTo(Realm.EUROPE, Realm.SIBERIA)
+        .withAtMost(0.4);
+
+    public static final FieldNotes STERLET_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * FishBase, species 65128, gives 9 cm as the longest, without the tail fin, and the length-weight relationship. That it is active by day and by night like the round
+     * goby, usual lengths and speeds are estimates. No clear description of a male that looks different was found.
+     */
+    public static final FishBiology WESTERN_TUBENOSE_GOBY = new FishBiology("Proterorhinus semilunaris", 8.0, 6.0, 2.5, 9.0, 0.00741, 3.09, 0.6, 7.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.173, 0.082, FishBiology.ONE_COLOUR, null);
+
+    /** Slow or still water with dense plants or coarse stones around the Black Sea. Where it has spread since is left out. How plentiful it is, is an estimate. */
+    public static final Habitat WESTERN_TUBENOSE_GOBY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 0.6, WaterKind.SWAMP, 0.4), 0.7, 0.5, 0.9, 30, 1, 0.2,
+        5.0, 1, 3).nativeTo(Realm.EUROPE).over(Ground.PLANTS, Ground.ROCK);
+
+    public static final FieldNotes WESTERN_TUBENOSE_GOBY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
     MoreSpecies()
     {}
 }

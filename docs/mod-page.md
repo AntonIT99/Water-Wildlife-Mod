@@ -566,6 +566,18 @@ machines: just vanilla waters that feel alive.
 | Golden grey mullet, *Chelon auratus* | Temperate and lukewarm coasts | 12–61 cm |
 | Leerfish, *Lichia amia* | Lukewarm coasts and seas | 35–200 cm |
 | Little tunny, *Euthynnus alletteratus* | Lukewarm and warm coasts and seas | 32–122 cm |
+| European sturgeon, *Acipenser sturio* | Coasts and large rivers of Europe, near the bottom, very rare | 50–220 cm |
+| Rhône streber, *Zingel asper* | Clear rivers of Europe, on gravel, at night, scarce | 6–19 cm |
+| Mediterranean barbel, *Barbus meridionalis* | Clear streams of southern Europe, near the bottom | 7–25 cm |
+| Souffia, *Telestes souffia* | Clear, cool streams of Europe, over gravel | 5–19 cm |
+| Freshwater blenny, *Salariopsis fluviatilis* | Rivers and lakes around the Mediterranean, among stones | 3–13 cm |
+| European brook lamprey, *Lampetra planeri* | Clear, cool brooks of Europe, on the bottom | 9–18 cm |
+| Ninespine stickleback, *Pungitius pungitius* | Weedy ponds, lakes and brooks of the north | 2.5–7.5 cm |
+| European smelt, *Osmerus eperlanus* | Cool coasts, rivers and lakes of Europe | 7–25 cm |
+| Black bullhead, *Ameiurus melas* | Muddy ponds, swamps and slow rivers of eastern North America, at night | 9–42 cm |
+| Rock bass, *Ambloplites rupestris* | Clear rivers and lakes of eastern North America, near rocks | 6–27 cm |
+| Sterlet, *Acipenser ruthenus* | Large rivers of Europe and Siberia, near the bottom | 18–90 cm |
+| Western tubenose goby, *Proterorhinus semilunaris* | Weedy lakes and slow rivers of Europe, on the bottom | 2.5–9 cm |
 
 More are on the way.
 

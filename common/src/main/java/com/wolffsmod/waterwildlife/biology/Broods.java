@@ -1154,6 +1154,30 @@ public final class Broods
         estimated(broods, "leerfish", SpawningPlace.OPEN_WATER, 4.00);
         // Spawns when the water is warmest, and its eggs drift (FishBase); the age is an estimate.
         estimated(broods, "little_tunny", SpawningPlace.OPEN_WATER, 3.00);
+        // Over the ground of large rivers; males 12 to 14 years, females 16 to 18.
+        published(broods, "european_sturgeon", SpawningPlace.BOTTOM, 15.00);
+        // FishBase: 2-4 years; the eggs stick to gravel.
+        published(broods, "rhone_streber", SpawningPlace.ROCK, 3.00);
+        // Over gravel as its relatives do; the age is an estimate.
+        estimated(broods, "mediterranean_barbel", SpawningPlace.BOTTOM, 3.00);
+        // FishBase: over gravel in fast water; the age is that of its Italian relative, 2-3 years.
+        estimated(broods, "souffia", SpawningPlace.BOTTOM, 2.50);
+        // FishBase: 1 year; under a large stone, where the male guards the eggs.
+        published(broods, "freshwater_blenny", SpawningPlace.ROCK, 1.00);
+        // Pits in gravel; it lives up to 7 years, nearly all of them as a larva, and spawns once.
+        estimated(broods, "european_brook_lamprey", SpawningPlace.BOTTOM, 6.00);
+        // The male hangs a nest between plants; the age is an estimate.
+        estimated(broods, "ninespine_stickleback", SpawningPlace.PLANTS, 1.00);
+        // FishBase: on sand and gravel, in fast water; 3-4 years in the Baltic.
+        published(broods, "european_smelt", SpawningPlace.BOTTOM, 3.50);
+        // 1-3 years in Illinois; a nest on the ground, guarded by the parents.
+        published(broods, "black_bullhead", SpawningPlace.BOTTOM, 2.00);
+        // 2-3 years; the male digs and guards a nest in sand or gravel.
+        published(broods, "rock_bass", SpawningPlace.BOTTOM, 2.50);
+        // FishBase: on gravel in a strong current; males 3-7 years, females 4-12.
+        published(broods, "sterlet", SpawningPlace.BOTTOM, 6.50);
+        // FishBase: 1-2 years; in cavities, where the male guards the eggs.
+        published(broods, "western_tubenose_goby", SpawningPlace.ROCK, 1.50);
         return Map.copyOf(broods);
     }
 }

@@ -1570,6 +1570,39 @@ public final class WildlifeItems
     public static final Supplier<Item> LITTLE_TUNNY_SPAWN_EGG = ItemRegistry.spawnEgg("little_tunny_spawn_egg", WildlifeEntities.LITTLE_TUNNY, Species.LITTLE_TUNNY.scientificName(), 0x2C5A80,
         0xE6ECEE);
 
+    public static final Supplier<Item> EUROPEAN_STURGEON_SPAWN_EGG = ItemRegistry.spawnEgg("european_sturgeon_spawn_egg", WildlifeEntities.EUROPEAN_STURGEON,
+        Species.EUROPEAN_STURGEON.scientificName(), 0x4A4A3C, 0xD9D3BE);
+
+    public static final Supplier<Item> RHONE_STREBER_SPAWN_EGG = ItemRegistry.spawnEgg("rhone_streber_spawn_egg", WildlifeEntities.RHONE_STREBER, Species.RHONE_STREBER.scientificName(), 0x9A8358,
+        0x3A2F22);
+
+    public static final Supplier<Item> MEDITERRANEAN_BARBEL_SPAWN_EGG = ItemRegistry.spawnEgg("mediterranean_barbel_spawn_egg", WildlifeEntities.MEDITERRANEAN_BARBEL,
+        Species.MEDITERRANEAN_BARBEL.scientificName(), 0x8A7444, 0x3F3420);
+
+    public static final Supplier<Item> SOUFFIA_SPAWN_EGG = ItemRegistry.spawnEgg("souffia_spawn_egg", WildlifeEntities.SOUFFIA, Species.SOUFFIA.scientificName(), 0x6E7468, 0xE08A2C);
+
+    public static final Supplier<Item> FRESHWATER_BLENNY_SPAWN_EGG = ItemRegistry.spawnEgg("freshwater_blenny_spawn_egg", WildlifeEntities.FRESHWATER_BLENNY,
+        Species.FRESHWATER_BLENNY.scientificName(), 0x7C6B36, 0x2E2718);
+
+    public static final Supplier<Item> EUROPEAN_BROOK_LAMPREY_SPAWN_EGG = ItemRegistry.spawnEgg("european_brook_lamprey_spawn_egg", WildlifeEntities.EUROPEAN_BROOK_LAMPREY,
+        Species.EUROPEAN_BROOK_LAMPREY.scientificName(), 0x5B5B42, 0xCFC49A);
+
+    public static final Supplier<Item> NINESPINE_STICKLEBACK_SPAWN_EGG = ItemRegistry.spawnEgg("ninespine_stickleback_spawn_egg", WildlifeEntities.NINESPINE_STICKLEBACK,
+        Species.NINESPINE_STICKLEBACK.scientificName(), 0x6F7348, 0x1F1E1A);
+
+    public static final Supplier<Item> EUROPEAN_SMELT_SPAWN_EGG = ItemRegistry.spawnEgg("european_smelt_spawn_egg", WildlifeEntities.EUROPEAN_SMELT, Species.EUROPEAN_SMELT.scientificName(), 0x9FAE9A,
+        0xE4E8EA);
+
+    public static final Supplier<Item> BLACK_BULLHEAD_SPAWN_EGG = ItemRegistry.spawnEgg("black_bullhead_spawn_egg", WildlifeEntities.BLACK_BULLHEAD, Species.BLACK_BULLHEAD.scientificName(), 0x3B3A26,
+        0xB59A45);
+
+    public static final Supplier<Item> ROCK_BASS_SPAWN_EGG = ItemRegistry.spawnEgg("rock_bass_spawn_egg", WildlifeEntities.ROCK_BASS, Species.ROCK_BASS.scientificName(), 0x7A6B35, 0xB3201A);
+
+    public static final Supplier<Item> STERLET_SPAWN_EGG = ItemRegistry.spawnEgg("sterlet_spawn_egg", WildlifeEntities.STERLET, Species.STERLET.scientificName(), 0x54503F, 0xE6DFC8);
+
+    public static final Supplier<Item> WESTERN_TUBENOSE_GOBY_SPAWN_EGG = ItemRegistry.spawnEgg("western_tubenose_goby_spawn_egg", WildlifeEntities.WESTERN_TUBENOSE_GOBY,
+        Species.WESTERN_TUBENOSE_GOBY.scientificName(), 0x8B7650, 0x40331F);
+
     public static final Supplier<Item> RAW_FISH_FILLET = ItemRegistry.item("raw_fish_fillet", () -> new Item.Properties().food(Foods.COD));
     public static final Supplier<Item> COOKED_FISH_FILLET = ItemRegistry.item("cooked_fish_fillet", () -> new Item.Properties().food(Foods.COOKED_COD));
     public static final Supplier<Item> RAW_OCTOPUS_ARM = ItemRegistry.item("raw_octopus_arm", () -> new Item.Properties().food(Foods.COD));
@@ -1777,6 +1810,8 @@ public final class WildlifeItems
             FIVE_SPOTTED_WRASSE_SPAWN_EGG, GREY_WRASSE_SPAWN_EGG, GREEN_WRASSE_SPAWN_EGG, RED_GREEN_WRASSE_SPAWN_EGG, BROWN_WRASSE_SPAWN_EGG, PEARLY_RAZORFISH_SPAWN_EGG, TOMPOT_BLENNY_SPAWN_EGG,
             SPHINX_BLENNY_SPAWN_EGG, RED_MOUTHED_GOBY_SPAWN_EGG, GIANT_GOBY_SPAWN_EGG, INCOGNITO_GOBY_SPAWN_EGG, BROADNOSED_PIPEFISH_SPAWN_EGG, COMBER_SPAWN_EGG, BLACK_SCORPIONFISH_SPAWN_EGG,
             FORKBEARD_SPAWN_EGG, GREY_TRIGGERFISH_SPAWN_EGG, WRECKFISH_SPAWN_EGG, MARBLED_ELECTRIC_RAY_SPAWN_EGG, COMMON_EAGLE_RAY_SPAWN_EGG, FLYING_GURNARD_SPAWN_EGG, ANGELSHARK_SPAWN_EGG,
-            THICKLIP_GREY_MULLET_SPAWN_EGG, GOLDEN_GREY_MULLET_SPAWN_EGG, LEERFISH_SPAWN_EGG, LITTLE_TUNNY_SPAWN_EGG);
+            THICKLIP_GREY_MULLET_SPAWN_EGG, GOLDEN_GREY_MULLET_SPAWN_EGG, LEERFISH_SPAWN_EGG, LITTLE_TUNNY_SPAWN_EGG, EUROPEAN_STURGEON_SPAWN_EGG, RHONE_STREBER_SPAWN_EGG,
+            MEDITERRANEAN_BARBEL_SPAWN_EGG, SOUFFIA_SPAWN_EGG, FRESHWATER_BLENNY_SPAWN_EGG, EUROPEAN_BROOK_LAMPREY_SPAWN_EGG, NINESPINE_STICKLEBACK_SPAWN_EGG, EUROPEAN_SMELT_SPAWN_EGG,
+            BLACK_BULLHEAD_SPAWN_EGG, ROCK_BASS_SPAWN_EGG, STERLET_SPAWN_EGG, WESTERN_TUBENOSE_GOBY_SPAWN_EGG);
     }
 }
