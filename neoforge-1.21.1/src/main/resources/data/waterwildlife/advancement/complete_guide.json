@@ -148,6 +148,9 @@
     "atlantic_tarpon": {
       "trigger": "minecraft:impossible"
     },
+    "atlantic_white_spotted_octopus": {
+      "trigger": "minecraft:impossible"
+    },
     "atlantic_wolffish": {
       "trigger": "minecraft:impossible"
     },
@@ -808,6 +811,9 @@
     "great_hammerhead": {
       "trigger": "minecraft:impossible"
     },
+    "great_red_hermit_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "great_scallop": {
       "trigger": "minecraft:impossible"
     },
@@ -1103,6 +1109,9 @@
       "trigger": "minecraft:impossible"
     },
     "muskellunge": {
+      "trigger": "minecraft:impossible"
+    },
+    "musky_octopus": {
       "trigger": "minecraft:impossible"
     },
     "narwhal": {
@@ -1555,6 +1564,15 @@
     "spiny_dogfish": {
       "trigger": "minecraft:impossible"
     },
+    "spiny_spider_crab": {
+      "trigger": "minecraft:impossible"
+    },
+    "spiny_squat_lobster": {
+      "trigger": "minecraft:impossible"
+    },
+    "spot_tail_mantis_shrimp": {
+      "trigger": "minecraft:impossible"
+    },
     "spotted_eagle_ray": {
       "trigger": "minecraft:impossible"
     },
@@ -1681,6 +1699,9 @@
     "veiled_anglemouth": {
       "trigger": "minecraft:impossible"
     },
+    "velvet_crab": {
+      "trigger": "minecraft:impossible"
+    },
     "venustus_cichlid": {
       "trigger": "minecraft:impossible"
     },
@@ -1688,6 +1709,9 @@
       "trigger": "minecraft:impossible"
     },
     "walleye": {
+      "trigger": "minecraft:impossible"
+    },
+    "warty_crab": {
       "trigger": "minecraft:impossible"
     },
     "weedy_seadragon": {

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/great_red_hermit_crab_bucket"
+  }
+}

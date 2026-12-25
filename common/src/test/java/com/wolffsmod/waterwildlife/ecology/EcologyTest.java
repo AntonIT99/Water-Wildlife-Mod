@@ -1754,4 +1754,20 @@ class EcologyTest
         assertTrue(Species.BLUNTNOSE_SIXGILL_SHARK_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
         assertFalse(Species.BLUNTNOSE_SIXGILL_SHARK_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
     }
+
+    @Test
+    void crustaceansAndOctopusesOfFrenchCoastsKeepToTheirWaters()
+    {
+        for (Habitat wide : List.of(Species.SPINY_SPIDER_CRAB_HABITAT, Species.VELVET_CRAB_HABITAT, Species.WARTY_CRAB_HABITAT, Species.SPINY_SQUAT_LOBSTER_HABITAT))
+        {
+            assertTrue(wide.accepts(WaterKind.COAST, 0.5, 1000) && wide.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(wide.accepts(WaterKind.COAST, 0.0, 1000) || wide.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+        for (Habitat mild : List.of(Species.GREAT_RED_HERMIT_CRAB_HABITAT, Species.SPOT_TAIL_MANTIS_SHRIMP_HABITAT, Species.MUSKY_OCTOPUS_HABITAT, Species.ATLANTIC_WHITE_SPOTTED_OCTOPUS_HABITAT))
+        {
+            assertTrue(mild.accepts(WaterKind.SEA, 0.75, 1000) && mild.isNativeTo(Set.of(Realm.MEDITERRANEAN)) && !mild.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)));
+            assertFalse(mild.accepts(WaterKind.SEA, 0.5, 1000) || mild.accepts(WaterKind.SEA, 1.0, 1000));
+        }
+        assertFalse(Species.SPINY_SPIDER_CRAB_HABITAT.isNativeTo(Set.of(Realm.MEDITERRANEAN)));
+    }
 }

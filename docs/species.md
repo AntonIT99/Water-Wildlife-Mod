@@ -592,6 +592,14 @@
 | Smooth hammerhead, *Sphyrna zygaena* | Coasts, seas and deep seas of temperate and lukewarm oceans | 100–370 cm, rarely to 500, mostly around 270 | Alone in mid water, never rests; hunts fish |
 | Undulate ray, *Raja undulata* | Coasts and seas of temperate and lukewarm oceans, over sand | 15–62 cm wide, mostly around 48 | Alone on the bottom, active at night |
 | Spiny butterfly ray, *Gymnura altavela* | Coasts and seas of lukewarm and warm oceans, over sand | 40–180 cm wide, rarely to 220, mostly around 120 | Alone on the bottom, day and night; its spine is venomous |
+| Spiny spider crab, *Maja brachydactyla* | Coasts and seas of temperate and lukewarm oceans, on rocks, seaweed and sand | 4–16 cm of width, rarely to 18, mostly around 10.5; males with stout claws from 11.5 | Alone or in groups of up to four |
+| Velvet crab, *Necora puber* | Rocky coasts of temperate and lukewarm oceans | 2.5–8.4 cm of width, rarely to 10.9, mostly around 6 | Alone or in twos at night; swims sideways, raises its claws at whoever corners it, then pinches |
+| Warty crab, *Eriphia verrucosa* | Rocky coasts of temperate and lukewarm oceans | 2.5–8 cm of width, rarely to 9, mostly around 6 | Alone at night |
+| Great red hermit crab, *Dardanus calidus* | Coasts and seas of lukewarm oceans, on rocks, seagrass and sand | 1.5–4.5 cm of carapace, mostly around 3.7 | Alone; draws back into its shell when frightened |
+| Spiny squat lobster, *Galathea strigosa* | Rocky coasts and seas of cold, temperate and lukewarm oceans | 3–9 cm, mostly around 6.5 | Alone or in twos at night; shoots away with its tail ahead |
+| Spot-tail mantis shrimp, *Squilla mantis* | Coasts and seas of lukewarm oceans, over mud and sand | 6–18 cm, rarely to 20, mostly around 13 | Alone at night; dug into the ground by day, with its eyes looking out |
+| Musky octopus, *Eledone moschata* | Coasts and seas of lukewarm oceans, over sand and mud | 14–60 cm with its arms, rarely to 74, mostly around 36 | Alone; creeps over the bottom at night, lies still by day. Jets away and leaves a cloud of ink when frightened |
+| Atlantic white-spotted octopus, *Callistoctopus macropus* | Coasts and seas of lukewarm oceans, over sand, rubble and seagrass | 25–120 cm with its arms, rarely to 150, mostly around 80 | Alone; creeps over the bottom at night, lies still by day. Jets away and leaves a cloud of ink when frightened |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

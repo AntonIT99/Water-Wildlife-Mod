@@ -152,7 +152,7 @@ raise their claws at one who stays close (`ScuttleGoal`). They need no air and d
 `FieldNotes` name crustaceans, and by weight: 5 cm of shell count as a fish of 16 cm.
 
 `BodyPlan.gait` says how the others that walk set their body to their way: `SIDEWAYS` as a crab, `AHEAD` with a slow turn towards the goal, or `ANY`, in any
-direction without turning. Only a `CRAB` whose habitat has a `COAST` goes ashore (`WildSpecies.goesAshore`); a snow crab and all other plans stay under water.
+direction without turning. Only a `CRAB` whose habitat has a `COAST` and begins at a depth of one block goes ashore (`WildSpecies.goesAshore`); a snow crab and all other plans stay under water.
 
 - `STARFISH`, `URCHIN` and `SEA_CUCUMBER` creep (`BodyPlan.creeps`): they flee from nobody. They cover less in a tick than vanilla moves anything, so
   `WildWalker.travel` saves their steps up. No hunter takes starfish and sea cucumbers. With `venom`, a starfish pricks whoever steps on it or grabs it.

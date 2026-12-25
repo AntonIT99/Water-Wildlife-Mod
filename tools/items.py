@@ -54,11 +54,12 @@ COVERED = 0.4
 THIN = {"humpback_anglerfish": 0.2, "tripodfish": 0.12, "yellow_bellied_sea_snake": 0.3, "yellow_lipped_sea_krait": 0.3}
 RAW, COOKED = f"{MOD}:raw_fish_fillet", f"{MOD}:cooked_fish_fillet"
 # These are cut into arms, and neither vanilla nor other mods should take them for fish.
-OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_octopus"]
+OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_octopus", "musky_octopus", "atlantic_white_spotted_octopus"]
 # Skin, its light and its edge, for the drawn picture of an octopus.
-OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32))}
+OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32)),
+    "musky_octopus": ((160, 132, 100), (204, 180, 144), (62, 44, 34)), "atlantic_white_spotted_octopus": ((176, 58, 36), (238, 214, 196), (100, 28, 20))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab"]
+CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab", "spiny_spider_crab", "velvet_crab", "warty_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
 NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt", "rough_skinned_newt"]
@@ -78,9 +79,9 @@ SEA_SLUGS = ["blue_sea_dragon"]
 # The end of a tail like a whip is cut off, or the animal itself would be tiny: the share of the picture that stays.
 WHIP_TAILS = {"common_eagle_ray": 0.58}
 LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "mediterranean_slipper_lobster", "noble_crayfish", "norway_lobster", "common_prawn", "antarctic_krill",
-    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp"]
+    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp", "spiny_squat_lobster", "spot_tail_mantis_shrimp"]
 CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
-CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod"]
+CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod", "great_red_hermit_crab"]
 SCALLOPS = ["great_scallop"]
 SNAILS = ["common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.

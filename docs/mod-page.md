@@ -605,6 +605,14 @@ machines: just vanilla waters that feel alive.
 | Smooth hammerhead, *Sphyrna zygaena* | Temperate and lukewarm seas | 100–500 cm |
 | Undulate ray, *Raja undulata* | Temperate and lukewarm coasts, over sand | 15–62 cm wide |
 | Spiny butterfly ray, *Gymnura altavela* | Lukewarm and warm coasts, over sand | 40–220 cm wide |
+| Spiny spider crab, *Maja brachydactyla* | Temperate and lukewarm Atlantic coasts, among seaweed | 4–18 cm of width |
+| Velvet crab, *Necora puber* | Temperate and lukewarm rocky coasts | 2.5–10.9 cm of width |
+| Warty crab, *Eriphia verrucosa* | Temperate and lukewarm rocky coasts, close to the shore | 2.5–9 cm of width |
+| Great red hermit crab, *Dardanus calidus* | Lukewarm coasts, on rocks and seagrass | 1.5–4.5 cm without its shell |
+| Spiny squat lobster, *Galathea strigosa* | Cold to lukewarm rocky coasts and seas | 3–9 cm |
+| Spot-tail mantis shrimp, *Squilla mantis* | Lukewarm coasts and seas, in mud and sand | 6–20 cm |
+| Musky octopus, *Eledone moschata* | Lukewarm coasts and seas, on sand | 14–74 cm |
+| Atlantic white-spotted octopus, *Callistoctopus macropus* | Lukewarm coasts, at night | 25–150 cm |
 
 More are on the way.
 

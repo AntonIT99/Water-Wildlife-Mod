@@ -46,6 +46,7 @@ import com.wolffsmod.waterwildlife.entity.AtlanticMenhaden;
 import com.wolffsmod.waterwildlife.entity.AtlanticSalmon;
 import com.wolffsmod.waterwildlife.entity.AtlanticStargazer;
 import com.wolffsmod.waterwildlife.entity.AtlanticTarpon;
+import com.wolffsmod.waterwildlife.entity.AtlanticWhiteSpottedOctopus;
 import com.wolffsmod.waterwildlife.entity.AtlanticWolffish;
 import com.wolffsmod.waterwildlife.entity.AustralasianSnapper;
 import com.wolffsmod.waterwildlife.entity.AustralianBass;
@@ -266,6 +267,7 @@ import com.wolffsmod.waterwildlife.entity.GrassCarp;
 import com.wolffsmod.waterwildlife.entity.GreatBarracuda;
 import com.wolffsmod.waterwildlife.entity.GreatCrestedNewt;
 import com.wolffsmod.waterwildlife.entity.GreatHammerhead;
+import com.wolffsmod.waterwildlife.entity.GreatRedHermitCrab;
 import com.wolffsmod.waterwildlife.entity.GreatScallop;
 import com.wolffsmod.waterwildlife.entity.GreatWhiteShark;
 import com.wolffsmod.waterwildlife.entity.GreaterAmberjack;
@@ -365,6 +367,7 @@ import com.wolffsmod.waterwildlife.entity.MoorishIdol;
 import com.wolffsmod.waterwildlife.entity.MurrayCod;
 import com.wolffsmod.waterwildlife.entity.MurrayRiverRainbowfish;
 import com.wolffsmod.waterwildlife.entity.Muskellunge;
+import com.wolffsmod.waterwildlife.entity.MuskyOctopus;
 import com.wolffsmod.waterwildlife.entity.Narwhal;
 import com.wolffsmod.waterwildlife.entity.NassauGrouper;
 import com.wolffsmod.waterwildlife.entity.NeonTetra;
@@ -515,6 +518,9 @@ import com.wolffsmod.waterwildlife.entity.SphinxBlenny;
 import com.wolffsmod.waterwildlife.entity.SpinedLoach;
 import com.wolffsmod.waterwildlife.entity.SpinyButterflyRay;
 import com.wolffsmod.waterwildlife.entity.SpinyDogfish;
+import com.wolffsmod.waterwildlife.entity.SpinySpiderCrab;
+import com.wolffsmod.waterwildlife.entity.SpinySquatLobster;
+import com.wolffsmod.waterwildlife.entity.SpotTailMantisShrimp;
 import com.wolffsmod.waterwildlife.entity.SpottedEagleRay;
 import com.wolffsmod.waterwildlife.entity.SpottedGardenEel;
 import com.wolffsmod.waterwildlife.entity.SpottedLanternfish;
@@ -557,9 +563,11 @@ import com.wolffsmod.waterwildlife.entity.UndulateRay;
 import com.wolffsmod.waterwildlife.entity.UpsideDownCatfish;
 import com.wolffsmod.waterwildlife.entity.VampireSquid;
 import com.wolffsmod.waterwildlife.entity.VeiledAnglemouth;
+import com.wolffsmod.waterwildlife.entity.VelvetCrab;
 import com.wolffsmod.waterwildlife.entity.VenustusCichlid;
 import com.wolffsmod.waterwildlife.entity.Vundu;
 import com.wolffsmod.waterwildlife.entity.Walleye;
+import com.wolffsmod.waterwildlife.entity.WartyCrab;
 import com.wolffsmod.waterwildlife.entity.WeedySeadragon;
 import com.wolffsmod.waterwildlife.entity.WelsCatfish;
 import com.wolffsmod.waterwildlife.entity.WestIndianManatee;
@@ -1222,6 +1230,14 @@ public final class WildlifeEntities
     public static final Supplier<EntityType<SmoothHammerhead>> SMOOTH_HAMMERHEAD = fish("smooth_hammerhead", SmoothHammerhead::new, 1.82F, 0.43F);
     public static final Supplier<EntityType<UndulateRay>> UNDULATE_RAY = fish("undulate_ray", UndulateRay::new, 0.42F, 0.07F);
     public static final Supplier<EntityType<SpinyButterflyRay>> SPINY_BUTTERFLY_RAY = fish("spiny_butterfly_ray", SpinyButterflyRay::new, 0.92F, 0.15F);
+    public static final Supplier<EntityType<SpinySpiderCrab>> SPINY_SPIDER_CRAB = fish("spiny_spider_crab", SpinySpiderCrab::new, 0.34F, 0.14F);
+    public static final Supplier<EntityType<VelvetCrab>> VELVET_CRAB = fish("velvet_crab", VelvetCrab::new, 0.14F, 0.04F);
+    public static final Supplier<EntityType<WartyCrab>> WARTY_CRAB = fish("warty_crab", WartyCrab::new, 0.15F, 0.04F);
+    public static final Supplier<EntityType<GreatRedHermitCrab>> GREAT_RED_HERMIT_CRAB = fish("great_red_hermit_crab", GreatRedHermitCrab::new, 0.14F, 0.09F);
+    public static final Supplier<EntityType<SpinySquatLobster>> SPINY_SQUAT_LOBSTER = fish("spiny_squat_lobster", SpinySquatLobster::new, 0.10F, 0.03F);
+    public static final Supplier<EntityType<SpotTailMantisShrimp>> SPOT_TAIL_MANTIS_SHRIMP = fish("spot_tail_mantis_shrimp", SpotTailMantisShrimp::new, 0.10F, 0.07F);
+    public static final Supplier<EntityType<MuskyOctopus>> MUSKY_OCTOPUS = fish("musky_octopus", MuskyOctopus::new, 0.20F, 0.09F);
+    public static final Supplier<EntityType<AtlanticWhiteSpottedOctopus>> ATLANTIC_WHITE_SPOTTED_OCTOPUS = fish("atlantic_white_spotted_octopus", AtlanticWhiteSpottedOctopus::new, 0.34F, 0.11F);
 
     /** What the {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} settles the waters with. */
     private static final List<WildSpecies> SPECIES = List.of(new WildSpecies("european_perch", EUROPEAN_PERCH, Species.EUROPEAN_PERCH, Species.EUROPEAN_PERCH_HABITAT, Species.EUROPEAN_PERCH_NOTES),
@@ -1825,7 +1841,15 @@ public final class WildlifeEntities
         new WildSpecies("porbeagle", PORBEAGLE, Species.PORBEAGLE, Species.PORBEAGLE_HABITAT, Species.PORBEAGLE_NOTES),
         new WildSpecies("smooth_hammerhead", SMOOTH_HAMMERHEAD, Species.SMOOTH_HAMMERHEAD, Species.SMOOTH_HAMMERHEAD_HABITAT, Species.SMOOTH_HAMMERHEAD_NOTES),
         new WildSpecies("undulate_ray", UNDULATE_RAY, Species.UNDULATE_RAY, Species.UNDULATE_RAY_HABITAT, Species.UNDULATE_RAY_NOTES),
-        new WildSpecies("spiny_butterfly_ray", SPINY_BUTTERFLY_RAY, Species.SPINY_BUTTERFLY_RAY, Species.SPINY_BUTTERFLY_RAY_HABITAT, Species.SPINY_BUTTERFLY_RAY_NOTES));
+        new WildSpecies("spiny_butterfly_ray", SPINY_BUTTERFLY_RAY, Species.SPINY_BUTTERFLY_RAY, Species.SPINY_BUTTERFLY_RAY_HABITAT, Species.SPINY_BUTTERFLY_RAY_NOTES),
+        new WildSpecies("spiny_spider_crab", SPINY_SPIDER_CRAB, Species.SPINY_SPIDER_CRAB, Species.SPINY_SPIDER_CRAB_HABITAT, Species.SPINY_SPIDER_CRAB_NOTES),
+        new WildSpecies("velvet_crab", VELVET_CRAB, Species.VELVET_CRAB, Species.VELVET_CRAB_HABITAT, Species.VELVET_CRAB_NOTES),
+        new WildSpecies("warty_crab", WARTY_CRAB, Species.WARTY_CRAB, Species.WARTY_CRAB_HABITAT, Species.WARTY_CRAB_NOTES),
+        new WildSpecies("great_red_hermit_crab", GREAT_RED_HERMIT_CRAB, Species.GREAT_RED_HERMIT_CRAB, Species.GREAT_RED_HERMIT_CRAB_HABITAT, Species.GREAT_RED_HERMIT_CRAB_NOTES),
+        new WildSpecies("spiny_squat_lobster", SPINY_SQUAT_LOBSTER, Species.SPINY_SQUAT_LOBSTER, Species.SPINY_SQUAT_LOBSTER_HABITAT, Species.SPINY_SQUAT_LOBSTER_NOTES),
+        new WildSpecies("spot_tail_mantis_shrimp", SPOT_TAIL_MANTIS_SHRIMP, Species.SPOT_TAIL_MANTIS_SHRIMP, Species.SPOT_TAIL_MANTIS_SHRIMP_HABITAT, Species.SPOT_TAIL_MANTIS_SHRIMP_NOTES),
+        new WildSpecies("musky_octopus", MUSKY_OCTOPUS, Species.MUSKY_OCTOPUS, Species.MUSKY_OCTOPUS_HABITAT, Species.MUSKY_OCTOPUS_NOTES), new WildSpecies("atlantic_white_spotted_octopus",
+            ATLANTIC_WHITE_SPOTTED_OCTOPUS, Species.ATLANTIC_WHITE_SPOTTED_OCTOPUS, Species.ATLANTIC_WHITE_SPOTTED_OCTOPUS_HABITAT, Species.ATLANTIC_WHITE_SPOTTED_OCTOPUS_NOTES));
 
     private WildlifeEntities()
     {}
@@ -2469,6 +2493,14 @@ public final class WildlifeEntities
         sink.register(SMOOTH_HAMMERHEAD.get(), OpenWater::canSpawn);
         sink.register(UNDULATE_RAY.get(), OpenWater::canSpawn);
         sink.register(SPINY_BUTTERFLY_RAY.get(), OpenWater::canSpawn);
+        sink.register(SPINY_SPIDER_CRAB.get(), OpenWater::canSpawn);
+        sink.register(VELVET_CRAB.get(), OpenWater::canSpawn);
+        sink.register(WARTY_CRAB.get(), OpenWater::canSpawn);
+        sink.register(GREAT_RED_HERMIT_CRAB.get(), OpenWater::canSpawn);
+        sink.register(SPINY_SQUAT_LOBSTER.get(), OpenWater::canSpawn);
+        sink.register(SPOT_TAIL_MANTIS_SHRIMP.get(), OpenWater::canSpawn);
+        sink.register(MUSKY_OCTOPUS.get(), OpenWater::canSpawn);
+        sink.register(ATLANTIC_WHITE_SPOTTED_OCTOPUS.get(), OpenWater::canSpawn);
     }
 
     /** Registers where a creature may spawn, once it is certain that the place is in water. */

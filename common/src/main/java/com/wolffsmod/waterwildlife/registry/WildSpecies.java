@@ -37,10 +37,10 @@ public record WildSpecies(String id, Supplier<? extends EntityType<? extends Wil
         return !this.biology.isSpared() || shortest <= WildAnimal.BUCKET_LENGTH;
     }
 
-    /** Whether it is a crab of the shore, which leaves the water by night. Those of deeper water never do. */
+    /** Whether it is a crab of the shore, at home in the shallowest water, which leaves it by night. Those that need deeper water never do. */
     public boolean goesAshore()
     {
-        return this.biology.body() == BodyPlan.CRAB && this.habitat.abundance().containsKey(WaterKind.COAST);
+        return this.biology.body() == BodyPlan.CRAB && this.habitat.abundance().containsKey(WaterKind.COAST) && this.habitat.minWaterDepth() < 2;
     }
 
     /** Whether it goes after what swims. A wolffish or a turtle does not, whose hunt is for what sits on the bottom. */

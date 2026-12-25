@@ -639,6 +639,14 @@ public final class WildlifeClient
         sink.register(WildlifeEntities.SMOOTH_HAMMERHEAD.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("smooth_hammerhead")));
         sink.register(WildlifeEntities.UNDULATE_RAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("undulate_ray")));
         sink.register(WildlifeEntities.SPINY_BUTTERFLY_RAY.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spiny_butterfly_ray")));
+        sink.register(WildlifeEntities.SPINY_SPIDER_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spiny_spider_crab")));
+        sink.register(WildlifeEntities.VELVET_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("velvet_crab")));
+        sink.register(WildlifeEntities.WARTY_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("warty_crab")));
+        sink.register(WildlifeEntities.GREAT_RED_HERMIT_CRAB.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("great_red_hermit_crab")));
+        sink.register(WildlifeEntities.SPINY_SQUAT_LOBSTER.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spiny_squat_lobster")));
+        sink.register(WildlifeEntities.SPOT_TAIL_MANTIS_SHRIMP.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("spot_tail_mantis_shrimp")));
+        sink.register(WildlifeEntities.MUSKY_OCTOPUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("musky_octopus")));
+        sink.register(WildlifeEntities.ATLANTIC_WHITE_SPOTTED_OCTOPUS.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("atlantic_white_spotted_octopus")));
     }
 
     /** Lets the item models of tools/items.py show males, young and other colours by their own icons. Must run once the items exist, on the main thread. */

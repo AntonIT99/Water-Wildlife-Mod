@@ -1232,6 +1232,22 @@ public final class Broods
         estimated(broods, "undulate_ray", SpawningPlace.BOTTOM, 8.00);
         // It bears live young, so no place is told; the age is a guess.
         guessed(broods, "spiny_butterfly_ray", SpawningPlace.OPEN_WATER, 5.00);
+        // The females carry their eggs about; the age is an estimate.
+        guessed(broods, "spiny_spider_crab", SpawningPlace.BOTTOM, 2.00);
+        // Mature at about one and a half years (Scottish stock assessment); the females carry their eggs about.
+        estimated(broods, "velvet_crab", SpawningPlace.BOTTOM, 1.50);
+        // The females carry their eggs about; the age is an estimate.
+        guessed(broods, "warty_crab", SpawningPlace.BOTTOM, 2.00);
+        // The females carry their eggs about; the age is an estimate.
+        guessed(broods, "great_red_hermit_crab", SpawningPlace.BOTTOM, 1.50);
+        // The females carry their eggs about; the age is an estimate.
+        guessed(broods, "spiny_squat_lobster", SpawningPlace.BOTTOM, 1.50);
+        // Most spawn within their second year (Wikipedia); the females carry the eggs in front of the mouth.
+        estimated(broods, "spot_tail_mantis_shrimp", SpawningPlace.BOTTOM, 1.50);
+        // Place and age are estimates.
+        guessed(broods, "musky_octopus", SpawningPlace.ROCK, 1.00);
+        // Place and age are estimates.
+        guessed(broods, "atlantic_white_spotted_octopus", SpawningPlace.ROCK, 1.00);
         return Map.copyOf(broods);
     }
 }

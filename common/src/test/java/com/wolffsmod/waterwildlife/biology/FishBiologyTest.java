@@ -1506,4 +1506,19 @@ class FishBiologyTest
         assertEquals(2.81527, Species.UNDULATE_RAY.massKilograms(48.0), 0.05631);
         assertEquals(13.96424, Species.SPINY_BUTTERFLY_RAY.massKilograms(120.0), 0.27928);
     }
+
+    /** Published weights at published lengths, and what these animals do. */
+    @Test
+    void crustaceansAndOctopusesOfFrenchCoasts()
+    {
+        // Adriatic: W = 0.0076 * CL^2.5086 in g and mm. The shell is 0.77 as long as wide.
+        for (double width : new double[]{4.0, 6.5, 8.0})
+            assertEquals(0.0076 * Math.pow(7.7 * width, 2.5086) / 1000.0, Species.WARTY_CRAB.massKilograms(width), 0.003);
+        assertEquals(0.022, Species.SPOT_TAIL_MANTIS_SHRIMP.massKilograms(12.8), 0.001);
+        assertEquals(1.414, Species.MUSKY_OCTOPUS.massKilograms(74.0), 0.03);
+        assertEquals(2.0, Species.ATLANTIC_WHITE_SPOTTED_OCTOPUS.massKilograms(150.0), 0.04);
+        assertTrue(Species.SPINY_SPIDER_CRAB.isMale(14.0) && !Species.SPINY_SPIDER_CRAB.isMale(10.0));
+        assertTrue(Species.VELVET_CRAB.defence() == Defence.WARNS && Species.SPOT_TAIL_MANTIS_SHRIMP.body().digs());
+        assertTrue(Species.GREAT_RED_HERMIT_CRAB.body().withdraws() && Species.SPINY_SQUAT_LOBSTER.body().fleesBackwards());
+    }
 }

@@ -4436,6 +4436,114 @@ public class MoreSpecies
 
     public static final FieldNotes SPINY_BUTTERFLY_RAY_NOTES = new FieldNotes(5, 100, Food.FISH, Food.CRUSTACEANS, Food.MOLLUSCS);
 
+    /**
+     * All lengths are widths of the shell, which is longer than wide: SeaLifeBase gives 18 cm of width for its Mediterranean sister, with which it was long counted as one, and
+     * 22 of length for both. Half of the males are grown up at 13.7 cm of length, about 11.5 of width (Galicia); from their last moult on they have long, stout claws. Weight, usual
+     * and smallest size, group, activity and speeds are estimates.
+     */
+    public static final FishBiology SPINY_SPIDER_CRAB = new FishBiology("Maja brachydactyla", 12.0, 10.5, 4.0, 16.0, 0.45, 3.0, 0.5, 1.6, 0.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 2.4, 0.35, 11.5, null).withBody(BodyPlan.CRAB).withGiants(18.0);
+
+    /** Rocks, seaweed and sand from Scotland to Morocco, from the low water line to 50 m and more. How plentiful it is, is an estimate. */
+    public static final Habitat SPINY_SPIDER_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.7), 0.75, 0.35, 0.85, 150, 2, 1.0, 50.0, 1, 4)
+        .nativeTo(Realm.EASTERN_ATLANTIC).over(Ground.ROCK, Ground.PLANTS, Ground.SOFT);
+
+    public static final FieldNotes SPINY_SPIDER_CRAB_NOTES = new FieldNotes(0, 50, Food.PLANTS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * All lengths are widths of the shell. SeaLifeBase gives 5.5 cm as usual, 8.4 or, for males, 10.9 as the greatest; Wikipedia says 10. Mature at 4 to 5 cm, at about one and a
+     * half years (Scotland, Ireland). On shores of Britain mainly active at night. It is known for its temper. Weight, smallest size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology VELVET_CRAB = new FishBiology("Necora puber", 7.0, 6.0, 2.5, 8.4, 0.25, 3.0, 0.8, 6.0, 0.0, 2, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 1.5, 0.25,
+        FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SWIMMING_CRAB).withGiants(10.9).withDefence(Defence.WARNS);
+
+    /** Rocky shores from Norway to the Sahara, rare in the Mediterranean, from the shore to 70 m. How plentiful it is, is an estimate. */
+    public static final Habitat VELVET_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4), 0.85, 0.3, 0.85, 60, 1, 0.3, 40.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes VELVET_CRAB_NOTES = new FieldNotes(0, 70, Food.CRUSTACEANS, Food.MOLLUSCS, Food.PLANTS);
+
+    /**
+     * All lengths are widths of the shell: at most 9 cm, on average 6.8 for males and 5.6 for females in the Black Sea, where the heaviest weighed 301 g. The weight follows the Adriatic,
+     * W = 0.0076 * CL^2.5086 in g and mm, with a shell 0.77 as long as wide. Smallest size, activity and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology WARTY_CRAB = new FishBiology("Eriphia verrucosa", 7.0, 6.0, 2.5, 8.0, 1.272, 2.509, 0.8, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.WALKING, 1.7,
+        0.24, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAB).withGiants(9.0).withHeaviest(0.301);
+
+    /** Rocks and seaweed from Brittany to Mauritania and in the Mediterranean and the Black Sea, down to 15 m. How plentiful it is, is an estimate. */
+    public static final Habitat WARTY_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0), 0.85, 0.45, 0.9, 60, 1, 0.3, 15.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK);
+
+    public static final FieldNotes WARTY_CRAB_NOTES = new FieldNotes(0, 15, Food.MOLLUSCS, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * All lengths are those of the carapace. Published are only 10 to 12 cm for the whole animal, so the lengths here, weight without the borrowed shell, activity and speeds are
+     * estimates. The anemones on its shell are Calliactis parasitica; it moves them along when it changes house. The sexes look alike.
+     */
+    public static final FishBiology GREAT_RED_HERMIT_CRAB = new FishBiology("Dardanus calidus", 4.0, 3.7, 1.5, 4.5, 0.6, 3.0, 0.8, 2.5, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.8, 0.65, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.HERMIT_CRAB);
+
+    /** Rocks, seagrass and sand from Portugal to Senegal and in the Mediterranean, mostly from 3 to 30 m, down to 100. How plentiful it is, is an estimate. */
+    public static final Habitat GREAT_RED_HERMIT_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.9, WaterKind.SEA, 0.7), 0.8, 0.6, 0.9, 60, 2, 1.0, 50.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS, Ground.SOFT);
+
+    public static final FieldNotes GREAT_RED_HERMIT_CRAB_NOTES = new FieldNotes(3, 100, Food.INVERTEBRATES);
+
+    /**
+     * At most 9 cm with the tail stretched out, or 5.3 without it, the largest squat lobster of the northeastern Atlantic. At night it leaves its crevice to look for scraps (The
+     * Wildlife Trusts). Weight, usual and smallest size and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology SPINY_SQUAT_LOBSTER = new FishBiology("Galathea strigosa", 8.0, 6.5, 3.0, 9.0, 0.035, 3.0, 0.2, 9.0, 0.0, 2, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.65, 0.12, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH);
+
+    /** Crevices from the North Cape to the Canary Islands and in the Mediterranean; one in the Red Sea is doubtful in water that warm. How plentiful it is, is an estimate. */
+    public static final Habitat SPINY_SQUAT_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.9), 0.75, 0.15, 0.85, 60, 2, 1.0, 60.0, 1, 2)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK);
+
+    public static final FieldNotes SPINY_SQUAT_LOBSTER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * At most 20 cm, commonly 12 to 18 (SeaLifeBase). The weight follows the Bay of Izmir, W = 0.0098 L^3.02. By day in its burrow, out at night to hunt crabs, other crustaceans,
+     * molluscs and fish (Wikipedia). Smallest size, speeds and hunting are estimates. The sexes look alike.
+     */
+    public static final FishBiology SPOT_TAIL_MANTIS_SHRIMP = new FishBiology("Squilla mantis", 15.0, 13.0, 6.0, 18.0, 0.0098, 3.02, 0.4, 9.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.2, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.5, 0.05, 0.5, 0.6)).withBody(BodyPlan.SAND_PRAWN).withGiants(20.0);
+
+    /** Mud and sand from the Gulf of Cádiz to Angola and in the Mediterranean, most of them at 50 to 60 m. How plentiful it is, is an estimate. */
+    public static final Habitat SPOT_TAIL_MANTIS_SHRIMP_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.8, 0.6, 0.9, 100, 3, 2.0, 60.0, 1, 1)
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.SOFT);
+
+    public static final FieldNotes SPOT_TAIL_MANTIS_SHRIMP_NOTES = new FieldNotes(0, 367, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Lengths are total ones. The largest measured 74 cm, with a mantle of 18.8 cm, and weighed 1.414 kg, through which the weight goes with the exponent of the common octopus. Mature
+     * with a mantle of about 9.5 cm (SeaLifeBase). Usual and smallest length, activity, speeds and hunting are estimates. The sexes look alike.
+     */
+    public static final FishBiology MUSKY_OCTOPUS = new FishBiology("Eledone moschata", 40.0, 36.0, 14.0, 60.0, 0.0061, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.66, 0.05, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.03, 0.6, 0.5)).withBody(BodyPlan.OCTOPUS).withGiants(74.0);
+
+    /** Sand and mud of the Mediterranean, now and then off Cádiz and Portugal, mostly from 15 to 200 m. How plentiful it is, is an estimate. */
+    public static final Habitat MUSKY_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 0.9), 0.7, 0.6, 0.9, 150, 4, 3.0, 80.0, 1, 1)
+        .nativeTo(Realm.MEDITERRANEAN, Realm.EASTERN_ATLANTIC).over(Ground.SOFT);
+
+    public static final FieldNotes MUSKY_OCTOPUS_NOTES = new FieldNotes(8, 496, Food.CRUSTACEANS, Food.MOLLUSCS, Food.FISH);
+
+    /**
+     * Lengths are total ones: commonly 80 cm, at most 150, with a mantle of up to 20 cm, and 2 kg (SeaLifeBase, Wikipedia), through which the weight goes with the exponent of the common
+     * octopus. Its arms are thinner than those of that one, the first pair a metre long. It feeds at night. Smallest length, speeds and hunting are estimates. The sexes look alike.
+     */
+    public static final FishBiology ATLANTIC_WHITE_SPOTTED_OCTOPUS = new FishBiology("Callistoctopus macropus", 80.0, 80.0, 25.0, 120.0, 0.00114, 2.87, 0.3, 3.0, 0.0, 1, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRAWLING, 0.66, 0.04, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.2, 0.03, 0.6, 0.5)).withBody(BodyPlan.OCTOPUS).withGiants(150.0);
+
+    /**
+     * Sand, rubble and seagrass of the Mediterranean and the warmer eastern Atlantic. Reports from America and the Indo-Pacific are thought to be of relatives. How plentiful it is, is an
+     * estimate.
+     */
+    public static final Habitat ATLANTIC_WHITE_SPOTTED_OCTOPUS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 0.4), 0.55, 0.6, 0.9, 200, 2, 1.0, 50.0, 1, 1)
+        .nativeTo(Realm.MEDITERRANEAN, Realm.EASTERN_ATLANTIC).over(Ground.SOFT, Ground.PLANTS, Ground.ROCK);
+
+    public static final FieldNotes ATLANTIC_WHITE_SPOTTED_OCTOPUS_NOTES = new FieldNotes(1, 100, Food.INVERTEBRATES, Food.FISH);
+
     MoreSpecies()
     {}
 }
