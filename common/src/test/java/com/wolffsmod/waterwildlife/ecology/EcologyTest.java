@@ -1770,4 +1770,63 @@ class EcologyTest
         }
         assertFalse(Species.SPINY_SPIDER_CRAB_HABITAT.isNativeTo(Set.of(Realm.MEDITERRANEAN)));
     }
+
+    @Test
+    void animalsOfIndoPacificReefsKeepToTheirWaters()
+    {
+        for (Habitat reef : List.of(Species.CONVICT_SURGEONFISH_HABITAT, Species.MOON_WRASSE_HABITAT, Species.HUMBUG_DAMSELFISH_HABITAT, Species.REDBELLY_YELLOWTAIL_FUSILIER_HABITAT,
+            Species.BIGEYE_TREVALLY_HABITAT, Species.TITAN_TRIGGERFISH_HABITAT, Species.BLUESPOTTED_MASKRAY_HABITAT, Species.PAINTED_SPINY_LOBSTER_HABITAT, Species.SPOTTED_JELLY_HABITAT,
+            Species.BLUE_STARFISH_HABITAT, Species.LONG_SPINED_SEA_URCHIN_HABITAT))
+        {
+            assertTrue(reef.accepts(WaterKind.COAST, 1.0, 1000) && reef.accepts(WaterKind.SEA, 1.0, 1000));
+            assertFalse(reef.accepts(WaterKind.COAST, 0.75, 1000) || reef.accepts(WaterKind.SEA, 0.75, 1000) || reef.accepts(WaterKind.RIVER, 1.0, 1000));
+        }
+        for (Habitat wide : List.of(Species.FLOWER_CRAB_HABITAT, Species.BIGFIN_REEF_SQUID_HABITAT, Species.INDIAN_MACKEREL_HABITAT, Species.INDIAN_OIL_SARDINE_HABITAT))
+        {
+            assertTrue(wide.accepts(WaterKind.COAST, 1.0, 1000) && wide.accepts(WaterKind.COAST, 0.75, 1000));
+            assertFalse(wide.accepts(WaterKind.COAST, 0.5, 1000) || wide.accepts(WaterKind.DEEP_SEA, 1.0, 1000));
+        }
+        for (Habitat shark : List.of(Species.SCALLOPED_HAMMERHEAD_HABITAT, Species.SILKY_SHARK_HABITAT))
+        {
+            assertTrue(shark.accepts(WaterKind.DEEP_SEA, 1.0, 1000) && shark.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+            assertFalse(shark.accepts(WaterKind.DEEP_SEA, 0.5, 1000) || shark.accepts(WaterKind.RIVER, 1.0, 1000));
+        }
+        assertTrue(Species.SILKY_SHARK_HABITAT.accepts(WaterKind.SEA, 1.0, 1000));
+        assertFalse(Species.SILKY_SHARK_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+    }
+
+    @Test
+    void fishOfTheAmazonKeepToTheirWaters()
+    {
+        for (Habitat jungle : List.of(Species.SPECKLED_PEACOCK_BASS_HABITAT, Species.PIRAIBA_HABITAT, Species.WHITE_BLOTCHED_RIVER_STINGRAY_HABITAT, Species.RUMMY_NOSE_TETRA_HABITAT))
+        {
+            assertTrue(jungle.accepts(WaterKind.RIVER, 0.95, 1000));
+            assertFalse(jungle.accepts(WaterKind.RIVER, 0.8, 1000) || jungle.accepts(WaterKind.COAST, 0.95, 1000));
+        }
+        for (Habitat wide : List.of(Species.BLACK_GHOST_KNIFEFISH_HABITAT, Species.SILVER_DOLLAR_HABITAT))
+        {
+            assertTrue(wide.accepts(WaterKind.RIVER, 0.95, 1000) && wide.accepts(WaterKind.RIVER, 0.8, 1000));
+            assertFalse(wide.accepts(WaterKind.RIVER, 0.7, 1000) || wide.accepts(WaterKind.COAST, 0.95, 1000));
+        }
+    }
+
+    @Test
+    void animalsOfGreatShoalsKeepToTheirWaters()
+    {
+        assertTrue(Species.EUROPEAN_SPRAT_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) && Species.EUROPEAN_SPRAT_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertFalse(Species.EUROPEAN_SPRAT_HABITAT.accepts(WaterKind.SEA, 0.75, 1000) || Species.EUROPEAN_SPRAT_HABITAT.accepts(WaterKind.DEEP_SEA, 0.5, 1000));
+        assertTrue(Species.BLUE_WHITING_HABITAT.accepts(WaterKind.DEEP_SEA, 0.25, 1000) && Species.BLUE_WHITING_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        assertFalse(Species.BLUE_WHITING_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000) || Species.BLUE_WHITING_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertTrue(Species.BAY_ANCHOVY_HABITAT.accepts(WaterKind.COAST, 0.5, 1000) && Species.BAY_ANCHOVY_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(Species.BAY_ANCHOVY_HABITAT.accepts(WaterKind.COAST, 0.25, 1000) || Species.BAY_ANCHOVY_HABITAT.accepts(WaterKind.DEEP_SEA, 0.75, 1000));
+        for (Habitat asian : List.of(Species.JAPANESE_ANCHOVY_HABITAT, Species.NOMURAS_JELLYFISH_HABITAT))
+        {
+            assertTrue(asian.accepts(WaterKind.SEA, 0.5, 1000));
+            assertFalse(asian.accepts(WaterKind.SEA, 0.25, 1000) || asian.accepts(WaterKind.SEA, 0.75, 1000));
+        }
+        assertTrue(Species.CHUB_MACKEREL_HABITAT.accepts(WaterKind.SEA, 0.5, 1000) && Species.CHUB_MACKEREL_HABITAT.accepts(WaterKind.SEA, 0.75, 1000));
+        assertFalse(Species.CHUB_MACKEREL_HABITAT.accepts(WaterKind.SEA, 0.25, 1000) || Species.CHUB_MACKEREL_HABITAT.accepts(WaterKind.SEA, 1.0, 1000));
+        assertTrue(Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 0.8, 1000) && Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 1.3, 1000));
+        assertFalse(Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.STILL, 0.6, 1000) || Species.SILVER_CYPRINID_HABITAT.accepts(WaterKind.SWAMP, 1.3, 1000));
+    }
 }

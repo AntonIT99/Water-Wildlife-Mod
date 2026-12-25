@@ -9,7 +9,7 @@ import com.wolffsmod.waterwildlife.ecology.WaterKind;
 
 import java.util.Map;
 
-/** The facts about every species, kept apart from the entities so that they need no running game. {@link MoreSpecies} holds the newer ones. */
+/** The facts about every species, kept apart from the entities so that they need no running game. {@link MoreSpecies} and {@link LaterSpecies} hold the newer ones. */
 public final class Species extends MoreSpecies
 {
     /**

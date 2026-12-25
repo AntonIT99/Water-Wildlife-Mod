@@ -1248,6 +1248,66 @@ public final class Broods
         guessed(broods, "musky_octopus", SpawningPlace.ROCK, 1.00);
         // Place and age are estimates.
         guessed(broods, "atlantic_white_spotted_octopus", SpawningPlace.ROCK, 1.00);
+        // FishBase: spawns in groups, the eggs drift; mature with 1 to 2 years.
+        published(broods, "convict_surgeonfish", SpawningPlace.OPEN_WATER, 1.50);
+        // FishBase: the eggs drift; the age is an estimate.
+        estimated(broods, "moon_wrasse", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: the male guards the eggs at the foot of the coral; the age is an estimate.
+        estimated(broods, "humbug_damselfish", SpawningPlace.ROCK, 1.00);
+        // FishBase: the eggs drift; the age is an estimate.
+        estimated(broods, "redbelly_yellowtail_fusilier", SpawningPlace.OPEN_WATER, 3.00);
+        // The eggs drift; the age is an estimate.
+        estimated(broods, "bigeye_trevally", SpawningPlace.OPEN_WATER, 4.00);
+        // FishBase: the female guards a nest in the sand; the age is an estimate.
+        estimated(broods, "titan_triggerfish", SpawningPlace.BOTTOM, 4.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "scalloped_hammerhead", SpawningPlace.OPEN_WATER, 13.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "silky_shark", SpawningPlace.OPEN_WATER, 9.00);
+        // It bears live young, so no place is told; the age is a guess.
+        guessed(broods, "bluespotted_maskray", SpawningPlace.OPEN_WATER, 4.00);
+        // The female carries her eggs under the tail. The age is an estimate.
+        estimated(broods, "painted_spiny_lobster", SpawningPlace.ROCK, 3.00);
+        // The female carries her eggs; mature at about one year.
+        published(broods, "flower_crab", SpawningPlace.BOTTOM, 1.00);
+        // Its larvae become polyps on hard ground, which is left out here.
+        guessed(broods, "spotted_jelly", SpawningPlace.OPEN_WATER, 0.50);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "blue_starfish", SpawningPlace.OPEN_WATER, 2.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "long_spined_sea_urchin", SpawningPlace.OPEN_WATER, 1.50);
+        // Hangs capsules of eggs on rocks, coral and plants; mature within about four months.
+        published(broods, "bigfin_reef_squid", SpawningPlace.ROCK, 0.33);
+        // Lays its eggs on a hard place and guards them; the age is an estimate.
+        estimated(broods, "speckled_peacock_bass", SpawningPlace.ROCK, 2.00);
+        // Migrates up the rivers and sheds its eggs into the current; the age is an estimate.
+        estimated(broods, "piraiba", SpawningPlace.OPEN_WATER, 5.00);
+        // Hardly known in the wild; place and age are guesses.
+        guessed(broods, "black_ghost_knifefish", SpawningPlace.PLANTS, 1.00);
+        // It bears live young, so no place is told; the age is an estimate.
+        guessed(broods, "white_blotched_river_stingray", SpawningPlace.OPEN_WATER, 4.00);
+        // Scatters its eggs among plants in the tank; the age is an estimate.
+        estimated(broods, "rummy_nose_tetra", SpawningPlace.PLANTS, 0.80);
+        // Scatters its eggs among plants; the age is an estimate.
+        estimated(broods, "silver_dollar", SpawningPlace.PLANTS, 1.00);
+        // FishBase: the eggs drift; mature with about 2 years.
+        published(broods, "european_sprat", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: the eggs drift; mature between 1 and 5 years.
+        published(broods, "blue_whiting", SpawningPlace.OPEN_WATER, 3.00);
+        // FishBase: the eggs drift; it matures within its first year, at an age we estimate.
+        estimated(broods, "bay_anchovy", SpawningPlace.OPEN_WATER, 0.50);
+        // FishBase: the eggs drift; mature with 1 to 2 years.
+        published(broods, "japanese_anchovy", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: the eggs drift; mature with 2 to 3 years.
+        published(broods, "chub_mackerel", SpawningPlace.OPEN_WATER, 2.50);
+        // Its larvae become polyps on hard ground, which is left out here.
+        guessed(broods, "nomuras_jellyfish", SpawningPlace.OPEN_WATER, 0.50);
+        // FishBase: the eggs drift; the age is an estimate.
+        estimated(broods, "indian_mackerel", SpawningPlace.OPEN_WATER, 1.00);
+        // FishBase: the eggs drift; mature with about 2 years.
+        published(broods, "indian_oil_sardine", SpawningPlace.OPEN_WATER, 2.00);
+        // It matures within its first year; where it spawns is not told.
+        guessed(broods, "silver_cyprinid", SpawningPlace.OPEN_WATER, 0.80);
         return Map.copyOf(broods);
     }
 }

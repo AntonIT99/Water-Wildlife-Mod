@@ -211,6 +211,9 @@
     "bat_ray": {
       "trigger": "minecraft:impossible"
     },
+    "bay_anchovy": {
+      "trigger": "minecraft:impossible"
+    },
     "beluga_sturgeon": {
       "trigger": "minecraft:impossible"
     },
@@ -220,6 +223,12 @@
     "big_scale_sand_smelt": {
       "trigger": "minecraft:impossible"
     },
+    "bigeye_trevally": {
+      "trigger": "minecraft:impossible"
+    },
+    "bigfin_reef_squid": {
+      "trigger": "minecraft:impossible"
+    },
     "black_bullhead": {
       "trigger": "minecraft:impossible"
     },
@@ -227,6 +236,9 @@
       "trigger": "minecraft:impossible"
     },
     "black_faced_blenny": {
+      "trigger": "minecraft:impossible"
+    },
+    "black_ghost_knifefish": {
       "trigger": "minecraft:impossible"
     },
     "black_goby": {
@@ -292,7 +304,13 @@
     "blue_shark": {
       "trigger": "minecraft:impossible"
     },
+    "blue_starfish": {
+      "trigger": "minecraft:impossible"
+    },
     "blue_whale": {
+      "trigger": "minecraft:impossible"
+    },
+    "blue_whiting": {
       "trigger": "minecraft:impossible"
     },
     "bluecheek_butterflyfish": {
@@ -302,6 +320,9 @@
       "trigger": "minecraft:impossible"
     },
     "bluegill": {
+      "trigger": "minecraft:impossible"
+    },
+    "bluespotted_maskray": {
       "trigger": "minecraft:impossible"
     },
     "bluespotted_ribbontail_ray": {
@@ -401,6 +422,9 @@
       "trigger": "minecraft:impossible"
     },
     "chinook_salmon": {
+      "trigger": "minecraft:impossible"
+    },
+    "chub_mackerel": {
       "trigger": "minecraft:impossible"
     },
     "chubbyhead_barb": {
@@ -509,6 +533,9 @@
       "trigger": "minecraft:impossible"
     },
     "congo_tetra": {
+      "trigger": "minecraft:impossible"
+    },
+    "convict_surgeonfish": {
       "trigger": "minecraft:impossible"
     },
     "copper_rockfish": {
@@ -664,6 +691,9 @@
     "european_spiny_lobster": {
       "trigger": "minecraft:impossible"
     },
+    "european_sprat": {
+      "trigger": "minecraft:impossible"
+    },
     "european_squid": {
       "trigger": "minecraft:impossible"
     },
@@ -677,6 +707,9 @@
       "trigger": "minecraft:impossible"
     },
     "flathead_grey_mullet": {
+      "trigger": "minecraft:impossible"
+    },
+    "flower_crab": {
       "trigger": "minecraft:impossible"
     },
     "flying_gurnard": {
@@ -892,6 +925,9 @@
     "humboldt_squid": {
       "trigger": "minecraft:impossible"
     },
+    "humbug_damselfish": {
+      "trigger": "minecraft:impossible"
+    },
     "humpback_anglerfish": {
       "trigger": "minecraft:impossible"
     },
@@ -910,7 +946,13 @@
     "incognito_goby": {
       "trigger": "minecraft:impossible"
     },
+    "indian_mackerel": {
+      "trigger": "minecraft:impossible"
+    },
     "indian_ocean_crocodilefish": {
+      "trigger": "minecraft:impossible"
+    },
+    "indian_oil_sardine": {
       "trigger": "minecraft:impossible"
     },
     "indo_pacific_sailfish": {
@@ -923,6 +965,9 @@
       "trigger": "minecraft:impossible"
     },
     "japanese_amberjack": {
+      "trigger": "minecraft:impossible"
+    },
+    "japanese_anchovy": {
       "trigger": "minecraft:impossible"
     },
     "japanese_eel": {
@@ -1015,6 +1060,9 @@
     "long_spined_sea_scorpion": {
       "trigger": "minecraft:impossible"
     },
+    "long_spined_sea_urchin": {
+      "trigger": "minecraft:impossible"
+    },
     "longfin_bannerfish": {
       "trigger": "minecraft:impossible"
     },
@@ -1099,6 +1147,9 @@
     "moon_jellyfish": {
       "trigger": "minecraft:impossible"
     },
+    "moon_wrasse": {
+      "trigger": "minecraft:impossible"
+    },
     "moorish_idol": {
       "trigger": "minecraft:impossible"
     },
@@ -1136,6 +1187,9 @@
       "trigger": "minecraft:impossible"
     },
     "noble_crayfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "nomuras_jellyfish": {
       "trigger": "minecraft:impossible"
     },
     "northern_cavefish": {
@@ -1219,6 +1273,9 @@
     "painted_comber": {
       "trigger": "minecraft:impossible"
     },
+    "painted_spiny_lobster": {
+      "trigger": "minecraft:impossible"
+    },
     "paradise_fish": {
       "trigger": "minecraft:impossible"
     },
@@ -1253,6 +1310,9 @@
       "trigger": "minecraft:impossible"
     },
     "pink_salmon": {
+      "trigger": "minecraft:impossible"
+    },
+    "piraiba": {
       "trigger": "minecraft:impossible"
     },
     "pnar_mahseer": {
@@ -1354,6 +1414,9 @@
     "red_starfish": {
       "trigger": "minecraft:impossible"
     },
+    "redbelly_yellowtail_fusilier": {
+      "trigger": "minecraft:impossible"
+    },
     "redside_shiner": {
       "trigger": "minecraft:impossible"
     },
@@ -1408,6 +1471,9 @@
     "ruffe": {
       "trigger": "minecraft:impossible"
     },
+    "rummy_nose_tetra": {
+      "trigger": "minecraft:impossible"
+    },
     "sacramento_perch": {
       "trigger": "minecraft:impossible"
     },
@@ -1430,6 +1496,9 @@
       "trigger": "minecraft:impossible"
     },
     "sardine_cichlid": {
+      "trigger": "minecraft:impossible"
+    },
+    "scalloped_hammerhead": {
       "trigger": "minecraft:impossible"
     },
     "schneider": {
@@ -1480,6 +1549,9 @@
     "siberian_taimen": {
       "trigger": "minecraft:impossible"
     },
+    "silky_shark": {
+      "trigger": "minecraft:impossible"
+    },
     "silver_arowana": {
       "trigger": "minecraft:impossible"
     },
@@ -1487,6 +1559,12 @@
       "trigger": "minecraft:impossible"
     },
     "silver_cheeked_toadfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "silver_cyprinid": {
+      "trigger": "minecraft:impossible"
+    },
+    "silver_dollar": {
       "trigger": "minecraft:impossible"
     },
     "silver_perch": {
@@ -1549,6 +1627,9 @@
     "spangled_perch": {
       "trigger": "minecraft:impossible"
     },
+    "speckled_peacock_bass": {
+      "trigger": "minecraft:impossible"
+    },
     "sperm_whale": {
       "trigger": "minecraft:impossible"
     },
@@ -1577,6 +1658,9 @@
       "trigger": "minecraft:impossible"
     },
     "spotted_garden_eel": {
+      "trigger": "minecraft:impossible"
+    },
+    "spotted_jelly": {
       "trigger": "minecraft:impossible"
     },
     "spotted_lanternfish": {
@@ -1652,6 +1736,9 @@
       "trigger": "minecraft:impossible"
     },
     "tiger_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "titan_triggerfish": {
       "trigger": "minecraft:impossible"
     },
     "tompot_blenny": {
@@ -1733,6 +1820,9 @@
       "trigger": "minecraft:impossible"
     },
     "whale_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "white_blotched_river_stingray": {
       "trigger": "minecraft:impossible"
     },
     "white_cloud_mountain_minnow": {

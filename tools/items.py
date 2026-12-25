@@ -42,11 +42,12 @@ YOUNG = "_young"
 # These lie on one side, and only a look from above shows them.
 FLATFISH = ["atlantic_halibut", "common_sole", "european_flounder", "european_plaice", "olive_flounder", "pacific_halibut", "turbot", "wide_eyed_flounder"]
 # So do these, whose length in the game is the width of the disc.
-RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_eagle_ray", "common_stingray", "giant_freshwater_stingray", "marbled_electric_ray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray", "undulate_ray", "spiny_butterfly_ray"]
+RAYS = ["bat_ray", "bluespotted_ribbontail_ray", "common_eagle_ray", "common_stingray", "giant_freshwater_stingray", "marbled_electric_ray", "ocellate_river_stingray", "southern_stingray", "spotted_eagle_ray", "giant_manta_ray", "thornback_ray", "undulate_ray", "spiny_butterfly_ray", "bluespotted_maskray", "white_blotched_river_stingray"]
 # From the side nobody would see the hammer of one or the flat head of another: seen by so many degrees from above.
 FROM_ABOVE = {"tropical_two_wing_flyingfish": 45, "flying_gurnard": 45, "noble_crayfish": 60, "alpine_newt": 40, "great_crested_newt": 40, "chinese_giant_salamander": 40, "hellbender": 40, "olm": 40, "red_starfish": 90, "antarctic_sea_star": 90, "blue_sea_dragon": 90, "european_squid": 45, "giant_squid": 45, "humboldt_squid": 45, "colossal_squid": 45, "common_cuttlefish": 45, "giant_cuttlefish": 45, "great_hammerhead": 50, "spotted_wobbegong": 60, "angelshark": 75,
     "european_lobster": 60, "european_spiny_lobster": 60, "crown_of_thorns_starfish": 90, "purple_sea_urchin": 40, "red_sea_urchin": 40, "antarctic_sea_urchin": 40, "atlantic_horseshoe_crab": 60,
-    "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20, "rough_skinned_newt": 40, "yellow_bellied_sea_snake": 35, "yellow_lipped_sea_krait": 60}
+    "giant_isopod": 55, "great_scallop": 60, "tubular_sea_cucumber": 30, "common_hermit_crab": 20, "rough_skinned_newt": 40, "yellow_bellied_sea_snake": 35, "yellow_lipped_sea_krait": 60, "blue_starfish": 90, "long_spined_sea_urchin": 40, "bigfin_reef_squid": 45, "painted_spiny_lobster": 60,
+    "scalloped_hammerhead": 50}
 # Those whose wings nobody would see from the side.
 FROM_THE_FRONT = ["sea_angel"]
 # How much of a pixel has to be covered. Less for those that nobody would know without their thin rays or lure.
@@ -59,7 +60,7 @@ OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_oct
 OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32)),
     "musky_octopus": ((160, 132, 100), (204, 180, 144), (62, 44, 34)), "atlantic_white_spotted_octopus": ((176, 58, 36), (238, 214, 196), (100, 28, 20))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab", "spiny_spider_crab", "velvet_crab", "warty_crab"]
+CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab", "spiny_spider_crab", "velvet_crab", "warty_crab", "flower_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
 TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
 NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt", "rough_skinned_newt"]
@@ -71,7 +72,7 @@ POISONOUS = ["silver_cheeked_toadfish"]
 SEAHORSES = ["long_snouted_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
-SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid"]
+SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid", "bigfin_reef_squid"]
 # Two that carry their shell upright, and two that row with fins.
 SHELLED = ["chambered_nautilus", "greater_argonaut"]
 CIRRATES = ["vampire_squid", "dumbo_octopus"]
@@ -79,15 +80,15 @@ SEA_SLUGS = ["blue_sea_dragon"]
 # The end of a tail like a whip is cut off, or the animal itself would be tiny: the share of the picture that stays.
 WHIP_TAILS = {"common_eagle_ray": 0.58}
 LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "mediterranean_slipper_lobster", "noble_crayfish", "norway_lobster", "common_prawn", "antarctic_krill",
-    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp", "spiny_squat_lobster", "spot_tail_mantis_shrimp"]
-CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber"]
+    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp", "spiny_squat_lobster", "spot_tail_mantis_shrimp", "painted_spiny_lobster"]
+CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber", "blue_starfish", "long_spined_sea_urchin"]
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod", "great_red_hermit_crab"]
 SCALLOPS = ["great_scallop"]
 SNAILS = ["common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
 GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
 # These give no meat, are drawn upright and are translucent. The last three are none, but drift like them.
-JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "irukandji_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel"]
+JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "irukandji_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel", "spotted_jelly", "nomuras_jellyfish"]
 
 
 class Version:

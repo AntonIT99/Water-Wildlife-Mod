@@ -51,7 +51,8 @@ final class Portrait
     private static final double RAY_SNOUT = 0.7;
     private static final double RAY_TAIL = 1.2;
     /** Those with a longer tail, or a mere stub of one, by their Latin names. */
-    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6, "Gymnura altavela", 0.35);
+    private static final Map<String, Double> LONG_TAILS = Map.of("Taeniura lymma", 1.6, "Aetobatus narinari", 1.6, "Urogymnus polylepis", 1.6, "Myliobatis aquila", 1.6, "Gymnura altavela", 0.35,
+        "Neotrygon caeruleopunctata", 1.5);
     /** How far the tusk of a male reaches ahead of its snout, as a share of its length, which does not count it. */
     private static final Map<String, Double> TUSKS = Map.of("Monodon monoceros", 0.44);
     /** How high the tip of a male's fin stands above the ground, if it rises far above the body, as a share of its length. */
@@ -59,7 +60,7 @@ final class Portrait
     /** The same for a fin that rises as high in both sexes. */
     private static final Map<String, Double> CRESTS = Map.of("Gobius niger", 0.45);
     /** The same for antennae so long that they would lie over the text of the other page. */
-    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4);
+    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Panulirus versicolor", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4);
     /** The span of a crab, squat lobster or octopus whose legs, claws or arms reach out much further than those of others, as a multiple of its length. */
     private static final Map<String, Double> LONG_LEGS = Map.of("Chionoecetes opilio", 5.3, "Maja brachydactyla", 3.6, "Galathea strigosa", 2.1, "Eledone moschata", 1.0, "Callistoctopus macropus",
         0.9);
@@ -80,6 +81,8 @@ final class Portrait
     /** Fish as broad as a ray that swim like others: from the side nobody would see their shape. Again with how high they look, in body lengths. */
     private static final Map<String, Double> BROAD_FISH = Map.of("Squatina squatina", 0.5);
     private static final double URCHIN_HEIGHT = 1.6;
+    /** The same for those with much longer spines, by their Latin names. */
+    private static final Map<String, Double> LONG_SPINES = Map.of("Diadema setosum", 2.7);
     private static final double HERMIT_CRAB_HEIGHT = 2.2;
     /** The tail spine of a horseshoe crab reaches beyond the shell that its extent covers, in body lengths. */
     private static final double HORSESHOE_CRAB_TAIL = 0.69;
@@ -244,7 +247,7 @@ final class Portrait
             case CUTTLEFISH, SQUID -> CUTTLEFISH_HEIGHT * fish.lengthInBlocks();
             case STARFISH -> fish.lengthInBlocks();
             case SEA_SPIDER -> SEA_SPIDER_HEIGHT * fish.lengthInBlocks();
-            case URCHIN -> URCHIN_HEIGHT * fish.lengthInBlocks();
+            case URCHIN -> LONG_SPINES.getOrDefault(fish.biology().scientificName(), URCHIN_HEIGHT) * fish.lengthInBlocks();
             case HORSESHOE_CRAB, ISOPOD, SCALLOP -> FLAT_HEIGHT * fish.lengthInBlocks();
             case HERMIT_CRAB -> HERMIT_CRAB_HEIGHT * fish.lengthInBlocks();
             case CRAYFISH -> CRAYFISH_HEIGHT * fish.lengthInBlocks();

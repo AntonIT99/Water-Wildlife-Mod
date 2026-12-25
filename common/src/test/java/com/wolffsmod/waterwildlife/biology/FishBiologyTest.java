@@ -1521,4 +1521,48 @@ class FishBiologyTest
         assertTrue(Species.VELVET_CRAB.defence() == Defence.WARNS && Species.SPOT_TAIL_MANTIS_SHRIMP.body().digs());
         assertTrue(Species.GREAT_RED_HERMIT_CRAB.body().withdraws() && Species.SPINY_SQUAT_LOBSTER.body().fleesBackwards());
     }
+
+    @Test
+    void fishOfIndoPacificReefsWeighWhatWasPublished()
+    {
+        assertEquals(0.10578, Species.CONVICT_SURGEONFISH.massKilograms(17.0), 0.00212);
+        assertEquals(0.06541, Species.MOON_WRASSE.massKilograms(18.0), 0.00131);
+        assertEquals(0.00560, Species.HUMBUG_DAMSELFISH.massKilograms(6.5), 0.00011);
+        assertEquals(0.62632, Species.REDBELLY_YELLOWTAIL_FUSILIER.massKilograms(33.0), 0.01253);
+        assertEquals(3.18697, Species.BIGEYE_TREVALLY.massKilograms(60.0), 0.06374);
+        assertEquals(3.45150, Species.TITAN_TRIGGERFISH.massKilograms(50.0), 0.06903);
+        assertEquals(72.72534, Species.SCALLOPED_HAMMERHEAD.massKilograms(230.0), 1.45451);
+        assertEquals(67.46072, Species.SILKY_SHARK.massKilograms(210.0), 1.34921);
+    }
+
+    @Test
+    void fishOfTheAmazonWeighWhatWasPublished()
+    {
+        assertEquals(1.38640, Species.SPECKLED_PEACOCK_BASS.massKilograms(45.0), 0.02773);
+        assertEquals(27.99241, Species.PIRAIBA.massKilograms(120.0), 0.55985);
+        assertEquals(0.04114, Species.BLACK_GHOST_KNIFEFISH.massKilograms(22.0), 0.00082);
+        assertEquals(0.00080, Species.RUMMY_NOSE_TETRA.massKilograms(4.0), 0.00002);
+        assertEquals(0.11146, Species.SILVER_DOLLAR.massKilograms(14.0), 0.00223);
+    }
+
+    @Test
+    void fishOfGreatShoalsWeighWhatWasPublished()
+    {
+        assertEquals(0.01218, Species.EUROPEAN_SPRAT.massKilograms(12.0), 0.00024);
+        assertEquals(0.09588, Species.BLUE_WHITING.massKilograms(25.0), 0.00192);
+        assertEquals(0.00217, Species.BAY_ANCHOVY.massKilograms(6.5), 0.00004);
+        assertEquals(0.00862, Species.JAPANESE_ANCHOVY.massKilograms(12.0), 0.00017);
+        assertEquals(0.23716, Species.CHUB_MACKEREL.massKilograms(30.0), 0.00474);
+        assertEquals(0.15041, Species.INDIAN_MACKEREL.massKilograms(24.0), 0.00301);
+        assertEquals(0.04300, Species.INDIAN_OIL_SARDINE.massKilograms(18.0), 0.00086);
+        assertEquals(0.00121, Species.SILVER_CYPRINID.massKilograms(5.5), 0.00002);
+    }
+
+    @Test
+    void crabsOfTheIndoPacificWeighWhatWasPublished()
+    {
+        // From Java: 21 to 338 g for widths of 6 to 16 cm.
+        assertEquals(0.021, Species.FLOWER_CRAB.massKilograms(6.0), 0.003);
+        assertEquals(0.338, Species.FLOWER_CRAB.massKilograms(16.0), 0.015);
+    }
 }

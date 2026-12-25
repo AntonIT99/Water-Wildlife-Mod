@@ -613,6 +613,36 @@ machines: just vanilla waters that feel alive.
 | Spot-tail mantis shrimp, *Squilla mantis* | Lukewarm coasts and seas, in mud and sand | 6–20 cm |
 | Musky octopus, *Eledone moschata* | Lukewarm coasts and seas, on sand | 14–74 cm |
 | Atlantic white-spotted octopus, *Callistoctopus macropus* | Lukewarm coasts, at night | 25–150 cm |
+| Convict surgeonfish, *Acanthurus triostegus* | Reefs of the Indo-Pacific and eastern Pacific, in schools | 7–27 cm |
+| Moon wrasse, *Thalassoma lunare* | Reefs of the Red Sea and the Indo-Pacific | 5–45 cm |
+| Humbug damselfish, *Dascyllus aruanus* | Corals of the Indo-Pacific, in small groups | 2.5–10 cm |
+| Redbelly yellowtail fusilier, *Caesio cuning* | Warm coasts and seas of the Indo-Pacific, in schools | 14–60 cm |
+| Bigeye trevally, *Caranx sexfasciatus* | Warm coasts and seas from the Red Sea to Ecuador, in schools | 14–120 cm |
+| Titan triggerfish, *Balistoides viridescens* | Reefs of the Red Sea and the Indo-Pacific | 12–75 cm |
+| Scalloped hammerhead, *Sphyrna lewini* | Lukewarm and warm seas, rare, in small schools | 80–430 cm |
+| Silky shark, *Carcharhinus falciformis* | Lukewarm and warm open oceans, rare | 85–350 cm |
+| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside warm reefs of the Indo-Pacific | 17–47 cm across |
+| Painted spiny lobster, *Panulirus versicolor* | Reefs of the Red Sea and the Indo-Pacific, at night | 12–40 cm |
+| Flower crab, *Portunus pelagicus* | Lukewarm and warm coasts of the Indo-Pacific | 6–20 cm across |
+| Spotted jelly, *Mastigias papua* | Warm coasts of the Indo-Pacific, near the surface | 3–20 cm across |
+| Blue starfish, *Linckia laevigata* | Reefs of the Indo-Pacific | 10–40 cm |
+| Long-spined sea urchin, *Diadema setosum* | Reefs of the Red Sea and the Indo-Pacific, in groups | 3–8.4 cm without spines |
+| Bigfin reef squid, *Sepioteuthis lessoniana* | Lukewarm and warm coasts of the Indo-Pacific, in shoals | 8–40 cm |
+| Speckled peacock bass, *Cichla temensis* | Tropical rivers and lakes of South America | 15–99 cm |
+| Piraiba, *Brachyplatystoma filamentosum* | Large tropical rivers of South America | 40–360 cm |
+| Black ghost knifefish, *Apteronotus albifrons* | Warm rivers of South America, at night | 10–50 cm |
+| White-blotched river stingray, *Potamotrygon leopoldi* | Tropical rivers of South America, on the bottom | 15–60 cm across |
+| Rummy-nose tetra, *Petitella bleheri* | Tropical rivers and swamps of South America, in shoals | 2.5–4.5 cm |
+| Silver dollar, *Metynnis hypsauchen* | Warm rivers, lakes and swamps of South America, in shoals | 6–22 cm |
+| European sprat, *Sprattus sprattus* | Cold to temperate seas of Europe, in shoals | 6–19 cm |
+| Blue whiting, *Micromesistius poutassou* | Cold to lukewarm deep seas of Europe, in shoals | 12–55 cm |
+| Bay anchovy, *Anchoa mitchilli* | Temperate to warm coasts and river mouths of eastern North America, in shoals | 3.5–11 cm |
+| Japanese anchovy, *Engraulis japonicus* | Temperate seas of eastern Asia, in shoals | 6–18 cm |
+| Chub mackerel, *Scomber japonicus* | Temperate and lukewarm seas of the Pacific, in shoals | 14–64 cm |
+| Nomura's jellyfish, *Nemopilema nomurai* | Temperate seas of eastern Asia | 20–200 cm across |
+| Indian mackerel, *Rastrelliger kanagurta* | Lukewarm and warm seas of the Indo-Pacific, in shoals | 10–42 cm |
+| Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm seas of the Indian Ocean, in shoals | 8–27 cm |
+| Silver cyprinid, *Rastrineobola argentea* | Lakes of East Africa, in shoals near the surface | 3–8 cm |
 
 More are on the way.
 

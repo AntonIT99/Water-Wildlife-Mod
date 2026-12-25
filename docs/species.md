@@ -600,6 +600,36 @@
 | Spot-tail mantis shrimp, *Squilla mantis* | Coasts and seas of lukewarm oceans, over mud and sand | 6–18 cm, rarely to 20, mostly around 13 | Alone at night; dug into the ground by day, with its eyes looking out |
 | Musky octopus, *Eledone moschata* | Coasts and seas of lukewarm oceans, over sand and mud | 14–60 cm with its arms, rarely to 74, mostly around 36 | Alone; creeps over the bottom at night, lies still by day. Jets away and leaves a cloud of ink when frightened |
 | Atlantic white-spotted octopus, *Callistoctopus macropus* | Coasts and seas of lukewarm oceans, over sand, rubble and seagrass | 25–120 cm with its arms, rarely to 150, mostly around 80 | Alone; creeps over the bottom at night, lies still by day. Jets away and leaves a cloud of ink when frightened |
+| Convict surgeonfish, *Acanthurus triostegus* | Reefs and rocks of the warm Indo-Pacific and eastern Pacific | 7–24 cm, rarely to 27, mostly around 17 | Grazing schools of 8–20 by day; rest at night |
+| Moon wrasse, *Thalassoma lunare* | Reefs of the warm Indo-Pacific and the Red Sea | 5–28 cm, rarely to 45, mostly around 18 | Alone or in small groups by day; rests at night; old males are blue |
+| Humbug damselfish, *Dascyllus aruanus* | Corals of the warm Indo-Pacific | 2.5–10 cm, mostly around 6.5 | Groups of 5–12 by day; rest at night |
+| Redbelly yellowtail fusilier, *Caesio cuning* | Coasts and seas of the warm Indo-Pacific | 14–50 cm, rarely to 60, mostly around 33 | Schools of 8–20 in midwater by day; rest at night |
+| Bigeye trevally, *Caranx sexfasciatus* | Coasts and seas of the warm Indo-Pacific, Red Sea and eastern Pacific | 14–100 cm, rarely to 120, mostly around 60 | Schools of 4–8, day and night; hunts fish |
+| Titan triggerfish, *Balistoides viridescens* | Reefs of the warm Indo-Pacific and the Red Sea | 12–75 cm, mostly around 50 | Alone by day; cracks urchins and shells; warns and bites who corners it |
+| Scalloped hammerhead, *Sphyrna lewini* | Lukewarm and warm seas and their coasts, rare | 80–330 cm, rarely to 430, mostly around 230 | Small schools, day and night; hunts fish |
+| Silky shark, *Carcharhinus falciformis* | Lukewarm and warm seas and deep seas | 85–300 cm, rarely to 350, mostly around 210 | Alone or in twos, day and night; hunts fish; warns who hurts it |
+| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside the reefs of the warm Indo-Pacific | 17–47 cm across, mostly around 33 | Alone on the ground; its sting is venomous |
+| Painted spiny lobster, *Panulirus versicolor* | Reefs of the warm Indo-Pacific and the Red Sea | 12–40 cm, mostly around 28 | Alone; creeps out at night |
+| Flower crab, *Portunus pelagicus* | Sand and seagrass of lukewarm and warm coasts of the Indo-Pacific, also in river mouths | 6–20 cm across, mostly around 13 | Alone or in twos; warns with its claws |
+| Spotted jelly, *Mastigias papua* | Coasts and seas of the warm Indo-Pacific | 3–20 cm across, mostly around 10 | Small swarms near the surface; harmless |
+| Blue starfish, *Linckia laevigata* | Reefs of the warm Indo-Pacific | 10–40 cm, mostly around 26 | Creeps over the reef, alone or in twos |
+| Long-spined sea urchin, *Diadema setosum* | Reefs of the warm Indo-Pacific and the Red Sea | 3–8.4 cm without spines, mostly around 6.5 | Groups of 2–6; grazes at night; its spines are venomous |
+| Bigfin reef squid, *Sepioteuthis lessoniana* | Lukewarm and warm coasts and seas of the Indo-Pacific and the Red Sea | 8–36 cm, rarely to 40, mostly around 22 | Shoals of 3–7, day and night; hunts fish |
+| Speckled peacock bass, *Cichla temensis* | Rivers, lakes and swamps of tropical South America | 15–80 cm, rarely to 99, mostly around 45 | Alone or in twos by day; hunts fish |
+| Piraiba, *Brachyplatystoma filamentosum* | Large rivers of tropical South America | 40–250 cm, rarely to 360, mostly around 120 | Alone near the bottom, day and night; hunts fish |
+| Black ghost knifefish, *Apteronotus albifrons* | Rivers, swamps and lakes of warm South America | 10–45 cm, rarely to 50, mostly around 22 | Alone, at night |
+| White-blotched river stingray, *Potamotrygon leopoldi* | Rivers of tropical South America | 15–60 cm across, mostly around 38 | Alone on the ground, at night; its sting is venomous |
+| Rummy-nose tetra, *Petitella bleheri* | Rivers, swamps and lakes of tropical South America | 2.5–4.5 cm, mostly around 4 | Shoals of 8–24 by day; rest at night |
+| Silver dollar, *Metynnis hypsauchen* | Rivers, lakes and swamps of warm South America | 6–22 cm, mostly around 14 | Shoals of 6–14 by day; rest at night |
+| European sprat, *Sprattus sprattus* | Coasts and seas from cold to temperate climates of Europe, also in river mouths | 6–19 cm, mostly around 12 | Shoals of 10–24 in midwater, day and night |
+| Blue whiting, *Micromesistius poutassou* | Deep seas and seas from cold to lukewarm climates of Europe | 12–42 cm, rarely to 55, mostly around 25 | Shoals of 8–20 in the depths, day and night |
+| Bay anchovy, *Anchoa mitchilli* | Temperate to warm coasts of the western Atlantic, also in river mouths | 3.5–11 cm, mostly around 6.5 | Shoals of 10–24, day and night |
+| Japanese anchovy, *Engraulis japonicus* | Temperate coasts and seas of the north-western Pacific | 6–18 cm, mostly around 12 | Shoals of 10–24 in midwater, day and night |
+| Chub mackerel, *Scomber japonicus* | Temperate and lukewarm coasts and seas of the Pacific | 14–50 cm, rarely to 64, mostly around 30 | Shoals of 8–20 in midwater, day and night |
+| Nomura's jellyfish, *Nemopilema nomurai* | Temperate coasts and seas of the north-western Pacific | 20–150 cm across, rarely to 200, mostly around 80 | Alone or in twos; its sting hurts |
+| Indian mackerel, *Rastrelliger kanagurta* | Lukewarm and warm coasts and seas of the Indo-Pacific and the Red Sea | 10–35 cm, rarely to 42, mostly around 24 | Shoals of 10–24 in midwater, day and night |
+| Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm coasts and seas of the Indo-Pacific and Arabia | 8–27 cm, mostly around 18 | Shoals of 10–24 in midwater, day and night |
+| Silver cyprinid, *Rastrineobola argentea* | Lakes of East Africa, also rivers | 3–8 cm, mostly around 5.5 | Shoals of 10–24 near the surface, day and night |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

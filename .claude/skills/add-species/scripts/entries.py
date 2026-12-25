@@ -148,8 +148,8 @@ def main():
         return ''.join(template % one for one in species)
 
     # The part of biology/Species that still has room.
-    facts = JAVA / 'biology/MoreSpecies.java'
-    write(facts, read(facts).replace('\n    MoreSpecies()', '\n' + '\n'.join(one['java'].strip('\n') + '\n' for one in species) + '\n    MoreSpecies()', 1))
+    facts = JAVA / 'biology/LaterSpecies.java'
+    write(facts, read(facts).replace('\n    LaterSpecies()', '\n' + '\n'.join(one['java'].strip('\n') + '\n' for one in species) + '\n    LaterSpecies()', 1))
 
     after_last(JAVA / 'biology/Broods.java', r'^        \w+\(broods, .*\);\n',
                ''.join('        // {3}\n        {0}(broods, "{id}", SpawningPlace.{1}, {2:.2f});\n'.format(*one['breeding'], id=one['id']) for one in species))

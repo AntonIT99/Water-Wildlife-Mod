@@ -136,7 +136,7 @@ A seahorse is `.withBody(BodyPlan.SEAHORSE)` with `SwimStyle.HOLDING`. Its lengt
 and it never tilts, so `swim` and `dart` lean forward by themselves. `hold` has the tail in a ring round x = 0, z = 0. `long_snouted_seahorse.py` is the
 example, and `SEAHORSES` in `tools/items.py` lists it. Its entity type is as high as the standing animal.
 
-A jellyfish is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.DRIFTING` or `FLOATING`, `Guild.DRIFTER` and lengths that
+A jellyfish, with `base = "WildJellyfish"` in the file for `entries.py`, is `.withBody(BodyPlan.JELLYFISH)` with `withTentacles`, `SwimStyle.DRIFTING` or `FLOATING`, `Guild.DRIFTER` and lengths that
 count the width of its bell. `tools/species/jellykit.py` builds bells, arms and tentacles, `moon_jellyfish.py` is the example, and
 `JELLYFISHES` in `tools/items.py` lists it. Its movements are `idle`, `swim`, `flop` and `book`, which draws in long tentacles for the
 page of the guide. Its texture may have clear pixels, so look at it against open water and against the ground.
@@ -183,7 +183,7 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
 `scripts/entries.py` does steps 1 to 6, 8 and the tables of 9 from one description file, also for a single species; `--example`
 prints one. What belongs where, with `<name>` such as `saddled_seabream`:
 
-1. `biology/MoreSpecies`, the newer part of `biology/Species`, which inherits it because one class has no room for all: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
+1. `biology/LaterSpecies`, the newest part of `biology/Species`, which inherits it because one class has no room for all: the `FishBiology`, the `Habitat` and the `FieldNotes`, with comments on sources and estimates.
    `biology/Broods`: a line with a comment on the source. `published` if place and age are known, `estimated` if only the
    place is, `guessed` if neither is. Without it the species fails `BroodsTest`.
 2. `entity/<Name>`: a small class that names its biology and animation prefix.

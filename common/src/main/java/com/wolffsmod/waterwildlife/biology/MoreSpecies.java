@@ -11,9 +11,9 @@ import java.util.Map;
 
 /**
  * The second part of {@link Species}, which inherits it: everything else names its species as those of {@link Species}. Java allows a class no
- * more than 64 KB of code for its constants, which is enough for some 350 species. Once this one is full too, a third part goes above it.
+ * more than 64 KB of code for its constants, which is enough for some 350 species. It is full; {@link LaterSpecies} holds the newer ones.
  */
-public class MoreSpecies
+public class MoreSpecies extends LaterSpecies
 {
     /**
      * Length-weight relationship and longest length, 133 cm, follow FishBase, which gives 50 cm as common for females and 35 for males. It
