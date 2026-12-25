@@ -6,9 +6,13 @@ import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.biology.Defence;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
+import com.wolffsmod.waterwildlife.ecology.Guild;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.entity.ai.AirGoal;
 import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
+import com.wolffsmod.waterwildlife.entity.ai.AttendGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BaitGoal;
+import com.wolffsmod.waterwildlife.entity.ai.BallGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BlowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.BurrowGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CleanGoal;
@@ -18,6 +22,7 @@ import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.DefendGoal;
+import com.wolffsmod.waterwildlife.entity.ai.EelGoal;
 import com.wolffsmod.waterwildlife.entity.ai.EscortGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FishMoveControl;
@@ -138,6 +143,9 @@ public abstract class WildFish extends WildAnimal
         // Before flight, which it otherwise would not interrupt.
         if (biology().defence() != Defence.NONE)
             this.goalSelector.addGoal(-1, new DefendGoal(this));
+        // Only for those that ever do so, as each goal is asked again and again.
+        if (takesPartIn(WaterEvent.BAIT_BALL) && species().habitat().guild() == Guild.SMALL_FISH)
+            this.goalSelector.addGoal(-1, new BallGoal(this));
         this.goalSelector.addGoal(0, new FleeGoal(this));
         if (biology().body().walksOnLand())
             this.goalSelector.addGoal(0, new ReturnGoal(this));
@@ -150,6 +158,10 @@ public abstract class WildFish extends WildAnimal
             this.goalSelector.addGoal(1, new SieveGoal(this));
         boolean burrows = biology().swimStyle() == SwimStyle.BURROWING;
         boolean holds = biology().swimStyle() == SwimStyle.HOLDING;
+        if (takesPartIn(WaterEvent.EEL_NIGHT))
+            this.goalSelector.addGoal(2, new EelGoal(this));
+        if (takesPartIn(WaterEvent.GATHERING) || takesPartIn(WaterEvent.WHALE_FALL) || takesPartIn(WaterEvent.BAIT_BALL) && species().habitat().guild() != Guild.SMALL_FISH)
+            this.goalSelector.addGoal(2, new AttendGoal(this));
         // One that holds on to a plant rests there.
         if (biology().activity() != Activity.DAY_AND_NIGHT && !burrows && !holds)
             this.goalSelector.addGoal(2, new SleepGoal(this));
@@ -190,6 +202,11 @@ public abstract class WildFish extends WildAnimal
             case CRAWLING -> new CrawlGoal(this);
             case WALKING, DRIFTING, FLOATING -> throw new IllegalStateException("One that walks or drifts is no " + WildFish.class.getSimpleName());
         });
+    }
+
+    private boolean takesPartIn(WaterEvent event)
+    {
+        return species().habitat().events().contains(event);
     }
 
     private boolean isTurtle()

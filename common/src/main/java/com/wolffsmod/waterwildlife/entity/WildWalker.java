@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.entity;
 
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Gait;
+import com.wolffsmod.waterwildlife.entity.ai.AttendGoal;
 import com.wolffsmod.waterwildlife.entity.ai.FeedGoal;
 import com.wolffsmod.waterwildlife.entity.ai.MateGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ScuttleGoal;
@@ -92,6 +93,8 @@ public abstract class WildWalker extends WildAnimal
             this.goalSelector.addGoal(0, new ScuttleGoal(this));
         this.goalSelector.addGoal(1, new FeedGoal(this));
         this.goalSelector.addGoal(2, new MateGoal(this));
+        if (!species().habitat().events().isEmpty())
+            this.goalSelector.addGoal(2, new AttendGoal(this));
         // Before its strolls, which never end by themselves.
         if (species().feedsOnStarfish())
             this.goalSelector.addGoal(2, new StarfishGoal(this));

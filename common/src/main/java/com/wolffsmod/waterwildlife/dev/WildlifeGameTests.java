@@ -12,8 +12,10 @@ import com.wolffsmod.waterwildlife.diving.DivingTankItem;
 import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Realm;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
+import com.wolffsmod.waterwildlife.entity.Attendance;
 import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
@@ -1896,7 +1898,8 @@ public final class WildlifeGameTests
         level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
         helper.succeedWhen(() ->
         {
-            List<WildAnimal> settled = level.getEntitiesOfClass(WildAnimal.class, new AABB(lake).inflate(60.0));
+            // Guests at an event need not belong to the water.
+            List<WildAnimal> settled = level.getEntitiesOfClass(WildAnimal.class, new AABB(lake).inflate(60.0), fish -> fish.attendance() == null);
             helper.assertTrue(settled.size() >= 3, settled.size() + " fish live in the lake: " + WildlifeSpawner.of(level).report(level, player));
             // Not only in the lake: a sea may lie right beside it, with animals of its own.
             var belongs = WildlifeSpawner.of(level).report(level, player).belongs();
@@ -2373,6 +2376,57 @@ public final class WildlifeGameTests
      * Four players in four full waters. The figures are in the log, whether the test passes or not. Vanilla's
      * cod beside them tell how much of it any fish would cost, and how fast this computer is.
      */
+    /** Far from every player, so that the spawner lets them be. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.bait_ball", timeoutTicks = 600)
+    public static void aBaitBallHoldsTogether(GameTestHelper helper)
+    {
+        fill(helper);
+        BlockPos middle = helper.absolutePos(MIDDLE);
+        Attendance attendance = new Attendance(WaterEvent.BAIT_BALL, 1L, 0, 0, middle, false);
+        List<WildAnimal> ball = new ArrayList<>();
+        for (int i = 0; i < 12; i++)
+        {
+            Vec3 place = Vec3.atCenterOf(helper.absolutePos(new BlockPos(2 + i % 4 * 5, 3, 2 + i / 4 * 7)));
+            WildAnimal herring = settled(helper.getLevel(), species("atlantic_herring"), BlockPos.containing(place));
+            herring.attend(attendance);
+            ball.add(herring);
+        }
+        helper.succeedWhen(() ->
+        {
+            double spread = ball.stream().mapToDouble(fish -> fish.position().distanceTo(Vec3.atCenterOf(middle))).average().orElseThrow();
+            helper.assertTrue(spread < 3.5, "The herring are " + spread + " blocks from the middle of their ball");
+        });
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.event_guest", timeoutTicks = 300)
+    public static void aGuestIsNoLossToTheWaterAndLeavesInTheEnd(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        WildlifeSpawner spawner = WildlifeSpawner.of(level);
+        BlockPos water = lakeWithFish(level).below(2);
+        // Nobody sees what happens at the lake from there, and yet the spawner looks after it.
+        ServerPlayer player = player(helper, Vec3.atCenterOf(water.offset(50, 5, 0)));
+        WildSpecies perch = species("european_perch");
+        double before = spawner.levelAt(level, water, perch);
+        // An event with a number that never comes up.
+        Attendance attendance = new Attendance(WaterEvent.GATHERING, -7L, 0, 0, water, false);
+        WildAnimal loaded = create(level, perch, 15.0);
+        WildAnimal guest = settled(level, perch, water);
+        guest.attend(attendance);
+        loaded.load(guest.saveWithoutId(new CompoundTag()));
+        helper.assertTrue(attendance.equals(loaded.attendance()), "Loaded as " + loaded.attendance());
+        kill(level, guest, player);
+        helper.assertTrue(spawner.levelAt(level, water, perch) == before, "The water has lost a fish that was only a guest");
+
+        WildAnimal last = settled(level, perch, water);
+        last.attend(attendance);
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(last.isRemoved(), "The guest is still there: " + last.attendance());
+            player.discard();
+        });
+    }
+
     @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, batch = "waterwildlife.cost", timeoutTicks = 1200)
     public static void aFullServerStaysWithinItsBudget(GameTestHelper helper)
     {

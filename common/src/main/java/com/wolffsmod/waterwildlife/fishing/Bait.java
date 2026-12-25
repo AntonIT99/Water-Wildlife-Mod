@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.ecology.BaitDraw;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
+import com.wolffsmod.waterwildlife.world.AfterRain;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -178,7 +179,7 @@ public final class Bait
         {
             double full = Catches.level(level, this.hook.blockPosition());
             hint(full);
-            if (WildlifeConfig.fewerBites() && this.random.nextDouble() >= BaitDraw.bites(full))
+            if (WildlifeConfig.fewerBites() && this.random.nextDouble() >= BaitDraw.bites(full) * AfterRain.bites(level, this.hook.blockPosition()))
                 // Vanilla then draws a new wait, with all that shortens it.
                 holdBackVanilla(0);
             else
@@ -211,7 +212,7 @@ public final class Bait
                 return;
             this.asked.add(fish);
             boolean resting = fish.biology().activity().isResting(level);
-            if (this.random.nextDouble() >= INTEREST * (resting ? BaitDraw.RESTING : 1.0) || !fish.hasLineOfSight(this.hook))
+            if (this.random.nextDouble() >= INTEREST * (resting ? BaitDraw.RESTING : 1.0) * AfterRain.bites(level, this.hook.blockPosition()) || !fish.hasLineOfSight(this.hook))
                 continue;
             fish.lure(this);
             this.visitors.add(fish);

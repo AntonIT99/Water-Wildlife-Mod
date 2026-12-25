@@ -161,3 +161,6 @@ it shows their names. `tools/world_map.py` draws it, with a picture for each `Re
 `guide/Watching` looks through the eyes of each player twice a second. The server owns the journals and sends one
 when its player opens the book. Seven advancements have a tab of their own; `tools/items.py` writes them, and the
 code awards their criteria by name.
+
+Below the search field of the contents stands how many of the [events](spawning.md#events) the reader has witnessed. The pointer shows their names, and for the others when
+and where to look. An event counts as witnessed when an animal that came for it was watched (`Journal.keyOf`). The pages of a species say in which events it takes part. Where the facts would not fit above the map, that page is printed in smaller letters (`Print.fit`).

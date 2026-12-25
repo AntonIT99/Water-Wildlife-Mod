@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.platform;
 
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.world.VanillaAquatic;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -35,6 +36,9 @@ public final class WildlifeConfig
     private static final ForgeConfigSpec.DoubleValue PREDATOR_INFLUENCE;
     private static final ForgeConfigSpec.BooleanValue SHOW_HINT;
     private static final ForgeConfigSpec.BooleanValue SPECIES_CAN_DIE_OUT;
+
+    private static final Map<WaterEvent, ForgeConfigSpec.DoubleValue> EVENTS = new EnumMap<>(WaterEvent.class);
+    private static final ForgeConfigSpec.DoubleValue AFTER_RAIN;
 
     private static final ForgeConfigSpec.BooleanValue ANIMALS_BITE;
     private static final ForgeConfigSpec.DoubleValue BITE_STRENGTH;
@@ -137,6 +141,18 @@ public final class WildlifeConfig
         SHOW_HINT = builder.comment("Tell a player who fishes where less than half of the fish are left.").define("showHint", true);
         SPECIES_CAN_DIE_OUT = builder.comment("Let a species disappear for good from a region of 64 by 64 blocks once the last one is taken. lowestLevel then has no effect.")
             .define("speciesCanDieOut", false);
+        builder.pop();
+        builder.comment("Things that happen in some waters for a while. The seed of the world and the day decide where and when, so all players meet the same ones.",
+            "They bring other animals rather than more: as long as they last, fewer small fish settle around you. 1 is as frequent as usual, 2 is twice as",
+            "frequent, 0 is never. A change takes effect at once.", "", "  eelNights: eels go down the rivers in rainy nights around new moon. A higher number adds nights farther from new moon",
+            "  spawningGatherings: many of one species, such as groupers, meet at one place from the night before full moon until the night after it",
+            "  jellyfishBlooms: for four days, one stretch of sea is full of jellyfish", "  baitBalls: small fish pack into a dense ball by day, and tuna, dolphins or sharks feed on them",
+            "  whaleFalls: a dead whale lies on the bottom of the deep sea for sixteen days and feeds crabs, hagfish and sharks",
+            "  rareVisitors: a single animal strays from the seas next to its own").push("events");
+        for (WaterEvent event : WaterEvent.values())
+            EVENTS.put(event, builder.defineInRange(event.optionName(), 1.0, 0.0, 10.0));
+        AFTER_RAIN = builder.comment("How much more active fresh waters are while it rains and for five minutes after it: hunters get hungry again sooner, and fish bite more readily.",
+            "2 is twice as much, 0 is not at all.").defineInRange("afterRain", 1.0, 0.0, 3.0);
         builder.pop();
         builder.comment("No animal of this mod goes after players. Some bite once when they are hurt, cornered or pressed on in spite of a warning.").push("defence");
         ANIMALS_BITE = builder.comment("If false, they only warn and flee, and electric fish give no shocks to players. On Peaceful they never bite or shock.").define("animalsBite", true);
@@ -327,6 +343,18 @@ public final class WildlifeConfig
     public static int mostPerAnimal()
     {
         return MOST_PER_ANIMAL.get();
+    }
+
+    /** How frequent an event is: 1 is usual, 0 never. */
+    public static double eventFrequency(WaterEvent event)
+    {
+        return EVENTS.get(event).get();
+    }
+
+    /** How much rain stirs the animals of fresh water: 1 is usual, 0 not at all. */
+    public static double afterRain()
+    {
+        return AFTER_RAIN.get();
     }
 
     public static boolean animalsEatStarfish()

@@ -605,7 +605,8 @@ def main():
     parser.add_argument("--names", action="store_true")
     parser.add_argument("--all", action="store_true")
     arguments = parser.parse_args()
-    species = sorted(file.name.removesuffix(".geo.json") for file in (ASSETS / "geo/entity").glob("*.geo.json"))
+    # A dead whale is no species and nothing to carry about.
+    species = sorted(file.name.removesuffix(".geo.json") for file in (ASSETS / "geo/entity").glob("*.geo.json") if not file.name.startswith("whale_fall."))
     pictures(species, arguments.all)
     models(species)
     for version in (NEOFORGE, FORGE):

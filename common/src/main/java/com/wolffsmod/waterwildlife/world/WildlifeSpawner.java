@@ -7,14 +7,17 @@ import com.wolffsmod.waterwildlife.ecology.Community;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.Landscape;
+import com.wolffsmod.waterwildlife.ecology.Occasion;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
 import com.wolffsmod.waterwildlife.ecology.Stock;
 import com.wolffsmod.waterwildlife.ecology.WaterBody;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.WaterSurvey;
 import com.wolffsmod.waterwildlife.ecology.Waters;
+import com.wolffsmod.waterwildlife.entity.Attendance;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.ai.OpenWater;
 import com.wolffsmod.waterwildlife.platform.NaturalSpawn;
@@ -51,6 +54,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -92,6 +96,7 @@ public final class WildlifeSpawner
 
     private final WaterSurveyor surveyor = new WaterSurveyor();
     private final Zones zones = new Zones();
+    private final WaterEvents events = new WaterEvents();
     private final Map<Long, Region> regions = new HashMap<>();
     private final Map<UUID, Visit> visits = new HashMap<>();
     private double averageMicros;
@@ -119,6 +124,8 @@ public final class WildlifeSpawner
         long start = System.nanoTime();
         SettledArea area = area(level);
         Census census = takeCensus(level, area);
+        this.events.tidy(level, census);
+        AfterRain.tick(level, census.settled, INTERVAL);
         if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING) && level.getServer().isSpawningAnimals()
             && Arrays.stream(Guild.values()).anyMatch(guild -> WildlifeConfig.maxPerPlayer(guild) > 0) && Dimensions.haveAnimals(level))
             for (ServerPlayer player : level.players())
@@ -137,14 +144,21 @@ public final class WildlifeSpawner
     // ---- counting
 
     /** How many of each kind are in each region, by region and entity type. */
-    private static final class Census
+    static final class Census
     {
         private final Map<Long, Map<EntityType<?>, Integer>> regions = new HashMap<>();
         private final List<WildAnimal> giants = new ArrayList<>();
-        private final List<WildAnimal> settled = new ArrayList<>();
+        final List<WildAnimal> settled = new ArrayList<>();
+        /** Those that came for an event. They are in none of the other lists. */
+        final List<WildAnimal> attendants = new ArrayList<>();
 
         private void add(Entity entity)
         {
+            if (entity instanceof WildAnimal guest && guest.attendance() != null)
+            {
+                this.attendants.add(guest);
+                return;
+            }
             this.regions.computeIfAbsent(ChunkPos.asLong(regionOf(entity.getX()), regionOf(entity.getZ())), key -> new HashMap<>()).merge(entity.getType(), 1, Integer::sum);
             if (!(entity instanceof WildAnimal animal))
                 return;
@@ -153,7 +167,21 @@ public final class WildlifeSpawner
                 this.giants.add(animal);
         }
 
-        private void remove(WildAnimal animal)
+        /**
+         * @param event
+         *            null for all events
+         */
+        int countAttendants(ServerPlayer player, SettledArea area, @Nullable WaterEvent event)
+        {
+            return (int) this.attendants.stream().filter(animal -> (event == null || animal.attendance().event() == event) && animal.distanceToSqr(player) < Mth.square(area.reach())).count();
+        }
+
+        int countAttendants(Attendance event, WildSpecies species)
+        {
+            return (int) this.attendants.stream().filter(animal -> animal.species() == species && animal.attendance().isFor(event.event(), event.number(), event.regionX(), event.regionZ())).count();
+        }
+
+        void remove(WildAnimal animal)
         {
             this.regions.get(ChunkPos.asLong(regionOf(animal.getX()), regionOf(animal.getZ()))).merge(animal.getType(), -1, Integer::sum);
             this.giants.remove(animal);
@@ -183,7 +211,8 @@ public final class WildlifeSpawner
             if (!(entity instanceof WildAnimal fish) || !fish.isSettled())
                 continue;
             Entity nearest = level.getNearestPlayer(fish, -1.0);
-            if (nearest != null && nearest.distanceToSqr(fish) > Mth.square(area.reach(fish.species().habitat().guild(), fish.biology().isHuge())))
+            boolean isGuest = fish.attendance() != null && !fish.biology().isHuge();
+            if (nearest != null && nearest.distanceToSqr(fish) > Mth.square(isGuest ? area.reach() : area.reach(fish.species().habitat().guild(), fish.biology().isHuge())))
                 left.add(fish);
             else
                 census.add(fish);
@@ -192,7 +221,7 @@ public final class WildlifeSpawner
         return census;
     }
 
-    private static int regionOf(double coordinate)
+    static int regionOf(double coordinate)
     {
         return (int) Math.floor(coordinate / WaterSurvey.REGION_SIZE);
     }
@@ -209,7 +238,7 @@ public final class WildlifeSpawner
      * @param looked
      *            when the water around was last looked at
      */
-    private record Region(int x, int z, WaterSurvey survey, WaterBody body, int realmSize, boolean landscape, double outsideRuns, int moon, boolean settled, long looked,
+    record Region(int x, int z, WaterSurvey survey, WaterBody body, int realmSize, boolean landscape, double outsideRuns, int moon, boolean settled, long looked,
         Map<WaterKind, Map<WildSpecies, Double>> communities, Map<WildSpecies, Integer> stock)
     {
         private Region lookedAt(long now)
@@ -218,7 +247,7 @@ public final class WildlifeSpawner
         }
 
         /** From the nearest edge, in blocks. 0 inside. */
-        private double distanceTo(Vec3 place)
+        double distanceTo(Vec3 place)
         {
             double x = (this.x + 0.5) * WaterSurvey.REGION_SIZE - place.x;
             double z = (this.z + 0.5) * WaterSurvey.REGION_SIZE - place.z;
@@ -385,7 +414,7 @@ public final class WildlifeSpawner
         boolean below = WaterSurveyor.isUnderground(level, player.blockPosition());
         Map<WildSpecies, Integer> here = new LinkedHashMap<>(belongs);
         here.keySet().removeIf(species -> species.habitat().isOnlyInCaves() != below);
-        return new Surroundings(regions, present, Stock.around(here, present, distances, guild -> area.limit(guild, WildlifeConfig.maxPerPlayer(guild))), counts);
+        return new Surroundings(regions, present, Stock.around(here, present, distances, guild -> WaterEvents.limit(player, census, area, guild)), counts);
     }
 
     private static double farthest(SettledArea area, WildSpecies species)
@@ -398,6 +427,8 @@ public final class WildlifeSpawner
     {
         boolean arriving = isArriving(player, level.getGameTime());
         Surroundings around = lookAround(level, player, census, area);
+        if (this.events.settle(level, player, around.regions, census, area, arriving))
+            return;
         List<WildSpecies> missing = around.limits.keySet().stream().filter(species -> around.limits.get(species) - around.counts.get(species) >= smallestGroup(around, species))
             .sorted(Comparator.comparingDouble(species -> (double) around.counts.get(species) / around.limits.get(species))).toList();
         for (WildSpecies species : missing)
@@ -416,8 +447,8 @@ public final class WildlifeSpawner
             for (int attempt = 0; attempt < PLACES_TRIED && !room.isEmpty(); attempt++)
             {
                 Region region = room.get(level.random.nextInt(room.size()));
-                Vec3 place = findPlace(level, player, region, species, arriving, farthest(area, species));
-                if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), census))
+                Vec3 place = findPlace(level, player, region, species, arriving, farthest(area, species), kind -> region.communities.getOrDefault(kind, Map.of()).containsKey(species));
+                if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), null, census))
                     return;
             }
         }
@@ -431,7 +462,7 @@ public final class WildlifeSpawner
      */
     private static boolean makeRoom(ServerLevel level, ServerPlayer player, Census census, Surroundings around, Guild guild, SettledArea area)
     {
-        int limit = area.limit(guild, WildlifeConfig.maxPerPlayer(guild));
+        int limit = WaterEvents.limit(player, census, area, guild);
         int surplus = around.limits.keySet().stream().filter(species -> species.habitat().guild() == guild).mapToInt(species -> around.counts.get(species)).sum() - limit;
         if (surplus < 0)
             return true;
@@ -466,12 +497,16 @@ public final class WildlifeSpawner
         return now - arrived < ARRIVAL_TICKS;
     }
 
+    /**
+     * @param waters
+     *            in which kinds of water
+     */
     @Nullable
-    private static Vec3 findPlace(ServerLevel level, ServerPlayer player, Region region, WildSpecies species, boolean arriving, double farthest)
+    static Vec3 findPlace(ServerLevel level, ServerPlayer player, Region region, WildSpecies species, boolean arriving, double farthest, Predicate<WaterKind> waters)
     {
         Habitat habitat = species.habitat();
         // Chosen among those where it lives: beside a lake, a small cave would hardly ever be drawn.
-        List<WaterSurvey.Column> columns = region.survey.suitable(habitat).stream().filter(column -> region.communities.getOrDefault(column.kind(), Map.of()).containsKey(species))
+        List<WaterSurvey.Column> columns = region.survey.suitable(habitat).stream().filter(column -> waters.test(column.kind()))
             // Most of a region can be too far away, and each place tried there would be one less near the player.
             .filter(column -> player.distanceToSqr(column.x() + 0.5, player.getY(), column.z() + 0.5) < Mth.square(farthest)).toList();
         // Those that live on the ground need one they can reach. If there is none, no other place in this region will do either.
@@ -506,7 +541,7 @@ public final class WildlifeSpawner
     }
 
     /** Whether a group can appear here without anyone seeing it happen, and near enough to be found. */
-    private static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving, FishBiology biology, double farthest)
+    static boolean isUnnoticed(ServerLevel level, Vec3 place, boolean arriving, FishBiology biology, double farthest)
     {
         boolean huge = biology.isHuge();
         double nearest = arriving ? NEAREST_ON_ARRIVAL + (huge ? biology.typicalLength() / 100.0 : 0.0) : huge ? NEAREST_HUGE : NEAREST;
@@ -518,6 +553,11 @@ public final class WildlifeSpawner
     private static List<ServerPlayer> watching(ServerLevel level)
     {
         return level.players().stream().filter(player -> !player.isSpectator()).toList();
+    }
+
+    static boolean isOutOfSight(ServerLevel level, Vec3 place, boolean huge)
+    {
+        return isOutOfSight(level, place, huge, NEAREST);
     }
 
     private static boolean isOutOfSight(ServerLevel level, Vec3 place, boolean huge, double nearest)
@@ -532,10 +572,14 @@ public final class WildlifeSpawner
         return true;
     }
 
-    private static boolean spawnGroup(ServerLevel level, WildSpecies species, Vec3 place, int most, Census census)
+    /**
+     * @param attendance
+     *            what they come for, all of them at once, or null if they just live there
+     */
+    static boolean spawnGroup(ServerLevel level, WildSpecies species, Vec3 place, int most, @Nullable Attendance attendance, Census census)
     {
         Habitat habitat = species.habitat();
-        int size = Math.min(most, level.random.nextIntBetweenInclusive(habitat.minGroup(), habitat.maxGroup()));
+        int size = attendance != null ? most : Math.min(most, level.random.nextIntBetweenInclusive(habitat.minGroup(), habitat.maxGroup()));
         double spread = (species.biology().isHuge() ? species.biology().typicalLength() / 100.0 : 0.25) * Math.cbrt(size);
         SpawnGroupData group = null;
         int spawned = 0;
@@ -556,6 +600,8 @@ public final class WildlifeSpawner
             if (fish.needsOpenWater() && !findCourse(fish, random))
                 continue;
             group = NaturalSpawn.prepare(fish, level, group);
+            if (attendance != null)
+                WaterEvents.prepare(fish, attendance);
             // The place was measured for a fish of the length the model has. A giant may not fit into it.
             if (species.biology().isGiant(fish.length()) && !level.noCollision(fish))
                 fish.setLength(species.biology().typicalLength());
@@ -564,7 +610,7 @@ public final class WildlifeSpawner
             census.add(fish);
             spawned++;
             // The large old ones live alone, whatever their species does in its youth.
-            if (fish.isSolitary())
+            if (attendance == null && fish.isSolitary())
                 break;
         }
         return spawned > 0;
@@ -590,7 +636,16 @@ public final class WildlifeSpawner
     public static void taken(WildAnimal fish)
     {
         if (fish.isSettled() && fish.level() instanceof ServerLevel level)
-            of(level).taken(level, fish.blockPosition(), fish.species());
+            of(level).taken(level, fish.blockPosition(), fish.species(), fish.attendance());
+    }
+
+    /** The same for one that came for an event, if it did. Those are no part of what the water holds at other times. */
+    public void taken(ServerLevel level, BlockPos pos, WildSpecies species, @Nullable Attendance event)
+    {
+        if (event == null)
+            taken(level, pos, species);
+        else
+            this.events.lost(event, species);
     }
 
     /** Notes that one of this species is gone from the water at this place. */
@@ -657,6 +712,30 @@ public final class WildlifeSpawner
     {
         WaterSurvey.Column here = this.surveyor.survey(level, regionOf(pos.getX()), regionOf(pos.getZ())).nearest(pos.getX(), pos.getY(), pos.getZ());
         return here == null ? null : here.kind();
+    }
+
+    // ---- events
+
+    /** Lets an event happen in the water at this place, or returns null if there are no animals for it. */
+    @Nullable
+    Occasion<WildSpecies> startEvent(ServerLevel level, BlockPos pos, WaterEvent event)
+    {
+        return this.events.start(level, region(level, regionOf(pos.getX()), regionOf(pos.getZ())), event);
+    }
+
+    int stopEvents()
+    {
+        return this.events.stop();
+    }
+
+    /** What happens around this place. */
+    List<Occasion<WildSpecies>> eventsAround(ServerLevel level, BlockPos pos, int regions)
+    {
+        List<Occasion<WildSpecies>> found = new ArrayList<>();
+        for (int x = -regions; x <= regions; x++)
+            for (int z = -regions; z <= regions; z++)
+                found.addAll(this.events.in(level, region(level, regionOf(pos.getX()) + x, regionOf(pos.getZ()) + z)));
+        return found;
     }
 
     // ---- report

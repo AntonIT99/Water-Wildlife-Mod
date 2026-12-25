@@ -149,6 +149,44 @@ rest there are tags that data packs can extend:
 The animals are registered in the category `MISC`, the only one vanilla does not count, so they take no
 room from cod, salmon or squid. Other mods that read vanilla's spawn lists do not see them.
 
+## Events
+
+Now and then something special happens in a water. The game says nothing about it: one sees the animals, hears water splash or finds the place.
+`ecology/EventCalendar` works out from the seed, the day and the region of 64 blocks what happens where, so all players
+of a server see the same and nothing is saved. `ecology/Occasions` chooses the animals among those that take part
+(`Habitat.takingPartIn`), suit the water and are native there. `world/WaterEvents` brings them.
+
+| Event | When | Where | What comes |
+| --- | --- | --- | --- |
+| Eel night | in rain, from dusk to dawn, two nights before until two after new moon | all rivers with eels | eels that swim down towards the sea |
+| Spawning gathering | the three nights around full moon | always the same places, 8 % of the regions, if the ground fits | 12 groupers or trevallies, 16 giant cuttlefish, or 16 horseshoe crabs that come onto the beach at night |
+| Jellyfish bloom | for four days | 12 % of the squares of 512 blocks | up to 24 jellyfish of one species in each region, at most 40 around a player |
+| Bait ball | by day, for up to five minutes | 1 % of the regions, in water at least 10 deep | 64 small fish and up to two species that hunt them |
+| Whale fall | for 16 days | one place in 80 % of the squares of 512 blocks, if there is deep sea with level ground | scavengers; after 40 % of the time only bones are left, which feed fewer |
+| Rare visitor | for eight days | 1 % of the regions | one large animal of a neighbouring sea |
+
+The numbers, places and times are estimates that suit a game: a real carcass lasts for months to years, its bones for decades. What happens at all is documented:
+
+- Silver eels of Europe move less under a bright moon and more when rivers rise ([study of their runs](https://hal.science/hal-03347372)), although not every study finds the
+  moon's effect. Japanese eels leave around new moon, often after a storm (Okamura and others 2002, MEPS 234:281-288), and New Zealand's in the dark
+  phases after heavy rain ([NIWA](https://niwa.co.nz/node/103345)).
+- Nassau groupers meet at the same places around the full moons of winter (MEPS 343:239-249), giant trevallies in summer around full moon (MEPS 621:185-197), and Atlantic horseshoe
+  crabs lay their eggs on beaches at the high tides of full and new moon, more of them by night (USGS).
+- Dusky and leopard groupers and giant cuttlefish gather in one season of the year, and no link to the moon is established for them. This mod
+  has no seasons, so one moon stands for a year, as for the runs of salmon.
+- Hagfish, sleeper sharks and grenadiers eat the soft parts of dead whales ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC6057991/)).
+
+The animals at an event are settled ones with an `entity/Attendance`, which is saved with them. They count apart from the stock and from the populations of a water,
+but fewer small fish settle around the player meanwhile (at least 40 % of them stay), so that the server has hardly more to do. Those lost are not replaced, except in
+a ball and in a run, where up to twice as many follow. When an event is over, its animals leave once nobody sees them.
+`entity/ai/BallGoal`, `AttendGoal` and `EelGoal` are what they do there. Hunters at a ball get hungry again after 10 to 35 seconds.
+The dead whale is an entity that is never saved: the spawner lays it down again where it belongs.
+
+After rain (`world/AfterRain`), hunters in fresh water get hungry again twice as fast, and fish bite up to half again as readily, for five minutes. How much is an estimate.
+
+`/waterwildlife event list` names what happens within about 200 blocks, `/waterwildlife event start <event>` starts one in
+the water where one stands, until `stop` or until the world is closed. The field guide notes which events a player has witnessed.
+
 ## Playing with other mods' biomes
 
 For checking whether the animals find their waters there. No test needs it, and no other client loads these mods.

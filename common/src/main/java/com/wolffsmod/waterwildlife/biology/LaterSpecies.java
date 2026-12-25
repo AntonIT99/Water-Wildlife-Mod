@@ -4,6 +4,7 @@ import com.wolffsmod.waterwildlife.ecology.Ground;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Habitat;
 import com.wolffsmod.waterwildlife.ecology.Realm;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 
 import java.util.Map;
@@ -120,7 +121,7 @@ public class LaterSpecies
 
     /** The open sea of all warm oceans, mostly above 500 m, often along the edge of the shelf. How plentiful it is, is an estimate. */
     public static final Habitat SILKY_SHARK_HABITAT = new Habitat(Guild.SHARK, Map.of(WaterKind.SEA, 0.5, WaterKind.DEEP_SEA, 1.0), 0.65, 0.7, 1.5, 600, 8, 1.5, 60.0, 1, 2)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.2);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.RED_SEA, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC).withAtMost(0.2).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes SILKY_SHARK_NOTES = new FieldNotes(0, 500, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
 
@@ -308,7 +309,7 @@ public class LaterSpecies
      * estimate.
      */
     public static final Habitat EUROPEAN_SPRAT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0), 1.0, 0.2, 0.65, 150, 2, 1.0, 40.0, 10, 24)
-        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).inMouths(0.4);
+        .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).inMouths(0.4).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes EUROPEAN_SPRAT_NOTES = new FieldNotes(10, 150, Food.PLANKTON);
 
@@ -334,7 +335,7 @@ public class LaterSpecies
 
     /** Bays, river mouths and shallow coasts from Maine to Yucatan, also in nearly fresh water. How plentiful it is, is an estimate. */
     public static final Habitat BAY_ANCHOVY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 1.0, 0.4, 1.1, 80, 1, 0.5, 25.0, 10, 24)
-        .nativeTo(Realm.WESTERN_ATLANTIC).inMouths(1.0);
+        .nativeTo(Realm.WESTERN_ATLANTIC).inMouths(1.0).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes BAY_ANCHOVY_NOTES = new FieldNotes(1, 70, Food.PLANKTON);
 
@@ -347,7 +348,7 @@ public class LaterSpecies
 
     /** Coasts and open water from Sakhalin over Japan and Korea to southern China, down to 400 m. How plentiful it is, is an estimate. */
     public static final Habitat JAPANESE_ANCHOVY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 1.0, 0.4, 0.7, 150, 2, 0.5, 40.0,
-        10, 24).nativeTo(Realm.NORTHWEST_PACIFIC);
+        10, 24).nativeTo(Realm.NORTHWEST_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes JAPANESE_ANCHOVY_NOTES = new FieldNotes(0, 400, Food.PLANKTON);
 
@@ -360,7 +361,7 @@ public class LaterSpecies
 
     /** Coasts and shelf seas on both sides of the North Pacific and off South America, down to 300 m. How plentiful it is, is an estimate. */
     public static final Habitat CHUB_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.4, 0.85, 250, 3, 1.0, 50.0, 8,
-        20).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC);
+        20).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes CHUB_MACKEREL_NOTES = new FieldNotes(0, 300, Food.PLANKTON, Food.FISH, Food.CEPHALOPODS);
 
@@ -373,7 +374,7 @@ public class LaterSpecies
 
     /** The Bohai, Yellow and East China Seas and the Sea of Japan, down to 176 m. How plentiful it is, is an estimate; swarms come in some years only. */
     public static final Habitat NOMURAS_JELLYFISH_HABITAT = new Habitat(Guild.DRIFTER, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.4), 0.55, 0.4, 0.7, 400, 6, 1.0, 40.0, 1,
-        2).nativeTo(Realm.NORTHWEST_PACIFIC);
+        2).nativeTo(Realm.NORTHWEST_PACIFIC).takingPartIn(WaterEvent.BLOOM);
 
     public static final FieldNotes NOMURAS_JELLYFISH_NOTES = new FieldNotes(0, 176, Food.PLANKTON);
 
@@ -386,7 +387,7 @@ public class LaterSpecies
 
     /** Coastal bays, harbours and shelf seas from the Red Sea to Samoa, mostly 20 to 90 m deep. How plentiful it is, is an estimate. */
     public static final Habitat INDIAN_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0), 1.0, 0.7, 1.5, 200, 3, 0.5, 45.0, 10, 24)
-        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes INDIAN_MACKEREL_NOTES = new FieldNotes(20, 90, Food.PLANKTON);
 
@@ -399,7 +400,7 @@ public class LaterSpecies
 
     /** Coasts and shelf seas of the northern Indian Ocean, 20 to 200 m deep. How plentiful it is, is an estimate. */
     public static final Habitat INDIAN_OIL_SARDINE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0), 1.0, 0.7, 1.5, 200, 3, 0.5, 45.0, 10, 24)
-        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC);
+        .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes INDIAN_OIL_SARDINE_NOTES = new FieldNotes(20, 200, Food.PLANKTON);
 

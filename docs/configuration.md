@@ -24,6 +24,13 @@
 | `populations.speciesCanDieOut` | `false` | A species disappears for good from a region once the last one is taken. `lowestLevel` then has no effect. |
 | `fieldGuide.showRegion` | `true` | Tells a player who holds the field guide which region the nearest water belongs to, when taking it in hand and when that changes. |
 | `fieldGuide.revealAllSpecies` | `false` | Shows every species in the field guide from the start. If `false`, each is a dark outline until the player has watched one. Discoveries, catches and advancements are recorded either way. `/waterwildlife guide reveal on` or `off` decides for single players. |
+| `events.eelNights` | `1.0` | On rainy nights around new moon eels run down the rivers. At `1` on five nights of each moon, at `2` on all, `0` is never. |
+| `events.spawningGatherings` | `1.0` | How many places there are where fish of one species meet around full moon. `2` is twice as many, `0` none. The same scale for all events below. |
+| `events.jellyfishBlooms` | `1.0` | For some days one stretch of sea is full of jellyfish of one species. |
+| `events.baitBalls` | `1.0` | Small fish pack into a ball by day, and hunters come to feed. |
+| `events.whaleFalls` | `1.0` | A dead whale lies on the bottom of the deep sea and feeds others. |
+| `events.rareVisitors` | `1.0` | A single animal strays from the seas next to its own. |
+| `events.afterRain` | `1.0` | How much more active fresh waters are while it rains and for five minutes after it: hunters get hungry again sooner, and fish bite more readily. `0` is not at all. |
 | `defence.animalsBite` | `true` | Some animals bite once when they are hurt, cornered or pressed on in spite of a warning. If `false`, they only warn and flee, and electric fish give no shocks to players. On Peaceful they never bite or shock. |
 | `defence.biteStrength` | `1.0` | How strong bites and electric shocks are. At `1` a shark of 130 kg takes four hearts of a player without armour, most others far less. |
 | `defence.urchinSpines` | `1.0` | What it costs to step on a sea urchin or hit it with a bare hand, in half hearts. Anything worn on the feet protects them. `0` makes urchins harmless. |

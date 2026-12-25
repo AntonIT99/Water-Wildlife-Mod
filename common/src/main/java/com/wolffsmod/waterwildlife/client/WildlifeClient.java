@@ -49,6 +49,7 @@ public final class WildlifeClient
 
     public static void registerRenderers(RendererSink sink)
     {
+        sink.register(WildlifeEntities.WHALE_FALL.get(), WhaleFallRenderer::new);
         sink.register(WildlifeEntities.EUROPEAN_PERCH.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("european_perch")));
         sink.register(WildlifeEntities.SADDLED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("saddled_seabream")));
         sink.register(WildlifeEntities.TWO_BANDED_SEABREAM.get(), context -> new WildFishRenderer<>(context, WaterWildlife.id("two_banded_seabream")));

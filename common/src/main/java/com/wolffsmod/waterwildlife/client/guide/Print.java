@@ -7,6 +7,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /** Writes a page from top to bottom, in ink rather than in the colours of a menu. */
 final class Print
@@ -18,25 +19,58 @@ final class Print
     /** Below it are the arrows that turn the page. */
     private static final int PRINT_HEIGHT = 175;
     private static final int INDENT = 4;
+    private static final float SMALLEST = 0.75F;
 
     final GuiGraphics graphics;
     final int x;
     private final Font font;
     private final int top;
-    private int y;
+    /** Of the letters below the headings. A page with much on it is printed smaller. */
+    private final float scale;
+    /** Whether it only measures how long the page gets. */
+    private final boolean isTrial;
+    private float y;
 
     Print(GuiGraphics graphics, Font font, int x, int y)
+    {
+        this(graphics, font, x, y, 1.0F, false);
+    }
+
+    private Print(GuiGraphics graphics, Font font, int x, int y, float scale, boolean isTrial)
     {
         this.graphics = graphics;
         this.font = font;
         this.x = x;
         this.top = y;
+        this.scale = scale;
+        this.isTrial = isTrial;
         this.y = y;
+    }
+
+    /** Prints the page in the largest letters with which it ends above this height. */
+    void fit(int end, Consumer<Print> content)
+    {
+        content.accept(new Print(this.graphics, this.font, this.x, this.top, scaleFor(end, content), false));
+    }
+
+    private float scaleFor(int end, Consumer<Print> content)
+    {
+        float scale = 1.0F;
+        while (scale > SMALLEST && !fits(scale, end, content))
+            scale -= 0.05F;
+        return scale;
+    }
+
+    private boolean fits(float scale, int end, Consumer<Print> content)
+    {
+        Print trial = new Print(this.graphics, this.font, this.x, this.top, scale, true);
+        content.accept(trial);
+        return trial.y <= end;
     }
 
     int y()
     {
-        return this.y;
+        return Math.round(this.y);
     }
 
     void space(int pixels)
@@ -65,19 +99,19 @@ final class Print
     /** A heading with something short at the other end of its line. */
     void heading(Component text, String end)
     {
-        this.graphics.drawString(this.font, end, this.x + GuideScreen.PRINT_WIDTH - this.font.width(end), this.y, FADED_INK, false);
+        this.graphics.drawString(this.font, end, this.x + GuideScreen.PRINT_WIDTH - this.font.width(end), y(), FADED_INK, false);
         heading(text);
     }
 
     void heading(Component text)
     {
-        write(text, HEADING_INK, 0);
+        write(this.font.split(text, GuideScreen.PRINT_WIDTH), HEADING_INK, 0, 1.0F);
     }
 
     /** A heading that is a name. */
     void name(Component name)
     {
-        write(splitName(this.font, name, GuideScreen.PRINT_WIDTH), HEADING_INK, 0);
+        write(splitName(this.font, name, GuideScreen.PRINT_WIDTH), HEADING_INK, 0, 1.0F);
     }
 
     void text(Component text)
@@ -98,15 +132,22 @@ final class Print
 
     private void write(Component text, int ink, int indent)
     {
-        write(this.font.split(text, GuideScreen.PRINT_WIDTH - indent), ink, indent);
+        write(this.font.split(text, (int) ((GuideScreen.PRINT_WIDTH - indent) / this.scale)), ink, indent, this.scale);
     }
 
-    private void write(List<FormattedCharSequence> lines, int ink, int indent)
+    private void write(List<FormattedCharSequence> lines, int ink, int indent, float scale)
     {
         for (FormattedCharSequence line : lines)
         {
-            this.graphics.drawString(this.font, line, this.x + indent, this.y, ink, false);
-            this.y += LINE;
+            if (!this.isTrial)
+            {
+                this.graphics.pose().pushPose();
+                this.graphics.pose().translate(this.x + indent, this.y, 0.0F);
+                this.graphics.pose().scale(scale, scale, 1.0F);
+                this.graphics.drawString(this.font, line, 0, 0, ink, false);
+                this.graphics.pose().popPose();
+            }
+            this.y += LINE * scale;
         }
     }
 

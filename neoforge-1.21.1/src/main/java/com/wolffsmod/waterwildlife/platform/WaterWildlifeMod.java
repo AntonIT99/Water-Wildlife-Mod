@@ -7,6 +7,7 @@ import com.wolffsmod.waterwildlife.registry.WildlifeBlocks;
 import com.wolffsmod.waterwildlife.registry.WildlifeEntities;
 import com.wolffsmod.waterwildlife.registry.WildlifeItems;
 import com.wolffsmod.waterwildlife.registry.WildlifeTabs;
+import com.wolffsmod.waterwildlife.world.EventCommand;
 import com.wolffsmod.waterwildlife.world.RegionCommand;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -46,5 +47,6 @@ public final class WaterWildlifeMod
         NeoForge.EVENT_BUS.addListener(DivingEvents::onBreathe);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GuideCommand.register(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> RegionCommand.register(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> EventCommand.register(event.getDispatcher()));
     }
 }

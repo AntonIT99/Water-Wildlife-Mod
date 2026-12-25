@@ -44,9 +44,11 @@ import java.util.Set;
  * @param room
  *            how wide open water of its least depth has to be in both directions, in blocks. 0 for all that get along in a narrow
  *            stream. An animal with a claim to room also looks for clear water with its whole body when it swims
+ * @param events
+ *            what it takes part in when that happens where it lives
  */
 public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
-    int minGroup, int maxGroup, Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run, int room)
+    int minGroup, int maxGroup, Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run, int room, Set<WaterEvent> events)
 {
     /** How plentiful a species that lives in rivers and on coasts is where they meet, compared with either. An estimate, as is the next. */
     private static final double AT_HOME_IN_MOUTHS = 1.5;
@@ -58,6 +60,7 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
         abundance = Map.copyOf(abundance);
         realms = Set.copyOf(realms);
         grounds = Set.copyOf(grounds);
+        events = Set.copyOf(events);
         if (minGroup < 1 || maxGroup < minGroup || deepest < highest || maxTemperature < minTemperature)
             throw new IllegalArgumentException("Contradictory habitat");
     }
@@ -65,13 +68,13 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
     public Habitat(Guild guild, Map<WaterKind, Double> abundance, double commonness, double minTemperature, double maxTemperature, int minArea, int minWaterDepth, double highest, double deepest,
         int minGroup, int maxGroup)
     {
-        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0, Set.of(), Run.NONE, 0);
+        this(guild, abundance, commonness, minTemperature, maxTemperature, minArea, minWaterDepth, highest, deepest, minGroup, maxGroup, Set.of(), 1.0, Set.of(), Run.NONE, 0, Set.of());
     }
 
     private Habitat with(Set<Realm> realms, double largestShare, Set<Ground> grounds, Run run, int room)
     {
         return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
-            this.maxGroup, realms, largestShare, grounds, run, room);
+            this.maxGroup, realms, largestShare, grounds, run, room, this.events);
     }
 
     public Habitat nativeTo(Realm... realms)
@@ -110,7 +113,14 @@ public record Habitat(Guild guild, Map<WaterKind, Double> abundance, double comm
         waters.putAll(this.abundance);
         waters.put(WaterKind.ESTUARY, abundance);
         return new Habitat(this.guild, waters, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup, this.maxGroup,
-            this.realms, this.largestShare, this.grounds, this.run, this.room);
+            this.realms, this.largestShare, this.grounds, this.run, this.room, this.events);
+    }
+
+    /** The same habitat, for one that takes part in such events. */
+    public Habitat takingPartIn(WaterEvent... events)
+    {
+        return new Habitat(this.guild, this.abundance, this.commonness, this.minTemperature, this.maxTemperature, this.minArea, this.minWaterDepth, this.highest, this.deepest, this.minGroup,
+            this.maxGroup, this.realms, this.largestShare, this.grounds, this.run, this.room, Set.of(events));
     }
 
     public boolean likes(Set<Ground> ground)

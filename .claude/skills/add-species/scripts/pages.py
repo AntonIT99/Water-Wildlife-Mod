@@ -14,6 +14,10 @@ from bridge import ROOT
 from PIL import Image
 
 CODE = ROOT / 'common/src/main/java/com/wolffsmod/waterwildlife'
+# As in ecology/WaterEvent, in its order.
+EVENTS = ('EEL_NIGHT', 'GATHERING', 'BLOOM', 'BAIT_BALL', 'WHALE_FALL', 'VISITOR')
+# Print.fit makes the letters of a full right page smaller. Below this they get hard to read.
+SMALLER = 0.8
 LANGUAGES = ('en_us', 'de_de', 'fr_fr')
 KEY = 'guide.waterwildlife.'
 FONT = 'assets/minecraft/'
@@ -49,8 +53,8 @@ def advances():
 
 
 class Page:
-    def __init__(self, widths, width):
-        self.widths, self.width, self.used = widths, width, 0
+    def __init__(self, widths, width, scale=1):
+        self.widths, self.width, self.scale, self.used = widths, width, scale, 0
 
     def measure(self, text, bold=False):
         # Letters outside the picture fonts come from Unifont, at most 9 wide.
@@ -59,12 +63,19 @@ class Page:
     def write(self, text, indent=0, bold=False):
         """Breaks at spaces, or else in the middle of a word."""
         lines = 1
-        while self.measure(text, bold) > self.width - indent:
-            end = next(end for end in range(len(text) + 1) if self.measure(text[:end], bold) > self.width - indent) - 1
+        room = int((self.width - indent) / self.scale)
+        while self.measure(text, bold) > room:
+            end = next(end for end in range(len(text) + 1) if self.measure(text[:end], bold) > room) - 1
             space = text.rfind(' ', 0, end + 1)
             text = text[space + 1:] if space >= 0 else text[max(end, 1):]
             lines += 1
-        self.used += lines * 9
+        self.used += lines * 9 * self.scale
+
+    def heading(self, text):
+        """Never smaller."""
+        scale, self.scale = self.scale, 1
+        self.write(text)
+        self.scale = scale
 
     def name(self, text):
         """In bold, and broken after hyphens too."""
@@ -97,7 +108,7 @@ def facts():
 def constants():
     """The arguments of every constant in biology/Species."""
     text = facts()
-    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|over|climbingIn|in[A-Z]\w+|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
+    return {match[1]: split(' '.join(match[2].split())) for match in re.finditer(r'(\w+)\s*=\s*new \w+\((.*?)\)(?:\s*\.(?:nativeTo|over|climbingIn|takingPartIn|in[A-Z]\w+|with\w+)\((?:[^()]|\([^()]*\))*\))*;', text, re.S)}
 
 
 def giants():
@@ -145,7 +156,7 @@ def climates(low, high, salt):
     return [name.lower() for name, land, sea in values if 'NaN' not in (value := sea if salt else land) and low <= float(value) <= high]
 
 
-def pages(species, facts, texts, widths, width):
+def pages(species, facts, texts, widths, width, scale):
     """The left and the right page of a species that was caught, written to the end."""
     fish, habitat, notes = (facts[species.upper() + suffix] for suffix in ('', '_HABITAT', '_NOTES'))
 
@@ -164,7 +175,7 @@ def pages(species, facts, texts, widths, width):
             return fill(texts[f'tooltip.waterwildlife.size_in_whole_{unit}'], length, round(weight))
         return fill(texts[f'tooltip.waterwildlife.size_in_{unit}'], length, *f'{weight:.1f}'.split('.'))
 
-    left, right = Page(widths, width), Page(widths, width)
+    left, right = Page(widths, width), Page(widths, width, scale)
     left.used = constant('SpeciesPages.java', 'PICTURE_HEIGHT') + 3
     left.name(texts['entity.waterwildlife.' + species])
     left.write(fish[0].strip('"'))
@@ -177,7 +188,7 @@ def pages(species, facts, texts, widths, width):
     left.write(say('size.large', size(round(giants().get(species.upper(), float(fish[4]))))), 4)
     left.used += 2 * 9
 
-    right.write(say('lives_in'))
+    right.heading(say('lives_in'))
     kinds = [kind for kind in ('river', 'still', 'swamp', 'coast', 'sea', 'deep_sea', 'cave') if f'WaterKind.{kind.upper()},' in habitat[1]]
     way = ways()[species.upper()]
     mouths = ['estuary'] if '.inMouths(' in way else []
@@ -189,7 +200,7 @@ def pages(species, facts, texts, widths, width):
     named = [say('climate.' + climate) for climate in found]
     right.write(say('climate', say('climate.range', named[0], named[-1]) if len(named) > 1 else ''.join(named)), 4)
     right.used += 4
-    right.write(say('way_of_life'))
+    right.heading(say('way_of_life'))
     # Of company, the longest text that can apply.
     solitary, least, shoal = fish[9], float(fish[3]), int(fish[10])
     if 'NEVER_SOLITARY' in solitary:
@@ -214,6 +225,9 @@ def pages(species, facts, texts, widths, width):
         right.write(say('run.' + run[1].lower()), 4)
     if species in broods():
         right.write(say('spawns.' + broods()[species]), 4)
+    for event in EVENTS:
+        if re.search(rf'WaterEvent\.{event}\b', way):
+            right.write(say('event.' + event.lower() + ('.hunter' if event == 'BAIT_BALL' and habitat[0] != 'Guild.SMALL_FISH' else '')), 4)
     return left, right
 
 
@@ -224,7 +238,7 @@ def contents(texts, widths, width):
     fresh = realms.index('EASTERN_ATLANTIC')
     row, print_height = constant('RegionRow.java', 'HEIGHT'), constant('Print.java', 'PRINT_HEIGHT')
     begin = constant('GuideScreen.java', 'CONTENTS_TOP') - constant('GuideScreen.java', 'TOP')
-    # Below the fresh waters stand the search field and two lines, below the seas the map.
+    # Below the fresh waters stand the search field and three lines, the last below the foot, below the seas the map.
     if begin + fresh * row > constant('GuideScreen.java', 'SEARCH_TOP') - constant('GuideScreen.java', 'TOP') or begin + (len(realms) - fresh) * row > print_height - constant('RangeMap.java', 'HEIGHT'):
         yield 'there are more regions than the table of contents has room for'
     page = Page(widths, width)
@@ -233,6 +247,8 @@ def contents(texts, widths, width):
         for realm in realms:
             if (over := page.measure(texts[language][KEY + 'realm.' + realm.lower()]) - room) > 0:
                 yield f'{language} {realm.lower()}: the name of the region is {over} pixel(s) too long for the table of contents'
+        if (over := page.measure(fill(texts[language][KEY + 'events'], len(EVENTS), len(EVENTS))) - width) > 0:
+            yield f'{language} events: {over} pixel(s) too long'
         for name, room_for in (('search', width - 6), *((f'filter.{one}', constant('FilterButton.java', 'WIDTH') - 10) for one in ('all', 'seen', 'unseen', 'uncaught'))):
             if (over := page.measure(texts[language][KEY + name]) - room_for) > 0:
                 yield f'{language} {name}: {over} pixel(s) too long'
@@ -254,7 +270,7 @@ def main():
         print(fault)
     for species in names:
         for language in LANGUAGES:
-            left, right = pages(species, facts, texts[language], widths, width)
+            left, right = pages(species, facts, texts[language], widths, width, SMALLER)
             for side, over in (('left', left.used - height), ('right', right.used - (height - world))):
                 if over > 0:
                     full += 1

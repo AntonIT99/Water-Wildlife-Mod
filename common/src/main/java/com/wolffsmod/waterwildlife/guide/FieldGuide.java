@@ -2,6 +2,7 @@ package com.wolffsmod.waterwildlife.guide;
 
 import com.wolffsmod.waterwildlife.WaterWildlife;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
+import com.wolffsmod.waterwildlife.entity.Attendance;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.platform.Advancements;
@@ -104,6 +105,12 @@ public final class FieldGuide
         {
             store(player, journal);
             tell(player, Component.translatable("message.waterwildlife.new_species", species.type().get().getDescription()));
+        }
+        Attendance attendance = fish.attendance();
+        if (attendance != null && !attendance.isOver() && journal.watch(Journal.keyOf(attendance.event())))
+        {
+            store(player, journal);
+            tell(player, Component.translatable("message.waterwildlife.new_event", Component.translatable("event.waterwildlife." + attendance.event().id())));
         }
         Advancements.award(player, "first_sight", "watched");
         Advancements.award(player, "complete_guide", species.id());

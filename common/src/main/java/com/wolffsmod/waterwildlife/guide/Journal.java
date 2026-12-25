@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.guide;
 
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
@@ -63,6 +64,12 @@ public final class Journal
     public Entry entry(String species)
     {
         return this.entries.get(species);
+    }
+
+    /** Under what an event is noted: beside the species, whose names have no such beginning. */
+    public static String keyOf(WaterEvent event)
+    {
+        return "event/" + event.id();
     }
 
     /** Whether the species was new. */

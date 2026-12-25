@@ -12,6 +12,7 @@ import com.wolffsmod.waterwildlife.ecology.BreedingNeed;
 import com.wolffsmod.waterwildlife.ecology.Climate;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Run;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
 import com.wolffsmod.waterwildlife.ecology.Waters;
 import org.junit.jupiter.api.Test;
@@ -82,6 +83,13 @@ class TranslationTest
             needed.add("message.waterwildlife.tank." + need.id() + ".met");
         for (Waters waters : Waters.values())
             needed.add("commands.waterwildlife.region.waters." + waters.name().toLowerCase(Locale.ROOT));
+        for (WaterEvent event : WaterEvent.values())
+        {
+            needed.addAll(List.of("event.waterwildlife." + event.id(), "event.waterwildlife." + event.id() + ".hint"));
+            // A visitor may be of any species.
+            if (event != WaterEvent.VISITOR)
+                needed.add("guide.waterwildlife.event." + event.id());
+        }
         assertEquals(List.of(), needed.stream().filter(key -> !keys.contains(key)).toList());
     }
 

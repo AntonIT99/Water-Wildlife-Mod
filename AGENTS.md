@@ -19,7 +19,7 @@ AI per animal.
   same public methods, and call that. Keep gameplay rules out of `platform`.
 - `platform/WildlifeConfig` must keep the same options, defaults and comments in both modules.
 - GeckoLib's animation classes are in different packages on the two versions. Only
-  `platform/AnimatedWaterAnimal` and `platform/PosedModel` may import them.
+  `platform/AnimatedWaterAnimal`, `platform/Remains` and `platform/PosedModel` may import them.
 - Our fish are moved by `animation/Playback`, not by GeckoLib's controllers. Do not change GeckoLib
   itself with mixins: other mods use it too.
 - Folder and JSON formats of recipes, loot tables, tags and biome modifiers differ between the versions.

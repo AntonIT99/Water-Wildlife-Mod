@@ -603,6 +603,7 @@ import com.wolffsmod.waterwildlife.entity.WestIndianManatee;
 import com.wolffsmod.waterwildlife.entity.WestIndianOceanCoelacanth;
 import com.wolffsmod.waterwildlife.entity.WesternMosquitofish;
 import com.wolffsmod.waterwildlife.entity.WesternTubenoseGoby;
+import com.wolffsmod.waterwildlife.entity.WhaleFall;
 import com.wolffsmod.waterwildlife.entity.WhaleShark;
 import com.wolffsmod.waterwildlife.entity.WhiteBlotchedRiverStingray;
 import com.wolffsmod.waterwildlife.entity.WhiteCloudMountainMinnow;
@@ -1986,6 +1987,10 @@ public final class WildlifeEntities
     {
         return EntityRegistry.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(8).build(name));
     }
+
+    /** No animal any more, so it is in no list of species. The spawner lays it down again whenever somebody comes near. */
+    public static final Supplier<EntityType<WhaleFall>> WHALE_FALL = EntityRegistry.register("whale_fall",
+        () -> EntityType.Builder.<WhaleFall>of(WhaleFall::new, MobCategory.MISC).sized(3.0F, 1.5F).clientTrackingRange(8).updateInterval(20).noSave().noSummon().fireImmune().build("whale_fall"));
 
     /** One table for all, because it is the same: a table each cost a tenth of what an animal does, for the processor had to fetch them all from memory. */
     public static void registerAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> sink)

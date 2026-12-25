@@ -7,6 +7,7 @@ import com.wolffsmod.waterwildlife.biology.ColourVariant;
 import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Hunting;
 import com.wolffsmod.waterwildlife.biology.Stun;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.entity.ai.HuntGoal;
 import com.wolffsmod.waterwildlife.guide.FieldGuide;
 import com.wolffsmod.waterwildlife.item.FishStacks;
@@ -67,10 +68,14 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private static final String SATED_TAG = "Sated";
     private static final String FROM_BUCKET_TAG = "FromBucket";
     private static final String SETTLED_TAG = "Settled";
+    private static final String ATTENDANCE_TAG = "Attends";
     /** Longest animal that fits into a bucket, in cm. */
     public static final double BUCKET_LENGTH = 40.0;
     /** A hunter appears as one that ate within the last day, so that not all of them strike at once. */
     private static final int LONGEST_FIRST_WAIT = 24000;
+    /** Between two fish from the same bait ball. An estimate, so that the ball lasts as long as its time. */
+    private static final int SHORTEST_WAIT_AT_FEAST = 200;
+    private static final int LONGEST_WAIT_AT_FEAST = 700;
     private static final int LONGEST_UNHELD = 5;
     /** So much longer its breath lasts while it rests. An estimate: sleeping sea turtles stay down for hours, fish that breathe air a little longer. */
     private static final int CALM = 3;
@@ -134,6 +139,9 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     private int catches;
     private boolean fromBucket;
     private boolean settled;
+    /** Null for all that did not come for an event. */
+    @Nullable
+    private Attendance attendance;
     private final Keeping keeping = new Keeping(this);
 
     protected WildAnimal(EntityType<? extends WildAnimal> type, Level level)
@@ -246,6 +254,8 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
             tag.putBoolean(FROM_BUCKET_TAG, true);
         if (this.settled)
             tag.putBoolean(SETTLED_TAG, true);
+        if (this.attendance != null)
+            tag.put(ATTENDANCE_TAG, this.attendance.write());
         this.keeping.write(tag);
     }
 
@@ -259,6 +269,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         this.satedTicks = tag.getInt(SATED_TAG);
         this.fromBucket = tag.getBoolean(FROM_BUCKET_TAG);
         this.settled = tag.getBoolean(SETTLED_TAG);
+        this.attendance = tag.contains(ATTENDANCE_TAG) ? Attendance.read(tag.getCompound(ATTENDANCE_TAG)) : null;
         this.keeping.read(tag);
         super.readAdditionalSaveData(tag);
     }
@@ -335,6 +346,18 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         this.settled = true;
     }
 
+    /** The event it came for, or null. Once it is kept or named, it has nothing to do with it any more. */
+    @Nullable
+    public Attendance attendance()
+    {
+        return this.attendance != null && isSettled() ? this.attendance : null;
+    }
+
+    public void attend(Attendance event)
+    {
+        this.attendance = event;
+    }
+
     /** The {@link com.wolffsmod.waterwildlife.world.WildlifeSpawner} takes settled animals away, by its own distances. */
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer)
@@ -408,9 +431,10 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
         // Asked before, because the one that comes out of the bucket is no longer wild.
         boolean wild = isWild();
         boolean settledHere = isSettled();
+        Attendance event = attendance();
         InteractionResult result = Bucketable.bucketMobPickup(player, hand, this).orElse(InteractionResult.PASS);
         if (settledHere && result.consumesAction() && level() instanceof ServerLevel level)
-            WildlifeSpawner.of(level).taken(level, blockPosition(), species());
+            WildlifeSpawner.of(level).taken(level, blockPosition(), species(), event);
         if (wild && result.consumesAction() && player instanceof ServerPlayer catcher)
             FieldGuide.caught(catcher, this);
         return result;
@@ -420,7 +444,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void die(DamageSource source)
     {
         super.die(source);
-        if (source.getEntity() instanceof ServerPlayer || WildlifeConfig.countAllDeaths())
+        if (source.getEntity() instanceof ServerPlayer || WildlifeConfig.countAllDeaths() || attendance() != null)
             WildlifeSpawner.taken(this);
         if (source.getEntity() instanceof ServerPlayer killer)
             FieldGuide.killed(killer, this);
@@ -721,6 +745,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     public void eat(WildAnimal prey, Hunting hunting)
     {
         this.satedTicks = hunting.satedTicks(biology().massKilograms(length()), prey.biology().massKilograms(prey.length()));
+        Attendance event = attendance();
+        // Where there is plenty, one does not wait for the last bite to go down.
+        if (event != null && event.event() == WaterEvent.BAIT_BALL)
+            this.satedTicks = this.random.nextIntBetweenInclusive(SHORTEST_WAIT_AT_FEAST, LONGEST_WAIT_AT_FEAST);
+        if (prey.attendance() != null)
+            WildlifeSpawner.taken(prey);
         this.keeping.feed();
     }
 
@@ -729,6 +759,12 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     {
         this.satedTicks = ticks;
         this.keeping.feed();
+    }
+
+    /** Makes it hungry again sooner. */
+    public void digest(int ticks)
+    {
+        this.satedTicks = Math.max(0, this.satedTicks - ticks);
     }
 
     /** Whether a hunter has it in its mouth. */

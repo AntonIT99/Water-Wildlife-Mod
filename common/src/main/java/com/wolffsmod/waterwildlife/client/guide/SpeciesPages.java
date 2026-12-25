@@ -8,7 +8,9 @@ import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Food;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Climate;
+import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Run;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.guide.Journal;
 import com.wolffsmod.waterwildlife.item.FishStacks;
 import com.wolffsmod.waterwildlife.registry.WildSpecies;
@@ -50,7 +52,7 @@ final class SpeciesPages
             return;
         }
         printAnimal(left, species, entry);
-        printFacts(right, species);
+        right.fit(right.foot() - RangeMap.HEIGHT, page -> printFacts(page, species));
     }
 
     private static void printAnimal(Print page, WildSpecies species, Journal.Entry entry)
@@ -134,6 +136,12 @@ final class SpeciesPages
         Breeding breeding = Broods.of(species.id());
         if (breeding.isPlacePublished())
             facts.add(Component.translatable(KEY + "spawns." + name(breeding.place())));
+        for (WaterEvent event : WaterEvent.values())
+        {
+            boolean hunts = event == WaterEvent.BAIT_BALL && species.habitat().guild() != Guild.SMALL_FISH;
+            if (species.habitat().events().contains(event))
+                facts.add(Component.translatable(KEY + "event." + event.id() + (hunts ? ".hunter" : "")));
+        }
         return new Section(Component.translatable(KEY + "way_of_life"), facts);
     }
 

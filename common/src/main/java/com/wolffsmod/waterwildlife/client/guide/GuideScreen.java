@@ -455,6 +455,8 @@ public final class GuideScreen extends PagedScreen
         int fromFoot = right.foot() - mouseY;
         if (shown != null && fromLeft >= 0 && fromLeft < RangeMap.WIDTH && fromFoot > 0 && fromFoot <= RangeMap.HEIGHT)
             graphics.renderTooltip(this.font, RangeMap.names(shown), mouseX, mouseY);
+        if (this.place.isContents() && !this.place.isSearch() && mouseX >= left.x && mouseX < left.x + PRINT_WIDTH && mouseY >= left.foot() && mouseY < left.foot() + this.font.lineHeight)
+            graphics.renderComponentTooltip(this.font, EventNotes.lines(this.journal), mouseX, mouseY);
     }
 
     private void printContents(Print left, Print right)
@@ -468,6 +470,9 @@ public final class GuideScreen extends PagedScreen
         }
         left.toFoot(1);
         left.text(Component.translatable("guide.waterwildlife.seen", seen(this.species), this.species.size()));
+        // Below the foot, where the other pages have their arrow.
+        left.toFoot(0);
+        left.text(EventNotes.summary(this.journal));
         right.heading(Component.translatable("guide.waterwildlife.salt_water"));
         // All that have a chapter, or only the one under the pointer.
         List<Realm> pointed = children().stream().filter(child -> child instanceof RegionRow row && row.isHoveredOrFocused()).map(child -> ((RegionRow) child).realm()).toList();

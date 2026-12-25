@@ -1,5 +1,8 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.BodyPlan;
+import com.wolffsmod.waterwildlife.ecology.WaterEvent;
+import com.wolffsmod.waterwildlife.entity.Attendance;
 import com.wolffsmod.waterwildlife.entity.WildWalker;
 import org.jetbrains.annotations.Nullable;
 
@@ -101,7 +104,7 @@ public class StrollGoal extends Goal
             return water != null ? water : Shore.besides(this.walker, REACH_ON_LAND);
         }
         // Where somebody keeps it, it has to stay.
-        if (this.walker.isWild() && isGoodAshore() && this.walker.getRandom().nextInt(ASHORE_ODDS) == 0)
+        if (this.walker.isWild() && isGoodAshore() && (spawnsAshore() || this.walker.getRandom().nextInt(ASHORE_ODDS) == 0))
         {
             Vec3 land = Shore.landNear(this.walker);
             if (land != null)
@@ -143,10 +146,19 @@ public class StrollGoal extends Goal
         return place.y > this.walker.getY() - DEEPEST_STEP && place.y > openBottom - DEEPEST_UNDER_A_ROOF;
     }
 
+    /** Horseshoe crabs come out of the sea only to lay their eggs. */
+    private boolean spawnsAshore()
+    {
+        Attendance attendance = this.walker.attendance();
+        return attendance != null && !attendance.isOver() && attendance.event() == WaterEvent.GATHERING && this.walker.biology().body() == BodyPlan.HORSESHOE_CRAB;
+    }
+
     /** In the sun it would dry out. */
     private boolean isGoodAshore()
     {
         Level level = this.walker.level();
+        if (spawnsAshore())
+            return level.isNight();
         return this.walker.species().goesAshore() && (level.isNight() || level.isRaining());
     }
 }

@@ -668,6 +668,13 @@ More are on the way.
   and gar, and down a river to the sea of the same continent. Where a region has few species yet, others fill in.
 - **Rivers change with the moon.** Salmon climb them for three days of each cycle, and where a river meets the sea, fish of both mingle.
 
+## Rare sights
+
+Some things you only see if you are there at the right time. On dark, rainy nights around new moon, eels run down the
+rivers. Around full moon, groupers gather at their reefs and horseshoe crabs come up the beaches. Where the sea splashes by day, tuna, dolphins and sharks
+tear at a ball of small fish. For some days a stretch of sea is full of jellyfish, and on the bottom of the deep sea a dead whale feeds
+hagfish, crabs and sharks. Nothing announces them, but your field guide notes what you have witnessed.
+
 ## Fishing
 
 Cast your rod where fish are, and they come to look. One of them takes the bait, and that very fish is what you reel in,
@@ -693,10 +700,10 @@ longest is noted too. Right-click an animal with the guide to open its page. The
 ## Settings
 
 `config/waterwildlife-common.toml`: how many animals of each group, such as small fish, predators or sharks, settle around each player, whether vanilla's cod, salmon,
-tropical fish and pufferfish still spawn, how large the regions of the world are, and what fish in tanks need. Changes apply without a restart.
+tropical fish and pufferfish still spawn, how large the regions of the world are, how often events take place, and what fish in tanks need. Changes apply without a restart.
 
 `/waterwildlife region` lets admins see which part of the world the waters around them belong to, and
-`/waterwildlife region set africa` changes it.
+`/waterwildlife region set africa` changes it. `/waterwildlife event list` and `start` do the same for events.
 
 ## Requirements
 
