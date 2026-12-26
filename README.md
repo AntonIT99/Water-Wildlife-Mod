@@ -49,6 +49,7 @@ code against one version; `./gradlew build` checks both.
 | [Special abilities and ways of life](docs/behaviour.md) | Venom, leaping, the deep, jellyfish, giants, defence, hunting and more |
 | [Fishing, keeping, diving and the field guide](docs/gameplay.md) | What players do with the animals |
 | [Spawning](docs/spawning.md) | How waters are settled, regions of the world, populations, and biomes of other mods |
+| [Regions of the world](docs/regions.md) | What deserves a region, and which smaller parts of the world belong to a larger one |
 | [Models and textures](docs/models.md) | How models, textures and animations are made |
 | [Testing](docs/testing.md) | Unit and game tests, shaders, and driving a client from a script |
 | [Releasing](docs/releasing.md) | How a version is published |

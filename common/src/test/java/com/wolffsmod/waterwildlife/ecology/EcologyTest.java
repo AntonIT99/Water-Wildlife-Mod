@@ -1266,7 +1266,7 @@ class EcologyTest
             Species.BLUE_GREEN_CHROMIS_HABITAT, Species.YELLOW_BOXFISH_HABITAT, Species.CHINESE_TRUMPETFISH_HABITAT, Species.GIANT_MORAY_HABITAT, Species.LONGFIN_BATFISH_HABITAT,
             Species.REEF_STONEFISH_HABITAT, Species.WHITETIP_REEF_SHARK_HABITAT))
         {
-            assertTrue(reef.isNativeTo(Set.of(Realm.INDO_PACIFIC)) && !reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)));
+            assertTrue(reef.isNativeTo(Set.of(Realm.WESTERN_PACIFIC)) && !reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)));
             assertTrue(reef.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(reef.accepts(WaterKind.SEA, 0.75, 1000) || reef.accepts(WaterKind.RIVER, 1.0, 1000));
         }
@@ -1277,7 +1277,7 @@ class EcologyTest
     {
         for (Habitat reef : List.of(Species.QUEEN_TRIGGERFISH_HABITAT, Species.ROYAL_GRAMMA_HABITAT, Species.FOUREYE_BUTTERFLYFISH_HABITAT, Species.HOGFISH_HABITAT, Species.FRENCH_GRUNT_HABITAT))
         {
-            assertTrue(reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)) && !reef.isNativeTo(Set.of(Realm.INDO_PACIFIC)));
+            assertTrue(reef.isNativeTo(Set.of(Realm.WESTERN_ATLANTIC)) && !reef.isNativeTo(Set.of(Realm.WESTERN_PACIFIC)));
             assertTrue(reef.accepts(WaterKind.SEA, 1.0, 1000));
             assertFalse(reef.accepts(WaterKind.SEA, 0.75, 1000) || reef.accepts(WaterKind.RIVER, 1.0, 1000));
         }
@@ -1458,7 +1458,7 @@ class EcologyTest
         for (Habitat reef : List.of(Species.GEOGRAPHIC_CONE_SNAIL_HABITAT, Species.TRITONS_TRUMPET_HABITAT))
         {
             assertTrue(reef.accepts(WaterKind.COAST, 1.0, 1000) && !reef.accepts(WaterKind.COAST, 0.75, 1000) && !reef.accepts(WaterKind.RIVER, 1.0, 1000));
-            assertEquals(Set.of(Realm.INDO_PACIFIC, Realm.RED_SEA), reef.realms());
+            assertEquals(Set.of(Realm.INDIAN_OCEAN, Realm.WESTERN_PACIFIC, Realm.RED_SEA), reef.realms());
         }
         assertTrue(Species.QUEEN_CONCH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000) && !Species.QUEEN_CONCH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
         assertEquals(Set.of(Realm.WESTERN_ATLANTIC), Species.QUEEN_CONCH_HABITAT.realms());
@@ -1473,7 +1473,7 @@ class EcologyTest
             Species.IRUKANDJI_JELLYFISH_HABITAT))
         {
             assertTrue(salt.suits(WaterKind.SEA, 1.0) && !salt.suits(WaterKind.SEA, 0.5) && !salt.suits(WaterKind.RIVER, 1.0));
-            assertTrue(salt.realms().contains(Realm.INDO_PACIFIC));
+            assertTrue(salt.realms().contains(Realm.WESTERN_PACIFIC));
         }
         assertTrue(Species.YELLOW_BELLIED_SEA_SNAKE_HABITAT.suits(WaterKind.DEEP_SEA, 1.0) && !Species.YELLOW_LIPPED_SEA_KRAIT_HABITAT.suits(WaterKind.DEEP_SEA, 1.0));
         assertTrue(Species.ASIAN_STINGING_CATFISH_HABITAT.suits(WaterKind.SWAMP, 0.9) && !Species.ASIAN_STINGING_CATFISH_HABITAT.suits(WaterKind.SWAMP, 0.6));
@@ -1657,7 +1657,7 @@ class EcologyTest
         assertTrue(Species.LEATHERBACK_TURTLE_HABITAT.accepts(WaterKind.SEA, 0.25, 2000) && Species.LEATHERBACK_TURTLE_HABITAT.accepts(WaterKind.SEA, 1.0, 2000));
         assertTrue(Species.MELON_COMB_JELLY_HABITAT.accepts(WaterKind.SEA, 0.5, 2000) && !Species.MELON_COMB_JELLY_HABITAT.accepts(WaterKind.SEA, 0.75, 2000));
         assertEquals(Set.of(Realm.SOUTHERN_OCEAN), Species.COLOSSAL_SQUID_HABITAT.realms());
-        assertEquals(Set.of(Realm.EASTERN_PACIFIC), Species.HUMBOLDT_SQUID_HABITAT.realms());
+        assertEquals(Set.of(Realm.EASTERN_PACIFIC, Realm.SOUTHERN_SOUTH_AMERICA), Species.HUMBOLDT_SQUID_HABITAT.realms());
     }
 
     @Test
@@ -1895,13 +1895,14 @@ class EcologyTest
     {
         for (Habitat pond : List.of(Species.STRIPED_SNAKEHEAD_HABITAT, Species.CLIMBING_PERCH_HABITAT, Species.WALKING_CATFISH_HABITAT))
         {
-            assertTrue(pond.accepts(WaterKind.STILL, 0.95, 1000) && pond.accepts(WaterKind.SWAMP, 0.95, 1000) && pond.isNativeTo(Set.of(Realm.SOUTH_ASIA)));
+            assertTrue(pond.accepts(WaterKind.STILL, 0.95, 1000) && pond.accepts(WaterKind.SWAMP, 0.95, 1000));
+            assertTrue(pond.isNativeTo(Set.of(Realm.SOUTH_ASIA)) && pond.isNativeTo(Set.of(Realm.SOUTHEAST_ASIA)));
             assertFalse(pond.accepts(WaterKind.STILL, 0.7, 1000) || pond.accepts(WaterKind.COAST, 0.95, 1000) || pond.isNativeTo(Set.of(Realm.EAST_ASIA)));
         }
         for (Habitat jungle : List.of(Species.CLOWN_FEATHERBACK_HABITAT, Species.ASIAN_AROWANA_HABITAT, Species.GIANT_BARB_HABITAT, Species.IRIDESCENT_SHARK_HABITAT, Species.KUHLI_LOACH_HABITAT))
         {
             assertTrue(jungle.accepts(WaterKind.RIVER, 0.95, 1000));
-            assertFalse(jungle.accepts(WaterKind.RIVER, 0.8, 1000) || jungle.accepts(WaterKind.COAST, 0.95, 1000));
+            assertFalse(jungle.accepts(WaterKind.RIVER, 0.8, 1000) || jungle.accepts(WaterKind.COAST, 0.95, 1000) || jungle.isNativeTo(Set.of(Realm.SOUTH_ASIA)));
         }
         assertTrue(Species.HILSA_SHAD_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000) && Species.HILSA_SHAD_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
         assertFalse(Species.HILSA_SHAD_HABITAT.accepts(WaterKind.COAST, 0.75, 1000) || Species.HILSA_SHAD_HABITAT.accepts(WaterKind.DEEP_SEA, 1.0, 1000));

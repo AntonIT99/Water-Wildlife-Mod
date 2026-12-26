@@ -106,6 +106,9 @@ class RealmsTest
     {
         assertEquals("ASIA", Realm.EAST_ASIA.key());
         assertEquals("NORTH_AMERICA", Realm.EASTERN_NORTH_AMERICA.key());
+        assertEquals("INDO_PACIFIC", Realm.WESTERN_PACIFIC.key());
+        assertEquals("SOUTH_ASIA", Realm.SOUTH_ASIA.key());
+        assertEquals("SOUTH_AMERICA", Realm.SOUTH_AMERICA.key());
         assertEquals("EUROPE", Realm.EUROPE.key());
         assertEquals(Realm.values().length, Arrays.stream(Realm.values()).map(Realm::key).distinct().count());
     }
@@ -126,7 +129,9 @@ class RealmsTest
         {
             assertFalse(realms(x, WaterKind.SEA, 1.0).contains(Realm.ARCTIC));
             assertFalse(realms(x, WaterKind.SEA, 0.0).contains(Realm.MEDITERRANEAN));
-            assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.INDO_PACIFIC));
+            assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.WESTERN_PACIFIC));
+            assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.INDIAN_OCEAN));
+            assertFalse(realms(x, WaterKind.SEA, 0.75).contains(Realm.SOUTHERN_SOUTH_AMERICA));
         }
     }
 
@@ -446,13 +451,31 @@ class RealmsTest
             {
                 Realm land = realms(x, WaterKind.RIVER, climate[0]).iterator().next();
                 Realm sea = realms(x, WaterKind.COAST, climate[1]).iterator().next();
-                boolean hasShore = land.shores().stream()
-                    .anyMatch(shore -> shore.has(climate[1]) && ALL.stream().anyMatch(fish -> fish.habitat().suits(WaterKind.COAST, climate[1]) && fish.habitat().isNativeTo(Set.of(shore))));
-                assertTrue(!hasShore || land.shores().contains(sea), land + " beside " + sea + " at " + climate[1]);
+                boolean hasShore = land.shores(climate[1]).stream()
+                    .anyMatch(shore -> ALL.stream().anyMatch(fish -> fish.habitat().suits(WaterKind.COAST, climate[1]) && fish.habitat().isNativeTo(Set.of(shore))));
+                assertTrue(!hasShore || land.shores(climate[1]).contains(sea), land + " beside " + sea + " at " + climate[1]);
             }
         }
         for (Realm realm : Realm.values())
-            assertTrue(realm.isSea() == realm.shores().isEmpty() && realm.shores().stream().allMatch(Realm::isSea), realm::name);
+        {
+            Set<Realm> shores = new HashSet<>();
+            for (double temperature : new double[]{0.0, 0.25, 0.5, 0.75, 1.0})
+                shores.addAll(realm.shores(temperature));
+            assertTrue(realm.isSea() == shores.isEmpty() && shores.stream().allMatch(Realm::isSea), realm::name);
+        }
+    }
+
+    /** The climate cannot tell Patagonia from New England, so the land does. */
+    @Test
+    void coolCoastsOfSouthAmericaAreThoseOfItsSouth()
+    {
+        for (int x = 0; x < 1000; x++)
+        {
+            if (realms(x, WaterKind.RIVER, 0.8).iterator().next() == Realm.SOUTH_AMERICA)
+                assertEquals(Realm.SOUTHERN_SOUTH_AMERICA, realms(x, WaterKind.COAST, 0.5).iterator().next());
+            if (realms(x, WaterKind.RIVER, 0.95).iterator().next() == Realm.SOUTH_AMERICA)
+                assertTrue(Set.of(Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC).contains(realms(x, WaterKind.COAST, 1.0).iterator().next()));
+        }
     }
 
     /** An operator turns the rivers into African ones. The sea beside them stays as it is until it is changed itself. */

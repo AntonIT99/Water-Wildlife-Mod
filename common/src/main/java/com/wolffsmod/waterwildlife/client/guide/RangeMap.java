@@ -21,9 +21,9 @@ final class RangeMap
     static final int WIDTH = 122;
     static final int HEIGHT = 42;
     private static final ResourceLocation PICTURES = WaterWildlife.id("textures/gui/world_map.png");
-    private static final int TEXTURE_WIDTH = 256;
+    private static final int TEXTURE_WIDTH = 512;
     private static final int TEXTURE_HEIGHT = 512;
-    static final int COLUMNS = 2;
+    static final int COLUMNS = 4;
 
     private RangeMap()
     {}

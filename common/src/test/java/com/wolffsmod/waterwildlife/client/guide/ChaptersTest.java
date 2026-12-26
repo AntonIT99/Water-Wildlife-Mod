@@ -38,12 +38,12 @@ class ChaptersTest
     @Test
     void aSpeciesIsInEveryChapterItIsNativeToButHasItsPagesOnce()
     {
-        Fish idol = new Fish("idol", Realm.INDO_PACIFIC);
+        Fish idol = new Fish("idol", Realm.WESTERN_PACIFIC);
         Fish bass = new Fish("bass", Realm.EASTERN_NORTH_AMERICA);
         Fish pike = new Fish("pike", Realm.EASTERN_NORTH_AMERICA, Realm.EUROPE);
         Chapters<Fish> chapters = new Chapters<>(List.of(idol, bass, pike), 7, 9, one -> true);
         // Africa and the others have none yet, and an empty chapter would be of no use.
-        assertEquals(List.of(Realm.EUROPE, Realm.EASTERN_NORTH_AMERICA, Realm.INDO_PACIFIC), chapters.realms());
+        assertEquals(List.of(Realm.EUROPE, Realm.EASTERN_NORTH_AMERICA, Realm.WESTERN_PACIFIC), chapters.realms());
         assertEquals(List.of(pike), chapters.of(Realm.EUROPE));
         assertEquals(List.of(bass, pike), chapters.of(Realm.EASTERN_NORTH_AMERICA));
         assertEquals(List.of(pike, bass, idol), chapters.species());

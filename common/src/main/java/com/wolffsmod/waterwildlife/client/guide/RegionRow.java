@@ -16,7 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 /** A line in the table of contents that leads to the chapter of a realm. */
 final class RegionRow extends Button
 {
-    static final int HEIGHT = 11;
+    static final int HEIGHT = 10;
     private static final int MARGIN = 4;
     /** Narrower, for a long name and a two-digit count just fit into one line. */
     private static final int RIGHT_MARGIN = 1;

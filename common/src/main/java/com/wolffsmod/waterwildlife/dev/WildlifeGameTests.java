@@ -1993,15 +1993,15 @@ public final class WildlifeGameTests
         helper.assertTrue(chosen.at(x, z, Waters.INLAND) == null, "A player without permission chose a region");
         region(player, "set east_asia", 2);
         region(player, "set europe swamp", 2);
-        region(player, "set indo_pacific ~ ~ ~600 ~", 2);
-        helper.assertTrue(chosen.at(x, z, Waters.INLAND) == Realm.EAST_ASIA && chosen.at(x, z, Waters.SWAMP) == Realm.EUROPE && chosen.at(x, z, Waters.SEA) == Realm.INDO_PACIFIC, "Not chosen");
-        helper.assertTrue(chosen.at(x + 2, z, Waters.SEA) == Realm.INDO_PACIFIC && chosen.at(x, z + 1, Waters.SEA) == null, "The rectangle is wrong");
+        region(player, "set western_pacific ~ ~ ~600 ~", 2);
+        helper.assertTrue(chosen.at(x, z, Waters.INLAND) == Realm.EAST_ASIA && chosen.at(x, z, Waters.SWAMP) == Realm.EUROPE && chosen.at(x, z, Waters.SEA) == Realm.WESTERN_PACIFIC, "Not chosen");
+        helper.assertTrue(chosen.at(x + 2, z, Waters.SEA) == Realm.WESTERN_PACIFIC && chosen.at(x, z + 1, Waters.SEA) == null, "The rectangle is wrong");
         helper.assertTrue(chosen.at(x + 40, z, Waters.INLAND) == null, "It reaches too far");
 
         CompoundTag saved = new CompoundTag();
         chosen.write(saved);
         ChosenRealms loaded = ChosenRealms.load(saved);
-        helper.assertTrue(loaded.at(x, z, Waters.INLAND) == Realm.EAST_ASIA && loaded.at(x + 2, z, Waters.SEA) == Realm.INDO_PACIFIC, "Loaded was " + saved);
+        helper.assertTrue(loaded.at(x, z, Waters.INLAND) == Realm.EAST_ASIA && loaded.at(x + 2, z, Waters.SEA) == Realm.WESTERN_PACIFIC, "Loaded was " + saved);
 
         region(player, "reset inland", 2);
         helper.assertTrue(chosen.at(x, z, Waters.INLAND) == null && chosen.at(x, z, Waters.SWAMP) == Realm.EUROPE, "The wrong waters were reset");

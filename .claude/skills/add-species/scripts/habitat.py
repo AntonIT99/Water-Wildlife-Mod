@@ -75,7 +75,7 @@ def main():
     parser.add_argument('--at', action='append', default=[], metavar='X,Z', help='a place to visit, may be repeated; write --at=-32,10976 for negative numbers')
     parser.add_argument('--pond', action='append', default=[], metavar='BIOME', help='digs a pond of 51 by 51 blocks, 9 deep, in this biome and visits it; may be repeated')
     parser.add_argument('--cave', action='append', default=[], metavar='BIOME', help='digs a flooded hall under this biome and visits it; may be repeated')
-    parser.add_argument('--region', help='gives the visited waters this realm, for example europe or indo_pacific')
+    parser.add_argument('--region', help='gives the visited waters this realm, for example europe or western_pacific')
     parser.add_argument('--seed', default='1')
     options = parser.parse_args()
     bridge = Bridge(options.port)

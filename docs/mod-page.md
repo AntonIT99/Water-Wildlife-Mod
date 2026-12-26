@@ -181,7 +181,7 @@ machines: just vanilla waters that feel alive.
 | Fried egg jellyfish, *Cotylorhiza tuberculata* | Lukewarm Mediterranean, near the surface; harmless | 6–35 cm |
 | Compass jellyfish, *Chrysaora hysoscella* | Temperate and lukewarm coasts, near the surface; painful sting | 6–30 cm |
 | Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate northern seas, near the surface; dangerous sting | 15–100 cm |
-| Australian box jellyfish, *Chironex fleckeri* | Warm Indo-Pacific coasts, by day; deadly sting | 6–30 cm |
+| Australian box jellyfish, *Chironex fleckeri* | Warm western Pacific coasts, by day; deadly sting | 6–30 cm |
 | Portuguese man o' war, *Physalia physalis* | Surface of temperate to warm oceans, in small fleets; dangerous sting | 6–30 cm |
 | Gilthead seabream, *Sparus aurata* | Temperate and lukewarm coasts, near the bottom | 15–70 cm |
 | East Atlantic peacock wrasse, *Symphodus tinca* | Lukewarm coasts, over rocks and seagrass | 8–44 cm |
@@ -499,7 +499,7 @@ machines: just vanilla waters that feel alive.
 | Alligator snapping turtle, *Macrochelys temminckii* | Rivers and swamps of the southern United States, lies in wait on the bottom | Shell 18–80 cm |
 | Pig-nosed turtle, *Carettochelys insculpta* | Rivers and lakes of New Guinea and northern Australia | Shell 14–57 cm |
 | Arrau turtle, *Podocnemis expansa* | Large jungle rivers and lakes of South America, basks on the bank | Shell 38–109 cm |
-| Chambered nautilus, *Nautilus pompilius* | Warm Indo-Pacific, deep by day and higher at night | Shell 8–22 cm |
+| Chambered nautilus, *Nautilus pompilius* | Warm western Pacific, deep by day and higher at night | Shell 8–22 cm |
 | Giant squid, *Architeuthis dux* | Deep cool to lukewarm oceans, very rare; prey of sperm whales | 50–225 cm without its arms |
 | Humboldt squid, *Dosidicus gigas* | Temperate to warm eastern Pacific, in shoals, near the surface at night | 20–120 cm without its arms |
 | Colossal squid, *Mesonychoteuthis hamiltoni* | Deep icy oceans around Antarctica, very rare; prey of sperm whales | 60–250 cm without its arms |
@@ -615,15 +615,15 @@ machines: just vanilla waters that feel alive.
 | Atlantic white-spotted octopus, *Callistoctopus macropus* | Lukewarm coasts, at night | 25–150 cm |
 | Convict surgeonfish, *Acanthurus triostegus* | Reefs of the Indo-Pacific and eastern Pacific, in schools | 7–27 cm |
 | Moon wrasse, *Thalassoma lunare* | Reefs of the Red Sea and the Indo-Pacific | 5–45 cm |
-| Humbug damselfish, *Dascyllus aruanus* | Corals of the Indo-Pacific, in small groups | 2.5–10 cm |
+| Humbug damselfish, *Dascyllus aruanus* | Corals of the western Pacific, in small groups | 2.5–10 cm |
 | Redbelly yellowtail fusilier, *Caesio cuning* | Warm coasts and seas of the Indo-Pacific, in schools | 14–60 cm |
 | Bigeye trevally, *Caranx sexfasciatus* | Warm coasts and seas from the Red Sea to Ecuador, in schools | 14–120 cm |
 | Titan triggerfish, *Balistoides viridescens* | Reefs of the Red Sea and the Indo-Pacific | 12–75 cm |
 | Scalloped hammerhead, *Sphyrna lewini* | Lukewarm and warm seas, rare, in small schools | 80–430 cm |
 | Silky shark, *Carcharhinus falciformis* | Lukewarm and warm open oceans, rare | 85–350 cm |
-| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside warm reefs of the Indo-Pacific | 17–47 cm across |
+| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside warm reefs of the Indian Ocean | 17–47 cm across |
 | Painted spiny lobster, *Panulirus versicolor* | Reefs of the Red Sea and the Indo-Pacific, at night | 12–40 cm |
-| Flower crab, *Portunus pelagicus* | Lukewarm and warm coasts of the Indo-Pacific | 6–20 cm across |
+| Flower crab, *Portunus pelagicus* | Lukewarm and warm coasts of the western Pacific | 6–20 cm across |
 | Spotted jelly, *Mastigias papua* | Warm coasts of the Indo-Pacific, near the surface | 3–20 cm across |
 | Blue starfish, *Linckia laevigata* | Reefs of the Indo-Pacific | 10–40 cm |
 | Long-spined sea urchin, *Diadema setosum* | Reefs of the Red Sea and the Indo-Pacific, in groups | 3–8.4 cm without spines |

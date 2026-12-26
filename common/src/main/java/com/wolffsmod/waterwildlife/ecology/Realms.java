@@ -118,7 +118,7 @@ public record Realms(long seed, int areaSize, Chosen chosen, Landscape landscape
         Realms seeded = new Realms(this.seed, this.areaSize, Chosen.NOTHING, this.landscape);
         double onLand = landBeside(temperature);
         List<Habitat> rivers = all.stream().map(Inhabitant::habitat).filter(habitat -> habitat.suits(WaterKind.RIVER, onLand)).toList();
-        Set<Realm> shores = settled(seeded.order(cellX, cellZ, Waters.INLAND), Waters.INLAND, onLand, rivers).stream().findFirst().map(Realm::shores).orElse(Set.of());
+        Set<Realm> shores = settled(seeded.order(cellX, cellZ, Waters.INLAND), Waters.INLAND, onLand, rivers).stream().findFirst().map(land -> land.shores(temperature)).orElse(Set.of());
         Realm first = this.chosen.at(cellX, cellZ, Waters.SEA);
         return order(cellX, cellZ, Waters.SEA).stream().sorted(Comparator.comparingInt(realm -> realm == first ? 0 : shores.contains(realm) ? 1 : 2)).toList();
     }

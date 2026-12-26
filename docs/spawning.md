@@ -65,8 +65,9 @@ a dimension taken off the list go once no player is near.
 ## Regions
 
 Every species names in its `Habitat` the realms it is native to (`ecology/Realm`): a continent or a part of one for fresh
-water, a part of an ocean for the sea, because the two coasts of one continent share few fish. There are ten of each,
-divided where most fish differ and the climate alone does not keep them apart. Only native ranges count, not where people
+water, a part of an ocean for the sea, because the two coasts of one continent share few fish. There are twelve of each,
+divided where most fish differ and the climate alone does not keep them apart; [Regions of the world](regions.md) says what that takes and
+where the smaller parts of the world belong. Only native ranges count, not where people
 have introduced it.
 
 Some seas exist only in their climate: the Arctic is never warm, and the Red Sea never cold. So a species may only name
@@ -81,8 +82,9 @@ its own. Others help out only as long as it lacks a shoal of small fish or a pre
 first, so no water is empty and no species is without a home while a realm has few species. The more species a realm gets, the less it borrows.
 Caves never borrow: their fish live nowhere else, and a cave needs no predator.
 
-The sea of an area is one on whose shores its land lies (`Realm.shores`), as far as one of them suits the climate. So a river of
-Europe flows into the eastern Atlantic, the Mediterranean or the Arctic, never onto a reef of the Indo-Pacific. This goes by the land that the
+The sea of an area is one on whose shores its land lies in that climate (`Realm.shores`), as far as there is one. So a river of
+Europe flows into the eastern Atlantic, the Mediterranean or the Arctic, never onto a reef of the Pacific, and
+a river of South America into the cool sea of its south or a warm one of its north. This goes by the land that the
 seed wants: an operator who changes the rivers does not change the sea.
 
 ### Borders in the landscape
@@ -109,7 +111,7 @@ Operators can look at a region and change it, wherever they stand or for a recta
 /waterwildlife region
 /waterwildlife region set east_asia
 /waterwildlife region set europe swamp
-/waterwildlife region set indo_pacific -2000 -2000 2000 2000
+/waterwildlife region set western_pacific -2000 -2000 2000 2000
 /waterwildlife region reset
 ```
 

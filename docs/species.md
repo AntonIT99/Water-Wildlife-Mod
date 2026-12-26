@@ -168,7 +168,7 @@
 | Fried egg jellyfish, *Cotylorhiza tuberculata* | Coasts and seas of the lukewarm Mediterranean | 6–35 cm wide, rarely to 40, mostly around 17 | In small groups near the surface; harmless |
 | Compass jellyfish, *Chrysaora hysoscella* | Coasts and seas of the temperate to lukewarm eastern Atlantic and Mediterranean | 6–30 cm wide, mostly around 18 | In ones to threes near the surface; its sting hurts and poisons |
 | Lion's mane jellyfish, *Cyanea capillata* | Icy to temperate seas of the north | 15–100 cm wide, rarely to 210, mostly around 45 | Alone near the surface; its long tentacles poison, weaken and daze |
-| Australian box jellyfish, *Chironex fleckeri* | Shallow coasts of the warm Indo-Pacific | 6–30 cm wide, rarely to 35, mostly around 16 | Alone, by day; its sting can kill |
+| Australian box jellyfish, *Chironex fleckeri* | Shallow coasts of the warm western Pacific | 6–30 cm wide, rarely to 35, mostly around 16 | Alone, by day; its sting can kill |
 | Portuguese man o' war, *Physalia physalis* | The surface of temperate to warm oceans, above all far out | Float of 6–30 cm, mostly around 18 | In small fleets that go with the wind; its long tentacles poison, weaken and daze |
 | Gilthead seabream, *Sparus aurata* | Coasts and seas of temperate and lukewarm oceans, over sand and seagrass | 15–60 cm, rarely to 70, mostly around 32 | Alone or in groups of up to 5 near the bottom by day; rests at night; eats small urchins |
 | East Atlantic peacock wrasse, *Symphodus tinca* | Coasts and, more rarely, seas of lukewarm oceans | 8–38 cm, rarely to 44, mostly around 20 | Groups of up to 5 near the bottom by day; from 23 cm yellow-green males with red bands and blue fins; rests at night |
@@ -298,13 +298,13 @@
 | Pearl gourami, *Trichopodus leerii* | Swamps, ponds and streams of tropical climates | 3.5–12 cm, mostly around 8.5 | Groups of up to 5 by day; has to breathe air |
 | Kribensis, *Pelvicachromis pulcher* | Swamps, streams and ponds of tropical climates | 2.5–11 cm, mostly around 6.5 | Pairs and small groups near the bottom by day |
 | Longfin bannerfish, *Heniochus acuminatus* | Reefs of the warm Indo-Pacific | 7–25 cm, mostly around 15 | Pairs above the reef by day |
-| Mandarinfish, *Synchiropus splendidus* | Reefs of the warm Indo-Pacific | 2.5–7 cm, mostly around 5 | Small groups that keep to one place, active at dusk and dawn |
+| Mandarinfish, *Synchiropus splendidus* | Reefs of the warm western Pacific | 2.5–7 cm, mostly around 5 | Small groups that keep to one place, active at dusk and dawn |
 | Yellow tang, *Zebrasoma flavescens* | Reefs of the warm Pacific | 6–20 cm, mostly around 14 | Loose groups that graze by day |
 | Clown triggerfish, *Balistoides conspicillum* | Reefs of the warm Indo-Pacific | 13–50 cm, mostly around 28 | Alone by day; cracks crabs and urchins |
-| Copperband butterflyfish, *Chelmon rostratus* | Reefs and coasts of the warm Indo-Pacific | 7–20 cm, mostly around 14 | Alone or in pairs by day |
+| Copperband butterflyfish, *Chelmon rostratus* | Reefs and coasts of the warm western Pacific | 7–20 cm, mostly around 14 | Alone or in pairs by day |
 | Foxface rabbitfish, *Siganus vulpinus* | Reefs of the warm Pacific | 8–25 cm, mostly around 18 | Alone or in pairs by day |
 | Bluestreak cleaner wrasse, *Labroides dimidiatus* | Reefs of the Red Sea and the warm Indo-Pacific | 3.5–14 cm, mostly around 8.5 | Small groups that keep to one place by day |
-| Banggai cardinalfish, *Pterapogon kauderni* | Coasts of the warm Indo-Pacific | 2.5–8.6 cm, mostly around 6 | Groups that keep to one place by day |
+| Banggai cardinalfish, *Pterapogon kauderni* | Coasts of the warm western Pacific | 2.5–8.6 cm, mostly around 6 | Groups that keep to one place by day |
 | Blue green chromis, *Chromis viridis* | Reefs of the Red Sea and the warm Indo-Pacific | 2.5–10 cm, mostly around 6.5 | Shoals of up to 30 by day |
 | Yellow boxfish, *Ostracion cubicus* | Reefs of the Red Sea and the warm Indo-Pacific | 10–45 cm, mostly around 22 | Alone by day |
 | Chinese trumpetfish, *Aulostomus chinensis* | Reefs of the warm Indo-Pacific | 25–80 cm, mostly around 55 | Hangs in wait alone by day |
@@ -486,7 +486,7 @@
 | Alligator snapping turtle, *Macrochelys temminckii* | Rivers, swamps and lakes of temperate and warm eastern North America, over soft ground | Shell 18–66 cm, rarely to 80, mostly around 45 | Alone; lies on the bottom with its mouth open and lures fish, gapes at whoever corners it before it bites. Drops nothing and does not take the hook |
 | Pig-nosed turtle, *Carettochelys insculpta* | Rivers, lakes, swamps and river mouths of warm and hot Oceania | Shell 14–50 cm, rarely to 57, mostly around 38 | Alone or in pairs, day and night; flies through the water with its flippers and comes up for air. Drops nothing and does not take the hook |
 | Arrau turtle, *Podocnemis expansa* | Jungle rivers, lakes and swamps of South America | Shell 38–80 cm, rarely to 109, mostly around 57; up to 52 cm males, with yellow marks on the head | Groups of 2–4 by day; comes up for air and basks on the bank. Drops nothing and does not take the hook |
-| Chambered nautilus, *Nautilus pompilius* | Deep seas and, more rarely, seas of the warm and lukewarm Indo-Pacific | Shell 8–20 cm, rarely to 22, mostly around 16; head and tentacles reach a third further | Alone or in twos and threes; deep by day, higher at night. Rocks along by jet and flees with the shell ahead, but has no ink |
+| Chambered nautilus, *Nautilus pompilius* | Deep seas and, more rarely, seas of the warm and lukewarm western Pacific | Shell 8–20 cm, rarely to 22, mostly around 16; head and tentacles reach a third further | Alone or in twos and threes; deep by day, higher at night. Rocks along by jet and flees with the shell ahead, but has no ink |
 | Giant squid, *Architeuthis dux* | The deep of cool to lukewarm oceans, very rarely | Mantle 50–200 cm, rarely to 225, mostly around 150; with its two long tentacles several times as long | Alone in the dark at all times. Hunts fish and other squid, and is itself hunted by sperm whales |
 | Humboldt squid, *Dosidicus gigas* | Deep seas of the temperate to warm eastern Pacific | Mantle 20–100 cm, rarely to 120, mostly around 60; with its arms about three fifths longer | Shoals of up to 10; deep by day, near the surface at night. A fast hunter that shoots away backwards behind a cloud of ink |
 | Colossal squid, *Mesonychoteuthis hamiltoni* | The deep of icy and cold oceans around Antarctica, very rarely | Mantle 60–230 cm, rarely to 250, mostly around 170; with its arms about three fifths longer | Alone, hanging in the dark until fish come near. Sperm whales hunt it |
@@ -602,15 +602,15 @@
 | Atlantic white-spotted octopus, *Callistoctopus macropus* | Coasts and seas of lukewarm oceans, over sand, rubble and seagrass | 25–120 cm with its arms, rarely to 150, mostly around 80 | Alone; creeps over the bottom at night, lies still by day. Jets away and leaves a cloud of ink when frightened |
 | Convict surgeonfish, *Acanthurus triostegus* | Reefs and rocks of the warm Indo-Pacific and eastern Pacific | 7–24 cm, rarely to 27, mostly around 17 | Grazing schools of up to 40 by day; rest at night |
 | Moon wrasse, *Thalassoma lunare* | Reefs of the warm Indo-Pacific and the Red Sea | 5–28 cm, rarely to 45, mostly around 18 | Alone or in small groups by day; rests at night; old males are blue |
-| Humbug damselfish, *Dascyllus aruanus* | Corals of the warm Indo-Pacific | 2.5–10 cm, mostly around 6.5 | Groups of 5–12 by day; rest at night |
+| Humbug damselfish, *Dascyllus aruanus* | Corals of the warm western Pacific | 2.5–10 cm, mostly around 6.5 | Groups of 5–12 by day; rest at night |
 | Redbelly yellowtail fusilier, *Caesio cuning* | Coasts and seas of the warm Indo-Pacific | 14–50 cm, rarely to 60, mostly around 33 | Schools of up to 60 in midwater by day; rest at night |
 | Bigeye trevally, *Caranx sexfasciatus* | Coasts and seas of the warm Indo-Pacific, Red Sea and eastern Pacific | 14–100 cm, rarely to 120, mostly around 60 | Schools of 4–8, day and night; hunts fish |
 | Titan triggerfish, *Balistoides viridescens* | Reefs of the warm Indo-Pacific and the Red Sea | 12–75 cm, mostly around 50 | Alone by day; cracks urchins and shells; warns and bites who corners it |
 | Scalloped hammerhead, *Sphyrna lewini* | Lukewarm and warm seas and their coasts, rare | 80–330 cm, rarely to 430, mostly around 230 | Small schools, day and night; hunts fish |
 | Silky shark, *Carcharhinus falciformis* | Lukewarm and warm seas and deep seas | 85–300 cm, rarely to 350, mostly around 210 | Alone or in twos, day and night; hunts fish; warns who hurts it |
-| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside the reefs of the warm Indo-Pacific | 17–47 cm across, mostly around 33 | Alone on the ground; its sting is venomous |
+| Bluespotted maskray, *Neotrygon caeruleopunctata* | Sand beside the reefs of the warm Indian Ocean | 17–47 cm across, mostly around 33 | Alone on the ground; its sting is venomous |
 | Painted spiny lobster, *Panulirus versicolor* | Reefs of the warm Indo-Pacific and the Red Sea | 12–40 cm, mostly around 28 | Alone; creeps out at night |
-| Flower crab, *Portunus pelagicus* | Sand and seagrass of lukewarm and warm coasts of the Indo-Pacific, also in river mouths | 6–20 cm across, mostly around 13 | Alone or in twos; warns with its claws |
+| Flower crab, *Portunus pelagicus* | Sand and seagrass of lukewarm and warm coasts of the western Pacific, also in river mouths | 6–20 cm across, mostly around 13 | Alone or in twos; warns with its claws |
 | Spotted jelly, *Mastigias papua* | Coasts and seas of the warm Indo-Pacific | 3–20 cm across, mostly around 10 | Small swarms near the surface; harmless |
 | Blue starfish, *Linckia laevigata* | Reefs of the warm Indo-Pacific | 10–40 cm, mostly around 26 | Creeps over the reef, alone or in twos |
 | Long-spined sea urchin, *Diadema setosum* | Reefs of the warm Indo-Pacific and the Red Sea | 3–8.4 cm without spines, mostly around 6.5 | Groups of 2–6; grazes at night; its spines are venomous |
@@ -628,7 +628,7 @@
 | Chub mackerel, *Scomber japonicus* | Temperate and lukewarm coasts and seas of the Pacific | 14–50 cm, rarely to 64, mostly around 30 | Shoals of up to 60 in midwater, day and night |
 | Nomura's jellyfish, *Nemopilema nomurai* | Temperate coasts and seas of the north-western Pacific | 20–150 cm across, rarely to 200, mostly around 80 | Alone or in twos; its sting hurts |
 | Indian mackerel, *Rastrelliger kanagurta* | Lukewarm and warm coasts and seas of the Indo-Pacific and the Red Sea | 10–35 cm, rarely to 42, mostly around 24 | Shoals of up to 60 in midwater, day and night |
-| Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm coasts and seas of the Indo-Pacific and Arabia | 8–27 cm, mostly around 18 | Shoals of up to 60 in midwater, day and night |
+| Indian oil sardine, *Sardinella longiceps* | Lukewarm and warm coasts and seas of the Indian Ocean and Arabia | 8–27 cm, mostly around 18 | Shoals of up to 60 in midwater, day and night |
 | Silver cyprinid, *Rastrineobola argentea* | Lakes of East Africa, also rivers | 3–8 cm, mostly around 5.5 | Shoals of up to 60 near the surface, day and night |
 | Striped snakehead, *Channa striata* | Ponds, swamps and slow rivers of warm southern Asia | 15–75 cm, rarely to 100, mostly around 45 | Alone; lies in wait among plants and breathes air |
 | Climbing perch, *Anabas testudineus* | Ponds, swamps and slow rivers of warm southern Asia | 5–20 cm, rarely to 25, mostly around 12.5 | Groups of 2–5, day and night; breathes air |

@@ -32,9 +32,9 @@ SHADER_OPTIONS = {'WATER_ABSORPTION_R_UNDERWATER': '0.07', 'WATER_ABSORPTION_G_U
                   'VIGNETTE_INTENSITY': '0.00', 'AUTO_EXPOSURE': 'AUTO_EXPOSURE_HISTOGRAM', 'AUTO_EXPOSURE_MAX': '2.0'}
 # How bright a picture is on average, and what colour its water has besides the blue of the shader.
 BRIGHTNESS = {'deep_sea': 42, 'cave': 70}
-TINTS = {'europe': (150, 175, 120), 'siberia': (165, 190, 200), 'east_asia': (150, 180, 110), 'south_asia': (175, 165, 95), 'eastern_north_america': (170, 155, 85), 'western_north_america': (170, 205, 200),
-         'south_america': (185, 145, 75), 'africa': (190, 175, 115), 'east_africa': (150, 195, 215), 'oceania': (195, 175, 125), 'eastern_atlantic': (125, 175, 165), 'eastern_pacific': (140, 180, 130),
-         'northwest_pacific': (120, 165, 175), 'southern_australia': (145, 190, 185), 'cave': (190, 175, 150)}
+TINTS = {'europe': (150, 175, 120), 'siberia': (165, 190, 200), 'east_asia': (150, 180, 110), 'south_asia': (175, 165, 95), 'southeast_asia': (190, 130, 70), 'eastern_north_america': (170, 155, 85), 'western_north_america': (170, 205, 200),
+         'central_america': (150, 205, 205), 'south_america': (185, 145, 75), 'africa': (190, 175, 115), 'east_africa': (150, 195, 215), 'oceania': (195, 175, 125), 'eastern_atlantic': (125, 175, 165), 'eastern_pacific': (140, 180, 130),
+         'northwest_pacific': (120, 165, 175), 'southern_australia': (145, 190, 185), 'southern_south_america': (115, 165, 145), 'cave': (190, 175, 150)}
 
 FLOOR = -52
 BOTTOM = -60
@@ -207,6 +207,18 @@ def south_asia():
     return scene
 
 
+def southeast_asia():
+    """Peat water as brown as tea, under bamboo and tall trees."""
+    scene = Scene('southeast_asia', 'bamboo_jungle', ['podzol', 'mud', 'rooted_dirt', 'packed_mud'], depth=13)
+    scene.trunks(16, 'jungle_log', 1, 'jungle_wood', near=13)
+    scene.fallen(5, 'jungle_log')
+    for x, z in scene.places(60, near=11, far=45):
+        scene.add(f'fill {x} {scene.top(x, z)} {z} {x} {scene.top(x, z) + scene.random.randint(3, 16)} {z} bamboo_block')
+    scene.grass(280, 0.6)
+    scene.lilies(90)
+    return scene
+
+
 def eastern_north_america():
     scene = Scene('eastern_north_america', 'swamp', ['dirt', 'mud', 'clay', 'coarse_dirt'], depth=13)
     scene.trunks(16, 'dark_oak_log', 1, 'dark_oak_wood', near=12)
@@ -220,6 +232,19 @@ def western_north_america():
     scene = river('western_north_america', 'river', ['gravel', 'stone', 'andesite', 'gravel'], ['stone', 'andesite', 'granite', 'cobblestone'], 'spruce_log', hills=3.0)
     scene.rocks(10, ['stone', 'andesite'], (3.0, 5.5), 1.2)
     scene.grass(70, 0.2)
+    return scene
+
+
+def central_america():
+    """A spring in limestone, as clear as in Yucatan."""
+    scene = Scene('central_america', 'jungle', ['calcite', 'sand', 'diorite', 'calcite'], hills=3.0, depth=16)
+    scene.rocks(34, ['calcite', 'diorite', 'calcite', 'stone', 'mossy_cobblestone'], (2.0, 5.5), 1.4)
+    scene.fallen(4, 'jungle_log')
+    for x, z in scene.places(70, near=8, far=45):
+        # Roots of the trees on the rim, which hang down to the water.
+        scene.add(f'fill {x} {scene.surface - scene.random.randint(2, 9)} {z} {x} {scene.surface} {z} mangrove_roots[waterlogged=true] replace water')
+    scene.grass(170, 0.3)
+    scene.lilies(60)
     return scene
 
 
@@ -284,8 +309,17 @@ def red_sea():
     return scene
 
 
-def indo_pacific():
-    scene = Scene('indo_pacific', 'warm_ocean', ['sand'], hills=2.5)
+def indian_ocean():
+    """The lagoon of an atoll: white sand and single heads of massive coral."""
+    scene = Scene('indian_ocean', 'warm_ocean', ['sand'], hills=1.5, depth=13)
+    scene.corals(20, (2.0, 5.0), ('brain', 'tube', 'brain', 'horn', 'bubble'))
+    scene.rocks(8, ['dead_brain_coral_block', 'dead_horn_coral_block'], (1.5, 3.0))
+    scene.grass(150, 0.1)
+    return scene
+
+
+def western_pacific():
+    scene = Scene('western_pacific', 'warm_ocean', ['sand'], hills=2.5)
     scene.corals(62, (1.5, 4.5))
     scene.scatter(80, 'sea_pickle[pickles=3,waterlogged=true]')
     scene.grass(120, 0.2)
@@ -314,6 +348,17 @@ def southern_australia():
     scene.scatter(60, 'fire_coral_fan')
     scene.kelp(60, 5, 13)
     scene.grass(480, 0.5)
+    return scene
+
+
+def southern_south_america():
+    """The fjords of Patagonia and the cold coast of Chile."""
+    scene = Scene('southern_south_america', 'cold_ocean', ['gravel', 'stone', 'deepslate', 'sand'], hills=3.5, depth=18)
+    scene.rocks(28, ['deepslate', 'basalt', 'stone', 'mossy_cobblestone'], (2.0, 5.5), 1.3)
+    scene.kelp(190, 8, 17, near=9)
+    scene.scatter(50, 'tube_coral_fan')
+    scene.scatter(24, 'sea_pickle[pickles=2,waterlogged=true]')
+    scene.grass(90, 0.1)
     return scene
 
 
@@ -357,8 +402,9 @@ def cave():
     return scene
 
 
-SCENES = {scene.__name__: scene for scene in (europe, siberia, east_asia, south_asia, eastern_north_america, western_north_america, south_america, africa, east_africa, oceania, eastern_atlantic,
-                                              mediterranean, western_atlantic, red_sea, indo_pacific, eastern_pacific, northwest_pacific, southern_australia, arctic, southern_ocean, deep_sea, cave)}
+SCENES = {scene.__name__: scene for scene in (europe, siberia, east_asia, south_asia, southeast_asia, eastern_north_america, western_north_america, central_america, south_america, africa,
+                                              east_africa, oceania, eastern_atlantic, mediterranean, western_atlantic, indian_ocean, red_sea, western_pacific, northwest_pacific,
+                                              eastern_pacific, southern_australia, southern_south_america, arctic, southern_ocean, deep_sea, cave)}
 
 
 def window_size(client):
@@ -416,8 +462,8 @@ def prepare(textures):
         shutil.copy(game / 'shaderpacks' / SHADER, game / 'bridge/shaderpacks')
     (game / 'bridge/shaderpacks' / f'{SHADER}.txt').write_text('\n'.join(f'{name}={value}' for name, value in SHADER_OPTIONS.items()) + '\n')
     (game / 'bridge/config/iris.properties').write_text(f'enableShaders=true\nshaderPack={SHADER}\ndisableUpdateMessage=true\n')
-    # Without the specks that drift in the water, which are large squares close by.
-    changes = {'particles': '2'}
+    # Without the specks that drift in the water, which are large squares close by, and the hints for beginners.
+    changes = {'particles': '2', 'tutorialStep': 'none'}
     if textures:
         (game / 'bridge/resourcepacks').mkdir(exist_ok=True)
         shutil.copy(textures, game / 'bridge/resourcepacks')

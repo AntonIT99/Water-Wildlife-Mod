@@ -23,7 +23,8 @@ session edits them, or the agents overwrite each other.
 
 - If the user leaves the choice open, take species that live together in one region, preferably one that has few
   of ours, and mix common and rare ones, shoals and loners. Then one visit to one sea checks them all, and they
-  form a community. The first batch had six.
+  form a community. The first batch had six. Look into `docs/regions.md` too: parts of the world without a region of their own, such as
+  Madagascar or Hawaii, have animals worth proposing.
 - Settle ids, model lengths, face budgets and habitats of all species before the first agent starts, side by side
   in one table. Set how common they are against each other there, and against the residents of the same guild.
 - Work where "Where to work" in `SKILL.md` says, and `sessions.py join` as soon as the ids are settled, before the
@@ -96,7 +97,7 @@ One client, NeoForge, one check after the other, because they all use the same w
 
 ```
 python .claude/skills/add-species/scripts/clients.py start
-python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region indo_pacific --at 3000,3032 --at 291,10798
+python .claude/skills/add-species/scripts/habitat.py 9896 <name>,<name>,<name> --region western_pacific --at 3000,3032 --at 291,10798
 python .claude/skills/add-species/scripts/look.py 9896 <name>,<name>,<name> <scratch>/shots --only single,hitboxes,guide
 python .claude/skills/add-species/scripts/look.py 9896 <unusual name> <scratch>/shots --only sizes,shoal,land
 python .claude/skills/add-species/scripts/clients.py stop
