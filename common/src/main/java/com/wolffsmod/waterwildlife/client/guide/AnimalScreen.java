@@ -35,8 +35,8 @@ final class AnimalScreen extends PagedScreen
 {
     private static final String KEY = "guide.waterwildlife.viewer.";
     /** Every movement a species can have, in the order in which they are offered. The mouth opens on top of any of them. */
-    static final List<String> MOVEMENTS = List.of("swim", "side", "idle", "rest", "walk", "walk_left", "walk_right", "crawl", "dart", "jet", "hold", "threat", "puffed", "burrow", "hide", "buried",
-        "flop");
+    static final List<String> MOVEMENTS = List.of("swim", "side", "idle", "rest", "walk", "walk_left", "walk_right", "crawl", "climb", "dart", "jet", "hold", "threat", "curl", "puffed", "burrow",
+        "hide", "buried", "flop");
 
     private static final int MARGIN = 6;
     private static final int GAP = 4;

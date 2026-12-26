@@ -794,6 +794,693 @@ public class LaterSpecies
 
     public static final FieldNotes LAKE_MALAWI_SARDINE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON);
 
+    /**
+     * FishBase gives 12 cm for females and 7.5 for males, both without the tail fin, and the length-weight relationship as an estimate from related species.
+     * Usual length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology BANDED_TETRA = new FishBiology("Astyanax aeneus", 12.0, 7.5, 3.0, 12.0, 0.01175, 3.15, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.122, 0.257, FishBiology.ONE_COLOUR, null);
+
+    /** Rivers, swamps and pools from Mexico to Panama, also in brackish water. How plentiful it is, is an estimate. */
+    public static final Habitat BANDED_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.8), 1.0, 0.8, 2.05, 30, 1, 0.3, 6.0, 6, 40)
+        .nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes BANDED_TETRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * FishBase gives 14 cm for males and 16 for females as the longest and the length-weight relationship as an estimate from related species. Males stay
+     * smaller, and only they have the sword; that length tells the sexes apart is a simplification. Usual lengths, speeds and shoal size are estimates.
+     */
+    public static final FishBiology GREEN_SWORDTAIL = new FishBiology("Xiphophorus hellerii", 9.0, 7.0, 2.5, 12.0, 0.01, 3.06, 1.4, 10.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.129, 0.28, 6.5, null).withSmallMales().withGiants(16.0);
+
+    /** Fast, weedy streams and springs from Veracruz to Honduras. How plentiful it is, is an estimate. */
+    public static final Habitat GREEN_SWORDTAIL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.3), 0.9, 0.8, 1.25, 15, 1, 0.2, 3.0, 4,
+        12).nativeTo(Realm.CENTRAL_AMERICA).over(Ground.PLANTS);
+
+    public static final FieldNotes GREEN_SWORDTAIL_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 22 cm for males and 34 for females as the longest and the length-weight relationship as an estimate from related species. Usual length,
+     * speeds and shoal size are estimates. The sexes differ in size and little else.
+     */
+    public static final FishBiology PACIFIC_FOUR_EYED_FISH = new FishBiology("Anableps dowei", 22.0, 18.0, 5.0, 34.0, 0.00525, 3.15, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 12, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.132, 0.159, FishBiology.ONE_COLOUR, null);
+
+    /** Mangroves, mudflats and river mouths from southern Mexico to Nicaragua, always at the surface. How plentiful it is, is an estimate. */
+    public static final Habitat PACIFIC_FOUR_EYED_FISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SWAMP, 0.7, WaterKind.RIVER, 0.3), 0.75, 0.8, 1.5, 40, 1, 0.0,
+        0.4, 4, 12).nativeTo(Realm.CENTRAL_AMERICA, Realm.EASTERN_PACIFIC).inMouths(1.0);
+
+    public static final FieldNotes PACIFIC_FOUR_EYED_FISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase gives 17 cm as the longest and the length-weight relationship from its relatives. Usual length, speeds and the number in a group are
+     * estimates. Males are brighter and have longer fins, but both sexes carry the red.
+     */
+    public static final FishBiology FIREMOUTH_CICHLID = new FishBiology("Thorichthys meeki", 14.0, 10.0, 3.0, 17.0, 0.02138, 3.05, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.144, 0.21, FishBiology.ONE_COLOUR, null);
+
+    /** Shallow, slow and turbid water of Yucatán, Belize and northern Guatemala. How plentiful it is, is an estimate. */
+    public static final Habitat FIREMOUTH_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.7, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.6), 0.85, 0.91, 2.05, 40, 1, 0.3, 5.0,
+        2, 5).nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes FIREMOUTH_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 10 cm without the tail fin as the longest, about 12 in all (Wikipedia), and the length-weight relationship from its relatives. Males
+     * grow larger and lack the orange belly of the females; that length tells them apart is a simplification. Usual length, speeds and the number in a group
+     * are estimates.
+     */
+    public static final FishBiology CONVICT_CICHLID = new FishBiology("Amatitlania nigrofasciata", 11.0, 7.5, 2.5, 12.0, 0.02692, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 4, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.154, 0.25, 8.5, null);
+
+    /** Streams and lake shores with stones and roots from Guatemala to Panama. How plentiful it is, is an estimate. */
+    public static final Habitat CONVICT_CICHLID_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.7, WaterKind.SWAMP, 0.3), 0.9, 0.8, 2.05, 20, 1, 0.2, 4.0, 2, 6)
+        .nativeTo(Realm.CENTRAL_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes CONVICT_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.FISH, Food.PLANTS);
+
+    /**
+     * FishBase gives 24.4 cm without the tail fin as the longest, which is taken as a whole length here, and the length-weight relationship from its
+     * relatives. Some lose their dark colour as they grow and turn gold; one in ten is an estimate. Old males have a hump, which ours lack. Usual length,
+     * speeds and the number in a group are estimates.
+     */
+    public static final FishBiology MIDAS_CICHLID = new FishBiology("Amphilophus citrinellus", 24.0, 18.0, 5.0, 24.4, 0.02692, 3.03, 0.9, 7.0, 16.0, 5, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOMEBOUND, 0.156, 0.208, FishBiology.ONE_COLOUR, null).withVariant("gold", 10);
+
+    /** Lakes of Nicaragua and Costa Rica and slow rivers beside them, near rocks. How plentiful it is, is an estimate. */
+    public static final Habitat MIDAS_CICHLID_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.3), 0.8, 0.91, 2.05, 100, 2, 0.8, 15.0, 1, 4)
+        .nativeTo(Realm.CENTRAL_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes MIDAS_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.MOLLUSCS, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * FishBase gives 63 cm as the longest and the length-weight relationship from its relatives. Usual lengths, speeds and the numbers of the hunt are
+     * estimates. The photographs show no clear difference between the sexes.
+     */
+    public static final FishBiology JAGUAR_CICHLID = new FishBiology("Parachromis managuensis", 35.0, 28.0, 8.0, 50.0, 0.02089, 3.05, 1.0, 8.0, 18.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.147, 0.15, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.02, 0.8, 0.6)).withGiants(63.0);
+
+    /** Lakes and slow, turbid rivers from Honduras to Costa Rica, 3 to 10 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat JAGUAR_CICHLID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.5, WaterKind.SWAMP, 0.5), 0.85, 0.8, 2.05, 120, 2, 0.5, 10.0, 1, 2)
+        .nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes JAGUAR_CICHLID_NOTES = new FieldNotes(3, 10, Food.FISH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 125 cm as the longest, maturity at 50 to 60 cm and the length-weight relationship from its relatives. It gulps air, but only where the
+     * water holds little oxygen, so ours need not. Usual length, speeds and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology TROPICAL_GAR = new FishBiology("Atractosteus tropicus", 100.0, 75.0, 30.0, 125.0, 0.00229, 3.19, 0.6, 7.0, 40.0, 4, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.LURKING, 0.128, 0.099, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.3, 0.015, 0.3, 0.6));
+
+    /** Backwaters, swamps and slow rivers from southern Mexico to Costa Rica. How plentiful it is, is an estimate. */
+    public static final Habitat TROPICAL_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.8, WaterKind.RIVER, 0.6), 0.75, 0.8, 1.25, 200, 2, 0.3, 5.0, 1, 3)
+        .nativeTo(Realm.CENTRAL_AMERICA).over(Ground.PLANTS);
+
+    public static final FieldNotes TROPICAL_GAR_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 59 cm and 4.3 kg as the largest, maturity at 27 cm and the length-weight relationship from its relatives. Usual length, speeds and
+     * shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology MACHACA = new FishBiology("Brycon guatemalensis", 40.0, 32.0, 10.0, 59.0, 0.01023, 3.02, 1.4, 9.0, 30.0, 8, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.CRUISING,
+        0.119, 0.226, FishBiology.ONE_COLOUR, null).withHeaviest(4.3);
+
+    /** Rivers and lakes of the Atlantic slope from southern Mexico to Panama, 0 to 5 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat MACHACA_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.85, 0.8, 1.25, 100, 2, 0.3, 6.0, 2, 6)
+        .nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes MACHACA_NOTES = new FieldNotes(0, 5, Food.PLANTS, Food.INVERTEBRATES, Food.FISH);
+
+    /**
+     * All lengths are those of the shell. The largest on record had 60 cm and 22 kg, which the curve goes through; those of today rarely weigh more than 14.
+     * Males have a yellowish to reddish head; that large ones are males is a simplification. Usual length, speeds and time between breaths are estimates. It
+     * hardly walks and does not bask.
+     */
+    public static final FishBiology CENTRAL_AMERICAN_RIVER_TURTLE = new FishBiology("Dermatemys mawii", 45.0, 42.0, 15.0, 52.0, 0.102, 3.0, 0.5, 2.6, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.76, 0.135, 45.0, null, FishBiology.NOT_VENOMOUS, 540).withBody(BodyPlan.TURTLE).withGiants(60.0);
+
+    /** Large, slow rivers and lakes of southern Mexico, Belize and northern Guatemala. How plentiful it is, is an estimate. */
+    public static final Habitat CENTRAL_AMERICAN_RIVER_TURTLE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4), 0.5, 0.91, 1.25, 150, 2,
+        0.5, 8.0, 1, 2).nativeTo(Realm.CENTRAL_AMERICA).withAtMost(0.25);
+
+    public static final FieldNotes CENTRAL_AMERICAN_RIVER_TURTLE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS);
+
+    /**
+     * FishBase gives 9.7 cm for males and 8.9 for females, both without the tail fin, and the length-weight relationship as an estimate from related
+     * species. Usual length and speeds are estimates. The sexes look alike.
+     */
+    public static final FishBiology MEXICAN_BLIND_BROTULA = new FishBiology("Typhliasina pearsei", 9.0, 7.0, 3.0, 9.7, 0.00389, 3.12, 0.7, 5.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.17, 0.22, FishBiology.ONE_COLOUR, null);
+
+    /** Flooded caves and sinkholes of Yucatán, down to 70 m. How plentiful it is, is an estimate. */
+    public static final Habitat MEXICAN_BLIND_BROTULA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.CAVE, 1.0), 0.6, 0.91, 2.0, 16, 1, 0.3, 12.0, 1, 1).nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes MEXICAN_BLIND_BROTULA_NOTES = new FieldNotes(0, 70, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 20 cm without the tail fin as the longest, taken as a whole length here, and the length-weight relationship from its relatives. Usual
+     * length, speeds and the numbers of the hunt are estimates. The photographs show no clear difference between the sexes.
+     */
+    public static final FishBiology CUBAN_CICHLID = new FishBiology("Nandopsis tetracanthus", 20.0, 15.0, 4.0, 20.0, 0.02692, 3.03, 1.0, 8.0, 10.0, 3, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.LURKING, 0.147, 0.199, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.03, 0.8, 0.6));
+
+    /** Rivers and lakes of Cuba, mostly among plants, also in brackish mouths. How plentiful it is, is an estimate. */
+    public static final Habitat CUBAN_CICHLID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.5), 0.7, 0.91, 2.05, 60, 1, 0.3, 6.0, 1, 2)
+        .nativeTo(Realm.CENTRAL_AMERICA).over(Ground.PLANTS);
+
+    public static final FieldNotes CUBAN_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.FISH, Food.CRUSTACEANS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 11 cm as the longest and the length-weight relationship as an estimate from related species. Breeding males are orange with dark blue fins, females sandy with dark
+     * bars, as photographs show; that large ones are males
+     * is a simplification. It climbs with its belly sucker and its mouth. Related gobies of Hawaii climb in bursts of 12 lengths per second, each shorter
+     * than a tenth of a second, with rests between (Schoenfuss and Blob 2003); the mean pace, the height, usual length and speeds are estimates.
+     */
+    public static final FishBiology SIRAJO_GOBY = new FishBiology("Sicydium plumieri", 9.0, 7.0, 2.5, 11.0, 0.01122, 3.04, 1.2, 10.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING,
+        0.168, 0.026, 7.5, null).withClimbing(0.5, 20.0);
+
+    /** Clear mountain streams of the Caribbean islands, also above waterfalls. How plentiful it is, is an estimate. */
+    public static final Habitat SIRAJO_GOBY_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0), 0.9, 0.8, 1.25, 15, 1, 0.2, 3.0, 1, 4).nativeTo(Realm.CENTRAL_AMERICA)
+        .over(Ground.ROCK);
+
+    public static final FieldNotes SIRAJO_GOBY_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS);
+
+    /**
+     * FishBase gives 4 cm for males and 6 for females as the longest, maturity at 2.8 cm and the length-weight relationship as an estimate from related
+     * species. Males stay smaller; that small ones are males is a simplification. Usual length, speeds and shoal size are estimates. In the wild it is
+     * mostly olive and spotted, not red.
+     */
+    public static final FishBiology SOUTHERN_PLATYFISH = new FishBiology("Xiphophorus maculatus", 4.5, 3.6, 1.5, 6.0, 0.01047, 3.14, 1.3, 10.0, FishBiology.NEVER_SOLITARY, 14, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.156, 0.24, 3.2, null).withSmallMales();
+
+    /** Springs, ditches and swamps with silt and weed from Veracruz to Belize. How plentiful it is, is an estimate. */
+    public static final Habitat SOUTHERN_PLATYFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.9, WaterKind.RIVER, 0.4), 0.85, 0.8, 1.25, 12, 1, 0.2, 2.0,
+        5, 14).nativeTo(Realm.CENTRAL_AMERICA).over(Ground.PLANTS);
+
+    public static final FieldNotes SOUTHERN_PLATYFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 72 cm and 6.8 kg as the largest and the length-weight relationship from its relatives. Females turn yellow, males have a dark net on
+     * violet flanks and grow larger; that length tells them apart is a simplification. Usual lengths, speeds and the numbers of the hunt are estimates.
+     */
+    public static final FishBiology WOLF_CICHLID = new FishBiology("Parachromis dovii", 45.0, 38.0, 10.0, 60.0, 0.02455, 3.09, 1.0, 8.0, 20.0, 3, Activity.DAY, SwimLevel.MIDWATER, SwimStyle.ROVING,
+        0.148, 0.146, 42.0, new Hunting(0.1, 0.45, 0.02, 0.9, 0.6)).withGiants(72.0).withHeaviest(6.8);
+
+    /** Lakes and rivers from Honduras to Costa Rica. How plentiful it is, is an estimate. */
+    public static final Habitat WOLF_CICHLID_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.8), 0.7, 0.91, 2.05, 200, 2, 0.8, 12.0, 1, 2)
+        .nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes WOLF_CICHLID_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH);
+
+    /**
+     * FishBase gives 100 cm as the common and 200 as the greatest length and the length-weight relationship from its relatives. It gulps air, but only where
+     * the water holds little oxygen, so ours need not. Speeds and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology CUBAN_GAR = new FishBiology("Atractosteus tristoechus", 110.0, 95.0, 35.0, 150.0, 0.00229, 3.19, 0.5, 7.0, 50.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE,
+        SwimStyle.LURKING, 0.156, 0.132, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.01, 0.3, 0.6)).withGiants(200.0);
+
+    /** Swamps, lakes and slow rivers of western Cuba and the Isle of Pines, also brackish. How plentiful it is, is an estimate. */
+    public static final Habitat CUBAN_GAR_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.8, WaterKind.RIVER, 0.5), 0.5, 0.91, 1.25, 300, 3, 0.3, 6.0, 1, 2)
+        .nativeTo(Realm.CENTRAL_AMERICA).over(Ground.PLANTS);
+
+    public static final FieldNotes CUBAN_GAR_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 29.4 cm without the tail fin as the longest and the length-weight relationship from its relatives. Usual length and speeds are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology FILESPINE_CHULIN = new FishBiology("Rhamdia laticauda", 22.0, 16.0, 5.0, 29.4, 0.01023, 3.02, 1.0, 7.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.153, 0.039, FishBiology.ONE_COLOUR, null);
+
+    /** Brooks and rivers with sand and stones from Mexico to Panama, 35 to 1,350 m above the sea; some live in caves. How plentiful it is, is an estimate. */
+    public static final Habitat FILESPINE_CHULIN_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.2, WaterKind.CAVE, 0.2), 0.8, 0.8, 1.25, 20, 1, 0.3, 5.0,
+        1, 2).nativeTo(Realm.CENTRAL_AMERICA);
+
+    public static final FieldNotes FILESPINE_CHULIN_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 92 cm as the longest and the length-weight relationship from its relatives. Usual lengths, speeds, the number in a group and those of
+     * the hunt are estimates. The photographs show no difference between the sexes.
+     */
+    public static final FishBiology CORVINA_DRUM = new FishBiology("Cilus gilberti", 60.0, 50.0, 18.0, 80.0, 0.00776, 3.04, 1.2, 7.0, 35.0, 6, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.136, 0.12, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.35, 0.015, 0.8, 0.5)).withGiants(92.0);
+
+    /** Sandy coasts from Peru to southern Chile, 5 to 50 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat CORVINA_DRUM_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.8, 0.35, 0.65, 250, 3, 1.5, 30.0, 1, 4)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.SOFT);
+
+    public static final FieldNotes CORVINA_DRUM_NOTES = new FieldNotes(5, 50, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 50 cm as the common length, 60 for females, 95 as the greatest, maturity at 30 cm and the length-weight relationship from its
+     * relatives. Speeds, the number in a group and those of the hunt are estimates. The sexes differ in size only.
+     */
+    public static final FishBiology ARGENTINE_HAKE = new FishBiology("Merluccius hubbsi", 55.0, 45.0, 15.0, 75.0, 0.00479, 3.09, 1.0, 6.5, FishBiology.NEVER_SOLITARY, 5, Activity.NIGHT,
+        SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.131, 0.11, FishBiology.ONE_COLOUR, new Hunting(0.1, 0.45, 0.015, 0.9, 0.5)).withGiants(95.0);
+
+    /** The shelf off Argentina, Uruguay and southern Brazil, 50 to 800 m deep, mostly 100 to 200; it rises at night. How plentiful it is, is an estimate. */
+    public static final Habitat ARGENTINE_HAKE_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.85, 0.2, 0.65, 300, 10, 6.0, 80.0, 2, 5)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA);
+
+    public static final FieldNotes ARGENTINE_HAKE_NOTES = new FieldNotes(50, 800, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 18 cm as the longest and the length-weight relationship as an estimate from related species. Usual length, speeds and shoal size are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology FUEGIAN_SPRAT = new FishBiology("Sprattus fuegensis", 15.0, 13.0, 5.0, 18.0, 0.00331, 3.04, 1.8, 10.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.086, 0.184, FishBiology.ONE_COLOUR, null);
+
+    /** Coasts of Patagonia, Tierra del Fuego and the Falkland Islands, 0 to 10 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat FUEGIAN_SPRAT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0), 1.0, 0.1, 0.55, 150, 2, 0.5, 12.0, 10, 60)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).takingPartIn(WaterEvent.BAIT_BALL);
+
+    public static final FieldNotes FUEGIAN_SPRAT_NOTES = new FieldNotes(0, 10, Food.PLANKTON);
+
+    /**
+     * FishBase gives 70 cm as the common and 89.2, without the tail fin, as the greatest length and the length-weight relationship from its relatives. Like
+     * all of its order it has a venomous spine before the first dorsal fin; how long that lasts is an estimate, as are speeds and the number in a group.
+     * Males carry small claspers, which are left out here.
+     */
+    public static final FishBiology PLOWNOSE_CHIMAERA = new FishBiology("Callorhinchus callorynchus", 75.0, 65.0, 25.0, 89.0, 0.00457, 3.13, 0.6, 3.0, FishBiology.NEVER_SOLITARY, 4,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.12, 0.027, FishBiology.ONE_COLOUR, null, 5, FishBiology.BREATHES_WATER);
+
+    /** Sand and mud from Peru around Cape Horn to southern Brazil, 10 to 116 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat PLOWNOSE_CHIMAERA_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.3), 0.75, 0.2, 0.65, 250, 5, 3.0,
+        60.0, 1, 3).nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.SOFT);
+
+    public static final FieldNotes PLOWNOSE_CHIMAERA_NOTES = new FieldNotes(10, 116, Food.MOLLUSCS, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * Those of less than 15 cm live highest on the shore, those of more than 23 are rare there (Cancino and Castilla 1988); the largest had 30 cm (Graham
+     * 1997, after Wikipedia). FishBase gives the length-weight relationship from its relatives. Kept moist, it survives 17 to 40 hours in the air. Speeds
+     * are estimates. The sexes look alike.
+     */
+    public static final FishBiology CHILEAN_CLINGFISH = new FishBiology("Sicyases sanguineus", 16.0, 15.0, 4.0, 23.0, 0.00617, 3.15, 0.8, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.RESTING, 0.353, 0.027, FishBiology.ONE_COLOUR, null).withGiants(30.0).withAshore(Ashore.CLINGING);
+
+    /** Rocks in the surf from Peru to southern Chile, also above the water. How plentiful it is, is an estimate. */
+    public static final Habitat CHILEAN_CLINGFISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0), 0.85, 0.35, 0.65, 60, 1, 0.0, 8.0, 1, 3)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes CHILEAN_CLINGFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * Up to about 150 cm; a female of 136 cm weighed 23 kg, which the curve goes through (Wikipedia). Usual length, speeds, leaps, time under water and the
+     * numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology COMMERSONS_DOLPHIN = new FishBiology("Cephalorhynchus commersonii", 140.0, 135.0, 90.0, 150.0, 0.00914, 3.0, 1.4, 5.0, FishBiology.NEVER_SOLITARY, 5,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.208, 0.083, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.18, 0.08, 0.6, 0.7), FishBiology.NOT_VENOMOUS, 90)
+        .withBlow(new Blow(0.378, 0.190, 0.3, false)).withLeap(0.3, 1.2);
+
+    /**
+     * Coasts and straits of Patagonia, Tierra del Fuego and the Falkland Islands; others of its kind live around the Kerguelen Islands. How plentiful it is,
+     * is an estimate.
+     */
+    public static final Habitat COMMERSONS_DOLPHIN_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.5, 0.1, 0.55, 500, 4, 0.8, 20.0, 2, 4)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).withAtMost(0.25).takingPartIn(WaterEvent.BAIT_BALL);
+
+    public static final FieldNotes COMMERSONS_DOLPHIN_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * All lengths are those of the shell, which is about as wide as it is long: at most 19 cm (Wikipedia). The curve is that of the red king crab. Usual
+     * width and speeds are estimates. The sexes look alike from above.
+     */
+    public static final FishBiology SOUTHERN_KING_CRAB = new FishBiology("Lithodes santolla", 14.0, 12.0, 5.0, 19.0, 0.58, 3.0, 1.0, 1.8, 0.0, 1, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.0, 0.33, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAB);
+
+    /** From Chile around Cape Horn to Argentina, 0 to 700 m deep, off Chile mostly to 150. How plentiful it is, is an estimate. */
+    public static final Habitat SOUTHERN_KING_CRAB_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.SEA, 0.9, WaterKind.DEEP_SEA, 0.6, WaterKind.COAST, 0.2), 0.75, 0.1, 0.55, 150, 4, 3.0,
+        80.0, 1, 4).nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.SOFT, Ground.ROCK);
+
+    public static final FieldNotes SOUTHERN_KING_CRAB_NOTES = new FieldNotes(0, 700, Food.STARFISH, Food.SEA_URCHINS, Food.PLANTS, Food.MOLLUSCS);
+
+    /**
+     * Whole lengths without the feelers: at most 48 cm for males and 46 for females. The curve is that of the painted spiny lobster. Usual length and speeds
+     * are estimates. The sexes look alike.
+     */
+    public static final FishBiology JUAN_FERNANDEZ_LOBSTER = new FishBiology("Jasus frontalis", 35.0, 30.0, 10.0, 48.0, 0.033, 3.0, 0.4, 6.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRAWLING, 0.27, 0.11, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.CRAYFISH);
+
+    /** Rocks around the Juan Fernández and Desventuradas Islands off Chile, 2 to 200 m deep, at 13 to 19 °C. How plentiful it is, is an estimate. */
+    public static final Habitat JUAN_FERNANDEZ_LOBSTER_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0), 0.7, 0.35, 0.65, 150, 2, 1.5, 60.0, 1, 3)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes JUAN_FERNANDEZ_LOBSTER_NOTES = new FieldNotes(2, 200, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS, Food.PLANTS);
+
+    /**
+     * FishBase gives 150 cm without the tail fin as the longest and the length-weight relationship from its relatives. Usual lengths, speeds and the numbers
+     * of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology RED_CUSK_EEL = new FishBiology("Genypterus chilensis", 90.0, 80.0, 25.0, 130.0, 0.00275, 3.16, 0.6, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.118, 0.055, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.35, 0.01, 0.7, 0.5)).withGiants(150.0);
+
+    /** Caves and cracks in deep rock off Peru and Chile. How plentiful it is, is an estimate. */
+    public static final Habitat RED_CUSK_EEL_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.SEA, 0.7, WaterKind.DEEP_SEA, 1.0), 0.7, 0.35, 0.65, 250, 6, 6.0, 80.0, 1, 1)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes RED_CUSK_EEL_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /** Lengths of the shell: at most 15 cm, mature at 5.4 to 6.7. The curve, usual length and speeds are estimates. The sexes look alike. */
+    public static final FishBiology CHILEAN_ABALONE = new FishBiology("Concholepas concholepas", 11.0, 9.0, 2.0, 15.0, 0.25, 3.0, 0.025, 0.04, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 0.75, 0.045, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.SEA_SNAIL);
+
+    /** Rocks from Peru to Cape Horn and around the Juan Fernández Islands, 0 to 40 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat CHILEAN_ABALONE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.2, 0.65, 50, 1, 0.2, 40.0, 1, 3)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes CHILEAN_ABALONE_NOTES = new FieldNotes(0, 40, Food.MOLLUSCS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 90 cm, that of a female, as the longest and the length-weight relationship from its relatives. All begin as males and turn into females
+     * as they grow, without looking different. Usual lengths, speeds and the number in a group are estimates.
+     */
+    public static final FishBiology PATAGONIAN_BLENNIE = new FishBiology("Eleginops maclovinus", 45.0, 35.0, 10.0, 75.0, 0.00977, 3.06, 1.1, 7.0, 30.0, 6, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.148, 0.105, FishBiology.ONE_COLOUR, null).withGiants(90.0);
+
+    /** Coasts and river mouths from Chile around Cape Horn to Argentina and the Falkland Islands, down to 250 m. How plentiful it is, is an estimate. */
+    public static final Habitat PATAGONIAN_BLENNIE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.4, WaterKind.RIVER, 0.15), 0.85, 0.1, 0.55, 120, 2, 0.5, 25.0,
+        2, 6).nativeTo(Realm.SOUTHERN_SOUTH_AMERICA, Realm.SOUTH_AMERICA).inMouths(1.0);
+
+    public static final FieldNotes PATAGONIAN_BLENNIE_NOTES = new FieldNotes(0, 250, Food.PLANTS, Food.WORMS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * The longest had 62 to 66 cm. FishBase gives the length-weight relationship from its relatives. It takes small fish too; ours does not hunt. Usual
+     * length and speeds are estimates. The sexes look alike but for the claspers.
+     */
+    public static final FishBiology REDSPOTTED_CATSHARK = new FishBiology("Schroederichthys chilensis", 55.0, 50.0, 15.0, 66.0, 0.00389, 3.12, 0.6, 4.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.132, 0.009, FishBiology.ONE_COLOUR, null);
+
+    /** Rocks and kelp from Peru to southern Chile, 1 to 50 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat REDSPOTTED_CATSHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.75, 0.35, 0.65, 150, 2, 1.0, 50.0, 1, 1)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes REDSPOTTED_CATSHARK_NOTES = new FieldNotes(1, 50, Food.CRUSTACEANS, Food.FISH, Food.WORMS);
+
+    /**
+     * Lengths are those across the arms: usually 16 to 20 cm, with 28 to 39 arms (Wikipedia). The greatest width, the curve and speeds are estimates. The
+     * sexes look alike.
+     */
+    public static final FishBiology HELIANTHUS_SUN_STAR = new FishBiology("Heliaster helianthus", 24.0, 18.0, 5.0, 30.0, 0.03, 3.0, 0.01, 0.01, 0.0, 2, Activity.DAY_AND_NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.WALKING, 1.0, 0.0, FishBiology.ONE_COLOUR, null).withBody(BodyPlan.STARFISH);
+
+    /** Shallow rocks and kelp from Ecuador over Peru to Chile. How plentiful it is, is an estimate. */
+    public static final Habitat HELIANTHUS_SUN_STAR_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.3), 0.8, 0.35, 0.65, 60, 1, 0.2, 20.0, 1, 2)
+        .nativeTo(Realm.SOUTHERN_SOUTH_AMERICA).over(Ground.ROCK);
+
+    public static final FieldNotes HELIANTHUS_SUN_STAR_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.MOLLUSCS, Food.CRUSTACEANS, Food.SEA_URCHINS);
+
+    /**
+     * FishBase gives 6.5 cm without the tail fin as the longest, about 8 in all, and the length-weight relationship from its relatives. Usual length, speeds
+     * and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology GLASS_CATFISH = new FishBiology("Kryptopterus vitreolus", 8.0, 6.0, 2.5, 8.0, 0.00562, 3.0, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 14, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.095, 0.14, FishBiology.ONE_COLOUR, null);
+
+    /** Slow streams and rivers of southern and southeastern Thailand. How plentiful it is, is an estimate. */
+    public static final Habitat GLASS_CATFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.4), 0.8, 0.91, 1.25, 40, 2, 0.5, 5.0, 5, 14)
+        .nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.PLANTS);
+
+    public static final FieldNotes GLASS_CATFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.WORMS);
+
+    /**
+     * FishBase gives 13 cm as the longest and the length-weight relationship as an estimate from related species. Usual length and speeds are estimates. The
+     * sexes look alike.
+     */
+    public static final FishBiology RED_TAILED_BLACK_SHARK = new FishBiology("Epalzeorhynchos bicolor", 12.0, 10.0, 3.0, 13.0, 0.00871, 3.09, 1.0, 9.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOMEBOUND, 0.133, 0.193, FishBiology.ONE_COLOUR, null);
+
+    /** Streams and flooded forest of the Chao Phraya basin in Thailand, where it is nearly gone. How plentiful it is, is an estimate. */
+    public static final Habitat RED_TAILED_BLACK_SHARK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.4), 0.5, 0.91, 1.25, 60, 1, 0.5, 6.0, 1, 1)
+        .nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes RED_TAILED_BLACK_SHARK_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 100 cm as the longest and the length-weight relationship from its relatives. Usual lengths and speeds are estimates. The sexes look
+     * alike.
+     */
+    public static final FishBiology FIRE_EEL = new FishBiology("Mastacembelus erythrotaenia", 65.0, 55.0, 12.0, 80.0, 0.00269, 2.94, 0.6, 5.0, 0.0, 1, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.BURROWING, 0.065, 0.027, FishBiology.ONE_COLOUR, null).withGiants(100.0);
+
+    /** Large rivers and flooded plains from Thailand to Borneo. How plentiful it is, is an estimate. */
+    public static final Habitat FIRE_EEL_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6, WaterKind.STILL, 0.3), 0.75, 0.91, 1.25, 80, 1, 0.5, 8.0, 1, 1)
+        .nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.SOFT);
+
+    public static final FieldNotes FIRE_EEL_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 5.7 cm without the tail fin as the longest, about 6.5 in all, and the length-weight relationship as an estimate from related species.
+     * Usual length, speeds and the number in a group are estimates. The sexes look nearly alike.
+     */
+    public static final FishBiology RETICULATED_HILLSTREAM_LOACH = new FishBiology("Sewellia lineolata", 6.5, 5.0, 2.0, 6.5, 0.00646, 3.11, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.21, 0.004, FishBiology.ONE_COLOUR, null);
+
+    /** Rapids with bare stones in central Vietnam and Laos. How plentiful it is, is an estimate. */
+    public static final Habitat RETICULATED_HILLSTREAM_LOACH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.RIVER, 1.0), 0.8, 0.75, 1.25, 15, 1, 0.2, 2.0, 2, 5)
+        .nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.ROCK);
+
+    public static final FieldNotes RETICULATED_HILLSTREAM_LOACH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 2.8 cm without the tail fin as the longest and the length-weight relationship as an estimate from related species; others report up to
+     * 4.7 cm in all. It walks up wet rock with its fins in the gait of a salamander. Usual length, speeds, the pace of the climb and its height are
+     * estimates. The sexes look alike.
+     */
+    public static final FishBiology WATERFALL_CLIMBING_CAVE_FISH = new FishBiology("Cryptotora thamicola", 3.5, 3.2, 1.5, 4.7, 0.00724, 3.06, 0.8, 6.0, 0.0, 1, Activity.DAY_AND_NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.RESTING, 0.142, 0.019, FishBiology.ONE_COLOUR, null).withClimbing(0.36, 5.0);
+
+    /** Fast streams and waterfalls in a few caves of northwestern Thailand. How plentiful it is, is an estimate. */
+    public static final Habitat WATERFALL_CLIMBING_CAVE_FISH_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.CAVE, 1.0), 1.0, 0.91, 2.0, 16, 1, 0.3, 6.0, 1, 2)
+        .nativeTo(Realm.SOUTHEAST_ASIA);
+
+    public static final FieldNotes WATERFALL_CLIMBING_CAVE_FISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
+
+    /**
+     * It grows to 50 to 70 cm. The curve is that of the yellow-bellied sea snake. Usual length, speeds, time between breaths, the numbers of the hunt and
+     * how long the venom lasts are estimates. The sexes look alike.
+     */
+    public static final FishBiology LAKE_TAAL_SNAKE = new FishBiology("Hydrophis semperi", 65.0, 58.0, 20.0, 70.0, 0.00035, 3.0, 0.7, 2.5, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.03, 0.039, FishBiology.ONE_COLOUR, new Hunting(0.05, 0.25, 0.02, 0.2, 0.6), 20, 600).withBody(BodyPlan.SEA_SNAKE).withDefence(Defence.BITES);
+
+    /** Lake Taal on Luzon and its outflow, nowhere else. How plentiful it is, is an estimate. */
+    public static final Habitat LAKE_TAAL_SNAKE_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.2), 0.5, 0.91, 1.25, 300, 3, 0.5, 12.0, 1, 1)
+        .nativeTo(Realm.SOUTHEAST_ASIA).withAtMost(0.25);
+
+    public static final FieldNotes LAKE_TAAL_SNAKE_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH);
+
+    /**
+     * FishBase gives 3 cm as the longest and the length-weight relationship as an estimate from related species. Only males have the red head and tail tips;
+     * that length tells the sexes apart is a simplification. Usual length, speeds and shoal size are estimates. It has no scales.
+     */
+    public static final FishBiology SAWBWA_BARB = new FishBiology("Sawbwa resplendens", 2.8, 2.4, 1.0, 3.0, 0.01122, 3.02, 1.6, 11.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY, SwimLevel.MIDWATER,
+        SwimStyle.CRUISING, 0.119, 0.167, 2.5, null);
+
+    /** Inle Lake in Myanmar and the swamps around it, among dense plants, at 21 to 25 °C. How plentiful it is, is an estimate. */
+    public static final Habitat SAWBWA_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7), 0.9, 0.75, 1.25, 30, 1, 0.2, 3.0, 10, 40)
+        .nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.PLANTS);
+
+    public static final FieldNotes SAWBWA_BARB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON);
+
+    /**
+     * FishBase gives 16.6 cm for males and 15.2 for females as the longest, maturity at 7.9 cm and the length-weight relationship from its relatives. Usual
+     * length, speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology FRESHWATER_SARDINELLA = new FishBiology("Sardinella tawilis", 12.0, 10.0, 4.0, 16.6, 0.00832, 2.98, 1.8, 10.0, FishBiology.NEVER_SOLITARY, 50, Activity.DAY,
+        SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.104, 0.219, FishBiology.ONE_COLOUR, null);
+
+    /** Lake Taal on Luzon, in the open water, nowhere else. How plentiful it is, is an estimate. */
+    public static final Habitat FRESHWATER_SARDINELLA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0), 0.9, 0.91, 1.25, 250, 3, 0.5, 10.0, 8, 50).nativeTo(Realm.SOUTHEAST_ASIA);
+
+    public static final FieldNotes FRESHWATER_SARDINELLA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON);
+
+    /**
+     * FishBase gives 40 cm without the tail fin as the longest, taken as a whole length here, and the length-weight relationship from its relatives. Usual
+     * length, speeds and the numbers of the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology SIAMESE_TIGERFISH = new FishBiology("Datnioides pulcher", 35.0, 28.0, 8.0, 40.0, 0.01862, 3.01, 0.8, 7.0, 14.0, 3, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+        SwimStyle.LURKING, 0.15, 0.21, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.02, 0.7, 0.6));
+
+    /** Rivers with sunken wood and flooded forest of the Mekong and formerly the Chao Phraya. How plentiful it is, is an estimate. */
+    public static final Habitat SIAMESE_TIGERFISH_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6, WaterKind.STILL, 0.4), 0.6, 0.91, 1.25, 150, 2, 0.8, 10.0, 1,
+        2).nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.PLANTS);
+
+    public static final FieldNotes SIAMESE_TIGERFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 30 cm as the longest and the length-weight relationship from its relatives. It has to breathe air; every four minutes is an estimate,
+     * as are usual length, speeds and the number in a group. The sexes look alike. The pink ones of aquariums are bred.
+     */
+    public static final FishBiology KISSING_GOURAMI = new FishBiology("Helostoma temminckii", 22.0, 17.0, 4.0, 30.0, 0.01995, 3.01, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 8, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.142, 0.268, FishBiology.ONE_COLOUR, null, FishBiology.NOT_VENOMOUS, 240);
+
+    /** Weedy lakes, swamps and slow streams from Thailand to Java and Borneo. How plentiful it is, is an estimate. */
+    public static final Habitat KISSING_GOURAMI_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.8, WaterKind.RIVER, 0.3), 0.8, 0.91, 1.25, 60, 1, 0.2, 4.0, 2,
+        6).nativeTo(Realm.SOUTHEAST_ASIA).over(Ground.PLANTS);
+
+    public static final FieldNotes KISSING_GOURAMI_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.PLANKTON, Food.INVERTEBRATES);
+
+    /**
+     * FishBase gives 20 cm as the common and 35 as the greatest length, both without the tail fin, and the length-weight relationship as an estimate from
+     * related species. Speeds and shoal size are estimates. The sexes look alike.
+     */
+    public static final FishBiology TINFOIL_BARB = new FishBiology("Barbonymus schwanenfeldii", 28.0, 22.0, 5.0, 35.0, 0.01047, 3.01, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 16, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.171, FishBiology.ONE_COLOUR, null);
+
+    /** Rivers, streams and lakes from the Mekong to Sumatra and Borneo. How plentiful it is, is an estimate. */
+    public static final Habitat TINFOIL_BARB_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.6, WaterKind.SWAMP, 0.3), 0.9, 0.91, 1.25, 120, 2, 0.5, 8.0, 4, 10)
+        .nativeTo(Realm.SOUTHEAST_ASIA);
+
+    public static final FieldNotes TINFOIL_BARB_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.WORMS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 11 cm as the longest and the length-weight relationship from its relatives. All begin as males; the largest of a group is the female.
+     * Usual length and speeds are estimates. The sexes differ in size only.
+     */
+    public static final FishBiology MALDIVE_ANEMONEFISH = new FishBiology("Amphiprion nigripes", 9.0, 7.5, 2.5, 11.0, 0.01445, 3.0, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 5, Activity.DAY,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.HOMEBOUND, 0.16, 0.27, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs of the Maldives, the Laccadives and Sri Lanka, 2 to 25 m deep, always in one kind of anemone. How plentiful it is, is an estimate. */
+    public static final Habitat MALDIVE_ANEMONEFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 0.4), 0.8, 0.9, 1.5, 150, 2, 1.0, 25.0, 2, 5)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.CORAL);
+
+    public static final FieldNotes MALDIVE_ANEMONEFISH_NOTES = new FieldNotes(2, 25, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
+
+    /**
+     * FishBase gives 41.8 cm without the tail fin as the longest and the length-weight relationship from its relatives. Usual length, speeds and shoal size
+     * are estimates. The sexes look alike.
+     */
+    public static final FishBiology YELLOWBACK_FUSILIER = new FishBiology("Caesio xanthonota", 32.0, 26.0, 7.0, 41.8, 0.01175, 3.08, 2.0, 10.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
+        SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.162, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs from East Africa to Indonesia, 0 to 50 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat YELLOWBACK_FUSILIER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.9, 0.9, 1.5, 200, 3, 1.0, 40.0, 8, 40)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.CORAL);
+
+    public static final FieldNotes YELLOWBACK_FUSILIER_NOTES = new FieldNotes(0, 50, Food.PLANKTON);
+
+    /**
+     * FishBase gives 60 cm as the longest and the length-weight relationship from its relatives. The young are red with white saddles; females turn into the
+     * green-banded males. At what lengths they change, the share of the young, usual length and speeds are estimates.
+     */
+    public static final FishBiology QUEEN_CORIS = new FishBiology("Coris formosa", 45.0, 32.0, 5.0, 60.0, 0.00977, 3.07, 1.0, 8.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.126, 0.118, 38.0, null).withYoungColours(10.0, 5.0, 6);
+
+    /** Reefs and rock from the southern Red Sea to Natal and Sri Lanka, 2 to 50 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat QUEEN_CORIS_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.8), 0.65, 0.7, 1.5, 200, 2, 1.5, 40.0, 1, 1)
+        .nativeTo(Realm.INDIAN_OCEAN, Realm.RED_SEA).over(Ground.CORAL, Ground.ROCK);
+
+    public static final FieldNotes QUEEN_CORIS_NOTES = new FieldNotes(2, 50, Food.MOLLUSCS, Food.SEA_URCHINS, Food.CRUSTACEANS);
+
+    /**
+     * Adults measure 2 to 2.8 m and weigh 150 to 200 kg, the heaviest up to 280 (Wikipedia). The curve is that of the bottlenose dolphin, which fits. Usual
+     * length, speeds, time under water and the numbers of the hunt are estimates. The sexes look much alike.
+     */
+    public static final FishBiology INDIAN_OCEAN_HUMPBACK_DOLPHIN = new FishBiology("Sousa plumbea", 250.0, 240.0, 150.0, 280.0, 0.0118, 3.0, 0.6, 4.0, FishBiology.NEVER_SOLITARY, 6,
+        Activity.DAY_AND_NIGHT, SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.168, 0.079, FishBiology.ONE_COLOUR, new Hunting(0.03, 0.18, 0.05, 0.6, 0.7), FishBiology.NOT_VENOMOUS, 150)
+        .withBlow(new Blow(0.342, 0.166, 0.6, false));
+
+    /** Shallow coasts and bays from South Africa over the Red Sea to India, mostly less than 20 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat INDIAN_OCEAN_HUMPBACK_DOLPHIN_HABITAT = new Habitat(Guild.GIANT, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 0.5, 0.6, 1.5, 600, 4, 1.0, 20.0, 2, 5)
+        .nativeTo(Realm.INDIAN_OCEAN, Realm.RED_SEA).withAtMost(0.25).inMouths(0.6);
+
+    public static final FieldNotes INDIAN_OCEAN_HUMPBACK_DOLPHIN_NOTES = new FieldNotes(0, 20, Food.FISH, Food.CEPHALOPODS, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 60 cm as the longest and the length-weight relationship from its relatives. Threatened, it curls into a ring with its tail over its
+     * eyes. It takes small fish too; ours does not hunt. Usual length and speeds are estimates. The sexes look alike but for the claspers.
+     */
+    public static final FishBiology PUFFADDER_SHYSHARK = new FishBiology("Haploblepharus edwardsii", 50.0, 45.0, 12.0, 60.0, 0.00347, 3.09, 0.6, 4.0, 0.0, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.126, 0.004, FishBiology.ONE_COLOUR, null).withDefence(Defence.CURLS);
+
+    /** Sand and rock of the cool coast of South Africa, 0 to 130 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat PUFFADDER_SHYSHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.85, 0.4, 0.65, 200, 3, 1.5, 60.0, 1, 3)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.SOFT, Ground.ROCK);
+
+    public static final FieldNotes PUFFADDER_SHYSHARK_NOTES = new FieldNotes(0, 130, Food.CRUSTACEANS, Food.FISH, Food.CEPHALOPODS, Food.WORMS);
+
+    /**
+     * FishBase gives 32 cm as the common and 50 as the greatest length, 4.2 kg, maturity at 18 cm and the length-weight relationship from its relatives. All
+     * begin as females and turn into males, without looking different. Speeds and the number in a group are estimates.
+     */
+    public static final FishBiology ROMAN_SEABREAM = new FishBiology("Chrysoblephus laticeps", 35.0, 30.0, 7.0, 50.0, 0.01778, 3.0, 1.0, 8.0, 18.0, 4, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOMEBOUND, 0.169, 0.227, FishBiology.ONE_COLOUR, null).withHeaviest(4.2);
+
+    /** Reefs and rock of the cool coast of South Africa, 1 to 100 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat ROMAN_SEABREAM_HABITAT = new Habitat(Guild.LARGE_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0), 0.9, 0.4, 0.65, 200, 3, 1.5, 50.0, 1, 4)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.ROCK);
+
+    public static final FieldNotes ROMAN_SEABREAM_NOTES = new FieldNotes(1, 100, Food.CRUSTACEANS, Food.SEA_URCHINS, Food.WORMS, Food.CEPHALOPODS, Food.FISH);
+
+    /**
+     * FishBase gives 100 cm as the common and 200 as the greatest length, 80 kg, maturity at 57 cm and the length-weight relationship from its relatives.
+     * The young are silvery and yellow with a dark mark on the tail stalk; at what length they change, their share, usual lengths, speeds and the numbers of
+     * the hunt are estimates. The sexes look alike.
+     */
+    public static final FishBiology RED_STEENBRAS = new FishBiology("Petrus rupestris", 90.0, 75.0, 18.0, 140.0, 0.01549, 3.04, 0.9, 7.0, 40.0, 2, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.ROVING, 0.15, 0.13, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.4, 0.012, 0.9, 0.6)).withGiants(200.0).withHeaviest(80.0).withYoungColours(30.0, 18.0, 6);
+
+    /** Rocky reefs of South Africa, from the shore down to 160 m. How plentiful it is, is an estimate. */
+    public static final Habitat RED_STEENBRAS_HABITAT = new Habitat(Guild.PREDATOR, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.7, 0.4, 0.8, 300, 4, 2.0, 60.0, 1, 2)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.ROCK);
+
+    public static final FieldNotes RED_STEENBRAS_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CEPHALOPODS, Food.CRUSTACEANS, Food.FISH);
+
+    /**
+     * FishBase gives 22 cm as the longest and the length-weight relationship from its relatives. Usual length and speeds are estimates. The sexes look
+     * alike.
+     */
+    public static final FishBiology GEM_TANG = new FishBiology("Zebrasoma gemmatum", 18.0, 15.0, 4.0, 22.0, 0.02291, 2.97, 1.0, 9.0, 0.0, 1, Activity.DAY, SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING,
+        0.121, 0.244, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs of South Africa, Mozambique, Madagascar, Réunion and Mauritius, 10 to 61 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat GEM_TANG_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.3, WaterKind.SEA, 0.8), 0.45, 0.7, 1.5, 200, 4, 6.0, 40.0, 1, 1).nativeTo(Realm.INDIAN_OCEAN)
+        .over(Ground.CORAL, Ground.ROCK);
+
+    public static final FieldNotes GEM_TANG_NOTES = new FieldNotes(10, 61, Food.PLANTS);
+
+    /**
+     * FishBase gives 75 cm as the longest and the length-weight relationship from its relatives. Usual length and speeds are estimates. The sexes look alike
+     * but for the claspers.
+     */
+    public static final FishBiology SHORT_TAIL_NURSE_SHARK = new FishBiology("Pseudoginglymostoma brevicaudatum", 70.0, 62.0, 20.0, 75.0, 0.00417, 3.08, 0.5, 2.5, 0.0, 2, Activity.NIGHT,
+        SwimLevel.NEAR_BOTTOM, SwimStyle.CRUISING, 0.169, 0.021, FishBiology.ONE_COLOUR, null);
+
+    /** Reefs of Kenya, Tanzania and Madagascar, on the bottom. How plentiful it is, is an estimate. */
+    public static final Habitat SHORT_TAIL_NURSE_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.5), 0.6, 0.9, 1.5, 200, 2, 1.0, 40.0, 1, 2)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.CORAL, Ground.ROCK);
+
+    public static final FieldNotes SHORT_TAIL_NURSE_SHARK_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.CRUSTACEANS, Food.FISH, Food.MOLLUSCS);
+
+    /**
+     * FishBase gives 7 cm as the common and 12.1 as the greatest length, maturity at 5.8 cm and the length-weight relationship from its relatives. Males
+     * carry a pouch; that large ones are males is a simplification. Speeds are estimates.
+     */
+    public static final FishBiology KNYSNA_SEAHORSE = new FishBiology("Hippocampus capensis", 8.0, 7.0, 3.0, 12.1, 0.00447, 3.0, 0.5, 2.0, 0.0, 2, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.HOLDING, 0.1, 0.575, 7.5, null).withBody(BodyPlan.SEAHORSE);
+
+    /** Weedy estuaries of the southern coast of South Africa, 0 to 27 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat KNYSNA_SEAHORSE_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 0.5), 0.6, 0.4, 0.8, 40, 1, 0.5, 15.0, 1, 2).nativeTo(Realm.INDIAN_OCEAN)
+        .over(Ground.PLANTS).inMouths(1.0);
+
+    public static final FieldNotes KNYSNA_SEAHORSE_NOTES = new FieldNotes(0, 27, Food.CRUSTACEANS);
+
+    /**
+     * FishBase gives 101 cm for males and 93 for females as the longest, maturity at 69 cm and the length-weight relationship from its relatives.
+     * Threatened, it curls up with its tail over its head. Usual length, speeds and the numbers of the hunt are estimates. The sexes look alike but for the
+     * claspers.
+     */
+    public static final FishBiology PYJAMA_SHARK = new FishBiology("Poroderma africanum", 90.0, 80.0, 20.0, 101.0, 0.00295, 3.21, 0.6, 4.0, 0.0, 3, Activity.NIGHT, SwimLevel.NEAR_BOTTOM,
+        SwimStyle.CRUISING, 0.149, 0.01, FishBiology.ONE_COLOUR, new Hunting(0.08, 0.3, 0.01, 0.6, 0.5)).withDefence(Defence.CURLS);
+
+    /** Caves, rock and kelp of the cool coast of South Africa, 0 to 100 m deep. How plentiful it is, is an estimate. */
+    public static final Habitat PYJAMA_SHARK_HABITAT = new Habitat(Guild.BOTTOM_DWELLER, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.7, 0.4, 0.65, 250, 3, 1.5, 50.0, 1, 2)
+        .nativeTo(Realm.INDIAN_OCEAN).over(Ground.ROCK, Ground.PLANTS);
+
+    public static final FieldNotes PYJAMA_SHARK_NOTES = new FieldNotes(0, 100, Food.CEPHALOPODS, Food.CRUSTACEANS, Food.FISH);
+
     LaterSpecies()
     {}
 }

@@ -1681,9 +1681,9 @@ public final class Species extends MoreSpecies
     public static final FishBiology PACIFIC_SARDINE = new FishBiology("Sardinops sagax", 20.0, 20.0, 9.0, 30.0, 0.00776, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.118, 0.142, FishBiology.ONE_COLOUR, null).withGiants(39.5);
 
-    /** Coasts of the eastern Pacific, southern Australia and New Zealand, 0 to 200 m deep. The sardine of Japan is a species of its own. How plentiful it is, is an estimate. */
+    /** Coasts of the eastern Pacific, southern Australia, New Zealand and South Africa, 0 to 200 m deep. The sardine of Japan is a species of its own. How plentiful it is, is an estimate. */
     public static final Habitat PACIFIC_SARDINE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.35, 0.65, 200, 3, 1.0, 30.0,
-        10, 60).nativeTo(Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC, Realm.SOUTHERN_SOUTH_AMERICA).takingPartIn(WaterEvent.BAIT_BALL);
+        10, 60).nativeTo(Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC, Realm.SOUTHERN_SOUTH_AMERICA, Realm.INDIAN_OCEAN).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes PACIFIC_SARDINE_NOTES = new FieldNotes(0, 200, Food.PLANKTON);
 

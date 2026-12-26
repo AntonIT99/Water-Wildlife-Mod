@@ -22,19 +22,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class PlaybackTest
 {
     private static final Set<String> WALKERS = Set.of("dungeness_crab", "edible_crab", "shore_crab", "snow_crab", "japanese_spider_crab", "red_king_crab", "spiny_spider_crab", "warty_crab",
-        "chinese_mitten_crab");
+        "chinese_mitten_crab", "southern_king_crab");
     private static final Set<String> WARNING = Set.of("grey_reef_shark", "great_white_shark", "tiger_shark", "great_hammerhead", "bull_shark", "blue_shark", "shortfin_mako", "blue_crab",
         "velvet_crab", "silky_shark", "titan_triggerfish", "flower_crab");
     private static final Set<String> ON_LEGS = Set.of("hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "alpine_newt", "great_crested_newt",
         "noble_crayfish", "giant_river_prawn", "norway_lobster", "mediterranean_slipper_lobster", "european_lobster", "european_spiny_lobster", "chinese_giant_salamander", "hellbender", "olm",
-        "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt", "spiny_squat_lobster", "painted_spiny_lobster");
+        "chinese_softshell_turtle", "african_softshell_turtle", "pig_nosed_turtle", "arrau_turtle", "yellow_lipped_sea_krait", "rough_skinned_newt", "spiny_squat_lobster", "painted_spiny_lobster",
+        "juan_fernandez_lobster", "central_american_river_turtle");
     /** Those that walk head first. */
     private static final Set<String> CRAWLERS = Set.of("atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod", "great_red_hermit_crab");
     /** They glide without steps, but draw back into their shell. */
-    private static final Set<String> SNAILS = Set.of("common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet");
+    private static final Set<String> SNAILS = Set.of("common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet", "chilean_abalone");
     /** They have no other movement than to feel about, with arms, spines or feelers. */
     private static final Set<String> CREEPERS = Set.of("red_starfish", "antarctic_sea_star", "crown_of_thorns_starfish", "purple_sea_urchin", "red_sea_urchin", "antarctic_sea_urchin",
-        "tubular_sea_cucumber", "blue_starfish", "long_spined_sea_urchin");
+        "tubular_sea_cucumber", "blue_starfish", "long_spined_sea_urchin", "helianthus_sun_star");
 
     private static final float EPSILON = 1.0E-4F;
     /** Keyframes out of order, a value that never changes and one that is the same for all axes. */
@@ -207,7 +208,8 @@ class PlaybackTest
         "long_snouted_seahorse,hold", "moon_jellyfish,book", "mauve_stinger,book", "barrel_jellyfish,book", "fried_egg_jellyfish,book", "compass_jellyfish,book", "lions_mane_jellyfish,book",
         "australian_box_jellyfish,book", "portuguese_man_o_war,book", "giant_squid,jet", "humboldt_squid,jet", "colossal_squid,jet", "chambered_nautilus,jet", "greater_argonaut,jet",
         "melon_comb_jelly,book", "sea_angel,book", "blue_sea_dragon,book", "pyrosome,book", "great_red_hermit_crab,hide", "spiny_squat_lobster,jet", "velvet_crab,crawl", "velvet_crab,rest",
-        "spot_tail_mantis_shrimp,jet", "spot_tail_mantis_shrimp,crawl", "spot_tail_mantis_shrimp,rest", "spot_tail_mantis_shrimp,buried", "spot_tail_mantis_shrimp,gape"})
+        "spot_tail_mantis_shrimp,jet", "spot_tail_mantis_shrimp,crawl", "spot_tail_mantis_shrimp,rest", "spot_tail_mantis_shrimp,buried", "spot_tail_mantis_shrimp,gape", "sirajo_goby,climb",
+        "waterfall_climbing_cave_fish,climb", "chilean_clingfish,climb", "puffadder_shyshark,curl", "pyjama_shark,curl"})
     void posturesHaveTheirMovements(String species, String movement) throws IOException
     {
         String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";

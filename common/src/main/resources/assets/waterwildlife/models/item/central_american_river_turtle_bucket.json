@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "waterwildlife:item/central_american_river_turtle_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "waterwildlife:male": 1
+      },
+      "model": "waterwildlife:item/central_american_river_turtle_bucket_male"
+    }
+  ]
+}

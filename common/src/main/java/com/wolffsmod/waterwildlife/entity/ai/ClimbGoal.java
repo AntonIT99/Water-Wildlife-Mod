@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-/** Now and then it looks for a waterfall and leaps up it. Many leaps fall short, and it tries again a few times. */
+/** Now and then it looks for a waterfall and leaps or climbs up it. Many leaps fall short, and it tries again a few times. */
 public class ClimbGoal extends Goal
 {
     private static final int LOOK_INTERVAL = 300;
@@ -21,6 +21,7 @@ public class ClimbGoal extends Goal
     private static final int PAUSE_AFTER_FAILURE = 2400;
     private static final int REST = 60;
     private static final int TRIES = 6;
+    /** At least, for one that is near. */
     private static final int LONGEST_WAY = 300;
     /** As a multiple of its cruising speed. */
     private static final double HASTE = 2.0;
@@ -34,7 +35,7 @@ public class ClimbGoal extends Goal
     private int untilTry;
     private int triesLeft;
     private int ticksLeft;
-    private boolean hasLeapt;
+    private boolean hasTried;
 
     public ClimbGoal(WildFish fish, Climb climb)
     {
@@ -50,7 +51,7 @@ public class ClimbGoal extends Goal
         if (this.untilLook-- > 0 || !this.fish.isInWater() || this.fish.isCaught() || this.fish.posture() != Posture.FREE)
             return false;
         this.untilLook = reducedTickDelay(LOOK_INTERVAL / 2 + this.fish.getRandom().nextInt(LOOK_INTERVAL));
-        this.fall = Waterfall.find(this.fish, this.climb.reach(this.fish.lengthInBlocks()));
+        this.fall = Waterfall.find(this.fish, this.climb);
         return this.fall != null && staysInTank(this.fall);
     }
 
@@ -78,8 +79,7 @@ public class ClimbGoal extends Goal
     {
         this.triesLeft = TRIES;
         this.untilTry = 0;
-        this.hasLeapt = false;
-        this.ticksLeft = LONGEST_WAY;
+        this.hasTried = false;
         approach();
     }
 
@@ -93,11 +93,11 @@ public class ClimbGoal extends Goal
     @Override
     public void tick()
     {
-        if (this.fall == null || this.fish.posture() == Posture.LEAPING)
+        if (this.fall == null || this.fish.posture().isCarriedAlong())
             return;
-        if (this.hasLeapt)
+        if (this.hasTried)
         {
-            this.hasLeapt = false;
+            this.hasTried = false;
             if (this.fall.isClearedAt(this.fish.position()))
                 arrive(this.fall);
             else if (--this.triesLeft <= 0)
@@ -105,7 +105,6 @@ public class ClimbGoal extends Goal
             else
             {
                 this.untilTry = REST;
-                this.ticksLeft = LONGEST_WAY;
                 approach();
             }
             return;
@@ -119,15 +118,17 @@ public class ClimbGoal extends Goal
         Vec3 way = this.fall.foot().subtract(this.fish.position());
         boolean isThere = way.horizontalDistance() < NEAR + 0.4 * this.fish.lengthInBlocks() && Math.abs(way.y) < 0.5;
         if (isThere && this.untilTry <= 0)
-            this.hasLeapt = this.fish.leapUp(this.fall, this.climb);
+            this.hasTried = this.climb.holdsOn() ? this.fish.climb(this.fall, this.climb.pace()) : this.fish.leapUp(this.fall, this.climb);
         else if (!isThere && this.fish.getNavigation().isDone())
             this.fish.getMoveControl().setWantedPosition(this.fall.foot().x, this.fall.foot().y, this.fall.foot().z, HASTE);
     }
 
     private void approach()
     {
-        if (this.fall != null)
-            this.fish.goTo(this.fall.foot(), HASTE);
+        if (this.fall == null)
+            return;
+        this.ticksLeft = Math.max(LONGEST_WAY, this.fish.ticksFor(this.fall.foot().distanceTo(this.fish.position()), HASTE));
+        this.fish.goTo(this.fall.foot(), HASTE);
     }
 
     /** The others are still below, and it would turn round to them. */

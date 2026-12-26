@@ -1356,6 +1356,110 @@ public final class Broods
         estimated(broods, "lake_tanganyika_sardine", SpawningPlace.OPEN_WATER, 0.50);
         // The larvae drift in the open lake; the age is an estimate.
         estimated(broods, "lake_malawi_sardine", SpawningPlace.OPEN_WATER, 0.50);
+        // The place and the age are estimates from related tetras.
+        estimated(broods, "banded_tetra", SpawningPlace.PLANTS, 0.80);
+        // Bears live young, which hide among plants. FishBase: mature after 8 to 12 months.
+        guessed(broods, "green_swordtail", SpawningPlace.PLANTS, 0.80);
+        // Bears live young, so there is no place of eggs to tell; the age is an estimate.
+        guessed(broods, "pacific_four_eyed_fish", SpawningPlace.PLANTS, 0.80);
+        // FishBase: 100 to 500 eggs on stones, wood or in a shallow pit, guarded by both parents; the age is an estimate.
+        estimated(broods, "firemouth_cichlid", SpawningPlace.ROCK, 1.00);
+        // Lays its eggs in small caves, and both parents guard the young; the age is an estimate.
+        estimated(broods, "convict_cichlid", SpawningPlace.ROCK, 0.70);
+        // Lays its eggs in caves among rocks, and both parents guard the young; the age is an estimate.
+        estimated(broods, "midas_cichlid", SpawningPlace.ROCK, 1.50);
+        // FishBase: up to 5,000 eggs on rocks, guarded by both parents; the age is an estimate.
+        estimated(broods, "jaguar_cichlid", SpawningPlace.ROCK, 1.50);
+        // Spawns among flooded plants, as gars do; the age is an estimate.
+        estimated(broods, "tropical_gar", SpawningPlace.PLANTS, 3.00);
+        // FishBase: spawns in nests on sandy ground; the age is an estimate.
+        estimated(broods, "machaca", SpawningPlace.BOTTOM, 2.50);
+        // Buries its eggs near the edge of the water; the age is an estimate.
+        estimated(broods, "central_american_river_turtle", SpawningPlace.LAND, 10.00);
+        // Bears live young, so there is no place of eggs to tell; the age is an estimate.
+        guessed(broods, "mexican_blind_brotula", SpawningPlace.ROCK, 1.00);
+        // FishBase: up to 600 eggs; that they lie on rock and the age are estimates from related species.
+        estimated(broods, "cuban_cichlid", SpawningPlace.ROCK, 1.00);
+        // Guards its eggs under stones; the larvae drift to the sea and come back up the streams. The age is an estimate.
+        estimated(broods, "sirajo_goby", SpawningPlace.ROCK, 1.00);
+        // Bears live young, which hide among plants. FishBase: 24 to 30 days until birth; the age is an estimate.
+        guessed(broods, "southern_platyfish", SpawningPlace.PLANTS, 0.30);
+        // FishBase: 1,000 to 1,500 eggs, mature at 15 months; that they lie on rock is an estimate.
+        estimated(broods, "wolf_cichlid", SpawningPlace.ROCK, 1.25);
+        // Spawns among flooded plants, as gars do; the age is an estimate.
+        estimated(broods, "cuban_gar", SpawningPlace.PLANTS, 6.00);
+        // The place and the age are estimates from related catfish.
+        estimated(broods, "filespine_chulin", SpawningPlace.BOTTOM, 2.00);
+        // Sheds its eggs into the water, as drums do; the age is an estimate.
+        estimated(broods, "corvina_drum", SpawningPlace.OPEN_WATER, 4.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "argentine_hake", SpawningPlace.OPEN_WATER, 3.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "fuegian_sprat", SpawningPlace.OPEN_WATER, 1.50);
+        // Lays large egg cases on sand and mud; the age is an estimate.
+        estimated(broods, "plownose_chimaera", SpawningPlace.BOTTOM, 5.00);
+        // Glues its eggs to rock, as clingfish do; the age is an estimate.
+        estimated(broods, "chilean_clingfish", SpawningPlace.ROCK, 2.00);
+        // Bears live young, so there is no place to tell; the age is an estimate.
+        guessed(broods, "commersons_dolphin", SpawningPlace.OPEN_WATER, 7.00);
+        // The female carries her eggs for most of a year; the age is an estimate.
+        estimated(broods, "southern_king_crab", SpawningPlace.BOTTOM, 6.00);
+        // Mature at about seven years; the female carries her eggs under her tail.
+        published(broods, "juan_fernandez_lobster", SpawningPlace.ROCK, 7.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "red_cusk_eel", SpawningPlace.OPEN_WATER, 5.00);
+        // Mature at about four years; glues egg capsules to rock.
+        published(broods, "chilean_abalone", SpawningPlace.ROCK, 4.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "patagonian_blennie", SpawningPlace.OPEN_WATER, 4.50);
+        // Ties its egg cases to seaweed; the age is an estimate.
+        estimated(broods, "redspotted_catshark", SpawningPlace.PLANTS, 6.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "helianthus_sun_star", SpawningPlace.OPEN_WATER, 3.00);
+        // The place and the age are estimates.
+        estimated(broods, "glass_catfish", SpawningPlace.PLANTS, 1.00);
+        // The place and the age are estimates.
+        estimated(broods, "red_tailed_black_shark", SpawningPlace.ROCK, 1.50);
+        // Glues its eggs to floating plants, as seen in aquariums; the age is an estimate.
+        estimated(broods, "fire_eel", SpawningPlace.PLANTS, 2.00);
+        // Lays its eggs in small pits in gravel, as seen in aquariums; the age is an estimate.
+        estimated(broods, "reticulated_hillstream_loach", SpawningPlace.BOTTOM, 1.00);
+        // Nothing is published; the place and the age are estimates.
+        estimated(broods, "waterfall_climbing_cave_fish", SpawningPlace.BOTTOM, 1.00);
+        // Bears live young in the water, so there is no place to tell; the age is an estimate.
+        guessed(broods, "lake_taal_snake", SpawningPlace.OPEN_WATER, 2.50);
+        // Scatters its eggs among plants, as seen in aquariums; the age is an estimate.
+        estimated(broods, "sawbwa_barb", SpawningPlace.PLANTS, 0.50);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "freshwater_sardinella", SpawningPlace.OPEN_WATER, 0.60);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "siamese_tigerfish", SpawningPlace.OPEN_WATER, 3.00);
+        // Its eggs float up among plants; the age is an estimate.
+        estimated(broods, "kissing_gourami", SpawningPlace.PLANTS, 1.00);
+        // Scatters its eggs in the open river; the age is an estimate.
+        estimated(broods, "tinfoil_barb", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: eggs stick to the ground, where the male guards them; the age is an estimate.
+        estimated(broods, "maldive_anemonefish", SpawningPlace.ROCK, 2.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "yellowback_fusilier", SpawningPlace.OPEN_WATER, 2.00);
+        // FishBase: spawns in pairs; that the eggs drift and the age are estimates.
+        estimated(broods, "queen_coris", SpawningPlace.OPEN_WATER, 3.00);
+        // Bears live young, so there is no place to tell; the age is an estimate.
+        guessed(broods, "indian_ocean_humpback_dolphin", SpawningPlace.OPEN_WATER, 10.00);
+        // FishBase: one egg case per oviduct; that it lies among plants and the age are estimates.
+        estimated(broods, "puffadder_shyshark", SpawningPlace.PLANTS, 7.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "roman_seabream", SpawningPlace.OPEN_WATER, 3.00);
+        // Mature at about seven years, slowly for a seabream; sheds its eggs into the water.
+        published(broods, "red_steenbras", SpawningPlace.OPEN_WATER, 7.00);
+        // Sheds its eggs into the water; the age is an estimate.
+        estimated(broods, "gem_tang", SpawningPlace.OPEN_WATER, 3.00);
+        // Lays egg cases; the ground it lays them on and the age are estimates.
+        estimated(broods, "short_tail_nurse_shark", SpawningPlace.BOTTOM, 8.00);
+        // The male bears the young live; the age is an estimate.
+        estimated(broods, "knysna_seahorse", SpawningPlace.OPEN_WATER, 0.80);
+        // FishBase: one egg case per oviduct; that it lies among plants and the age are estimates.
+        estimated(broods, "pyjama_shark", SpawningPlace.PLANTS, 8.00);
         return Map.copyOf(broods);
     }
 }

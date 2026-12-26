@@ -76,6 +76,11 @@ public class %(type)s extends %(base)s
 '''
 
 
+def size(blocks):
+    """Two digits that count, also for a fish of three centimetres."""
+    return f"{blocks:.{2 if blocks >= 0.1 else 3 if blocks >= 0.02 else 4}f}"
+
+
 def read(path):
     return path.read_bytes().decode('utf-8').replace('\r\n', '\n')
 
@@ -156,8 +161,8 @@ def main():
 
     entities = JAVA / 'registry/WildlifeEntities.java'
     after_last(entities, r'^import com\.wolffsmod\.waterwildlife\.entity\..*\n', lines('import com.wolffsmod.waterwildlife.entity.%(type)s;\n'))
-    after_last(entities, r'^    public static final Supplier<EntityType<.*\n',
-               ''.join(f"    public static final Supplier<EntityType<{one['type']}>> {one['constant']} = fish(\"{one['id']}\", {one['type']}::new, {one['box'][0]:.2f}F, {one['box'][1]:.2f}F);\n" for one in species))
+    after_last(entities, r'^    public static final Supplier<EntityType<.* = fish\(.*;\n',
+               ''.join(f"    public static final Supplier<EntityType<{one['type']}>> {one['constant']} = fish(\"{one['id']}\", {one['type']}::new, {size(one['box'][0])}F, {size(one['box'][1])}F);\n" for one in species))
     after_last(entities, r'new WildSpecies\("[^)]*\)', lines(',\n        new WildSpecies("%(id)s", %(constant)s, Species.%(constant)s, Species.%(constant)s_HABITAT, Species.%(constant)s_NOTES)'))
     after_last(entities, r'^        sink\.register\(.*canSpawn\);\n', lines('        sink.register(%(constant)s.get(), OpenWater::canSpawn);\n'))
 

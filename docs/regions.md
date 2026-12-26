@@ -14,10 +14,10 @@ They hold the fresh water: rivers, lakes, swamps and caves. A land has every cli
 | `SIBERIA` | From the Urals to Kamchatka, with Central Asia down to the Aral Sea, without the Amur | Siberian sturgeon, taimen, the oilfish of Lake Baikal; Pacific salmon in the east | Arctic, northwest Pacific |
 | `EAST_ASIA` | From the Amur over Japan and China to the Red River | Many large carps, Chinese perch, medaka, giant salamander | Northwest Pacific, western Pacific |
 | `SOUTH_ASIA` | From the Indus to the Irrawaddy, with Sri Lanka and the southern slopes of the Himalaya | Rohu, mahseers, zebrafish, Ganges river dolphin | Indian Ocean |
-| `SOUTHEAST_ASIA` | From the Salween over the Mekong to Borneo, Bali and the Philippines | Mekong giant catfish, arowana, gouramis, rasboras, loaches | Western Pacific, Indian Ocean |
+| `SOUTHEAST_ASIA` | From the Salween over the Mekong to Borneo, Bali and the Philippines | Mekong giant catfish, arowana, gouramis, fire eel, glass catfish; the fish of Inle Lake and of Lake Taal live in one lake only | Western Pacific, Indian Ocean |
 | `EASTERN_NORTH_AMERICA` | East of the Rocky Mountains, to northern Mexico | Sunfishes and black basses, gars, bowfin, paddlefish, hellbender | Western Atlantic, Arctic |
 | `WESTERN_NORTH_AMERICA` | From the Rocky Mountains to the Pacific, with Alaska | Pacific salmon and trout, white sturgeon, pupfish of the desert | Eastern Pacific, Arctic |
-| `CENTRAL_AMERICA` | From southern Mexico to Panama, with the islands of the Caribbean | Livebearers and cichlids | Western Atlantic, eastern Pacific |
+| `CENTRAL_AMERICA` | From southern Mexico to Panama, with the islands of the Caribbean | Livebearers such as swordtails, large hunting cichlids, tropical gar, Central American river turtle | Western Atlantic, eastern Pacific |
 | `SOUTH_AMERICA` | From Colombia to Tierra del Fuego, with Trinidad | Tetras, piranhas, armoured catfish, electric eel, arapaima, river stingrays | Western Atlantic and eastern Pacific, in cool climates its own south; Southern Ocean |
 | `AFRICA` | All but the great lakes of the east, with the Nile, the Levant, Arabia and Madagascar | Nile perch, tigerfish, electric catfish, Congo tetra | Eastern Atlantic, Mediterranean, Red Sea, Indian Ocean |
 | `EAST_AFRICA` | The waters around Lakes Victoria, Tanganyika and Malawi | Hundreds of cichlids that live nowhere else, and the lakes' own sardines | Indian Ocean |
@@ -33,13 +33,13 @@ may name such a sea only if it lives in that climate.
 | `EASTERN_ATLANTIC` | From Norway to South Africa, with the North Sea and the Baltic | all | Ballan wrasse, pollack, plaice, edible crab; shares many with the Mediterranean |
 | `MEDITERRANEAN` | With the Black Sea | 0.4 to 0.9 | Ocellated wrasse, fried egg jellyfish |
 | `WESTERN_ATLANTIC` | From Canada over the Caribbean to southern Brazil | all | Angelfish and parrotfish of the Caribbean, queen conch, striped bass, horseshoe crab |
-| `INDIAN_OCEAN` | From Africa to the Andaman Sea and the outer shores of Sumatra and Java | from 0.6 | Powder blue tang, coelacanth; shares many reef fish with the western Pacific |
+| `INDIAN_OCEAN` | From Africa to the Andaman Sea and the outer shores of Sumatra and Java | from 0.4 | Powder blue tang, queen coris, coelacanth; shyshark, red steenbras and other seabreams off cool South Africa; shares many reef fish with the western Pacific |
 | `RED_SEA` | With the Gulf of Aden and the coasts of Arabia | from 0.9 | Sohal surgeonfish, bluecheek butterflyfish |
 | `WESTERN_PACIFIC` | From the Gulf of Thailand and tropical Australia to Hawaii and Polynesia | from 0.6 | The richest reefs of all: clownfish, mandarinfish, nautilus, box jellyfish |
 | `NORTHWEST_PACIFIC` | From the East China Sea over Japan to Kamchatka | to 0.65 | Red seabream, Japanese spider crab, Nomura's jellyfish |
 | `EASTERN_PACIFIC` | From Alaska to Ecuador | all | Kelp forests with garibaldi and rockfish; roosterfish in the tropics |
 | `SOUTHERN_AUSTRALIA` | The cool coasts of Australia, with Tasmania and New Zealand | to 0.65 | Seadragons, giant cuttlefish, Port Jackson shark |
-| `SOUTHERN_SOUTH_AMERICA` | The cool coasts from Peru around Cape Horn to Uruguay | 0.1 to 0.65 | Peruvian anchoveta in huge shoals |
+| `SOUTHERN_SOUTH_AMERICA` | The cool coasts from Peru around Cape Horn to Uruguay | 0.1 to 0.65 | Peruvian anchoveta in huge shoals, Argentine hake, Commerson's dolphin, southern king crab |
 | `ARCTIC` | With the Barents Sea and Hudson Bay | to 0.35 | Narwhal, beluga, polar cod |
 | `SOUTHERN_OCEAN` | Around Antarctica | to 0.35 | Icefish, toothfish, krill, colossal squid |
 
@@ -72,11 +72,11 @@ realm in the middle column.
 | Lake Baikal | `SIBERIA` | 33 species nowhere else, and the only seal of fresh water |
 | Ascension and Saint Helena | `EASTERN_ATLANTIC` | 111 species, about 23 nowhere else |
 | New Guinea | `OCEANIA` | Rainbowfish and gudgeons, many in a single lake |
-| Caribbean islands, fresh water | `CENTRAL_AMERICA` | Livebearers and a few cichlids |
+| Caribbean islands, fresh water | `CENTRAL_AMERICA` | Livebearers and a few cichlids, the Cuban gar, gobies that climb waterfalls |
 | Galápagos | `EASTERN_PACIFIC` | Lies where warm and cold currents meet |
-| Juan Fernández Islands | `SOUTHERN_SOUTH_AMERICA` | Lie off the cool coast of Chile |
+| Juan Fernández Islands | `SOUTHERN_SOUTH_AMERICA` | Lie off the cool coast of Chile; their spiny lobster lives nowhere else |
 
-`INDIAN_OCEAN` is warm only, from 0.6 on. The first species of the cool coast of South Africa needs it to begin at about 0.4.
+`INDIAN_OCEAN` begins at 0.4 because of the cool coast of South Africa. Its reef fish keep to warm water by their own `Habitat`.
 
 ## When a part becomes a realm
 

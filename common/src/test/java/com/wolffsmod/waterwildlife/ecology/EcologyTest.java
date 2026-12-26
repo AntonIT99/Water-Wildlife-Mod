@@ -1936,4 +1936,57 @@ class EcologyTest
         assertTrue(Species.SEMUTUNDU_HABITAT.accepts(WaterKind.RIVER, 1.3, 1000) && Species.SEMUTUNDU_HABITAT.isNativeTo(Set.of(Realm.AFRICA)));
         assertFalse(Species.GOLDEN_JULIE_HABITAT.accepts(WaterKind.RIVER, 1.3, 1000));
     }
+
+    @Test
+    void fishOfCentralAmericaKeepToTheirWaters()
+    {
+        for (Habitat lake : List.of(Species.BANDED_TETRA_HABITAT, Species.FIREMOUTH_CICHLID_HABITAT, Species.JAGUAR_CICHLID_HABITAT, Species.TROPICAL_GAR_HABITAT, Species.CUBAN_CICHLID_HABITAT,
+            Species.SOUTHERN_PLATYFISH_HABITAT))
+        {
+            assertTrue(lake.accepts(WaterKind.STILL, 0.95, 1000) && lake.isNativeTo(Set.of(Realm.CENTRAL_AMERICA)));
+            assertFalse(lake.accepts(WaterKind.STILL, 0.5, 1000) || lake.accepts(WaterKind.SEA, 1.0, 1000) || lake.isNativeTo(Set.of(Realm.SOUTH_AMERICA)));
+        }
+        assertTrue(Species.MEXICAN_BLIND_BROTULA_HABITAT.accepts(WaterKind.CAVE, 0.95, 1000));
+        assertFalse(Species.MEXICAN_BLIND_BROTULA_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+        assertTrue(Species.PACIFIC_FOUR_EYED_FISH_HABITAT.accepts(WaterKind.COAST, 1.0, 1000));
+        assertFalse(Species.SIRAJO_GOBY_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+    }
+
+    @Test
+    void animalsOfSouthernSouthAmericaStayInTheCool()
+    {
+        for (Habitat cool : List.of(Species.FUEGIAN_SPRAT_HABITAT, Species.ARGENTINE_HAKE_HABITAT, Species.PLOWNOSE_CHIMAERA_HABITAT, Species.COMMERSONS_DOLPHIN_HABITAT,
+            Species.SOUTHERN_KING_CRAB_HABITAT, Species.CHILEAN_ABALONE_HABITAT, Species.CORVINA_DRUM_HABITAT))
+        {
+            assertTrue(cool.accepts(WaterKind.SEA, 0.5, 1000) && cool.isNativeTo(Set.of(Realm.SOUTHERN_SOUTH_AMERICA)));
+            assertFalse(cool.accepts(WaterKind.SEA, 0.0, 1000) || cool.accepts(WaterKind.SEA, 0.8, 1000) || cool.accepts(WaterKind.STILL, 0.5, 1000));
+        }
+        assertTrue(Species.CHILEAN_CLINGFISH_HABITAT.accepts(WaterKind.COAST, 0.5, 1000));
+        assertFalse(Species.CHILEAN_CLINGFISH_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+    }
+
+    @Test
+    void animalsOfSoutheastAsiaKeepToTheirWaters()
+    {
+        for (Habitat lake : List.of(Species.SAWBWA_BARB_HABITAT, Species.FRESHWATER_SARDINELLA_HABITAT, Species.LAKE_TAAL_SNAKE_HABITAT, Species.KISSING_GOURAMI_HABITAT, Species.TINFOIL_BARB_HABITAT))
+        {
+            assertTrue(lake.accepts(WaterKind.STILL, 0.95, 1000) && lake.isNativeTo(Set.of(Realm.SOUTHEAST_ASIA)));
+            assertFalse(lake.accepts(WaterKind.STILL, 0.5, 1000) || lake.accepts(WaterKind.COAST, 1.0, 1000));
+        }
+        assertTrue(Species.WATERFALL_CLIMBING_CAVE_FISH_HABITAT.accepts(WaterKind.CAVE, 0.95, 1000));
+        assertFalse(Species.WATERFALL_CLIMBING_CAVE_FISH_HABITAT.accepts(WaterKind.RIVER, 0.95, 1000));
+        assertFalse(Species.RETICULATED_HILLSTREAM_LOACH_HABITAT.accepts(WaterKind.STILL, 0.95, 1000));
+    }
+
+    /** The cool south of Africa and the reefs of the tropics have nothing to do with each other. */
+    @Test
+    void animalsOfTheIndianOceanKeepToTheirClimate()
+    {
+        for (Habitat cool : List.of(Species.PUFFADDER_SHYSHARK_HABITAT, Species.PYJAMA_SHARK_HABITAT, Species.ROMAN_SEABREAM_HABITAT, Species.RED_STEENBRAS_HABITAT))
+            assertTrue(cool.accepts(WaterKind.SEA, 0.5, 1000) && !cool.accepts(WaterKind.SEA, 1.0, 1000) && cool.isNativeTo(Set.of(Realm.INDIAN_OCEAN)));
+        for (Habitat reef : List.of(Species.MALDIVE_ANEMONEFISH_HABITAT, Species.YELLOWBACK_FUSILIER_HABITAT, Species.QUEEN_CORIS_HABITAT, Species.GEM_TANG_HABITAT,
+            Species.SHORT_TAIL_NURSE_SHARK_HABITAT, Species.INDIAN_OCEAN_HUMPBACK_DOLPHIN_HABITAT))
+            assertTrue(reef.accepts(WaterKind.COAST, 1.0, 1000) && !reef.accepts(WaterKind.COAST, 0.5, 1000) && reef.isNativeTo(Set.of(Realm.INDIAN_OCEAN)));
+        assertFalse(Species.KNYSNA_SEAHORSE_HABITAT.accepts(WaterKind.SEA, 0.5, 1000));
+    }
 }

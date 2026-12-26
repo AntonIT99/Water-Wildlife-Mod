@@ -48,7 +48,7 @@ public class WildFishRenderer<T extends WildAnimal> extends PosedRenderer<T>
 
     /**
      * @param clearSkin
-     *            whether its model has clear bones, as the head of the barreleye does
+     *            whether its model has clear bones, as the barreleye and the glass catfish do
      */
     public WildFishRenderer(EntityRendererProvider.Context context, ResourceLocation id, boolean clearSkin)
     {

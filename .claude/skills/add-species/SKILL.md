@@ -173,6 +173,8 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
   With `withDefence`, their `venom` comes with the bite and not from touching them.
 - `withDigging`, for a fish that rests in the sand: `buried` (y = 0 is the ground, the body sunk below it with little more than the eyes out).
 - `Defence.WARNS`: `threat`, the posture in which it warns, while it swims slowly.
+- `Defence.CURLS`: `curl`, lying on the ground (y = 0) as a ring some 0.4 of its length wide, the tail over the eyes.
+- `withClimbing` and `Ashore.CLINGING`, for one that holds on to rock with a sucker: `climb`, drawn as if on level ground (y = 0 is the rock). The game turns it upright.
 - `SwimStyle.ROVING`: `idle` is a slow cruise with the body upright, which the field guide shows. `swim` may differ, as that of the great
   hammerhead, which lies on its side.
 - `BodyPlan.PUFFER`: `puffed`. The ball is a bone that lies hidden inside the calm body and is scaled up only there,

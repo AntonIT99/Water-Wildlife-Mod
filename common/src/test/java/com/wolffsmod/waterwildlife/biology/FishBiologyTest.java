@@ -1604,4 +1604,79 @@ class FishBiologyTest
         assertEquals(1.98350, Species.SEMUTUNDU.massKilograms(62.0), 0.03967);
         assertEquals(0.00942, Species.LAKE_TANGANYIKA_SARDINE.massKilograms(11.0), 0.00019);
     }
+
+    @Test
+    void fishOfCentralAmericaWeighWhatWasPublished()
+    {
+        assertEquals(0.00671, Species.BANDED_TETRA.massKilograms(7.5), 0.00013);
+        assertEquals(0.00385, Species.GREEN_SWORDTAIL.massKilograms(7.0), 0.00008);
+        assertEquals(0.04724, Species.PACIFIC_FOUR_EYED_FISH.massKilograms(18.0), 0.00094);
+        assertEquals(0.02399, Species.FIREMOUTH_CICHLID.massKilograms(10.0), 0.00048);
+        assertEquals(0.01206, Species.CONVICT_CICHLID.massKilograms(7.5), 0.00024);
+        assertEquals(0.17122, Species.MIDAS_CICHLID.massKilograms(18.0), 0.00342);
+        assertEquals(0.54171, Species.JAGUAR_CICHLID.massKilograms(28.0), 0.01083);
+        assertEquals(2.19422, Species.TROPICAL_GAR.massKilograms(75.0), 0.04388);
+        assertEquals(0.35928, Species.MACHACA.massKilograms(32.0), 0.00719);
+        assertEquals(0.00169, Species.MEXICAN_BLIND_BROTULA.massKilograms(7.0), 0.00003);
+        assertEquals(0.09854, Species.CUBAN_CICHLID.massKilograms(15.0), 0.00197);
+        assertEquals(0.00416, Species.SIRAJO_GOBY.massKilograms(7.0), 0.00008);
+        assertEquals(0.00058, Species.SOUTHERN_PLATYFISH.massKilograms(3.6), 0.00001);
+        assertEquals(1.86889, Species.WOLF_CICHLID.massKilograms(38.0), 0.03738);
+        assertEquals(4.66416, Species.CUBAN_GAR.massKilograms(95.0), 0.09328);
+        assertEquals(0.04429, Species.FILESPINE_CHULIN.massKilograms(16.0), 0.00089);
+        // The largest on record: a shell of 60 cm and 22 kg.
+        assertEquals(22.0, Species.CENTRAL_AMERICAN_RIVER_TURTLE.massKilograms(60.0), 0.5);
+        assertTrue(Species.GREEN_SWORDTAIL.isMale(6.0) && !Species.GREEN_SWORDTAIL.isMale(9.0));
+        assertTrue(Species.SOUTHERN_PLATYFISH.isMale(3.0) && !Species.SOUTHERN_PLATYFISH.isMale(4.5));
+        assertTrue(Species.WOLF_CICHLID.isMale(50.0) && !Species.WOLF_CICHLID.isMale(35.0));
+    }
+
+    @Test
+    void animalsOfSouthernSouthAmericaWeighWhatWasPublished()
+    {
+        assertEquals(1.13431, Species.CORVINA_DRUM.massKilograms(50.0), 0.02269);
+        assertEquals(0.61484, Species.ARGENTINE_HAKE.massKilograms(45.0), 0.01230);
+        assertEquals(0.00806, Species.FUEGIAN_SPRAT.massKilograms(13.0), 0.00016);
+        assertEquals(2.15941, Species.PLOWNOSE_CHIMAERA.massKilograms(65.0), 0.04319);
+        assertEquals(0.03126, Species.CHILEAN_CLINGFISH.massKilograms(15.0), 0.00063);
+        assertEquals(2.83855, Species.RED_CUSK_EEL.massKilograms(80.0), 0.05677);
+        assertEquals(0.51849, Species.PATAGONIAN_BLENNIE.massKilograms(35.0), 0.01037);
+        assertEquals(0.77756, Species.REDSPOTTED_CATSHARK.massKilograms(50.0), 0.01555);
+        // A female of 136 cm weighed 23 kg, the largest king crabs 8 kg at 19 cm.
+        assertEquals(23.0, Species.COMMERSONS_DOLPHIN.massKilograms(136.0), 0.5);
+        assertEquals(4.0, Species.SOUTHERN_KING_CRAB.massKilograms(19.0), 0.5);
+    }
+
+    @Test
+    void animalsOfSoutheastAsianLakesAndRiversWeighWhatWasPublished()
+    {
+        assertEquals(0.00121, Species.GLASS_CATFISH.massKilograms(6.0), 0.00002);
+        assertEquals(0.01072, Species.RED_TAILED_BLACK_SHARK.massKilograms(10.0), 0.00021);
+        assertEquals(0.35190, Species.FIRE_EEL.massKilograms(55.0), 0.00704);
+        assertEquals(0.00096, Species.RETICULATED_HILLSTREAM_LOACH.massKilograms(5.0), 0.00002);
+        assertEquals(0.00025, Species.WATERFALL_CLIMBING_CAVE_FISH.massKilograms(3.2), 0.00001);
+        assertEquals(0.00016, Species.SAWBWA_BARB.massKilograms(2.4), 0.00001);
+        assertEquals(0.00795, Species.FRESHWATER_SARDINELLA.massKilograms(10.0), 0.00016);
+        assertEquals(0.42260, Species.SIAMESE_TIGERFISH.massKilograms(28.0), 0.00845);
+        assertEquals(0.10083, Species.KISSING_GOURAMI.massKilograms(17.0), 0.00202);
+        assertEquals(0.11498, Species.TINFOIL_BARB.massKilograms(22.0), 0.00230);
+    }
+
+    @Test
+    void animalsOfTheIndianOceanWeighWhatWasPublished()
+    {
+        assertEquals(0.00610, Species.MALDIVE_ANEMONEFISH.massKilograms(7.5), 0.00012);
+        assertEquals(0.26801, Species.YELLOWBACK_FUSILIER.massKilograms(26.0), 0.00536);
+        assertEquals(0.40804, Species.QUEEN_CORIS.massKilograms(32.0), 0.00816);
+        assertEquals(0.44541, Species.PUFFADDER_SHYSHARK.massKilograms(45.0), 0.00891);
+        assertEquals(0.48006, Species.ROMAN_SEABREAM.massKilograms(30.0), 0.00960);
+        assertEquals(7.76672, Species.RED_STEENBRAS.massKilograms(75.0), 0.15533);
+        assertEquals(0.07129, Species.GEM_TANG.massKilograms(15.0), 0.00143);
+        assertEquals(1.38262, Species.SHORT_TAIL_NURSE_SHARK.massKilograms(62.0), 0.02765);
+        assertEquals(0.00153, Species.KNYSNA_SEAHORSE.massKilograms(7.0), 0.00003);
+        assertEquals(3.79089, Species.PYJAMA_SHARK.massKilograms(80.0), 0.07582);
+        // Adults of 2 to 2.8 m weigh 150 to 200 kg, the heaviest up to 280.
+        assertEquals(184.0, Species.INDIAN_OCEAN_HUMPBACK_DOLPHIN.massKilograms(250.0), 4.0);
+        assertTrue(Species.QUEEN_CORIS.isMale(45.0) && !Species.QUEEN_CORIS.isMale(30.0));
+    }
 }

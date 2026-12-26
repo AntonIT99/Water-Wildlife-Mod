@@ -52,8 +52,8 @@ public enum Realm
     MEDITERRANEAN(0.4, 0.9),
     /** From Canada over the Caribbean to southern Brazil. */
     WESTERN_ATLANTIC,
-    /** From Africa to the Andaman Sea and the outer shores of Sumatra and Java, as far as it is warm. */
-    INDIAN_OCEAN(0.6, Climate.HOTTEST),
+    /** From the cool south of Africa to the Andaman Sea and the outer shores of Sumatra and Java. */
+    INDIAN_OCEAN(0.4, Climate.HOTTEST),
     /** With the Gulf of Aden and the coasts of Arabia. */
     RED_SEA(0.9, Climate.HOTTEST),
     /** The warm western and central Pacific, from the Gulf of Thailand and tropical Australia to Hawaii and Polynesia. */

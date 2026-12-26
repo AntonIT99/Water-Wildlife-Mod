@@ -20,6 +20,7 @@ import com.wolffsmod.waterwildlife.entity.Posture;
 import com.wolffsmod.waterwildlife.entity.WildAnimal;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import com.wolffsmod.waterwildlife.entity.ai.AshoreGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RockGoal;
 import com.wolffsmod.waterwildlife.entity.ai.StarfishGoal;
 import com.wolffsmod.waterwildlife.fishing.Angling;
 import com.wolffsmod.waterwildlife.fishing.Bait;
@@ -1144,15 +1145,7 @@ public final class WildlifeGameTests
     public static void salmonLeapUpAWaterfall(GameTestHelper helper)
     {
         fill(helper);
-        for (int x = 12; x <= 18; x++)
-        {
-            for (int z = 8; z <= 12; z++)
-            {
-                helper.setBlock(new BlockPos(x, WATER + 1, z), Blocks.GLASS);
-                boolean isPool = x < 18 && z > 8 && z < 12 && (x > 12 || z == 10);
-                helper.setBlock(new BlockPos(x, WATER + 2, z), isPool ? Blocks.WATER : Blocks.GLASS);
-            }
-        }
+        waterfall(helper);
         List<WildAnimal> salmon = new ArrayList<>();
         for (int i = 0; i < 4; i++)
             salmon.add(add(helper.getLevel(), species("sockeye_salmon"), helper.absoluteVec(new Vec3(6.5 + i, 4.5, 10.5)), 56.0));
@@ -1165,6 +1158,82 @@ public final class WildlifeGameTests
             helper.assertTrue(leapt.stream().anyMatch(fish -> fish.getY() > edge - 0.1 && fish.isInWater() && fish.posture() != Posture.LEAPING), "None gets up");
             helper.assertTrue(salmon.stream().allMatch(fish -> fish.getHealth() == fish.getMaxHealth()), "One is hurt");
         });
+    }
+
+    /** A pool two blocks above the water, which runs over in one place. */
+    private static void waterfall(GameTestHelper helper)
+    {
+        for (int x = 12; x <= 18; x++)
+        {
+            for (int z = 8; z <= 12; z++)
+            {
+                helper.setBlock(new BlockPos(x, WATER + 1, z), Blocks.GLASS);
+                boolean isPool = x < 18 && z > 8 && z < 12 && (x > 12 || z == 10);
+                helper.setBlock(new BlockPos(x, WATER + 2, z), isPool ? Blocks.WATER : Blocks.GLASS);
+            }
+        }
+    }
+
+    /**
+     * They hold on to the rock behind the falling water, where no leap would get them up. The cave fish would take minutes for all of it. They may
+     * look for a fall late, hence the long time; it ends as soon as both are up.
+     */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 4800)
+    public static void smallFishClimbUpAWaterfall(GameTestHelper helper)
+    {
+        fill(helper);
+        waterfall(helper);
+        // They start under water, so the rock has to go on below the surface.
+        for (int y = 2; y <= WATER; y++)
+            helper.setBlock(new BlockPos(12, y, 10), Blocks.STONE);
+        List<WildAnimal> climbers = List.of(add(helper.getLevel(), species("sirajo_goby"), helper.absoluteVec(new Vec3(10.5, 5.5, 10.5)), 11.0),
+            add(helper.getLevel(), species("waterfall_climbing_cave_fish"), helper.absoluteVec(new Vec3(10.5, 5.5, 9.8)), 4.7));
+        double edge = helper.absoluteVec(new Vec3(0.0, WATER + 2.0, 0.0)).y;
+        Set<WildAnimal> climbed = new HashSet<>();
+        Set<WildAnimal> arrived = new HashSet<>();
+        helper.onEachTick(() -> climbers.forEach(fish ->
+        {
+            fish.setNoActionTime(0);
+            if (fish.posture() == Posture.CLIMBING && fish.getY() > edge - 1.3)
+                climbed.add(fish);
+            else if (climbed.contains(fish) && fish.getY() > edge - 0.1 && fish.isInWater())
+                arrived.add(fish);
+        }));
+        helper.succeedWhen(() -> climbers.forEach(fish -> helper.assertTrue((fish == climbers.get(0) ? arrived : climbed).contains(fish) && fish.getHealth() == fish.getMaxHealth(),
+            fish.species().id() + (climbed.contains(fish) ? " has climbed" : " has not climbed") + " and is at " + helper.relativeVec(fish.position()) + " with " + fish.getHealth())));
+    }
+
+    /** Out of the water, but not onto the land: it holds on to the rock above the surface. */
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 1600)
+    public static void aClingfishSitsOnTheRockUntilItIsFrightened(GameTestHelper helper)
+    {
+        fill(helper);
+        for (int z = 6; z <= 14; z++)
+            for (int y = 2; y <= WATER + 1; y++)
+                helper.setBlock(new BlockPos(12, y, z), Blocks.STONE);
+        WildFish fish = (WildFish) add(helper.getLevel(), species("chilean_clingfish"), helper.absoluteVec(new Vec3(10.5, WATER - 0.5, 10.5)), 16.0);
+        // Its own goal waits for minutes before the first time.
+        fish.goalSelector.addGoal(0, new RockGoal(fish, 0));
+        int[] dry = {0};
+        helper.onEachTick(() ->
+        {
+            fish.setNoActionTime(0);
+            // Long enough to see that it neither slips nor suffocates.
+            if (fish.posture() == Posture.CLIMBING && !fish.isInWater() && ++dry[0] == 400)
+                fish.startle(fish.position().add(-1.0, 0.0, 0.0));
+        });
+        helper.succeedWhen(() -> helper.assertTrue(dry[0] >= 400 && fish.isInWater() && fish.getHealth() == fish.getMaxHealth(),
+            "It was dry for " + dry[0] + " ticks and is at " + helper.relativeVec(fish.position()) + " with " + fish.getHealth()));
+    }
+
+    @GameTest(templateNamespace = WaterWildlife.MOD_ID, template = BASIN, timeoutTicks = 400)
+    public static void aShysharkCurlsUpAndSwimsOn(GameTestHelper helper)
+    {
+        fill(helper);
+        WildAnimal shark = add(helper.getLevel(), species("puffadder_shyshark"), helper.absoluteVec(Vec3.atCenterOf(MIDDLE)), 50.0);
+        helper.startSequence().thenIdle(20).thenExecute(() -> shark.hurt(helper.getLevel().damageSources().generic(), 0.5F))
+            .thenWaitUntil(() -> helper.assertTrue(shark.posture() == Posture.CURLED, "It is " + shark.posture()))
+            .thenWaitUntil(() -> helper.assertTrue(shark.posture() == Posture.FREE, "It stays curled up")).thenSucceed();
     }
 
     /** Of twelve, one that never leaps would need a chance of one in 4000. The oars are heard before anyone is close. */

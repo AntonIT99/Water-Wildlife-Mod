@@ -60,16 +60,16 @@ OCTOPUSES = ["common_octopus", "giant_pacific_octopus", "greater_blue_ringed_oct
 OCTOPUS_COLOURS = {"common_octopus": ((158, 104, 64), (206, 160, 108), (76, 48, 36)), "giant_pacific_octopus": ((164, 62, 40), (216, 122, 88), (84, 28, 24)), "greater_blue_ringed_octopus": ((204, 164, 84), (44, 132, 220), (92, 64, 32)),
     "musky_octopus": ((160, 132, 100), (204, 180, 144), (62, 44, 34)), "atlantic_white_spotted_octopus": ((176, 58, 36), (238, 214, 196), (100, 28, 20))}
 # Nor these, which show their back and their claws and are cut into nothing.
-CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab", "spiny_spider_crab", "velvet_crab", "warty_crab", "flower_crab", "chinese_mitten_crab"]
+CRABS = ["blue_crab", "dungeness_crab", "edible_crab", "japanese_spider_crab", "red_king_crab", "shore_crab", "snow_crab", "spiny_spider_crab", "velvet_crab", "warty_crab", "flower_crab", "chinese_mitten_crab", "southern_king_crab"]
 # These are protected: nothing is left of a dead one, so its picture only serves the guide.
-TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle"]
+TURTLES = ["hawksbill_turtle", "loggerhead_turtle", "green_sea_turtle", "european_pond_turtle", "leatherback_turtle", "chinese_softshell_turtle", "african_softshell_turtle", "alligator_snapping_turtle", "pig_nosed_turtle", "arrau_turtle", "central_american_river_turtle"]
 NEWTS = ["alpine_newt", "chinese_giant_salamander", "hellbender", "olm", "great_crested_newt", "rough_skinned_newt"]
 # Spared like the turtles.
-SEA_SNAKES = ["yellow_bellied_sea_snake", "yellow_lipped_sea_krait"]
+SEA_SNAKES = ["yellow_bellied_sea_snake", "yellow_lipped_sea_krait", "lake_taal_snake"]
 # Fish that kill whoever eats them, so nobody should take them for food.
 POISONOUS = ["silver_cheeked_toadfish"]
 # Protected too, and drawn upright.
-SEAHORSES = ["long_snouted_seahorse"]
+SEAHORSES = ["long_snouted_seahorse", "knysna_seahorse"]
 # No fish either, and cut into nothing.
 CUTTLEFISHES = ["common_cuttlefish", "giant_cuttlefish"]
 SQUIDS = ["european_squid", "giant_squid", "humboldt_squid", "colossal_squid", "bigfin_reef_squid"]
@@ -80,13 +80,13 @@ SEA_SLUGS = ["blue_sea_dragon"]
 # The end of a tail like a whip is cut off, or the animal itself would be tiny: the share of the picture that stays.
 WHIP_TAILS = {"common_eagle_ray": 0.58}
 LONG_TAILED_CRUSTACEANS = ["european_lobster", "european_spiny_lobster", "mediterranean_slipper_lobster", "noble_crayfish", "norway_lobster", "common_prawn", "antarctic_krill",
-    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp", "spiny_squat_lobster", "spot_tail_mantis_shrimp", "painted_spiny_lobster", "giant_river_prawn", "cherry_shrimp"]
-CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber", "blue_starfish", "long_spined_sea_urchin"]
+    "banded_coral_shrimp", "brown_shrimp", "giant_tiger_prawn", "harlequin_shrimp", "peacock_mantis_shrimp", "skunk_cleaner_shrimp", "spiny_squat_lobster", "spot_tail_mantis_shrimp", "painted_spiny_lobster", "giant_river_prawn", "cherry_shrimp", "juan_fernandez_lobster"]
+CREEPERS = ["antarctic_sea_star", "antarctic_sea_urchin", "crown_of_thorns_starfish", "giant_antarctic_sea_spider", "purple_sea_urchin", "red_sea_urchin", "red_starfish", "tubular_sea_cucumber", "blue_starfish", "long_spined_sea_urchin", "helianthus_sun_star"]
 CRAWLERS = ["atlantic_horseshoe_crab", "common_hermit_crab", "giant_isopod", "great_red_hermit_crab"]
 SCALLOPS = ["great_scallop"]
-SNAILS = ["common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet"]
+SNAILS = ["common_whelk", "geographic_cone_snail", "queen_conch", "tritons_trumpet", "chilean_abalone"]
 # Tonnes of protected animal. Nobody gets anything for killing one, as FishBiology.isSpared says.
-GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
+GIANTS = ["amazon_river_dolphin", "basking_shark", "beluga_whale", "blue_whale", "bottlenose_dolphin", "commersons_dolphin", "ganges_river_dolphin", "harbour_porpoise", "humpback_whale", "indian_ocean_humpback_dolphin", "megamouth_shark", "narwhal", "orca", "sperm_whale", "west_indian_manatee", "whale_shark"]
 # These give no meat, are drawn upright and are translucent. The last three are none, but drift like them.
 JELLYFISHES = ["australian_box_jellyfish", "barrel_jellyfish", "compass_jellyfish", "fried_egg_jellyfish", "irukandji_jellyfish", "lions_mane_jellyfish", "mauve_stinger", "moon_jellyfish", "portuguese_man_o_war", "melon_comb_jelly", "pyrosome", "sea_angel", "spotted_jelly", "nomuras_jellyfish"]
 

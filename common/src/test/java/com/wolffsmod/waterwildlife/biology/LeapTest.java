@@ -31,6 +31,15 @@ class LeapTest
         assertEquals(1.4, launch.forward() * (0.35 / launch.up() + launch.up() / Leap.GRAVITY), 0.001);
     }
 
+    /** What holds on to the rock is not limited by its own length, unlike what leaps. */
+    @Test
+    void climbersGetHigherThanLeapers()
+    {
+        assertTrue(Species.SIRAJO_GOBY.climb().holdsOn() && Species.WATERFALL_CLIMBING_CAVE_FISH.climb().holdsOn() && !Species.BROWN_TROUT.climb().holdsOn());
+        assertEquals(Species.SIRAJO_GOBY.climb().greatestHeight(), Species.SIRAJO_GOBY.climb().reach(0.02), 0.001);
+        assertTrue(Species.SIRAJO_GOBY.climb().reach(0.09) > Species.RAINBOW_TROUT.climb().reach(1.2));
+    }
+
     private static double highest(double length)
     {
         FishBiology carp = Species.SILVER_CARP;

@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.entity.ai;
 
+import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.entity.WildFish;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,8 +28,6 @@ import net.minecraft.world.phys.Vec3;
 public record Waterfall(Vec3 foot, Vec3 edge, Vec3 pool, double below, double above)
 {
     private static final int RADIUS = 8;
-    /** In blocks. No fish of ours gets higher. */
-    private static final int HIGHEST = 3;
     /** How far above the edge it has to come. */
     private static final double CLEARANCE = 0.15;
     private static final double START_DEPTH = 0.35;
@@ -47,10 +46,25 @@ public record Waterfall(Vec3 foot, Vec3 edge, Vec3 pool, double below, double ab
         return place.y > this.edge.y - 0.1 && this.pool.subtract(place).horizontalDistanceSqr() < this.pool.subtract(this.edge).horizontalDistanceSqr();
     }
 
-    /** Any one near the fish that it is able to leap up, or null. In most waters nothing flows on top of the surface, and the search ends at the first look. */
-    @Nullable
-    static Waterfall find(WildFish fish, double reach)
+    /** Whether there is rock behind all of the falling water, so that one can climb it. */
+    private boolean isSheer(Level level)
     {
+        Vec3 way = this.pool.subtract(this.edge);
+        Direction ahead = Direction.getNearest(way.x, 0.0, way.z);
+        BlockPos rock = BlockPos.containing(this.edge.add(way.normalize().scale(0.5)).subtract(0.0, 0.5, 0.0));
+        for (; rock.getY() >= Mth.floor(this.foot.y); rock = rock.below())
+        {
+            if (!RockWall.holds(level, rock, ahead))
+                return false;
+        }
+        return true;
+    }
+
+    /** Any one near the fish that it is able to get up, or null. In most waters nothing flows on top of the surface, and the search ends at the first look. */
+    @Nullable
+    static Waterfall find(WildFish fish, Climb climb)
+    {
+        double reach = climb.reach(fish.lengthInBlocks());
         Level level = fish.level();
         Vec3 surface = AirGoal.surfaceAbove(level, fish.position());
         if (surface == null)
@@ -68,8 +82,8 @@ public record Waterfall(Vec3 foot, Vec3 edge, Vec3 pool, double below, double ab
                     continue;
                 for (Direction way : Direction.Plane.HORIZONTAL)
                 {
-                    Waterfall fall = at(level, pos.below(), way);
-                    if (fall != null && fall.height() <= reach && fish.getRandom().nextInt(++amount) == 0)
+                    Waterfall fall = at(level, pos.below(), way, (int) reach);
+                    if (fall != null && fall.height() <= reach && (!climb.holdsOn() || fall.isSheer(level)) && fish.getRandom().nextInt(++amount) == 0)
                         found = fall;
                 }
             }
@@ -77,16 +91,16 @@ public record Waterfall(Vec3 foot, Vec3 edge, Vec3 pool, double below, double ab
         return found;
     }
 
-    /** The one that comes down on this block of water from the block's side in this direction, or null. */
+    /** The one that comes down on this block of water from the block's side in this direction and is no higher than this many blocks, or null. */
     @Nullable
-    private static Waterfall at(Level level, BlockPos bottom, Direction way)
+    private static Waterfall at(Level level, BlockPos bottom, Direction way, int highest)
     {
         int height = 1;
-        while (height <= HIGHEST && OpenWater.isWater(level, bottom.above(height + 1)))
+        while (height <= highest && OpenWater.isWater(level, bottom.above(height + 1)))
             height++;
         BlockPos before = bottom.relative(way.getOpposite());
         BlockPos behind = bottom.relative(way).above(height);
-        if (height > HIGHEST || !level.getBlockState(bottom.above(height + 1)).isAir() || !OpenWater.isWater(level, bottom) || !OpenWater.isWater(level, before) || !OpenWater.isWater(level, behind)
+        if (height > highest || !level.getBlockState(bottom.above(height + 1)).isAir() || !OpenWater.isWater(level, bottom) || !OpenWater.isWater(level, before) || !OpenWater.isWater(level, behind)
             || OpenWater.isWater(level, behind.below()) || !level.getBlockState(behind.above()).isAir())
             return null;
         for (int i = 1; i <= height + 1; i++)

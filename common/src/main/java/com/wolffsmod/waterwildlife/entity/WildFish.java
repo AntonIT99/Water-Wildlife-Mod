@@ -22,6 +22,7 @@ import com.wolffsmod.waterwildlife.entity.ai.ClingGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CourtGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CrawlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.CruiseGoal;
+import com.wolffsmod.waterwildlife.entity.ai.CurlGoal;
 import com.wolffsmod.waterwildlife.entity.ai.DefendGoal;
 import com.wolffsmod.waterwildlife.entity.ai.EelGoal;
 import com.wolffsmod.waterwildlife.entity.ai.EscortGoal;
@@ -38,6 +39,8 @@ import com.wolffsmod.waterwildlife.entity.ai.PoseGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RestGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ReturnGoal;
 import com.wolffsmod.waterwildlife.entity.ai.RoamGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RockGoal;
+import com.wolffsmod.waterwildlife.entity.ai.RockWall;
 import com.wolffsmod.waterwildlife.entity.ai.RoveGoal;
 import com.wolffsmod.waterwildlife.entity.ai.ShoalGoal;
 import com.wolffsmod.waterwildlife.entity.ai.SieveGoal;
@@ -71,6 +74,8 @@ public abstract class WildFish extends WildAnimal
 {
     /** Part of the fleeing speed that a fast start reaches in its first moment. */
     private static final double DASH = 0.7;
+    /** How much longer its way is than the straight line. An estimate. */
+    private static final double DETOURS = 2.0;
     /** Share of its speed a fish keeps each tick. The rest is what its fins have to make up for. */
     private static final double GLIDE = 0.9;
     /** It takes an octopus or a cuttlefish a while to have ink again. */
@@ -83,6 +88,8 @@ public abstract class WildFish extends WildAnimal
     private static final double BALL = 0.82;
     /** How long it takes to calm down once the danger is over. */
     private static final int LONGEST_INFLATED = 100;
+    /** Diameter of one that has curled up, as a share of its length. */
+    private static final double RING = 0.4;
     private static final double INFLATED_SPEED = 0.35;
     /** Slower than this, in body lengths per second, a turtle on land is seen as resting. */
     private static final float CRAWLING = 0.08F;
@@ -118,6 +125,9 @@ public abstract class WildFish extends WildAnimal
     /** Null for a species that does not leap. */
     @Nullable
     private final Leaping leaping;
+    /** Null for a species that climbs no rock. */
+    @Nullable
+    private final Climbing climbing;
     /** Null for a species that holds on to nothing. */
     @Nullable
     private final Grip grip;
@@ -133,7 +143,8 @@ public abstract class WildFish extends WildAnimal
     {
         super(type, level);
         this.moveControl = new FishMoveControl(this);
-        this.leaping = biology().leap() == null && biology().climb() == null ? null : new Leaping(this, biology().leap());
+        this.leaping = biology().leap() == null && (biology().climb() == null || biology().climb().holdsOn()) ? null : new Leaping(this, biology().leap());
+        this.climbing = biology().ashore() == Ashore.CLINGING || biology().climb() != null && biology().climb().holdsOn() ? new Climbing(this) : null;
         this.grip = biology().cling() == null ? null : new Grip(this, biology().cling());
         // A fish looks where it swims. Vanilla's look control would level its pitch every tick.
         this.lookControl = new LookControl(this)
@@ -149,7 +160,7 @@ public abstract class WildFish extends WildAnimal
     {
         // Before flight, which it otherwise would not interrupt.
         if (biology().defence() != Defence.NONE)
-            this.goalSelector.addGoal(-1, new DefendGoal(this));
+            this.goalSelector.addGoal(-1, biology().defence() == Defence.CURLS ? new CurlGoal(this) : new DefendGoal(this));
         // Only for those that ever do so, as each goal is asked again and again.
         if (takesPartIn(WaterEvent.BAIT_BALL) && species().habitat().guild() == Guild.SMALL_FISH)
             this.goalSelector.addGoal(-1, new BallGoal(this));
@@ -157,7 +168,7 @@ public abstract class WildFish extends WildAnimal
         if (biology().body().walksOnLand())
             this.goalSelector.addGoal(0, new ReturnGoal(this));
         if (biology().ashore() != Ashore.NEVER)
-            this.goalSelector.addGoal(2, new AshoreGoal(this, biology().ashore()));
+            this.goalSelector.addGoal(2, biology().ashore() == Ashore.CLINGING ? new RockGoal(this) : new AshoreGoal(this, biology().ashore()));
         this.goalSelector.addGoal(1, new BaitGoal(this));
         if (breathesAir())
             this.goalSelector.addGoal(1, isWhale() ? new BlowGoal(this) : new AirGoal(this));
@@ -353,6 +364,24 @@ public abstract class WildFish extends WildAnimal
         return this.leaping != null && this.leaping.climb(fall, climb);
     }
 
+    /** Starts to climb up behind the water that falls here, at so many of its lengths per second. */
+    public boolean climb(Waterfall fall, double pace)
+    {
+        return this.climbing != null && this.climbing.start(fall, pace * lengthInBlocks() / TICKS_PER_SECOND);
+    }
+
+    /** Starts to climb up this rock until it is out of the water. It stays there until it lets go. */
+    public boolean climb(RockWall rock, double pace)
+    {
+        return this.climbing != null && this.climbing.start(rock, pace * lengthInBlocks() / TICKS_PER_SECOND);
+    }
+
+    public void letGo()
+    {
+        if (this.climbing != null)
+            this.climbing.stop();
+    }
+
     @Override
     public void hold()
     {
@@ -360,6 +389,7 @@ public abstract class WildFish extends WildAnimal
             leaveShoal();
         if (this.leaping != null)
             this.leaping.stop();
+        letGo();
         this.momentum = Vec3.ZERO;
         super.hold();
     }
@@ -451,6 +481,12 @@ public abstract class WildFish extends WildAnimal
             getNavigation().moveTo(place.x, place.y, place.z, speed);
     }
 
+    /** How long it may take to a place so far away, detours included, in ticks. The smallest need minutes for a few blocks. */
+    public int ticksFor(double blocks, double speed)
+    {
+        return Mth.ceil(DETOURS * TICKS_PER_SECOND * blocks / (speed * biology().cruiseSpeed() * lengthInBlocks()));
+    }
+
     @Override
     public void halt()
     {
@@ -484,12 +520,14 @@ public abstract class WildFish extends WildAnimal
         }
         else if (isEffectiveAi() && this.leaping != null && this.leaping.isUnderWay())
             this.momentum = this.leaping.move();
+        else if (isEffectiveAi() && this.climbing != null && this.climbing.isUnderWay())
+            this.momentum = this.climbing.move();
         else if (isEffectiveAi() && isInWater())
         {
             float yaw = getYRot() * Mth.DEG_TO_RAD;
             Vec3 push = new Vec3(-Mth.sin(yaw) * input.z, input.y, Mth.cos(yaw) * input.z).scale(getSpeed());
             this.momentum = this.momentum.scale(GLIDE).add(push);
-            double weight = walksOverGround() && !this.verticalCollision ? WEIGHT : 0.0;
+            double weight = (walksOverGround() || posture() == Posture.CURLED) && !this.verticalCollision ? WEIGHT : 0.0;
             move(MoverType.SELF, getDeltaMovement().add(this.momentum).add(0.0, -weight, 0.0));
             setDeltaMovement(getDeltaMovement().scale(GLIDE));
         }
@@ -517,10 +555,17 @@ public abstract class WildFish extends WildAnimal
     @Override
     protected void handleAirSupply(int air)
     {
-        if (biology().body().walksOnLand() || biology().body().hasLungs())
+        if (biology().body().walksOnLand() || biology().body().hasLungs() || posture() == Posture.CLIMBING)
             setAirSupply(getMaxAirSupply());
         else
             super.handleAirSupply(air);
+    }
+
+    /** One that clings to a wall is nearer to it than the square box it has elsewhere allows. */
+    @Override
+    public boolean isInWall()
+    {
+        return posture() != Posture.CLIMBING && super.isInWall();
     }
 
     @Override
@@ -558,6 +603,10 @@ public abstract class WildFish extends WildAnimal
             double across = 1.2 * LEANS_OUT * lengthInBlocks();
             return AABB.ofSize(middle.add(0.0, 0.5 * STANDS_OUT * lengthInBlocks(), 0.0), across, STANDS_OUT * lengthInBlocks(), across);
         }
+        if (posture == Posture.CURLED)
+            return AABB.ofSize(position().add(0.0, 0.5 * getBbHeight(), 0.0), RING * lengthInBlocks(), getBbHeight(), RING * lengthInBlocks());
+        if (posture == Posture.CLIMBING)
+            return AABB.ofSize(position().add(0.0, 0.5 * getBbHeight(), 0.0), biology().bodyWidth() * lengthInBlocks(), bodyLength(), biology().bodyWidth() * lengthInBlocks());
         AABB whole = super.outline();
         return posture == Posture.BURIED ? whole.setMaxY(whole.minY + LOOKS_OUT * whole.getYsize()) : whole;
     }
@@ -574,6 +623,8 @@ public abstract class WildFish extends WildAnimal
                 : "swim";
         else if (posture() == Posture.LEAPING)
             movement = "dart";
+        else if (posture() == Posture.CLIMBING)
+            movement = "climb";
         else if (!isInWater())
             movement = !biology().body().walksOnLand() ? "flop" : visibleSpeed() > CRAWLING ? "crawl" : "rest";
         else if (isHoldingOn())
@@ -587,6 +638,7 @@ public abstract class WildFish extends WildAnimal
                 case JETTING -> "jet";
                 case BURIED -> "buried";
                 case HOLDING -> "hold";
+                case CURLED -> "curl";
                 default -> "puffed";
             };
         else if (visibleSpeed() > biology().cruiseSpeed() * 3.0)

@@ -8,5 +8,7 @@ public enum Defence
     /** Bites once and flees. */
     BITES,
     /** Shows by its posture that it is about to bite, and does so only if that does not help. */
-    WARNS
+    WARNS,
+    /** Harms nobody, but curls into a ring with its tail over its eyes. */
+    CURLS
 }

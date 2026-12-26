@@ -654,6 +654,58 @@
 | Semutundu, *Bagrus docmak* | Lakes, rivers and swamps of tropical Africa | 20–100 cm, rarely to 127, mostly around 60 | Alone; hunts fish at night |
 | Lake Tanganyika sardine, *Limnothrissa miodon* | Lakes of East Africa | 5–17 cm, mostly around 11 | Shoals of up to 60 in open water, day and night |
 | Lake Malawi sardine, *Engraulicypris sardella* | Lakes of East Africa, also rivers | 4–13 cm, mostly around 9.5 | Shoals of up to 60 near the surface, day and night |
+| Banded Tetra, *Astyanax aeneus* | Rivers, swamps and pools of Central America | 3–12 cm, mostly around 7 | Shoals of 6–40 by day |
+| Green Swordtail, *Xiphophorus hellerii* | Weedy streams from Mexico to Honduras | 2.5–12 cm, rarely to 16, mostly around 7 | Groups of 4–12 by day; only males have the sword |
+| Pacific Four-eyed Fish, *Anableps dowei* | Mangroves, river mouths and coasts of Pacific Central America, at the surface | 5–34 cm, mostly around 18 | Groups of 4–12 by day |
+| Firemouth Cichlid, *Thorichthys meeki* | Slow rivers and lakes of Yucatán, Belize and Guatemala | 3–17 cm, mostly around 10 | Pairs and groups of up to five by day |
+| Convict Cichlid, *Amatitlania nigrofasciata* | Stony streams and lakes from Guatemala to Panama | 2.5–12 cm, mostly around 7 | Pairs and groups of up to six by day; females have an orange belly |
+| Midas Cichlid, *Amphilophus citrinellus* | Lakes of Nicaragua and Costa Rica, near rocks | 5–24 cm, mostly around 18 | Alone or up to four by day; one in ten is golden |
+| Jaguar Cichlid, *Parachromis managuensis* | Lakes and slow rivers from Honduras to Costa Rica | 8–50 cm, rarely to 63, mostly around 28 | Alone or in pairs; hunts fish by day |
+| Tropical Gar, *Atractosteus tropicus* | Swamps and slow rivers from Mexico to Costa Rica | 30–125 cm, mostly around 75 | Alone or up to three; lies in wait for fish |
+| Machaca, *Brycon guatemalensis* | Rivers and lakes from southern Mexico to Panama | 10–59 cm, mostly around 32 | Groups of 2–6 by day |
+| Central American River Turtle, *Dermatemys mawii* | Rivers and lakes of southern Mexico, Belize and Guatemala | Shell 15–52 cm, rarely to 60, mostly around 42 | Alone; grazes at night. Males have a yellowish head |
+| Mexican Blind Brotula, *Typhliasina pearsei* | Flooded caves of Yucatán | 3–10 cm, mostly around 7 | Alone; blind |
+| Cuban Cichlid, *Nandopsis tetracanthus* | Rivers and lakes of Cuba, among plants | 4–20 cm, mostly around 15 | Alone or in pairs; hunts small fish by day |
+| Sirajo Goby, *Sicydium plumieri* | Mountain streams of the Caribbean islands | 2.5–11 cm, mostly around 7 | Alone or up to four; climbs waterfalls. Males are orange with dark blue fins |
+| Southern Platyfish, *Xiphophorus maculatus* | Weedy ponds and swamps from Mexico to Belize | 1.5–6 cm, mostly around 3.5 | Groups of 5–14 by day |
+| Wolf Cichlid, *Parachromis dovii* | Lakes and rivers from Honduras to Costa Rica | 10–60 cm, rarely to 72, mostly around 38 | Alone or in pairs; hunts fish by day. Females are yellow |
+| Cuban Gar, *Atractosteus tristoechus* | Swamps and lakes of western Cuba | 35–150 cm, rarely to 200, mostly around 95 | Alone or in pairs; lies in wait for fish |
+| Filespine Chulin, *Rhamdia laticauda* | Mountain brooks and rivers from Mexico to Panama, also in caves | 5–29 cm, mostly around 16 | Alone or in pairs at night |
+| Corvina Drum, *Cilus gilberti* | Sandy coasts from Peru to southern Chile | 18–80 cm, rarely to 92, mostly around 50 | Alone or up to four; hunts fish and crabs |
+| Argentine Hake, *Merluccius hubbsi* | Seas off Argentina and Uruguay | 15–75 cm, rarely to 95, mostly around 45 | Groups of 2–5; rises at night to hunt |
+| Fuegian Sprat, *Sprattus fuegensis* | Coasts and seas of Patagonia and the Falkland Islands | 5–18 cm, mostly around 13 | Shoals of 10–60 by day |
+| Plownose Chimaera, *Callorhinchus callorynchus* | Sand and mud from Peru around Cape Horn to Brazil | 25–89 cm, mostly around 65 | Alone or up to three near the bottom; has a venomous spine |
+| Chilean Clingfish, *Sicyases sanguineus* | Rocks in the surf from Peru to southern Chile | 4–23 cm, rarely to 30, mostly around 15 | Alone or up to three; clings to rock above the water |
+| Commerson's Dolphin, *Cephalorhynchus commersonii* | Coasts of Patagonia, Tierra del Fuego and the Falkland Islands | 90–150 cm, mostly around 135 | Groups of 2–4; leaps |
+| Southern King Crab, *Lithodes santolla* | Cold seas from Chile around Cape Horn to Argentina | Shell 5–19 cm, mostly around 12 | Alone or up to four |
+| Juan Fernández Lobster, *Jasus frontalis* | Rocks around the Juan Fernández Islands off Chile | 10–48 cm, mostly around 30 | Alone or up to three; comes out at night |
+| Red Cusk-eel, *Genypterus chilensis* | Rocky seabed off Peru and Chile | 25–130 cm, rarely to 150, mostly around 80 | Alone; hunts at night |
+| Chilean Abalone, *Concholepas concholepas* | Rocks from Peru to Cape Horn | Shell 2–15 cm, mostly around 9 | Alone or up to three; eats mussels |
+| Patagonian Blennie, *Eleginops maclovinus* | Coasts and river mouths of southern Chile, Argentina and the Falkland Islands | 10–75 cm, rarely to 90, mostly around 35 | Groups of 2–6 by day |
+| Redspotted Catshark, *Schroederichthys chilensis* | Rocks and kelp from Peru to southern Chile | 15–66 cm, mostly around 50 | Alone near the bottom at night |
+| South American Sun Star, *Heliaster helianthus* | Shallow rocks from Ecuador to Chile | 5–30 cm across, mostly around 18 | Alone or in pairs; eats mussels |
+| Glass Catfish, *Kryptopterus vitreolus* | Slow streams of Thailand | 2.5–8 cm, mostly around 6 | Groups of 5–14 by day; transparent |
+| Red-tailed Black Shark, *Epalzeorhynchos bicolor* | Rivers and flooded forest of Thailand | 3–13 cm, mostly around 10 | Alone; holds a territory |
+| Fire Eel, *Mastacembelus erythrotaenia* | Rivers and flooded plains from Thailand to Borneo | 12–80 cm, rarely to 100, mostly around 55 | Alone; buried by day |
+| Reticulated Hillstream Loach, *Sewellia lineolata* | Rapids of Vietnam and Laos | 2–6.5 cm, mostly around 5 | Groups of 2–5 on stones |
+| Waterfall-climbing Cave Fish, *Cryptotora thamicola* | Cave streams of northwestern Thailand | 1.5–4.7 cm, mostly around 3 | Alone or in pairs; blind, climbs waterfalls |
+| Lake Taal Snake, *Hydrophis semperi* | Lakes of the Philippines | 20–70 cm, mostly around 58 | Alone; hunts small fish. Venomous: bites whoever hurts or corners it |
+| Sawbwa Barb, *Sawbwa resplendens* | Weedy highland lakes of Myanmar | 1–3 cm, mostly around 2.5 | Shoals of 10–40 by day; males have a red head |
+| Freshwater Sardinella, *Sardinella tawilis* | Lakes of the Philippines | 4–17 cm, mostly around 10 | Shoals of 8–50 by day |
+| Siamese Tigerfish, *Datnioides pulcher* | Rivers and flooded forest of the Mekong | 8–40 cm, mostly around 28 | Alone or in pairs among branches; hunts fish |
+| Kissing Gourami, *Helostoma temminckii* | Weedy swamps and lakes from Thailand to Borneo | 4–30 cm, mostly around 17 | Groups of 2–6 by day; breathes air |
+| Tinfoil Barb, *Barbonymus schwanenfeldii* | Rivers and lakes from the Mekong to Borneo | 5–35 cm, mostly around 22 | Shoals of 4–10 by day |
+| Maldive Anemonefish, *Amphiprion nigripes* | Reefs of the Maldives and Sri Lanka | 2.5–11 cm, mostly around 7.5 | Groups of 2–5 in one place |
+| Yellowback Fusilier, *Caesio xanthonota* | Reefs from East Africa to Indonesia | 7–42 cm, mostly around 26 | Shoals of 8–40 by day |
+| Queen Coris, *Coris formosa* | Reefs from the Red Sea to Natal and Sri Lanka | 5–60 cm, mostly around 32 | Alone by day; young, females and males look quite different |
+| Indian Ocean Humpback Dolphin, *Sousa plumbea* | Shallow coasts from South Africa over the Red Sea to India | 150–280 cm, mostly around 240 | Groups of 2–5 |
+| Puffadder Shyshark, *Haploblepharus edwardsii* | Sand and rock of the cool coast of South Africa | 12–60 cm, mostly around 45 | Alone or up to three at night; curls up when threatened |
+| Roman Seabream, *Chrysoblephus laticeps* | Rocky reefs of the cool coast of South Africa | 7–50 cm, mostly around 30 | Alone or up to four by day; stays in one place |
+| Red Steenbras, *Petrus rupestris* | Rocky reefs of South Africa | 18–140 cm, rarely to 200, mostly around 75 | Alone or in pairs; hunts by day. Young are silvery and yellow |
+| Gem Tang, *Zebrasoma gemmatum* | Deeper reefs from South Africa to Madagascar and Mauritius | 4–22 cm, mostly around 15 | Alone by day |
+| Short-tail Nurse Shark, *Pseudoginglymostoma brevicaudatum* | Reefs of East Africa and Madagascar | 20–75 cm, mostly around 62 | Alone or in pairs near the bottom at night |
+| Knysna Seahorse, *Hippocampus capensis* | Weedy river mouths and bays of South Africa | 3–12 cm, mostly around 7 | Alone or in pairs, holding on to plants; males carry a pouch |
+| Pyjama Shark, *Poroderma africanum* | Rock and kelp of the cool coast of South Africa | 20–101 cm, mostly around 80 | Alone or in pairs at night; curls up when threatened |
 
 To add one, follow the project skill [`add-species`](../.claude/skills/add-species/SKILL.md), from research to the
 pictures in the game. In Claude Code: `/add-species pike`.

@@ -74,7 +74,7 @@ import java.util.List;
  * @param sieves
  *            whether it now and then swims with its mouth open to filter its food from the water
  * @param climb
- *            how high it leaps to get up a waterfall, or null if it does not
+ *            how it gets up a waterfall, or null if it does not
  * @param young
  *            what is known of the colours that only its young have, or null if they look like the others. Those are the texture of
  *            the species with "_young" added to its name
@@ -193,8 +193,15 @@ public record FishBiology(String scientificName, double modelLength, double typi
     /** The same animal, but one that leaps up waterfalls, at most so many times its length and so many metres high. */
     public FishBiology withClimb(double lengths, double greatestHeight)
     {
-        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves, new Climb(lengths, greatestHeight),
-            this.young);
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves,
+            Climb.leaping(lengths, greatestHeight), this.young);
+    }
+
+    /** The same animal, but one that climbs the rock behind waterfalls, so many of its lengths per second and at most so many metres high. */
+    public FishBiology withClimbing(double pace, double greatestHeight)
+    {
+        return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, this.sieves,
+            Climb.holdingOn(pace, greatestHeight), this.young);
     }
 
     /** The same animal, but with young in colours of their own up to a length in cm. One in so many wild ones is young, and at least so long. */

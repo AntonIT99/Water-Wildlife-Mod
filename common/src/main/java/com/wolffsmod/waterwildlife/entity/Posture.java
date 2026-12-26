@@ -24,11 +24,21 @@ public enum Posture
     /** Has its tail round a plant. */
     HOLDING,
     /** Has drawn back into the shell it carries. */
-    WITHDRAWN;
+    WITHDRAWN,
+    /** Is on its way up a wall of rock, or holds on to it out of the water. */
+    CLIMBING,
+    /** Lies curled into a ring. */
+    CURLED;
 
     public boolean isInBurrow()
     {
         return this == PEERING || this == HIDDEN;
+    }
+
+    /** Whether it follows a way that nothing else has a part in: neither its own fins nor a current or a push. */
+    public boolean isCarriedAlong()
+    {
+        return this == LEAPING || this == CLIMBING;
     }
 
     /** Whether it keeps to its spot, and neither a current nor a push moves it from there. */

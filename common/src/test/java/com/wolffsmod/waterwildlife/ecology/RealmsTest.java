@@ -130,7 +130,7 @@ class RealmsTest
             assertFalse(realms(x, WaterKind.SEA, 1.0).contains(Realm.ARCTIC));
             assertFalse(realms(x, WaterKind.SEA, 0.0).contains(Realm.MEDITERRANEAN));
             assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.WESTERN_PACIFIC));
-            assertFalse(realms(x, WaterKind.SEA, 0.5).contains(Realm.INDIAN_OCEAN));
+            assertFalse(realms(x, WaterKind.SEA, 0.3).contains(Realm.INDIAN_OCEAN));
             assertFalse(realms(x, WaterKind.SEA, 0.75).contains(Realm.SOUTHERN_SOUTH_AMERICA));
         }
     }
@@ -205,6 +205,32 @@ class RealmsTest
             }
             assertTrue(seas > 100, seas + " warm seas of " + realm);
         }
+    }
+
+    /** The regions added last borrowed from their neighbours until they had a shoal and a predator of their own. */
+    @Test
+    void youngerRegionsNeedNoFishOfOthers()
+    {
+        assertStandsAlone(Realm.CENTRAL_AMERICA, WaterKind.STILL, 0.95, "tropical_gar", "jaguar_cichlid", "wolf_cichlid", "cuban_cichlid");
+        assertStandsAlone(Realm.CENTRAL_AMERICA, WaterKind.RIVER, 0.95, "banded_tetra", "green_swordtail", "convict_cichlid");
+        assertStandsAlone(Realm.SOUTHEAST_ASIA, WaterKind.STILL, 0.95, "sawbwa_barb", "freshwater_sardinella", "tinfoil_barb", "kissing_gourami");
+        assertStandsAlone(Realm.SOUTHERN_SOUTH_AMERICA, WaterKind.SEA, 0.5, "argentine_hake", "fuegian_sprat", "corvina_drum");
+        assertStandsAlone(Realm.INDIAN_OCEAN, WaterKind.SEA, 0.5, "roman_seabream", "red_steenbras", "puffadder_shyshark");
+    }
+
+    private static void assertStandsAlone(Realm realm, WaterKind water, double temperature, String... own)
+    {
+        int found = 0;
+        for (int x = 0; x < 3000; x++)
+        {
+            Set<Realm> realms = realms(x, water, temperature);
+            if (realms.iterator().next() != realm)
+                continue;
+            assertEquals(Set.of(realm), realms);
+            Set<String> community = community(x, water, temperature);
+            found += List.of(own).stream().anyMatch(community::contains) ? 1 : 0;
+        }
+        assertTrue(found > 50, found + " waters of " + realm + " at " + temperature);
     }
 
     /** South America reaches from the tropics to Patagonia, and has fish of its own in each climate. */

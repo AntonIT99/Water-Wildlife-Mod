@@ -69,6 +69,10 @@ it can reach, swims there and tries up to six times. A step of one block is easy
 and larger trout, one of three only for large rainbow trout, and brook trout stay below two. There has to be a block of air above
 the upper water. Kept fish do it too if both waters are one tank.
 
+`withClimbing` is for small fish that hold on to the rock instead (`entity/Climbing`): so many of their lengths per second, up to so many metres. They swim
+through the falling water to the rock behind it, turn their nose up and creep to the edge and over it. There has to be solid rock all the way. Whatever frightens
+them, or water that stops falling, makes them let go. The posture is `CLIMBING`, the movement `climb`, drawn as if the fish lay on level ground.
+
 ## The deep
 
 `swimLevel` says where between surface and bottom a species swims. `DEEP` ones stay as far below the surface as `highest` in their
@@ -140,6 +144,8 @@ sperm whale, takes nothing else.
 `withAshore` is for those that leave the water by themselves (`entity/ai/AshoreGoal`): `BASKING` by day in fair weather, `WET_NIGHTS` after dark in the rain,
 `RESTING` at any time, for about half of its life.
 They stay on the bank for one to four minutes, up to four blocks from the water, and go back at once if something frightens them. Those that somebody keeps stay in.
+`CLINGING` is for a fish that has no legs: it creeps up rock beside the water (`entity/ai/RockGoal`, `RockWall`) until its tail is out, holds on there for as long and
+lets itself drop. It needs rock that goes on for a block above the surface, not sand or earth, and does not suffocate meanwhile.
 The length of a `RAY` is the width of its disc; the tail comes on top of that. Hunters judge it by its weight, as they do crabs.
 
 ## Walking
@@ -215,6 +221,9 @@ corners it first, and bites at once only when it is hurt (`entity/ai/DefendGoal`
 it has no way out. Its movement is then `threat`; after two seconds it bites whoever is still within 2 blocks. Whoever backs off is left alone. After a bite it
 only flees for half a minute. How strong a bite is follows from its mass (`FishBiology.bite`), and the game adds the difficulty. Give a species a
 defence only if a source tells of it.
+
+With `CURLS` one does not harm anybody: cornered or hurt, it lies down on the bottom and curls into a ring with its tail over its eyes, too bulky to
+swallow (`entity/ai/CurlGoal`). The posture is `CURLED`, the movement `curl`.
 
 ## Hunting
 

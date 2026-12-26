@@ -667,6 +667,58 @@ machines: just vanilla waters that feel alive.
 | Semutundu, *Bagrus docmak* | Lakes and rivers of tropical Africa, at night | 20–127 cm |
 | Lake Tanganyika sardine, *Limnothrissa miodon* | Lakes of East Africa, in shoals | 5–17 cm |
 | Lake Malawi sardine, *Engraulicypris sardella* | Lakes of East Africa, in shoals near the surface | 4–13 cm |
+| Banded Tetra, *Astyanax aeneus* | Rivers, swamps and pools of Central America, in shoals | 3–12 cm |
+| Green Swordtail, *Xiphophorus hellerii* | Weedy streams from Mexico to Honduras; only males have the sword | 2.5–16 cm |
+| Pacific Four-eyed Fish, *Anableps dowei* | Mangroves and river mouths of Pacific Central America, at the surface | 5–34 cm |
+| Firemouth Cichlid, *Thorichthys meeki* | Slow rivers and lakes of Yucatán, Belize and Guatemala | 3–17 cm |
+| Convict Cichlid, *Amatitlania nigrofasciata* | Stony streams and lakes from Guatemala to Panama; females have an orange belly | 2.5–12 cm |
+| Midas Cichlid, *Amphilophus citrinellus* | Lakes of Nicaragua and Costa Rica, near rocks; some are golden | 5–24 cm |
+| Jaguar Cichlid, *Parachromis managuensis* | Lakes and slow rivers from Honduras to Costa Rica, hunts fish | 8–63 cm |
+| Tropical Gar, *Atractosteus tropicus* | Swamps and slow rivers from Mexico to Costa Rica, lies in wait for fish | 30–125 cm |
+| Machaca, *Brycon guatemalensis* | Rivers and lakes from southern Mexico to Panama | 10–59 cm |
+| Central American River Turtle, *Dermatemys mawii* | Rivers and lakes of southern Mexico, Belize and Guatemala | Shell of 15–60 cm |
+| Mexican Blind Brotula, *Typhliasina pearsei* | Flooded caves of Yucatán, blind | 3–10 cm |
+| Cuban Cichlid, *Nandopsis tetracanthus* | Rivers and lakes of Cuba, among plants | 4–20 cm |
+| Sirajo Goby, *Sicydium plumieri* | Mountain streams of the Caribbean islands; climbs waterfalls | 2.5–11 cm |
+| Southern Platyfish, *Xiphophorus maculatus* | Weedy ponds and swamps from Mexico to Belize | 1.5–6 cm |
+| Wolf Cichlid, *Parachromis dovii* | Lakes and rivers from Honduras to Costa Rica, hunts fish; females are yellow | 10–72 cm |
+| Cuban Gar, *Atractosteus tristoechus* | Swamps and lakes of western Cuba, lies in wait for fish | 35–200 cm |
+| Filespine Chulin, *Rhamdia laticauda* | Mountain brooks and rivers from Mexico to Panama, at night | 5–29 cm |
+| Corvina Drum, *Cilus gilberti* | Sandy coasts from Peru to southern Chile | 18–92 cm |
+| Argentine Hake, *Merluccius hubbsi* | Seas off Argentina and Uruguay, rises at night to hunt | 15–95 cm |
+| Fuegian Sprat, *Sprattus fuegensis* | Coasts and seas of Patagonia and the Falkland Islands, in shoals | 5–18 cm |
+| Plownose Chimaera, *Callorhinchus callorynchus* | Sand and mud from Peru around Cape Horn to Brazil; venomous spine | 25–89 cm |
+| Chilean Clingfish, *Sicyases sanguineus* | Rocks in the surf from Peru to southern Chile, also above the water | 4–30 cm |
+| Commerson's Dolphin, *Cephalorhynchus commersonii* | Coasts of Patagonia, Tierra del Fuego and the Falkland Islands | 90–150 cm |
+| Southern King Crab, *Lithodes santolla* | Cold seas from Chile around Cape Horn to Argentina | Shell of 5–19 cm |
+| Juan Fernández Lobster, *Jasus frontalis* | Rocks around the Juan Fernández Islands off Chile, at night | 10–48 cm |
+| Red Cusk-eel, *Genypterus chilensis* | Rocky seabed off Peru and Chile, at night | 25–150 cm |
+| Chilean Abalone, *Concholepas concholepas* | Rocks from Peru to Cape Horn | Shell of 2–15 cm |
+| Patagonian Blennie, *Eleginops maclovinus* | Coasts and river mouths of southern Chile and Argentina | 10–90 cm |
+| Redspotted Catshark, *Schroederichthys chilensis* | Rocks and kelp from Peru to southern Chile, at night | 15–66 cm |
+| South American Sun Star, *Heliaster helianthus* | Shallow rocks from Ecuador to Chile | 5–30 cm across |
+| Glass Catfish, *Kryptopterus vitreolus* | Slow streams of Thailand, transparent | 2.5–8 cm |
+| Red-tailed Black Shark, *Epalzeorhynchos bicolor* | Rivers and flooded forest of Thailand | 3–13 cm |
+| Fire Eel, *Mastacembelus erythrotaenia* | Rivers and flooded plains from Thailand to Borneo | 12–100 cm |
+| Reticulated Hillstream Loach, *Sewellia lineolata* | Rapids of Vietnam and Laos, on stones | 2–6.5 cm |
+| Waterfall-climbing Cave Fish, *Cryptotora thamicola* | Cave streams of northwestern Thailand; blind, climbs waterfalls | 1.5–4.7 cm |
+| Lake Taal Snake, *Hydrophis semperi* | Lakes of the Philippines; venomous | 20–70 cm |
+| Sawbwa Barb, *Sawbwa resplendens* | Weedy highland lakes of Myanmar, in shoals; males have a red head | 1–3 cm |
+| Freshwater Sardinella, *Sardinella tawilis* | Lakes of the Philippines, in shoals | 4–17 cm |
+| Siamese Tigerfish, *Datnioides pulcher* | Rivers and flooded forest of the Mekong, hunts fish | 8–40 cm |
+| Kissing Gourami, *Helostoma temminckii* | Weedy swamps and lakes from Thailand to Borneo | 4–30 cm |
+| Tinfoil Barb, *Barbonymus schwanenfeldii* | Rivers and lakes from the Mekong to Borneo, in shoals | 5–35 cm |
+| Maldive Anemonefish, *Amphiprion nigripes* | Reefs of the Maldives and Sri Lanka, in one place | 2.5–11 cm |
+| Yellowback Fusilier, *Caesio xanthonota* | Reefs from East Africa to Indonesia, in shoals | 7–42 cm |
+| Queen Coris, *Coris formosa* | Reefs from the Red Sea to Natal and Sri Lanka; young, females and males look quite different | 5–60 cm |
+| Indian Ocean Humpback Dolphin, *Sousa plumbea* | Shallow coasts from South Africa over the Red Sea to India | 150–280 cm |
+| Puffadder Shyshark, *Haploblepharus edwardsii* | Cool coast of South Africa; curls up when threatened | 12–60 cm |
+| Roman Seabream, *Chrysoblephus laticeps* | Rocky reefs of the cool coast of South Africa | 7–50 cm |
+| Red Steenbras, *Petrus rupestris* | Rocky reefs of South Africa, hunts by day | 18–200 cm |
+| Gem Tang, *Zebrasoma gemmatum* | Deeper reefs from South Africa to Madagascar and Mauritius | 4–22 cm |
+| Short-tail Nurse Shark, *Pseudoginglymostoma brevicaudatum* | Reefs of East Africa and Madagascar, on the bottom | 20–75 cm |
+| Knysna Seahorse, *Hippocampus capensis* | Weedy river mouths and bays of South Africa, holding on to plants | 3–12 cm |
+| Pyjama Shark, *Poroderma africanum* | Rock and kelp of the cool coast of South Africa; curls up when threatened | 20–101 cm |
 
 More are on the way.
 

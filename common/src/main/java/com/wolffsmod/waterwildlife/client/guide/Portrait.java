@@ -42,7 +42,7 @@ final class Portrait
     /** That then takes up so much of the page, as a multiple of the width of its shell. */
     private static final double CRAB_HEIGHT = 1.3;
     /** The same for those that stand high on their legs, or hold very long claws ahead. */
-    private static final Map<String, Double> TALL_CRABS = Map.of("Paralithodes camtschaticus", 1.8, "Macrocheira kaempferi", 2.3, "Maja brachydactyla", 1.8);
+    private static final Map<String, Double> TALL_CRABS = Map.of("Paralithodes camtschaticus", 1.8, "Lithodes santolla", 1.9, "Macrocheira kaempferi", 2.3, "Maja brachydactyla", 1.8);
     private static final double SEA_SPIDER_HEIGHT = 0.72;
     /** Its shell is best seen a little from above, which makes it look this high, as a share of the shell's length. */
     private static final float TIP_OF_TURTLE = 30.0F;
@@ -60,8 +60,8 @@ final class Portrait
     /** The same for a fin that rises as high in both sexes. */
     private static final Map<String, Double> CRESTS = Map.of("Gobius niger", 0.45);
     /** The same for antennae so long that they would lie over the text of the other page. */
-    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Panulirus versicolor", 0.8, "Nephrops norvegicus", 0.5, "Stenopus hispidus", 0.4, "Macrobrachium rosenbergii",
-        0.2);
+    private static final Map<String, Double> ANTENNAE = Map.of("Palinurus elephas", 0.8, "Panulirus versicolor", 0.8, "Jasus frontalis", 0.7, "Kryptopterus vitreolus", 0.25, "Nephrops norvegicus",
+        0.5, "Stenopus hispidus", 0.4, "Macrobrachium rosenbergii", 0.2);
     /** The span of a crab, squat lobster or octopus whose legs, claws or arms reach out much further than those of others, as a multiple of its length. */
     private static final Map<String, Double> LONG_LEGS = Map.of("Chionoecetes opilio", 5.3, "Maja brachydactyla", 3.6, "Galathea strigosa", 2.1, "Eledone moschata", 1.0, "Callistoctopus macropus",
         0.9);
