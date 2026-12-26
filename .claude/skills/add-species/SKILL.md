@@ -157,9 +157,9 @@ Some animals need movements beyond the usual ones, which `WildFish` plays by the
   1.0 lengths per second), `threat` and `flop` (held by a hunter), feet at y = 0. No `swim`, `dart` or `gape`. Add the name to `WALKERS` in
   `PlaybackTest` and, for a crab, to `CRABS` in `tools/items.py`.
 - `BodyPlan.TURTLE`: `crawl` and `rest` on the ground, y = 0, instead of `flop`. Add the name to `ON_LEGS` in `PlaybackTest` and to `TURTLES` in
-  `tools/items.py`. Tell the agent that the length is that of the shell alone. A `NEWT` needs the same (`NEWTS`), as does a `CRAYFISH`, with `jet` besides and
+  `tools/items.py`. Tell the agent that the length is that of the shell alone. A `NEWT` needs the same (`NEWTS`), as does a `CRAYFISH`, with `jet` (root turned by 180°, tail ahead) besides and
   without `gape` (`LONG_TAILED_CRUSTACEANS`). `withAshore` says when one leaves the water by itself.
-- `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` beyond the usual ones. `BodyPlan.SAND_PRAWN`: `buried` besides (y = 0 is the ground, at some 70 % of the height of the body).
+- `BodyPlan.PRAWN`: `crawl`, `rest` and `jet` (turned round as well) beyond the usual ones. `BodyPlan.SAND_PRAWN`: `buried` besides (y = 0 is the ground, at some 70 % of the height of the body).
 - `BodyPlan.SWIMMING_CRAB` with `SwimStyle.CRAWLING`: a fish, not a `WildWalker`, measured by the width of its shell. `crawl`, `swim` and `dart` turn the root by 90°, so that one side
   leads; `idle`, `rest`, `threat` and `flop` look ahead. It goes into `CRABS`. `BodyPlan.SQUID`: as a cuttlefish, without `rest` and `buried` (`SQUIDS`).
 - `BodyPlan.STARFISH`, `URCHIN` and `SEA_CUCUMBER`, with `base = "WildWalker"`: only `idle` (`CREEPERS`). A `SEA_SPIDER`, measured by the span of its legs, needs `walk` too, drawn for its cruise speed.

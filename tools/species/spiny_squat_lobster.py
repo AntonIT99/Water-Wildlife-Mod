@@ -1089,6 +1089,8 @@ def animations():
         return pose_at
     clips["dart"] = make_clip(DART_TIME, 40, beating(2, 0.85, 0.120))
     clips["jet"] = make_clip(1.0, 60, beating(3, 1.0, 0.150))
+    # It flees with its tail ahead, while the game moves it to where its head would point.
+    clips["jet"].hold("root", "rotation", (0, 180, 0))
     return clips
 
 

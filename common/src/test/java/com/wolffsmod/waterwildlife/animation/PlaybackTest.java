@@ -177,6 +177,24 @@ class PlaybackTest
         }
     }
 
+    /** The game moves every animal to where its head would point, so whatever flees with its tail ahead has to be turned round by the movement itself. */
+    @ParameterizedTest
+    @MethodSource("com.wolffsmod.waterwildlife.SpeciesFiles#names")
+    void whateverShootsAwayBackwardsIsTurnedRound(String species) throws IOException
+    {
+        String file = "/assets/waterwildlife/animations/entity/" + species + ".animation.json";
+        try (Reader reader = new InputStreamReader(Objects.requireNonNull(PlaybackTest.class.getResourceAsStream(file), file), StandardCharsets.UTF_8))
+        {
+            ClipSet all = ClipSet.read(reader);
+            Clip jet = all.get("animation." + species + ".jet");
+            if (jet == Clip.NONE)
+                return;
+            float[] turned = all.newPose();
+            jet.apply(0.0, 1.0F, turned);
+            assertEquals(Math.PI, Math.abs(turned[all.bones().indexOf("root") * Clip.VALUES + 1]), EPSILON);
+        }
+    }
+
     /** What an animal does with its body besides swimming. */
     @ParameterizedTest
     @CsvSource({"ribbon_eel,burrow", "ribbon_eel,hide", "spotted_garden_eel,burrow", "spotted_garden_eel,hide", "longspine_porcupinefish,puffed", "tiger_pufferfish,puffed", "common_cuttlefish,jet",

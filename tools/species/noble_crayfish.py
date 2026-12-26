@@ -940,6 +940,8 @@ def animations():
         pose.tail = (4 + 48 * first, 4 + 50 * second, 2 + 52 * third), 0
         return pose
     clips["jet"] = make_clip(1.0, 48, jet)
+    # It flees with its tail ahead, while the game moves it to where its head would point.
+    clips["jet"].hold("root", "rotation", (0, 180, 0))
     return clips
 
 
