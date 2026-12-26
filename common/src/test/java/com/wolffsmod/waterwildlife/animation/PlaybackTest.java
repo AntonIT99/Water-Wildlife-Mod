@@ -1,5 +1,7 @@
 package com.wolffsmod.waterwildlife.animation;
 
+import com.wolffsmod.waterwildlife.biology.FishBiology;
+import com.wolffsmod.waterwildlife.biology.Species;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -11,6 +13,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
@@ -176,6 +179,16 @@ class PlaybackTest
                 assertArrayEquals(first, last, 0.01F, movement);
             }
         }
+    }
+
+    /** Without it the mouth stays shut in the game, and the browser version of the field guide cannot be made. */
+    @ParameterizedTest
+    @MethodSource("com.wolffsmod.waterwildlife.SpeciesFiles#names")
+    void whateverOpensItsMouthHasTheMovementForIt(String species) throws IOException, ReflectiveOperationException
+    {
+        FishBiology biology = (FishBiology) Species.class.getField(species.toUpperCase(Locale.ROOT)).get(null);
+        if (biology.opensMouth())
+            posturesHaveTheirMovements(species, "gape");
     }
 
     /** The game moves every animal to where its head would point, so whatever flees with its tail ahead has to be turned round by the movement itself. */

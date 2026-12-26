@@ -184,6 +184,12 @@ public record FishBiology(String scientificName, double modelLength, double typi
         return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, List.copyOf(all), this.leap, this.tentacles);
     }
 
+    /** Whether it is seen opening its mouth: to strike, to take a breath of air or to sieve its food. The beak of an octopus is out of sight below its arms. */
+    public boolean opensMouth()
+    {
+        return (this.hunting != null || this.breathInterval != BREATHES_WATER || this.sieves) && this.body != BodyPlan.OCTOPUS;
+    }
+
     /** The same animal, but this part of the startled ones leap out of the water, at most so many metres high. */
     public FishBiology withLeap(double share, double greatestHeight)
     {

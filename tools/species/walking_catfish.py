@@ -788,6 +788,11 @@ def animations():
         flop.rotate(f"nasal_barbel_{side}", lambda phase, s=sign: (-60, 4 * curl(phase), 0))
         flop.rotate(f"chin_barbels_{side}", lambda phase, s=sign: (24, s * 60 + 3 * curl(phase), 0))
     clips["flop"] = flop
+
+    # Holds the mouth open; the game blends it over the others while it takes a breath of air.
+    gape = animkit.Clip(1.0, 4)
+    gape.hold("jaw", "rotation", (24, 0, 0))
+    clips["gape"] = gape
     return clips
 
 

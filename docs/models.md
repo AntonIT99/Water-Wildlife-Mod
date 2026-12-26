@@ -47,7 +47,7 @@ models, the item models, and for each version its loot tables, tags, recipes and
 adding a species or changing a model or texture; `--names` also prints which names and guide texts are missing.
 
 A fish needs the animations `animation.<name>.idle`, `swim`, `dart` (fleeing) and `flop` (out of water).
-One that hunts also needs `gape`, which only opens the jaw, and one `withCling` needs `hold`, in which its sucker stays still. Which one plays follows from how fast the
+One that hunts, breathes air or sieves its food also needs `gape`, which only opens the jaw, and one `withCling` needs `hold`, in which its sucker stays still. Which one plays follows from how fast the
 fish is seen to move.
 
 GeckoLib loads and draws the models, but `WildFishModel` moves their bones, with the classes in `animation`:

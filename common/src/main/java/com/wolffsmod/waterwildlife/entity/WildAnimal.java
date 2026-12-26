@@ -1110,8 +1110,7 @@ public abstract class WildAnimal extends AnimatedWaterAnimal implements Bucketab
     @Override
     public String openMouthAnimation()
     {
-        // The beak of an octopus is out of sight below its arms.
-        return (biology().hunting() != null || breathesAir() || biology().sieves()) && biology().body() != BodyPlan.OCTOPUS ? animationPrefix() + "gape" : null;
+        return biology().opensMouth() ? animationPrefix() + "gape" : null;
     }
 
     /** How far it is in its movements, in ticks. Only the differences count. */
