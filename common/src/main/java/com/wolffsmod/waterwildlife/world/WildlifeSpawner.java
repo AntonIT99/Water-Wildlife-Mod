@@ -11,6 +11,7 @@ import com.wolffsmod.waterwildlife.ecology.Occasion;
 import com.wolffsmod.waterwildlife.ecology.Realm;
 import com.wolffsmod.waterwildlife.ecology.Realms;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
+import com.wolffsmod.waterwildlife.ecology.Shoals;
 import com.wolffsmod.waterwildlife.ecology.Stock;
 import com.wolffsmod.waterwildlife.ecology.WaterBody;
 import com.wolffsmod.waterwildlife.ecology.WaterEvent;
@@ -90,6 +91,8 @@ public final class WildlifeSpawner
     /** How often to look whether more of a lake or river has come into view. */
     private static final int LOOK_AROUND_TICKS = 60;
     private static final double NEARNESS_STEP = 32.0;
+    /** Compared with all small fish of a region. An estimate. */
+    private static final double SHARE_OF_LARGE_SHOAL = 1.3;
     /** How many leave at a time for those that come, about one shoal. */
     private static final int MOST_LEAVING = 10;
     private static final double TOLERATED_SURPLUS = 0.5;
@@ -371,6 +374,16 @@ public final class WildlifeSpawner
         return (int) Math.ceil(region.stock.getOrDefault(species, 0) * Populations.of(level).levels(region.x, region.z, region.stock).getOrDefault(species.id(), 1.0));
     }
 
+    /** A large shoal feeds in more than one region, so the places of the other small fish of this one do not stop it. But no pond gets more than it can bear. */
+    private static int roomForGroup(ServerLevel level, Region region, WildSpecies species)
+    {
+        int room = room(level, region, species);
+        if (species.habitat().guild() != Guild.SMALL_FISH)
+            return room;
+        int all = region.stock.entrySet().stream().filter(entry -> entry.getKey().habitat().guild() == Guild.SMALL_FISH).mapToInt(Map.Entry::getValue).sum();
+        return Math.max(room, (int) (all * SHARE_OF_LARGE_SHOAL));
+    }
+
     private Surroundings lookAround(ServerLevel level, ServerPlayer player, Census census, SettledArea area)
     {
         Collection<WildSpecies> all = WildlifeEntities.species();
@@ -448,7 +461,7 @@ public final class WildlifeSpawner
             {
                 Region region = room.get(level.random.nextInt(room.size()));
                 Vec3 place = findPlace(level, player, region, species, arriving, farthest(area, species), kind -> region.communities.getOrDefault(kind, Map.of()).containsKey(species));
-                if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, room(level, region, species) - census.count(region.x, region.z, type)), null, census))
+                if (place != null && spawnGroup(level, species, place, roams ? wanted : Math.min(wanted, roomForGroup(level, region, species) - census.count(region.x, region.z, type)), null, census))
                     return;
             }
         }
@@ -579,7 +592,7 @@ public final class WildlifeSpawner
     static boolean spawnGroup(ServerLevel level, WildSpecies species, Vec3 place, int most, @Nullable Attendance attendance, Census census)
     {
         Habitat habitat = species.habitat();
-        int size = attendance != null ? most : Math.min(most, level.random.nextIntBetweenInclusive(habitat.minGroup(), habitat.maxGroup()));
+        int size = attendance != null ? most : Math.min(most, Shoals.size(habitat, FishBiology.largestShoal(habitat.maxGroup(), WildlifeConfig.shoalSize()), level.random.nextDouble()));
         double spread = (species.biology().isHuge() ? species.biology().typicalLength() / 100.0 : 0.25) * Math.cbrt(size);
         SpawnGroupData group = null;
         int spawned = 0;

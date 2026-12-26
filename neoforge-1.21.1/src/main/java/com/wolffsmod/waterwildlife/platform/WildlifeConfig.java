@@ -26,6 +26,8 @@ public final class WildlifeConfig
     private static final ModConfigSpec.IntValue NATIVE_REGION_SIZE;
     private static final ModConfigSpec.BooleanValue REGIONS_FOLLOW_LANDSCAPE;
     private static final ModConfigSpec.DoubleValue OUTSIDE_SALMON_RUNS;
+    private static final ModConfigSpec.DoubleValue SHOAL_SIZE;
+    private static final ModConfigSpec.BooleanValue CHANGING_ABUNDANCE;
 
     private static final ModConfigSpec.BooleanValue POPULATIONS_ENABLED;
     private static final ModConfigSpec.IntValue FISH_PER_VISIBLE_FISH;
@@ -108,10 +110,15 @@ public final class WildlifeConfig
         OUTSIDE_SALMON_RUNS = builder.comment("Salmon and a few others climb the rivers to spawn, for three days in each cycle of the moon: most between new moon and full moon,",
             "those that spawn in spring between full moon and new moon. This is the part of their usual number that is in rivers at other times.",
             "0 is none, and 1 turns the runs off, so that there are always equally many.").defineInRange("salmonOutsideRuns", 0.25, 0.0, 1.0);
+        SHOAL_SIZE = builder.comment("How large shoals can grow. Most are small and a few are large: up to about 60 fish for herring and sardines, 30 to 40 for many others.",
+            "2 allows twice as many, 0.5 half as many. Only their sizes change, not how many fish there are, which small_fish_nearby limits.").defineInRange("shoalSize", 1.0, 0.25, 3.0);
+        CHANGING_ABUNDANCE = builder
+            .comment("Let the number of small fish change from place to place and over the days, between 50 % and 100 % of small_fish_nearby.", "If false, it is 75 % everywhere and always.")
+            .define("changingAbundance", true);
         builder.comment("The most animals of each group that settle around one player by themselves, if the area is 192 blocks wide (see areaSize).",
             "These are upper limits, not targets: how many really live in a water depends on its size. A pond has a few fish and never", "reaches them, a wide sea does.", "",
-            "All species of a group share its number. With small_fish_nearby = 150, a sea with herring, mackerel and anchovy has 150 of them together,",
-            "not 150 of each. The groups do not take places from each other. If there are more species than places, the rarest are missing.",
+            "All species of a group share its number. With small_fish_nearby = 220, a sea with herring, mackerel and anchovy has at most 220 of them together,",
+            "not 220 of each. The groups do not take places from each other. If there are more species than places, the rarest are missing.",
             "Players close together share the same animals, players far apart each have their own.", "",
             "Lower numbers save server time and make waters emptier. 0 turns a group off. What already swims there stays until you leave.", "",
             "  small_fish_nearby: small and medium fish, up to about 40 cm, such as roach, perch and herring, within 64 blocks",
@@ -256,6 +263,18 @@ public final class WildlifeConfig
     public static boolean regionsFollowLandscape()
     {
         return REGIONS_FOLLOW_LANDSCAPE.get();
+    }
+
+    /** How large shoals can grow, compared with the usual. */
+    public static double shoalSize()
+    {
+        return SHOAL_SIZE.get();
+    }
+
+    /** Whether there are now more and now fewer small fish, see Plenty. */
+    public static boolean changingAbundance()
+    {
+        return CHANGING_ABUNDANCE.get();
     }
 
     /** The part of those that climb rivers to spawn which is there outside their run. */

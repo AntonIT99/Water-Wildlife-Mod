@@ -55,7 +55,9 @@ public class ShoalGoal extends Goal
             return false;
         if (canContinueToUse())
             return true;
-        this.fish.leaveShoal();
+        this.fish.followHeir();
+        if (canContinueToUse())
+            return true;
         if (this.untilSearch-- > 0)
             return false;
         this.untilSearch = reducedTickDelay(SEARCH_INTERVAL / 2 + this.fish.getRandom().nextInt(SEARCH_INTERVAL));

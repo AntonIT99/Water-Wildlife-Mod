@@ -5,6 +5,7 @@ import com.wolffsmod.waterwildlife.biology.Ashore;
 import com.wolffsmod.waterwildlife.biology.BodyPlan;
 import com.wolffsmod.waterwildlife.biology.Climb;
 import com.wolffsmod.waterwildlife.biology.Defence;
+import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.SwimStyle;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.WaterEvent;
@@ -45,6 +46,7 @@ import com.wolffsmod.waterwildlife.entity.ai.SpitGoal;
 import com.wolffsmod.waterwildlife.entity.ai.StarfishGoal;
 import com.wolffsmod.waterwildlife.entity.ai.Waterfall;
 import com.wolffsmod.waterwildlife.fishing.Bait;
+import com.wolffsmod.waterwildlife.platform.WildlifeConfig;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -95,10 +97,15 @@ public abstract class WildFish extends WildAnimal
     private static final double LEAST_CLIENT = 1.5;
     /** Three minutes. An estimate: some fish have themselves cleaned over a hundred times a day. */
     private static final int STAYS_CLEAN = 3600;
+    /** In blocks. */
+    private static final double HEIR_WITHIN = 16.0;
 
     @Nullable
     private WildFish leader;
     private int followers;
+    /** Once this fish is gone: which of its followers the others now follow. */
+    @Nullable
+    private WildFish heir;
     /**
      * What the fish swims with, apart from vanilla's movement, which only holds knockback and currents
      * here. Vanilla zeroes any speed below 0.003 blocks per tick, so a small fish could never set off.
@@ -265,8 +272,8 @@ public abstract class WildFish extends WildAnimal
     /** Whether this fish could take the other into its shoal: a free leader of about the same size. */
     public boolean canLead(WildFish other)
     {
-        return other != this && isAlive() && !isCaught() && this.leader == null && !isSolitary() && !other.isSolitary() && other.getType() == getType() && shoalSize() < biology().maxShoal()
-            && Math.abs(length() - other.length()) < 0.35 * Math.max(length(), other.length());
+        return other != this && isAlive() && !isCaught() && this.leader == null && !isSolitary() && !other.isSolitary() && other.getType() == getType()
+            && shoalSize() < FishBiology.largestShoal(biology().maxShoal(), WildlifeConfig.shoalSize()) && Math.abs(length() - other.length()) < 0.35 * Math.max(length(), other.length());
     }
 
     public void follow(WildFish newLeader)
@@ -274,6 +281,22 @@ public abstract class WildFish extends WildAnimal
         leaveShoal();
         this.leader = newLeader;
         newLeader.followers++;
+    }
+
+    /**
+     * Joins those that have lost the same leader. Without this, whenever a hunter takes the one in front, the others would each look for company by
+     * themselves and a large shoal end as many small ones.
+     */
+    public void followHeir()
+    {
+        WildFish lost = this.leader;
+        leaveShoal();
+        if (lost == null || lost.isAlive() && !lost.isCaught())
+            return;
+        if (lost.heir != null && lost.heir.canLead(this) && lost.heir.distanceToSqr(this) < HEIR_WITHIN * HEIR_WITHIN)
+            follow(lost.heir);
+        else if (lost.heir == null || !lost.heir.isAlive())
+            lost.heir = this;
     }
 
     public void leaveShoal()

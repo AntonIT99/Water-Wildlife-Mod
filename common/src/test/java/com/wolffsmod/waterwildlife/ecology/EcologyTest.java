@@ -1,5 +1,6 @@
 package com.wolffsmod.waterwildlife.ecology;
 
+import com.wolffsmod.waterwildlife.biology.FishBiology;
 import com.wolffsmod.waterwildlife.biology.Species;
 import org.junit.jupiter.api.Test;
 
@@ -199,8 +200,8 @@ class EcologyTest
     void noGuildTakesPlacesFromAnother()
     {
         Fish jellyfish = fish("jellyfish", Guild.DRIFTER, 0.5, 0.0, 0.9, 200, 1);
-        assertEquals(Map.of(ROACH, 150, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), Guild::usualLimit));
-        assertEquals(Map.of(ROACH, 150, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 200, jellyfish, 30), Map.of(), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
+        assertEquals(Map.of(ROACH, 220, jellyfish, 8), Stock.withinLimits(Map.of(ROACH, 250, jellyfish, 30), Map.of(), Guild::usualLimit));
+        assertEquals(Map.of(ROACH, 220, jellyfish, 0), Stock.withinLimits(Map.of(ROACH, 250, jellyfish, 30), Map.of(), guild -> guild == Guild.DRIFTER ? 0 : guild.usualLimit()));
     }
 
     /** Rounded down to nothing, a species would never show up at a place, however long the player waits. */
@@ -213,6 +214,65 @@ class EcologyTest
         assertEquals(Map.of(PIKE, 6, catfish, 1, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 1), Map.of(), guild -> 8));
         // Two places for three species.
         assertEquals(Map.of(PIKE, 1, catfish, 0, zander, 1), Stock.withinLimits(Map.of(PIKE, 40, catfish, 1, zander, 2), Map.of(), guild -> 2));
+    }
+
+    /** Of real shoals, the larger the rarer. */
+    @Test
+    void mostShoalsAreSmallAndAFewAreLarge()
+    {
+        Habitat herring = fish("herring", Guild.SMALL_FISH, 0.8, 0.0, 0.9, 80, 10).habitat();
+        int[] sizes = IntStream.range(0, 10000).map(i -> Shoals.size(herring, 60, i / 10000.0)).toArray();
+        assertEquals(5, IntStream.of(sizes).min().getAsInt());
+        assertEquals(60, IntStream.of(sizes).max().getAsInt());
+        assertEquals(60, Shoals.size(herring, 60, 1.0));
+        double small = IntStream.of(sizes).filter(size -> size < 10).count() / 10000.0;
+        double large = IntStream.of(sizes).filter(size -> size >= 40).count() / 10000.0;
+        assertEquals(0.28, small, 0.02);
+        assertEquals(0.17, large, 0.02);
+    }
+
+    @Test
+    void pairsAndLonersStayWhatTheyAre()
+    {
+        for (int i = 0; i <= 10; i++)
+        {
+            assertEquals(1, Shoals.size(PIKE.habitat(), 1, i / 10.0));
+            assertEquals(2, Shoals.size(fish("pair", Guild.SMALL_FISH, 0.8, 0.0, 0.9, 80, 2).habitat(), 2, i / 10.0));
+        }
+        assertEquals(2, FishBiology.largestShoal(2, 3.0));
+        assertEquals(120, FishBiology.largestShoal(60, 2.0));
+        assertEquals(4, FishBiology.largestShoal(6, 0.25));
+    }
+
+    @Test
+    void smallFishAreNowManyAndNowFew()
+    {
+        double sum = 0.0;
+        int few = 0;
+        int many = 0;
+        int all = 20000;
+        for (int i = 0; i < all; i++)
+        {
+            double plenty = Plenty.at(7L, i * 997.0, -i * 613.0, i * 31000L);
+            assertTrue(plenty >= Plenty.LEAST && plenty <= 1.0);
+            sum += plenty;
+            few += plenty < 0.6 ? 1 : 0;
+            many += plenty > 0.9 ? 1 : 0;
+        }
+        assertEquals(Plenty.USUAL, sum / all, 0.02);
+        assertTrue(few > 0.15 * all && many > 0.15 * all, few + " and " + many);
+    }
+
+    /** Else a shoal would vanish because somebody swam on by a block, or at midnight. */
+    @Test
+    void theNumberOfSmallFishChangesLittleByLittle()
+    {
+        for (int i = 0; i < 5000; i++)
+        {
+            double here = Plenty.at(7L, i, 40.0, i * 100L);
+            assertEquals(here, Plenty.at(7L, i + 1.0, 40.0, i * 100L), 0.02);
+            assertEquals(here, Plenty.at(7L, i, 40.0, (i + 1) * 100L), 0.02);
+        }
     }
 
     /** Herring of which two are left are no herring any more. The nearest water goes first. */

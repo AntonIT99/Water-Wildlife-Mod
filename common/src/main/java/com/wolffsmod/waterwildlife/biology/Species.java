@@ -34,14 +34,14 @@ public final class Species extends MoreSpecies
      * It always lives in groups and feeds on plankton in open water. Most sources call it active at dusk
      * and by night, and anglers catch it around the clock. Speeds and shoal size are estimates.
      */
-    public static final FishBiology SADDLED_SEABREAM = new FishBiology("Oblada melanura", 20.0, 20.0, 10.0, 34.0, 0.01148, 3.02, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology SADDLED_SEABREAM = new FishBiology("Oblada melanura", 20.0, 20.0, 10.0, 34.0, 0.01148, 3.02, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.19, FishBiology.ONE_COLOUR, null).withGiants(36.6);
 
     /**
      * Mediterranean and the warm eastern Atlantic, over rocks and seagrass near the coast, down to 30 m
      * at most. The sea must be lukewarm: colder than for corals, warmer than for cod.
      */
-    public static final Habitat SADDLED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.6, 0.9, 200, 2, 0.5, 15.0, 8, 24)
+    public static final Habitat SADDLED_SEABREAM_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.6, 0.9, 200, 2, 0.5, 15.0, 8, 40)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
 
     public static final FieldNotes SADDLED_SEABREAM_NOTES = new FieldNotes(0, 30, Food.INVERTEBRATES);
@@ -89,14 +89,14 @@ public final class Species extends MoreSpecies
      * water are younger. It shoals and is active at night too, when it leaves the shore for open water (studies of
      * Bavarian lakes). Speeds and shoal size are estimates.
      */
-    public static final FishBiology COMMON_ROACH = new FishBiology("Rutilus rutilus", 20.0, 20.0, 8.0, 40.0, 0.00741, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology COMMON_ROACH = new FishBiology("Rutilus rutilus", 20.0, 20.0, 8.0, 40.0, 0.00741, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.16, FishBiology.ONE_COLOUR, null).withGiants(50.0);
 
     /**
      * Almost every fresh water of Europe and western Asia from ponds to large rivers, and the most
      * numerous fish in most of them.
      */
-    public static final Habitat COMMON_ROACH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6), 0.9, -0.2, 0.9, 80, 1, 0.3, 8.0, 6, 16)
+    public static final Habitat COMMON_ROACH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.6), 0.9, -0.2, 0.9, 80, 1, 0.3, 8.0, 6, 40)
         .nativeTo(Realm.EUROPE, Realm.SIBERIA);
 
     public static final FieldNotes COMMON_ROACH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
@@ -107,11 +107,11 @@ public final class Species extends MoreSpecies
      * and others, Marine Biology 2007). It sculls more than it swims. Speeds, shoal size and the share of young
      * are estimates.
      */
-    public static final FishBiology MEDITERRANEAN_DAMSELFISH = new FishBiology("Chromis chromis", 12.0, 12.0, 6.0, 18.0, 0.0123, 2.95, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology MEDITERRANEAN_DAMSELFISH = new FishBiology("Chromis chromis", 12.0, 12.0, 6.0, 18.0, 0.0123, 2.95, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null).withGiants(25.0).withYoungColours(4.0, 2.0, 5);
 
     /** Above rocks and seagrass, 2 to 40 m deep, and one of the most numerous fish of the Mediterranean coasts. */
-    public static final Habitat MEDITERRANEAN_DAMSELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.9), 0.9, 0.6, 0.9, 200, 3, 1.5, 25.0, 8, 24)
+    public static final Habitat MEDITERRANEAN_DAMSELFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.9), 0.9, 0.6, 0.9, 200, 3, 1.5, 25.0, 8, 40)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
 
     public static final FieldNotes MEDITERRANEAN_DAMSELFISH_NOTES = new FieldNotes(2, 40, Food.PLANKTON);
@@ -137,11 +137,11 @@ public final class Species extends MoreSpecies
      * and others 2002, 2006). That it rests at night, the speeds and the shoal size are estimates; real shoals can hold
      * hundreds. The longest is given with 51 cm.
      */
-    public static final FishBiology SALEMA = new FishBiology("Sarpa salpa", 30.0, 25.0, 12.0, 45.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY, SwimLevel.NEAR_BOTTOM,
+    public static final FishBiology SALEMA = new FishBiology("Sarpa salpa", 30.0, 25.0, 12.0, 45.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY, SwimLevel.NEAR_BOTTOM,
         SwimStyle.CRUISING, 0.14, 0.17, FishBiology.ONE_COLOUR, null).withGiants(51.0);
 
     /** Seagrass meadows and overgrown rocks, mostly in the upper 20 m, where plants have light. */
-    public static final Habitat SALEMA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.3), 0.7, 0.6, 0.9, 250, 2, 0.5, 20.0, 6, 18)
+    public static final Habitat SALEMA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 0.3), 0.7, 0.6, 0.9, 250, 2, 0.5, 20.0, 6, 40)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).over(Ground.ROCK, Ground.PLANTS);
 
     public static final FieldNotes SALEMA_NOTES = new FieldNotes(5, 70, Food.PLANTS);
@@ -473,11 +473,11 @@ public final class Species extends MoreSpecies
      * 20 cm long. Large shoals roam widely and feed on plankton, most of all at dusk and dawn. Speeds and shoal size are
      * estimates.
      */
-    public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.TWILIGHT,
+    public static final FishBiology GOLDEN_SHINER = new FishBiology("Notemigonus crysoleucas", 12.0, 12.0, 5.0, 25.0, 0.01023, 3.07, 1.1, 9.0, FishBiology.NEVER_SOLITARY, 40, Activity.TWILIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.20, FishBiology.ONE_COLOUR, null).withGiants(32.0);
 
     /** Weedy lakes, ponds and swamps, and the quietest parts of rivers. How plentiful it is, is an estimate. */
-    public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 20)
+    public static final Habitat GOLDEN_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.4), 0.6, 0.3, 0.9, 80, 1, 0.3, 6.0, 8, 40)
         .nativeTo(Realm.EASTERN_NORTH_AMERICA).over(Ground.PLANTS);
 
     public static final FieldNotes GOLDEN_SHINER_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES, Food.MOLLUSCS);
@@ -490,11 +490,11 @@ public final class Species extends MoreSpecies
      * it derives from related species. It lives in shoals and is active by day. Common length, speeds and shoal size are
      * estimates; wild shoals can be far larger.
      */
-    public static final FishBiology NEON_TETRA = new FishBiology("Paracheirodon innesi", 3.0, 3.0, 2.0, 4.0, 0.01122, 3.08, 3.0, 12.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY, SwimLevel.MIDWATER,
+    public static final FishBiology NEON_TETRA = new FishBiology("Paracheirodon innesi", 3.0, 3.0, 2.0, 4.0, 0.01122, 3.08, 3.0, 12.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY, SwimLevel.MIDWATER,
         SwimStyle.CRUISING, 0.12, 0.22, FishBiology.ONE_COLOUR, null);
 
     /** Shaded forest streams and flooded ground of the upper Amazon. How plentiful it is, is an estimate. */
-    public static final Habitat NEON_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9, WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.7), 0.85, 0.91, 1.25, 60, 1, 0.3, 5.0, 8, 24)
+    public static final Habitat NEON_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9, WaterKind.SWAMP, 1.0, WaterKind.STILL, 0.7), 0.85, 0.91, 1.25, 60, 1, 0.3, 5.0, 8, 40)
         .nativeTo(Realm.SOUTH_AMERICA);
 
     public static final FieldNotes NEON_TETRA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
@@ -520,7 +520,7 @@ public final class Species extends MoreSpecies
      * fish; ours swallow small ones whole. Common length, speeds, shoal size and all numbers of the hunt are estimates.
      * The young are silver with black spots that fade with age; up to what length no source tells, so it is an estimate, as is their share.
      */
-    public static final FishBiology RED_BELLIED_PIRANHA = new FishBiology("Pygocentrus nattereri", 24.0, 20.0, 10.0, 35.0, 0.02138, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 20,
+    public static final FishBiology RED_BELLIED_PIRANHA = new FishBiology("Pygocentrus nattereri", 24.0, 20.0, 10.0, 35.0, 0.02138, 3.16, 1.0, 9.0, FishBiology.NEVER_SOLITARY, 30,
         Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.18, 0.27, FishBiology.ONE_COLOUR, new Hunting(0.2, 0.3, 0.03, 0.8, 0.6)).withGiants(50.0).withYoungColours(8.0, 3.0, 6);
 
     /**
@@ -528,7 +528,7 @@ public final class Species extends MoreSpecies
      * among the small fish. How plentiful it is, is an estimate.
      */
     public static final Habitat RED_BELLIED_PIRANHA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.5, WaterKind.STILL, 0.5, WaterKind.SWAMP, 0.3), 0.75, 0.91, 1.25, 150, 2, 0.5,
-        8.0, 6, 12).nativeTo(Realm.SOUTH_AMERICA);
+        8.0, 6, 30).nativeTo(Realm.SOUTH_AMERICA);
 
     public static final FieldNotes RED_BELLIED_PIRANHA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.INVERTEBRATES, Food.WORMS);
 
@@ -585,12 +585,12 @@ public final class Species extends MoreSpecies
      * second, and fish of 31 cm reached 18 in a burst (He and Wardle); ours flees more slowly, at a speed it could keep
      * up for longer. It lives on plankton and small fish; ours does not hunt. Shoal size is an estimate.
      */
-    public static final FishBiology ATLANTIC_MACKEREL = new FishBiology("Scomber scombrus", 30.0, 30.0, 15.0, 50.0, 0.00631, 3.07, 1.1, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology ATLANTIC_MACKEREL = new FishBiology("Scomber scombrus", 30.0, 30.0, 15.0, 50.0, 0.00631, 3.07, 1.1, 11.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.12, FishBiology.ONE_COLOUR, null).withGiants(60.0);
 
     /** Open water of cold and temperate shelf seas, mostly in the upper 200 m, near the coast in summer. How plentiful it is, is an estimate. */
     public static final Habitat ATLANTIC_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.4, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 0.8, 0.15, 0.65, 400, 4, 1.0, 20.0,
-        8, 20).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
+        8, 60).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN, Realm.WESTERN_ATLANTIC);
 
     public static final FieldNotes ATLANTIC_MACKEREL_NOTES = new FieldNotes(0, 1000, Food.PLANKTON, Food.FISH);
 
@@ -599,7 +599,7 @@ public final class Species extends MoreSpecies
      * longest; most fish of a shoal are younger. It always shoals. By day it keeps deeper than by night, but is active
      * in both. Speeds and shoal size are estimates; real shoals hold thousands to millions.
      */
-    public static final FishBiology ATLANTIC_HERRING = new FishBiology("Clupea harengus", 25.0, 24.0, 10.0, 38.0, 0.0055, 3.1, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology ATLANTIC_HERRING = new FishBiology("Clupea harengus", 25.0, 24.0, 10.0, 38.0, 0.0055, 3.1, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.11, 0.17, FishBiology.ONE_COLOUR, null).withGiants(45.0);
 
     /**
@@ -607,7 +607,7 @@ public final class Species extends MoreSpecies
      * as numerous, so that it is never missing, is an estimate.
      */
     public static final Habitat ATLANTIC_HERRING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 0.65, 200, 3, 1.0, 25.0,
-        10, 24).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC).takingPartIn(WaterEvent.BAIT_BALL);
+        10, 60).nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.ARCTIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes ATLANTIC_HERRING_NOTES = new FieldNotes(0, 364, Food.PLANKTON);
 
@@ -686,14 +686,14 @@ public final class Species extends MoreSpecies
      * dies, a female takes his place and his colours; the few males below 9.5 cm are left out. That it rests at night,
      * speeds and shoal size are estimates; real swarms hold thousands.
      */
-    public static final FishBiology SEA_GOLDIE = new FishBiology("Pseudanthias squamipinnis", 8.0, 7.0, 4.0, 15.0, 0.01862, 2.96, 1.5, 12.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology SEA_GOLDIE = new FishBiology("Pseudanthias squamipinnis", 8.0, 7.0, 4.0, 15.0, 0.01862, 2.96, 1.5, 12.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.14, 0.25, 9.5, null);
 
     /**
      * Reefs from East Africa and the Red Sea to Fiji, down to 55 m, above corals and drop-offs. That no other fish there is
      * as numerous, so that it is never missing, is an estimate.
      */
-    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 24)
+    public static final Habitat SEA_GOLDIE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.2), 1.0, 0.9, 1.5, 200, 3, 1.5, 35.0, 10, 40)
         .nativeTo(Realm.RED_SEA, Realm.INDO_PACIFIC).over(Ground.CORAL);
 
     public static final FieldNotes SEA_GOLDIE_NOTES = new FieldNotes(0, 55, Food.PLANKTON);
@@ -923,11 +923,11 @@ public final class Species extends MoreSpecies
      * counted, in slow rivers of 4 to 12, and hundreds in a fast one (Suriyampola et al. 2016). Usual length and speeds
      * are estimates.
      */
-    public static final FishBiology ZEBRAFISH = new FishBiology("Danio rerio", 4.0, 3.0, 2.0, 5.0, 0.00977, 3.04, 2.5, 14.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.MIDWATER,
+    public static final FishBiology ZEBRAFISH = new FishBiology("Danio rerio", 4.0, 3.0, 2.0, 5.0, 0.00977, 3.04, 2.5, 14.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY, SwimLevel.MIDWATER,
         SwimStyle.CRUISING, 0.105, 0.15, FishBiology.ONE_COLOUR, null);
 
     /** Shallow pools, ditches, rice fields and slow streams of the Ganges and Brahmaputra. How plentiful it is, is an estimate. */
-    public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 20)
+    public static final Habitat ZEBRAFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.6), 0.8, 0.91, 1.25, 40, 1, 0.2, 2.5, 8, 30)
         .nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes ZEBRAFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
@@ -1248,12 +1248,12 @@ public final class Species extends MoreSpecies
      * are the larger and darker sex (Pinder 2005, Kottelat and Freyhof 2007); from what length all are males is an
      * estimate, for the lengths of both overlap. Speeds, shoal size and rest at night are estimates.
      */
-    public static final FishBiology TOPMOUTH_GUDGEON = new FishBiology("Pseudorasbora parva", 8.0, 7.0, 3.0, 12.0, 0.00776, 3.13, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology TOPMOUTH_GUDGEON = new FishBiology("Pseudorasbora parva", 8.0, 7.0, 3.0, 12.0, 0.00776, 3.13, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.25, 8.5, null).withGiants(12.5);
 
     /** Weedy ponds, small lakes and channels from the Amur to the warm Pearl River. Europe has it only since the 1960s. How plentiful it is, is an estimate. */
     public static final Habitat TOPMOUTH_GUDGEON_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8, WaterKind.RIVER, 0.4), 0.8, 0.15, 1.0, 40, 1, 0.3, 4.0, 8,
-        16).nativeTo(Realm.EAST_ASIA).over(Ground.PLANTS);
+        30).nativeTo(Realm.EAST_ASIA).over(Ground.PLANTS);
 
     public static final FieldNotes TOPMOUTH_GUDGEON_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 
@@ -1290,11 +1290,11 @@ public final class Species extends MoreSpecies
      * mostly young ones. Tagged dace in the English Frome spent day and night in different places (Clough and Ladle
      * 1997); that they rest at night is an estimate, as are speeds and shoal size. The sexes look alike.
      */
-    public static final FishBiology COMMON_DACE = new FishBiology("Leuciscus leuciscus", 20.0, 20.0, 8.0, 30.0, 0.00631, 3.15, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology COMMON_DACE = new FishBiology("Leuciscus leuciscus", 20.0, 20.0, 8.0, 30.0, 0.00631, 3.15, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.12, 0.155, FishBiology.ONE_COLOUR, null).withGiants(40.0);
 
     /** Large streams and rivers with some current over gravel. How plentiful it is, is an estimate. */
-    public static final Habitat COMMON_DACE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.8, 0.0, 0.85, 80, 1, 0.3, 5.0, 6, 14).nativeTo(Realm.EUROPE).over(Ground.ROCK);
+    public static final Habitat COMMON_DACE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.9), 0.8, 0.0, 0.85, 80, 1, 0.3, 5.0, 6, 30).nativeTo(Realm.EUROPE).over(Ground.ROCK);
 
     public static final FieldNotes COMMON_DACE_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES);
 
@@ -1348,11 +1348,11 @@ public final class Species extends MoreSpecies
      * females, so here length tells them apart; in truth small ones are young females too. Usual length, the length that
      * divides them, speeds and shoal size are estimates.
      */
-    public static final FishBiology GUPPY = new FishBiology("Poecilia reticulata", 4.0, 3.2, 1.8, 6.0, 0.01288, 3.14, 2.5, 12.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.NEAR_SURFACE,
+    public static final FishBiology GUPPY = new FishBiology("Poecilia reticulata", 4.0, 3.2, 1.8, 6.0, 0.01288, 3.14, 2.5, 12.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY, SwimLevel.NEAR_SURFACE,
         SwimStyle.CRUISING, 0.125, 0.17, 3.2, null).withSmallMales();
 
     /** Weedy ditches, ponds and small streams from Venezuela to northern Brazil. How plentiful it is, is an estimate. */
-    public static final Habitat GUPPY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.6, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4), 0.7, 0.91, 1.25, 20, 1, 0.2, 2.0, 6, 16)
+    public static final Habitat GUPPY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.6, WaterKind.STILL, 0.8, WaterKind.SWAMP, 0.4), 0.7, 0.91, 1.25, 20, 1, 0.2, 2.0, 6, 30)
         .nativeTo(Realm.SOUTH_AMERICA).over(Ground.PLANTS);
 
     public static final FieldNotes GUPPY_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
@@ -1409,11 +1409,11 @@ public final class Species extends MoreSpecies
      * gregarious, with a loose order of rank. Males are slimmer and brighter, too small a difference for a dress of their
      * own. Usual length, speeds, shoal size and that it is active by day are estimates.
      */
-    public static final FishBiology TIGER_BARB = new FishBiology("Puntigrus tetrazona", 6.0, 5.0, 2.5, 7.0, 0.01585, 2.94, 2.0, 11.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.MIDWATER,
+    public static final FishBiology TIGER_BARB = new FishBiology("Puntigrus tetrazona", 6.0, 5.0, 2.5, 7.0, 0.01585, 2.94, 2.0, 11.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY, SwimLevel.MIDWATER,
         SwimStyle.CRUISING, 0.148, 0.264, FishBiology.ONE_COLOUR, null);
 
     /** Clear forest streams of Sumatra; those of Borneo are now held to be other species. How plentiful it is, is an estimate. */
-    public static final Habitat TIGER_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.3), 0.75, 0.91, 1.25, 60, 1, 0.4, 5.0, 8, 18)
+    public static final Habitat TIGER_BARB_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4, WaterKind.SWAMP, 0.3), 0.75, 0.91, 1.25, 60, 1, 0.4, 5.0, 8, 30)
         .nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes TIGER_BARB_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.PLANTS);
@@ -1424,12 +1424,12 @@ public final class Species extends MoreSpecies
      * is active by day are estimates. The dark wedge of males has a sharper corner, too small a difference for a dress
      * of their own.
      */
-    public static final FishBiology HARLEQUIN_RASBORA = new FishBiology("Trigonostigma heteromorpha", 4.0, 3.5, 2.0, 5.0, 0.01995, 3.01, 2.0, 12.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology HARLEQUIN_RASBORA = new FishBiology("Trigonostigma heteromorpha", 4.0, 3.5, 2.0, 5.0, 0.01995, 3.01, 2.0, 12.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.113, 0.209, FishBiology.ONE_COLOUR, null);
 
     /** Peat swamps and gentle forest streams from southern Thailand to Sumatra. How plentiful it is, is an estimate. */
     public static final Habitat HARLEQUIN_RASBORA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.8, WaterKind.STILL, 0.4), 0.8, 0.91, 1.25, 40, 1, 0.3, 4.0, 8,
-        20).nativeTo(Realm.SOUTH_ASIA);
+        40).nativeTo(Realm.SOUTH_ASIA);
 
     public static final FieldNotes HARLEQUIN_RASBORA_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.CRUSTACEANS, Food.INVERTEBRATES);
 
@@ -1487,7 +1487,7 @@ public final class Species extends MoreSpecies
      * bladder and floats by its fat, so it moves little. That it is active by day and by night, both speeds and the shoal
      * size are estimates.
      */
-    public static final FishBiology ANTARCTIC_SILVERFISH = new FishBiology("Pleuragramma antarctica", 15.0, 15.0, 8.0, 25.0, 0.00355, 3.22, 1.0, 7.0, FishBiology.NEVER_SOLITARY, 24,
+    public static final FishBiology ANTARCTIC_SILVERFISH = new FishBiology("Pleuragramma antarctica", 15.0, 15.0, 8.0, 25.0, 0.00355, 3.22, 1.0, 7.0, FishBiology.NEVER_SOLITARY, 60,
         Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.092, 0.17, FishBiology.ONE_COLOUR, null).withGiants(26.6);
 
     /**
@@ -1495,7 +1495,7 @@ public final class Species extends MoreSpecies
      * larger animals of that sea live on it; how plentiful it is beside others is an estimate.
      */
     public static final Habitat ANTARCTIC_SILVERFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.5,
-        40.0, 10, 24).nativeTo(Realm.SOUTHERN_OCEAN);
+        40.0, 10, 60).nativeTo(Realm.SOUTHERN_OCEAN);
 
     public static final FieldNotes ANTARCTIC_SILVERFISH_NOTES = new FieldNotes(0, 1000, Food.PLANKTON);
 
@@ -1544,11 +1544,11 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and lengths follow FishBase: 25 cm common, 40 the longest; most of those caught are
      * 12 to 20 cm long. That it is active by day and by night, both speeds and the shoal size are estimates.
      */
-    public static final FishBiology POLAR_COD = new FishBiology("Boreogadus saida", 20.0, 19.0, 8.0, 35.0, 0.00457, 3.16, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+    public static final FishBiology POLAR_COD = new FishBiology("Boreogadus saida", 20.0, 19.0, 8.0, 35.0, 0.00457, 3.16, 0.9, 7.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.111, 0.14, FishBiology.ONE_COLOUR, null).withGiants(40.0);
 
     /** All around the Arctic at -2 to 8 °C, from the shore and the ice down to 1383 m. How plentiful it is beside others is an estimate. */
-    public static final Habitat POLAR_COD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 30.0, 8, 20)
+    public static final Habitat POLAR_COD_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 30.0, 8, 60)
         .nativeTo(Realm.ARCTIC);
 
     public static final FieldNotes POLAR_COD_NOTES = new FieldNotes(0, 1383, Food.CRUSTACEANS, Food.PLANKTON, Food.FISH);
@@ -1607,12 +1607,12 @@ public final class Species extends MoreSpecies
      * Length-weight relationship follows FishBase, which gives 35 cm as common and 50 as the longest; it matures at 18 to 20. Inshore
      * most are young and smaller, so ours are too, which is an estimate, as are both speeds and the size of its schools.
      */
-    public static final FishBiology JAPANESE_HORSE_MACKEREL = new FishBiology("Trachurus japonicus", 22.0, 22.0, 9.0, 40.0, 0.01072, 2.97, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20,
+    public static final FishBiology JAPANESE_HORSE_MACKEREL = new FishBiology("Trachurus japonicus", 22.0, 22.0, 9.0, 40.0, 0.01072, 2.97, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60,
         Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.138, 0.17, FishBiology.ONE_COLOUR, null).withGiants(50.0);
 
     /** Coasts from Hokkaido to the East China Sea, 0 to 275 m deep, in 15 to 26 °C. How plentiful it is beside others is an estimate. */
     public static final Habitat JAPANESE_HORSE_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.6), 1.0, 0.35, 0.65, 200, 3, 1.0,
-        40.0, 8, 20).nativeTo(Realm.NORTHWEST_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
+        40.0, 8, 60).nativeTo(Realm.NORTHWEST_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes JAPANESE_HORSE_MACKEREL_NOTES = new FieldNotes(0, 275, Food.CRUSTACEANS, Food.PLANKTON, Food.FISH);
 
@@ -1678,12 +1678,12 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and lengths follow FishBase: 20 cm common and 39.5 the longest, both without the tail fin. That it
      * is active by day and by night, both speeds and the size of its schools are estimates.
      */
-    public static final FishBiology PACIFIC_SARDINE = new FishBiology("Sardinops sagax", 20.0, 20.0, 9.0, 30.0, 0.00776, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology PACIFIC_SARDINE = new FishBiology("Sardinops sagax", 20.0, 20.0, 9.0, 30.0, 0.00776, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.118, 0.142, FishBiology.ONE_COLOUR, null).withGiants(39.5);
 
     /** Coasts of the eastern Pacific, southern Australia and New Zealand, 0 to 200 m deep. The sardine of Japan is a species of its own. How plentiful it is, is an estimate. */
     public static final Habitat PACIFIC_SARDINE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.8, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.35, 0.65, 200, 3, 1.0, 30.0,
-        10, 24).nativeTo(Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
+        10, 60).nativeTo(Realm.SOUTHERN_AUSTRALIA, Realm.EASTERN_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes PACIFIC_SARDINE_NOTES = new FieldNotes(0, 200, Food.PLANKTON);
 
@@ -1748,7 +1748,7 @@ public final class Species extends MoreSpecies
      * 5. By day it keeps to 225 to 750 m, at night it comes up to the surface to eat. Males and females differ only in
      * tiny glands on the tail stalk. The usual length, speeds and shoal size are estimates.
      */
-    public static final FishBiology SPOTTED_LANTERNFISH = new FishBiology("Myctophum punctatum", 8.0, 7.0, 3.0, 10.0, 0.00708, 3.15, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY_AND_NIGHT,
+    public static final FishBiology SPOTTED_LANTERNFISH = new FishBiology("Myctophum punctatum", 8.0, 7.0, 3.0, 10.0, 0.00708, 3.15, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.11, 0.1, FishBiology.ONE_COLOUR, null).withGiants(11.0);
 
     /**
@@ -1756,7 +1756,7 @@ public final class Species extends MoreSpecies
      * of water where nature has thousands of metres, so for all fish of the deep the lower half has to do. How plentiful
      * it is, is an estimate.
      */
-    public static final Habitat SPOTTED_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.9, 0.1, 0.9, 400, 20, 12.0, 120.0, 8, 20)
+    public static final Habitat SPOTTED_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 0.9, 0.1, 0.9, 400, 20, 12.0, 120.0, 8, 60)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes SPOTTED_LANTERNFISH_NOTES = new FieldNotes(0, 1000, Food.PLANKTON, Food.CRUSTACEANS);
@@ -1925,11 +1925,11 @@ public final class Species extends MoreSpecies
      * can show some of it, and length does not really tell them apart, so that large ones are males here is a simplification. Speeds, group size and
      * the usual largest length are estimates.
      */
-    public static final FishBiology REDSIDE_SHINER = new FishBiology("Richardsonius balteatus", 9.0, 8.0, 4.0, 14.0, 0.00871, 3.06, 1.2, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology REDSIDE_SHINER = new FishBiology("Richardsonius balteatus", 9.0, 8.0, 4.0, 14.0, 0.00871, 3.06, 1.2, 10.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.23, 9.0, null).withGiants(18.0);
 
     /** Creeks, small rivers, ponds and lakes. How plentiful it is, is an estimate. */
-    public static final Habitat REDSIDE_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.5), 0.9, 0.1, 0.9, 40, 1, 0.3, 6.0, 8, 18)
+    public static final Habitat REDSIDE_SHINER_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.5), 0.9, 0.1, 0.9, 40, 1, 0.3, 6.0, 8, 40)
         .nativeTo(Realm.WESTERN_NORTH_AMERICA);
 
     public static final FieldNotes REDSIDE_SHINER_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANKTON, Food.PLANTS, Food.MOLLUSCS);
@@ -2010,7 +2010,7 @@ public final class Species extends MoreSpecies
      * It stays in the deep by day and by night. It is male first and turns female at 22 to 24 mm, without looking different.
      * The usual length, speeds and the size of its groups are estimates.
      */
-    public static final FishBiology VEILED_ANGLEMOUTH = new FishBiology("Cyclothone microdon", 5.0, 4.5, 2.5, 7.6, 0.00389, 3.0, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology VEILED_ANGLEMOUTH = new FishBiology("Cyclothone microdon", 5.0, 4.5, 2.5, 7.6, 0.00389, 3.0, 0.8, 7.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.DEEP, SwimStyle.CRUISING, 0.06, 0.1, FishBiology.ONE_COLOUR, null);
 
     /**
@@ -2018,7 +2018,7 @@ public final class Species extends MoreSpecies
      * lower half of Minecraft's deep seas has to do. Bristlemouths are the most numerous vertebrates there are, so it is
      * never missing; how plentiful it is beside the lanternfish is an estimate.
      */
-    public static final Habitat VEILED_ANGLEMOUTH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 1.5, 400, 20, 15.0, 120.0, 8, 20).nativeTo(Realm.EASTERN_ATLANTIC,
+    public static final Habitat VEILED_ANGLEMOUTH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.1, 1.5, 400, 20, 15.0, 120.0, 8, 60).nativeTo(Realm.EASTERN_ATLANTIC,
         Realm.WESTERN_ATLANTIC, Realm.INDO_PACIFIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC, Realm.SOUTHERN_AUSTRALIA);
 
     public static final FieldNotes VEILED_ANGLEMOUTH_NOTES = new FieldNotes(200, 5301, Food.CRUSTACEANS);
@@ -2027,12 +2027,12 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and lengths follow FishBase: 14 cm common, 20 without the tail fin the longest. It lives in huge
      * schools chiefly at the surface. That it is active by day and by night, both speeds and the size of its schools are estimates.
      */
-    public static final FishBiology PERUVIAN_ANCHOVETA = new FishBiology("Engraulis ringens", 14.0, 14.0, 6.0, 18.0, 0.00457, 3.13, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology PERUVIAN_ANCHOVETA = new FishBiology("Engraulis ringens", 14.0, 14.0, 6.0, 18.0, 0.00457, 3.13, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.1, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
 
     /** The cool current along Peru and Chile, at 13 to 23 °C, mostly within 80 km of the coast and 3 to 80 m deep. How plentiful it is, is an estimate. */
     public static final Habitat PERUVIAN_ANCHOVETA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 1.0, 0.35, 0.65, 200, 3, 0.5,
-        15.0, 10, 24).nativeTo(Realm.EASTERN_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
+        15.0, 10, 60).nativeTo(Realm.EASTERN_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes PERUVIAN_ANCHOVETA_NOTES = new FieldNotes(3, 80, Food.PLANKTON);
 
@@ -2177,11 +2177,11 @@ public final class Species extends MoreSpecies
      * Length-weight relationship follows FishBase, which gives 15 cm as common. The 30 cm without the tail fin that it reports are left
      * out, for others give 25 as the longest. It shoals near the surface. Its rest at night, speeds and shoal size are estimates.
      */
-    public static final FishBiology COMMON_BLEAK = new FishBiology("Alburnus alburnus", 14.0, 13.0, 5.0, 20.0, 0.00562, 3.12, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology COMMON_BLEAK = new FishBiology("Alburnus alburnus", 14.0, 13.0, 5.0, 20.0, 0.00562, 3.12, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.09, 0.25, FishBiology.ONE_COLOUR, null).withGiants(25.0);
 
     /** Open water of lakes and medium to large rivers north of the Alps and Pyrenees, to the Urals. How plentiful it is, is an estimate. */
-    public static final Habitat COMMON_BLEAK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 1.0), 0.8, 0.2, 0.9, 120, 1, 0.2, 3.0, 8, 20).nativeTo(Realm.EUROPE);
+    public static final Habitat COMMON_BLEAK_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 0.9, WaterKind.RIVER, 1.0), 0.8, 0.2, 0.9, 120, 1, 0.2, 3.0, 8, 40).nativeTo(Realm.EUROPE);
 
     public static final FieldNotes COMMON_BLEAK_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES);
 
@@ -2404,14 +2404,14 @@ public final class Species extends MoreSpecies
      * Length-weight relationship and largest size follow FishBase; Fishes of the NE Atlantic and Mediterranean gives 7 to 9 cm
      * as usual and 13 as large. It lives in great schools. That it is active by day, speeds and shoal size are estimates.
      */
-    public static final FishBiology BIG_SCALE_SAND_SMELT = new FishBiology("Atherina boyeri", 8.0, 8.0, 3.0, 13.0, 0.00575, 3.07, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology BIG_SCALE_SAND_SMELT = new FishBiology("Atherina boyeri", 8.0, 8.0, 3.0, 13.0, 0.00575, 3.07, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY,
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.12, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
 
     /**
      * Shallow coasts and lagoons. Its populations in rivers and lakes and those off England and the Netherlands are left
      * out. How plentiful it is, is an estimate.
      */
-    public static final Habitat BIG_SCALE_SAND_SMELT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 0.9, 0.55, 0.9, 100, 1, 0.3, 5.0, 10, 24)
+    public static final Habitat BIG_SCALE_SAND_SMELT_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.2), 0.9, 0.55, 0.9, 100, 1, 0.3, 5.0, 10, 60)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes BIG_SCALE_SAND_SMELT_NOTES = new FieldNotes(1, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.CRUSTACEANS, Food.WORMS);
@@ -2551,12 +2551,12 @@ public final class Species extends MoreSpecies
      * Lengths and length-weight relationship from FishBase: commonly 25 cm without the tail fin, up to 46, mature at 21. Shoals of thousands are
      * cut down to what a game can move. The usual largest length and both speeds are estimates.
      */
-    public static final FishBiology PACIFIC_HERRING = new FishBiology("Clupea pallasii", 25.0, 24.0, 10.0, 36.0, 0.00603, 3.13, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology PACIFIC_HERRING = new FishBiology("Clupea pallasii", 25.0, 24.0, 10.0, 36.0, 0.00603, 3.13, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.095, 0.16, FishBiology.ONE_COLOUR, null).withGiants(46.0);
 
     /** Cold coasts all round the North Pacific, and the White Sea; down to 475 m. How plentiful it is, is an estimate. */
     public static final Habitat PACIFIC_HERRING_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 0.9, 0.1, 0.6, 200, 3, 1.0, 30.0, 10,
-        24).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC, Realm.ARCTIC).takingPartIn(WaterEvent.BAIT_BALL);
+        60).nativeTo(Realm.NORTHWEST_PACIFIC, Realm.EASTERN_PACIFIC, Realm.ARCTIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes PACIFIC_HERRING_NOTES = new FieldNotes(0, 475, Food.PLANKTON, Food.CRUSTACEANS, Food.FISH);
 
@@ -2660,12 +2660,12 @@ public final class Species extends MoreSpecies
      * Lengths from FishBase, species 7579, and Wikipedia: adults mostly 8 to 11 cm, up to 19. The length-weight relationship is FishBase's for this
      * species. Both speeds and the shoal size are estimates.
      */
-    public static final FishBiology COMMON_GALAXIAS = new FishBiology("Galaxias maculatus", 10.0, 9.5, 4.0, 14.0, 0.00501, 3.16, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology COMMON_GALAXIAS = new FishBiology("Galaxias maculatus", 10.0, 9.5, 4.0, 14.0, 0.00501, 3.16, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.097, 0.10, FishBiology.ONE_COLOUR, null).withGiants(19.0);
 
     /** Cool lakes and slow streams of Patagonia, New Zealand, Tasmania and southern Australia, 10 to 22 °C. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_GALAXIAS_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.4), 0.95, 0.1, 0.65, 40, 1, 0.3, 8.0, 8,
-        20).nativeTo(Realm.SOUTH_AMERICA, Realm.OCEANIA);
+        30).nativeTo(Realm.SOUTH_AMERICA, Realm.OCEANIA);
 
     public static final FieldNotes COMMON_GALAXIAS_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.MOLLUSCS);
 
@@ -2710,12 +2710,12 @@ public final class Species extends MoreSpecies
     public static final FieldNotes GOLDEN_DORADO_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.FISH, Food.CRUSTACEANS);
 
     /** Longest length from FishBase: 5.5 cm; its length-weight relationship is an estimate from the body shape. The usual length, both speeds and the shoal size are estimates. */
-    public static final FishBiology BLOODFIN_TETRA = new FishBiology("Aphyocharax anisitsi", 5.0, 4.5, 2.0, 5.5, 0.01122, 3.04, 2.0, 10.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology BLOODFIN_TETRA = new FishBiology("Aphyocharax anisitsi", 5.0, 4.5, 2.0, 5.5, 0.01122, 3.04, 2.0, 10.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.115, 0.171, FishBiology.ONE_COLOUR, null);
 
     /** Streams and ponds of the Paraná basin, 18 to 28 °C. How plentiful it is, is an estimate. */
     public static final Habitat BLOODFIN_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.RIVER, 0.9, WaterKind.SWAMP, 0.7), 0.95, 0.66, 2.5, 40, 1, 0.3, 5.0, 8,
-        20).nativeTo(Realm.SOUTH_AMERICA);
+        30).nativeTo(Realm.SOUTH_AMERICA);
 
     public static final FieldNotes BLOODFIN_TETRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS);
 
@@ -2738,12 +2738,12 @@ public final class Species extends MoreSpecies
      * out. The length-weight relationship is FishBase's estimate from the body shape. Full colour comes after about a year, so the length from
      * which males wear it is an estimate, as are both speeds and the shoal size.
      */
-    public static final FishBiology EASTERN_RAINBOWFISH = new FishBiology("Melanotaenia splendida", 10.0, 9.0, 3.5, 14.0, 0.01122, 3.04, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology EASTERN_RAINBOWFISH = new FishBiology("Melanotaenia splendida", 10.0, 9.0, 3.5, 14.0, 0.01122, 3.04, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.108, 0.30, 9.5, null);
 
     /** Streams and lakes of tropical Queensland, 20 to 30 °C. How plentiful it is, is an estimate. */
     public static final Habitat EASTERN_RAINBOWFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.7), 1.0, 0.91, 2.5, 40, 1, 0.3, 5.0,
-        8, 20).nativeTo(Realm.OCEANIA);
+        8, 30).nativeTo(Realm.OCEANIA);
 
     public static final FieldNotes EASTERN_RAINBOWFISH_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.INVERTEBRATES, Food.CRUSTACEANS);
 
@@ -2858,11 +2858,11 @@ public final class Species extends MoreSpecies
      * Longest lengths from FishBase, species 10660: males 8 cm, females 6. Its length-weight relationship is an estimate from related species. The
      * usual length, the length from which males show their colours, both speeds and the shoal size are estimates.
      */
-    public static final FishBiology CONGO_TETRA = new FishBiology("Phenacogrammus interruptus", 7.0, 6.0, 2.5, 8.0, 0.01072, 3.02, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology CONGO_TETRA = new FishBiology("Phenacogrammus interruptus", 7.0, 6.0, 2.5, 8.0, 0.01072, 3.02, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.112, 0.19, 6.2, null);
 
     /** Rainforest rivers of the lower and middle Congo basin, 23 to 26 °C. How plentiful it is, is an estimate. */
-    public static final Habitat CONGO_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.7), 1.0, 0.91, 1.25, 40, 1, 0.3, 6.0, 8, 20)
+    public static final Habitat CONGO_TETRA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.SWAMP, 0.8, WaterKind.STILL, 0.7), 1.0, 0.91, 1.25, 40, 1, 0.3, 6.0, 8, 30)
         .nativeTo(Realm.AFRICA);
 
     public static final FieldNotes CONGO_TETRA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.WORMS, Food.INVERTEBRATES, Food.CRUSTACEANS, Food.PLANTS);
@@ -3072,11 +3072,11 @@ public final class Species extends MoreSpecies
      * the dorsal fin and the shape of the anal fin, too little to see at this size. The usual length, both speeds and the shoal size are
      * estimates.
      */
-    public static final FishBiology MEDAKA = new FishBiology("Oryzias latipes", 3.5, 3.2, 1.5, 4.0, 0.00437, 3.11, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY, SwimLevel.NEAR_SURFACE,
+    public static final FishBiology MEDAKA = new FishBiology("Oryzias latipes", 3.5, 3.2, 1.5, 4.0, 0.00437, 3.11, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY, SwimLevel.NEAR_SURFACE,
         SwimStyle.CRUISING, 0.135, 0.185, FishBiology.ONE_COLOUR, null);
 
     /** Rice paddies, marshes, ponds and slow streams of Japan, Korea, China and northern Vietnam. It survives 0 to 42 °C. How plentiful it is, is an estimate. */
-    public static final Habitat MEDAKA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.9, 0.4, 1.25, 12, 1, 0.1, 2.0, 8, 20)
+    public static final Habitat MEDAKA_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.STILL, 1.0, WaterKind.SWAMP, 1.0, WaterKind.RIVER, 0.5), 0.9, 0.4, 1.25, 12, 1, 0.1, 2.0, 8, 30)
         .nativeTo(Realm.EAST_ASIA);
 
     public static final FieldNotes MEDAKA_NOTES = new FieldNotes(FieldNotes.UNKNOWN_DEPTH, FieldNotes.UNKNOWN_DEPTH, Food.PLANKTON, Food.INVERTEBRATES, Food.PLANTS);
@@ -3140,11 +3140,11 @@ public final class Species extends MoreSpecies
      * the larger sex at maturity; when they spawn, they are darker, with ridges along the flanks and a large anal fin. The length from which ours
      * look so, both speeds and the shoal size are estimates.
      */
-    public static final FishBiology CAPELIN = new FishBiology("Mallotus villosus", 16.0, 15.0, 7.0, 20.0, 0.00363, 3.21, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology CAPELIN = new FishBiology("Mallotus villosus", 16.0, 15.0, 7.0, 20.0, 0.00363, 3.21, 1.3, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.096, 0.143, 16.5, null).withGiants(25.2);
 
     /** Cold and icy seas all around the Arctic, at about 0 to 7 °C; it comes to beaches to spawn. How plentiful it is, is an estimate. */
-    public static final Habitat CAPELIN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 60.0, 8, 24)
+    public static final Habitat CAPELIN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 1.0), 1.0, -0.5, 0.35, 200, 3, 1.0, 60.0, 8, 60)
         .nativeTo(Realm.ARCTIC, Realm.EASTERN_ATLANTIC, Realm.WESTERN_ATLANTIC, Realm.EASTERN_PACIFIC, Realm.NORTHWEST_PACIFIC).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes CAPELIN_NOTES = new FieldNotes(0, 725, Food.PLANKTON, Food.CRUSTACEANS);
@@ -3169,14 +3169,14 @@ public final class Species extends MoreSpecies
      * Longest length, depth and length-weight relationship from FishBase, species 10238. The usual and shortest lengths, both speeds and the shoal
      * size are estimates.
      */
-    public static final FishBiology SKINNYCHEEK_LANTERNFISH = new FishBiology("Benthosema pterotum", 5.0, 4.5, 2.0, 7.0, 0.00646, 2.95, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 20,
+    public static final FishBiology SKINNYCHEEK_LANTERNFISH = new FishBiology("Benthosema pterotum", 5.0, 4.5, 2.0, 7.0, 0.00646, 2.95, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 60,
         Activity.DAY_AND_NIGHT, SwimLevel.DEEP_BY_DAY, SwimStyle.CRUISING, 0.11, 0.135, FishBiology.ONE_COLOUR, null);
 
     /**
      * It rules the twilight zone of the Red Sea and the Arabian Sea and lives east to the Pacific. By day 100 to 300 m down, for which Minecraft's
      * deep seas have to do. How plentiful it is, is an estimate.
      */
-    public static final Habitat SKINNYCHEEK_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.7, 1.5, 400, 20, 10.0, 120.0, 8, 20).nativeTo(Realm.RED_SEA,
+    public static final Habitat SKINNYCHEEK_LANTERNFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.DEEP_SEA, 1.0), 1.0, 0.7, 1.5, 400, 20, 10.0, 120.0, 8, 60).nativeTo(Realm.RED_SEA,
         Realm.INDO_PACIFIC);
 
     public static final FieldNotes SKINNYCHEEK_LANTERNFISH_NOTES = new FieldNotes(10, 300, Food.PLANKTON, Food.CRUSTACEANS);
@@ -3185,12 +3185,12 @@ public final class Species extends MoreSpecies
      * Longest length, 64 cm without the tail fin, usual length and length-weight relationship from FishBase, species 372. Both speeds, the
      * shortest length and the shoal size are estimates.
      */
-    public static final FishBiology COMMON_JACK_MACKEREL = new FishBiology("Trachurus declivis", 35.0, 35.0, 12.0, 47.0, 0.01230, 2.97, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 20,
+    public static final FishBiology COMMON_JACK_MACKEREL = new FishBiology("Trachurus declivis", 35.0, 35.0, 12.0, 47.0, 0.01230, 2.97, 1.4, 9.0, FishBiology.NEVER_SOLITARY, 60,
         Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.129, 0.144, FishBiology.ONE_COLOUR, null).withGiants(64.0);
 
     /** Shelf and slope of southern Australia, Tasmania and New Zealand, down to 500 m. How plentiful it is, is an estimate. */
     public static final Habitat COMMON_JACK_MACKEREL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.8), 1.0, 0.2, 0.65, 200, 3, 1.0,
-        60.0, 8, 20).nativeTo(Realm.SOUTHERN_AUSTRALIA);
+        60.0, 8, 60).nativeTo(Realm.SOUTHERN_AUSTRALIA);
 
     public static final FieldNotes COMMON_JACK_MACKEREL_NOTES = new FieldNotes(0, 500, Food.PLANKTON, Food.CRUSTACEANS);
 
@@ -3450,11 +3450,11 @@ public final class Species extends MoreSpecies
      * belly. The lengths of both sexes overlap, so that small ones are males is a simplification. That it is active by day, speeds, shoal size
      * and the usual largest length are estimates.
      */
-    public static final FishBiology EURASIAN_MINNOW = new FishBiology("Phoxinus phoxinus", 8.0, 7.0, 3.0, 11.0, 0.00708, 3.14, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology EURASIAN_MINNOW = new FishBiology("Phoxinus phoxinus", 8.0, 7.0, 3.0, 11.0, 0.00708, 3.14, 1.5, 11.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.24, 6.5, null).withSmallMales().withGiants(14.0);
 
     /** Cool, clear streams beside trout, and lakes up to the mountains. How plentiful it is, is an estimate. */
-    public static final Habitat EURASIAN_MINNOW_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, -0.4, 0.85, 20, 1, 0.3, 5.0, 8, 18)
+    public static final Habitat EURASIAN_MINNOW_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 1.0, WaterKind.STILL, 0.4), 0.8, -0.4, 0.85, 20, 1, 0.3, 5.0, 8, 40)
         .nativeTo(Realm.EUROPE);
 
     public static final FieldNotes EURASIAN_MINNOW_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.PLANTS, Food.MOLLUSCS, Food.CRUSTACEANS, Food.INVERTEBRATES);
@@ -3493,11 +3493,11 @@ public final class Species extends MoreSpecies
      * all kinds of ground and rises to the surface mainly at night, so ours never rests. Speeds and shoal size are
      * estimates; real shoals are far larger. Most begin as females, but both sexes look the same.
      */
-    public static final FishBiology BOGUE = new FishBiology("Boops boops", 20.0, 20.0, 9.0, 33.0, 0.00977, 3.01, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
+    public static final FishBiology BOGUE = new FishBiology("Boops boops", 20.0, 20.0, 9.0, 33.0, 0.00977, 3.01, 1.5, 10.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY_AND_NIGHT, SwimLevel.MIDWATER,
         SwimStyle.CRUISING, 0.149, 0.18, FishBiology.ONE_COLOUR, null).withGiants(40.0);
 
     /** Open water above any ground from the Bay of Biscay southwards, rarely up to Norway, mostly in the upper 100 m. How plentiful it is, is an estimate. */
-    public static final Habitat BOGUE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.85, 0.6, 0.9, 250, 3, 1.0, 40.0, 8, 24)
+    public static final Habitat BOGUE_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.6, WaterKind.SEA, 1.0), 0.85, 0.6, 0.9, 250, 3, 1.0, 40.0, 8, 40)
         .nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN);
 
     public static final FieldNotes BOGUE_NOTES = new FieldNotes(0, 350, Food.CRUSTACEANS, Food.PLANKTON);
@@ -3574,14 +3574,14 @@ public final class Species extends MoreSpecies
      * its mouth wide open and filters plankton, always in large, dense schools. The usual lengths, speeds, the size of
      * its shoals and that it is active by day and by night are estimates.
      */
-    public static final FishBiology ATLANTIC_MENHADEN = new FishBiology("Brevoortia tyrannus", 28.0, 26.0, 10.0, 38.0, 0.01023, 3.14, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology ATLANTIC_MENHADEN = new FishBiology("Brevoortia tyrannus", 28.0, 26.0, 10.0, 38.0, 0.01023, 3.14, 1.2, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.NEAR_SURFACE, SwimStyle.CRUISING, 0.14, 0.18, FishBiology.ONE_COLOUR, null).withSieve().withGiants(50.0);
 
     /**
      * Coasts and shelf from Nova Scotia to Florida, down to 50 m and mostly near the surface beside large estuaries. Its young grow up
      * in brackish water. How plentiful it is, is an estimate.
      */
-    public static final Habitat ATLANTIC_MENHADEN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.8, 200, 3, 0.5, 12.0, 10, 24)
+    public static final Habitat ATLANTIC_MENHADEN_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.8, 200, 3, 0.5, 12.0, 10, 60)
         .nativeTo(Realm.WESTERN_ATLANTIC).inMouths(1.2).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes ATLANTIC_MENHADEN_NOTES = new FieldNotes(0, 50, Food.PLANKTON);
@@ -3761,11 +3761,11 @@ public final class Species extends MoreSpecies
      * in total, as aquariums give it too. It picks plankton in shoals by day and hides in holes at night. The young are blue-grey in front and orange
      * behind until about 5 cm. Guarding males turn pale for that time, which is left out. The usual length, shoal size and speeds are estimates.
      */
-    public static final FishBiology BLACKSMITH = new FishBiology("Chromis punctipinnis", 20.0, 18.0, 9.0, 25.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology BLACKSMITH = new FishBiology("Chromis punctipinnis", 20.0, 18.0, 9.0, 25.0, 0.0123, 3.03, 1.0, 8.0, FishBiology.NEVER_SOLITARY, 40, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.13, 0.18, FishBiology.ONE_COLOUR, null).withGiants(30.0).withYoungColours(5.5, 3.5, 8);
 
     /** Rocks, steep banks and kelp from Monterey to Baja California, 2 to 46 m deep. How plentiful it is, is an estimate. */
-    public static final Habitat BLACKSMITH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.65, 200, 3, 1.5, 35.0, 8, 24)
+    public static final Habitat BLACKSMITH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.8), 0.9, 0.35, 0.65, 200, 3, 1.5, 35.0, 8, 40)
         .nativeTo(Realm.EASTERN_PACIFIC).over(Ground.ROCK, Ground.PLANTS);
 
     public static final FieldNotes BLACKSMITH_NOTES = new FieldNotes(2, 46, Food.PLANKTON);
@@ -3805,12 +3805,12 @@ public final class Species extends MoreSpecies
      * longest. It lives in large schools. That it is active by day and by night, both speeds and the size of its schools are estimates;
      * real ones are far larger. The sexes look alike.
      */
-    public static final FishBiology EUROPEAN_ANCHOVY = new FishBiology("Engraulis encrasicolus", 13.0, 13.0, 6.0, 17.0, 0.00457, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY_AND_NIGHT,
+    public static final FishBiology EUROPEAN_ANCHOVY = new FishBiology("Engraulis encrasicolus", 13.0, 13.0, 6.0, 17.0, 0.00457, 3.10, 1.5, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY_AND_NIGHT,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.095, 0.13, FishBiology.ONE_COLOUR, null).withGiants(20.0);
 
     /** Open water and coasts from Norway to South Africa, with the Mediterranean, the Black Sea and the Sea of Azov, near the surface in summer. How plentiful it is, is an estimate. */
     public static final Habitat EUROPEAN_ANCHOVY_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 0.7, WaterKind.SEA, 1.0, WaterKind.DEEP_SEA, 0.5), 0.9, 0.4, 0.9, 200, 3, 0.5, 25.0,
-        10, 24).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).takingPartIn(WaterEvent.BAIT_BALL);
+        10, 60).nativeTo(Realm.EASTERN_ATLANTIC, Realm.MEDITERRANEAN).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes EUROPEAN_ANCHOVY_NOTES = new FieldNotes(0, 400, Food.PLANKTON);
 
@@ -3988,11 +3988,11 @@ public final class Species extends MoreSpecies
      * In a tank it swam at 0.9 lengths per second by day, and all were buried at night; ours only lies down on the
      * bottom. Its fleeing speed, usual length and shoal size are estimates.
      */
-    public static final FishBiology LESSER_SAND_EEL = new FishBiology("Ammodytes tobianus", 15.0, 14.0, 8.0, 20.0, 0.00234, 3.02, 0.9, 9.0, FishBiology.NEVER_SOLITARY, 24, Activity.DAY,
+    public static final FishBiology LESSER_SAND_EEL = new FishBiology("Ammodytes tobianus", 15.0, 14.0, 8.0, 20.0, 0.00234, 3.02, 0.9, 9.0, FishBiology.NEVER_SOLITARY, 60, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.07, 0.04, FishBiology.ONE_COLOUR, null);
 
     /** Sandy bays and shores from Murmansk to Spain, the Baltic included, 1 to 96 m deep but seldom far out. How plentiful it is, is an estimate. */
-    public static final Habitat LESSER_SAND_EEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.15, 0.65, 200, 2, 1.0, 25.0, 10, 24)
+    public static final Habitat LESSER_SAND_EEL_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.COAST, 1.0, WaterKind.SEA, 0.6), 0.85, 0.15, 0.65, 200, 2, 1.0, 25.0, 10, 60)
         .nativeTo(Realm.EASTERN_ATLANTIC).over(Ground.SOFT).takingPartIn(WaterEvent.BAIT_BALL);
 
     public static final FieldNotes LESSER_SAND_EEL_NOTES = new FieldNotes(1, 96, Food.PLANKTON);
@@ -4031,7 +4031,7 @@ public final class Species extends MoreSpecies
      * are larger, deeper and more colourful; in truth small ones are males too, but here length tells them apart. Speeds,
      * shoal size and usual length are estimates.
      */
-    public static final FishBiology MURRAY_RIVER_RAINBOWFISH = new FishBiology("Melanotaenia fluviatilis", 9.0, 8.0, 4.0, 13.0, 0.01122, 3.04, 1.2, 12.0, FishBiology.NEVER_SOLITARY, 20, Activity.DAY,
+    public static final FishBiology MURRAY_RIVER_RAINBOWFISH = new FishBiology("Melanotaenia fluviatilis", 9.0, 8.0, 4.0, 13.0, 0.01122, 3.04, 1.2, 12.0, FishBiology.NEVER_SOLITARY, 30, Activity.DAY,
         SwimLevel.MIDWATER, SwimStyle.CRUISING, 0.105, 0.28, 8.5, null);
 
     /**
@@ -4039,7 +4039,7 @@ public final class Species extends MoreSpecies
      * endures winters of 10 to 15 degrees. How plentiful it is, is an estimate; as the shoal of its waters it is always there.
      */
     public static final Habitat MURRAY_RIVER_RAINBOWFISH_HABITAT = new Habitat(Guild.SMALL_FISH, Map.of(WaterKind.RIVER, 0.8, WaterKind.STILL, 1.0, WaterKind.SWAMP, 0.8), 1.0, 0.45, 0.9, 40, 1, 0.3,
-        4.0, 8, 20).nativeTo(Realm.OCEANIA);
+        4.0, 8, 30).nativeTo(Realm.OCEANIA);
 
     public static final FieldNotes MURRAY_RIVER_RAINBOWFISH_NOTES = new FieldNotes(0, FieldNotes.UNKNOWN_DEPTH, Food.INVERTEBRATES, Food.PLANTS);
 

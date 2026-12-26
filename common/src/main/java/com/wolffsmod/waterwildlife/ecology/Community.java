@@ -20,6 +20,8 @@ public final class Community
     public static final int CELL_SIZE = 256;
     private static final int SMALLEST_SHOAL = 4;
     private static final double SHOAL_ABOVE_LEAST = 1.5;
+    /** How many times as many of one shoaling species there can be as of the next. An estimate. */
+    private static final double MOST_OF_A_SHOAL = 6.0;
 
     private Community()
     {}
@@ -90,17 +92,40 @@ public final class Community
             present = withRoom(present, guild.roomForShoals());
 
             double total = 0.0;
+            double shoaling = 0.0;
+            double uneven = 0.0;
             for (S species : present)
             {
+                double chance = SeedHash.of(seed, species.id() + "/amount/" + kind, cellX, cellZ);
                 // From half to one and a half times as many as usual, so no two waters are alike.
-                double amount = suited.get(species) * (0.5 + SeedHash.of(seed, species.id() + "/amount/" + kind, cellX, cellZ));
+                double amount = suited.get(species) * (0.5 + chance);
                 community.put(species, amount);
                 total += amount;
+                if (isShoaling(species))
+                {
+                    shoaling += amount;
+                    uneven += suited.get(species) * unevenness(chance);
+                }
             }
+            // Only among themselves, or loners would fill a water whose shoals are all scarce.
+            for (S species : present)
+                if (isShoaling(species))
+                    community.put(species, suited.get(species) * unevenness(SeedHash.of(seed, species.id() + "/amount/" + kind, cellX, cellZ)) * shoaling / uneven);
             for (S species : present)
                 community.put(species, Math.min(community.get(species) / total, species.habitat().largestShare()));
         }
         return community;
+    }
+
+    private static boolean isShoaling(Inhabitant species)
+    {
+        return species.habitat().minGroup() >= SMALLEST_SHOAL;
+    }
+
+    /** Of the shoals of a water, those of one species often outnumber all others, and only then has it enough fish for a large one. */
+    private static double unevenness(double chance)
+    {
+        return Math.pow(MOST_OF_A_SHOAL, chance);
     }
 
     /**
@@ -116,7 +141,7 @@ public final class Community
     {
         List<S> present = new ArrayList<>();
         // Loners take little room. Were they alone, a few of them would have to fill the water, so a shoal goes first.
-        ranked.stream().filter(species -> species.habitat().minGroup() >= SMALLEST_SHOAL).findFirst().ifPresent(present::add);
+        ranked.stream().filter(Community::isShoaling).findFirst().ifPresent(present::add);
         double taken = present.stream().mapToDouble(Community::shoal).sum();
         for (S species : ranked)
         {

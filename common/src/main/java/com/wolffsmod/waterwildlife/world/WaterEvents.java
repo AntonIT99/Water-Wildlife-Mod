@@ -4,6 +4,7 @@ import com.wolffsmod.waterwildlife.ecology.EventCalendar;
 import com.wolffsmod.waterwildlife.ecology.Guild;
 import com.wolffsmod.waterwildlife.ecology.Occasion;
 import com.wolffsmod.waterwildlife.ecology.Occasions;
+import com.wolffsmod.waterwildlife.ecology.Plenty;
 import com.wolffsmod.waterwildlife.ecology.SettledArea;
 import com.wolffsmod.waterwildlife.ecology.WaterEvent;
 import com.wolffsmod.waterwildlife.ecology.WaterKind;
@@ -325,9 +326,17 @@ final class WaterEvents
     static int limit(ServerPlayer player, WildlifeSpawner.Census census, SettledArea area, Guild guild)
     {
         int usual = area.limit(guild, WildlifeConfig.maxPerPlayer(guild));
+        if (guild == Guild.SMALL_FISH)
+            usual = (int) Math.ceil(usual * plenty(player));
         if (guild != Guild.SMALL_FISH || census.attendants.isEmpty())
             return usual;
         return Math.max((int) (usual * LEAST_SMALL_FISH), usual - census.countAttendants(player, area, null));
+    }
+
+    private static double plenty(ServerPlayer player)
+    {
+        ServerLevel level = player.serverLevel();
+        return WildlifeConfig.changingAbundance() ? Plenty.at(level.getSeed(), player.getX(), player.getZ(), level.getDayTime()) : Plenty.USUAL;
     }
 
     // ---- what one sees and hears

@@ -30,7 +30,7 @@ import java.util.Set;
  * @param minGroup
  *            fewest that appear together
  * @param maxGroup
- *            most that appear together
+ *            most that appear together. See {@link Shoals} for how many it is each time
  * @param realms
  *            the parts of the real world it is native to, not those where people have released it. Empty for one that is
  *            at home everywhere

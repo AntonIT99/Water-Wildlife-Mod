@@ -15,6 +15,7 @@ that know nothing of Minecraft and are tested without it:
 3. **Community.** The world's seed decides for cells of 256×256 blocks which of the suitable species live
    there and how plentiful each is. It takes no more species of a group than have room there in small shoals (`Guild.roomForShoals`),
    common ones more often, and a shoaling one first. So a new species never thins out the shoals of the others.
+   Of the shoaling species of one water, there can be up to six times as many of one as of another, so that one of them is often numerous enough for a large shoal.
    A lake is one water, however many cells it covers: `ecology/WaterBody` follows it across regions, and `world/Lakes` saves
    which cell it goes by, so that it keeps its species whichever shore is seen first. The next lake may have others.
 4. **Stock.** The amount of water sets how many animals a region holds. Small fish, large fish, predators
@@ -27,6 +28,8 @@ that know nothing of Minecraft and are tested without it:
    animal of a species always stays, unless a very low limit has fewer places than the group has species. Where waters with
    different species meet and not all shoals have room, those of the nearest water stay whole and the others wait. The limits count on
    the player's side of the ground only: on caves below, on all other waters above.
+   For small fish the limit is the most there can be. `ecology/Plenty` says how much of it there is, from 50 % to 100 %, 75 % on average: it changes over some 256 blocks
+   and two days, so that the same bay is full of fish on one day and quiet on another. `spawning.changingAbundance = false` makes it 75 % always.
    `ecology/SettledArea` fits them to the size of the area, which a low simulation distance makes smaller.
    Small fish and bottom dwellers settle only within 64 blocks (`Guild.isNearby`): the game does not even send them to a client
    from beyond that, so farther out they would use up the limit where nobody sees them.
@@ -34,9 +37,22 @@ that know nothing of Minecraft and are tested without it:
    what the limits leave; see below.
 7. **Settling.** Twice a second the species furthest below its number gets one group, 24 to 80 blocks away, or up to 56
    for small fish and bottom dwellers, and out of sight. Only on arrival does it happen nearer, so that no water is empty at first sight.
+   How large the group is, `ecology/Shoals` draws each time; see [Shoals](#shoals).
    Losses are made good only when a whole group is missing, or a third of a small stock; else eaten fish
    would come back one by one and shoals would fall apart. Animals more than 96 blocks from every player, or 64 for
    small fish and bottom dwellers, are taken away. All this is for the usual `areaSize`. Giants come and go farther off, see [Giants](behaviour.md#giants).
+
+### Shoals
+
+Counts of real schools find no usual size. The larger, the rarer, as a power law up to a limit, for schools meet and part all the time
+([Bonabeau, Dagorn and Fréon 1999](https://pmc.ncbi.nlm.nih.gov/articles/PMC16356) for tuna,
+[Niwa 2003](https://arxiv.org/abs/cond-mat/0305241)). `Shoals.size` draws a size n as often as 1/n says, from half of `minGroup` up to `maxGroup`. So of herring, three shoals in ten have
+fewer than ten fish, and one in six has 40 or more. What is smaller than four, such as pairs, does not shrink.
+
+The largest shoal is 60 for fish known for enormous schools, such as herring, sardines, anchovies, mackerel and krill, 40 for others that live in large ones, such as
+roach, bleak and neon tetras, and 30 for some more. These are estimates: real schools of herring have millions, and a server bears few of them.
+`spawning.shoalSize` changes all of them. A large shoal may have more fish than its species has places in one region of 64 blocks, but not more than 1.3 times
+what all small fish have there, so a pond never gets one. When the leader is eaten, its followers go on behind one of them.
 
 Only animals that came by themselves count and are taken away, which is saved with each (`Settled`). Those that someone
 put there stay for good, whether with a spawn egg, a command, a spawner block or another mod, and so do named ones, those

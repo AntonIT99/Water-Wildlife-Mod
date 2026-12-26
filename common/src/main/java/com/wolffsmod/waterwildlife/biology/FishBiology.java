@@ -34,7 +34,7 @@ import java.util.List;
  * @param solitaryLength
  *            length from which individuals no longer keep to a shoal, in cm; {@link #NEVER_SOLITARY} if none do
  * @param maxShoal
- *            how many fish one shoal holds
+ *            how many fish the largest shoal holds. Most are smaller, see {@link com.wolffsmod.waterwildlife.ecology.Shoals}
  * @param activity
  *            whether it rests at night, by day or not at all
  * @param swimLevel
@@ -104,6 +104,7 @@ public record FishBiology(String scientificName, double modelLength, double typi
     boolean cleans, @Nullable Cling cling, boolean poisonous, @Nullable Escort escort, boolean digs)
 {
     public static final double NEVER_SOLITARY = Double.POSITIVE_INFINITY;
+    private static final int SMALLEST_SHOAL = 4;
     public static final double ONE_COLOUR = Double.POSITIVE_INFINITY;
     public static final int NOT_VENOMOUS = 0;
     public static final int BREATHES_WATER = 0;
@@ -302,6 +303,19 @@ public record FishBiology(String scientificName, double modelLength, double typi
     public FishBiology withSieve()
     {
         return with(this.maxLength, this.smallMales, this.body, this.defence, this.usualMaxLength, this.variants, this.leap, this.tentacles, this.blow, true, this.climb, this.young);
+    }
+
+    /**
+     * How large its groups can grow. Pairs and families stay what they are.
+     *
+     * @param most
+     *            the usual limit, for example {@link #maxShoal}
+     * @param factor
+     *            from the config
+     */
+    public static int largestShoal(int most, double factor)
+    {
+        return most < SMALLEST_SHOAL ? most : Math.max(SMALLEST_SHOAL, (int) Math.round(most * factor));
     }
 
     /**
